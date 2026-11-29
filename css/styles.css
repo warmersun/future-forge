@@ -16946,7 +16946,16 @@ body.ontology-board .ontology-use-select {
   cursor: pointer;
 }
 
-body.ontology-board .ontology-use-select p {
+body.ontology-board .ontology-use-description {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ontology-use-description summary {
+  cursor: pointer;
+}
+
+body.ontology-board .ontology-use-description p {
   margin: 0.2rem 0 0;
   font-size: 0.75rem;
   line-height: 1.35;
@@ -21302,4 +21311,1170 @@ body.ontology-board .wb-conv-compact-sel {
   padding: 0.1rem 0.42rem;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.16);
+}
+
+/* ==========================================================================
+   Simplified 4-Lane Bird's-Eye Map & Full-Screen Focused Pop-Ups
+   ========================================================================== */
+
+@media (min-width: 769px) {
+  body.ontology-board .ontology-circuit {
+    display: none;
+  }
+}
+
+/* Stacking: full-screen emTech / Workbench (800), right-hand side panel above popups (860), Roadblock / Argument above all (950) */
+body.ontology-board .ontology-modal-scrim:not(.ff-fullscreen-scrim) {
+  z-index: 950;
+}
+
+body.ontology-board .ontology-modal-scrim.ff-fullscreen-scrim {
+  z-index: 800;
+  padding: 0.75rem 1rem;
+}
+
+@media (min-width: 1025px) {
+  body.ontology-board:not(.is-quest-briefing) .workshop-layout.is-vision-collapsed > .vision-panel,
+  body.ontology-board:not(.is-quest-briefing) .workshop-layout.is-vision-collapsed.is-vision-peek > .vision-panel {
+    z-index: 860;
+  }
+
+  body.ontology-board:not(.is-quest-briefing) .workshop-layout.is-vision-collapsed > .vision-dock-edge {
+    z-index: 861;
+  }
+
+  body.ontology-board:not(.is-quest-briefing) .workshop-layout.is-vision-collapsed > .vision-dock-handle {
+    z-index: 862;
+  }
+
+  body.ontology-board:not(.is-quest-briefing) .workshop-layout:not(.is-vision-collapsed) > .vision-panel {
+    position: relative;
+    z-index: 860;
+    background: var(--bg);
+  }
+
+  body.ontology-board:not(.is-quest-briefing) .workshop-layout:not(.is-vision-collapsed) .ff-fullscreen-scrim {
+    right: max(240px, 26vw);
+  }
+}
+
+body.ontology-board .ff-fullscreen-modal,
+body.ontology-board .ontology-picker-modal.ff-fullscreen-modal {
+  width: min(1520px, calc(100vw - 3rem));
+  height: min(92vh, 960px);
+  max-height: 94vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+}
+
+body.ontology-board .ff-fullscreen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.05rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 17, 32, 0.94);
+  flex-shrink: 0;
+}
+
+body.ontology-board .ff-fullscreen-head-left,
+body.ontology-board .ff-fullscreen-head-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-fullscreen-head-left h3,
+body.ontology-board .ff-fullscreen-head-left p {
+  margin: 0;
+}
+
+body.ontology-board .ff-fullscreen-head-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+body.ontology-board .ff-fullscreen-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.72rem 1.05rem 0.85rem;
+}
+
+/* emTech 11-family catalog & detail screen */
+body.ontology-board .ontology-picker-item.is-family.is-expanded .is-family-card {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.11);
+}
+
+body.ontology-board .ff-family-count-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+  padding: 0.08rem 0.42rem;
+}
+
+body.ontology-board .ff-family-subpanel {
+  margin-top: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+body.ontology-board .ff-family-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.82rem;
+}
+
+body.ontology-board .ff-tech-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+body.ontology-board .ff-modal-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+body.ontology-board .ff-modal-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.ontology-board .ff-modal-tab.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--text);
+}
+
+body.ontology-board .ff-tech-detail-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+body.ontology-board .ff-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.48rem;
+}
+
+body.ontology-board .ff-section-head h4 {
+  margin: 0;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+body.ontology-board .ff-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 0.55rem;
+}
+
+body.ontology-board .ff-cap-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  text-align: left;
+  padding: 0.62rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+body.ontology-board .ff-cap-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.07);
+}
+
+body.ontology-board .ff-cap-card.is-active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+body.ontology-board .ff-cap-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+body.ontology-board .ff-cap-badge {
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+body.ontology-board .ff-cap-card-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ff-cap-card-rate {
+  font-size: 0.68rem;
+  color: #bae6fd;
+}
+
+body.ontology-board .ff-cap-picked {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+}
+
+body.ontology-board .ff-tech-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+body.ontology-board .ff-cap-prose {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ontology-chart-canvas.is-modal {
+  height: 265px;
+}
+
+body.ontology-board .ff-ms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+body.ontology-board .ff-ms-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  text-align: left;
+  width: 100%;
+  padding: 0.55rem 0.68rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+body.ontology-board .ff-ms-card:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+body.ontology-board .ff-ms-card.is-picked {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: rgba(34, 197, 94, 0.09);
+}
+
+body.ontology-board .ff-ms-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-ms-toggle-pill {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.ontology-board .ff-ms-toggle-pill.is-on {
+  border-color: rgba(34, 197, 94, 0.7);
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.22);
+}
+
+body.ontology-board .ff-ms-card-title {
+  font-size: 0.8rem;
+}
+
+body.ontology-board .ff-ms-card-detail {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ff-ms-uc-preview {
+  font-size: 0.68rem;
+  color: #bae6fd;
+}
+
+/* Bird's-eye 4-Lane Simplification Cards & Dashed CTAs */
+body.ontology-board .ontology-card.is-birdseye {
+  gap: 0.42rem;
+}
+
+body.ontology-board .ontology-tech-explore-cta {
+  width: 100%;
+  text-align: left;
+  padding: 0.34rem 0.55rem;
+  border-radius: 8px;
+  border: 1px dashed rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.06);
+  color: #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.ontology-board .ontology-tech-explore-cta:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: var(--accent);
+}
+
+body.ontology-board .ontology-dashed-cta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
+  text-align: left;
+  padding: 0.62rem 0.78rem;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(148, 163, 184, 0.42);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+
+body.ontology-board .ontology-dashed-cta-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+body.ontology-board .ontology-dashed-cta-sub,
+body.ontology-board .ontology-dashed-cta span:last-child {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ontology-dashed-cta:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+  transform: translateY(-1px);
+}
+
+body.ontology-board .ontology-dashed-cta.is-invent-pathway.has-selection {
+  border-color: rgba(56, 189, 248, 0.72);
+  background: rgba(56, 189, 248, 0.11);
+}
+
+body.ontology-board .ontology-uc-more {
+  margin-top: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body.ontology-board .ontology-uc-more > summary {
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 0.15rem 0.2rem;
+}
+
+body.ontology-board .ontology-uc-more-list,
+body.ontology-board .ontology-uc-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-top: 0.42rem;
+}
+
+body.ontology-board .ontology-rules-card {
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 12px;
+  padding: 0.55rem 0.68rem;
+  background: rgba(250, 204, 21, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+body.ontology-board .ontology-rules-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+}
+
+body.ontology-board .ontology-rules-kicker {
+  font-weight: 700;
+  color: #fde68a;
+}
+
+body.ontology-board .ontology-rules-count {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ontology-rules-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+body.ontology-board .ontology-art-strip.is-birdseye {
+  height: 52px;
+}
+
+body.ontology-board .ontology-pw-birdseye {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+body.ontology-board .ontology-pw-inspect-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+body.ontology-board .ontology-crisis-wires-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Method-First Single-Screen Workbench */
+body.ontology-board .ff-wb-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+body.ontology-board .ff-wb-flow-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+body.ontology-board .ff-wb-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-wb-step-pill {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 0.24rem 0.62rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.ontology-board .ff-wb-step-pill.is-active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--text);
+}
+
+body.ontology-board .ff-wb-stepper-sep {
+  color: var(--text-mute);
+  font-size: 0.75rem;
+}
+
+body.ontology-board .ff-wb-step-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+body.ontology-board .ff-wb-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+body.ontology-board .ff-wb-intro h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+body.ontology-board .ff-method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+body.ontology-board .ff-method-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: left;
+  padding: 0.9rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+
+body.ontology-board .ff-method-card:hover,
+body.ontology-board .ff-method-card.is-active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.11);
+  transform: translateY(-2px);
+}
+
+body.ontology-board .ff-method-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.ontology-board .ff-method-icon {
+  font-size: 1.35rem;
+}
+
+body.ontology-board .ff-method-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.15);
+  border-radius: 999px;
+  padding: 0.14rem 0.48rem;
+}
+
+body.ontology-board .ff-method-title {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+body.ontology-board .ff-method-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+body.ontology-board .ff-method-desc {
+  margin: 0.1rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ff-method-footer,
+body.ontology-board .ff-wb-step-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+body.ontology-board .ff-wb-step-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-wb-screen.is-ideate {
+  gap: 0.52rem;
+}
+
+body.ontology-board .ff-wb-screen.is-ideate .wb-hmw-banner {
+  padding: 0.34rem 0.65rem;
+}
+
+body.ontology-board .ff-wb-screen.is-ideate .wb-prompt-box {
+  gap: 0.26rem;
+  padding: 0.44rem 0.62rem;
+}
+
+body.ontology-board .ff-wb-screen.is-ideate .wb-draft-textarea {
+  min-height: 2.5rem;
+  padding: 0.32rem 0.5rem;
+}
+
+body.ontology-board .wb-method-panel.ff-seed-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-seed-helpers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+body.ontology-board .ff-conv-subrow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+body.ontology-board .ff-conv-subhead {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #bae6fd;
+}
+
+body.ontology-board .ff-conv-fam-count {
+  font-size: 0.66rem;
+  opacity: 0.78;
+}
+
+body.ontology-board .wb-drafts-bench.ff-ideas-grid,
+body.ontology-board .ff-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.72rem;
+  max-height: none;
+  overflow-y: visible;
+  padding-right: 0;
+}
+
+body.ontology-board .ff-ideas-grid .wb-idea-main {
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+body.ontology-board .ff-ideas-grid .wb-idea-thumb {
+  width: 100%;
+  height: 152px;
+  border-radius: 9px;
+}
+
+body.ontology-board .ff-ideas-grid .wb-idea-thumb-fallback svg {
+  width: 44px;
+  height: 44px;
+}
+
+body.ontology-board .ff-deliver-card .wb-visual-chain {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
+body.ontology-board .ff-deliver-card .wb-inv-tile.is-solo {
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+}
+
+body.ontology-board .ff-deliver-card .wb-inv-tile.is-part {
+  flex: 1 1 240px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+body.ontology-board .ff-deliver-card .wb-inv-tile .wb-inv-art-box {
+  width: 100%;
+  height: 185px;
+}
+
+body.ontology-board .ff-deliver-card .wb-inv-tile.is-part .wb-inv-art-box {
+  height: 165px;
+}
+
+body.ontology-board .ff-deliver-card .wb-chain-link {
+  align-self: center;
+  padding: 0 0.25rem;
+}
+
+/* Deliver & Scoring Screen */
+body.ontology-board .ff-deliver-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-pw-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-pw-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-dim);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.ontology-board .ff-pw-tab.is-active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--text);
+}
+
+body.ontology-board .ff-deliver-top-actions,
+body.ontology-board .ff-deliver-remix-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-deliver-card,
+body.ontology-board .ff-deliver-panel {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+body.ontology-board .ff-deliver-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(300px, 1.15fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+body.ontology-board .ff-deliver-panel h4 {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+body.ontology-board .ff-deliver-boost-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-crisis-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+body.ontology-board .ff-crisis-target-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.62rem;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.ontology-board .ff-crisis-target-pill.is-wired {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+body.ontology-board .ff-deliver-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+body.ontology-board .ff-deliver-score-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.62rem 0.72rem;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+body.ontology-board .ff-deliver-score-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+body.ontology-board .ff-deliver-score-title,
+body.ontology-board .ff-deliver-score-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+body.ontology-board .ff-deliver-score-reason {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ff-deliver-roadblock {
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  background: rgba(251, 113, 133, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+body.ontology-board .ff-deliver-roadblock.is-green {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.07);
+}
+
+body.ontology-board .ff-deliver-rb-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+body.ontology-board .ff-deliver-rb-info img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+body.ontology-board .ff-deliver-rb-info p {
+  margin: 0.15rem 0 0;
+  font-size: 0.73rem;
+  color: var(--text-dim);
+}
+
+body.ontology-board .ff-deliver-rb-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* Geometric Double-Diamond Header Stepper */
+@media (min-width: 960px) {
+  body.ontology-board .ff-fullscreen-head.is-wb-head {
+    flex-wrap: nowrap;
+    padding: 0.58rem 0.95rem;
+    gap: 0.6rem;
+  }
+
+  body.ontology-board .ff-fullscreen-head.is-wb-head .ff-fullscreen-head-left,
+  body.ontology-board .ff-fullscreen-head.is-wb-head .ff-fullscreen-head-right {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+body.ontology-board .ff-dd-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ff-dd-diamond {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+body.ontology-board .ff-dd-half {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 96px;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.ontology-board .ff-dd-half.is-diverge {
+  padding: 0 0.62rem 0 0.92rem;
+}
+
+body.ontology-board .ff-dd-half.is-converge {
+  padding: 0 0.92rem 0 0.62rem;
+}
+
+body.ontology-board .ff-dd-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+body.ontology-board .ff-dd-shape polygon {
+  fill: rgba(255, 255, 255, 0.045);
+  stroke: rgba(148, 163, 184, 0.36);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+
+body.ontology-board .ff-dd-half:hover .ff-dd-shape polygon {
+  fill: rgba(56, 189, 248, 0.12);
+  stroke: rgba(56, 189, 248, 0.65);
+}
+
+body.ontology-board .ff-dd-half:hover .ff-dd-label {
+  color: var(--text);
+}
+
+body.ontology-board .ff-dd-half.is-done .ff-dd-shape polygon {
+  fill: rgba(34, 197, 94, 0.11);
+  stroke: rgba(34, 197, 94, 0.52);
+}
+
+body.ontology-board .ff-dd-half.is-done .ff-dd-label {
+  color: #bbf7d0;
+}
+
+body.ontology-board .ff-dd-half.is-active .ff-dd-shape polygon {
+  fill: rgba(56, 189, 248, 0.24);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+body.ontology-board .ff-dd-half.is-active .ff-dd-label {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+body.ontology-board .ff-dd-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+body.ontology-board .ff-dd-pinch {
+  color: rgba(56, 189, 248, 0.75);
+  font-size: 0.64rem;
+  line-height: 1;
+  margin: 0 0.04rem;
+  user-select: none;
+}
+
+/* Live "In Your Pathways" strip on 3 · Develop */
+body.ontology-board .ff-ideate-pathways {
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  background: rgba(15, 23, 42, 0.68);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+body.ontology-board .ff-ideate-added-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.38rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #dcfce7;
+  font-size: 0.76rem;
+}
+
+body.ontology-board .ff-ideate-pathways-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+body.ontology-board .ff-ideate-pw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+body.ontology-board .ff-ideate-pw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.46rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+body.ontology-board .ff-ideate-pw-row.is-highlight {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.07);
+}
+
+body.ontology-board .ff-ideate-pw-row.is-drop-hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+body.ontology-board .ff-ideate-pw-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.77rem;
+}
+
+body.ontology-board .ff-ideate-pw-jump {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.ontology-board .ff-ideate-pw-jump:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+body.ontology-board .ff-ideate-ing-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+body.ontology-board .ff-ideate-ing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.2rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+body.ontology-board .ff-ideate-ing-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  body.ontology-board .ff-tech-split,
+  body.ontology-board .ff-deliver-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.ontology-board .ff-fullscreen-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

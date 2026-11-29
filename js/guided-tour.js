@@ -87,6 +87,7 @@ export function snapOf(raw = {}) {
     ui: {
       waitConfirmOpen: Boolean(ui.waitConfirmOpen),
       pickerOpen: Boolean(ui.pickerOpen),
+      techModalView: ui.techModalView || null,
       openChallengerId: ui.openChallengerId || null,
       argumentModalOpen: Boolean(ui.argumentModalOpen),
       argumentBusy: Boolean(ui.argumentBusy),
@@ -98,6 +99,8 @@ export function snapOf(raw = {}) {
     },
     wb: {
       open: Boolean(wb.open),
+      flow: wb.flow || "quick",
+      step: wb.step || "picker",
       diamond: wb.diamond || "solution",
       busy: Boolean(wb.busy),
       hasHmwBrief: Boolean(wb.hasHmwBrief ?? wb.hmwBrief),
@@ -216,6 +219,24 @@ export function resolveTourStep(raw) {
   }
 
   if (s.ui.pickerOpen) {
+    if (s.ui.techModalView === "detail") {
+      if (s.useCaseCount === 0) {
+        return step(
+          "M4",
+          "Pick a milestone",
+          "Explore this emTech's capabilities, then click + Pick milestone on any milestone to deal its Use Cases onto Lane 2.",
+          sel('#ontology-tech-detail [data-action="toggle-milestone"]', "#ontology-tech-detail"),
+          { skipDimmer: true }
+        );
+      }
+      return step(
+        "M4",
+        "Back to 4-Lane View",
+        "You've picked a milestone! Click Done → Back to 4-Lane View to see it wired on the board.",
+        sel('#ontology-tech-detail [data-action="close-tech-modal"]', "#ontology-tech-detail"),
+        { skipDimmer: true }
+      );
+    }
     if (s.spotlightTechId) {
       const extra = s.spotlightEncourage ? ` ${s.spotlightEncourage}` : "";
       return step(
@@ -234,7 +255,7 @@ export function resolveTourStep(raw) {
       return step(
         "M4",
         "Pick a suggested tech",
-        "Pick a recommended emerging tech for this place, or choose any tech in the picker.",
+        "Pick a recommended emerging tech for this place (multi-tech families expand inline).",
         sel("#ontology-tech-picker .tech-card.recommended", "#ontology-tech-picker"),
         { skipDimmer: true }
       );
@@ -242,7 +263,7 @@ export function resolveTourStep(raw) {
     return step(
       "M4",
       "Pick an emerging tech",
-      "Select any emerging technology in the picker to add it to Lane 1.",
+      "Select any emerging technology family in the catalog to inspect its capabilities and add it to Lane 1.",
       sel("#ontology-tech-picker"),
       { skipDimmer: true }
     );
@@ -325,45 +346,85 @@ export function resolveTourStep(raw) {
     );
   }
 
-  // W1–W4 — Double-Diamond Innovation Workbench open
+  // W1–W4 — Method-first single-screen Innovation Workbench
   if (s.wb.open) {
-    if (s.wb.diamond === "problem") {
+    if (s.wb.step === "picker") {
+      return step(
+        "W1",
+        "Choose a Workbench Method",
+        "Pick Quick Invent for speed, Full Double Diamond for deep framing, or SIT / SCAMPER lenses.",
+        sel(".ff-method-card", "#ontology-workbench-modal")
+      );
+    }
+    if (s.wb.step === "discover") {
+      return step(
+        "W1",
+        "Discover ground tensions",
+        "Pin key tensions or add your own field observation, then click Next: Define How Might We… →.",
+        sel('[data-action="wb-set-step"][data-step="define"]', "#ontology-workbench-modal")
+      );
+    }
+    if (s.wb.step === "define" || s.wb.diamond === "problem") {
       return step(
         "W1",
         "Lock your Design Brief",
-        "Pick or write a How Might We… frame, then click Lock Brief & Develop Ideas → (or Skip to Ideas →).",
-        sel('[data-action="wb-lock-hmw"]', "#ontology-lane-pathway")
+        "Pick or write a How Might We… frame, then click Lock Brief & Develop Ideas →.",
+        sel('[data-action="wb-lock-hmw"]', "#ontology-workbench-modal")
+      );
+    }
+    if (s.wb.step === "deliver") {
+      if (s.pathwayCount === 0) {
+        return step(
+          "W4",
+          "Go to Ideas",
+          "Click Go to Ideas to create an idea and start a Pathway before scoring.",
+          sel('.is-deliver [data-action="wb-set-step"][data-step="ideate"]', "#ontology-workbench-modal")
+        );
+      }
+      if (s.unpluggedCount > 0) {
+        return step(
+          "W4",
+          "Plug into Problem",
+          "Click a + Target Crisis pill to connect and score this Pathway against a Crisis.",
+          sel(".ff-crisis-target-pill:not(.is-wired)", "#ontology-workbench-modal")
+        );
+      }
+      return step(
+        "W4",
+        "Return to 4-lane view",
+        "Review readiness & scoring details, then click ← Back to 4-Lane View.",
+        sel("#btn-close-workbench", "#ontology-workbench-modal")
       );
     }
     if (s.pathwayCount === 0 && s.wb.ideaCount === 0) {
       return step(
         "W2",
         "Generate or write Ideas",
-        "Deal AI ideas with SIT/SCAMPER/Open lenses (or save your own) onto the Ideas bench.",
-        sel('[data-action="wb-deal-ai"]', "#ontology-lane-pathway")
+        "Write an idea or click ✨ Deal Ideas (AI) to create candidate cards.",
+        sel('[data-action="wb-deal-ai"]', "#ontology-workbench-modal")
       );
     }
     if (s.pathwayCount === 0 && s.wb.ideaCount > 0) {
       return step(
         "W3",
         "Assemble a Pathway",
-        "Click → Start Pathway on an Idea (or drag it into Pathways) to form your invention.",
-        sel('[data-drop="wb-assemble-canvas"]', "#ontology-lane-pathway")
+        "Click → Start Pathway on an Idea to turn it into a Pathway.",
+        sel('[data-action="wb-start-pathway"]', ".ff-ideas-grid", "#ontology-workbench-modal")
       );
     }
-    if (s.unpluggedCount > 0) {
+    if (s.pathwayCount > 0) {
       return step(
         "W4",
-        "Plug into Problem",
-        "Drag your Pathway onto an unplugged Crisis on the right rail (or collapse to use 🔌 Plug).",
-        sel(".wb-dock-right", "#btn-close-workbench")
+        "Open Deliver & Score",
+        "Advance to Deliver & Score to refine the mechanism, run R&D boosts, and plug into Crises.",
+        sel('[data-action="wb-set-step"][data-step="deliver"]', "#btn-close-workbench")
       );
     }
     return step(
       "W4",
       "Return to 4-lane circuit",
-      "Collapse Workbench to clear roadblocks, summon challengers, or hold.",
-      sel("#btn-close-workbench", "#ontology-lane-pathway")
+      "Return to the 4-lane board to clear roadblocks, summon challengers, or declare the pathway holds.",
+      sel("#btn-close-workbench", "#ontology-workbench-modal")
     );
   }
 
@@ -383,16 +444,12 @@ export function resolveTourStep(raw) {
   ) {
     return step(
       "L2",
-      "2 · Deal a milestone",
-      `Tap a reached ● milestone (at or above NOW) on ${techName(s)} in Lane 1 to unlock its Use Cases in Lane 2.`,
+      "2 · Explore capabilities & pick a milestone",
+      `Click ${techName(s)} in Lane 1 to open its full-screen capabilities and pick a milestone to deal Use Cases onto Lane 2.`,
       sel(
-        '#ontology-lane-tech [data-action="deal-milestone"].is-latest-reached',
-        '#ontology-lane-tech [data-action="deal-milestone"]',
+        '#ontology-lane-tech [data-action="open-tech-detail"]',
         "#ontology-lane-tech"
-      ),
-      s.focusedTechId
-        ? { expandCard: { kind: "tech", id: s.focusedTechId } }
-        : {}
+      )
     );
   }
 
@@ -437,8 +494,8 @@ export function resolveTourStep(raw) {
     return step(
       "L4",
       "3 · Create a Pathway",
-      `Click ✨ Ask for ideas on ${techName(s)} (or ✍️ Write / ⤢ Workbench) to create a Pathway in Lane 3.`,
-      sel("#btn-ask-ideas", "#ontology-lane-pathway")
+      `Click + Invent Pathway → in Lane 3 to choose a method and create a Pathway.`,
+      sel("#btn-open-workbench", "#ontology-lane-pathway")
     );
   }
 

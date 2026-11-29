@@ -101,7 +101,7 @@ describe("tutorial lesson copy", () => {
       assert.equal(step.paste, undefined);
       assert.equal(/\bisland\b/i.test(String(step.body)), false, step.id);
     }
-    assert.match(TUTORIAL_STEPS[0].body, /No typing/);
+    assert.match(TUTORIAL_STEPS[0].body, /Done → Back to 4-Lane View/);
   });
 });
 
@@ -165,6 +165,34 @@ describe("resolveTutorialStep", () => {
     assert.equal(landed.step.id, "graduation");
     assert.equal(landed.step.mode, "finish");
   });
+
+  it("keeps exit controls available after a milestone, first Pathway, or plug", () => {
+    const cases = [
+      ["deal-drones", { useCaseCount: 2, ui: { pickerOpen: true } }, "close-tech-modal", "spark-mapper"],
+      ["spark-mapper", { pathwayCount: 1, wb: { open: true } }, "toggle-workbench", "add-battery"],
+      ["add-battery", { batteryUseCount: 2, ui: { pickerOpen: true } }, "close-tech-modal", "spark-pack"],
+      ["plug-water", { wired: true, wb: { open: true, step: "deliver" } }, "toggle-workbench", "clear-roadblock"],
+    ];
+    for (const [id, modalState, closeAction, next] of cases) {
+      const index = TUTORIAL_STEPS.findIndex((step) => step.id === id);
+      const open = resolveTutorialStep(snap(modalState), index).step;
+      assert.equal(open.id, id);
+      assert.ok(open.targets.some((t) => t.selector?.includes(closeAction)));
+      assert.equal(resolveTutorialStep(snap({ ...modalState, ui: {}, wb: {} }), index).step.id, next);
+    }
+  });
+
+  it("lets a Flight Pack in a second Pathway return to Ideas for assembly", () => {
+    const index = TUTORIAL_STEPS.findIndex((step) => step.id === "spark-pack");
+    const recovery = resolveTutorialStep(snap({
+      pathwayCount: 2,
+      hasBattery: true,
+      wb: { open: true, step: "ideate", ideaCount: 0 },
+    }), index).step;
+    assert.equal(recovery.id, "fuse-pack");
+    assert.ok(recovery.targets.some((t) => t.selector?.includes("wb-return-ingredient")));
+    assert.ok(recovery.targets.some((t) => t.selector?.includes("wb-add-to-pathway")));
+  });
 });
 
 describe("tutorial gates", () => {
@@ -206,12 +234,19 @@ describe("tutorial gates", () => {
     assert.equal(tutorialCoInventResult("vision"), undefined);
   });
 
+  it("deals the authored tutorial card for each Workbench seed", () => {
+    for (const [techId, title] of [["drones", "Runoff Mapper"], ["battery", "Battery Flight Pack"]]) {
+      const { ideas } = tutorialCoInventResult("workbench-lens", { method: "seed", focusTechId: techId });
+      assert.deepEqual(ideas.map((idea) => [idea.techId, idea.title]), [[techId, title]]);
+    }
+  });
+
   it("speaks a stable card string the TTS cache can reuse", () => {
     const step = TUTORIAL_STEPS.find((s) => s.id === "deal-drones");
     const once = tutorialCardSpeakText(step);
     assert.equal(tutorialCardSpeakText(step), once);
-    assert.match(once, /Deal a 2026 milestone/);
-    assert.match(once, /No typing/);
+    assert.match(once, /Open Drones & pick a 2026 milestone/);
+    assert.match(once, /Done → Back to 4-Lane View/);
   });
 
   it("remembers completion in the given storage", () => {

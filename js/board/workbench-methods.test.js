@@ -28,6 +28,8 @@ import {
 } from "./pathway-model.js";
 import {
   DOUBLE_DIAMOND_STAGES,
+  WORKBENCH_FLOWS,
+  stepsForWorkbenchFlow,
   WORKBENCH_METHODS,
   SIT_LENSES,
   SCAMPER_LENSES,
@@ -319,5 +321,36 @@ describe("workbench-methods", () => {
     assert.notEqual(problemSeeds[0].world, "plain");
     assert.equal(problemSeeds[2].techStatus, "plain");
     assert.equal(problemSeeds[2].world, "plain");
+  });
+
+  it("exposes 4 method-first Workbench flows, exact phase steppers, and 11-family convergence catalog", () => {
+    assert.deepEqual(
+      WORKBENCH_FLOWS.map((f) => f.id),
+      ["quick", "double-diamond", "sit", "scamper"]
+    );
+    assert.deepEqual(
+      stepsForWorkbenchFlow("quick").map((s) => s.id),
+      ["ideate", "deliver"]
+    );
+    assert.deepEqual(
+      stepsForWorkbenchFlow("double-diamond").map((s) => s.id),
+      ["discover", "define", "ideate", "deliver"]
+    );
+    assert.deepEqual(
+      stepsForWorkbenchFlow("sit").map((s) => s.id),
+      ["ideate", "deliver"]
+    );
+    assert.deepEqual(
+      stepsForWorkbenchFlow("scamper").map((s) => s.id),
+      ["ideate", "deliver"]
+    );
+
+    const canvas = buildConvergenceCanvas({}, { spotlight: { techId: "drones" } }, ["ai", "battery"]);
+    assert.equal(canvas.families.length, 11);
+    const totalFamilyMembers = canvas.families.reduce((n, f) => n + f.members.length, 0);
+    assert.equal(totalFamilyMembers, 29);
+    const energy = canvas.families.find((f) => f.id === "energy");
+    assert.equal(energy.isMulti, true);
+    assert.equal(energy.hasSelectedMember, true);
   });
 });

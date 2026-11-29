@@ -173,7 +173,7 @@ import {
 } from "./idea-cards.js";
 import { localPose } from "./challenge-pose.js";
 import { createHexWorkshop } from "./hex/hex-workshop.js?v=calm-stage-2";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-3";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-7";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -1914,6 +1914,7 @@ function ensureHexWorkshop() {
     getMissionTitle: () => state.mission?.title || "",
     getMission: () => state.mission || null,
     isTutorial: () => Boolean(state.tutorialRun),
+    canFocusDialogControl: (el) => tutorialCtl.canFocusDialogControl(el),
     getPredictions: () => activePinnedBank()?.predictions || [],
     getTrends: (techId) =>
       mergeTrendsForStack({
@@ -22689,6 +22690,7 @@ function tourSnapshot() {
     ui: {
       waitConfirmOpen: Boolean(waitBd?.classList.contains("open")),
       pickerOpen: Boolean(uiState.pickerOpen),
+      techModalView: uiState.techModalView || null,
       openChallengerId: uiState.openChallengerId || null,
       argumentModalOpen: Boolean(uiState.argumentModalOpen),
       argumentBusy: Boolean(uiState.argumentBusy),
@@ -22704,6 +22706,8 @@ function tourSnapshot() {
     },
     wb: {
       open: Boolean(wbState.open),
+      flow: wbState.flow || "quick",
+      step: wbState.step || "picker",
       diamond: wbState.diamond || "solution",
       busy: Boolean(wbState.busy),
       hasHmwBrief: Boolean(String(wbState.hmwBrief || "").trim()),

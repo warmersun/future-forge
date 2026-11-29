@@ -32,7 +32,70 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { TECHS, DOMAINS } from "../data.js";
 import { techCost } from "../sim/economy.js";
 import { collectorInventionIsFree } from "../ontology/collector-ontology.js";
+import { EMTECH_FAMILIES } from "../ontology/tech-families.js";
 import { convergenceRows, isUseCaseEarly, needsBridgeWarning } from "./pathway-model.js";
+
+export const WORKBENCH_FLOWS = Object.freeze([
+  {
+    id: "quick",
+    icon: "⚡",
+    label: "Quick Invent",
+    badge: "Recommended",
+    subtitle: "Develop → Deliver",
+    description: "Jump straight into generating or writing local ideas and assembling a pathway.",
+    method: "seed",
+    steps: [
+      { id: "ideate", label: "Develop Ideas" },
+      { id: "deliver", label: "Deliver & Score" },
+    ],
+  },
+  {
+    id: "double-diamond",
+    icon: "💎",
+    label: "Full Double Diamond",
+    badge: "Deep Framing",
+    subtitle: "Discover → Define HMW? → Develop → Deliver",
+    description: "Unpack ground tensions first, lock a sharp \"How Might We…\" brief, then ideate and deliver.",
+    method: "seed",
+    steps: [
+      { id: "discover", label: "1 · Discover" },
+      { id: "define", label: "2 · Define HMW" },
+      { id: "ideate", label: "3 · Develop" },
+      { id: "deliver", label: "4 · Deliver" },
+    ],
+  },
+  {
+    id: "sit",
+    icon: "📦",
+    label: "SIT · Closed World",
+    badge: "4 Lenses",
+    subtitle: "SIT Lenses → Deliver",
+    description: "Subtract, divide, multiply, or unify using only components already present on site.",
+    method: "sit",
+    steps: [
+      { id: "ideate", label: "SIT Lenses" },
+      { id: "deliver", label: "Deliver & Score" },
+    ],
+  },
+  {
+    id: "scamper",
+    icon: "🔧",
+    label: "SCAMPER · Open Remix",
+    badge: "7 Lenses",
+    subtitle: "SCAMPER Lenses → Deliver",
+    description: "Substitute, combine, adapt, modify, repurpose, eliminate, or reverse an idea.",
+    method: "scamper",
+    steps: [
+      { id: "ideate", label: "SCAMPER Lenses" },
+      { id: "deliver", label: "Deliver & Score" },
+    ],
+  },
+]);
+
+export function stepsForWorkbenchFlow(flowId) {
+  const row = WORKBENCH_FLOWS.find((f) => f.id === flowId);
+  return row ? row.steps : WORKBENCH_FLOWS[0].steps;
+}
 
 export const DOUBLE_DIAMOND_STAGES = Object.freeze([
   {
@@ -372,8 +435,44 @@ export function buildConvergenceCanvas(
     };
   });
 
+  const buildTechItem = (t) => ({
+    id: t.id,
+    name: t.name,
+    icon: t.icon || "",
+    world: t.polarity || "bits",
+    summary: String(t.summary || "").slice(0, 140),
+    inPlay: activeIds.has(t.id),
+    synergy: synergyPartnerIds.has(t.id),
+    recommended: suggestedIds.has(t.id),
+    selectedSlot: t.id === slotA ? "A" : t.id === slotB ? "B" : null,
+  });
+
+  const families = EMTECH_FAMILIES.map((fam) => {
+    const members = fam.techIds
+      .map((id) => TECH_BY_ID.get(id))
+      .filter(Boolean)
+      .map(buildTechItem);
+    const primary = members.find((m) => m.id === fam.primaryTechId) || members[0] || null;
+    return {
+      id: fam.id,
+      label: fam.label,
+      icon: fam.icon || primary?.icon || "",
+      world: fam.world || primary?.world || "bits",
+      subtitle: fam.subtitle,
+      primaryTechId: fam.primaryTechId,
+      isMulti: members.length > 1,
+      inPlay: members.some((m) => m.inPlay),
+      synergy: members.some((m) => m.synergy),
+      recommended: members.some((m) => m.recommended),
+      selectedSlot: members.find((m) => m.selectedSlot)?.selectedSlot || null,
+      hasSelectedMember: members.some((m) => Boolean(m.selectedSlot)),
+      members,
+    };
+  });
+
   return {
     zones,
+    families,
     pairAnalysis,
     selectedPair: pair,
     hideSuggested,

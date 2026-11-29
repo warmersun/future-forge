@@ -181,6 +181,7 @@ export function selectPlayableMilestones(
 }
 
 export { trendRateSummary, allCatalogTechIds, parseGrounding };
+export { EMTECH_FAMILIES, familyForTechId, buildFamilyCatalog } from "./tech-families.js";
 
 function copyMilestone(m, origin) {
   return {

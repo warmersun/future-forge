@@ -22,7 +22,10 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * for the 4-lane Visual Ontology Board.
  */
 
-import { CHALLENGE_ANGLES, DOMAINS } from "../data.js";
+import { CHALLENGE_ANGLES, DOMAINS, TECHS } from "../data.js";
+import { techLearnCardHtml } from "../learn-stack.js";
+import { buildFamilyCatalog } from "../ontology/tech-families.js";
+import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -634,8 +637,18 @@ export function renderOntologyBoard(view) {
     catalog.find((t) => t.id === focusedTechId)?.name ||
     "";
   const highlight = resolveChainHighlight(view);
+  const wb = view?.workbench || { open: false, draftCount: 0 };
+  const wbOpen = Boolean(wb.open);
 
   const ucById = new Map(useCases.map((u) => [u.id, u]));
+  const wiredUcIds = new Set();
+  for (const pw of pathways) {
+    for (const ing of pw.ingredients || []) {
+      for (const uid of ing.useCaseIds || []) {
+        if (uid) wiredUcIds.add(uid);
+      }
+    }
+  }
   const directTechUseCases = new Set(
     useCases.filter((uc) => !uc.milestoneId && uc.techId).map((uc) => uc.techId)
   );
@@ -664,33 +677,57 @@ export function renderOntologyBoard(view) {
             year,
             focusedTechId,
             highlight,
-            directTechUseCases.has(track.techId) || directTechPathways.has(track.techId),
-            collapsedSet.has(`tech:${track.techId}`)
+            directTechUseCases.has(track.techId) || directTechPathways.has(track.techId)
           )
         )
         .join("")
     : isProblemFirst
       ? `<div class="ontology-empty-card">
-          <p class="ontology-empty-title">Needed emTech &amp; capability level</p>
-          <p class="ontology-empty">Assessing an idea in Lane 2 links its required emTech, reached or forecast milestones, and curve threshold here — or add any tech to inspect its curve.</p>
-          <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-picker">+ Add tech</button>
+          <p class="ontology-empty-title">Needed emTech &amp; milestones</p>
+          <p class="ontology-empty">Creating a Pathway links its required emTech here — or add any tech to browse capabilities &amp; curves.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-tech-empty" data-action="toggle-picker">+ Add tech</button>
         </div>`
       : `<div class="ontology-empty-card">
           <p class="ontology-empty-title">Start at the left of the chain</p>
-          <p class="ontology-empty">Pick an emerging tech to inspect its trend, reached milestones, and future forecasts.</p>
-          <button type="button" class="btn btn-primary btn-sm" data-action="toggle-picker">+ Add tech</button>
+          <p class="ontology-empty">Pick an emerging tech to explore its capabilities and milestones.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-tech-empty" data-action="toggle-picker">+ Add tech</button>
         </div>`;
 
+  const activeUseCases =
+    pathways.length > 0
+      ? useCases.filter(
+          (uc) => wiredUcIds.has(uc.id) || selected.has(uc.id) || uc.origin === "custom"
+        )
+      : useCases;
+  const tuckedUseCases =
+    pathways.length > 0
+      ? useCases.filter(
+          (uc) => !wiredUcIds.has(uc.id) && !selected.has(uc.id) && uc.origin !== "custom"
+        )
+      : [];
+
+  const activeUseHtml = activeUseCases
+    .map((uc) => renderUseCase(uc, year, selected.has(uc.id), highlight))
+    .join("");
+  const tuckedUseHtml = tuckedUseCases.length
+    ? `<details class="ontology-uc-more">
+        <summary>+${tuckedUseCases.length} more unlocked use case${tuckedUseCases.length === 1 ? "" : "s"}</summary>
+        <div class="ontology-uc-more-list">${tuckedUseCases
+          .map((uc) => renderUseCase(uc, year, selected.has(uc.id), highlight))
+          .join("")}</div>
+      </details>`
+    : "";
+
   const useLane = useCases.length
-    ? useCases.map((uc) => renderUseCase(uc, year, selected.has(uc.id), highlight)).join("")
+    ? `${activeUseHtml}${tuckedUseHtml}`
     : isProblemFirst
       ? `<div class="ontology-empty-card">
           <p class="ontology-empty-title">Required use cases</p>
-          <p class="ontology-empty">Assessing a Pathway in Lane 2 populates the functional use cases it relies on here — or add a custom one.</p>
+          <p class="ontology-empty">Assessing a Pathway populates the functional use cases it relies on here — or define your own below.</p>
         </div>`
       : `<div class="ontology-empty-card">
           <p class="ontology-empty-title">Unlock building blocks</p>
-          <p class="ontology-empty">Tap any milestone in Lane 1 to deal the general use cases it unlocks.</p>
+          <p class="ontology-empty">Pick a milestone in Lane 1 to deal use cases here, or define your own.</p>
         </div>`;
 
   const customTechField =
@@ -710,67 +747,58 @@ export function renderOntologyBoard(view) {
         ? `<div class="ontology-custom-tech"><span>From tech:</span> <strong>${escapeHtml(focusedTechName)}</strong></div>`
         : "";
 
-  const customUseForm = view?.customUseOpen
-    ? `<form class="ontology-custom-form" data-action="custom-use">
+  const customUseCard = view?.customUseOpen
+    ? `<form class="ontology-custom-form ontology-custom-card-open" data-action="custom-use">
+        <div class="ontology-custom-card-head">
+          <strong>✍️ Define your own use case</strong>
+          <button type="button" class="ontology-icon-btn is-remove" data-action="toggle-custom-use" aria-label="Close custom use case form">×</button>
+        </div>
         ${customTechField}
         <input name="title" class="ontology-input" maxlength="80" placeholder="e.g. Offline syllabus quiz on locked tablets" autocomplete="off" />
         <div class="ontology-inline-actions">
-          <button type="submit" class="btn btn-secondary btn-sm">Add use case</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add use case</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-custom-use">Cancel</button>
         </div>
       </form>`
-    : "";
-
-  const composerHtml = renderPathwayComposer({
-    tracks,
-    isProblemFirst,
-    focusedTechId,
-    focusedTechName,
-    selectedCount: selected.size,
-    createBusy: Boolean(view?.createBusy),
-    writeOpen: Boolean(view?.writeOpen),
-    draftHow: view?.draftHow || "",
-    coInventorSupported: Boolean(view?.coInventorSupported),
-  });
+    : `<button type="button" class="ontology-dashed-cta is-custom-use" data-action="toggle-custom-use">
+        <span class="ontology-dashed-cta-title">✍️ Define your own use case</span>
+        <span class="ontology-dashed-cta-sub">Write a local use case not in the deck</span>
+      </button>`;
 
   const renderPathwayCardForLane = (pw) =>
     renderPathwayCard(pw, crises, wires, {
       enforceWorlds: view?.enforceWorlds !== false,
-      editing: view?.editingPathwayId === pw.id,
       focused: view?.focusedPathwayId === pw.id,
-      collapsed: collapsedSet.has(`pathway:${pw.id}`),
       highlight,
       ucById,
     });
 
-  const pathwayById = new Map(pathways.map((pw) => [pw.id, pw]));
-  const renderedInSparks = new Set();
-  const sparksHtml = renderSparksSection({
-    sparks,
-    sparkSlots: Array.isArray(view?.sparkSlots) ? view.sparkSlots : null,
-    createBusy: Boolean(view?.createBusy),
-    pathwayById,
-    renderedInSparks,
-    renderPathway: renderPathwayCardForLane,
-  });
+  const pathCardsHtml = [...pathways].reverse().map(renderPathwayCardForLane).join("");
 
-  const pathCardsHtml = pathways
-    .filter((pw) => !renderedInSparks.has(pw.id))
-    .reverse()
-    .map(renderPathwayCardForLane)
-    .join("");
+  const inventCtaLabel =
+    selected.size > 0
+      ? `✨ Invent from ${selected.size} selected Use Case${selected.size === 1 ? "" : "s"} →`
+      : "+ Invent Pathway →";
+  const inventCtaSub =
+    selected.size > 0
+      ? "Choose Quick Develop, Double Diamond, SIT, or SCAMPER"
+      : isProblemFirst
+        ? "Frame tensions, choose a method, and assemble a Pathway"
+        : "Generate or write ideas, combine them, and score";
+  const inventCtaCard = `<button type="button" class="ontology-dashed-cta is-invent-pathway${selected.size > 0 ? " has-selection" : ""}" id="btn-open-workbench" data-action="open-workbench-picker">
+      <span class="ontology-dashed-cta-title">${inventCtaLabel}</span>
+      <span class="ontology-dashed-cta-sub">${escapeHtml(inventCtaSub)}</span>
+    </button>`;
 
-  const emptyHint =
-    !pathways.length && !sparks.length
-      ? isProblemFirst
-        ? `<div class="ontology-empty-card is-problem-cta">
-            <p class="ontology-empty-title">Start with the problem in the Workbench</p>
-            <p class="ontology-empty">Unpack tensions, frame a <strong>How Might We…</strong> brief, and ideate with the Convergence Canvas — then assess to link Use Cases &amp; capability levels.</p>
-            <button type="button" class="btn btn-primary btn-sm" data-action="toggle-workbench">⤢ Frame &amp; Ideate in Workbench →</button>
-          </div>`
-        : `<p class="ontology-empty ontology-lane-hint">Ask for ideas on a selected use case—or write your own—then fuse pieces together here.</p>`
+  const emptyPathHint =
+    !pathways.length
+      ? `<p class="ontology-empty ontology-lane-hint">${
+          isProblemFirst
+            ? "Unpack the problem or jump straight to ideas — then wire your Pathway to a Crisis."
+            : "Build a Pathway from your selected Use Cases (or start fresh), then wire it to a Crisis."
+        }</p>`
       : "";
-  const pathLane = `${composerHtml}${sparksHtml}${pathCardsHtml}${emptyHint}`;
+  const pathLane = `${inventCtaCard}${pathCardsHtml}${emptyPathHint}`;
 
   const ruleChips = rules.length
     ? rules
@@ -779,28 +807,41 @@ export function renderOntologyBoard(view) {
             `<button type="button" class="ontology-rule" data-action="tool-lobby" title="${escapeHtml(rule.body || rule.label || "Town rule")}">🏛️ ${escapeHtml(rule.label || rule.id || "Rule")}</button>`
         )
         .join("")
-    : `<span class="ontology-rule is-empty">No local rules on the books</span>`;
+    : `<span class="ontology-rule is-empty">No town rules passed yet</span>`;
 
   const problemLane =
-    `<div class="ontology-rules" aria-label="Town rules">
+    `<div class="ontology-rules-card" aria-label="Town rules">
       <div class="ontology-rules-head">
-        <span class="ontology-rules-kicker">Town rules</span>
-        <button type="button" class="ontology-mini-btn" data-action="tool-lobby" title="Lobby a local regulation or policy">+ Lobby</button>
+        <span class="ontology-rules-kicker">🏛️ Town Rules</span>
+        <span class="ontology-rules-count">${rules.length ? `${rules.length} active` : "Policy & norms"}</span>
       </div>
       <div class="ontology-rules-chips">${ruleChips}</div>
+      <button type="button" class="ontology-dashed-cta is-town-rule" data-action="tool-lobby" title="Lobby a local regulation or policy — uses 1 Move, builds +1 Goodwill">
+        <span class="ontology-dashed-cta-title">🏛️ Pass / Lobby a Town Rule</span>
+        <span class="ontology-dashed-cta-sub">Shape local rules &amp; build +1 Goodwill</span>
+      </button>
     </div>` +
     (crises
-      .map((c) =>
-        renderCrisisCard(c, wires, highlight, collapsedSet.has(`crisis:${c.id}`), isProblemFirst)
-      )
+      .map((c) => renderCrisisCard(c, wires, highlight, isProblemFirst))
       .join("") ||
       `<p class="ontology-empty">Crises land here after the briefing.</p>`);
 
-  const picker = view?.pickerOpen
-    ? renderPicker(catalog, view?.pickerDomain || "all", {
+  const techModalHtml = view?.techModal?.open
+    ? renderTechModal(view.techModal, catalog, year, {
         isProblemFirst,
         showTechHints,
       })
+    : view?.pickerOpen
+      ? renderTechModal(
+          { open: true, view: "catalog", familyId: null, techId: null, tab: "capabilities", track: null },
+          catalog,
+          year,
+          { isProblemFirst, showTechHints }
+        )
+      : "";
+
+  const workbenchModalHtml = wbOpen
+    ? renderWorkbenchModal(view, wb, tracks, useCases, pathways, crises, wires, selected, collapsedSet)
     : "";
 
   const roadblockModal = view?.openChallenger
@@ -808,7 +849,7 @@ export function renderOntologyBoard(view) {
     : "";
 
   const argumentModal = view?.argumentModalOpen
-    ? renderArgumentModal(pathways, view?.focusedPathwayId, Boolean(view?.argumentBusy))
+    ? renderArgumentModal(pathways, view?.argumentTargetPathwayId, view?.argumentClaim, Boolean(view?.argumentBusy))
     : "";
 
   const wireRoadblockTokens = renderWireRoadblockTokens(wires, highlight);
@@ -826,10 +867,6 @@ export function renderOntologyBoard(view) {
       })()
     : "";
 
-  const wb = view?.workbench || { open: false, draftCount: 0 };
-  const wbOpen = Boolean(wb.open);
-  const wbBadge = wb.draftCount > 0 ? ` <span class="ontology-wb-badge">${wb.draftCount}</span>` : "";
-
   const nums = isProblemFirst
     ? { problem: 1, pathway: 2, use: 3, tech: 4 }
     : { tech: 1, use: 2, pathway: 3, problem: 4 };
@@ -844,19 +881,12 @@ export function renderOntologyBoard(view) {
   const useSection = `<section id="ontology-lane-use" class="ontology-lane" data-lane="use" aria-label="Use cases">
           <header class="ontology-lane-head">
             <h2><span class="ontology-lane-num">${nums.use}</span> Use Cases</h2>
-            <button type="button" class="ontology-mini-btn" data-action="toggle-custom-use">+ Custom</button>
           </header>
-          <div class="ontology-lane-body">${customUseForm}${useLane}</div>
+          <div class="ontology-lane-body">${useLane}${customUseCard}</div>
         </section>`;
   const pathwaySection = `<section id="ontology-lane-pathway" class="ontology-lane" data-lane="pathway" data-drop="pathway" aria-label="Pathway">
           <header class="ontology-lane-head">
-            <div class="ontology-lane-title-row">
-              <h2><span class="ontology-lane-num">${nums.pathway}</span> Pathway</h2>
-              <div class="ontology-lane-head-btns">
-                <button type="button" class="ontology-mini-btn is-wb-open" id="btn-open-workbench" data-action="toggle-workbench" title="Expand into the Double-Diamond Innovation Workbench (Convergence Canvas, SIT, SCAMPER)">⤢ Workbench${wbBadge}</button>
-                <button type="button" class="ontology-mini-btn" data-action="human-step" title="Add an ordinary human workflow or non-emTech step">+ Human</button>
-              </div>
-            </div>
+            <h2><span class="ontology-lane-num">${nums.pathway}</span> Pathway</h2>
           </header>
           <div class="ontology-lane-body">${pathLane}</div>
         </section>`;
@@ -867,19 +897,7 @@ export function renderOntologyBoard(view) {
           <div class="ontology-lane-body">${problemLane}</div>
         </section>`;
 
-  const lanesBody = wbOpen
-    ? isProblemFirst
-      ? `<div class="ontology-lanes is-workbench-open is-problem-first">
-          ${renderWorkbenchRightRail(crises, wires, rules, { isProblemFirst: true })}
-          ${renderWorkbenchStudio(view, wb, tracks, useCases, pathways, crises, wires, selected, collapsedSet)}
-          ${renderWorkbenchLeftRail(tracks, useCases, year, selected, wb, { isProblemFirst: true })}
-        </div>`
-      : `<div class="ontology-lanes is-workbench-open">
-          ${renderWorkbenchLeftRail(tracks, useCases, year, selected, wb, { isProblemFirst: false })}
-          ${renderWorkbenchStudio(view, wb, tracks, useCases, pathways, crises, wires, selected, collapsedSet)}
-          ${renderWorkbenchRightRail(crises, wires, rules, { isProblemFirst: false })}
-        </div>`
-    : `<div class="ontology-lanes${isProblemFirst ? " is-problem-first" : ""}">
+  const lanesBody = `<div class="ontology-lanes${isProblemFirst ? " is-problem-first" : ""}">
         ${
           isProblemFirst
             ? `${problemSection}${pathwaySection}${useSection}${techSection}`
@@ -889,8 +907,6 @@ export function renderOntologyBoard(view) {
 
   const isMultiplayer = Boolean(view?.isMultiplayer);
   const movesEmptySolo = !isMultiplayer && view?.movesLeft === 0;
-  const focusedPathway = pathways.find((p) => p.id === view?.focusedPathwayId) || pathways[0] || null;
-  const focusedHasRd = Boolean(focusedPathway?.rdBoost);
   const plusOneTitle = isMultiplayer
     ? "Advance your invent +1 year"
     : movesEmptySolo
@@ -926,15 +942,6 @@ export function renderOntologyBoard(view) {
             ? `<button type="button" class="ontology-mini-btn is-prune" data-action="prune-unused" title="${escapeHtml(view.unused.tooltip || "Remove unconnected items")}">🧹 Clear unused <span class="ontology-prune-count">${view.unused.count}</span></button>`
             : ""
         }
-        <details class="ontology-tools">
-          <summary class="ontology-mini-btn">Research &amp; Policy</summary>
-          <div class="ontology-tools-menu">
-            <button type="button" data-action="tool-rd"${focusedHasRd ? ' disabled title="R&D boost already applied on this pathway"' : ' title="Roll an R&D boost once per pathway"'}>${focusedHasRd ? "✓ R&amp;D boost applied" : "🧪 Roll R&amp;D boost on pathway"}</button>
-            <button type="button" data-action="tool-argument">⚖️ File fact-checked argument</button>
-            <button type="button" data-action="tool-lobby">🏛️ Lobby local town rule</button>
-            <button type="button" data-action="tool-collection">🃏 Collector cards</button>
-          </div>
-        </details>
         <button type="button" class="ontology-mini-btn" data-action="tool-share">Share puzzle</button>
       </div>
     </div>
@@ -948,7 +955,8 @@ export function renderOntologyBoard(view) {
     </div>
     </div>
     ${wbOpen ? "" : renderTraceBar(highlight, view)}
-    ${picker}
+    ${techModalHtml}
+    ${workbenchModalHtml}
     ${roadblockModal}
     ${argumentModal}`;
 }
@@ -1037,45 +1045,27 @@ function renderTrack(
   year,
   focusedTechId,
   highlight = null,
-  hasDirectUseCases = false,
-  collapsed = false
+  hasDirectUseCases = false
 ) {
   const milestones = Array.isArray(track.milestones) ? track.milestones : [];
-  const inPlay = milestones.filter((m) => Number(m.year) <= year);
-  const ahead = milestones.filter((m) => Number(m.year) > year);
-  const latestReachedId =
-    [...inPlay].reverse().find((m) => m.status === "reached")?.id ||
-    inPlay.at(-1)?.id ||
-    null;
+  const pickedMilestones = milestones.filter((m) => m.dealt || m.needed);
   const isFocused = track.techId === focusedTechId;
   const trackChainCls = chainCardClass(highlight, "tech", track.techId, highlight?.techIds);
   const trackInChain = Boolean(highlight && highlight.techIds.has(track.techId));
 
-  const renderMilestoneRow = (m) => {
+  const renderPickedMilestoneRow = (m) => {
     const isForecast = m.status !== "reached";
-    const playable = Number(m.year) <= year;
     const early = Number(m.year) > year;
     const icon = m.origin === "collector" ? "🃏" : isForecast ? "◌" : "●";
-    const statusText =
-      m.origin === "collector"
-        ? "🃏 Collected"
-        : isForecast
-          ? playable
-            ? "◌ Forecast · In play"
-            : "◌ Forecast"
-          : m.isHistoryAnchor
-            ? "● History"
-            : "● Reached";
     const yearText = isForecast ? `~${m.year}` : String(m.year);
     const msSelected = Boolean(highlight && highlight.type === "milestone" && highlight.id === m.id);
     const msLinked = Boolean(highlight && highlight.milestoneIds.has(m.id) && !msSelected);
     const msDim = Boolean(trackInChain && highlight.milestoneIds.size > 0 && !highlight.milestoneIds.has(m.id));
     const cls = [
       "ontology-ms",
+      "is-birdseye",
       isForecast ? "is-predicted is-forecast" : "is-reached",
-      m.id === latestReachedId ? "is-latest-reached" : "",
-      m.isHistoryAnchor ? "is-history" : "is-current",
-      playable ? "is-playable" : "is-ahead is-early",
+      early ? "is-ahead is-early" : "is-playable",
       m.dealt ? "is-dealt" : "",
       m.needed ? "is-needed" : "",
       msSelected ? "is-chain-selected" : "",
@@ -1087,186 +1077,50 @@ function renderTrack(
 
     const portLit = Boolean(highlight && [...highlight.tier1Edges].some((e) => e.startsWith(`${m.id}->`)));
     const neededPill = m.needed
-      ? `<span class="ontology-ms-needed" title="${escapeHtml((m.neededBy || []).length ? `Needed by: ${m.neededBy.join(", ")}` : "Capability level needed by your Pathway")}">🎯 Needed</span>`
+      ? `<span class="ontology-ms-needed" title="${escapeHtml((m.neededBy || []).length ? `Needed by: ${m.neededBy.join(", ")}` : "Capability level needed by your Pathway")}">🎯</span>`
       : "";
 
     return `<div class="ontology-ms-row">
-      <button type="button" class="${cls}" data-action="deal-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" title="${escapeHtml(m.label)} — click to deal ${escapeHtml(m.useCases?.length || 0)} use cases">
+      <button type="button" class="${cls}" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}" title="${escapeHtml(m.label)} — click to explore capabilities &amp; milestones">
         <span class="ontology-ms-top">
           <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>
-          <span class="ontology-ms-badge">${escapeHtml(statusText)}</span>
           ${neededPill}
-          ${m.dealt ? `<span class="ontology-ms-count">✓ Dealt</span>` : `<span class="ontology-ms-count">+${(m.useCases || []).length} uses</span>`}
+          ${early ? `<span class="ontology-early-pill">⏳ ~${m.year}</span>` : ""}
         </span>
         <span class="ontology-ms-label">${escapeHtml(m.label)}</span>
-        ${m.attribution ? `<span class="ontology-ms-attr">Source: ${escapeHtml(m.attribution)}</span>` : ""}
-        ${early ? `<em class="ontology-ms-early">⏳ Too early in ${year} (~${m.year})</em>` : ""}
       </button>
       <span class="ontology-port is-out${m.dealt ? " is-lit" : ""}${early && m.dealt ? " is-early" : ""}${portLit ? " is-chain-lit" : ""}" data-port-ms="${escapeHtml(m.id)}" aria-hidden="true"></span>
     </div>`;
   };
 
-  const allTrends = Array.isArray(track.trends) ? track.trends : [];
-  const activeTrend = track.activeTrend || allTrends[0] || null;
-  const activeHasCurve = Boolean(
-    activeTrend && activeTrend.hasCurve !== false && activeTrend.compounding
-  );
-
-  const renderCapabilityInfo = (trendObj) => {
-    if (!trendObj || !track.descExpanded) return "";
-    const desc = String(trendObj.summary || "").trim();
-    const sources = Array.isArray(trendObj.sources)
-      ? trendObj.sources.filter((s) => s?.label)
-      : [];
-    if (!desc && !sources.length) return "";
-    return `<div class="ontology-chart-info">
-      ${desc ? `<p class="ontology-chart-desc is-expanded">${escapeHtml(desc)}</p>` : ""}
-      ${
-        sources.length
-          ? `<div class="ontology-chart-sources">${sources
-              .slice(0, 3)
-              .map((s) =>
-                s.url
-                  ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)}</a>`
-                  : `<span>${escapeHtml(s.label)}</span>`
-              )
-              .join(" · ")}</div>`
-          : ""
-      }
-    </div>`;
-  };
-
-  let chartBlock = "";
-  if (track.chartOpen) {
-    if (activeTrend && activeHasCurve) {
-      const desc = String(activeTrend.summary || "").trim();
-      const sources = Array.isArray(activeTrend.sources)
-        ? activeTrend.sources.filter((s) => s?.label)
-        : [];
-      chartBlock = `<div class="ontology-chart-panel">
-        <div class="ontology-chart-meta">
-          <strong class="ontology-chart-title">${escapeHtml(activeTrend.name || activeTrend.capability || "Capability curve")}</strong>
-          <div class="ontology-chart-meta-right">
-            ${activeTrend.unit ? `<span class="ontology-chart-unit">${escapeHtml(activeTrend.unit)}</span>` : ""}
-            ${desc || sources.length ? `<button type="button" class="ontology-icon-btn${track.descExpanded ? " is-on" : ""}" data-action="toggle-trend-desc" data-tech-id="${escapeHtml(track.techId)}" title="About this capability & sources" aria-label="About this capability">ⓘ</button>` : ""}
-          </div>
-        </div>
-        ${renderCapabilityInfo(activeTrend)}
-        <div class="ontology-chart-canvas"><canvas data-trend-tech="${escapeHtml(track.techId)}"></canvas></div>
-        <div class="ontology-chart-foot">
-          <span>● Reached · ◌ Forecast</span>
-          <span>Click dot or pill to deal</span>
-        </div>
-      </div>`;
-    } else if (activeTrend) {
-      const desc = String(activeTrend.summary || "").trim();
-      const sources = Array.isArray(activeTrend.sources)
-        ? activeTrend.sources.filter((s) => s?.label)
-        : [];
-      chartBlock = `<div class="ontology-chart-panel is-qual">
-        <div class="ontology-chart-meta">
-          <strong class="ontology-chart-title">${escapeHtml(activeTrend.name || activeTrend.capability || "Capability milestones")}</strong>
-          <div class="ontology-chart-meta-right">
-            <span class="ontology-chart-unit">Milestone timeline</span>
-            ${desc || sources.length ? `<button type="button" class="ontology-icon-btn${track.descExpanded ? " is-on" : ""}" data-action="toggle-trend-desc" data-tech-id="${escapeHtml(track.techId)}" title="About this capability & sources" aria-label="About this capability">ⓘ</button>` : ""}
-          </div>
-        </div>
-        ${renderCapabilityInfo(activeTrend)}
-        ${renderQualitativeTimeline(track, milestones, year)}
-      </div>`;
-    } else {
-      chartBlock = renderQualitativeTimeline(track, milestones, year);
-    }
-  }
-
   const dealtCount = milestones.filter((m) => m.dealt).length;
-  const anyMsHighlighted = Boolean(
-    collapsed &&
-      highlight &&
-      milestones.some(
-        (m) =>
-          highlight.milestoneIds?.has(m.id) ||
-          [...(highlight.tier1Edges || [])].some((e) => e.startsWith(`${m.id}->`))
-      )
-  );
   const techPortLit = Boolean(
-    anyMsHighlighted ||
-      (highlight &&
-        ([...highlight.tier1Edges].some((e) => e.startsWith(`tech:${track.techId}->`)) ||
-          [...highlight.tier2Edges].some((e) => e.startsWith(`tech:${track.techId}->`))))
+    highlight &&
+      ([...highlight.tier1Edges].some((e) => e.startsWith(`tech:${track.techId}->`)) ||
+        [...highlight.tier2Edges].some((e) => e.startsWith(`tech:${track.techId}->`)))
   );
-  const techPortActive = Boolean(hasDirectUseCases || (collapsed && dealtCount > 0));
-  const collapseBtn = collapseChevronBtn(
-    `tech:${track.techId}`,
-    collapsed,
-    track.name || track.techId
-  );
+  const techPortActive = Boolean(hasDirectUseCases || dealtCount > 0);
 
-  if (collapsed) {
-    const summaryPill =
-      dealtCount > 0
-        ? `${dealtCount} dealt · ${inPlay.length}/${milestones.length}`
-        : `${inPlay.length}/${milestones.length} in play`;
-    return `<article class="ontology-card ontology-tech is-collapsed${isFocused ? " is-focused" : " is-compact"}${trackChainCls}" data-tech-id="${escapeHtml(track.techId)}">
-      <span class="ontology-port is-out is-tech-port${techPortActive ? " is-lit" : ""}${techPortLit ? " is-chain-lit" : ""}" data-port-tech="${escapeHtml(track.techId)}" aria-hidden="true"></span>
-      <header class="ontology-card-head is-collapsed-bar">
-        ${collapseBtn}
-        <button type="button" class="ontology-tech-focus" data-action="focus-tech" data-tech-id="${escapeHtml(track.techId)}">
-          ${track.icon ? `<span class="ontology-tech-icon" aria-hidden="true">${escapeHtml(track.icon)}</span>` : ""}
-          <h3>${escapeHtml(track.name || track.techId)}</h3>
-        </button>
-        <span class="ontology-collapsed-pill" title="${escapeHtml(`${inPlay.length} of ${milestones.length} milestones in play; ${dealtCount} dealt`)}">${escapeHtml(summaryPill)}</span>
-        <button type="button" class="ontology-icon-btn is-remove" data-action="remove-tech" data-tech-id="${escapeHtml(track.techId)}" aria-label="Remove ${escapeHtml(track.name)}" title="Remove from board">×</button>
-      </header>
-    </article>`;
-  }
-
-  const capSelect =
-    allTrends.length > 1
-      ? `<select class="ontology-trend-select" data-action="select-trend" data-tech-id="${escapeHtml(track.techId)}" aria-label="Choose capability for ${escapeHtml(track.name)}">
-          ${allTrends
-            .map(
-              (t) =>
-                `<option value="${escapeHtml(t.id)}"${activeTrend && t.id === activeTrend.id ? " selected" : ""}>${escapeHtml(`${t.name || t.capability || t.id}${t.hasCurve !== false && t.compounding ? " 📈" : ""}`)}</option>`
-            )
-            .join("")}
-        </select>`
-      : "";
-
-  return `<article class="ontology-card ontology-tech${isFocused ? " is-focused" : " is-compact"}${trackChainCls}" data-tech-id="${escapeHtml(track.techId)}">
+  return `<article class="ontology-card ontology-tech is-birdseye${isFocused ? " is-focused" : ""}${trackChainCls}" data-tech-id="${escapeHtml(track.techId)}">
     <span class="ontology-port is-out is-tech-port${techPortActive ? " is-lit" : ""}${techPortLit ? " is-chain-lit" : ""}" data-port-tech="${escapeHtml(track.techId)}" aria-hidden="true"></span>
     <header class="ontology-card-head">
-      ${collapseBtn}
-      <button type="button" class="ontology-tech-focus" data-action="focus-tech" data-tech-id="${escapeHtml(track.techId)}">
+      <button type="button" class="ontology-tech-focus" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}" title="Explore capabilities, trend curve &amp; milestones">
         ${track.icon ? `<span class="ontology-tech-icon" aria-hidden="true">${escapeHtml(track.icon)}</span>` : ""}
         <h3>${escapeHtml(track.name || track.techId)}</h3>
       </button>
       ${worldBadge(track.world)}
-      <div class="ontology-head-actions">
-        <button type="button" class="ontology-icon-btn" data-action="learn-tech" data-tech-id="${escapeHtml(track.techId)}" title="Learn about ${escapeHtml(track.name)}">📖</button>
-        <button type="button" class="ontology-icon-btn${track.chartOpen ? " is-on" : ""}" data-action="toggle-chart" data-tech-id="${escapeHtml(track.techId)}" title="${track.chartOpen ? "Collapse capability timeline" : activeHasCurve ? "Show capability curve" : "Show capability timeline"}">${activeHasCurve ? "📈" : "📉"}</button>
-        <button type="button" class="ontology-icon-btn is-remove" data-action="remove-tech" data-tech-id="${escapeHtml(track.techId)}" aria-label="Remove ${escapeHtml(track.name)}" title="Remove from board">×</button>
-      </div>
+      <button type="button" class="ontology-icon-btn is-remove" data-action="remove-tech" data-tech-id="${escapeHtml(track.techId)}" aria-label="Remove ${escapeHtml(track.name)}" title="Remove from board">×</button>
     </header>
-    ${capSelect}
-    <p class="ontology-cap" title="${escapeHtml(track.capability || "")}">${escapeHtml(track.capability || "")}</p>
-    ${!track.chartOpen && track.trendSummary ? `<p class="ontology-trend-line">📉 ${escapeHtml(track.trendSummary)}</p>` : ""}
-    ${chartBlock}
-    <div class="ontology-spine is-solid">${inPlay.map(renderMilestoneRow).join("")}</div>
-    <div class="ontology-year-divider" role="separator" aria-label="Current quest year ${year}">
-      <span>📅 NOW: ${year}</span>
-    </div>
-    ${ahead.length ? `<div class="ontology-spine is-dashed">${ahead.map(renderMilestoneRow).join("")}</div>` : `<p class="ontology-all-reached">All listed milestones are in play by ${year}.</p>`}
+    ${
+      pickedMilestones.length
+        ? `<div class="ontology-spine is-birdseye">${pickedMilestones.map(renderPickedMilestoneRow).join("")}</div>
+           <button type="button" class="ontology-tech-explore-link" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}">+ Pick milestones / Explore →</button>`
+        : `<button type="button" class="ontology-tech-explore-cta" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}">Explore capabilities &amp; pick a milestone →</button>`
+    }
     ${
       Array.isArray(track.capabilityGaps) && track.capabilityGaps.length
         ? `<div class="ontology-cap-gap" role="status">
-            <strong>⚠️ Beyond known forecasts / Honest limit</strong>
-            ${track.capabilityGaps
-              .map(
-                (g) =>
-                  `<p><em>${escapeHtml(g.pathwayTitle || "Pathway")}:</em> ${escapeHtml(g.reason || "Capability demand exceeds known forecasts or grounding limits.")}</p>`
-              )
-              .join("")}
+            <strong>⚠️ Beyond known forecasts</strong>
           </div>`
         : ""
     }
@@ -1281,13 +1135,9 @@ function renderUseCase(uc, year, isSelected, highlight = null) {
       ? "🃏 Collected"
       : uc.origin === "custom"
         ? "✍️ Custom"
-        : uc.origin === "backcast"
-          ? isForecast
-            ? `🎯 ~${uc.milestoneYear} Forecast`
-            : `🎯 ${uc.milestoneYear} Reached`
-          : isForecast
-            ? `◌ ~${uc.milestoneYear} Forecast`
-            : `● ${uc.milestoneYear} Reached`;
+        : isForecast
+          ? `◌ ~${uc.milestoneYear}`
+          : `● ${uc.milestoneYear}`;
   const ucChainCls = chainCardClass(highlight, "usecase", uc.id, highlight?.useCaseIds);
   const inEdgeKey = uc.milestoneId
     ? `${uc.milestoneId}->${uc.id}`
@@ -1299,9 +1149,8 @@ function renderUseCase(uc, year, isSelected, highlight = null) {
     highlight && [...highlight.tier2Edges].some((e) => e.startsWith(`${uc.id}->`))
   );
   const blurb = String(uc.blurb || "").trim();
-  const showBlurb = Boolean(blurb && blurb !== String(uc.title || "").trim());
 
-  return `<article class="ontology-card ontology-use${isSelected ? " is-selected" : ""}${early ? " is-early" : ""}${ucChainCls}" data-usecase-id="${escapeHtml(uc.id)}" draggable="true">
+  return `<article class="ontology-card ontology-use is-compact${isSelected ? " is-selected" : ""}${early ? " is-early" : ""}${ucChainCls}" data-usecase-id="${escapeHtml(uc.id)}" draggable="true">
     <span class="ontology-port is-in${early ? " is-early" : " is-lit"}${inPortLit ? " is-chain-lit" : ""}" data-port-uc-in="${escapeHtml(uc.id)}" data-from-ms="${escapeHtml(uc.milestoneId || "")}" data-from-tech="${escapeHtml(uc.techId || "")}" data-wire-tone="${early ? "early" : "solid"}" aria-hidden="true"></span>
     <div class="ontology-use-top">
       <span class="ontology-use-source">${escapeHtml(uc.techName || uc.techId || "Tech")} · ${escapeHtml(statusTag)}</span>
@@ -1309,8 +1158,11 @@ function renderUseCase(uc, year, isSelected, highlight = null) {
     </div>
     <button type="button" class="ontology-use-select" data-action="toggle-use" data-id="${escapeHtml(uc.id)}">
       <strong>${escapeHtml(uc.title)}</strong>
-      ${showBlurb ? `<p>${escapeHtml(blurb)}</p>` : ""}
     </button>
+    ${blurb ? `<details class="ontology-use-description">
+      <summary aria-label="Description of ${escapeHtml(uc.title)}">Description</summary>
+      <p>${escapeHtml(blurb)}</p>
+    </details>` : ""}
     <footer class="ontology-use-foot">
       ${worldBadge(uc.world)}
       ${early ? `<span class="ontology-early-pill">Too early (~${uc.milestoneYear})</span>` : ""}
@@ -1415,22 +1267,11 @@ function renderPathwayComposer(opts) {
 }
 
 function renderPathwayCard(pw, crises, wires, opts) {
-  const multi = (pw.ingredients || []).length > 1;
-  const chips = (pw.ingredients || [])
-    .map(
-      (ing) =>
-        `<span class="ontology-chip">${worldDot(ing.world)} ${escapeHtml(ing.title)}${
-          multi
-            ? ` <button type="button" class="ontology-chip-x" data-action="unfuse" data-pathway-id="${escapeHtml(pw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" aria-label="Unfuse ${escapeHtml(ing.title)}" title="Split back into its own card">×</button>`
-            : ""
-        }</span>`
-    )
-    .join("");
-
-  const arts = (pw.ingredients || []).map((i) => i.artUrl).filter(Boolean);
-  const artPending = (pw.ingredients || []).some((i) => i.artPending);
+  const ings = pw.ingredients || [];
+  const arts = ings.map((i) => i.artUrl).filter(Boolean);
+  const artPending = ings.some((i) => i.artPending);
   const artBanner = arts.length
-    ? `<div class="ontology-art-strip${arts.length > 1 ? " is-mosaic" : ""}">${arts
+    ? `<div class="ontology-art-strip is-birdseye${arts.length > 1 ? " is-mosaic" : ""}">${arts
         .slice(0, 2)
         .map((url) => `<img src="${escapeHtml(url)}" alt="" loading="lazy" draggable="false" />`)
         .join("")}</div>`
@@ -1438,58 +1279,22 @@ function renderPathwayCard(pw, crises, wires, opts) {
       ? `<div class="ontology-art-shimmer" aria-hidden="true"><span> painting tile…</span></div>`
       : "";
 
-  const conv = (pw.convergences || [])
-    .map(
-      (row) =>
-        `<span class="ontology-badge is-conv" title="${escapeHtml(row.reason || "")}">⚡ ${escapeHtml(row.title || "Convergence")} ×1.25</span>`
-    )
-    .join("");
-
+  const hasConv = (pw.convergences || []).length > 0;
+  const convBadge = hasConv
+    ? `<span class="ontology-badge is-conv" title="Cross-tech convergence bonus">⚡ ×1.25</span>`
+    : "";
   const bridge =
     pw.bridge && opts.enforceWorlds
-      ? `<span class="ontology-badge is-bridge" title="Bits + Atoms fused without a converter or human step. Add a Bridge piece, or explain in text how software triggers physical action.">⚠️ Missing Bridge?</span>`
+      ? `<span class="ontology-badge is-bridge" title="Bits + Atoms fused without a Bridge or Human step">⚠️ Bridge?</span>`
       : "";
-
   const rd = pw.rdBoost
-    ? `<span class="ontology-badge is-rd" title="Research gamble multiplier applied to feasibility">🧪 R&amp;D ${escapeHtml(pw.rdBoost.factor)}×</span>`
+    ? `<span class="ontology-badge is-rd" title="Research boost applied">🧪 ${escapeHtml(pw.rdBoost.factor)}×</span>`
     : "";
-
-  const args = (pw.arguments || [])
-    .map((a) => {
-      const tone = a.pending ? "is-pending" : a.verdict === "accept" ? "is-accept" : "is-reject";
-      const icon = a.pending ? "⏳" : a.verdict === "accept" ? "⚖️✓" : "⚖️✗";
-      return `<span class="ontology-badge is-arg ${tone}" title="${escapeHtml(a.reason || a.claim)}">${icon} ${escapeHtml(a.claim.slice(0, 44))}${a.claim.length > 44 ? "…" : ""}</span>`;
-    })
-    .join("");
-
-  const timingBar = renderTimingAssessment(pw);
+  const ingPill = `<span class="ontology-pw-count-pill">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>`;
 
   const connectedCrisisIds = new Set(
     wires.filter((w) => w.pathwayId === pw.id).map((w) => w.crisisId)
   );
-
-  const fuseMenu = (pw.fuseTargets || []).length
-    ? `<details class="ontology-pop-menu" data-menu="fuse">
-        <summary class="ontology-pill-btn" data-action-menu="fuse">⚗️ Fuse with… ▾</summary>
-        <div class="ontology-pop-list">
-          ${pw.fuseTargets
-            .map(
-              (other) =>
-                `<button type="button" data-action="fuse-pair" data-pathway-id="${escapeHtml(pw.id)}" data-source-id="${escapeHtml(other.id)}">+ ${escapeHtml(other.title)}</button>`
-            )
-            .join("")}
-        </div>
-      </details>`
-    : "";
-
-  const remixMenu = `<details class="ontology-pop-menu" data-menu="remix">
-      <summary class="ontology-pill-btn is-remix">🔀 Remix ▾</summary>
-      <div class="ontology-pop-list">
-        <button type="button" data-action="wb-remix" data-source-kind="pathway" data-source-id="${escapeHtml(pw.id)}" data-target-method="sit">📦 Remix with SIT (closed world)</button>
-        <button type="button" data-action="wb-remix" data-source-kind="pathway" data-source-id="${escapeHtml(pw.id)}" data-target-method="scamper">🔧 Remix with SCAMPER (open)</button>
-        <button type="button" data-action="wb-break-pathway" data-pathway-id="${escapeHtml(pw.id)}">↩ Break apart into Ideas</button>
-      </div>
-    </details>`;
 
   const plugMenu = crises.length
     ? `<details class="ontology-pop-menu" data-menu="plug">
@@ -1510,7 +1315,7 @@ function renderPathwayCard(pw, crises, wires, opts) {
   const ucById = opts.ucById instanceof Map ? opts.ucById : null;
   const liveUcIds = [
     ...new Set(
-      (pw.ingredients || [])
+      ings
         .flatMap((ing) => ing.useCaseIds || [])
         .filter((uid) => !ucById || ucById.has(uid))
     ),
@@ -1521,14 +1326,14 @@ function renderPathwayCard(pw, crises, wires, opts) {
   );
   const directTechIds = [
     ...new Set(
-      (pw.ingredients || [])
+      ings
         .map((ing) => ing.techId || ing.proposedTechId)
         .filter((tid) => Boolean(tid) && !coveredTechIds.has(tid))
     ),
   ];
   const fromTechs = directTechIds.join(",");
 
-  const proposedRows = (pw.ingredients || [])
+  const proposedRows = ings
     .filter((ing) => ing.techStatus === "proposed" && ing.proposedTechId)
     .map(
       (ing) => `<div class="ontology-proposed-tech">
@@ -1538,27 +1343,8 @@ function renderPathwayCard(pw, crises, wires, opts) {
     )
     .join("");
 
-  const howSection = opts.editing
-    ? `<div class="ontology-edit-how">
-        <textarea class="ontology-textarea" data-role="pathway-how-input" data-pathway-id="${escapeHtml(pw.id)}" rows="3" maxlength="4000" ${pw.polishing ? "disabled" : ""}>${escapeHtml(pw.howText || "")}</textarea>
-        ${pw.polishing ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Weaving mechanism with AI…</div>` : ""}
-        <div class="ontology-inline-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-action="save-pathway-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>Save</button>
-          <button type="button" class="btn btn-secondary btn-sm${pw.polishing ? " is-busy" : ""}" data-action="polish-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>${pw.polishing ? `<span class="ontology-spinner" aria-hidden="true"></span> Weaving…` : "✨ Polish (AI)"}</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit-how" ${pw.polishing ? "disabled" : ""}>Cancel</button>
-        </div>
-      </div>`
-    : `<div class="ontology-how-wrap">
-        <p class="ontology-how">${escapeHtml(pw.howText || "")}</p>
-        ${pw.polishing ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Weaving ingredients with AI…</div>` : ""}
-        <div class="ontology-how-tools">
-          <button type="button" class="ontology-link-btn" data-action="edit-pathway-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>✏️ Edit how</button>
-          ${multi ? `<button type="button" class="ontology-link-btn${pw.polishing ? " is-busy" : ""}" data-action="polish-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>${pw.polishing ? `<span class="ontology-spinner" aria-hidden="true"></span> Weaving with AI…` : "✨ Weave with AI"}</button>` : ""}
-        </div>
-      </div>`;
-
   const scoringBanner = pw.scoring
-    ? `<div class="ontology-busy-banner" role="status" aria-live="polite"><span class="ontology-spinner" aria-hidden="true"></span> Scoring pathway against plugged crises…</div>`
+    ? `<div class="ontology-busy-banner" role="status" aria-live="polite"><span class="ontology-spinner" aria-hidden="true"></span> Scoring…</div>`
     : "";
 
   const highlight = opts.highlight || null;
@@ -1570,16 +1356,10 @@ function renderPathwayCard(pw, crises, wires, opts) {
     highlight && wires.some((w) => w.pathwayId === pw.id && highlight.wireIds.has(w.id))
   );
 
-  const collapsed = Boolean(opts.collapsed);
-  const collapseBtn = collapseChevronBtn(
-    `pathway:${pw.id}`,
-    collapsed,
-    pw.title || "Pathway"
-  );
   const pwCardClasses = [
     "ontology-card",
     "ontology-pathway",
-    collapsed ? "is-collapsed" : "",
+    "is-birdseye",
     opts.focused ? "is-focused" : "",
     pw.scoring ? "is-scoring" : "",
     pw.polishing ? "is-polishing" : "",
@@ -1588,41 +1368,21 @@ function renderPathwayCard(pw, crises, wires, opts) {
     .filter(Boolean)
     .join(" ");
 
-  if (collapsed) {
-    const plugSummary = crises.length
-      ? `<span class="ontology-collapsed-pill${connectedCrisisIds.size ? " is-lit" : ""}" title="${connectedCrisisIds.size} of ${crises.length} crises plugged">🔌 ${connectedCrisisIds.size}/${crises.length}</span>`
-      : "";
-    return `<article class="${pwCardClasses}" data-pathway-id="${escapeHtml(pw.id)}" data-drop="pathway" draggable="true">
-      <span class="ontology-port is-in${fromUcs || fromTechs ? " is-lit" : ""}${inPortLit ? " is-chain-lit" : ""}" data-port-pw-in="${escapeHtml(pw.id)}" data-from-ucs="${escapeHtml(fromUcs)}" data-from-techs="${escapeHtml(fromTechs)}" aria-hidden="true"></span>
-      <header class="ontology-card-head is-collapsed-bar">
-        ${collapseBtn}
-        <h3 title="${escapeHtml(pw.title)}">${escapeHtml(pw.title)}</h3>
-        ${plugSummary}
-        ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
-        <button type="button" class="ontology-icon-btn is-remove" data-action="remove-pathway" data-pathway-id="${escapeHtml(pw.id)}" aria-label="Remove ${escapeHtml(pw.title)}" title="Remove pathway">×</button>
-      </header>
-      <span class="ontology-port is-out${connectedCrisisIds.size ? " is-lit" : ""}${outPortLit ? " is-chain-lit" : ""}" data-port-pw-out="${escapeHtml(pw.id)}" title="Drag onto a Crisis in Lane 4 to plug in" aria-hidden="true"></span>
-    </article>`;
-  }
-
   return `<article class="${pwCardClasses}" data-pathway-id="${escapeHtml(pw.id)}" data-drop="pathway" draggable="true">
     <span class="ontology-port is-in${fromUcs || fromTechs ? " is-lit" : ""}${inPortLit ? " is-chain-lit" : ""}" data-port-pw-in="${escapeHtml(pw.id)}" data-from-ucs="${escapeHtml(fromUcs)}" data-from-techs="${escapeHtml(fromTechs)}" aria-hidden="true"></span>
     <header class="ontology-card-head">
-      ${collapseBtn}
-      <h3>${escapeHtml(pw.title)}</h3>
+      <button type="button" class="ontology-pw-title-btn" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(pw.id)}" title="Open Deliver &amp; Scoring details">
+        <h3>${escapeHtml(pw.title)}</h3>
+      </button>
       ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
       <button type="button" class="ontology-icon-btn is-remove" data-action="remove-pathway" data-pathway-id="${escapeHtml(pw.id)}" aria-label="Remove ${escapeHtml(pw.title)}" title="Remove pathway">×</button>
     </header>
     ${artBanner}
-    ${timingBar}
     ${scoringBanner}
     ${proposedRows}
-    <div class="ontology-chips">${chips}</div>
-    <div class="ontology-badges">${conv}${bridge}${rd}${args}</div>
-    ${howSection}
+    <div class="ontology-badges">${ingPill}${convBadge}${bridge}${rd}</div>
     <footer class="ontology-pathway-foot">
-      ${fuseMenu}
-      ${remixMenu}
+      <button type="button" class="ontology-pill-btn is-inspect" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(pw.id)}">Inspect &amp; Score →</button>
       ${plugMenu}
     </footer>
     <span class="ontology-port is-out${connectedCrisisIds.size ? " is-lit" : ""}${outPortLit ? " is-chain-lit" : ""}" data-port-pw-out="${escapeHtml(pw.id)}" title="Drag onto a Crisis in Lane 4 to plug in" aria-hidden="true"></span>
@@ -1639,14 +1399,13 @@ function renderCrisisCard(
   crisis,
   wires,
   highlight = null,
-  collapsed = false,
   isProblemFirst = false
 ) {
   const inbound = wires.filter((w) => w.crisisId === crisis.id);
   const roleText = roleLabel(crisis.role);
   const meterPips =
     crisis.level != null
-      ? `<span class="ontology-meter-tag" title="Crisis pressure 0–5 (collapse at 5)">Meter ${crisis.level}/5${crisis.goal != null ? ` · target ≤${crisis.goal}` : ""}</span>`
+      ? `<span class="ontology-meter-tag" title="Crisis pressure 0–5 (collapse at 5)">${crisis.level}/5${crisis.goal != null ? ` · goal ≤${crisis.goal}` : ""}</span>`
       : "";
   const crisisChainCls = chainCardClass(highlight, "crisis", crisis.id, highlight?.crisisIds);
   const crisisInChain = Boolean(highlight && highlight.crisisIds.has(crisis.id));
@@ -1673,7 +1432,7 @@ function renderCrisisCard(
           const meta = challengerMeta(ch.angle);
           return `<button type="button" class="ontology-roadblock-pill is-${escapeHtml(ch.lamp || "red")}" data-action="open-roadblock" data-challenger-id="${escapeHtml(ch.id)}">
             <img src="${escapeHtml(meta.visual)}" alt="" />
-            <span>🛑 ${escapeHtml(meta.label)}: ${ch.lamp === "red" ? "Blocking wire — tap to answer" : "Cleared"}</span>
+            <span>🛑 ${escapeHtml(meta.label)}: ${ch.lamp === "red" ? "Blocking — tap to answer" : "Cleared"}</span>
             ${lampDot(ch.lamp, ch.answerPending || ch.posePending)}
           </button>`;
         })
@@ -1700,14 +1459,15 @@ function renderCrisisCard(
               ? " is-chain-dim"
               : "";
 
-      return `<div class="ontology-wire-read${blocked ? " is-blocked" : ""}${w.pending ? " is-scoring" : ""}${wireCls}" data-wire-id="${escapeHtml(w.id)}" data-wire-state="${escapeHtml(w.state || "solid")}">
+      return `<div class="ontology-wire-read is-compact${blocked ? " is-blocked" : ""}${w.pending ? " is-scoring" : ""}${wireCls}" data-wire-id="${escapeHtml(w.id)}" data-wire-state="${escapeHtml(w.state || "solid")}" title="${escapeHtml(w.reason || early || "Connected")}">
         <div class="ontology-wire-read-top">
           ${lampDot(w.lamp, w.pending)}
-          <strong>${escapeHtml(w.pathwayTitle || "Pathway")}</strong>
-          ${w.pending ? `<span class="ontology-delta-chip is-pending"><span class="ontology-spinner" aria-hidden="true"></span> Scoring…</span>` : delta ? `<span class="ontology-delta-chip ${deltaCls}">${escapeHtml(delta)}</span>` : ""}
+          <button type="button" class="ontology-wire-pw-link" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(w.pathwayId)}" title="Open Deliver &amp; Scoring breakdown">
+            <strong>${escapeHtml(w.pathwayTitle || "Pathway")}</strong>
+          </button>
+          ${w.pending ? `<span class="ontology-delta-chip is-pending"><span class="ontology-spinner" aria-hidden="true"></span> Scoring…</span>` : early ? `<span class="ontology-delta-chip is-bad">⏳ ~${escapeHtml(w.year || "")}</span>` : delta ? `<span class="ontology-delta-chip ${deltaCls}">${escapeHtml(delta)}</span>` : ""}
           <button type="button" class="ontology-icon-btn is-remove" data-action="unplug" data-wire-id="${escapeHtml(w.id)}" title="Unplug wire" aria-label="Unplug ${escapeHtml(w.pathwayTitle)}">×</button>
         </div>
-        <p class="ontology-wire-reason">${escapeHtml(w.pending ? "Evaluating how this pathway affects this crisis…" : w.reason || early || "Connected.")}</p>
         ${summoningPill}
         ${roadblocks}
       </div>`;
@@ -1715,42 +1475,10 @@ function renderCrisisCard(
     .join("");
 
   const anyScoring = inbound.some((w) => w.pending);
-  const blockedCount = inbound.reduce(
-    (sum, w) => sum + (w.challengers || []).filter((ch) => ch.lamp === "red").length,
-    0
-  );
-  const collapseBtn = collapseChevronBtn(
-    `crisis:${crisis.id}`,
-    collapsed,
-    crisis.name || crisis.role || "Crisis"
-  );
 
-  if (collapsed) {
-    const compactMeter =
-      crisis.level != null
-        ? `<span class="ontology-meter-tag" title="Crisis pressure ${crisis.level}/5${crisis.goal != null ? ` · target ≤${crisis.goal}` : ""}">${crisis.level}/5</span>`
-        : "";
-    const statusPill = blockedCount
-      ? `<span class="ontology-collapsed-pill is-warn" title="${blockedCount} open roadblock${blockedCount === 1 ? "" : "s"}">🛑 ${blockedCount}</span>`
-      : inbound.length
-        ? `<span class="ontology-collapsed-pill is-lit" title="${inbound.length} wired pathway${inbound.length === 1 ? "" : "s"}">${inbound.length} wired</span>`
-        : "";
-    return `<article class="ontology-card ontology-crisis is-collapsed is-${escapeHtml(crisis.lamp || "red")}${anyScoring ? " is-scoring" : ""}${crisisChainCls}" data-crisis-id="${escapeHtml(crisis.id)}" data-crisis-slot="${escapeHtml(crisis.id)}" data-drop="crisis">
-      <span class="ontology-port is-in${inbound.length ? " is-lit" : ""}${inPortLit ? " is-chain-lit" : ""}" data-port-crisis-in="${escapeHtml(crisis.id)}" aria-hidden="true"></span>
-      <header class="ontology-card-head is-collapsed-bar">
-        ${collapseBtn}
-        <h3 title="${escapeHtml(crisis.name || crisis.role)}">${escapeHtml(crisis.name || crisis.role)}</h3>
-        ${compactMeter}
-        ${statusPill}
-        ${lampDot(crisis.lamp, anyScoring)}
-      </header>
-    </article>`;
-  }
-
-  return `<article class="ontology-card ontology-crisis is-${escapeHtml(crisis.lamp || "red")}${anyScoring ? " is-scoring" : ""}${crisisChainCls}" data-crisis-id="${escapeHtml(crisis.id)}" data-crisis-slot="${escapeHtml(crisis.id)}" data-drop="crisis">
+  return `<article class="ontology-card ontology-crisis is-birdseye is-${escapeHtml(crisis.lamp || "red")}${anyScoring ? " is-scoring" : ""}${crisisChainCls}" data-crisis-id="${escapeHtml(crisis.id)}" data-crisis-slot="${escapeHtml(crisis.id)}" data-drop="crisis">
     <span class="ontology-port is-in${inbound.length ? " is-lit" : ""}${inPortLit ? " is-chain-lit" : ""}" data-port-crisis-in="${escapeHtml(crisis.id)}" aria-hidden="true"></span>
     <header class="ontology-card-head">
-      ${collapseBtn}
       <div class="ontology-crisis-title">
         ${roleText ? `<span class="ontology-crisis-role">${escapeHtml(roleText)}</span>` : ""}
         <h3>${escapeHtml(crisis.name || crisis.role)}</h3>
@@ -1773,8 +1501,8 @@ function renderCrisisCard(
         ? `<div class="ontology-inbound-list">${wireReads}</div>`
         : `<p class="ontology-unplugged-hint">${
             isProblemFirst
-              ? "Frame in Workbench → or plug a Pathway from Lane 2 to address this crisis."
-              : "Drag a Pathway here (or use 🔌 Plug) to address this crisis."
+              ? "Frame in Workbench → or plug a Pathway to address."
+              : "Drag a Pathway here (or use 🔌 Plug) to address."
           }</p>`
     }
   </article>`;
@@ -1835,74 +1563,291 @@ function renderFallbackWires(
     .join("");
 }
 
-function renderPicker(catalog, activeDomain, opts = {}) {
+export function milestonesForCapability(track, capabilityId = track?.activeTrend?.id) {
+  const milestones = track?.milestones || [];
+  return capabilityId
+    ? milestones.filter((m) => !m.capabilityId || m.capabilityId === capabilityId)
+    : milestones;
+}
+
+function renderTechModal(techModal, catalog, year, opts = {}) {
   const isProblemFirst = Boolean(opts.isProblemFirst);
   const showHints = !isProblemFirst || Boolean(opts.showTechHints);
-  const recommended = showHints ? catalog.filter((t) => t.recommended) : [];
-  const domains = [
-    { id: "all", label: "All (29)" },
-    ...Object.entries(DOMAINS).map(([id, d]) => ({ id, label: d.label })),
-  ];
-  const filtered = catalog.filter(
-    (t) => activeDomain === "all" || t.domain === activeDomain
-  );
-
-  const renderItem = (tech) => {
-    const showRec = showHints && tech.recommended;
-    return `<div class="ontology-picker-item${tech.onBoard ? " is-on-board" : ""}">
-    <button type="button" class="tech-card${showRec ? " recommended" : ""}" data-action="pick-tech" data-tech-id="${escapeHtml(tech.id)}" data-id="${escapeHtml(tech.id)}">
-      <span class="ontology-picker-top">
-        <strong>${escapeHtml(tech.icon ? `${tech.icon} ` : "")}${escapeHtml(tech.name)}</strong>
-        ${worldBadge(tech.world)}
-        ${tech.costLabel ? `<span class="ontology-cost-pill">${escapeHtml(tech.costLabel)}</span>` : ""}
-      </span>
-      <span class="ontology-picker-why">${escapeHtml(showHints ? tech.why || "" : tech.genericSummary || tech.why || "")}</span>
-    </button>
-  </div>`;
-  };
-
+  const viewMode = techModal?.view === "detail" && techModal?.track ? "detail" : "catalog";
   const hintToggleBtn = isProblemFirst
     ? `<button type="button" class="ontology-mini-btn${opts.showTechHints ? " is-accent" : ""}" data-action="toggle-tech-hints">${opts.showTechHints ? "🙈 Hide tech hints" : "💡 Show tech hints"}</button>`
     : "";
 
-  return `<div class="ontology-modal-scrim" data-action="close-picker">
-    <div id="ontology-tech-picker" class="ontology-picker-modal" role="dialog" aria-modal="true" aria-label="Add an emerging technology">
-      <header class="ontology-modal-head">
-        <div>
-          <h3>Choose an emerging technology</h3>
-          <p class="ontology-meta">${
-            isProblemFirst
-              ? "Explore any tech freely in Lane 4 to inspect its capabilities &amp; curve. Frontier techs use more town Budget or Goodwill when committed to a Pathway."
-              : "Explore any tech freely in Lane 1. Frontier techs use more town Budget or Goodwill when placed in a Pathway."
-          }</p>
+  if (viewMode === "detail") {
+    const track = techModal.track;
+    const tab = techModal.tab === "learn" ? "learn" : "capabilities";
+    const allTrends = Array.isArray(track.trends) ? track.trends : [];
+    const capabilities = allTrends.length
+      ? allTrends.map((t) => ({
+          id: t.id,
+          title: t.name || t.capability || t.id,
+          summary: t.capability || t.summary || "",
+          prose: t.summary || "",
+          rate: t.trendSummary || "",
+          hasCurve: t.hasCurve !== false && Boolean(t.compounding),
+          unit: t.unit || "",
+          sources: Array.isArray(t.sources) ? t.sources.filter((s) => s?.label) : [],
+        }))
+      : [
+          {
+            id: "baseline",
+            title: `${track.name || track.techId} capability`,
+            summary: track.capability || "",
+            prose: "",
+            rate: track.trendSummary || "",
+            hasCurve: false,
+            unit: "",
+            sources: [],
+          },
+        ];
+
+    const activeCapId = track.activeTrend?.id || capabilities[0]?.id;
+    const activeCap = capabilities.find((c) => c.id === activeCapId) || capabilities[0];
+    const allMilestones = Array.isArray(track.milestones) ? track.milestones : [];
+    const milestones = milestonesForCapability(track, allTrends.length ? activeCap.id : null);
+    const inPlay = milestones.filter((m) => Number(m.year) <= year);
+    const ahead = milestones.filter((m) => Number(m.year) > year);
+
+    const renderCapCard = (cap) => {
+      const isSelected = cap.id === activeCap.id;
+      const capMsCount = allTrends.length
+        ? allMilestones.filter((m) => m.capabilityId === cap.id && m.dealt).length
+        : allMilestones.filter((m) => m.dealt).length;
+      return `<button type="button" class="ff-cap-card${isSelected ? " is-active" : ""}" data-action="select-capability" data-tech-id="${escapeHtml(track.techId)}" data-capability-id="${escapeHtml(cap.id)}" aria-pressed="${isSelected ? "true" : "false"}">
+        <div class="ff-cap-card-top">
+          <strong>${escapeHtml(cap.title)}</strong>
+          <span class="ff-cap-badge">${cap.hasCurve ? "📈 Curve" : "📍 Milestones"}</span>
         </div>
-        <div class="ontology-modal-head-actions">
-          ${hintToggleBtn}
-          <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-picker">Close</button>
+        ${cap.summary ? `<p class="ff-cap-card-desc">${escapeHtml(cap.summary)}</p>` : ""}
+        ${cap.rate ? `<span class="ff-cap-card-rate">📉 ${escapeHtml(cap.rate)}</span>` : ""}
+        ${capMsCount > 0 ? `<span class="ff-cap-picked">${capMsCount} picked</span>` : ""}
+      </button>`;
+    };
+
+    const renderMilestoneDetailRow = (m) => {
+      const isForecast = m.status !== "reached";
+      const early = Number(m.year) > year;
+      const icon = m.origin === "collector" ? "🃏" : isForecast ? "◌" : "●";
+      const yearText = isForecast ? `~${m.year}` : String(m.year);
+      const statusText =
+        m.origin === "collector"
+          ? "🃏 Collected"
+          : isForecast
+            ? early
+              ? "◌ Forecast"
+              : "◌ Forecast · In play"
+            : m.isHistoryAnchor
+              ? "● History"
+              : "● Reached";
+      const ucTitles = (m.useCases || []).map((u) => u.title).filter(Boolean);
+      const neededPill = m.needed
+        ? `<span class="ontology-ms-needed">🎯 Needed</span>`
+        : "";
+      const pickLabel = m.missingUseCases
+        ? "↩ Restore missing Use Cases"
+        : m.linkedUseCases
+          ? "✓ On board · Used by a Pathway"
+          : m.dealt
+            ? "✓ On board"
+            : "+ Pick milestone";
+      return `<button type="button" class="ff-ms-card${m.dealt ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(m.dealt)}"`}${m.linkedUseCases && !m.missingUseCases ? ' aria-disabled="true"' : ""}>
+        <div class="ff-ms-card-top">
+          <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>
+          <span class="ontology-ms-badge">${escapeHtml(statusText)}</span>
+          ${neededPill}
+          <span class="ff-ms-toggle-pill${m.dealt ? " is-on" : ""}">${pickLabel}</span>
         </div>
-      </header>
-      ${
-        recommended.length
-          ? `<section class="ontology-picker-group">
-              <h4>Suggested for this place</h4>
-              <div class="ontology-picker-grid">${recommended.map(renderItem).join("")}</div>
-            </section>`
-          : ""
-      }
-      <section class="ontology-picker-group">
-        <div class="ontology-domain-tabs">
-          <h4>All emerging technologies</h4>
-          <div class="ontology-domain-pills">
-            ${domains
-              .map(
-                (d) =>
-                  `<button type="button" class="ontology-filter-pill${activeDomain === d.id ? " is-on" : ""}" data-action="filter-picker-domain" data-domain="${escapeHtml(d.id)}">${escapeHtml(d.label)}</button>`
-              )
-              .join("")}
+        <strong class="ff-ms-card-title">${escapeHtml(m.label)}</strong>
+        ${m.detail ? `<p class="ff-ms-card-detail">${escapeHtml(m.detail)}</p>` : ""}
+        ${m.attribution ? `<span class="ontology-ms-attr">Source: ${escapeHtml(m.attribution)}</span>` : ""}
+        ${
+          ucTitles.length
+            ? `<div class="ff-ms-uc-preview">Unlocks: ${ucTitles.map((t) => `<span>${escapeHtml(t)}</span>`).join(" · ")}</div>`
+            : ""
+        }
+        ${early ? `<em class="ontology-ms-early">⏳ Forecast ahead of ${year} — adds a dashed Too Early wire until ${m.year}</em>` : ""}
+      </button>`;
+    };
+
+    const techObj = TECHS.find((t) => t.id === track.techId) || null;
+    const domainLabel = techObj?.domain ? DOMAINS[techObj.domain]?.label || techObj.domain : "";
+    const learnHtml = techObj
+      ? `<div class="ff-tech-learn-wrap">${techLearnCardHtml(techObj, { year, domainLabel })}</div>`
+      : `<p class="ontology-empty">No reference notes available for this technology.</p>`;
+
+    const chartSection = activeCap.hasCurve
+      ? `<div class="ontology-chart-panel ff-modal-chart">
+          <div class="ontology-chart-meta">
+            <strong class="ontology-chart-title">${escapeHtml(activeCap.title)}</strong>
+            ${activeCap.unit ? `<span class="ontology-chart-unit">${escapeHtml(activeCap.unit)}</span>` : ""}
+          </div>
+          <div class="ontology-chart-canvas is-modal"><canvas data-trend-tech="${escapeHtml(track.techId)}"></canvas></div>
+          <div class="ontology-chart-foot">
+            <span>● Reached · ◌ Forecast</span>
+            <span>Click any dot or milestone card to pick</span>
+          </div>
+        </div>`
+      : renderQualitativeTimeline(track, milestones, year);
+
+    const sourcesHtml = activeCap.sources.length
+      ? `<div class="ontology-chart-sources">${activeCap.sources
+          .slice(0, 4)
+          .map((s) =>
+            s.url
+              ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)}</a>`
+              : `<span>${escapeHtml(s.label)}</span>`
+          )
+          .join(" · ")}</div>`
+      : "";
+
+    const detailBody =
+      tab === "learn"
+        ? learnHtml
+        : `<div class="ff-tech-detail-layout">
+            <section class="ff-tech-caps-section" aria-label="Capabilities">
+              <div class="ff-section-head">
+                <h4>Capabilities (${capabilities.length})</h4>
+                <span class="ontology-meta">Select a capability to inspect its trajectory and milestones.</span>
+              </div>
+              ${allTrends.length && track.hasQuestOverride && track.capability ? `<p class="ff-cap-prose">${escapeHtml(track.capability)}</p>` : ""}
+              <div class="ff-cap-grid">${capabilities.map(renderCapCard).join("")}</div>
+            </section>
+            <div class="ff-tech-split">
+              <section class="ff-tech-curve-pane" aria-label="Trajectory">
+                ${activeCap.prose ? `<p class="ff-cap-prose">${escapeHtml(activeCap.prose)}</p>` : ""}
+                ${sourcesHtml}
+                ${chartSection}
+              </section>
+              <section class="ff-tech-milestones-pane" aria-label="Milestones of interest">
+                <div class="ff-section-head">
+                  <h4>Milestones of interest</h4>
+                  <span class="ontology-meta">Toggle milestones to deal their Use Cases onto Lane 2.</span>
+                </div>
+                <div class="ff-ms-list">${inPlay.map(renderMilestoneDetailRow).join("")}</div>
+                <div class="ontology-year-divider" role="separator" aria-label="Current quest year ${year}">
+                  <span>📅 QUEST YEAR: ${year}</span>
+                </div>
+                ${
+                  ahead.length
+                    ? `<div class="ff-ms-list">${ahead.map(renderMilestoneDetailRow).join("")}</div>`
+                    : `<p class="ontology-all-reached">All listed milestones are in play by ${year}.</p>`
+                }
+              </section>
+            </div>
+          </div>`;
+
+    return `<div class="ontology-modal-scrim ff-fullscreen-scrim" data-action="close-picker">
+      <div id="ontology-tech-detail" class="ff-fullscreen-modal ff-tech-modal" role="dialog" aria-modal="true" tabindex="-1" data-dialog-screen="${escapeHtml(track.techId)}:${tab}" aria-label="${escapeHtml(track.name || track.techId)} capabilities and milestones">
+        <header class="ff-fullscreen-head">
+          <div class="ff-fullscreen-head-left">
+            <button type="button" class="btn btn-ghost btn-sm" data-action="open-tech-catalog">← All emTechs</button>
+            <div class="ff-tech-modal-title">
+              ${track.icon ? `<span class="ontology-tech-icon" aria-hidden="true">${escapeHtml(track.icon)}</span>` : ""}
+              <h3>${escapeHtml(track.name || track.techId)}</h3>
+              ${worldBadge(track.world)}
+            </div>
+          </div>
+          <div class="ff-modal-tabs" role="tablist" aria-label="Technology views">
+            <button type="button" class="ff-modal-tab${tab === "capabilities" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="capabilities" role="tab" aria-selected="${tab === "capabilities"}">📈 Capabilities &amp; Milestones</button>
+            <button type="button" class="ff-modal-tab${tab === "learn" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="learn" role="tab" aria-selected="${tab === "learn"}">📖 About</button>
+          </div>
+          <div class="ff-fullscreen-head-right">
+            <button type="button" class="btn btn-primary btn-sm" data-action="close-tech-modal">Done → Back to 4-Lane View</button>
+          </div>
+        </header>
+        <div class="ff-fullscreen-body">${detailBody}</div>
+      </div>
+    </div>`;
+  }
+
+  // Catalog view: 11-family hierarchy + inline expansion
+  const recommended = showHints ? catalog.filter((t) => t.recommended) : [];
+  const families = buildFamilyCatalog(catalog);
+  const expandedFamId = techModal?.familyId || null;
+
+  const renderMemberCard = (tech) => {
+    const showRec = showHints && tech.recommended;
+    return `<div class="ontology-picker-item${tech.onBoard ? " is-on-board" : ""}">
+      <button type="button" class="tech-card${showRec ? " recommended" : ""}" data-action="pick-tech" data-tech-id="${escapeHtml(tech.id)}" data-id="${escapeHtml(tech.id)}">
+        <span class="ontology-picker-top">
+          <strong>${escapeHtml(tech.icon ? `${tech.icon} ` : "")}${escapeHtml(tech.name)}</strong>
+          ${worldBadge(tech.world)}
+          ${tech.costLabel ? `<span class="ontology-cost-pill">${escapeHtml(tech.costLabel)}</span>` : ""}
+        </span>
+        <span class="ontology-picker-why">${escapeHtml(showHints ? tech.why || "" : tech.genericSummary || tech.why || "")}</span>
+      </button>
+    </div>`;
+  };
+
+  const renderFamilyCard = (fam) => {
+    const showRec = showHints && fam.recommended;
+    const isExpanded = fam.isMulti && expandedFamId === fam.id;
+    const primary = fam.members[0];
+    if (!fam.isMulti && primary) {
+      return renderMemberCard(primary);
+    }
+    return `<div class="ontology-picker-item is-family${fam.onBoard ? " is-on-board" : ""}${isExpanded ? " is-expanded" : ""}">
+      <button type="button" class="tech-card is-family-card${showRec ? " recommended" : ""}${isExpanded ? " is-expanded" : ""}" data-action="expand-tech-family" data-family-id="${escapeHtml(fam.id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+        <span class="ontology-picker-top">
+          <strong>${escapeHtml(fam.icon ? `${fam.icon} ` : "")}${escapeHtml(fam.label)}</strong>
+          ${worldBadge(fam.world)}
+          <span class="ff-family-count-pill">${fam.members.length} techs ${isExpanded ? "▾" : "▸"}</span>
+        </span>
+        <span class="ontology-picker-why">${escapeHtml(fam.subtitle || fam.why || "")}</span>
+      </button>
+    </div>`;
+  };
+
+  const expandedFam = families.find((f) => f.isMulti && f.id === expandedFamId) || null;
+  const expandedPanel = expandedFam
+    ? `<div class="ff-family-subpanel" role="region" aria-label="${escapeHtml(expandedFam.label)} technologies">
+        <div class="ff-family-subhead">
+          <strong>${escapeHtml(expandedFam.icon)} ${escapeHtml(expandedFam.label)} — pick a specific technology:</strong>
+          <button type="button" class="ontology-link-btn" data-action="expand-tech-family" data-family-id="${escapeHtml(expandedFam.id)}">Collapse ×</button>
+        </div>
+        <div class="ontology-picker-grid">${expandedFam.members.map(renderMemberCard).join("")}</div>
+      </div>`
+    : "";
+
+  return `<div class="ontology-modal-scrim ff-fullscreen-scrim" data-action="close-picker">
+    <div id="ontology-tech-picker" class="ff-fullscreen-modal ontology-picker-modal" role="dialog" aria-modal="true" tabindex="-1" aria-label="Add an emerging technology">
+      <header class="ff-fullscreen-head">
+        <div class="ff-fullscreen-head-left">
+          <div>
+            <h3>Choose an emerging technology</h3>
+            <p class="ontology-meta">${
+              isProblemFirst
+                ? "Pick an emTech to explore its capabilities &amp; curve. Frontier techs use town Budget or Goodwill only when committed to a Pathway."
+                : "Pick an emTech to explore its capabilities, trend curve, and milestones."
+            }</p>
           </div>
         </div>
-        <div class="ontology-picker-grid">${filtered.map(renderItem).join("")}</div>
-      </section>
+        <div class="ff-fullscreen-head-right">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="tool-collection">🃏 Collector cards</button>
+          ${hintToggleBtn}
+          <button type="button" class="btn btn-primary btn-sm" data-action="close-tech-modal">Done → Back to 4-Lane View</button>
+        </div>
+      </header>
+      <div class="ff-fullscreen-body">
+        ${
+          recommended.length
+            ? `<section class="ontology-picker-group">
+                <h4>Suggested for this place</h4>
+                <div class="ontology-picker-grid">${recommended.map(renderMemberCard).join("")}</div>
+              </section>`
+            : ""
+        }
+        <section class="ontology-picker-group">
+          <h4>11 Emerging Technology Families</h4>
+          <div class="ontology-picker-grid is-families">${families.map(renderFamilyCard).join("")}</div>
+          ${expandedPanel}
+        </section>
+      </div>
     </div>
   </div>`;
 }
@@ -1910,7 +1855,7 @@ function renderPicker(catalog, activeDomain, opts = {}) {
 function renderRoadblockModal(ch, isTutorial) {
   const meta = challengerMeta(ch.angle);
   return `<div class="ontology-modal-scrim" data-action="close-roadblock-scrim">
-    <div id="ontology-roadblock" class="ontology-roadblock-modal" role="dialog" aria-modal="true" aria-labelledby="hex-tile-popup-title">
+    <div id="ontology-roadblock" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" data-dialog-screen="${escapeHtml(ch.id)}" aria-labelledby="hex-tile-popup-title">
       <div class="ontology-roadblock-banner">
         <img class="ontology-roadblock-portrait" src="${escapeHtml(meta.visual)}" alt="" />
         <div>
@@ -1939,10 +1884,10 @@ function renderRoadblockModal(ch, isTutorial) {
   </div>`;
 }
 
-function renderArgumentModal(pathways, focusedPathwayId, busy) {
-  const targetId = focusedPathwayId || pathways[0]?.id || "";
+function renderArgumentModal(pathways, pathwayId, claim, busy) {
+  const targetId = pathways.some((p) => p.id === pathwayId) ? pathwayId : pathways[0]?.id;
   return `<div class="ontology-modal-scrim" data-action="close-argument-scrim">
-    <div class="ontology-roadblock-modal" role="dialog" aria-modal="true" aria-label="File a fact-checked argument">
+    <div id="ontology-argument" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" aria-label="File a fact-checked argument">
       <header class="ontology-modal-head">
         <h3>⚖️ File a fact-checked argument</h3>
         <button type="button" class="btn btn-ghost btn-sm" data-action="close-argument">Close</button>
@@ -1957,7 +1902,7 @@ function renderArgumentModal(pathways, focusedPathwayId, busy) {
         </label>
         <label class="ontology-how-label">
           <span>Demonstrated real-world fact</span>
-          <textarea name="claim" class="ontology-textarea" rows="3" maxlength="400" placeholder="e.g. Quantized 14B open-weight models already run at >15 tokens/sec on 16GB consumer laptops offline."></textarea>
+          <textarea name="claim" class="ontology-textarea" rows="3" maxlength="400" placeholder="e.g. Quantized 14B open-weight models already run at >15 tokens/sec on 16GB consumer laptops offline.">${escapeHtml(claim || "")}</textarea>
         </label>
         <div class="ontology-inline-actions">
           <button type="submit" class="btn btn-primary btn-sm" ${busy ? "disabled" : ""}>${busy ? "Fact-checking…" : "Fact-check & attach"}</button>
@@ -1968,290 +1913,7 @@ function renderArgumentModal(pathways, focusedPathwayId, busy) {
   </div>`;
 }
 
-/* ── Expanded Lane 3: Docked Circuit Frame & Double-Diamond Innovation Workbench ── */
-
-function renderWorkbenchLeftRail(tracks, useCases, year, selected, wb, opts = {}) {
-  const isProblemFirst = Boolean(opts.isProblemFirst);
-  const techChips = tracks.length
-    ? tracks
-        .map((t) => {
-          const expanded = wb.railExpandedTechId === t.techId;
-          const msRows = expanded
-            ? `<div class="wb-rail-milestones">
-                ${(t.milestones || [])
-                  .slice(0, 4)
-                  .map((m) => {
-                    const isForecast = m.status !== "reached";
-                    const yr = isForecast ? `~${m.year}` : String(m.year);
-                    return `<button type="button" class="wb-rail-ms${m.dealt ? " is-dealt" : ""}${Number(m.year) > year ? " is-early" : ""}" data-action="deal-milestone" data-tech-id="${escapeHtml(t.techId)}" data-milestone-id="${escapeHtml(m.id)}" title="${escapeHtml(m.label)}">
-                      <span>${isForecast ? "◌" : "●"} ${escapeHtml(yr)}</span>
-                      <span class="wb-rail-ms-label">${escapeHtml(m.label)}</span>
-                    </button>`;
-                  })
-                  .join("")}
-              </div>`
-            : "";
-          return `<div class="wb-rail-tech-item${expanded ? " is-open" : ""}">
-            <button type="button" class="wb-rail-tech-chip" data-action="wb-rail-toggle-tech" data-tech-id="${escapeHtml(t.techId)}" title="Click to quick-deal milestones for ${escapeHtml(t.name)}">
-              <span class="wb-rail-tech-name">${t.icon ? `${escapeHtml(t.icon)} ` : ""}${escapeHtml(t.name)}</span>
-              ${worldDot(t.world)}
-            </button>
-            ${msRows}
-          </div>`;
-        })
-        .join("")
-    : `<p class="wb-rail-empty">No techs on board yet.</p>`;
-
-  const usePills = useCases.length
-    ? useCases
-        .map((uc) => {
-          const isSel = selected.has(uc.id);
-          const early = Number(uc.milestoneYear) > year;
-          return `<button type="button" class="wb-rail-uc${isSel ? " is-selected" : ""}${early ? " is-early" : ""}" data-action="toggle-use" data-id="${escapeHtml(uc.id)}" data-usecase-id="${escapeHtml(uc.id)}" draggable="true" title="${escapeHtml(uc.blurb || uc.title)} — click to toggle into Seed, or drag into Workbench">
-            <span class="wb-rail-uc-top">
-              ${worldDot(uc.world)}
-              <span class="wb-rail-uc-tech">${escapeHtml(uc.techName || uc.techId || "")}</span>
-              ${early ? `<span class="wb-rail-early">~${uc.milestoneYear}</span>` : ""}
-              ${isSel ? `<span class="wb-rail-check">✓</span>` : ""}
-            </span>
-            <strong class="wb-rail-uc-title">${escapeHtml(uc.title)}</strong>
-          </button>`;
-        })
-        .join("")
-    : `<p class="wb-rail-empty">Tap a Tech above to unlock milestones &amp; Use Cases.</p>`;
-
-  return `<aside class="ontology-lane wb-dock-rail ${isProblemFirst ? "wb-dock-right" : "wb-dock-left"}" aria-label="${isProblemFirst ? "Docked Use Cases and Tech" : "Docked Tech and Use Cases"}">
-    <header class="ontology-lane-head">
-      <div class="ontology-lane-title-row">
-        <h2><span class="ontology-lane-num">${isProblemFirst ? "3–4" : "1–2"}</span> ${isProblemFirst ? "Capabilities" : "Inputs"}</h2>
-        <button type="button" class="ontology-mini-btn is-accent" data-action="toggle-picker" title="Add another emerging tech">+ Tech</button>
-      </div>
-    </header>
-    <div class="wb-rail-section">
-      <span class="wb-rail-kicker">Active Techs (${tracks.length})</span>
-      <div class="wb-rail-tech-list">${techChips}</div>
-    </div>
-    <div class="wb-rail-section is-grow">
-      <span class="wb-rail-kicker">Use Cases (${useCases.length})</span>
-      <div class="wb-rail-uc-list">${usePills}</div>
-    </div>
-  </aside>`;
-}
-
-function renderWorkbenchRightRail(crises, wires, rules, opts = {}) {
-  const isProblemFirst = Boolean(opts.isProblemFirst);
-  const ruleCount = (rules || []).length;
-  const cards = crises.length
-    ? crises
-        .map((c) => {
-          const inbound = wires.filter((w) => w.crisisId === c.id);
-          const roadblocks = inbound.flatMap((w) => w.challengers || []);
-          const rbButtons = roadblocks
-            .map((ch) => {
-              const meta = challengerMeta(ch.angle);
-              return `<button type="button" class="wb-rail-rb is-${escapeHtml(ch.lamp || "red")}" data-action="wb-remix-roadblock" data-challenger-id="${escapeHtml(ch.id)}" title="Click to remix blocked Pathway in SCAMPER">
-                <img src="${escapeHtml(meta.visual)}" alt="" />
-                <span>🛑 ${escapeHtml(meta.label)}</span>
-              </button>`;
-            })
-            .join("");
-          return `<article class="wb-rail-crisis is-${escapeHtml(c.lamp || "red")}" data-crisis-id="${escapeHtml(c.id)}" data-drop="crisis">
-            <div class="wb-rail-crisis-top">
-              <span class="wb-rail-crisis-role">${escapeHtml(roleLabel(c.role))}</span>
-              ${lampDot(c.lamp, inbound.some((w) => w.pending))}
-            </div>
-            <strong class="wb-rail-crisis-name">${escapeHtml(c.name || c.role)}</strong>
-            <div class="wb-rail-crisis-meta">
-              ${c.level != null ? `<span>Meter ${c.level}/5${c.goal != null ? ` (≤${c.goal})` : ""}</span>` : ""}
-              <span>${inbound.length} wired</span>
-            </div>
-            ${rbButtons ? `<div class="wb-rail-rbs">${rbButtons}</div>` : ""}
-          </article>`;
-        })
-        .join("")
-    : `<p class="wb-rail-empty">Crises appear here.</p>`;
-
-  return `<aside class="ontology-lane wb-dock-rail ${isProblemFirst ? "wb-dock-left" : "wb-dock-right"}" data-lane="problem" data-drop="crisis" aria-label="Docked Problem targets">
-    <header class="ontology-lane-head">
-      <div class="ontology-lane-title-row">
-        <h2><span class="ontology-lane-num">${isProblemFirst ? "1" : "4"}</span> Problem</h2>
-        <button type="button" class="ontology-mini-btn" data-action="tool-lobby" title="Lobby a local rule">🏛️ ${ruleCount || "+"}</button>
-      </div>
-    </header>
-    <p class="wb-rail-hint">${
-      isProblemFirst
-        ? "Frame tensions in Diamond 1, or drop any Pathway onto a Crisis here to plug in."
-        : "Drop any Pathway below onto a Crisis to plug in."
-    }</p>
-    <div class="wb-rail-crisis-list">${cards}</div>
-  </aside>`;
-}
-
-function renderWorkbenchConvergencePanel(wb) {
-  if (wb?.boardFlow !== "problem-first") return "";
-  const conv = wb?.convergence;
-  if (!conv || !Array.isArray(conv.zones)) return "";
-  const pair = conv.pairAnalysis || {};
-  const isProblemFirst = wb?.boardFlow === "problem-first";
-  const collapsed = Boolean(wb?.convCollapsed);
-  const slotA = pair.techA
-    ? `<span class="wb-pair-pill is-a">${escapeHtml(pair.techA.icon ? `${pair.techA.icon} ` : "")}${escapeHtml(pair.techA.name)} ${worldDot(pair.techA.polarity)}</span>`
-    : `<span class="wb-pair-pill is-empty">Optional Tech A</span>`;
-  const slotB = pair.techB
-    ? `<span class="wb-pair-pill is-b">${escapeHtml(pair.techB.icon ? `${pair.techB.icon} ` : "")}${escapeHtml(pair.techB.name)} ${worldDot(pair.techB.polarity)}</span>`
-    : `<span class="wb-pair-pill is-empty">Optional Tech B</span>`;
-
-  const hintBtn = isProblemFirst
-    ? `<button type="button" class="ontology-link-btn${wb?.showTechHints ? " is-on" : ""}" data-action="toggle-tech-hints" title="Toggle Quest-authored suggested tech highlights">${wb?.showTechHints ? "🙈 Hide hints" : "💡 Show tech hints"}</button>`
-    : "";
-
-  const zonesHtml = collapsed
-    ? ""
-    : `<div class="wb-conv-legend">
-        <span class="wb-legend-item"><i class="is-in-play"></i> On board</span>
-        <span class="wb-legend-item"><i class="is-synergy"></i> ⚡ Synergy partner</span>
-        <span class="wb-legend-item">Tap 1–2 chips to think across domains, or leave clear to ideate tech-free</span>
-      </div>
-      <div class="wb-conv-map">
-        ${conv.zones
-          .map(
-            (z) => `<div class="wb-conv-zone is-${escapeHtml(z.id)}${z.highlightBridge ? " is-bridge-needed" : ""}">
-              <div class="wb-conv-zone-head">
-                ${worldBadge(z.id)}
-                <span class="wb-conv-zone-sub">${z.highlightBridge ? "⚠️ Bridge gap" : escapeHtml(z.subtitle)}</span>
-              </div>
-              <div class="wb-conv-groups">
-                ${z.groups
-                  .map(
-                    (g) => `<div class="wb-conv-group">
-                      <span class="wb-conv-dom" style="--dom-color:${escapeHtml(g.color)}">${escapeHtml(g.domainLabel)}</span>
-                      <div class="wb-conv-chips">
-                        ${g.techs
-                          .map((t) => {
-                            const cls = [
-                              "wb-conv-chip",
-                              t.inPlay ? "is-in-play" : "",
-                              t.synergy ? "is-synergy" : "",
-                              t.recommended ? "is-rec" : "",
-                              t.selectedSlot === "A" ? "is-slot-a" : "",
-                              t.selectedSlot === "B" ? "is-slot-b" : "",
-                            ]
-                              .filter(Boolean)
-                              .join(" ");
-                            const slotTag = t.selectedSlot
-                              ? `<span class="wb-conv-slot">${t.selectedSlot}</span>`
-                              : "";
-                            return `<button type="button" class="${cls}" data-action="wb-conv-pick" data-tech-id="${escapeHtml(t.id)}" title="${escapeHtml(t.name)}${t.inPlay ? " (on board)" : ""}${t.synergy ? " — ⚡ Synergy pair!" : ""} — ${escapeHtml(t.summary)}">
-                              ${slotTag}<span>${escapeHtml(t.icon ? `${t.icon} ` : "")}${escapeHtml(t.name)}</span>
-                            </button>`;
-                          })
-                          .join("")}
-                      </div>
-                    </div>`
-                  )
-                  .join("")}
-              </div>
-            </div>`
-          )
-          .join("")}
-      </div>
-      <div class="wb-pair-bar${pair.ready ? " is-ready" : ""}">
-        <div class="wb-pair-slots">
-          ${slotA}
-          <span class="wb-pair-x" aria-hidden="true">×</span>
-          ${slotB}
-          ${pair.techA ? `<button type="button" class="ontology-link-btn" data-action="wb-conv-clear">Clear</button>` : ""}
-        </div>
-        ${pair.badge ? `<span class="wb-pair-badge${pair.knownSynergy ? " is-synergy" : pair.needsBridge ? " is-warn" : ""}">${escapeHtml(pair.badge)}</span>` : ""}
-      </div>`;
-
-  return `<section class="wb-conv-panel${collapsed ? " is-collapsed" : ""}" aria-label="emTech Convergence Canvas">
-    <header class="wb-conv-panel-head">
-      <button type="button" class="wb-conv-panel-toggle" data-action="wb-conv-toggle" aria-expanded="${!collapsed}">
-        <span aria-hidden="true">${collapsed ? "▸" : "▾"}</span>
-        <strong>🔀 Convergence Canvas</strong>
-        <span class="wb-conv-panel-sub">Bits ↔ Bridge ↔ Atoms</span>
-      </button>
-      <div class="wb-conv-panel-actions">
-        ${pair.techA && collapsed ? `<span class="wb-conv-compact-sel">${escapeHtml(pair.techA.name)}${pair.techB ? ` × ${escapeHtml(pair.techB.name)}` : ""}</span>` : ""}
-        ${hintBtn}
-      </div>
-    </header>
-    ${zonesHtml}
-  </section>`;
-}
-
-function renderWorkbenchMethodControls(wb, useCases, selected) {
-  if (wb.method === "sit") {
-    const seedSelect = renderSeedSelector(wb);
-    const quads = wb.sitLenses
-      .map(
-        (lens) => `<button type="button" class="wb-sit-card${wb.sitLens === lens.id ? " is-on" : ""}" data-action="wb-sit-select" data-lens="${escapeHtml(lens.id)}">
-          <div class="wb-sit-top">
-            <span class="wb-sit-sym" aria-hidden="true">${escapeHtml(lens.symbol)}</span>
-            <strong>${escapeHtml(lens.label)}</strong>
-          </div>
-          <span class="wb-sit-short">${escapeHtml(lens.short)}</span>
-        </button>`
-      )
-      .join("");
-    return `<div class="wb-method-panel is-sit">
-      ${seedSelect}
-      <div class="wb-sit-grid" role="radiogroup" aria-label="SIT closed-world lenses">${quads}</div>
-    </div>`;
-  }
-
-  if (wb.method === "scamper") {
-    const seedSelect = renderSeedSelector(wb);
-    const chosenSet = new Set(wb.scamperLetters || []);
-    const recommendedSet = new Set(wb.challengerGuide?.scamper || []);
-    const rbBanner =
-      wb.remixSeed?.challengerAngle
-        ? (() => {
-            const meta = challengerMeta(wb.remixSeed.challengerAngle);
-            return `<div class="wb-challenger-banner">
-              <img src="${escapeHtml(meta.visual)}" alt="" draggable="false" />
-              <div>
-                <strong>🛑 Unblocking ${escapeHtml(meta.label)}</strong>
-                <p>${escapeHtml(wb.remixSeed.challengerQuestion || wb.challengerGuide?.note || "")}</p>
-              </div>
-            </div>`;
-          })()
-        : "";
-    const pills = wb.scamperLenses
-      .map((l) => {
-        const on = chosenSet.has(l.id);
-        const rec = recommendedSet.has(l.id);
-        return `<button type="button" class="wb-scamper-pill${on ? " is-on" : ""}${rec ? " is-rec" : ""}" data-action="wb-scamper-toggle" data-letter="${escapeHtml(l.id)}" title="${escapeHtml(l.label)}: ${escapeHtml(l.hint)}">
-          <span class="wb-scamper-letter">${escapeHtml(l.letter)}</span>
-          <span class="wb-scamper-name">${escapeHtml(l.label)}</span>
-        </button>`;
-      })
-      .join("");
-    return `<div class="wb-method-panel is-scamper">
-      ${rbBanner}
-      ${seedSelect}
-      <div class="wb-scamper-head">
-        <span>Toggle 1–3 remix lenses (focused bench):</span>
-        <button type="button" class="ontology-link-btn" data-action="wb-scamper-top3" title="Auto-select the 3 strongest SCAMPER lenses for this seed">🎯 Pick Top 3</button>
-      </div>
-      <div class="wb-scamper-bar">${pills}</div>
-    </div>`;
-  }
-
-  // Default: "seed"
-  const pickedUcs = useCases.filter((u) => selected.has(u.id));
-  const ucStrip = pickedUcs.length
-    ? `<div class="wb-seed-ucs">${pickedUcs
-        .map(
-          (u) =>
-            `<span class="wb-seed-uc-chip">${worldDot(u.world)} ${escapeHtml(u.title)} <button type="button" class="ontology-chip-x" data-action="toggle-use" data-id="${escapeHtml(u.id)}" aria-label="Unselect ${escapeHtml(u.title)}">×</button></span>`
-        )
-        .join("")}</div>`
-    : `<p class="wb-seed-hint">Tip: tap any unlocked Use Case in the left rail (or switch active Techs in 1–2 Inputs) to anchor your Seed ideas.</p>`;
-
-  return `<div class="wb-method-panel is-seed">${ucStrip}</div>`;
-}
+/* ── Full-Screen Method-First Innovation Workbench (Zero Side Rails) ── */
 
 function renderSeedSelector(wb) {
   const choices = wb.seedChoices || [];
@@ -2274,7 +1936,100 @@ function renderSeedSelector(wb) {
   </div>`;
 }
 
-function renderWorkbenchIdeaCard(idea, wb, pathways = [], collapsed = false) {
+function renderConvergencePopover(wb) {
+  const conv = wb?.convergence;
+  if (!conv) return "";
+  const pair = conv.pairAnalysis || {};
+  const isProblemFirst = wb?.boardFlow === "problem-first";
+  const families = Array.isArray(conv.families) ? conv.families : [];
+  const expandedFamId = wb?.convFamilyId || null;
+
+  const slotA = pair.techA
+    ? `<span class="wb-pair-pill is-a">${escapeHtml(pair.techA.icon ? `${pair.techA.icon} ` : "")}${escapeHtml(pair.techA.name)} ${worldDot(pair.techA.polarity)}</span>`
+    : `<span class="wb-pair-pill is-empty">Tech A (optional)</span>`;
+  const slotB = pair.techB
+    ? `<span class="wb-pair-pill is-b">${escapeHtml(pair.techB.icon ? `${pair.techB.icon} ` : "")}${escapeHtml(pair.techB.name)} ${worldDot(pair.techB.polarity)}</span>`
+    : `<span class="wb-pair-pill is-empty">Tech B (optional)</span>`;
+
+  const hintBtn = isProblemFirst
+    ? `<button type="button" class="ontology-link-btn${wb?.showTechHints ? " is-on" : ""}" data-action="toggle-tech-hints" title="Toggle Quest-authored suggested tech highlights">${wb?.showTechHints ? "🙈 Hide hints" : "💡 Show tech hints"}</button>`
+    : "";
+
+  const renderTechChip = (t) => {
+    const cls = [
+      "wb-conv-chip",
+      t.inPlay ? "is-in-play" : "",
+      t.synergy ? "is-synergy" : "",
+      t.recommended ? "is-rec" : "",
+      t.selectedSlot === "A" ? "is-slot-a" : "",
+      t.selectedSlot === "B" ? "is-slot-b" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const slotTag = t.selectedSlot ? `<span class="wb-conv-slot">${t.selectedSlot}</span>` : "";
+    return `<button type="button" class="${cls}" data-action="wb-conv-pick" data-tech-id="${escapeHtml(t.id)}" title="${escapeHtml(t.name)} — ${escapeHtml(t.summary)}">
+      ${slotTag}<span>${escapeHtml(t.icon ? `${t.icon} ` : "")}${escapeHtml(t.name)}</span>
+    </button>`;
+  };
+
+  const famButtons = families
+    .map((fam) => {
+      if (!fam.isMulti && fam.members[0]) {
+        return renderTechChip(fam.members[0]);
+      }
+      const isExpanded = expandedFamId === fam.id;
+      const cls = [
+        "wb-conv-chip",
+        "is-family",
+        fam.inPlay ? "is-in-play" : "",
+        fam.synergy ? "is-synergy" : "",
+        fam.recommended ? "is-rec" : "",
+        fam.hasSelectedMember ? "is-slot-a" : "",
+        isExpanded ? "is-expanded" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `<button type="button" class="${cls}" data-action="wb-conv-expand-family" data-family-id="${escapeHtml(fam.id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+        <span>${escapeHtml(fam.icon)} ${escapeHtml(fam.label)}</span>
+        <span class="ff-conv-fam-count">${fam.members.length} ${isExpanded ? "▾" : "▸"}</span>
+      </button>`;
+    })
+    .join("");
+
+  const expandedFam = families.find((f) => f.isMulti && f.id === expandedFamId) || null;
+  const subChips = expandedFam
+    ? `<div class="ff-conv-subrow">
+        <span class="ff-conv-subhead">${escapeHtml(expandedFam.icon)} ${escapeHtml(expandedFam.label)}:</span>
+        <div class="wb-conv-chips">${expandedFam.members.map(renderTechChip).join("")}</div>
+      </div>`
+    : "";
+
+  return `<section class="wb-conv-panel ff-conv-popover" aria-label="Pair Technologies (Convergence)">
+    <header class="wb-conv-panel-head">
+      <div class="ff-conv-title">
+        <strong>⚡ Pair Technologies (11 Families)</strong>
+        <span class="wb-conv-panel-sub">Pick 1–2 techs across Bits ↔ Bridge ↔ Atoms to spark convergence</span>
+      </div>
+      <div class="wb-conv-panel-actions">
+        ${hintBtn}
+        <button type="button" class="ontology-link-btn" data-action="wb-toggle-conv">Done ×</button>
+      </div>
+    </header>
+    <div class="wb-conv-chips is-families">${famButtons}</div>
+    ${subChips}
+    <div class="wb-pair-bar${pair.ready ? " is-ready" : ""}">
+      <div class="wb-pair-slots">
+        ${slotA}
+        <span class="wb-pair-x" aria-hidden="true">×</span>
+        ${slotB}
+        ${pair.techA ? `<button type="button" class="ontology-link-btn" data-action="wb-conv-clear">Clear</button>` : ""}
+      </div>
+      ${pair.badge ? `<span class="wb-pair-badge${pair.knownSynergy ? " is-synergy" : pair.needsBridge ? " is-warn" : ""}">${escapeHtml(pair.badge)}</span>` : ""}
+    </div>
+  </section>`;
+}
+
+function renderWorkbenchIdeaCard(idea, wb, pathways = []) {
   const remixMenu = `<details class="ontology-pop-menu wb-draft-remix" data-menu="draft-remix">
     <summary class="ontology-link-btn">Remix ▾</summary>
     <div class="ontology-pop-list">
@@ -2343,27 +2098,8 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], collapsed = false) {
     </div>`;
   }
 
-  const collapseBtn = collapseChevronBtn(
-    `wb-idea:${idea.id}`,
-    collapsed,
-    idea.title || "Idea"
-  );
-
-  if (collapsed) {
-    return `<article class="wb-idea-card is-collapsed${idea.artUrl ? " has-art" : ""}" data-wb-draft-id="${escapeHtml(idea.id)}" draggable="true">
-      <header class="wb-draft-head is-collapsed-bar">
-        ${collapseBtn}
-        <span class="wb-lens-tag is-${escapeHtml(idea.method || "seed")}">${escapeHtml(idea.lensLabel || "Idea")}</span>
-        ${worldDot(idea.world)}
-        <strong class="wb-idea-collapsed-title" title="${escapeHtml(idea.title)}">${escapeHtml(idea.title)}</strong>
-        <button type="button" class="ontology-icon-btn is-remove" data-action="wb-delete-draft" data-draft-id="${escapeHtml(idea.id)}" aria-label="Delete idea ${escapeHtml(idea.title)}" title="Discard idea">×</button>
-      </header>
-    </article>`;
-  }
-
   return `<article class="wb-idea-card${idea.artUrl ? " has-art" : ""}" data-wb-draft-id="${escapeHtml(idea.id)}" draggable="true">
     <header class="wb-draft-head">
-      ${collapseBtn}
       <span class="wb-lens-tag is-${escapeHtml(idea.method || "seed")}">${escapeHtml(idea.lensLabel || "Idea")}</span>
       ${worldBadge(idea.world)}
       ${metaBadges}
@@ -2386,272 +2122,38 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], collapsed = false) {
   </article>`;
 }
 
-function renderWorkbenchVisualPathway(
-  pw,
-  pwIndex,
-  wb,
-  view,
-  crises,
-  wires,
-  enforceWorlds,
-  collapsed = false
-) {
-  const ings = pw.ingredients || [];
-  const multi = ings.length > 1;
-  const isTarget = wb?.targetPathwayId === pw.id;
-  const pwNum = pwIndex + 1;
-  const convPairs = new Set(
-    (pw.convergences || []).flatMap((c) => {
-      if (c.aId && c.bId) return [`${c.aId}|${c.bId}`, `${c.bId}|${c.aId}`];
-      return [];
-    })
-  );
+function renderWorkbenchPickerStep(wb, pathways) {
+  const cards = WORKBENCH_FLOWS.map(
+    (flow) => `<button type="button" class="ff-method-card${wb.flow === flow.id ? " is-active" : ""}" data-action="wb-choose-flow" data-flow="${escapeHtml(flow.id)}">
+      <div class="ff-method-card-top">
+        <span class="ff-method-icon" aria-hidden="true">${flow.icon}</span>
+        <span class="ff-method-badge">${escapeHtml(flow.badge)}</span>
+      </div>
+      <h3 class="ff-method-title">${escapeHtml(flow.label)}</h3>
+      <span class="ff-method-sub">${escapeHtml(flow.subtitle)}</span>
+      <p class="ff-method-desc">${escapeHtml(flow.description)}</p>
+    </button>`
+  ).join("");
 
-  const trackNameById = new Map(
-    (view?.tracks || []).map((t) => [t.techId, t.name || t.techId])
-  );
-
-  const tilesHtml = ings
-    .map((ing, idx) => {
-      const nextIng = ings[idx + 1];
-      const isConvLink = Boolean(nextIng && convPairs.has(`${ing.id}|${nextIng.id}`));
-      const artContent = ing.artUrl
-        ? `<img class="wb-inv-art" src="${escapeHtml(ing.artUrl)}" alt="${escapeHtml(ing.title)}" loading="lazy" draggable="false" />`
-        : ing.artPending
-          ? `<div class="wb-inv-shimmer" aria-label="Visualizing idea"><span>🎨 Painting…</span></div>`
-          : `<div class="wb-inv-fallback is-${escapeHtml(normalizeWorld(ing.world))}">
-              ${worldIconSvg(ing.world)}
-              <span>${escapeHtml(ing.techId || "Human")}</span>
-            </div>`;
-      const techLabel = ing.techId
-        ? trackNameById.get(ing.techId) || ing.techId
-        : "Human step";
-      const worldMeta = WORLD_META[normalizeWorld(ing.world)] || WORLD_META.bits;
-
-      const tile = `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"}" data-wb-ing-drag="${escapeHtml(pw.id)}:${escapeHtml(ing.id)}" draggable="true" title="${escapeHtml(ing.howText ? `${ing.title}: ${ing.howText} (drag to move or return)` : "Drag back to Ideas or into another Pathway")}">
-        <div class="wb-inv-art-box">
-          ${artContent}
-          <span class="wb-inv-world-overlay">${worldDot(ing.world)}</span>
-        </div>
-        <div class="wb-inv-caption">
-          <div class="wb-inv-caption-top">
-            <strong class="wb-inv-title" title="${escapeHtml(ing.title)}">${escapeHtml(ing.title)}</strong>
-            <button type="button" class="wb-inv-return-btn" data-action="wb-return-ingredient" data-pathway-id="${escapeHtml(pw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" title="Remove from this Pathway and return to Ideas" aria-label="Return ${escapeHtml(ing.title)} to Ideas">↩</button>
-          </div>
-          <span class="wb-inv-meta">${escapeHtml(techLabel)} · ${escapeHtml(worldMeta.label)}</span>
-        </div>
-      </div>`;
-
-      const connector = nextIng
-        ? `<div class="wb-chain-link${isConvLink ? " is-conv" : ""}" title="${isConvLink ? "Convergence synergy ×1.25" : "Combined in Pathway"}">${isConvLink ? "⚡" : "+"}</div>`
-        : "";
-      return tile + connector;
-    })
-    .join("");
-
-  const timingBar = renderTimingAssessment(pw);
-
-  const convBadges = (pw.convergences || [])
-    .map(
-      (row) =>
-        `<span class="ontology-badge is-conv" title="${escapeHtml(row.reason || "")}">⚡ ${escapeHtml(row.title || "Synergy")} ×1.25</span>`
-    )
-    .join("");
-
-  const bridgeBlock =
-    pw.bridge && enforceWorlds
-      ? `<div class="wb-visual-bridge-warn">
-          <span class="ontology-badge is-bridge">⚠️ Missing Bridge</span>
-          <button type="button" class="ontology-mini-btn wb-add-bridge-btn" data-action="wb-add-human-bridge" data-pathway-id="${escapeHtml(pw.id)}">+ Human Bridge</button>
-        </div>`
-      : "";
-
-  const isEditing = view?.editingPathwayId === pw.id;
-  const howTextClean = String(pw.howText || "").trim();
-  const scoringBanner = pw.scoring
-    ? `<div class="ontology-busy-banner" role="status" aria-live="polite"><span class="ontology-spinner" aria-hidden="true"></span> Scoring pathway against plugged crises…</div>`
-    : "";
-  const howControls = isEditing
-    ? `<div class="ontology-edit-how wb-pw-edit-how">
-        <div class="wb-pw-how-head">
-          <span class="wb-pw-how-kicker">Pathway mechanism</span>
-        </div>
-        <textarea class="ontology-textarea" data-role="pathway-how-input" data-pathway-id="${escapeHtml(pw.id)}" rows="4" maxlength="4000" ${pw.polishing ? "disabled" : ""}>${escapeHtml(pw.howText || "")}</textarea>
-        ${pw.polishing ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Weaving mechanism with AI…</div>` : ""}
-        <div class="ontology-inline-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-action="save-pathway-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>Save</button>
-          <button type="button" class="btn btn-secondary btn-sm${pw.polishing ? " is-busy" : ""}" data-action="polish-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>${pw.polishing ? `<span class="ontology-spinner" aria-hidden="true"></span> Weaving…` : "✨ Polish (AI)"}</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit-how" ${pw.polishing ? "disabled" : ""}>Cancel</button>
-        </div>
+  const existingJump = pathways.length
+    ? `<div class="ff-method-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="wb-set-step" data-step="deliver">
+          Or inspect &amp; score existing Pathways (${pathways.length}) →
+        </button>
       </div>`
-    : `<div class="wb-pw-how-wrap">
-        <div class="wb-pw-how-head">
-          <span class="wb-pw-how-kicker">Pathway mechanism</span>
-          ${pw.hasCustomHow ? `<span class="wb-pw-how-edited">Edited</span>` : ""}
-        </div>
-        <p class="wb-pw-how${howTextClean ? "" : " is-empty"}">${escapeHtml(
-          howTextClean || "No mechanism written yet — click Edit mechanism to describe how this pathway works."
-        )}</p>
-        ${pw.polishing ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Weaving ideas into one mechanism…</div>` : ""}
-        <div class="wb-pw-how-tools">
-          <button type="button" class="ontology-link-btn" data-action="edit-pathway-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>✏️ Edit mechanism</button>
-          ${multi ? `<button type="button" class="ontology-link-btn${pw.polishing ? " is-busy" : ""}" data-action="polish-how" data-pathway-id="${escapeHtml(pw.id)}" ${pw.polishing ? "disabled" : ""}>${pw.polishing ? `<span class="ontology-spinner" aria-hidden="true"></span> Weaving…` : "✨ Weave ideas together (AI)"}</button>` : ""}
-        </div>
-      </div>`;
-
-  const connected = wires.filter((w) => w.pathwayId === pw.id);
-  const plugMenu = crises.length
-    ? `<details class="ontology-pop-menu" data-menu="plug">
-        <summary class="ontology-pill-btn is-plug">🔌 Plug (${connected.length}/${crises.length}) ▾</summary>
-        <div class="ontology-pop-list">
-          ${crises
-            .map((c) => {
-              const wired = wires.find((w) => w.pathwayId === pw.id && w.crisisId === c.id);
-              return wired
-                ? `<button type="button" class="is-wired" data-action="unplug" data-wire-id="${escapeHtml(wired.id)}">✓ ${escapeHtml(c.name || c.role)} (Unplug)</button>`
-                : `<button type="button" data-action="plug-pair" data-pathway-id="${escapeHtml(pw.id)}" data-crisis-id="${escapeHtml(c.id)}">→ ${escapeHtml(c.name || c.role)}</button>`;
-            })
-            .join("")}
-        </div>
-      </details>`
     : "";
 
-  const remixMenu = `<details class="ontology-pop-menu" data-menu="remix">
-      <summary class="ontology-pill-btn is-remix">🔀 Remix ▾</summary>
-      <div class="ontology-pop-list">
-        <button type="button" data-action="wb-remix" data-source-kind="pathway" data-source-id="${escapeHtml(pw.id)}" data-target-method="sit">📦 Into SIT</button>
-        <button type="button" data-action="wb-remix" data-source-kind="pathway" data-source-id="${escapeHtml(pw.id)}" data-target-method="scamper">🔧 Into SCAMPER</button>
-      </div>
-    </details>`;
-
-  const collapseBtn = collapseChevronBtn(
-    `wb-pathway:${pw.id}`,
-    collapsed,
-    `Pathway #${pwNum}`
-  );
-
-  if (collapsed) {
-    const plugPill =
-      crises.length && connected.length
-        ? `<span class="ontology-collapsed-pill is-lit" title="${connected.length} of ${crises.length} crises plugged">🔌 ${connected.length}/${crises.length}</span>`
-        : "";
-    return `<article class="wb-visual-pathway is-collapsed${multi ? " is-assembled" : ""}${isTarget ? " is-target" : ""}" data-pathway-id="${escapeHtml(pw.id)}" data-drop="wb-fuse-pathway" draggable="true">
-      <header class="wb-visual-pw-head is-collapsed-bar">
-        <div class="wb-pw-head-left">
-          ${collapseBtn}
-          <button type="button" class="wb-pw-select-btn${isTarget ? " is-on" : ""}" data-action="wb-select-pathway" data-pathway-id="${escapeHtml(pw.id)}" title="${escapeHtml(pw.title || `Pathway #${pwNum}`)}">
-            ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
-            <strong>Pathway #${pwNum}</strong>
-            <span class="wb-pw-part-count">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>
-            ${pw.title ? `<span class="wb-pw-collapsed-title">${escapeHtml(pw.title)}</span>` : ""}
-          </button>
-          ${plugPill}
-        </div>
-        <button type="button" class="wb-break-pw-btn is-compact" data-action="wb-break-pathway" data-pathway-id="${escapeHtml(pw.id)}" title="Disassemble Pathway #${pwNum} and return all ${ings.length} idea(s) back to your Ideas tray" aria-label="Break apart Pathway #${pwNum}">
-          ↩
-        </button>
-      </header>
-    </article>`;
-  }
-
-  const proposedRows = (pw.ingredients || [])
-    .filter((ing) => ing.techStatus === "proposed" && ing.proposedTechId)
-    .map(
-      (ing) => `<div class="ontology-proposed-tech">
-        <span class="ontology-proposed-copy">🔗 Needs <strong>${escapeHtml(ing.proposedTechName || ing.proposedTechId)}</strong>${ing.proposedCostLabel ? ` (${escapeHtml(ing.proposedCostLabel)})` : ""}</span>
-        <button type="button" class="ontology-mini-btn is-accent" data-action="commit-proposed-tech" data-pathway-id="${escapeHtml(pw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" title="Commit this emTech onto your pathway (spends 1 Move + reversible Budget)">✓ Commit</button>
-      </div>`
-    )
-    .join("");
-
-  return `<article class="wb-visual-pathway${multi ? " is-assembled" : ""}${isTarget ? " is-target" : ""}" data-pathway-id="${escapeHtml(pw.id)}" data-drop="wb-fuse-pathway" draggable="true">
-    <header class="wb-visual-pw-head">
-      <div class="wb-pw-head-left">
-        ${collapseBtn}
-        <button type="button" class="wb-pw-select-btn${isTarget ? " is-on" : ""}" data-action="wb-select-pathway" data-pathway-id="${escapeHtml(pw.id)}" title="Focus Pathway #${pwNum}">
-          ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
-          <strong>Pathway #${pwNum}</strong>
-          <span class="wb-pw-part-count">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>
-        </button>
-      </div>
-      <button type="button" class="wb-break-pw-btn" data-action="wb-break-pathway" data-pathway-id="${escapeHtml(pw.id)}" title="Disassemble Pathway #${pwNum} and return all ${ings.length} idea(s) back to your Ideas tray">
-        ↩ Break apart
-      </button>
-    </header>
-    <div class="wb-visual-chain">
-      ${tilesHtml}
-      <div class="wb-pw-slot-hint" aria-hidden="true">+ Drop an Idea here to combine into Pathway #${pwNum}</div>
+  return `<div class="ff-wb-screen is-picker">
+    <div class="ff-wb-intro">
+      <h3>How do you want to invent?</h3>
+      <p class="ontology-meta">Pick one method — we’ll show only the steps you need for that way of thinking.</p>
     </div>
-    ${timingBar}
-    ${scoringBanner}
-    ${proposedRows}
-    ${convBadges ? `<div class="ontology-badges">${convBadges}</div>` : ""}
-    ${bridgeBlock}
-    ${howControls}
-    <footer class="wb-visual-pw-foot">
-      <div class="wb-pw-foot-left">
-        ${remixMenu}
-        ${plugMenu}
-      </div>
-      <span class="wb-pw-drag-grip" title="Drag this Pathway onto a Crisis in Lane 4 on the right">⋮⋮ Drag to Crisis →</span>
-    </footer>
-  </article>`;
+    <div class="ff-method-grid">${cards}</div>
+    ${existingJump}
+  </div>`;
 }
 
-function renderDoubleDiamondNav(wb, ideaCount, pathwayCount) {
-  const isProblem = wb.diamond === "problem";
-  const hasBrief = Boolean(String(wb.hmwBrief || "").trim());
-  const d1Status = hasBrief ? "✓ Brief defined" : "No brief yet";
-  const d2Status = `${ideaCount} ${ideaCount === 1 ? "idea" : "ideas"} · ${pathwayCount} ${pathwayCount === 1 ? "pathway" : "pathways"}`;
-
-  return `<nav class="wb-dd-nav" aria-label="Design Thinking Double Diamond">
-    <button type="button" class="wb-dd-diamond is-d1${isProblem ? " is-active" : ""}${hasBrief ? " is-done" : ""}" data-action="wb-set-diamond" data-diamond="problem" aria-pressed="${isProblem ? "true" : "false"}"${!isProblem ? ' title="Switch to Diamond 1: Problem Space"' : ""}>
-      <svg class="wb-dd-bg-svg" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="8,32 160,4 312,32 160,60" />
-        <line x1="160" y1="6" x2="160" y2="58" stroke-dasharray="3 3" />
-      </svg>
-      <div class="wb-dd-content">
-        <div class="wb-dd-top">
-          <span class="wb-dd-kicker">DIAMOND 1 · PROBLEM SPACE</span>
-          <span class="wb-dd-top-right">
-            <span class="wb-dd-status${hasBrief ? " is-ok" : ""}">${escapeHtml(d1Status)}</span>
-            ${!isProblem ? `<span class="wb-dd-chevron" aria-hidden="true">›</span>` : ""}
-          </span>
-        </div>
-        <div class="wb-dd-phases">
-          <span class="wb-dd-phase"><strong>◇ 1 · Discover</strong> <em>Unpack tensions</em></span>
-          <span class="wb-dd-arrow" aria-hidden="true">→</span>
-          <span class="wb-dd-phase"><strong>◆ 2 · Define</strong> <em>How Might We…</em></span>
-        </div>
-      </div>
-    </button>
-
-    <div class="wb-dd-waist" aria-hidden="true" title="Defined problem brief anchors ideation">◆→◇</div>
-
-    <button type="button" class="wb-dd-diamond is-d2${!isProblem ? " is-active" : ""}" data-action="wb-set-diamond" data-diamond="solution" aria-pressed="${!isProblem ? "true" : "false"}"${isProblem ? ' title="Switch to Diamond 2: Solution Space"' : ""}>
-      <svg class="wb-dd-bg-svg" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="8,32 160,4 312,32 160,60" />
-        <line x1="160" y1="6" x2="160" y2="58" stroke-dasharray="3 3" />
-      </svg>
-      <div class="wb-dd-content">
-        <div class="wb-dd-top">
-          <span class="wb-dd-kicker">DIAMOND 2 · SOLUTION SPACE</span>
-          <span class="wb-dd-top-right">
-            <span class="wb-dd-status">${escapeHtml(d2Status)}</span>
-            ${isProblem ? `<span class="wb-dd-chevron" aria-hidden="true">›</span>` : ""}
-          </span>
-        </div>
-        <div class="wb-dd-phases">
-          <span class="wb-dd-phase"><strong>◇ 3 · Develop</strong> <em>Ideas</em></span>
-          <span class="wb-dd-arrow" aria-hidden="true">→</span>
-          <span class="wb-dd-phase"><strong>◆ 4 · Deliver</strong> <em>Pathways</em></span>
-        </div>
-      </div>
-    </button>
-  </nav>`;
-}
-
-function renderWorkbenchDiamond1(wb) {
+function renderWorkbenchDiscoverStep(wb) {
   const cluesHtml = (wb.discoveryClues || [])
     .map(
       (clue) => `<div class="wb-clue-card${clue.selected ? " is-selected" : ""}">
@@ -2669,8 +2171,34 @@ function renderWorkbenchDiamond1(wb) {
     .join("");
 
   const discoverBusy = Boolean(wb.busy && wb.busyKind === "discover");
-  const defineBusy = Boolean(wb.busy && wb.busyKind === "define");
 
+  return `<div class="ff-wb-screen is-discover">
+    <div class="ff-wb-intro">
+      <h3>◇ 1 · Discover — Unpack ground tensions</h3>
+      <p class="ontology-meta">Explore what is actually breaking down before jumping to gadgets. Pin the tensions that matter most or add your own field observation.</p>
+    </div>
+    <div class="wb-clue-list is-grid">${cluesHtml}</div>
+    ${discoverBusy ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Unpacking hidden ground tensions…</div>` : ""}
+    <div class="wb-prompt-box wb-discover-composer">
+      <label class="wb-field-label" for="wb-discovery-input">What else is scarce, broken, or overlooked in this place?</label>
+      <input id="wb-discovery-input" type="text" class="wb-scarcity-input" data-role="wb-discovery-input" maxlength="240" value="${escapeHtml(wb.discoveryInput || "")}" placeholder="e.g. Cargo must cross cut-off terrain where there are no all-season roads…" />
+      <div class="wb-prompt-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-insight">+ Add Insight</button>
+        <span class="wb-actions-sep"></span>
+        <button type="button" class="btn btn-secondary btn-sm${discoverBusy ? " is-busy" : ""}" data-action="wb-deal-discover-ai" ${wb.busy ? "disabled" : ""}>
+          ${discoverBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Unpacking…` : "✨ Unpack Hidden Tensions (AI)"}
+        </button>
+      </div>
+    </div>
+    <div class="ff-wb-step-foot">
+      <span></span>
+      <button type="button" class="btn btn-primary" data-action="wb-set-step" data-step="define">Next: Define "How Might We…" →</button>
+    </div>
+  </div>`;
+}
+
+function renderWorkbenchDefineStep(wb) {
+  const defineBusy = Boolean(wb.busy && wb.busyKind === "define");
   const activeBrief = String(wb.hmwBrief || "").trim();
   const hmwList = wb.hmwCandidates || [];
   const hmwCardsHtml = hmwList.length
@@ -2695,215 +2223,513 @@ function renderWorkbenchDiamond1(wb) {
         <p>No suggested problem frames left — write your own brief below, click <strong>✨ Draft HMW Options (AI)</strong>${wb.dismissedHmwCount > 0 ? `, or <button type="button" class="ontology-link-btn" data-action="wb-restore-hmw">Restore defaults</button>` : ""}.</p>
       </div>`;
 
-  return `<div class="wb-diamond2 wb-problem-grid" aria-label="Diamond 1: Problem Discovery and Definition">
-    <div class="wb-col wb-discover">
-      <div class="wb-col-head">
-        <span class="wb-col-title">◇ 1 · DISCOVER</span>
-        <span class="wb-col-sep" aria-hidden="true">·</span>
-        <span class="wb-col-sub">Unpack the problem</span>
-      </div>
-      <p class="wb-stage-lead">Explore what is really happening on the ground before jumping to solutions. Pin the tensions that matter most — or add your own field observation.</p>
-      <div class="wb-clue-list">${cluesHtml}</div>
-      ${discoverBusy ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Unpacking hidden ground tensions…</div>` : ""}
-      <div class="wb-prompt-box wb-discover-composer">
-        <label class="wb-field-label" for="wb-discovery-input">What else is scarce, broken, or overlooked in this place?</label>
-        <input id="wb-discovery-input" type="text" class="wb-scarcity-input" data-role="wb-discovery-input" maxlength="240" value="${escapeHtml(wb.discoveryInput || "")}" placeholder="e.g. Cargo must cross cut-off terrain where there are no all-season roads…" />
-        <div class="wb-prompt-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-insight">+ Add Insight</button>
-          <span class="wb-actions-sep"></span>
-          <button type="button" class="btn btn-secondary btn-sm${discoverBusy ? " is-busy" : ""}" data-action="wb-deal-discover-ai" ${wb.busy ? "disabled" : ""}>
-            ${discoverBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Unpacking…` : "✨ Unpack Hidden Tensions (AI)"}
-          </button>
-        </div>
-      </div>
+  return `<div class="ff-wb-screen is-define">
+    <div class="ff-wb-intro">
+      <h3>◆ 2 · Define — Frame "How Might We…"</h3>
+      <p class="ontology-meta">Converge your pinned tensions into one sharp question naming who, desired outcome, and constraint.</p>
     </div>
-
-    <div class="wb-col wb-define">
-      <div class="wb-col-head">
-        <span class="wb-col-title">◆ 2 · DEFINE</span>
-        <span class="wb-col-sep" aria-hidden="true">·</span>
-        <span class="wb-col-sub">Frame "How Might We…"</span>
+    <div class="wb-bench-head">
+      <span>Suggested Problem Frames</span>
+      <button type="button" class="ontology-link-btn wb-hmw-ai-btn${defineBusy ? " is-busy" : ""}" data-action="wb-deal-hmw-ai" ${wb.busy ? "disabled" : ""}>
+        ${defineBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Drafting…` : "✨ Draft HMW Options (AI)"}
+      </button>
+    </div>
+    ${defineBusy ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Drafting "How Might We…" problem frames…</div>` : ""}
+    <div class="wb-hmw-list">${hmwCardsHtml}</div>
+    <div class="wb-define-box">
+      <div class="wb-define-box-head">
+        <label class="wb-field-label" for="wb-hmw-textarea">◆ Your Defined Design Brief ("How Might We…")</label>
+        ${wb.hmwBrief ? `<button type="button" class="ontology-link-btn is-dismiss" data-action="wb-clear-hmw">Clear</button>` : ""}
       </div>
-      <p class="wb-stage-lead">Converge your pinned tensions into one sharp <strong>How Might We…</strong> question (naming who, desired outcome, and key constraint — without locking in a gadget yet).</p>
-      <div class="wb-bench-head">
-        <span>Suggested Problem Frames</span>
-        <button type="button" class="ontology-link-btn wb-hmw-ai-btn${defineBusy ? " is-busy" : ""}" data-action="wb-deal-hmw-ai" ${wb.busy ? "disabled" : ""}>
-          ${defineBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Drafting…` : "✨ Draft HMW Options (AI)"}
-        </button>
-      </div>
-      ${defineBusy ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Drafting "How Might We…" problem frames…</div>` : ""}
-      <div class="wb-hmw-list">${hmwCardsHtml}</div>
-      <div class="wb-define-box">
-        <div class="wb-define-box-head">
-          <label class="wb-field-label" for="wb-hmw-textarea">◆ Your Defined Design Brief ("How Might We…")</label>
-          ${wb.hmwBrief ? `<button type="button" class="ontology-link-btn is-dismiss" data-action="wb-clear-hmw">Clear</button>` : ""}
-        </div>
-        <textarea id="wb-hmw-textarea" class="ontology-textarea wb-hmw-textarea" data-role="wb-hmw-input" rows="3" maxlength="280" placeholder="Click a suggested frame above or write your own: How might we help…">${escapeHtml(wb.hmwBrief || "")}</textarea>
-        <div class="wb-define-actions">
-          <button type="button" class="btn btn-primary btn-sm wb-lock-hmw-btn" data-action="wb-lock-hmw">
-            ◆ Lock Brief &amp; Develop Ideas →
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="wb-set-diamond" data-diamond="solution">
-            Skip to Ideas →
-          </button>
-        </div>
+      <textarea id="wb-hmw-textarea" class="ontology-textarea wb-hmw-textarea" data-role="wb-hmw-input" rows="3" maxlength="280" placeholder="Click a suggested frame above or write your own: How might we help…">${escapeHtml(wb.hmwBrief || "")}</textarea>
+    </div>
+    <div class="ff-wb-step-foot">
+      <button type="button" class="btn btn-ghost btn-sm" data-action="wb-set-step" data-step="discover">← Back to Discover</button>
+      <div class="ff-wb-step-foot-right">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="wb-set-step" data-step="ideate">Skip to Ideas →</button>
+        <button type="button" class="btn btn-primary wb-lock-hmw-btn" data-action="wb-lock-hmw">◆ Lock Brief &amp; Develop Ideas →</button>
       </div>
     </div>
   </div>`;
 }
 
-function renderWorkbenchDiamond2(
-  view,
-  wb,
-  useCases,
-  pathways,
-  crises,
-  wires,
-  selected,
-  collapsedSet = new Set()
-) {
+function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
   const ideasBusy = Boolean(wb.busy && (!wb.busyKind || wb.busyKind === "ideas"));
-  const tabsHtml = (wb.methods || [])
-    .map(
-      (m) => `<button type="button" class="wb-method-tab${wb.method === m.id ? " is-on" : ""}" data-action="wb-set-method" data-method="${escapeHtml(m.id)}" role="tab" aria-selected="${wb.method === m.id ? "true" : "false"}">
-        <span>${m.icon} ${escapeHtml(m.label)}</span>
-      </button>`
-    )
-    .join("");
+  const activeFlow = wb.flow === "sit" || wb.flow === "scamper" ? wb.flow : wb.flow === "double-diamond" ? "double-diamond" : "quick";
+  const canPairTechs = view.boardFlow === "problem-first" && wb.method === "seed";
 
-  const methodControlsHtml = renderWorkbenchMethodControls(wb, useCases, selected);
-
+  let methodControlsHtml = "";
   let aiDealBtns = "";
+
   if (wb.method === "sit") {
+    const seedSelect = renderSeedSelector(wb);
+    const quads = wb.sitLenses
+      .map(
+        (lens) => `<button type="button" class="wb-sit-card${wb.sitLens === lens.id ? " is-on" : ""}" data-action="wb-sit-select" data-lens="${escapeHtml(lens.id)}">
+          <div class="wb-sit-top">
+            <span class="wb-sit-sym" aria-hidden="true">${escapeHtml(lens.symbol)}</span>
+            <strong>${escapeHtml(lens.label)}</strong>
+          </div>
+          <span class="wb-sit-short">${escapeHtml(lens.short)}</span>
+        </button>`
+      )
+      .join("");
+    methodControlsHtml = `<div class="wb-method-panel is-sit">
+      ${seedSelect}
+      <div class="wb-sit-grid" role="radiogroup" aria-label="SIT closed-world lenses">${quads}</div>
+    </div>`;
     aiDealBtns = `<button type="button" class="btn btn-secondary btn-sm${ideasBusy ? " is-busy" : ""}" data-action="wb-deal-ai" data-scope="focused" ${wb.busy ? "disabled" : ""}>
       ${ideasBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Dealing…` : "✨ Deal 1 SIT Idea (AI)"}
     </button>
     <button type="button" class="btn btn-ghost btn-sm" data-action="wb-deal-ai" data-scope="all" ${wb.busy ? "disabled" : ""} title="Generate one idea for each of the 4 closed-world SIT lenses">✨ All 4</button>`;
   } else if (wb.method === "scamper") {
+    const seedSelect = renderSeedSelector(wb);
+    const chosenSet = new Set(wb.scamperLetters || []);
+    const recommendedSet = new Set(wb.challengerGuide?.scamper || []);
+    const rbBanner =
+      wb.remixSeed?.challengerAngle
+        ? (() => {
+            const meta = challengerMeta(wb.remixSeed.challengerAngle);
+            return `<div class="wb-challenger-banner">
+              <img src="${escapeHtml(meta.visual)}" alt="" draggable="false" />
+              <div>
+                <strong>🛑 Unblocking ${escapeHtml(meta.label)}</strong>
+                <p>${escapeHtml(wb.remixSeed.challengerQuestion || wb.challengerGuide?.note || "")}</p>
+              </div>
+            </div>`;
+          })()
+        : "";
+    const pills = wb.scamperLenses
+      .map((l) => {
+        const on = chosenSet.has(l.id);
+        const rec = recommendedSet.has(l.id);
+        return `<button type="button" class="wb-scamper-pill${on ? " is-on" : ""}${rec ? " is-rec" : ""}" data-action="wb-scamper-toggle" data-letter="${escapeHtml(l.id)}" title="${escapeHtml(l.label)}: ${escapeHtml(l.hint)}">
+          <span class="wb-scamper-letter">${escapeHtml(l.letter)}</span>
+          <span class="wb-scamper-name">${escapeHtml(l.label)}</span>
+        </button>`;
+      })
+      .join("");
+    methodControlsHtml = `<div class="wb-method-panel is-scamper">
+      ${rbBanner}
+      ${seedSelect}
+      <div class="wb-scamper-head">
+        <span>Toggle 1–3 remix lenses:</span>
+        <button type="button" class="ontology-link-btn" data-action="wb-scamper-top3" title="Auto-select the 3 strongest SCAMPER lenses for this seed">🎯 Pick Top 3</button>
+      </div>
+      <div class="wb-scamper-bar">${pills}</div>
+    </div>`;
     const n = (wb.scamperLetters || []).length || 1;
     aiDealBtns = `<button type="button" class="btn btn-secondary btn-sm${ideasBusy ? " is-busy" : ""}" data-action="wb-deal-ai" data-scope="focused" ${wb.busy ? "disabled" : ""}>
       ${ideasBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Dealing…` : `✨ Deal ${n} SCAMPER ${n === 1 ? "Idea" : "Ideas"} (AI)`}
     </button>`;
   } else {
+    const pickedUcs = useCases.filter((u) => selected.has(u.id));
+    const pair = wb?.convergence?.pairAnalysis;
+    const convPairLabel = pair?.techA
+      ? `⚡ ${pair.techA.name}${pair.techB ? ` × ${pair.techB.name}` : ""}`
+      : "⚡ Pair Techs (Convergence)";
+    const ucStrip = pickedUcs.length
+      ? `<div class="wb-seed-ucs">${pickedUcs
+          .map(
+            (u) =>
+              `<span class="wb-seed-uc-chip">${worldDot(u.world)} ${escapeHtml(u.title)} <button type="button" class="ontology-chip-x" data-action="toggle-use" data-id="${escapeHtml(u.id)}" aria-label="Unselect ${escapeHtml(u.title)}">×</button></span>`
+          )
+          .join("")}</div>`
+      : "";
+    methodControlsHtml = ucStrip || canPairTechs ? `<div class="wb-method-panel is-seed ff-seed-bar">
+      ${ucStrip}
+      ${canPairTechs ? `<div class="ff-seed-helpers">
+        <button type="button" class="btn btn-ghost btn-sm${wb.convOpen ? " is-on" : ""}" data-action="wb-toggle-conv">${escapeHtml(convPairLabel)}</button>
+      </div>` : ""}
+    </div>` : "";
     aiDealBtns = `<button type="button" class="btn btn-secondary btn-sm${ideasBusy ? " is-busy" : ""}" data-action="wb-deal-ai" data-scope="focused" ${wb.busy ? "disabled" : ""}>
       ${ideasBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Dealing…` : "✨ Deal 3 Ideas (AI)"}
     </button>`;
   }
 
+  const convPopover = canPairTechs && wb.convOpen ? renderConvergencePopover(wb) : "";
+
+  const hasBrief = Boolean(String(wb.hmwBrief || "").trim());
+  const hmwBanner =
+    activeFlow === "double-diamond"
+      ? hasBrief
+        ? `<div class="wb-hmw-banner is-locked">
+            <span class="wb-hmw-banner-kicker">◆ Design Brief</span>
+            <strong class="wb-hmw-banner-text">${escapeHtml(wb.hmwBrief)}</strong>
+            <button type="button" class="ontology-link-btn" data-action="wb-set-step" data-step="define">✎ Reframe</button>
+          </div>`
+        : `<div class="wb-hmw-banner is-empty">
+            <span>◇ Want sharper ideas? Frame a <strong>How Might We…</strong> brief in Define.</span>
+            <button type="button" class="ontology-link-btn" data-action="wb-set-step" data-step="define">← Open Define</button>
+          </div>`
+      : "";
+
   const ideasList = wb.ideas || wb.drafts || [];
   const ideaCount = ideasList.length;
   const ideasHtml = ideaCount
-    ? ideasList
-        .map((idea) =>
-          renderWorkbenchIdeaCard(idea, wb, pathways, collapsedSet.has(`wb-idea:${idea.id}`))
-        )
-        .join("")
-    : `<div class="wb-empty-bench">
-        <p><strong>Ideas</strong> — Explore freely here, then assemble your strongest ideas into a Pathway.</p>
-        <p>Write your own idea above, click <strong>✨ Deal AI</strong>, or click <strong>↩ Break apart</strong> on any Pathway to return its ideas here for reuse.</p>
-      </div>`;
+    ? ideasList.map((idea) => renderWorkbenchIdeaCard(idea, wb, pathways)).join("")
+    : pathways.length > 0
+      ? `<div class="wb-empty-bench">
+          <p><strong>All ideas moved into your ${pathways.length === 1 ? "Pathway" : "Pathways"} below</strong> — write or deal more ideas above, or click <strong>Deliver &amp; Score →</strong>.</p>
+        </div>`
+      : `<div class="wb-empty-bench">
+          <p><strong>No ideas yet</strong> — write your own above or click <strong>✨ Deal Ideas (AI)</strong>.</p>
+        </div>`;
 
-  const enforce = view?.enforceWorlds !== false;
-  const visualPathwaysHtml = pathways
-    .map((pw, idx) =>
-      renderWorkbenchVisualPathway(
-        pw,
-        idx,
-        wb,
-        view,
-        crises,
-        wires,
-        enforce,
-        collapsedSet.has(`wb-pathway:${pw.id}`)
-      )
-    )
-    .join("");
+  const lastAdded = wb.lastAdded || null;
+  const lastAddedPwIdx = lastAdded
+    ? pathways.findIndex((p) => p.id === lastAdded.pathwayId)
+    : -1;
+  const addedBanner =
+    lastAdded && lastAddedPwIdx >= 0
+      ? `<div class="ff-ideate-added-banner" role="status" aria-live="polite">
+          <span>✓ Added <strong>${escapeHtml(lastAdded.title)}</strong> to <strong>Pathway #${lastAddedPwIdx + 1}</strong></span>
+          <button type="button" class="ontology-link-btn" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(lastAdded.pathwayId)}">Inspect in Deliver →</button>
+        </div>`
+      : "";
 
-  const newPathwaySlot = pathways.length
-    ? `<div class="wb-new-pathway-drop is-compact" data-drop="wb-new-pathway">
-        <span>+ Drop an Idea here (or click <strong>+ New</strong> on an Idea) to start a separate Pathway</span>
-      </div>`
-    : `<div class="wb-assemble-empty wb-new-pathway-drop" data-drop="wb-new-pathway">
-        <div class="wb-visual-flow" aria-hidden="true">
-          <span class="wb-flow-node is-art">🖼️ Idea</span>
-          <span class="wb-flow-arrow">+</span>
-          <span class="wb-flow-node is-art">🖼️ Idea</span>
-          <span class="wb-flow-arrow">→</span>
-          <span class="wb-flow-node">⚡ Pathway</span>
-          <span class="wb-flow-arrow">→</span>
-          <span class="wb-flow-node is-plug">🔌 Crisis</span>
+  const pathwaysTrayHtml = pathways.length
+    ? `<section class="ff-ideate-pathways" aria-label="In Your Pathways">
+        ${addedBanner}
+        <div class="ff-ideate-pathways-head">
+          <strong>In Your Pathways (${pathways.length})</strong>
+          <span class="ontology-meta">Ideas move here when added — click ↩ to pull any idea back to Ideas.</span>
         </div>
-        <p>Click <strong>→ Start Pathway</strong> on an Idea on the left (or drag it here) to begin Pathway #1.</p>
-        <p>Add more Ideas directly into it, or click <strong>↩ Break apart</strong> anytime to return Ideas to your bench and build different Pathways.</p>
-      </div>`;
-
-  const hasBrief = Boolean(String(wb.hmwBrief || "").trim());
-  const hmwBanner = hasBrief
-    ? `<div class="wb-hmw-banner is-locked">
-        <span class="wb-hmw-banner-kicker">◆ Design Brief</span>
-        <strong class="wb-hmw-banner-text">${escapeHtml(wb.hmwBrief)}</strong>
-        <button type="button" class="ontology-link-btn" data-action="wb-set-diamond" data-diamond="problem">✎ Reframe in Diamond 1</button>
-      </div>`
-    : `<div class="wb-hmw-banner is-empty">
-        <span>◇ Want sharper ideas? Frame your <strong>How Might We…</strong> problem brief in Diamond 1 first.</span>
-        <button type="button" class="ontology-link-btn" data-action="wb-set-diamond" data-diamond="problem">← Open Diamond 1</button>
-      </div>`;
-
-  const convPanelHtml = renderWorkbenchConvergencePanel(wb);
-
-  return `${hmwBanner}
-  ${convPanelHtml}
-  <div class="wb-diamond2">
-    <div class="wb-col wb-diverge">
-      <div class="wb-col-head">
-        <span class="wb-col-title">◇ 3 · DEVELOP</span>
-        <span class="wb-col-sep" aria-hidden="true">·</span>
-        <span class="wb-col-sub">Generate &amp; remix ideas</span>
-      </div>
-      <div class="wb-method-tabs" role="tablist" aria-label="Ideation methods">${tabsHtml}</div>
-      ${methodControlsHtml}
-      <div class="wb-prompt-box">
-        <p class="wb-prompt-q">${escapeHtml(wb.prompt?.question || "")}</p>
-        ${wb.prompt?.hint ? `<p class="wb-prompt-hint">${escapeHtml(wb.prompt.hint)}</p>` : ""}
-        <input type="text" class="wb-draft-title-input" data-role="wb-draft-title" maxlength="72" value="${escapeHtml(wb.draftTitle || "")}" placeholder="Short idea title (optional)" />
-        <textarea class="ontology-textarea wb-draft-textarea" data-role="wb-draft-text" rows="2" maxlength="1200" placeholder="Write your own idea in 1–2 concrete sentences…">${escapeHtml(wb.draftText || "")}</textarea>
-        <div class="wb-prompt-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-player-draft">+ Save Idea</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="wb-add-human-draft" title="Create a Human Bridge idea card">+ Human Idea</button>
-          ${view?.coInventorSupported ? `<button type="button" class="btn btn-ghost btn-sm" data-action="ask-co-inventor" title="Open the AI Co-Inventor to brainstorm this lens">💬 Ask Co-Inventor</button>` : ""}
-          <span class="wb-actions-sep"></span>
-          ${aiDealBtns}
+        <div class="ff-ideate-pw-list">
+          ${pathways
+            .map((pw, idx) => {
+              const isHighlighted = Boolean(lastAdded && lastAdded.pathwayId === pw.id);
+              const ings = pw.ingredients || [];
+              const chipsHtml = ings
+                .map(
+                  (ing) => `<span class="ff-ideate-ing-chip">
+                    ${ing.artUrl ? `<img class="ff-ideate-ing-thumb" src="${escapeHtml(ing.artUrl)}" alt="" />` : worldDot(ing.world)}
+                    <span class="ff-ideate-ing-title">${escapeHtml(ing.title)}</span>
+                    <button type="button" class="wb-inv-return-btn" data-action="wb-return-ingredient" data-pathway-id="${escapeHtml(pw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" title="Return to Ideas" aria-label="Return ${escapeHtml(ing.title)} to Ideas">↩</button>
+                  </span>`
+                )
+                .join("");
+              const convBadge =
+                (pw.convergences || []).length > 0
+                  ? `<span class="ontology-badge is-conv">⚡ Synergy</span>`
+                  : "";
+              return `<div class="ff-ideate-pw-row${isHighlighted ? " is-highlight" : ""}" data-drop="wb-fuse-pathway" data-pathway-id="${escapeHtml(pw.id)}">
+                <div class="ff-ideate-pw-meta">
+                  ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
+                  <button type="button" class="ff-ideate-pw-jump" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(pw.id)}">Pathway #${idx + 1}</button>
+                  <span class="wb-pw-part-count">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>
+                  ${convBadge}
+                </div>
+                <div class="ff-ideate-ing-chips">${chipsHtml}</div>
+              </div>`;
+            })
+            .join("")}
         </div>
+      </section>`
+    : "";
+
+  return `<div class="ff-wb-screen is-ideate">
+    ${hmwBanner}
+    ${methodControlsHtml}
+    ${convPopover}
+    <div class="wb-prompt-box">
+      <p class="wb-prompt-q">${escapeHtml(wb.prompt?.question || "")}</p>
+      ${wb.prompt?.hint ? `<p class="wb-prompt-hint">${escapeHtml(wb.prompt.hint)}</p>` : ""}
+      <input type="text" class="wb-draft-title-input" data-role="wb-draft-title" maxlength="72" value="${escapeHtml(wb.draftTitle || "")}" placeholder="Short idea title (optional)" />
+      <textarea class="ontology-textarea wb-draft-textarea" data-role="wb-draft-text" rows="2" maxlength="1200" placeholder="Write your own idea in 1–2 concrete sentences…">${escapeHtml(wb.draftText || "")}</textarea>
+      <div class="wb-prompt-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-player-draft">+ Save Idea</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="wb-add-human-draft" title="Create a Human Bridge idea card">+ Human Idea</button>
+        ${view?.coInventorSupported ? `<button type="button" class="btn btn-ghost btn-sm" data-action="ask-co-inventor" title="Open the AI Co-Inventor to brainstorm this lens">💬 Ask Co-Inventor</button>` : ""}
+        <span class="wb-actions-sep"></span>
+        ${aiDealBtns}
       </div>
-      ${ideasBusy ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Generating illustrated idea cards…</div>` : ""}
-      <div class="wb-bench-head">
-        <span>Ideas (${ideaCount})</span>
-        ${ideaCount > 0 ? `<button type="button" class="ontology-link-btn is-dismiss" data-action="wb-clear-drafts">Clear ideas</button>` : ""}
-      </div>
-      <div class="wb-drafts-bench" data-drop="wb-ideas-bench">${ideasHtml}</div>
     </div>
-
-    <div class="wb-col wb-converge">
-      <div class="wb-col-head">
-        <span class="wb-col-title">◆ 4 · DELIVER</span>
-        <span class="wb-col-sep" aria-hidden="true">·</span>
-        <span class="wb-col-sub">Assemble pathways</span>
-      </div>
-      <div class="wb-assemble-canvas${pathways.length ? " has-items" : ""}" data-drop="wb-assemble-canvas">
-        <div class="wb-bench-head">
-          <span>Pathways (${pathways.length})</span>
-          <span class="wb-active-tip">↩ Break apart anytime to reuse Ideas</span>
-        </div>
-        <div class="wb-visual-list">
-          ${visualPathwaysHtml}
-          ${newPathwaySlot}
-        </div>
-      </div>
+    ${ideasBusy ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Generating illustrated idea cards…</div>` : ""}
+    <div class="wb-bench-head">
+      <span>Ideas (${ideaCount})</span>
+      ${ideaCount > 0 ? `<button type="button" class="ontology-link-btn is-dismiss" data-action="wb-clear-drafts">Clear ideas</button>` : ""}
+    </div>
+    <div class="wb-drafts-bench ff-ideas-grid" data-drop="wb-ideas-bench">${ideasHtml}</div>
+    ${pathwaysTrayHtml}
+    <div class="ff-wb-step-foot">
+      <button type="button" class="btn btn-ghost btn-sm" data-action="wb-set-step" data-step="${activeFlow === "double-diamond" ? "define" : "picker"}">← Back</button>
+      <button type="button" class="btn btn-primary" data-action="wb-set-step" data-step="deliver">
+        Deliver &amp; Score (${pathways.length} ${pathways.length === 1 ? "pathway" : "pathways"}) →
+      </button>
     </div>
   </div>`;
 }
 
-function renderWorkbenchStudio(
+function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWorlds) {
+  const pwTabs = pathways
+    .map((pw, idx) => {
+      const isActive = pw.id === wb.targetPathwayId || (!wb.targetPathwayId && idx === 0);
+      return `<button type="button" class="ff-pw-tab${isActive ? " is-active" : ""}" data-action="wb-select-pathway" data-pathway-id="${escapeHtml(pw.id)}">
+        ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
+        <span>Pathway #${idx + 1}: ${escapeHtml(pw.title)}</span>
+      </button>`;
+    })
+    .join("");
+
+  const activePw =
+    pathways.find((p) => p.id === wb.targetPathwayId) || pathways[0] || null;
+
+  if (!activePw) {
+    return `<div class="ff-wb-screen is-deliver is-empty">
+      <div class="wb-assemble-empty">
+        <h3>No Pathways assembled yet</h3>
+        <p class="ontology-meta">Generate or write ideas first, then click <strong>→ Start Pathway</strong> on an idea.</p>
+        <button type="button" class="btn btn-primary" data-action="wb-set-step" data-step="ideate">← Go to Ideas</button>
+      </div>
+    </div>`;
+  }
+
+  const pwIndex = pathways.findIndex((p) => p.id === activePw.id);
+  const pwNum = pwIndex + 1;
+  const ings = activePw.ingredients || [];
+  const multi = ings.length > 1;
+  const convPairs = new Set(
+    (activePw.convergences || []).flatMap((c) => {
+      if (c.aId && c.bId) return [`${c.aId}|${c.bId}`, `${c.bId}|${c.aId}`];
+      return [];
+    })
+  );
+  const trackNameById = new Map(
+    (view?.tracks || []).map((t) => [t.techId, t.name || t.techId])
+  );
+
+  const tilesHtml = ings
+    .map((ing, idx) => {
+      const nextIng = ings[idx + 1];
+      const isConvLink = Boolean(nextIng && convPairs.has(`${ing.id}|${nextIng.id}`));
+      const artContent = ing.artUrl
+        ? `<img class="wb-inv-art" src="${escapeHtml(ing.artUrl)}" alt="${escapeHtml(ing.title)}" loading="lazy" draggable="false" />`
+        : ing.artPending
+          ? `<div class="wb-inv-shimmer" aria-label="Visualizing idea"><span>🎨 Painting…</span></div>`
+          : `<div class="wb-inv-fallback is-${escapeHtml(normalizeWorld(ing.world))}">
+              ${worldIconSvg(ing.world)}
+              <span>${escapeHtml(ing.techId || "Human")}</span>
+            </div>`;
+      const techLabel = ing.techId
+        ? trackNameById.get(ing.techId) || ing.techId
+        : "Human step";
+      const worldMeta = WORLD_META[normalizeWorld(ing.world)] || WORLD_META.bits;
+
+      const tile = `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"}">
+        <div class="wb-inv-art-box">
+          ${artContent}
+          <span class="wb-inv-world-overlay">${worldDot(ing.world)}</span>
+        </div>
+        <div class="wb-inv-caption">
+          <div class="wb-inv-caption-top">
+            <strong class="wb-inv-title" title="${escapeHtml(ing.title)}">${escapeHtml(ing.title)}</strong>
+            <button type="button" class="wb-inv-return-btn" data-action="wb-return-ingredient" data-pathway-id="${escapeHtml(activePw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" title="Return to Ideas" aria-label="Return ${escapeHtml(ing.title)} to Ideas">↩</button>
+          </div>
+          <span class="wb-inv-meta">${escapeHtml(techLabel)} · ${escapeHtml(worldMeta.label)}</span>
+        </div>
+      </div>`;
+      const connector = nextIng
+        ? `<div class="wb-chain-link${isConvLink ? " is-conv" : ""}">${isConvLink ? "⚡" : "+"}</div>`
+        : "";
+      return tile + connector;
+    })
+    .join("");
+
+  const timingBar = renderTimingAssessment(activePw);
+  const convBadges = (activePw.convergences || [])
+    .map(
+      (row) =>
+        `<span class="ontology-badge is-conv" title="${escapeHtml(row.reason || "")}">⚡ ${escapeHtml(row.title || "Synergy")} ×1.25</span>`
+    )
+    .join("");
+  const rdBadge = activePw.rdBoost
+    ? `<span class="ontology-badge is-rd">🧪 R&amp;D ${escapeHtml(activePw.rdBoost.factor)}×</span>`
+    : "";
+  const argBadges = (activePw.arguments || [])
+    .map((a) => {
+      const tone = a.pending ? "is-pending" : a.verdict === "accept" ? "is-accept" : "is-reject";
+      const icon = a.pending ? "⏳" : a.verdict === "accept" ? "⚖️✓" : "⚖️✗";
+      return `<span class="ontology-badge is-arg ${tone}" title="${escapeHtml(a.reason || a.claim)}">${icon} ${escapeHtml(a.claim.slice(0, 48))}${a.claim.length > 48 ? "…" : ""}</span>`;
+    })
+    .join("");
+
+  const bridgeBlock =
+    activePw.bridge && enforceWorlds
+      ? `<div class="wb-visual-bridge-warn">
+          <span class="ontology-badge is-bridge">⚠️ Missing Bridge</span>
+          <button type="button" class="ontology-mini-btn wb-add-bridge-btn" data-action="wb-add-human-bridge" data-pathway-id="${escapeHtml(activePw.id)}">+ Human Bridge</button>
+        </div>`
+      : "";
+
+  const proposedRows = ings
+    .filter((ing) => ing.techStatus === "proposed" && ing.proposedTechId)
+    .map(
+      (ing) => `<div class="ontology-proposed-tech">
+        <span class="ontology-proposed-copy">🔗 Needs <strong>${escapeHtml(ing.proposedTechName || ing.proposedTechId)}</strong>${ing.proposedCostLabel ? ` (${escapeHtml(ing.proposedCostLabel)})` : ""}</span>
+        <button type="button" class="ontology-mini-btn is-accent" data-action="commit-proposed-tech" data-pathway-id="${escapeHtml(activePw.id)}" data-ingredient-id="${escapeHtml(ing.id)}">✓ Commit</button>
+      </div>`
+    )
+    .join("");
+
+  const isEditing = view?.editingPathwayId === activePw.id;
+  const howTextClean = String(activePw.howText || "").trim();
+  const scoringBanner = activePw.scoring
+    ? `<div class="ontology-busy-banner" role="status" aria-live="polite"><span class="ontology-spinner" aria-hidden="true"></span> Scoring pathway against plugged crises…</div>`
+    : "";
+
+  const howControls = isEditing
+    ? `<div class="ontology-edit-how wb-pw-edit-how">
+        <div class="wb-pw-how-head"><span class="wb-pw-how-kicker">Pathway mechanism</span></div>
+        <textarea class="ontology-textarea" data-role="pathway-how-input" data-pathway-id="${escapeHtml(activePw.id)}" rows="4" maxlength="4000" ${activePw.polishing ? "disabled" : ""}>${escapeHtml(activePw.howText || "")}</textarea>
+        ${activePw.polishing ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Weaving mechanism with AI…</div>` : ""}
+        <div class="ontology-inline-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="save-pathway-how" data-pathway-id="${escapeHtml(activePw.id)}" ${activePw.polishing ? "disabled" : ""}>Save</button>
+          <button type="button" class="btn btn-secondary btn-sm${activePw.polishing ? " is-busy" : ""}" data-action="polish-how" data-pathway-id="${escapeHtml(activePw.id)}" ${activePw.polishing ? "disabled" : ""}>${activePw.polishing ? `<span class="ontology-spinner" aria-hidden="true"></span> Weaving…` : "✨ Polish (AI)"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit-how" ${activePw.polishing ? "disabled" : ""}>Cancel</button>
+        </div>
+      </div>`
+    : `<div class="wb-pw-how-wrap">
+        <div class="wb-pw-how-head">
+          <span class="wb-pw-how-kicker">Pathway mechanism</span>
+          ${activePw.hasCustomHow ? `<span class="wb-pw-how-edited">Edited</span>` : ""}
+        </div>
+        <p class="wb-pw-how${howTextClean ? "" : " is-empty"}">${escapeHtml(
+          howTextClean || "No mechanism written yet — click Edit mechanism to describe how this pathway works."
+        )}</p>
+        ${activePw.polishing ? `<div class="ontology-busy-banner" role="status"><span class="ontology-spinner" aria-hidden="true"></span> Weaving ideas into one mechanism…</div>` : ""}
+        <div class="wb-pw-how-tools">
+          <button type="button" class="ontology-link-btn" data-action="edit-pathway-how" data-pathway-id="${escapeHtml(activePw.id)}" ${activePw.polishing ? "disabled" : ""}>✏️ Edit mechanism</button>
+          ${multi ? `<button type="button" class="ontology-link-btn${activePw.polishing ? " is-busy" : ""}" data-action="polish-how" data-pathway-id="${escapeHtml(activePw.id)}" ${activePw.polishing ? "disabled" : ""}>${activePw.polishing ? `<span class="ontology-spinner" aria-hidden="true"></span> Weaving…` : "✨ Weave ideas together (AI)"}</button>` : ""}
+        </div>
+      </div>`;
+
+  const crisisPills = crises
+    .map((c) => {
+      const wire = wires.find((w) => w.pathwayId === activePw.id && w.crisisId === c.id);
+      if (wire) {
+        const dStr = wire.pending ? "…" : signed(wire.delta);
+        return `<button type="button" class="ff-crisis-target-pill is-wired is-${escapeHtml(wire.lamp || "red")}" data-action="unplug" data-wire-id="${escapeHtml(wire.id)}" title="Click to unplug from ${escapeHtml(c.name || c.role)}">
+          ${lampDot(wire.lamp, wire.pending)}
+          <span>✓ ${escapeHtml(c.name || c.role)}${dStr ? ` (${escapeHtml(dStr)})` : ""}</span>
+        </button>`;
+      }
+      return `<button type="button" class="ff-crisis-target-pill" data-action="plug-pair" data-pathway-id="${escapeHtml(activePw.id)}" data-crisis-id="${escapeHtml(c.id)}" title="Plug this pathway into ${escapeHtml(c.name || c.role)}">
+        <span>+ Target ${escapeHtml(c.name || c.role)}</span>
+      </button>`;
+    })
+    .join("");
+
+  const wiredRows = wires
+    .filter((w) => w.pathwayId === activePw.id)
+    .map((w) => {
+      const crisis = crises.find((c) => c.id === w.crisisId);
+      const delta = signed(w.delta);
+      const early = w.state === "early" ? `Too early (~${w.year || ""})` : "";
+      const deltaCls = w.pending
+        ? "is-pending"
+        : w.delta <= -1
+          ? "is-good"
+          : w.delta > 0 || w.state === "early"
+            ? "is-bad"
+            : "is-flat";
+      const roadblocks = (w.challengers || [])
+        .map((ch) => {
+          const meta = challengerMeta(ch.angle);
+          return `<div class="ff-deliver-roadblock is-${escapeHtml(ch.lamp || "red")}">
+            <div class="ff-deliver-rb-info">
+              <img src="${escapeHtml(meta.visual)}" alt="" />
+              <div>
+                <strong>🛑 ${escapeHtml(meta.label)} ${lampDot(ch.lamp, ch.answerPending || ch.posePending)}</strong>
+                <p>${escapeHtml(ch.question || ch.speech || "")}</p>
+              </div>
+            </div>
+            <div class="ff-deliver-rb-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-roadblock" data-challenger-id="${escapeHtml(ch.id)}">${ch.lamp === "red" ? "Answer Roadblock" : "Review Answer"}</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="wb-remix-roadblock" data-challenger-id="${escapeHtml(ch.id)}">🔧 Remix in SCAMPER</button>
+            </div>
+          </div>`;
+        })
+        .join("");
+      return `<div class="ff-deliver-score-card is-${escapeHtml(w.lamp || "red")}" data-wire-id="${escapeHtml(w.id)}">
+        <div class="ff-deliver-score-head">
+          <div class="ff-deliver-score-title">
+            ${lampDot(w.lamp, w.pending)}
+            <strong>${escapeHtml(crisis?.name || crisis?.role || "Crisis")}</strong>
+            ${crisis?.level != null ? `<span class="ontology-meter-tag">${crisis.level}/5</span>` : ""}
+          </div>
+          <div class="ff-deliver-score-meta">
+            ${w.pending ? `<span class="ontology-delta-chip is-pending">Scoring…</span>` : delta ? `<span class="ontology-delta-chip ${deltaCls}">${escapeHtml(delta)}</span>` : ""}
+            <button type="button" class="ontology-icon-btn is-remove" data-action="unplug" data-wire-id="${escapeHtml(w.id)}" title="Unplug from ${escapeHtml(crisis?.name || "crisis")}">×</button>
+          </div>
+        </div>
+        <p class="ff-deliver-score-reason">${escapeHtml(w.pending ? "Evaluating how this pathway affects this crisis…" : w.reason || early || "Connected.")}</p>
+        ${roadblocks}
+      </div>`;
+    })
+    .join("");
+
+  const hasRd = Boolean(activePw.rdBoost);
+  return `<div class="ff-wb-screen is-deliver">
+    <div class="ff-deliver-topbar">
+      <div class="ff-pw-tabs" role="tablist" aria-label="Pathways">${pwTabs}</div>
+      <div class="ff-deliver-top-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="wb-set-step" data-step="ideate">+ Add / Remix Ideas</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="wb-break-pathway" data-pathway-id="${escapeHtml(activePw.id)}">↩ Break apart</button>
+      </div>
+    </div>
+
+    <div class="ff-deliver-card" data-pathway-id="${escapeHtml(activePw.id)}">
+      <div class="wb-visual-pw-head">
+        <div class="wb-pw-head-left">
+          ${lampDot(activePw.timingLevel, activePw.timingPending || activePw.scoring)}
+          <strong>Pathway #${pwNum}: ${escapeHtml(activePw.title)}</strong>
+          <span class="wb-pw-part-count">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>
+        </div>
+        <div class="ff-deliver-remix-btns">
+          <button type="button" class="ontology-pill-btn is-remix" data-action="wb-remix" data-source-kind="pathway" data-source-id="${escapeHtml(activePw.id)}" data-target-method="sit">📦 Remix SIT</button>
+          <button type="button" class="ontology-pill-btn is-remix" data-action="wb-remix" data-source-kind="pathway" data-source-id="${escapeHtml(activePw.id)}" data-target-method="scamper">🔧 Remix SCAMPER</button>
+        </div>
+      </div>
+
+      <div class="wb-visual-chain">${tilesHtml}</div>
+      ${proposedRows}
+      ${bridgeBlock}
+      ${howControls}
+    </div>
+
+    <div class="ff-deliver-grid">
+      <section class="ff-deliver-panel" aria-label="Year readiness and research boosts">
+        <h4>Readiness &amp; Boosts</h4>
+        ${timingBar}
+        ${scoringBanner}
+        ${convBadges || rdBadge || argBadges ? `<div class="ontology-badges">${convBadges}${rdBadge}${argBadges}</div>` : ""}
+        <div class="ff-deliver-boost-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="tool-rd" data-pathway-id="${escapeHtml(activePw.id)}" ${hasRd ? "disabled" : ""}>${hasRd ? "✓ R&amp;D boost applied" : "🧪 Roll R&amp;D boost"}</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="tool-argument" data-pathway-id="${escapeHtml(activePw.id)}">⚖️ File fact-checked argument</button>
+        </div>
+      </section>
+
+      <section class="ff-deliver-panel" aria-label="Target crises and scoring">
+        <div class="ff-section-head">
+          <h4>Target Crises &amp; Scoring</h4>
+          <span class="ontology-meta">Toggle which crises this pathway addresses.</span>
+        </div>
+        <div class="ff-crisis-targets">${crisisPills || `<span class="ontology-meta">No crises on board yet.</span>`}</div>
+        <div class="ff-deliver-scores">
+          ${wiredRows || `<p class="ontology-empty">Tap a Crisis pill above to plug in and score this pathway.</p>`}
+        </div>
+      </section>
+    </div>
+
+    <div class="ff-wb-step-foot">
+      <button type="button" class="btn btn-ghost btn-sm" data-action="wb-set-step" data-step="ideate">← Back to Ideas</button>
+      <button type="button" class="btn btn-primary" data-action="toggle-workbench">Done → Back to 4-Lane View</button>
+    </div>
+  </div>`;
+}
+
+function renderWorkbenchModal(
   view,
   wb,
   tracks,
@@ -2911,41 +2737,92 @@ function renderWorkbenchStudio(
   pathways,
   crises,
   wires,
-  selected,
-  collapsedSet = new Set()
+  selected
 ) {
-  const ideasList = wb.ideas || wb.drafts || [];
-  const ideaCount = ideasList.length;
-  const ddNav = renderDoubleDiamondNav(wb, ideaCount, pathways.length);
-  const bodyHtml =
-    wb.diamond === "problem"
-      ? renderWorkbenchDiamond1(wb)
-      : renderWorkbenchDiamond2(
-          view,
-          wb,
-          useCases,
-          pathways,
-          crises,
-          wires,
-          selected,
-          collapsedSet
-        );
+  const step = wb.step || "picker";
+  const flow = wb.flow || "picker";
+  const flowMeta = WORKBENCH_FLOWS.find((f) => f.id === flow) || null;
+  const steps = flowMeta ? stepsForWorkbenchFlow(flow) : [];
 
-  const wbLaneNum = view?.boardFlow === "problem-first" ? "2" : "3";
-  return `<section id="ontology-lane-pathway" class="ontology-lane ontology-workbench" data-lane="pathway" data-drop="pathway" aria-label="Innovation Workbench">
-    <header class="wb-head">
-      <div class="wb-head-left">
-        <h2><span class="ontology-lane-num">${wbLaneNum}</span> Innovation Workbench</h2>
-        <span class="wb-head-sep" aria-hidden="true">/</span>
-        <span class="wb-head-subtitle">Design Thinking · Double Diamond</span>
+  const activeIdx = steps.findIndex((s) => s.id === step);
+  const renderFacet = (s, idx, sideCls) => {
+    const isActive = s.id === step;
+    const isDone = activeIdx > idx;
+    const pts =
+      sideCls === "is-diverge"
+        ? "2,20 18,7 119,2 119,38 18,33"
+        : "1,2 102,7 118,20 102,33 1,38";
+    return `<button type="button" class="ff-dd-half ${sideCls}${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}" data-action="wb-set-step" data-step="${escapeHtml(s.id)}" role="tab" aria-selected="${isActive ? "true" : "false"}">
+      <svg class="ff-dd-shape" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><polygon points="${pts}" /></svg>
+      <span class="ff-dd-label">${escapeHtml(s.label)}</span>
+    </button>`;
+  };
+
+  let stepperHtml = "";
+  if (step === "picker") {
+    stepperHtml = `<span class="ff-wb-step-label">Choose a Method</span>`;
+  } else if (steps.length === 4) {
+    stepperHtml = `<div class="ff-dd-stepper is-double" role="tablist" aria-label="Double Diamond phases">
+      <div class="ff-dd-diamond is-problem" title="Diamond 1 · Problem Space">
+        ${renderFacet(steps[0], 0, "is-diverge")}
+        ${renderFacet(steps[1], 1, "is-converge")}
       </div>
-      <div class="wb-head-right">
-        <button type="button" class="ontology-mini-btn is-accent" id="btn-close-workbench" data-action="toggle-workbench" title="Collapse back to 4-lane circuit view">⤡ Collapse</button>
+      <span class="ff-dd-pinch" aria-hidden="true">◆</span>
+      <div class="ff-dd-diamond is-solution" title="Diamond 2 · Solution Space">
+        ${renderFacet(steps[2], 2, "is-diverge")}
+        ${renderFacet(steps[3], 3, "is-converge")}
       </div>
-    </header>
-    ${ddNav}
-    ${bodyHtml}
-  </section>`;
+    </div>`;
+  } else {
+    stepperHtml = `<div class="ff-dd-stepper is-single" role="tablist" aria-label="Workbench phases">
+      <div class="ff-dd-diamond is-solution">
+        ${steps[0] ? renderFacet(steps[0], 0, "is-diverge") : ""}
+        ${steps[1] ? renderFacet(steps[1], 1, "is-converge") : ""}
+      </div>
+    </div>`;
+  }
+
+  let bodyHtml = "";
+  if (step === "discover") {
+    bodyHtml = renderWorkbenchDiscoverStep(wb);
+  } else if (step === "define") {
+    bodyHtml = renderWorkbenchDefineStep(wb);
+  } else if (step === "ideate") {
+    bodyHtml = renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected);
+  } else if (step === "deliver") {
+    bodyHtml = renderWorkbenchDeliverStep(
+      view,
+      wb,
+      pathways,
+      crises,
+      wires,
+      view?.enforceWorlds !== false
+    );
+  } else {
+    bodyHtml = renderWorkbenchPickerStep(wb, pathways);
+  }
+
+  return `<div class="ontology-modal-scrim ff-fullscreen-scrim">
+    <section id="ontology-workbench-modal" class="ff-fullscreen-modal ff-workbench-modal" role="dialog" aria-modal="true" tabindex="-1" data-dialog-screen="${escapeHtml(flow)}:${escapeHtml(step)}" aria-label="Innovation Workbench">
+      <header class="ff-fullscreen-head is-wb-head">
+        <div class="ff-fullscreen-head-left">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-workbench" data-action="toggle-workbench" title="Return to the 4-lane view">← 4-Lane View</button>
+          <div class="ff-wb-head-title">
+            <strong>Workbench</strong>
+            ${flowMeta && step !== "picker" ? `<span class="ff-wb-flow-pill">${flowMeta.icon} ${escapeHtml(flowMeta.label)}</span>` : ""}
+          </div>
+        </div>
+        <div class="ff-fullscreen-head-center">
+          ${stepperHtml}
+        </div>
+        <div class="ff-fullscreen-head-right">
+          ${step !== "picker" ? `<button type="button" class="btn btn-ghost btn-sm" data-action="wb-set-step" data-step="picker">Switch method</button>` : ""}
+          <button type="button" class="btn btn-primary btn-sm" data-action="toggle-workbench">Done</button>
+        </div>
+      </header>
+      <div class="ff-fullscreen-body">${bodyHtml}</div>
+    </section>
+  </div>`;
 }
 
 /**

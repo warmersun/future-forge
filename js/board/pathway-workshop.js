@@ -63,6 +63,7 @@ import {
 } from "../hex/evaluate.js?v=calm-stage-1";
 import { mountTrendChart, destroyTrendChart } from "../trend-chart.js?v=explorer-1";
 import {
+  milestonesForCapability,
   renderOntologyBoard,
   resolveChainHighlight,
   syncOntologyWireGeometry,
@@ -73,6 +74,7 @@ import {
   removeTechTrack,
   setChartOpen,
   dealMilestone as dealMilestoneOn,
+  undealMilestone as undealMilestoneOn,
   removeUseCase,
   addCustomUseCase,
   createPathway,
@@ -330,8 +332,11 @@ export function createPathwayWorkshop(api) {
   let editingPathwayId = null;
   let editHowBuffer = "";
   let selectedUseCaseIds = [];
-  let pickerOpen = false;
-  let pickerDomain = "all";
+  let techModalOpen = false;
+  let techModalView = "catalog";
+  let techModalFamilyId = null;
+  let techModalTechId = null;
+  let techModalTab = "capabilities";
   let customUseOpen = false;
   let writeOpen = false;
   let draftHow = "";
@@ -340,12 +345,17 @@ export function createPathwayWorkshop(api) {
   let summoningState = null;
   let draftingRoadblockId = null;
   let argumentModalOpen = false;
+  let argumentTargetPathwayId = null;
+  let argumentClaim = "";
   let argumentBusy = false;
   let openChallengerId = null;
   let roadblockDraft = "";
   let wired = false;
   let resizeObs = null;
   let wireRaf = 0;
+  let boardDialogOpener = null;
+  const nestedDialogOpeners = new Map();
+  const inertDialogBackground = new Set();
   let collectionCards = null;
   let collectionLoad = null;
   let collectorFilterTech = "all";
@@ -355,6 +365,10 @@ export function createPathwayWorkshop(api) {
   let boardFlow = "tech-first";
   let showTechHints = false;
   let workbenchOpen = false;
+  let wbFlow = "quick";
+  let wbStep = "picker";
+  let wbConvOpen = false;
+  let wbConvFamilyId = null;
   let wbDiamond = "problem";
   let wbConvPair = [];
   let wbConvCollapsed = false;
@@ -377,6 +391,7 @@ export function createPathwayWorkshop(api) {
   let wbDrafts = [];
   let wbStagedIds = [];
   let wbTargetPathwayId = null;
+  let wbLastAdded = null;
   let wbLensBusy = false;
   let wbBusyKind = null;
   let wbRailExpandedTechId = null;
@@ -413,6 +428,8 @@ export function createPathwayWorkshop(api) {
       const payload = {
         boardFlow,
         showTechHints,
+        flow: wbFlow,
+        step: wbStep,
         convPair: wbConvPair.slice(0, 2),
         convCollapsed: wbConvCollapsed,
         diamond: wbDiamond,
@@ -452,6 +469,10 @@ export function createPathwayWorkshop(api) {
     boardFlow = "tech-first";
     showTechHints = false;
     workbenchOpen = false;
+    wbFlow = "quick";
+    wbStep = "picker";
+    wbConvOpen = false;
+    wbConvFamilyId = null;
     wbDiamond = "problem";
     wbConvPair = [];
     wbConvCollapsed = false;
@@ -473,6 +494,7 @@ export function createPathwayWorkshop(api) {
     wbDrafts = [];
     wbStagedIds = [];
     wbTargetPathwayId = null;
+    wbLastAdded = null;
     wbLensBusy = false;
     wbBusyKind = null;
     wbRailExpandedTechId = null;
@@ -501,6 +523,12 @@ export function createPathwayWorkshop(api) {
           .slice(0, 2);
       }
       wbConvCollapsed = Boolean(parsed.convCollapsed);
+      if (["quick", "double-diamond", "sit", "scamper"].includes(parsed.flow)) {
+        wbFlow = parsed.flow;
+      }
+      if (["picker", "discover", "define", "ideate", "deliver"].includes(parsed.step)) {
+        wbStep = parsed.step;
+      }
       if (parsed.diamond === "problem" || parsed.diamond === "solution") {
         wbDiamond = parsed.diamond;
       }
@@ -741,13 +769,13 @@ export function createPathwayWorkshop(api) {
     const selectedUcs = selectedIds()
       .map((id) => current?.useCases?.[id])
       .filter(Boolean);
-    const convTechNames = wbConvPair
+    const isProblemFirst = boardFlow === "problem-first";
+    const convTechNames = (isProblemFirst ? wbConvPair : [])
       .map((id) => techById(id)?.name)
       .filter(Boolean);
     const activeTech = activeFocus ? techById(activeFocus) : null;
     const effectiveHmw = wbHmwBrief.trim();
     const fallbackScarcity = wbScarcityFocus || crises[0]?.name || "";
-    const isProblemFirst = boardFlow === "problem-first";
     const convergence = buildConvergenceCanvas(
       current?.techTracks || {},
       mission,
@@ -802,9 +830,18 @@ export function createPathwayWorkshop(api) {
     });
 
     const targetPw = resolveTargetPathway(pathways);
+    const liveLastAdded =
+      wbLastAdded && pathways.some((p) => p.id === wbLastAdded.pathwayId)
+        ? wbLastAdded
+        : null;
 
     return {
       open: workbenchOpen,
+      flow: wbFlow,
+      step: wbStep,
+      convOpen: wbConvOpen,
+      convFamilyId: wbConvFamilyId,
+      lastAdded: liveLastAdded,
       boardFlow,
       showTechHints,
       convergence,
@@ -940,6 +977,19 @@ export function createPathwayWorkshop(api) {
         ),
       };
     });
+  }
+
+  function milestoneHasMissingUseCases(current, milestone) {
+    return (milestone?.useCases || []).some((uc) => uc.id && !current.useCases?.[uc.id]);
+  }
+
+  function milestoneHasLinkedUseCases(current, techId, milestoneId) {
+    return Object.values(current.pathways || {}).some((pw) =>
+      pw.ingredients.some((ing) => (ing.useCaseIds || []).some((id) => {
+        const uc = current.useCases?.[id];
+        return uc?.techId === techId && uc.milestoneId === milestoneId;
+      }))
+    );
   }
 
   function viewOf(current) {
@@ -1124,6 +1174,61 @@ export function createPathwayWorkshop(api) {
       y
     );
 
+    const techModalTrack = (() => {
+      if (!techModalOpen || techModalView !== "detail" || !techModalTechId) return null;
+      const resolved = trackFor(techModalTechId);
+      if (!resolved) return null;
+      const row = current?.techTracks?.[techModalTechId] || null;
+      const dealt = new Set(row?.activeMilestoneIds || []);
+      const allTrends = resolved?.trends?.length
+        ? resolved.trends
+        : trendsForTech(techModalTechId);
+      const pickedTrendId = selectedTrendByTech.get(techModalTechId);
+      const activeTrend =
+        allTrends.find((t) => t.id === pickedTrendId) || allTrends[0] || null;
+      const allMilestones = (resolved?.milestones || [])
+        .map((m) => ({
+          ...m,
+          dealt: dealt.has(m.id),
+          missingUseCases: dealt.has(m.id) && milestoneHasMissingUseCases(current, m),
+          linkedUseCases: dealt.has(m.id) && milestoneHasLinkedUseCases(current, techModalTechId, m.id),
+          needed: neededMilestoneIds.has(m.id),
+          neededBy: neededByMilestone.get(m.id) || [],
+        }))
+        .sort(
+          (a, b) =>
+            Number(a.year) - Number(b.year) ||
+            String(a.id).localeCompare(String(b.id))
+        );
+      const capabilityText =
+        (resolved?.hasQuestOverride
+          ? resolved?.capability
+          : activeTrend?.capability) ||
+        resolved?.capability ||
+        "";
+      const trendSummaryText =
+        (resolved?.hasQuestOverride
+          ? resolved?.trendSummary
+          : activeTrend?.trendSummary || trendRateSummary(activeTrend)) ||
+        resolved?.trendSummary ||
+        "";
+      return {
+        techId: techModalTechId,
+        name: resolved?.name || techModalTechId,
+        icon: resolved?.icon || techById(techModalTechId)?.icon || "",
+        world: resolved?.world || "bits",
+        capability: capabilityText,
+        trendSummary: trendSummaryText,
+        chartOpen: true,
+        hasQuestOverride: resolved.hasQuestOverride,
+        trends: allTrends,
+        activeTrend,
+        descExpanded: true,
+        milestones: allMilestones,
+        capabilityGaps: gapsByTech.get(techModalTechId) || [],
+      };
+    })();
+
     return {
       year: y,
       boardFlow,
@@ -1148,12 +1253,21 @@ export function createPathwayWorkshop(api) {
       workbench,
       createBusy,
       summoning: summoningState,
-      pickerOpen,
-      pickerDomain,
+      pickerOpen: Boolean(techModalOpen),
+      techModal: {
+        open: Boolean(techModalOpen),
+        view: techModalView,
+        familyId: techModalFamilyId,
+        techId: techModalTechId,
+        tab: techModalTab,
+        track: techModalTrack,
+      },
       customUseOpen,
       writeOpen,
       draftHow,
       argumentModalOpen,
+      argumentTargetPathwayId,
+      argumentClaim,
       argumentBusy,
       coInventorSupported: Boolean(api.openCoInventor),
       selectedUseCaseIds,
@@ -1213,6 +1327,77 @@ export function createPathwayWorkshop(api) {
     }
   }
 
+  const modalSelector = '.ontology-modal-scrim > [role="dialog"][aria-modal="true"]';
+  const dialogTabStops = 'a[href], button, input, select, textarea, summary, [tabindex]';
+
+  function activeBoardDialog(root) {
+    return [...root.querySelectorAll(modalSelector)].at(-1);
+  }
+
+  function controlLocator(scope, control) {
+    if (!control || control === scope || !scope.contains(control)) return null;
+    const tag = control.localName;
+    const attributes = control.getAttributeNames()
+      .filter((name) => name.startsWith("data-") || ["id", "name", "href", "aria-label"].includes(name))
+      .map((name) => [name, control.getAttribute(name)]);
+    const matches = (container) => [...container.querySelectorAll(tag)]
+      .filter((candidate) => attributes.every(([name, value]) => candidate.getAttribute(name) === value));
+    const index = matches(scope).indexOf(control);
+    return (container) => matches(container)[index];
+  }
+
+  function syncDialogInert(dialog, root) {
+    const background = new Set();
+    const scope = root.closest("#screen-workshop") || root;
+    for (let el = dialog; el && el !== scope; el = el.parentElement) {
+      for (const sibling of el.parentElement.children) {
+        if (sibling !== el) background.add(sibling);
+      }
+    }
+    for (const el of inertDialogBackground) {
+      if (background.has(el)) continue;
+      el.inert = false;
+      inertDialogBackground.delete(el);
+    }
+    for (const el of background) {
+      if (el.inert) continue;
+      el.inert = true;
+      inertDialogBackground.add(el);
+    }
+  }
+
+  function restoreDialogFocus(root, previousDialog, previousFocus, findFocusedControl) {
+    const dialog = activeBoardDialog(root);
+    if (!dialog && !previousDialog) return;
+    syncDialogInert(dialog, root);
+    if (!dialog) {
+      const opener = boardDialogOpener?.(root);
+      (opener?.getClientRects().length ? opener : root).focus({ preventScroll: true });
+      boardDialogOpener = null;
+      nestedDialogOpeners.clear();
+      return;
+    }
+    if (!previousDialog) {
+      boardDialogOpener = findFocusedControl || (() =>
+        previousFocus?.isConnected && previousFocus !== root.ownerDocument.body ? previousFocus : root
+      );
+    } else if (dialog.id !== previousDialog.id && root.querySelector(`#${previousDialog.id}`)) {
+      nestedDialogOpeners.set(dialog.id, findFocusedControl);
+    }
+    const sameDialogScreen = dialog.id === previousDialog?.id &&
+      dialog.dataset.dialogScreen === previousDialog.dataset.dialogScreen;
+    const nestedOpener = previousDialog && dialog.id !== previousDialog.id
+      ? nestedDialogOpeners.get(previousDialog.id)
+      : null;
+    if (nestedOpener) nestedDialogOpeners.delete(previousDialog.id);
+    const control = sameDialogScreen ? findFocusedControl?.(dialog) : nestedOpener?.(dialog);
+    const focusTarget = control?.getClientRects().length && !control.disabled ? control : dialog;
+    focusTarget.focus({ preventScroll: true });
+    if (focusTarget === control && typeof previousFocus?.selectionStart === "number") {
+      control.setSelectionRange?.(previousFocus.selectionStart, previousFocus.selectionEnd, previousFocus.selectionDirection);
+    }
+  }
+
   function paint() {
     const root = rootEl();
     if (!root) return;
@@ -1221,6 +1406,13 @@ export function createPathwayWorkshop(api) {
     const prevScrollTop = root.scrollTop || 0;
     const prevStageScrollLeft = root.querySelector?.("[data-lanes-scroll]")?.scrollLeft || 0;
     const prevLaneScrollLeft = root.querySelector?.(".ontology-lanes")?.scrollLeft || 0;
+    const previousDialog = activeBoardDialog(root);
+    const previousFocus = root.ownerDocument?.activeElement;
+    const findFocusedControl = controlLocator(previousDialog || root, previousFocus);
+    const scrollByScreen = new Map([...root.querySelectorAll(".ff-fullscreen-modal")].map((dialog) => [
+      `${dialog.id}:${dialog.dataset.dialogScreen || ""}`,
+      dialog.querySelector(".ff-fullscreen-body").scrollTop,
+    ]));
 
     const view = isPathwayBoard(current) ? viewOf(current) : viewOf(null);
     lastHighlight = resolveChainHighlight(view);
@@ -1229,6 +1421,11 @@ export function createPathwayWorkshop(api) {
     }
     root.innerHTML = renderOntologyBoard(view);
 
+    restoreDialogFocus(root, previousDialog, previousFocus, findFocusedControl);
+    for (const dialog of root.querySelectorAll(".ff-fullscreen-modal")) {
+      const scrollTop = scrollByScreen.get(`${dialog.id}:${dialog.dataset.dialogScreen || ""}`);
+      if (scrollTop) dialog.querySelector(".ff-fullscreen-body").scrollTop = scrollTop;
+    }
     if (prevScrollTop) root.scrollTop = prevScrollTop;
     const scrollerEl = root.querySelector?.("[data-lanes-scroll]");
     if (scrollerEl && prevStageScrollLeft) scrollerEl.scrollLeft = prevStageScrollLeft;
@@ -1255,19 +1452,15 @@ export function createPathwayWorkshop(api) {
     const root = rootEl();
     if (!root?.querySelectorAll) return;
     const y = year();
-    const trackById = new Map((view?.tracks || []).map((t) => [t.techId, t]));
     for (const canvas of root.querySelectorAll("canvas[data-trend-tech]")) {
       const techId = canvas.getAttribute("data-trend-tech");
-      const trackView = trackById.get(techId);
-      const trend =
-        trackView?.activeTrend ||
-        (trackFor(techId)?.trends || [])[0] ||
-        trendsForTech(techId)[0] ||
-        null;
+      const trackView = view.techModal.track;
+      const trend = trackView?.activeTrend;
       if (!trend || trend.hasCurve === false || !trend.compounding || !trend.anchor) {
         continue;
       }
-      const neededMsList = (trackView?.milestones || []).filter(
+      const playableMilestones = milestonesForCapability(trackView);
+      const neededMsList = playableMilestones.filter(
         (m) => m.needed && m.capabilityId === trend.id
       );
       let neededThreshold = null;
@@ -1296,11 +1489,10 @@ export function createPathwayWorkshop(api) {
       const chart = mountTrendChart(canvas, trend, {
         yearNow: y,
         nowLabel: `NOW ${y}`,
-        compact: true,
-        playableMilestones: trackView?.milestones || [],
+        playableMilestones,
         ...(neededThreshold ? { neededThreshold } : {}),
         onClickMilestone: (milestoneId) => {
-          if (milestoneId) dealMilestone(techId, milestoneId);
+          if (milestoneId) toggleMilestone(techId, milestoneId);
         },
       });
       if (chart) charts.set(techId, chart);
@@ -1358,6 +1550,7 @@ export function createPathwayWorkshop(api) {
       }
     }
     const nextRdCount = countRdPathways(projected);
+    selectedUseCaseIds = selectedUseCaseIds.filter((id) => projected.useCases[id]);
     if (nextRdCount !== prevRdCount) {
       api.syncRdCount?.(nextRdCount);
     }
@@ -1494,7 +1687,11 @@ export function createPathwayWorkshop(api) {
     editingPathwayId = null;
     openChallengerId = null;
     argumentModalOpen = false;
-    pickerOpen = false;
+    techModalOpen = false;
+    techModalView = "catalog";
+    techModalFamilyId = null;
+    techModalTechId = null;
+    techModalTab = "capabilities";
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
@@ -1553,7 +1750,11 @@ export function createPathwayWorkshop(api) {
     openChallengerId = null;
     roadblockDraft = "";
     argumentModalOpen = false;
-    pickerOpen = false;
+    techModalOpen = false;
+    techModalView = "catalog";
+    techModalFamilyId = null;
+    techModalTechId = null;
+    techModalTab = "capabilities";
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
@@ -1632,7 +1833,41 @@ export function createPathwayWorkshop(api) {
     }
   }
 
-  function focusTech(id) {
+  function openTechCatalog(familyId = null) {
+    techModalOpen = true;
+    techModalView = "catalog";
+    techModalFamilyId = familyId ? String(familyId) : null;
+    paint();
+    return true;
+  }
+
+  function openTechDetail(techId, tab = "capabilities") {
+    const id = String(techId || "").trim();
+    if (!id) return false;
+    focusedTechId = id;
+    chartOverride.clear();
+    trackFor(id);
+    techModalOpen = true;
+    techModalView = "detail";
+    techModalTechId = id;
+    techModalTab = tab === "learn" ? "learn" : "capabilities";
+    let current = board();
+    if (!isPathwayBoard(current)) current = migrateToPathwayBoard(current || {});
+    if (!current.techTracks?.[id]) {
+      commit(addTechTrack(current, id), { bill: false });
+      return true;
+    }
+    paint();
+    return true;
+  }
+
+  function closeTechModal() {
+    techModalOpen = false;
+    paint();
+    return true;
+  }
+
+  function focusTech(id, opts = {}) {
     const techId = String(id || "");
     if (!techId) return;
     focusedTechId = techId;
@@ -1642,7 +1877,14 @@ export function createPathwayWorkshop(api) {
     trackFor(techId);
     let current = board();
     if (!isPathwayBoard(current)) current = migrateToPathwayBoard(current || {});
-    pickerOpen = false;
+    if (opts.openDetail === false) {
+      techModalOpen = false;
+    } else {
+      techModalOpen = true;
+      techModalView = "detail";
+      techModalTechId = techId;
+      techModalTab = "capabilities";
+    }
     commit(addTechTrack(current, techId), { bill: false });
   }
 
@@ -1652,7 +1894,7 @@ export function createPathwayWorkshop(api) {
     if (!milestone) return false;
     let current = board();
     if (!isPathwayBoard(current)) return false;
-    const alreadyDealt = (current.techTracks?.[techId]?.dealtMilestoneIds || []).includes(milestoneId);
+    const alreadyDealt = (current.techTracks?.[techId]?.activeMilestoneIds || []).includes(milestoneId);
     focusedTechId = techId;
     if (alreadyDealt && traceSelection?.type === "milestone" && traceSelection.id === milestoneId) {
       traceSelection = null;
@@ -1662,6 +1904,31 @@ export function createPathwayWorkshop(api) {
     traceSelection = { type: "milestone", id: milestoneId };
     commit(dealMilestoneOn(current, techId, milestone), { bill: false });
     return true;
+  }
+
+  function toggleMilestone(techId, milestoneId) {
+    const current = board();
+    if (!isPathwayBoard(current)) return false;
+    const active = current.techTracks?.[techId]?.activeMilestoneIds || [];
+    if (active.includes(milestoneId)) {
+      const milestone = trackFor(techId)?.milestones?.find((m) => m.id === milestoneId);
+      if (milestoneHasMissingUseCases(current, milestone)) {
+        focusedTechId = techId;
+        traceSelection = { type: "milestone", id: milestoneId };
+        return commit(dealMilestoneOn(current, techId, milestone), { bill: false });
+      }
+      if (milestoneHasLinkedUseCases(current, techId, milestoneId)) {
+        api.flashToast?.("This milestone supplies a Use Case to a Pathway.");
+        return false;
+      }
+      focusedTechId = techId;
+      if (traceSelection?.type === "milestone" && traceSelection.id === milestoneId) {
+        traceSelection = null;
+      }
+      commit(undealMilestoneOn(current, techId, milestoneId), { bill: false });
+      return true;
+    }
+    return dealMilestone(techId, milestoneId);
   }
 
   function selectedIds() {
@@ -2946,9 +3213,9 @@ export function createPathwayWorkshop(api) {
     }
   }
 
-  async function rollRdOnPathway() {
+  async function rollRdOnPathway(explicitPathwayId) {
     const current = board();
-    const pathwayId = focusedPathwayId || Object.keys(current?.pathways || {})[0];
+    const pathwayId = explicitPathwayId || focusedPathwayId || Object.keys(current?.pathways || {})[0];
     if (!pathwayId || !current?.pathways?.[pathwayId]) {
       api.flashToast?.("Create an invention or pathway in Lane 3 first.");
       return;
@@ -3170,6 +3437,7 @@ export function createPathwayWorkshop(api) {
     next = dealMilestoneOn(next, card.techId, milestone);
     focusedTechId = card.techId;
     traceSelection = { type: "tech", id: card.techId };
+    techModalOpen = false;
     trackFor(card.techId);
     commit(next, { bill: false });
     api.flashToast?.(
@@ -3266,7 +3534,11 @@ export function createPathwayWorkshop(api) {
     const cid = String(crisisId || "");
     const crisis = current.crises?.[cid];
     workbenchOpen = true;
+    wbFlow = "double-diamond";
+    wbMethod = "seed";
+    wbStep = "discover";
     wbDiamond = "problem";
+    wbConvOpen = false;
     if (crisis) {
       const clueId = `clue:crisis:${crisis.id}`;
       wbCluesTouched = true;
@@ -3317,22 +3589,94 @@ export function createPathwayWorkshop(api) {
 
   function openWorkbench(opts = {}) {
     workbenchOpen = true;
-    if (opts.diamond === "problem" || opts.diamond === "solution") {
-      wbDiamond = opts.diamond;
+    wbConvOpen = false;
+    if (
+      opts.step &&
+      ["picker", "discover", "define", "ideate", "deliver"].includes(opts.step)
+    ) {
+      wbStep = opts.step;
+      if (opts.flow && ["quick", "double-diamond", "sit", "scamper"].includes(opts.flow)) {
+        wbFlow = opts.flow;
+      }
+      wbDiamond =
+        wbStep === "discover" || wbStep === "define" ? "problem" : "solution";
+    } else if (opts.diamond === "problem") {
+      wbFlow = "double-diamond";
+      wbMethod = "seed";
+      wbDiamond = "problem";
+      wbStep = wbHmwLocked ? "define" : "discover";
     } else if (opts.method && ["seed", "sit", "scamper"].includes(opts.method)) {
       wbMethod = opts.method;
+      wbFlow =
+        opts.method === "sit"
+          ? "sit"
+          : opts.method === "scamper"
+            ? "scamper"
+            : wbFlow === "double-diamond"
+              ? "double-diamond"
+              : "quick";
       wbDiamond = "solution";
+      wbStep = "ideate";
+    } else if (opts.diamond === "solution") {
+      wbDiamond = "solution";
+      wbStep = wbStep === "deliver" ? "deliver" : "ideate";
     } else {
-      const hasBoardPathways = Object.keys(board()?.pathways || {}).length > 0;
-      if (!wbHmwLocked && !wbHmwBrief.trim() && wbDrafts.length === 0 && !hasBoardPathways) {
-        wbDiamond = "problem";
-      } else if (!wbDiamond) {
-        wbDiamond = "solution";
-      }
+      wbStep = "picker";
+      wbDiamond = "problem";
     }
-    if (opts.method && ["seed", "sit", "scamper"].includes(opts.method)) {
-      wbMethod = opts.method;
+    persistLocalWorkbench();
+    paint();
+    return true;
+  }
+
+  function openWorkbenchPicker() {
+    workbenchOpen = true;
+    wbStep = "picker";
+    wbConvOpen = false;
+    persistLocalWorkbench();
+    paint();
+    return true;
+  }
+
+  function openPathwayDetail(pathwayId) {
+    const id = String(pathwayId || "").trim();
+    if (!id || !board()?.pathways?.[id]) return false;
+    focusedPathwayId = id;
+    wbTargetPathwayId = id;
+    workbenchOpen = true;
+    wbStep = "deliver";
+    wbDiamond = "solution";
+    wbConvOpen = false;
+    persistLocalWorkbench();
+    paint();
+    return true;
+  }
+
+  function chooseWorkbenchFlow(flowId) {
+    const id = String(flowId || "");
+    if (!["quick", "double-diamond", "sit", "scamper"].includes(id)) return false;
+    workbenchOpen = true;
+    wbFlow = id;
+    wbMethod = id === "sit" ? "sit" : id === "scamper" ? "scamper" : "seed";
+    wbStep = id === "double-diamond" ? "discover" : "ideate";
+    wbDiamond = wbStep === "discover" ? "problem" : "solution";
+    wbConvOpen = false;
+    persistLocalWorkbench();
+    paint();
+    return true;
+  }
+
+  function setWorkbenchStep(stepId) {
+    const id = String(stepId || "");
+    if (!["picker", "discover", "define", "ideate", "deliver"].includes(id)) return false;
+    if ((id === "discover" || id === "define") && wbFlow !== "double-diamond") {
+      wbFlow = "double-diamond";
+      wbMethod = "seed";
     }
+    workbenchOpen = true;
+    wbStep = id;
+    wbDiamond = id === "discover" || id === "define" ? "problem" : "solution";
+    wbConvOpen = false;
     persistLocalWorkbench();
     paint();
     return true;
@@ -3340,17 +3684,25 @@ export function createPathwayWorkshop(api) {
 
   function closeWorkbench() {
     workbenchOpen = false;
+    wbConvOpen = false;
     paint();
     return true;
   }
 
   function toggleWorkbench() {
-    return workbenchOpen ? closeWorkbench() : openWorkbench();
+    return workbenchOpen ? closeWorkbench() : openWorkbenchPicker();
   }
 
   function setWorkbenchDiamond(diamond) {
     if (diamond !== "problem" && diamond !== "solution") return false;
     wbDiamond = diamond;
+    if (diamond === "problem") {
+      wbFlow = "double-diamond";
+      wbMethod = "seed";
+      wbStep = wbStep === "define" ? "define" : "discover";
+    } else if (wbStep === "picker" || wbStep === "discover" || wbStep === "define") {
+      wbStep = "ideate";
+    }
     persistLocalWorkbench();
     paint();
     return true;
@@ -3359,7 +3711,16 @@ export function createPathwayWorkshop(api) {
   function setWorkbenchMethod(method) {
     if (!["seed", "sit", "scamper"].includes(method)) return false;
     wbMethod = method;
+    wbFlow =
+      method === "sit"
+        ? "sit"
+        : method === "scamper"
+          ? "scamper"
+          : wbFlow === "double-diamond"
+            ? "double-diamond"
+            : "quick";
     wbDiamond = "solution";
+    wbStep = "ideate";
     persistLocalWorkbench();
     paint();
     return true;
@@ -3635,6 +3996,7 @@ export function createPathwayWorkshop(api) {
     wbHmwBrief = brief.slice(0, 280);
     wbHmwLocked = true;
     wbDiamond = "solution";
+    wbStep = "ideate";
     persistLocalWorkbench();
     paint();
     return true;
@@ -3754,8 +4116,11 @@ export function createPathwayWorkshop(api) {
     const method = targetMethod === "scamper" ? "scamper" : "sit";
     if (!selectRemixSeedByKey(`${sourceKind}:${sourceId}`)) return false;
     workbenchOpen = true;
+    wbFlow = method;
+    wbStep = "ideate";
     wbDiamond = "solution";
     wbMethod = method;
+    wbConvOpen = false;
     if (method === "scamper") {
       wbScamperLetters = recommendedScamperForSeed({ seedText: wbRemixSeed?.howText || "" });
     }
@@ -3787,8 +4152,11 @@ export function createPathwayWorkshop(api) {
     };
     wbScamperLetters = [...guide.scamper];
     wbSitLens = guide.sit;
+    wbFlow = "scamper";
     wbMethod = "scamper";
+    wbStep = "ideate";
     wbDiamond = "solution";
+    wbConvOpen = false;
     openChallengerId = null;
     workbenchOpen = true;
     persistLocalWorkbench();
@@ -4289,16 +4657,19 @@ export function createPathwayWorkshop(api) {
 
     const prevDrafts = [...wbDrafts];
     const prevStaged = [...wbStagedIds];
+    const prevLastAdded = wbLastAdded;
     wbDrafts = wbDrafts.filter((d) => d.id !== id);
     wbStagedIds = wbStagedIds.filter((x) => x !== id);
     focusedPathwayId = minted.pathwayId;
     wbTargetPathwayId = minted.pathwayId;
+    wbLastAdded = { pathwayId: minted.pathwayId, title: idea.title || "Idea" };
     traceSelection = { type: "pathway", id: minted.pathwayId };
 
     const ok = commit(minted.board, { bill: true });
     if (!ok) {
       wbDrafts = prevDrafts;
       wbStagedIds = prevStaged;
+      wbLastAdded = prevLastAdded;
       paint();
       return false;
     }
@@ -4381,6 +4752,7 @@ export function createPathwayWorkshop(api) {
       return false;
     }
 
+    if (wbLastAdded?.pathwayId === pathwayId) wbLastAdded = null;
     if (det.pathwayRemoved) {
       clearCardCollapse("pathway", pathwayId);
       clearCardCollapse("wb-pathway", pathwayId);
@@ -4440,6 +4812,7 @@ export function createPathwayWorkshop(api) {
     const next = removePathway(current, pathwayId);
     clearCardCollapse("pathway", pathwayId);
     clearCardCollapse("wb-pathway", pathwayId);
+    if (wbLastAdded?.pathwayId === pathwayId) wbLastAdded = null;
     if (focusedPathwayId === pathwayId) focusedPathwayId = null;
     if (wbTargetPathwayId === pathwayId) wbTargetPathwayId = null;
     if (editingPathwayId === pathwayId) {
@@ -4464,6 +4837,7 @@ export function createPathwayWorkshop(api) {
     wbDrafts = [...restoredList, ...wbDrafts];
     workbenchOpen = true;
     wbDiamond = "solution";
+    wbStep = "ideate";
     persistLocalWorkbench();
     paint();
     if (toPaint.length) {
@@ -4627,17 +5001,23 @@ export function createPathwayWorkshop(api) {
     const consumedSet = new Set(toFuseIds);
     const prevDrafts = [...wbDrafts];
     const prevStaged = [...wbStagedIds];
+    const prevLastAdded = wbLastAdded;
     wbDrafts = wbDrafts.filter((d) => !consumedSet.has(d.id));
     wbStagedIds = wbStagedIds.filter((id) => !consumedSet.has(id));
     for (const cid of consumedSet) clearCardCollapse("wb-idea", cid);
     focusedPathwayId = pathwayId;
     wbTargetPathwayId = pathwayId;
+    wbLastAdded = {
+      pathwayId,
+      title: drafts[drafts.length - 1]?.title || "Idea",
+    };
     expandCard("wb-pathway", pathwayId);
     traceSelection = { type: "pathway", id: pathwayId };
     const ok = commit(fused.board, { bill: true });
     if (!ok) {
       wbDrafts = prevDrafts;
       wbStagedIds = prevStaged;
+      wbLastAdded = prevLastAdded;
       paint();
       return false;
     }
@@ -4694,8 +5074,7 @@ export function createPathwayWorkshop(api) {
   function onClick(event) {
     const target = event.target;
     if (target?.getAttribute?.("data-action") === "close-picker") {
-      pickerOpen = false;
-      paint();
+      closeTechModal();
       return;
     }
     if (target?.getAttribute?.("data-action") === "close-roadblock-scrim") {
@@ -4785,12 +5164,33 @@ export function createPathwayWorkshop(api) {
     } else if (action === "toggle-card-collapse") {
       toggleCardCollapse(btn.getAttribute("data-collapse-key"));
       return;
-    } else if (action === "toggle-picker") {
-      pickerOpen = !pickerOpen;
+    } else if (action === "close-picker") {
+      if (target === btn) closeTechModal();
+      return;
+    } else if (action === "close-tech-modal") {
+      closeTechModal();
+      return;
+    } else if (action === "toggle-picker" || action === "open-tech-catalog") {
+      openTechCatalog();
+      return;
+    } else if (action === "open-tech-detail") {
+      openTechDetail(techId || id);
+      return;
+    } else if (action === "expand-tech-family") {
+      const fid = btn.getAttribute("data-family-id");
+      techModalFamilyId = techModalFamilyId === fid ? null : fid;
+    } else if (action === "tech-modal-tab") {
+      const nextTab = btn.getAttribute("data-tab");
+      techModalTab = nextTab === "learn" ? "learn" : "capabilities";
+    } else if (action === "select-capability") {
+      const capId = btn.getAttribute("data-capability-id");
+      if (techId && capId) {
+        selectedTrendByTech.set(techId, capId);
+      }
     } else if (action === "filter-picker-domain") {
-      pickerDomain = btn.getAttribute("data-domain") || "all";
+      techModalFamilyId = btn.getAttribute("data-domain") || null;
     } else if (action === "pick-tech") {
-      focusTech(techId || id);
+      focusTech(techId || id, { openDetail: true });
       return;
     } else if (action === "focus-tech") {
       const nextTech = techId || focusedTechId;
@@ -4814,11 +5214,17 @@ export function createPathwayWorkshop(api) {
       if (focusedTechId === techId) {
         focusedTechId = Object.keys(next.techTracks || {})[0] || null;
       }
+      if (techModalOpen && techModalView === "detail" && techModalTechId === techId) {
+        techModalOpen = false;
+      }
       commit(next, { bill: false });
       return;
     } else if (action === "learn-tech") {
       event.stopPropagation();
-      api.openLearnTech?.(techId);
+      openTechDetail(techId, "learn");
+      return;
+    } else if (action === "toggle-milestone") {
+      toggleMilestone(techId, btn.getAttribute("data-milestone-id"));
       return;
     } else if (action === "deal-milestone") {
       dealMilestone(techId, btn.getAttribute("data-milestone-id"));
@@ -4870,6 +5276,7 @@ export function createPathwayWorkshop(api) {
     } else if (action === "toggle-write") {
       writeOpen = !writeOpen;
     } else if (action === "ask-co-inventor") {
+      if (workbenchOpen) closeWorkbench();
       api.openCoInventor?.();
       return;
     } else if (action === "ask-ideas") {
@@ -4897,6 +5304,7 @@ export function createPathwayWorkshop(api) {
       const pwId = btn.getAttribute("data-pathway-id");
       clearCardCollapse("pathway", pwId);
       clearCardCollapse("wb-pathway", pwId);
+      if (wbLastAdded?.pathwayId === pwId) wbLastAdded = null;
       if (focusedPathwayId === pwId) focusedPathwayId = null;
       if (editingPathwayId === pwId) editingPathwayId = null;
       if (traceSelection?.type === "pathway" && traceSelection.id === pwId) {
@@ -4976,7 +5384,7 @@ export function createPathwayWorkshop(api) {
       return;
     } else if (action === "tool-rd") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
-      rollRdOnPathway().catch((e) => console.warn(e));
+      rollRdOnPathway(btn.getAttribute("data-pathway-id")).catch((e) => console.warn(e));
       return;
     } else if (action === "tool-argument") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
@@ -4984,6 +5392,8 @@ export function createPathwayWorkshop(api) {
         api.flashToast?.("Create a Pathway in Lane 3 first.");
         return;
       }
+      argumentTargetPathwayId = btn.getAttribute("data-pathway-id") || focusedPathwayId;
+      argumentClaim = "";
       argumentModalOpen = true;
     } else if (action === "close-argument") {
       argumentModalOpen = false;
@@ -5015,6 +5425,23 @@ export function createPathwayWorkshop(api) {
         btn.getAttribute("data-ingredient-id")
       );
       return;
+    } else if (action === "open-workbench-picker") {
+      openWorkbenchPicker();
+      return;
+    } else if (action === "open-pathway-detail") {
+      openPathwayDetail(btn.getAttribute("data-pathway-id"));
+      return;
+    } else if (action === "wb-choose-flow") {
+      chooseWorkbenchFlow(btn.getAttribute("data-flow"));
+      return;
+    } else if (action === "wb-set-step") {
+      setWorkbenchStep(btn.getAttribute("data-step"));
+      return;
+    } else if (action === "wb-toggle-conv") {
+      wbConvOpen = !wbConvOpen;
+    } else if (action === "wb-conv-expand-family") {
+      const fid = btn.getAttribute("data-family-id");
+      wbConvFamilyId = wbConvFamilyId === fid ? null : fid;
     } else if (action === "toggle-workbench") {
       toggleWorkbench();
       return;
@@ -5176,6 +5603,8 @@ export function createPathwayWorkshop(api) {
       wbDraftTitle = el.value.slice(0, 72);
     } else if (role === "wb-draft-text") {
       wbDraftText = el.value.slice(0, 1200);
+    } else if (el?.matches?.('#ontology-argument textarea[name="claim"]')) {
+      argumentClaim = el.value;
     }
   }
 
@@ -5217,6 +5646,10 @@ export function createPathwayWorkshop(api) {
 
   function onChange(event) {
     const root = rootEl();
+    if (event.target?.matches?.('#ontology-argument select[name="pathwayId"]')) {
+      argumentTargetPathwayId = event.target.value;
+      return;
+    }
     const seedSel = event.target?.closest?.("select[data-action='wb-pick-seed']");
     if (seedSel && root?.contains(seedSel)) {
       selectRemixSeedByKey(seedSel.value);
@@ -5240,16 +5673,55 @@ export function createPathwayWorkshop(api) {
     root.addEventListener("change", onChange);
     root.addEventListener("input", onInput);
     root.addEventListener("submit", onSubmit);
+    root.addEventListener("toggle", (event) => {
+      if (event.target.matches(".ontology-use-description")) scheduleWireSync();
+    }, true);
+    root.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const dialog = activeBoardDialog(root);
+      if (!dialog?.contains(event.target)) return;
+      const stops = [...dialog.querySelectorAll(dialogTabStops)].filter((el) =>
+        el.tabIndex >= 0 && !el.matches(":disabled") && el.getClientRects().length &&
+        api.canFocusDialogControl?.(el) !== false
+      );
+      const current = stops.indexOf(event.target);
+      const next = event.shiftKey
+        ? (current <= 0 ? stops.length - 1 : current - 1)
+        : (current + 1) % stops.length;
+      event.preventDefault();
+      (stops[next] || dialog).focus();
+    });
     if (typeof window !== "undefined") {
       window.addEventListener("resize", scheduleWireSync, { passive: true });
     }
     if (typeof document !== "undefined") {
       document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || !traceSelection) return;
-        if (pickerOpen || openChallengerId || argumentModalOpen) return;
+        if (event.key !== "Escape") return;
+        if (openChallengerId || argumentModalOpen) return;
         if (document.querySelector("#collector-cards")?.open) return;
-        traceSelection = null;
-        paint();
+        if (document.querySelector(".workshop-layout.is-vision-peek")) return;
+        if (wbConvOpen) {
+          wbConvOpen = false;
+          paint();
+          return;
+        }
+        if (workbenchOpen) {
+          closeWorkbench();
+          return;
+        }
+        if (techModalOpen) {
+          closeTechModal();
+          return;
+        }
+        if (customUseOpen) {
+          customUseOpen = false;
+          paint();
+          return;
+        }
+        if (traceSelection) {
+          traceSelection = null;
+          paint();
+        }
       });
     }
     api.onSignedIn?.(() => {
@@ -5473,10 +5945,18 @@ export function createPathwayWorkshop(api) {
           }
           wbDiamond = "solution";
           wbMethod = "seed";
+          if (wbStep === "picker" || wbStep === "discover" || wbStep === "define") {
+            wbStep = "ideate";
+          }
           paint();
         } else {
           selectedUseCaseIds = [ucId];
-          writeOpen = true;
+          workbenchOpen = true;
+          wbFlow = "quick";
+          wbMethod = "seed";
+          wbStep = "ideate";
+          wbDiamond = "solution";
+          persistLocalWorkbench();
           paint();
         }
       } else if (effectiveDrag.kind === "path") {
@@ -5660,9 +6140,17 @@ export function createPathwayWorkshop(api) {
     pickConvergenceTech,
     clearConvergencePair,
     toggleConvergenceCollapse,
+    openTechCatalog,
+    openTechDetail,
+    closeTechModal,
+    toggleMilestone,
     openWorkbenchForCrisis,
     commitProposedTech,
     openWorkbench,
+    openWorkbenchPicker,
+    openPathwayDetail,
+    chooseWorkbenchFlow,
+    setWorkbenchStep,
     closeWorkbench,
     toggleWorkbench,
     setWorkbenchDiamond,
@@ -5705,6 +6193,10 @@ export function createPathwayWorkshop(api) {
     fuseStagedIntoPathway,
     getWorkbenchState: () => ({
       open: workbenchOpen,
+      flow: wbFlow,
+      step: wbStep,
+      convOpen: wbConvOpen,
+      convFamilyId: wbConvFamilyId,
       diamond: wbDiamond,
       busy: wbLensBusy,
       busyKind: wbBusyKind,
@@ -5727,7 +6219,8 @@ export function createPathwayWorkshop(api) {
       const activeBatch = activeFocus ? sparkBatches.get(activeFocus) : null;
       const sparksList = activeBatch?.ideas || [];
       return {
-        pickerOpen: Boolean(pickerOpen),
+        pickerOpen: Boolean(techModalOpen),
+        techModalView: techModalOpen ? techModalView : null,
         openChallengerId: openChallengerId || null,
         argumentModalOpen: Boolean(argumentModalOpen),
         argumentBusy: Boolean(argumentBusy),
@@ -5742,6 +6235,8 @@ export function createPathwayWorkshop(api) {
         focusedPathwayId: focusedPathwayId || null,
         workbench: {
           open: Boolean(workbenchOpen),
+          flow: wbFlow || "quick",
+          step: wbStep || "picker",
           diamond: wbDiamond || "solution",
           busy: Boolean(wbLensBusy),
           hmwBrief: String(wbHmwBrief || "").trim(),

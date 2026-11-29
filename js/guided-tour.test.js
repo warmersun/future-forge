@@ -259,38 +259,68 @@ describe("resolveTourStep", () => {
     );
   });
 
-  it("W1–W4 guide Double-Diamond Workbench stages in place", () => {
-    const w1 = resolveTourStep(
-      base({ wb: { open: true, diamond: "problem" } })
+  it("W1–W4 guide Method-First Single-Screen Workbench stages in place", () => {
+    const picker = resolveTourStep(
+      base({ wb: { open: true, step: "picker" } })
     );
-    assert.equal(w1.id, "W1");
-    assert.equal(w1.target.selector, '[data-action="wb-lock-hmw"]');
+    assert.equal(picker.id, "W1");
+    assert.equal(picker.target.selector, ".ff-method-card");
+
+    const w1Discover = resolveTourStep(
+      base({ wb: { open: true, flow: "double-diamond", step: "discover", diamond: "problem" } })
+    );
+    assert.equal(w1Discover.id, "W1");
+    assert.equal(w1Discover.target.selector, '[data-action="wb-set-step"][data-step="define"]');
+
+    const w1Define = resolveTourStep(
+      base({ wb: { open: true, flow: "double-diamond", step: "define", diamond: "problem" } })
+    );
+    assert.equal(w1Define.id, "W1");
+    assert.equal(w1Define.target.selector, '[data-action="wb-lock-hmw"]');
 
     const w2 = resolveTourStep(
-      base({ wb: { open: true, diamond: "solution", ideaCount: 0 } })
+      base({ wb: { open: true, step: "ideate", diamond: "solution", ideaCount: 0 } })
     );
     assert.equal(w2.id, "W2");
     assert.equal(w2.target.selector, '[data-action="wb-deal-ai"]');
 
     const w3 = resolveTourStep(
-      base({ wb: { open: true, diamond: "solution", ideaCount: 3 } })
+      base({ wb: { open: true, step: "ideate", diamond: "solution", ideaCount: 3 } })
     );
     assert.equal(w3.id, "W3");
-    assert.equal(w3.target.selector, '[data-drop="wb-assemble-canvas"]');
+    assert.equal(w3.target.selector, '[data-action="wb-start-pathway"]');
+
+    const w4Advance = resolveTourStep(
+      base({
+        wb: { open: true, step: "ideate", diamond: "solution", ideaCount: 1 },
+        pathwayCount: 1,
+        unpluggedCount: 2,
+      })
+    );
+    assert.equal(w4Advance.id, "W4");
+    assert.equal(w4Advance.target.selector, '[data-action="wb-set-step"][data-step="deliver"]');
+
+    const w4Empty = resolveTourStep(base({
+      wb: { open: true, step: "deliver", diamond: "solution" },
+      pathwayCount: 0,
+      unpluggedCount: 2,
+    }));
+    assert.equal(w4Empty.title, "Go to Ideas");
+    assert.match(w4Empty.target.selector, /data-step="ideate"/);
 
     const w4Plug = resolveTourStep(
       base({
-        wb: { open: true, diamond: "solution", ideaCount: 1 },
+        wb: { open: true, step: "deliver", diamond: "solution", ideaCount: 1 },
         pathwayCount: 1,
         unpluggedCount: 2,
       })
     );
     assert.equal(w4Plug.id, "W4");
-    assert.equal(w4Plug.target.selector, ".wb-dock-right");
+    assert.equal(w4Plug.target.selector, ".ff-crisis-target-pill:not(.is-wired)");
 
     const w4Collapse = resolveTourStep(
       base({
-        wb: { open: true, diamond: "solution", ideaCount: 1 },
+        wb: { open: true, step: "deliver", diamond: "solution", ideaCount: 1 },
         pathwayCount: 1,
         unpluggedCount: 0,
       })
@@ -299,10 +329,20 @@ describe("resolveTourStep", () => {
     assert.equal(w4Collapse.target.selector, "#btn-close-workbench");
   });
 
-  it("L1–L5 walk the 4-lane causal chain", () => {
+  it("L1–L5 walk the 4-lane causal chain and emTech detail modal", () => {
     const l1 = resolveTourStep(base());
     assert.equal(l1.id, "L1");
     assert.equal(l1.target.selector, "#btn-add-tech");
+
+    const m4Detail = resolveTourStep(
+      base({
+        ui: { pickerOpen: true, techModalView: "detail" },
+        tracks: 1,
+        useCaseCount: 0,
+      })
+    );
+    assert.equal(m4Detail.id, "M4");
+    assert.equal(m4Detail.target.selector, '#ontology-tech-detail [data-action="toggle-milestone"]');
 
     const l2 = resolveTourStep(
       base({
@@ -314,9 +354,8 @@ describe("resolveTourStep", () => {
     assert.equal(l2.id, "L2");
     assert.equal(
       l2.target.selector,
-      '#ontology-lane-tech [data-action="deal-milestone"].is-latest-reached'
+      '#ontology-lane-tech [data-action="open-tech-detail"]'
     );
-    assert.deepEqual(l2.expandCard, { kind: "tech", id: "gene-sequencing" });
 
     const l3 = resolveTourStep(
       base({ tracks: 1, useCaseCount: 2, sparksCount: 3 })
@@ -378,7 +417,7 @@ describe("resolveTourStep", () => {
       })
     );
     assert.equal(l4Ask.id, "L4");
-    assert.equal(l4Ask.target.selector, "#btn-ask-ideas");
+    assert.equal(l4Ask.target.selector, "#btn-open-workbench");
 
     const l5 = resolveTourStep(
       base({
@@ -565,21 +604,21 @@ describe("queryTourTarget", () => {
   });
 
   it("resolves Workbench targets", () => {
-    const dockRight = { id: "dock-right" };
+    const pill = { id: "crisis-pill" };
     const root = {
       querySelector(sel) {
-        if (sel === ".wb-dock-right") return dockRight;
+        if (sel === ".ff-crisis-target-pill:not(.is-wired)") return pill;
         return null;
       },
     };
     const w4 = resolveTourStep(
       base({
-        wb: { open: true, diamond: "solution", ideaCount: 1 },
+        wb: { open: true, step: "deliver", diamond: "solution", ideaCount: 1 },
         pathwayCount: 1,
         unpluggedCount: 1,
       })
     );
-    assert.equal(queryTourTarget(w4, root), dockRight);
+    assert.equal(queryTourTarget(w4, root), pill);
   });
 
   it("preserves { kind: 'tech', id } lookup for ensureTourTargetVisible compatibility", () => {

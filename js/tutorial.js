@@ -152,6 +152,7 @@ export function tutorialCoInventResult(mode, extra) {
       };
     case "evaluate-convergence":
       return tutorialConvergence(extra);
+    case "workbench-lens":
     case "idea-sparks": {
       const techId = String(extra?.focusTechId || extra?.techId || "");
       const battery = techId === "battery";
@@ -163,6 +164,7 @@ export function tutorialCoInventResult(mode, extra) {
           blurb: how,
           insertText: how,
           howText: how,
+          techId: battery ? "battery" : "drones",
           year: 2026,
         }],
       };
@@ -287,6 +289,10 @@ function workshop(snap) {
   return snap?.screen === "workshop";
 }
 
+const closeWorkbenchTarget = sel('#ontology-workbench-modal [data-action="toggle-workbench"]');
+const backToIdeasTarget = sel('#ontology-workbench-modal [data-action="wb-set-step"][data-step="ideate"]');
+const quickInventTarget = sel('#ontology-workbench-modal [data-action="wb-choose-flow"][data-flow="quick"]');
+
 /**
  * @typedef {{ kind: string, selector?: string, id?: string, q?: number, r?: number }} TutorialTarget
  */
@@ -309,61 +315,117 @@ function workshop(snap) {
 export const TUTORIAL_STEPS = [
   {
     id: "deal-drones",
-    title: "1 · Deal a 2026 milestone",
-    body: "Drones already fly. Tap the lit 2026 milestone. Its use cases land in the next lane. No typing.",
-    targets: [sel('#ontology-lane-tech [data-tech-id="drones"] button.is-latest-reached')],
+    title: "1 · Open Drones & pick a 2026 milestone",
+    body: "Open Drones to view its capabilities and milestones, pick a lit 2026 milestone, then click Done → Back to 4-Lane View.",
+    targets: (s) =>
+      s.ui?.pickerOpen
+        ? [
+            sel('#ontology-tech-detail [data-action="toggle-milestone"]'),
+            sel('#ontology-tech-detail [data-action="close-tech-modal"]'),
+            sel("#ontology-tech-detail"),
+          ]
+        : [
+            sel('#ontology-lane-tech [data-tech-id="drones"] [data-action="open-tech-detail"]'),
+            sel("#ontology-lane-tech"),
+          ],
     dockVision: true,
-    advanceWhen: (s) => (s.useCaseCount || 0) > 0,
+    advanceWhen: (s) => (s.useCaseCount || 0) > 0 && !s.ui?.pickerOpen,
   },
   {
     id: "spark-mapper",
-    title: "2 · Make a Runoff Mapper",
-    body: "Ask for ideas, then tap + Add on Runoff Mapper. That one click places the invention. You do not type the how.",
-    targets: [
-      sel("#btn-ask-ideas"),
-      sel("#ontology-sparks"),
-    ],
+    title: "2 · Invent a Runoff Mapper in Workbench",
+    body: (s) =>
+      s.pathwayCount > 0
+        ? "Click Done to return to the 4-Lane View."
+        : "Click + Invent Pathway →, pick ⚡ Quick Invent, click ✨ Deal 3 Ideas (AI), then click → Start Pathway on Runoff Mapper.",
+    targets: (s) =>
+      s.wb?.open
+        ? s.pathwayCount > 0
+          ? [closeWorkbenchTarget]
+          : [
+            quickInventTarget,
+            sel('#ontology-workbench-modal [data-action="wb-deal-ai"]'),
+            sel('#ontology-workbench-modal [data-action="wb-start-pathway"]'),
+            closeWorkbenchTarget,
+          ]
+        : [sel("#btn-open-workbench")],
+    spotlight: (s) => (s.wb?.open ? [sel("#ontology-workbench-modal")] : [sel("#btn-open-workbench")]),
     dockVision: true,
-    advanceWhen: (s) => (s.pathwayCount || 0) >= 1,
+    advanceWhen: (s) => (s.pathwayCount || 0) >= 1 && !s.wb?.open,
   },
   {
     id: "add-battery",
-    title: "3 · Add Battery",
-    body: "Open Add tech, pick Battery, then tap its lit 2026 milestone.",
-    targets: [
-      sel("#btn-add-tech"),
-      sel('#ontology-tech-picker [data-tech-id="battery"]'),
-      sel('#ontology-lane-tech [data-tech-id="battery"] button.is-latest-reached'),
-    ],
+    title: "3 · Add Battery from Power / Energy",
+    body: "Click + Add tech, open ⚡ Power / Energy → Battery, pick its lit 2026 milestone, then click Done.",
+    targets: (s) =>
+      s.ui?.pickerOpen
+        ? [
+            sel('[data-action="expand-tech-family"][data-family-id="energy"]'),
+            sel('#ontology-tech-picker [data-tech-id="battery"]'),
+            sel('#ontology-tech-detail [data-action="toggle-milestone"]'),
+            sel('#ontology-tech-detail [data-action="close-tech-modal"]'),
+          ]
+        : [sel("#btn-add-tech")],
     dockVision: true,
-    advanceWhen: (s) => (s.batteryUseCount || 0) > 0,
+    advanceWhen: (s) => (s.batteryUseCount || 0) > 0 && !s.ui?.pickerOpen,
   },
   {
     id: "spark-pack",
     title: "3 · Make a Flight Pack",
-    body: "Ask for ideas on Battery, then tap + Add on Battery Flight Pack.",
-    targets: [
-      sel("#btn-ask-ideas"),
-      sel("#ontology-sparks"),
-    ],
+    body: "Open Workbench → Quick Invent → ✨ Deal 3 Ideas (AI), then add Battery Flight Pack to Pathway #1.",
+    targets: (s) =>
+      s.wb?.open
+        ? [
+            quickInventTarget,
+            sel('#ontology-workbench-modal [data-action="wb-deal-ai"]'),
+            sel('#ontology-workbench-modal [data-action="wb-add-to-pathway"]'),
+            sel('#ontology-workbench-modal [data-action="wb-start-pathway"]'),
+            closeWorkbenchTarget,
+          ]
+        : [sel("#btn-open-workbench")],
     dockVision: true,
-    advanceWhen: (s) => (s.pathwayCount || 0) >= 2 || Boolean(s.hasBattery),
+    advanceWhen: (s) => (s.pathwayCount || 0) >= 2 || Boolean(s.fused) || Boolean(s.hasBattery),
   },
   {
     id: "fuse-pack",
-    title: "3 · Alchemy-fuse",
-    body: "Open Fuse with… and join the Flight Pack to the Runoff Mapper. The bolt means the two techs make each other better.",
-    targets: [sel('[data-menu="fuse"]')],
+    title: "3 · Combine into one Pathway",
+    body: (s) =>
+      s.pathwayCount > 1
+        ? "Use ↩ on Battery Flight Pack to return it to Ideas, then add it to Pathway #1. Two techs working together spark Synergy."
+        : "Add Battery Flight Pack to Pathway #1. Two techs working together spark Synergy.",
+    targets: (s) =>
+      s.wb?.open
+        ? [
+            quickInventTarget,
+            backToIdeasTarget,
+            closeWorkbenchTarget,
+            sel('#ontology-workbench-modal .ff-ideate-pw-row:last-child [data-action="wb-return-ingredient"]'),
+            sel('#ontology-workbench-modal [data-action="wb-add-to-pathway"]'),
+          ]
+        : [sel("#btn-open-workbench")],
     dockVision: true,
+    skipIf: (s) => Boolean(s.fused) || (s.pathwayCount === 1 && Boolean(s.hasBattery)),
     advanceWhen: (s) => Boolean(s.fused),
   },
   {
     id: "plug-water",
     title: "4 · Plug into Clean Water",
-    body: "Open Plug into… and choose Clean Water. The wire is what gets scored.",
-    targets: [sel('[data-menu="plug"]')],
+    body: (s) =>
+      s.wired
+        ? "Click Done to return to the 4-Lane View."
+        : "In Deliver & Score (or via 🔌 Plug on Lane 3), plug your Pathway into Clean Water so it gets scored.",
+    targets: (s) =>
+      s.wb?.open
+        ? s.wired
+          ? [closeWorkbenchTarget]
+          : [
+            sel('#ontology-workbench-modal [data-step="deliver"]'),
+            sel('#ontology-workbench-modal [data-action="plug-pair"]'),
+            closeWorkbenchTarget,
+          ]
+        : [sel('[data-menu="plug"]'), sel('[data-action="open-pathway-detail"]')],
     dockVision: true,
-    advanceWhen: (s) => Boolean(s.wired),
+    advanceWhen: (s) => Boolean(s.wired) && !s.wb?.open,
   },
   {
     id: "clear-roadblock",
@@ -998,6 +1060,10 @@ export function createTutorial(opts = {}) {
 
   function onGate(e) {
     if (!open) return;
+    if (e.type === "keydown" && e.key === "Tab" &&
+        e.target?.closest?.('#ontology-board [role="dialog"][aria-modal="true"]')) {
+      return;
+    }
     if (e.type === "dblclick") {
       e.preventDefault();
       e.stopPropagation();
@@ -1022,6 +1088,7 @@ export function createTutorial(opts = {}) {
 
   function onFocusIn(e) {
     if (!open) return;
+    if (e.target?.matches?.('#ontology-board, #ontology-board [role="dialog"][aria-modal="true"]')) return;
     if (isAllowed(e.target)) return;
     if (e.target === document.body) return;
     try {
@@ -1052,10 +1119,10 @@ export function createTutorial(opts = {}) {
     if (current?.mode !== "act") return false;
     if (deniedSels.some((s) => el.closest(s))) return false;
     if (allowedEls.some((t) => t.isConnected && (t === el || t.contains(el)))) return true;
-    const liveClickable = clickableTargets(current)
-      .map((t) => queryTutorialTarget(t))
-      .filter(Boolean);
-    return liveClickable.some((t) => t === el || t.contains(el));
+    return clickableTargets(current).some((target) => {
+      if (target.selector && el.closest(target.selector)) return true;
+      return queryTutorialTarget(target)?.contains(el);
+    });
   }
 
   function typingFieldFocused() {
@@ -1073,6 +1140,7 @@ export function createTutorial(opts = {}) {
   return {
     start,
     close,
+    canFocusDialogControl: (el) => !open || isAllowed(el),
     refresh: () => {
       if (!open) return;
       void refreshNow();

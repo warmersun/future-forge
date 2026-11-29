@@ -420,6 +420,39 @@ export function dealMilestone(board, techId, milestone) {
   return bump(next);
 }
 
+/**
+ * Un-deal a milestone from Lane 1 & remove its unused Use Cases from Lane 2.
+ * Preserves any Use Case already attached to a Pathway ingredient.
+ */
+export function undealMilestone(board, techId, milestoneId) {
+  const next = clone(board);
+  const track = next.techTracks?.[techId];
+  const msId = String(milestoneId || "");
+  if (!track || !msId) return next;
+
+  const usedUcIds = new Set();
+  for (const pw of Object.values(next.pathways || {})) {
+    for (const ing of pw.ingredients || []) {
+      for (const ucId of ing.useCaseIds || []) usedUcIds.add(ucId);
+    }
+  }
+
+  let keptAny = false;
+  for (const [ucId, uc] of Object.entries(next.useCases || {})) {
+    if (uc.techId === techId && uc.milestoneId === msId) {
+      if (usedUcIds.has(ucId)) {
+        keptAny = true;
+      } else {
+        delete next.useCases[ucId];
+      }
+    }
+  }
+  if (!keptAny) {
+    track.activeMilestoneIds = (track.activeMilestoneIds || []).filter((id) => id !== msId);
+  }
+  return bump(next);
+}
+
 export function removeUseCase(board, useCaseId) {
   const next = clone(board);
   const uc = next.useCases?.[useCaseId];

@@ -25,7 +25,11 @@ import {
   milestonePlayable,
   buildBackcastCandidates,
   matchIdeaToOntology,
+  EMTECH_FAMILIES,
+  familyForTechId,
+  buildFamilyCatalog,
 } from "./index.js";
+import { TECHS } from "../data.js";
 
 describe("resolveTechTrack", () => {
   it("prefers structured quest ontology over the catalog label", () => {
@@ -142,5 +146,35 @@ A device cart with a volunteer runbook.
     assert.equal(match.techId, null);
     assert.equal(match.milestone, null);
     assert.equal(match.useCase, null);
+  });
+
+  it("maps all 29 catalog TECHS cleanly into 11 EMTECH_FAMILIES without duplicates or omissions", () => {
+    assert.equal(EMTECH_FAMILIES.length, 11);
+    const mappedIds = EMTECH_FAMILIES.flatMap((f) => f.techIds);
+    const uniqueMapped = new Set(mappedIds);
+    assert.equal(uniqueMapped.size, mappedIds.length, "no duplicate techIds across families");
+    assert.equal(uniqueMapped.size, TECHS.length, "covers every TECHS entry");
+    for (const t of TECHS) {
+      assert.ok(uniqueMapped.has(t.id), `TECHS entry ${t.id} must be in EMTECH_FAMILIES`);
+      assert.ok(familyForTechId(t.id), `familyForTechId(${t.id}) returns a family`);
+    }
+
+    const catalog = TECHS.map((t) => ({
+      id: t.id,
+      name: t.name,
+      icon: t.icon,
+      world: t.polarity,
+      onBoard: t.id === "solar",
+      recommended: t.id === "battery",
+      why: t.summary,
+      costLabel: "",
+    }));
+    const grouped = buildFamilyCatalog(catalog);
+    assert.equal(grouped.length, 11);
+    const energyFam = grouped.find((f) => f.id === "energy");
+    assert.equal(energyFam.isMulti, true);
+    assert.equal(energyFam.onBoard, true);
+    assert.equal(energyFam.recommended, true);
+    assert.equal(energyFam.members.length, 8);
   });
 });
