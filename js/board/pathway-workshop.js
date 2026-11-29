@@ -923,15 +923,24 @@ export function createPathwayWorkshop(api) {
   function trackFor(techId) {
     const cached = tracks.get(techId);
     const liveTrends = trendsForTech(techId);
-    if (cached && cached._trendCount === liveTrends.length) return cached;
+    const livePredictions = api.getPredictions?.() || [];
+    const predSig = `${livePredictions.length}:${livePredictions[0]?.id || ""}:${livePredictions.at(-1)?.id || ""}`;
+    if (
+      cached &&
+      cached._trendCount === liveTrends.length &&
+      cached._predSig === predSig
+    ) {
+      return cached;
+    }
     const track = resolveTechTrack(techId, {
       quest: api.getMission?.() || null,
-      predictions: api.getPredictions?.() || [],
+      predictions: livePredictions,
       trends: liveTrends,
       collectorCards: collectionCards || [],
     });
     if (track) {
       track._trendCount = liveTrends.length;
+      track._predSig = predSig;
       tracks.set(techId, track);
     }
     return track;
@@ -1261,6 +1270,7 @@ export function createPathwayWorkshop(api) {
         techId: techModalTechId,
         tab: techModalTab,
         track: techModalTrack,
+        predictionsBankTitle: String(api.getPredictionsBank?.()?.title || "").trim(),
       },
       customUseOpen,
       writeOpen,
@@ -1850,7 +1860,8 @@ export function createPathwayWorkshop(api) {
     techModalOpen = true;
     techModalView = "detail";
     techModalTechId = id;
-    techModalTab = tab === "learn" ? "learn" : "capabilities";
+    techModalTab =
+      tab === "learn" || tab === "predictions" ? tab : "capabilities";
     let current = board();
     if (!isPathwayBoard(current)) current = migrateToPathwayBoard(current || {});
     if (!current.techTracks?.[id]) {
@@ -5181,7 +5192,8 @@ export function createPathwayWorkshop(api) {
       techModalFamilyId = techModalFamilyId === fid ? null : fid;
     } else if (action === "tech-modal-tab") {
       const nextTab = btn.getAttribute("data-tab");
-      techModalTab = nextTab === "learn" ? "learn" : "capabilities";
+      techModalTab =
+        nextTab === "learn" || nextTab === "predictions" ? nextTab : "capabilities";
     } else if (action === "select-capability") {
       const capId = btn.getAttribute("data-capability-id");
       if (techId && capId) {

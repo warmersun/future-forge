@@ -173,7 +173,7 @@ import {
 } from "./idea-cards.js";
 import { localPose } from "./challenge-pose.js";
 import { createHexWorkshop } from "./hex/hex-workshop.js?v=calm-stage-2";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-7";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-8";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -286,6 +286,7 @@ import {
   getWorldForesightBank,
   setWorldForesightBank,
 } from "./sim/world-foresight.js";
+import { resolveExplorerBank } from "./capability-explorer-model.js";
 import {
   renderShareCard,
   downloadDataUrl,
@@ -1853,6 +1854,18 @@ function activePinnedBank() {
   return bankForRun(state);
 }
 
+function activeWorkshopPredictionsBank() {
+  return (
+    resolveExplorerBank({
+      mission: state.mission,
+      runWorld: state.runWorld,
+      pinnedPredictionsBank: state.pinnedPredictionsBank,
+      ambientBank: getWorldForesightBank(),
+      scenarioPremise: liveScenarioPremise(),
+    }).bank || null
+  );
+}
+
 function liveScenarioPremise() {
   const companion = state.mission?.companion;
   if (!companion?.exploration) return null;
@@ -1915,7 +1928,8 @@ function ensureHexWorkshop() {
     getMission: () => state.mission || null,
     isTutorial: () => Boolean(state.tutorialRun),
     canFocusDialogControl: (el) => tutorialCtl.canFocusDialogControl(el),
-    getPredictions: () => activePinnedBank()?.predictions || [],
+    getPredictions: () => activeWorkshopPredictionsBank()?.predictions || [],
+    getPredictionsBank: () => activeWorkshopPredictionsBank(),
     getTrends: (techId) =>
       mergeTrendsForStack({
         catalog: state.hostedTrends || [],
@@ -24091,7 +24105,15 @@ async function loadPredictionsFromServer() {
     const data = await res.json();
     if (!data?.bank) return;
     const set = setWorldForesightBank(data.bank);
-    if (!set.ok) console.warn("[predictions] server bank rejected", set.errors);
+    if (set.ok) {
+      console.log(
+        `[predictions] Loaded ${set.count} predictions from ${data.source || "the server"}${
+          data.fallback ? " (fallback)" : ""
+        }`
+      );
+    } else {
+      console.warn("[predictions] server bank rejected", set.errors);
+    }
   } catch {
     /* offline / static — no bank; bulletins read as a quiet year */
   } finally {

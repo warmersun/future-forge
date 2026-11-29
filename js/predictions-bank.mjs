@@ -205,7 +205,11 @@ export function lastPredictionsLoad() {
  */
 export async function predictionsApiResponse(url) {
   const refresh = typeof url === "string" && /[?&]refresh=1(?:&|$)/.test(url);
-  const load = refresh || !lastLoad ? await loadPredictionsBank() : lastLoad;
+  let load = lastLoad;
+  if (refresh || !load) {
+    load = await loadPredictionsBank();
+    logPredictionsLoad(load);
+  }
   return {
     ok: load.ok,
     source: displaySource(load.source),
@@ -223,7 +227,7 @@ export function displaySource(ref) {
   return rel && !rel.startsWith("..") ? rel : path.basename(ref);
 }
 
-/** Console lines for server boot. */
+/** Console lines for a server load. */
 export function logPredictionsLoad(load, log = console) {
   if (!load) return;
   const where = displaySource(load.source);

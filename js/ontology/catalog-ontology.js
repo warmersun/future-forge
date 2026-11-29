@@ -877,9 +877,7 @@ export function mergeExternalMilestones(track, predictions = [], trends = []) {
   const fallbackUses = (status) =>
     (milestones.find((m) => m.status === status && !m.isHistoryAnchor) || milestones[0])?.useCases || [];
 
-  let bankAdded = 0;
   for (const row of predictions || []) {
-    if (bankAdded >= 3) break;
     if (!row || !Array.isArray(row.techIds) || !row.techIds.includes(track.techId)) continue;
     const year = Number(row.year);
     if (!Number.isFinite(year)) continue;
@@ -892,6 +890,8 @@ export function mergeExternalMilestones(track, predictions = [], trends = []) {
       year > 2026 || row.kind === "prediction" || row.claimBand === "near" || row.claimBand === "frontier"
         ? "predicted"
         : "reached";
+    const attributionName =
+      typeof row.attribution === "string" ? row.attribution : row.attribution?.name;
     const slug = `bank-${row.id || year}`;
     milestones.push({
       id: `ms-${track.techId}-${slug}`,
@@ -899,7 +899,8 @@ export function mergeExternalMilestones(track, predictions = [], trends = []) {
       label,
       detail: String(row.detail || "").slice(0, 280),
       status,
-      attribution: String(row.speaker || row.attribution || row.sourceNote || "").slice(0, 160),
+      attribution: String(row.speaker || attributionName || "").trim().slice(0, 160),
+      sourceNote: String(row.sourceNote || "").trim().slice(0, 200),
       origin: "bank",
       useCases: deriveExternalUseCases({
         techId: track.techId,
@@ -911,7 +912,6 @@ export function mergeExternalMilestones(track, predictions = [], trends = []) {
         fallback: fallbackUses(status),
       }),
     });
-    bankAdded += 1;
   }
 
   for (const trend of trends || []) {

@@ -2631,17 +2631,19 @@ describe("pathway workshop", () => {
     assert.equal(h.board.techTracks["quantum-internet"].activeMilestoneIds.includes(qrngId), false);
   });
 
-  it("filters chart milestones by capability, keeping milestones with no capability assignment", () => {
+  it("excludes bank rows from capability charts and keeps unassigned quest milestones", () => {
     const track = {
       activeTrend: { id: "range" },
       milestones: [
         { id: "quest" },
         { id: "km", capabilityId: "range", value: 25 },
         { id: "wh", capabilityId: "energy", value: 15000000 },
+        { id: "prediction", origin: "bank", year: 2031 },
       ],
     };
     assert.deepEqual(milestonesForCapability(track).map((m) => m.id), ["quest", "km"]);
     assert.deepEqual(milestonesForCapability({ ...track, milestones: [track.milestones[2]] }), []);
+    assert.deepEqual(milestonesForCapability(track, null).map((m) => m.id), ["quest", "km", "wh"]);
   });
 
   it("uses 11-family catalog without Learn book buttons, and puts About inside emTech detail modal", () => {
@@ -2858,5 +2860,65 @@ describe("pathway workshop", () => {
     assert.equal(h.board.pathways[pwId].ingredients[0].techId, "gene-sequencing");
     assert.equal(h.board.pathways[pwId].ingredients[0].techStatus, "committed");
     assert.deepEqual(billedTechs, ["gene-sequencing"]);
+  });
+
+  it("surfaces side-loaded predictions in the emTech detail modal (preview + full Predictions tab) and refreshes when loaded asynchronously", () => {
+    let bank = null;
+    const h = harness({
+      api: {
+        getPredictions: () => bank?.predictions || [],
+        getPredictionsBank: () => bank,
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Dust Ridge",
+      pressure: { "Power": 3 },
+      spotlight: { techId: "ai" },
+    });
+
+    // Initially no predictions loaded -> no Predictions tab
+    h.ws.openTechDetail("ai");
+    assert.doesNotMatch(h.root.innerHTML, /data-tab="predictions"/);
+
+    // Side-loaded bank arrives asynchronously -> repaint invalidates trackFor cache and surfaces all rows
+    bank = {
+      id: "situational-awareness-q3-2026",
+      title: "Situational Awareness LP: Letter 5 (Q3 2026) AI outlook",
+      predictions: [
+        { id: "sa-1", year: 2025, kind: "milestone", techIds: ["ai"], headline: "RL becomes majority of frontier lab compute", detail: "Long reasoning chains.", claimBand: "now", attribution: { name: "Research & Analysis" }, sourceNote: "Section Ia" },
+        { id: "sa-2", year: 2026, kind: "milestone", techIds: ["ai"], headline: "AI cuts custom chip design time in half", detail: "RTL synthesis copilot.", claimBand: "near", sourceNote: "Section Ib" },
+        { id: "sa-3", year: 2027, kind: "prediction", techIds: ["ai"], headline: "Automated AI researcher speeds algorithmic gains", detail: "Autonomous lab loops.", claimBand: "near", sourceNote: "Section II" },
+        { id: "sa-4", year: 2028, kind: "prediction", techIds: ["ai"], headline: "Gigawatt training clusters go online", detail: "Dedicated power campuses.", claimBand: "frontier", sourceNote: "Appendix A" },
+        { id: "sa-5", year: 2031, kind: "prediction", techIds: ["ai"], headline: "Self-improving datacenter robotics supply chain", detail: "Closed-loop buildouts.", claimBand: "frontier", sourceNote: "Section IV" },
+      ],
+    };
+    h.ws.paint();
+
+    // Capabilities tab immediately shows bank preview + Predictions (5) tab
+    assert.match(h.root.innerHTML, /data-tab="predictions"[^>]*>🔮 Predictions \(5\)/);
+    assert.match(h.root.innerHTML, /Situational Awareness LP: Letter 5 \(Q3 2026\) AI outlook/);
+    assert.match(h.root.innerHTML, /See all 5 predictions →/);
+    assert.match(h.root.innerHTML, /AI cuts custom chip design time in half/);
+
+    // Switch to full Predictions tab -> all 5 predictions render across QUEST YEAR divider and can be picked
+    h.ws.openTechDetail("ai", "predictions");
+    assert.match(h.root.innerHTML, /class="ff-tech-predictions-view"/);
+    assert.match(h.root.innerHTML, /Self-improving datacenter robotics supply chain/);
+    assert.match(h.root.innerHTML, /🔮 Recorded · In play<\/span>/);
+    assert.match(h.root.innerHTML, /🔮 Forecast · In play<\/span>/);
+    assert.match(h.root.innerHTML, /🔮 Forecast · Ahead<\/span>/);
+    assert.match(h.root.innerHTML, /Source: Research &amp; Analysis · Section Ia<\/span>/);
+    assert.match(h.root.innerHTML, /Source: Section Ib<\/span>/);
+    const predMatch = h.root.innerHTML.match(
+      /data-action="toggle-milestone" data-tech-id="ai" data-milestone-id="([^"]*sa-3[^"]*)"/
+    );
+    assert.ok(predMatch, "expected pickable side-loaded prediction milestone");
+    assert.equal(h.ws.toggleMilestone("ai", predMatch[1]), true);
+    assert.equal(h.board.techTracks.ai.activeMilestoneIds.includes(predMatch[1]), true);
+    assert.ok(Object.keys(h.board.useCases).length >= 1, "picking a prediction deals its Use Cases onto Lane 2");
+
+    h.year = 2024;
+    h.ws.paint();
+    assert.match(h.root.innerHTML, /🔮 Recorded · Ahead<\/span>/);
   });
 });

@@ -174,4 +174,22 @@ describe("catalog ontology", () => {
     assert.equal(qrngMs.useCases[0].title, "Clinic key seeding");
     assert.equal(activeQrng.some((m) => m.capabilityId === "qkd-fiber-distance-km"), false);
   });
+
+  it("merges all matching side-loaded predictions without truncating past 3 rows", () => {
+    const base = catalogTrack("ai");
+    const rows = [2025, 2026, 2027, 2028, 2029, 2031].map((yr, i) => ({
+      id: `sa-row-${i + 1}`,
+      year: yr,
+      kind: yr > 2026 ? "prediction" : "milestone",
+      techIds: ["ai", "computing"],
+      headline: `AI milestone ${yr} #${i + 1}`,
+      detail: `Detailed AI milestone for ${yr}.`,
+      claimBand: yr > 2026 ? "near" : "now",
+      sourceNote: `Letter p${i + 1}`,
+    }));
+    const merged = mergeExternalMilestones(base, rows);
+    const bankRows = merged.milestones.filter((m) => m.origin === "bank");
+    assert.equal(bankRows.length, 6);
+    assert.ok(bankRows.some((m) => m.year === 2031 && m.status === "predicted"));
+  });
 });
