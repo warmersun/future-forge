@@ -977,7 +977,7 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
       ? `${tech.icon ? `${tech.icon} ` : "💡 "}${tech.name}`
       : isUnbound
         ? "🧭 Problem Idea · Tech TBD"
-        : "🤝 Human Step",
+        : "🛠️ Non-emTech",
     author: "player",
     title,
     howText,
@@ -1622,7 +1622,7 @@ export function localWorkbenchLensDrafts(opts = {}) {
         {
           id: "seed-problem-handoff",
           lens: "seed",
-          lensLabel: "🤝 Seed · Human Bridge",
+          lensLabel: "🛠️ Seed · Non-emTech",
           title: clip(`${stakeholder} handoff & ledger`, 64),
           howText: `${stakeholder} pairs local dispatches with a signed open community log in ${place} so partners verify every outcome firsthand.`,
           techId: null,
@@ -1658,7 +1658,7 @@ export function localWorkbenchLensDrafts(opts = {}) {
       {
         id: `seed-${slug(techName)}-handoff`,
         lens: "seed",
-        lensLabel: "💡 Seed · Human Bridge",
+        lensLabel: "🛠️ Seed · Non-emTech",
         title: clip(`${stakeholder} handoff & ledger`, 64),
         howText: `${stakeholder} pairs ${techB ? "local" : techName.toLowerCase()} dispatches with a signed local log in ${place} so partners verify every unit firsthand.`,
         techId: null,

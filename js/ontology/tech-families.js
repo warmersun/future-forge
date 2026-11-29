@@ -27,7 +27,7 @@ export const EMTECH_FAMILIES = Object.freeze([
   {
     id: "ai",
     label: "AI",
-    icon: "✦",
+    icon: "🧠",
     world: "bits",
     primaryTechId: "ai",
     subtitle: "Models, vision, speech & reasoning",
@@ -63,7 +63,7 @@ export const EMTECH_FAMILIES = Object.freeze([
   {
     id: "crypto",
     label: "Crypto",
-    icon: "Ƀ",
+    icon: "🪙",
     world: "split",
     primaryTechId: "crypto",
     subtitle: "Tamper-evident ledgers & programmable escrow",
@@ -72,7 +72,7 @@ export const EMTECH_FAMILIES = Object.freeze([
   {
     id: "iot",
     label: "IoT",
-    icon: "◎",
+    icon: "📡",
     world: "split",
     primaryTechId: "iot",
     subtitle: "Connected field sensors & actuators",
@@ -81,7 +81,7 @@ export const EMTECH_FAMILIES = Object.freeze([
   {
     id: "print3d",
     label: "3D Printing & Matter",
-    icon: "▣",
+    icon: "🖨️",
     world: "split",
     primaryTechId: "print3d",
     subtitle: "Additive fabrication, engineered materials & nano",
@@ -108,7 +108,7 @@ export const EMTECH_FAMILIES = Object.freeze([
   {
     id: "networks",
     label: "Networks",
-    icon: "⛓",
+    icon: "🌐",
     world: "bits",
     primaryTechId: "networks",
     subtitle: "Satellite mesh, fiber & quantum links",

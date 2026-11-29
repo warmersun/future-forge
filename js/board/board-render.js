@@ -24,7 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { CHALLENGE_ANGLES, DOMAINS, TECHS } from "../data.js";
 import { techLearnCardHtml } from "../learn-stack.js";
-import { buildFamilyCatalog } from "../ontology/tech-families.js";
+import { buildFamilyCatalog, familyForTechId } from "../ontology/tech-families.js";
 import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
 
 export function escapeHtml(value) {
@@ -49,8 +49,8 @@ const WORLD_META = {
     title: "Bridge — spans both Bits and Atoms (connects digital and physical worlds)",
   },
   plain: {
-    label: "Human",
-    title: "Human — people, policy, or local operational step (bridges any world)",
+    label: "Non-emTech",
+    title: "Non-emTech — an ordinary invention that needs no emerging technology (e.g. build more farms); docks with any world",
   },
 };
 
@@ -60,7 +60,7 @@ const WORLD_SVG_ATOMS = `<svg class="ontology-world-svg is-atoms" viewBox="0 0 1
 
 const WORLD_SVG_LINK = `<svg class="ontology-world-link-svg" viewBox="0 0 12 10" width="10" height="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5h9M3.5 2.8 1.5 5l2 2.2M8.5 2.8 10.5 5l-2 2.2"/></svg>`;
 
-const WORLD_SVG_PLAIN = `<svg class="ontology-world-svg is-plain" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.2" r="2.4"/><path d="M3.2 13.8c.4-2.5 2.2-4 4.8-4s4.4 1.5 4.8 4"/></svg>`;
+const WORLD_SVG_PLAIN = `<svg class="ontology-world-svg is-plain" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 2.3a3.2 3.2 0 0 0-3.9 4.3L2.6 10.7a1.4 1.4 0 0 0 2 2l4.1-4.1a3.2 3.2 0 0 0 4.3-3.9l-1.9 1.9-1.7-.3-.3-1.7z"/></svg>`;
 
 function normalizeWorld(world) {
   if (world === "atoms" || world === "split" || world === "plain") return world;
@@ -558,8 +558,8 @@ export function formatChainSentence(highlight, view) {
   // Sentence 2: We build <pathway> to address <crises>.
   if (chainPws.length) {
     const isHumanOnly = !chainTechs.length && !chainUcs.length;
-    const humanTagHtml = isHumanOnly ? ` <span class="trace-hint">(human step)</span>` : "";
-    const humanTagText = isHumanOnly ? " (human step)" : "";
+    const humanTagHtml = isHumanOnly ? ` <span class="trace-hint">(non-emTech step)</span>` : "";
+    const humanTagText = isHumanOnly ? " (non-emTech step)" : "";
     const leadHtml =
       !techUsedInLead && techHtmlParts.length
         ? `Using ${joinList(techHtmlParts, 2)}, we build`
@@ -1288,7 +1288,7 @@ function renderPathwayCard(pw, crises, wires, opts) {
     : "";
   const bridge =
     pw.bridge && opts.enforceWorlds
-      ? `<span class="ontology-badge is-bridge" title="Bits + Atoms fused without a Bridge or Human step">⚠️ Bridge?</span>`
+      ? `<span class="ontology-badge is-bridge" title="Bits + Atoms fused without a Bridge or Non-emTech step">⚠️ Bridge?</span>`
       : "";
   const rd = pw.rdBoost
     ? `<span class="ontology-badge is-rd" title="Research boost applied">🧪 ${escapeHtml(pw.rdBoost.factor)}×</span>`
@@ -1390,6 +1390,13 @@ function renderPathwayCard(pw, crises, wires, opts) {
     </footer>
     <span class="ontology-port is-out${connectedCrisisIds.size ? " is-lit" : ""}${outPortLit ? " is-chain-lit" : ""}" data-port-pw-out="${escapeHtml(pw.id)}" title="Drag onto a Crisis in Lane 4 to plug in" aria-hidden="true"></span>
   </article>`;
+}
+
+/** Emoji for a use case's source emTech (own icon, else family icon, else 🎯). */
+function useCaseTechEmoji(uc) {
+  const tid = String(uc?.techId || "");
+  const tech = tid ? TECHS.find((t) => t.id === tid) : null;
+  return tech?.icon || familyForTechId(tid)?.icon || "🎯";
 }
 
 function worldDot(world) {
@@ -2451,10 +2458,10 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
       ? `⚡ ${pair.techA.name}${pair.techB ? ` × ${pair.techB.name}` : ""}`
       : "⚡ Pair Techs (Convergence)";
     const ucStrip = pickedUcs.length
-      ? `<div class="wb-seed-ucs">${pickedUcs
+      ? `<div class="wb-seed-ucs"><span class="wb-seed-ucs-label">Use case${pickedUcs.length === 1 ? "" : "s"}:</span>${pickedUcs
           .map(
             (u) =>
-              `<span class="wb-seed-uc-chip">${worldDot(u.world)} ${escapeHtml(u.title)} <button type="button" class="ontology-chip-x" data-action="toggle-use" data-id="${escapeHtml(u.id)}" aria-label="Unselect ${escapeHtml(u.title)}">×</button></span>`
+              `<span class="wb-seed-uc-chip" title="${escapeHtml(u.techName || u.techId || "Use case")}"><span class="wb-seed-uc-icon" aria-hidden="true">${escapeHtml(useCaseTechEmoji(u))}</span> ${escapeHtml(u.title)} <button type="button" class="ontology-chip-x" data-action="toggle-use" data-id="${escapeHtml(u.id)}" aria-label="Unselect ${escapeHtml(u.title)}">×</button></span>`
           )
           .join("")}</div>`
       : "";
@@ -2561,7 +2568,7 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
       <textarea class="ontology-textarea wb-draft-textarea" data-role="wb-draft-text" rows="2" maxlength="1200" placeholder="Write your own idea in 1–2 concrete sentences…">${escapeHtml(wb.draftText || "")}</textarea>
       <div class="wb-prompt-actions">
         <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-player-draft">+ Save Idea</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="wb-add-human-draft" title="Create a Human Bridge idea card">+ Human Idea</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="wb-add-nonemtech-draft" title="Save what you wrote as an ordinary invention that needs no emerging tech (e.g. build more farms to feed people)">+ Non-emTech Invention</button>
         ${view?.coInventorSupported ? `<button type="button" class="btn btn-ghost btn-sm" data-action="ask-co-inventor" title="Open the AI Co-Inventor to brainstorm this lens">💬 Ask Co-Inventor</button>` : ""}
         <span class="wb-actions-sep"></span>
         ${aiDealBtns}
@@ -2631,11 +2638,11 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
           ? `<div class="wb-inv-shimmer" aria-label="Visualizing idea"><span>🎨 Painting…</span></div>`
           : `<div class="wb-inv-fallback is-${escapeHtml(normalizeWorld(ing.world))}">
               ${worldIconSvg(ing.world)}
-              <span>${escapeHtml(ing.techId || "Human")}</span>
+              <span>${escapeHtml(ing.techId || "Non-emTech")}</span>
             </div>`;
       const techLabel = ing.techId
         ? trackNameById.get(ing.techId) || ing.techId
-        : "Human step";
+        : "Non-emTech";
       const worldMeta = WORLD_META[normalizeWorld(ing.world)] || WORLD_META.bits;
 
       const tile = `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"}">
@@ -2680,7 +2687,7 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     activePw.bridge && enforceWorlds
       ? `<div class="wb-visual-bridge-warn">
           <span class="ontology-badge is-bridge">⚠️ Missing Bridge</span>
-          <button type="button" class="ontology-mini-btn wb-add-bridge-btn" data-action="wb-add-human-bridge" data-pathway-id="${escapeHtml(activePw.id)}">+ Human Bridge</button>
+          <button type="button" class="ontology-mini-btn wb-add-bridge-btn" data-action="wb-add-human-bridge" data-pathway-id="${escapeHtml(activePw.id)}">+ Non-emTech Bridge</button>
         </div>`
       : "";
 

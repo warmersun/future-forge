@@ -312,7 +312,7 @@ Honor method:
 Every solution idea (seed/sit/scamper) is a pilot-honest local mechanism, not a bill, ban, or UBI.
 title is a plain noun phrase (<=64 chars). howText is 1-2 crisp everyday sentences (for define, one "How might we ...?" question <=220 chars).
 Set lens to the matching lens id (or method), techId to a listed tech id (or null for human/problem cards), world to bits|atoms|split|plain, eases to the exact crisis label helped most.
-When convergenceTechIds lists a pair, use both technologies in each technological idea and set techId and secondaryTechId to the first and second ID, respectively. Leave secondaryTechId null for a single-tech or human idea.
+When convergenceTechIds lists a pair, use both technologies in each technological idea and set techId and secondaryTechId to the first and second ID, respectively. Leave secondaryTechId null for a single-tech or non-emTech idea.
 Do not repeat avoidTitles.
 ${WORLD_CLOCK_CONTEXT_LINE}
 ${GROUNDING_LINE}

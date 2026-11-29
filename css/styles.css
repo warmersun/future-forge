@@ -19287,6 +19287,22 @@ body.ontology-board .wb-seed-uc-chip {
   color: #e0f2fe;
 }
 
+body.ontology-board .wb-seed-ucs {
+  align-items: center;
+}
+
+body.ontology-board .wb-seed-ucs-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-right: 0.1rem;
+}
+
+body.ontology-board .wb-seed-uc-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
 body.ontology-board .wb-seed-hint {
   margin: 0;
   font-size: 0.72rem;

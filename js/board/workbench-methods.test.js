@@ -277,7 +277,7 @@ describe("workbench-methods", () => {
       scarcity: "Wasted Brine",
     });
     assert.equal(seed.length, 3);
-    const handoff = seed.find((d) => d.lensLabel.includes("Human Bridge"));
+    const handoff = seed.find((d) => d.lensLabel.includes("Non-emTech"));
     assert.ok(handoff);
     assert.equal(handoff.techId, null);
     assert.equal(handoff.world, "plain");

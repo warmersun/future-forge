@@ -4207,7 +4207,9 @@ export function createPathwayWorkshop(api) {
 
     const text = String(opts.howText ?? wbDraftText ?? "").trim();
     if (text.length < 10) {
-      api.flashToast?.("Write at least one concrete sentence describing how this idea works.");
+      api.flashToast?.(
+        opts.emptyHint || "Write at least one concrete sentence describing how this idea works."
+      );
       return null;
     }
 
@@ -4390,26 +4392,25 @@ export function createPathwayWorkshop(api) {
         .then((scored) => commit(scored, { bill: false }))
         .catch((e) => console.warn(e));
     }
-    api.flashToast?.("Added 0$ Human Bridge step to pathway.");
+    api.flashToast?.("Added a 0$ Non-emTech Bridge step to pathway.");
     return true;
   }
 
-  function addHumanBridgeDraft() {
-    const place = api.getPlace?.() || "this place";
-    const mission = api.getMission?.() || {};
-    const steward =
-      String(mission.stakeholder || "Local operators").split(",")[0].trim() || "Local operators";
-    const idea = addPlayerWorkbenchDraft({
+  /**
+   * Save the player's typed idea as a non-emTech invention: ordinary work that
+   * needs no emerging technology (e.g. "build more farms to feed people").
+   */
+  function addNonEmTechDraft() {
+    return addPlayerWorkbenchDraft({
       method: "seed",
-      lensLabel: "🤝 Human Bridge · 0$",
-      title: `${steward} verification & handoff`,
-      howText: `${steward} confirms digital readings in ${place} and executes the physical valve, route, or ledger handoff in person so no software glitch acts unchecked.`,
+      lensLabel: "🛠️ Non-emTech Invention",
       techId: null,
       secondaryTechId: null,
+      techStatus: "plain",
       world: "plain",
-      eases: wbScarcityFocus || "",
+      emptyHint:
+        "Write an ordinary invention first — no emerging tech needed (e.g. “Build more farms to feed people”).",
     });
-    return idea;
   }
 
   async function dealWorkbenchAiDrafts(scope = "focused") {
@@ -5538,8 +5539,8 @@ export function createPathwayWorkshop(api) {
     } else if (action === "wb-add-player-draft") {
       addPlayerWorkbenchDraft();
       return;
-    } else if (action === "wb-add-human-draft") {
-      addHumanBridgeDraft();
+    } else if (action === "wb-add-nonemtech-draft") {
+      addNonEmTechDraft();
       return;
     } else if (action === "wb-add-human-bridge") {
       addHumanBridgeToPathway(btn.getAttribute("data-pathway-id"));
@@ -6213,7 +6214,7 @@ export function createPathwayWorkshop(api) {
     remixRoadblockInWorkbench,
     addPlayerWorkbenchDraft,
     addPlayerWorkbenchIdea: addPlayerWorkbenchDraft,
-    addHumanBridgeDraft,
+    addNonEmTechDraft,
     addHumanBridgeToPathway,
     dealWorkbenchAiDrafts,
     dealWorkbenchAiIdeas: dealWorkbenchAiDrafts,

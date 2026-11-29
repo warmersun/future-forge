@@ -864,7 +864,7 @@ describe("pathway workshop", () => {
     }
   });
 
-  it("worldBadge renders crisp inline SVGs for Bits, Atoms, Bridge, and Human without dot/heart emoji", () => {
+  it("worldBadge renders crisp inline SVGs for Bits, Atoms, Bridge, and Non-emTech without dot/heart emoji", () => {
     const bits = worldBadge("bits");
     const atoms = worldBadge("atoms");
     const bridge = worldBadge("split");
@@ -884,7 +884,7 @@ describe("pathway workshop", () => {
     assert.match(bridge, /ontology-world-svg is-atoms/);
     assert.match(bridge, />Bridge<\/span>/);
     assert.match(human, /ontology-world-svg is-plain/);
-    assert.match(human, />Human<\/span>/);
+    assert.match(human, />Non-emTech<\/span>/);
   });
 
   it("pruneUnused clears unconnected techs, use cases, unplugged pathways, and sparks", async () => {

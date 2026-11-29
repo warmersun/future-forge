@@ -33,7 +33,7 @@ export const PORTFOLIO_CATEGORIES = [
   {
     id: "ai",
     name: "AI",
-    icon: "✦",
+    icon: "🧠",
     color: "#7c9cff",
     techIds: ["ai"],
   },
@@ -54,7 +54,7 @@ export const PORTFOLIO_CATEGORIES = [
   {
     id: "networks",
     name: "Networks",
-    icon: "⛓",
+    icon: "🌐",
     color: "#38bdf8",
     techIds: ["networks", "quantum-internet"],
   },
@@ -82,14 +82,14 @@ export const PORTFOLIO_CATEGORIES = [
   {
     id: "iot",
     name: "IoT",
-    icon: "◎",
+    icon: "📡",
     color: "#fb923c",
     techIds: ["iot"],
   },
   {
     id: "print3d",
     name: "3D Print",
-    icon: "▣",
+    icon: "🖨️",
     color: "#fb923c",
     techIds: ["print3d"],
   },
@@ -103,7 +103,7 @@ export const PORTFOLIO_CATEGORIES = [
   {
     id: "crypto",
     name: "Crypto",
-    icon: "Ƀ",
+    icon: "🪙",
     color: "#fbbf24",
     techIds: ["crypto"],
   },
