@@ -32,7 +32,7 @@ import { FILL_QUEST_SUMMARY_SYSTEM, clipSummary } from "../quest-summary.js";
 import { worldClockForYear } from "../sim/world-foresight.js";
 import {
   clockWithPremiseRows,
-  predictionsPoolForContext,
+  predictionsBankForContext,
   sanitizeScenarioTiming,
   sanitizeSourceInquiry,
   scenarioGrantSuffix,
@@ -53,11 +53,11 @@ export const ASSESS_GROUNDING_LINE =
 
 /** Binding timing calendar from the active predictions bank. */
 export const WORLD_CLOCK_TIMING_LINE =
-  "worldClock (if present) is this game's binding capability calendar for year. A status \"due\" row counts as demonstrated by year — do not score a claim that rests on it harsher than yellow for timing alone. A status \"not_yet\" row is still ahead: if the claim depends on that capability being routine now, score yellow (pilot-scale or partial) or red (treated as routine/at scale). Name the row headline in reason, and its attribution when present (\"per Elon Musk's forecast\"). worldClock beats your own knowledge and search on timing; grounding still wins on explicit contradiction.";
+  "worldClock (if present) is the binding calendar for this game year. Rows with trendId are capability milestones. A due milestone counts as demonstrated by year; do not score a claim that rests on it harsher than yellow for timing alone. A not_yet milestone is still ahead: if the claim depends on it being routine now, score yellow for a partial or pilot-scale use, or red for routine use at scale. Forecasts without trendId describe societal or economic conditions; they do not unlock capabilities. Name the row headline and its attribution in the reason when it drives a call. The clock takes precedence over model knowledge and search on timing, and explicit grounding contradictions take precedence over the clock.";
 
 /** Soft world-clock line for creative/tutor modes. */
 export const WORLD_CLOCK_CONTEXT_LINE =
-  "worldClock (if present) lists what this game's calendar says is already due by year and what is still ahead (not_yet). Keep suggestions consistent with it: build on due rows; treat not_yet rows as forecasts, not today's tools. Mention attribution when you cite a forecast.";
+  "worldClock (if present) describes this game year. Rows with trendId are capability milestones. Build on due milestones and treat not_yet milestones as projections. Other rows describe societal or economic conditions. Mention attribution when you cite a forecast.";
 
 function clockTechIds(context, stack) {
   const ids = (context?.selectedTechIds || []).map(String).filter(Boolean);
@@ -73,8 +73,8 @@ function clockTechIds(context, stack) {
 export function worldClockContext(context, opts = {}) {
   const year = Number(context?.year);
   if (!Number.isFinite(year) || year <= 0) return null;
-  const pool = predictionsPoolForContext(context, opts);
-  if (pool === null) return null;
+  const bank = predictionsBankForContext(context, opts);
+  if (bank === null) return null;
   const globalId =
     opts.globalId ||
     context?.globalId ||
@@ -85,9 +85,13 @@ export function worldClockContext(context, opts = {}) {
     techIds: opts.techIds || clockTechIds(context, null),
     globalId,
     limit: opts.limit ?? 12,
-    ...(pool ? { pool } : {}),
+    bank,
   });
-  const premise = opts.premise || context?.sourceInquiry?.premise;
+  const premise = opts.premise ?? sanitizeSourceInquiry(context?.sourceInquiry, {
+    mode: context?.mode,
+    bank,
+    year,
+  })?.premise;
   const merged = clockWithPremiseRows(rows, premise);
   return merged.length ? merged : null;
 }
@@ -96,7 +100,7 @@ function sourceInquiryOf(context, mode) {
   if (!context || typeof context !== "object") return null;
   return sanitizeSourceInquiry(context.sourceInquiry, {
     mode,
-    bank: context.predictionsBank || null,
+    bank: predictionsBankForContext(context),
     year: context.year,
     angle: context.challengeAngle || context.angle,
     concern: context.concern || context.sourceConcern || null,

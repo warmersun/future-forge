@@ -83,10 +83,10 @@ export function buildCapabilityExplorerModel(snapshot = {}, selection = null) {
     [...new Set((snapshot.selectedTechIds || []).filter(Boolean))];
   const scopeKey = JSON.stringify(techIds.slice().sort());
   const scope = { key: scopeKey, techIds };
-  const trends = mergeTrendsForStack({ catalog: snapshot.catalogTrends || [], questTrends: mission.trends || [],
+  const bank = resolveExplorerBank(snapshot);
+  const trends = mergeTrendsForStack({ catalog: snapshot.catalogTrends, bankTrends: bank.bank?.trends, questTrends: mission.trends,
     spotlightTrendIds: mission.spotlightTrends || [], spotlightTechId: mission.spotlight?.techId || null,
     selectedTechIds: techIds });
-  const bank = resolveExplorerBank(snapshot);
   const rawPremise = mission.companion?.exploration?.premise;
   // A cached snapshot is not authority to grant a capability. Resolve the
   // current mission's whole premise against the selected bank instead.

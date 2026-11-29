@@ -503,10 +503,22 @@ export function normalizeTrend(raw, opts = {}) {
   return { ok: true, trend: r.trend };
 }
 
+/** Overlay sources by trend ID before filtering for a technology or stack. */
+export function layerCapabilityTrends({ catalog = [], bankTrends = [], questTrends = [] } = {}) {
+  const byId = new Map();
+  for (const [source, trends] of [["catalog", catalog], ["bank", bankTrends], ["quest", questTrends]]) {
+    for (const trend of trends) {
+      if (trend?.id) byId.set(trend.id, { ...trend, source });
+    }
+  }
+  return [...byId.values()];
+}
+
 /**
- * Merge catalog + quest trends for the current tech stack.
+ * Merge catalog, bank, and quest trends for the current tech stack.
  * @param {object} opts
  * @param {object[]} [opts.catalog]
+ * @param {object[]} [opts.bankTrends]
  * @param {object[]} [opts.questTrends]
  * @param {string[]} [opts.spotlightTrendIds]
  * @param {string[]} [opts.selectedTechIds]
@@ -537,26 +549,8 @@ export function mergeTrendsForStack(opts = {}) {
     ? String(opts.spotlightTechId)
     : null;
 
-  /** @type {Map<string, object>} */
-  const byId = new Map();
-
-  for (const t of opts.catalog || []) {
-    if (!t || !t.id) continue;
-    if (!includeAll && !selected.has(t.techId)) continue;
-    byId.set(t.id, { ...t, spotlight: false, source: t.source || "catalog" });
-  }
-
-  for (const t of opts.questTrends || []) {
-    if (!t || !t.id) continue;
-    if (!includeAll && !selected.has(t.techId)) continue;
-    byId.set(t.id, {
-      ...t,
-      spotlight: false,
-      source: "quest",
-    });
-  }
-
-  const rows = [...byId.values()]
+  const rows = layerCapabilityTrends(opts)
+    .filter((t) => includeAll || selected.has(t.techId))
     .filter((t) => !curvesOnly || (t.hasCurve !== false && Boolean(t.compounding)))
     .map((t) => ({
       ...t,

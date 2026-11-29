@@ -24,7 +24,7 @@ import { createAsyncRoomQuestRequestAuthority } from '../server/quest-request-au
 import { validatePredictionsBank } from '../sim/world-foresight.js';
 
 const ref = { packageId: 'room-test', questId: 'room-test', revision: `sha256:${'ab'.repeat(32)}` };
-const bank = validatePredictionsBank({ schema: 'future-forge.predictions/v1', id: 'room-bank', title: 'TEST', predictions: [{ id: 'test-row', year: 2028, kind: 'prediction', claimBand: 'frontier', headline: 'TEST robots', detail: 'Fiction.', attribution: { name: 'Test' } }] }).bank;
+const bank = validatePredictionsBank({ schema: 'future-forge.predictions/v2', id: 'room-bank', title: 'TEST', predictions: [{ id: 'test-row', year: 2028, headline: 'TEST robots', detail: 'Fiction.', attribution: { name: 'Test' } }] }).bank;
 const ordinary = { id: 'ordinary', globalId: 'climate', title: 'Test', startYear: 2026, collapseYear: 2034, yearsPerTurn: 2, pressure: { Floods: 2 }, pressureRise: { Floods: 1 }, winMax: { Floods: 1 } };
 const authoritative = { ...ordinary, id: ref.questId, packageRef: ref, predictionBankId: bank.id, runWorld: { packageRef: ref, bank, trust: 'local-import', questId: ref.questId } };
 function setup(opts = {}) {

@@ -101,7 +101,7 @@ describe("local package registry", () => {
       kilnRelease.banks["kiln-ferry-bank"].predictions.some((row) => row.id.startsWith("harbor-")),
       false
     );
-    assert.equal(harborRelease.banks["harbor-clock-bank"].predictions[0].id, "harbor-tide-due-2027");
+    assert.equal(harborRelease.banks["harbor-clock-bank"].trends[0].milestones[0].id, "harbor-tide-due-2027");
     assert.equal(process.env.FF_PREDICTIONS_FILE, undefined);
   });
 

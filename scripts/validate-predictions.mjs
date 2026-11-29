@@ -19,9 +19,9 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Validate a Future Forge predictions bank (future-forge.predictions/v1).
+ * Validate a Future Forge predictions bank (future-forge.predictions/v2).
  * Usage: node scripts/validate-predictions.mjs [path/to/bank.json ...]
- * With no args, validates predictions/default.json and predictions/examples/*.json.
+ * With no args, validates all banks in predictions/ and predictions/examples/.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -37,7 +37,8 @@ const { TECHS } = await import(pathToFileURL(path.join(ROOT, "js/data.js")).href
 const techIds = TECHS.map((t) => t.id);
 
 function defaultTargets() {
-  const out = [path.join(ROOT, "predictions/default.json")];
+  const out = fs.readdirSync(path.join(ROOT, "predictions")).sort()
+    .filter((name) => name.endsWith(".json")).map((name) => path.join(ROOT, "predictions", name));
   const exDir = path.join(ROOT, "predictions/examples");
   if (fs.existsSync(exDir)) {
     for (const f of fs.readdirSync(exDir).sort()) {
@@ -74,13 +75,14 @@ for (const abs of targets) {
     continue;
   }
   const b = r.bank;
-  const years = b.predictions.map((p) => p.year);
-  const kinds = {};
-  for (const p of b.predictions) kinds[p.kind] = (kinds[p.kind] || 0) + 1;
+  const years = [
+    ...(b.predictions || []).map((row) => row.year),
+    ...(b.trends || []).flatMap((trend) => trend.milestones.map((milestone) => Math.floor(milestone.year))),
+  ];
   console.log(`OK ${label}: ${b.id}`);
   console.log(`  title: ${b.title}`);
   if (b.attribution?.name) console.log(`  attribution: ${b.attribution.name}`);
-  console.log(`  rows: ${r.count} (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ")})`);
+  console.log(`  trends: ${b.trends?.length || 0}, predictions: ${b.predictions?.length || 0}`);
   console.log(`  years: ${Math.min(...years)}–${Math.max(...years)}`);
   for (const w of r.warnings || []) console.log(`  warn: ${w}`);
 }

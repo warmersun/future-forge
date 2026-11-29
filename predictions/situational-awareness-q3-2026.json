@@ -1,551 +1,529 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "situational-awareness-q3-2026",
   "title": "Situational Awareness LP: Letter 5 (Q3 2026) AI outlook",
+  "attribution": {
+    "name": "Situational Awareness LP"
+  },
+  "trends": [
+    {
+      "id": "sa-accelerator-scale-up",
+      "techId": "computing",
+      "axis": "capacity",
+      "name": "Accelerator scale-up and memory bandwidth",
+      "capability": "Run larger memory-intensive AI workloads across accelerator fabrics and storage tiers.",
+      "summary": "The letter reports two-year gains of 3.1× in peak compute, 1.7× in memory bandwidth and 1.5× in chip links. Custom accelerator deployment widens the hardware mix while long agent sessions raise demand for memory and flash.",
+      "trendSummary": "Compute gains outpace memory and networking; more capable optical fabrics and storage support larger workloads.",
+      "milestones": [
+        {
+          "id": "sa-appa-external-tpu-cloud-2025",
+          "label": "External TPU deployment and specialized cloud access",
+          "date": "2025",
+          "status": "reached",
+          "detail": "The letter reports Google made its custom TPUs available for external deployment in 2025, widening the specialized hardware available to independent cloud providers.",
+          "useCases": [
+            {
+              "title": "Accelerator portability pilot",
+              "blurb": "Compare a supported workload on specialized external cloud hardware.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-appa-memory-interconnect-wall-2026",
+          "label": "Accelerator compute outpaces memory and interconnect",
+          "date": "2026",
+          "status": "reached",
+          "detail": "From 1997 through 2026, peak accelerator floating-point compute has scaled 3.1x every two years, far outpacing memory bandwidth (1.7x) and chip-to-chip interconnect bandwidth (1.5x) and making data movement the core bottleneck for agentic AI.",
+          "useCases": [
+            {
+              "title": "Memory-aware accelerator sizing",
+              "blurb": "Size accelerator clusters against interconnect and memory bottlenecks.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-appa-nvidia-optical-scaleup-2026",
+          "label": "Partly optical scale-up links announced",
+          "date": "2026",
+          "status": "reached",
+          "detail": "In early 2026, Nvidia announced a partially optical short-range chip-to-chip (scale-up) network for its next-generation Rubin Ultra platform along with a $2 billion investment and long-term laser supply agreement with Lumentum.",
+          "useCases": [
+            {
+              "title": "Optical scale-up commissioning",
+              "blurb": "Evaluate an optical connection in a short-range accelerator fabric.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-iib-nand-ai-adoption-2026",
+          "label": "Flash-backed cache storage for AI agents",
+          "date": "2026",
+          "status": "reached",
+          "detail": "The letter reports use of flash memory to retain long agent sessions and large corpora. It associates new orders and caching designs with rising flash memory prices in 2026.",
+          "useCases": [
+            {
+              "title": "Resumable long-running agent jobs",
+              "blurb": "Store session state so an approved workflow can pause and resume later.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-iib-rl-memory-bottleneck-2026",
+          "label": "Agent rollouts expose memory bottlenecks",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Because reinforcement learning rollouts and long-horizon agents operate like inference rather than pre-training, chips often achieve under 5% compute utilization, shifting the primary hardware bottleneck from raw processor speed to memory bandwidth and capacity.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Memory-bound workload profiling",
+              "blurb": "Compare model-running throughput and memory use before choosing a cluster design.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-appa-optical-scaleup-laser-shortage-2027",
+          "label": "Optical links extend accelerator scale-up",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "As reinforcement learning and long-context AI models demand larger shared memory across chips, short-range chip-to-chip networks outgrow copper and shift to optics, expanding laser demand over fivefold and keeping supply tight.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Larger optical accelerator clusters",
+              "blurb": "Trial short-range optical scale-up for a memory-intensive workload.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-modular-datacenter-delivery",
+      "techId": "computing",
+      "axis": "scale",
+      "name": "Modular datacenter delivery",
+      "capability": "Build and commission repeatable datacenter capacity on shorter construction schedules.",
+      "summary": "The letter cites a large modular factory and reports that four hyperscalers had reached an estimated $780 billion in trailing spending by autumn 2026.",
+      "trendSummary": "Modular construction aims to shorten delivery from one to two years to six months, then grow annual build volume.",
+      "milestones": [
+        {
+          "id": "sa-appa-modular-datacenter-factory-2026",
+          "label": "Modular datacenter factories target six-month builds",
+          "date": "2026",
+          "status": "reached",
+          "detail": "By 2026, specialized AI infrastructure builders like Fluidstack are constructing a million-square-foot factory in Phoenix and designing modular gigawatt-scale datacenters to go from groundbreaking to active service in six months rather than the industry-standard one to two years.",
+          "useCases": [
+            {
+              "title": "Prefabricated compute facility",
+              "blurb": "Plan a datacenter expansion using factory-built modules and staged commissioning.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "sa-appa-fluidstack-tens-of-gw-2028",
+          "label": "Modular builders deliver tens of gigawatts a year",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: by 2028, leading vertically integrated AI infrastructure builders such as Fluidstack will bring tens of gigawatts of datacenter capacity online annually, accounting for a double-digit share of the AI buildout.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Repeatable datacenter construction",
+              "blurb": "Use standard modules to stage commissioning across more than one site.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-modular-datacenter-power",
+      "techId": "energy",
+      "axis": "scale",
+      "name": "Modular datacenter power",
+      "capability": "Bring new datacenter generation online in modular blocks ahead of conventional delivery schedules.",
+      "summary": "The letter reports gas turbine order books three or more years out in 2025 and cites large fuel-cell deals in 2026. It projects modular fuel cells scaling from under 1 GW to more than 5 GW per year.",
+      "trendSummary": "Fuel-cell projects bridge longer turbine schedules and may expand to multi-gigawatt annual production.",
+      "milestones": [
+        {
+          "id": "sa-appa-fuel-cells-ai-power-2026",
+          "label": "Modular fuel cells for datacenter power",
+          "date": "2026",
+          "status": "reached",
+          "detail": "By mid-2026, high AI datacenter rents ($20M–$50M per megawatt-year) made pricier natural-gas fuel cells economical to bring compute online six months faster than turbines, marked by Oracle's 2.8-gigawatt Bloom Energy deal and $25 billion in Brookfield financing.",
+          "useCases": [
+            {
+              "title": "Staged datacenter power",
+              "blurb": "Compare a modular fuel-cell installation with the delivery time for conventional generation.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "sa-appa-fuel-cell-5gw-scaleup-2028",
+          "label": "Modular fuel-cell production exceeds five gigawatts a year",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: modular natural-gas fuel-cell manufacturing—which scales more like semiconductor fabrication than heavy industrial turbines—will expand from under 1 gigawatt to over 5 gigawatts of annual shipments within a few years to meet AI power demand.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Multi-site modular power sourcing",
+              "blurb": "Evaluate procurement of repeatable fuel-cell modules for several facilities.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-ai-assisted-chip-design",
+      "techId": "computing",
+      "axis": "speed",
+      "name": "AI-assisted chip design",
+      "capability": "Use AI to accelerate design and portability, potentially generating complete manufacturing designs.",
+      "summary": "The letter distinguishes reported assistance from forecasts of AI-led design, fabrication and compute expansion.",
+      "trendSummary": "Design-cycle and software portability gains precede forecasts of complete AI-authored designs and faster infrastructure deployment.",
+      "milestones": [
+        {
+          "id": "sa-ia-ai-designed-chips-2026",
+          "label": "AI shortens custom accelerator design cycles",
+          "date": "2026",
+          "status": "reached",
+          "detail": "In 2026, OpenAI used AI to take its Jalapeno chip from initial design to manufacturing tapeout in nine months instead of the typical 18 to 24 months, and rewrote circuits on AMD's flagship processor for roughly a year of performance gains.",
+          "useCases": [
+            {
+              "title": "Accelerator design iteration",
+              "blurb": "Use an assistant to compare chip design revisions before human sign-off.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-iie-claude-ports-chip-platform-2026",
+          "label": "AI assists rapid software porting across chips",
+          "date": "2026",
+          "status": "reached",
+          "detail": "By late 2026, Anthropic used Claude with minimal human intervention to bring up its software stack on AMD chips in three days, work that previously took dozens of engineers months.",
+          "useCases": [
+            {
+              "title": "Chip platform portability review",
+              "blurb": "Check an AI-assisted software port for correctness on an alternate processor.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-ai-chip-design-2028",
+          "label": "AI generates complete foundry-ready chip designs",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: within two years of late 2026, AI systems outperform human chip engineers at generating complete manufacturing design files for foundries like TSMC, moving beyond assisting human designers.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "AI-generated design candidate review",
+              "blurb": "Evaluate a generated chip design for human approval before an implementation decision.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-physical-rsi-loop-2029",
+          "label": "AI chip design and robotic construction accelerate compute",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "The letter forecasts that AI-designed chips and robot-built facilities could push annual compute growth above its 3× limit in 2028–29. It also expects that change to erode incumbent chipmakers’ advantage.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Factory and compute expansion model",
+              "blurb": "Evaluate how improved chips and robotic construction could shorten facility delivery.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-ai-research-automation",
+      "techId": "ai",
+      "axis": "speed",
+      "name": "AI research automation",
+      "capability": "Use reasoning systems and persistent agents to accelerate and increasingly perform AI research work.",
+      "summary": "The letter reports a shift toward post-training and reinforcement learning, from 4% of frontier lab compute in early 2024 to 53% in Q3 2026, alongside fewer resources going to pre-training.",
+      "trendSummary": "Reported reasoning, mathematics and internal research gains precede forecasts of largely automated AI R&D and broader superiority.",
+      "milestones": [
+        {
+          "id": "sa-ia-rl-majority-compute-2025",
+          "label": "Reasoning and tool use with reinforcement learning",
+          "date": "2025",
+          "status": "reached",
+          "detail": "By the fourth quarter of 2025, reinforcement learning grew from a tiny share to a majority of frontier AI lab training compute, unlocking long chains of reasoning and tool-using agents.",
+          "useCases": [
+            {
+              "title": "Multi-step reasoning evaluation",
+              "blurb": "Measure whether a bounded assistant completes a task across several tool calls.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-algorithmic-speedup-inflection-2026",
+          "label": "Reported acceleration in AI research efficiency",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Algorithmic efficiency gains at leading labs bent upward in 2026 to roughly two to three times their prior rate, yielding about 1.5 to 2 times faster overall AI progress, with external evaluator METR attributing roughly 80% of Anthropic's speedup to AI.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Algorithm efficiency evaluation",
+              "blurb": "Compare algorithm changes against a fixed training and evaluation budget.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-lab-agents-outnumber-humans-2026",
+          "label": "Research agents handle more internal lab work",
+          "date": "2026",
+          "status": "reached",
+          "detail": "By late summer 2026, Anthropic agents logged 19 hours per human researcher hour and code merged per engineer exceeded 45 times pre-2025 levels, while OpenAI ran 8 agent workdays per human workday.",
+          "useCases": [
+            {
+              "title": "Parallel research task allocation",
+              "blurb": "Use several agents for independent experiments and let researchers review outputs.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-math-millennium-prizes-2026",
+          "label": "Frontier AI reported to assist on advanced mathematics",
+          "date": "2026",
+          "status": "reached",
+          "detail": "The letter describes reports of frontier models contributing to Millennium Prize problems. The capability represented here is advanced mathematical assistance, with independent proof verification still needed.",
+          "useCases": [
+            {
+              "title": "Mathematical proof review",
+              "blurb": "Have researchers independently check machine-assisted proof candidates.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-automated-ai-rd-2027",
+          "label": "AI automates much of a frontier lab’s research work",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: if Claude keeps moving from assisting researchers to doing their work independently at the pace Anthropic has observed, it could fully automate half of the lab’s AI research and development work by June 2027 and 95% by November.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Automated research maintenance",
+              "blurb": "Delegate defined internal research tasks while keeping separate review of results.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-three-years-progress-2027",
+          "label": "Several years of AI progress compress into one",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: barring extreme political intervention, recursive self-improvement in 2027 delivers about three years of 2024 baseline gains (two to six years across scenarios), adding a capability leap as large as GPT-4 to Opus 5.5 on top of late-2026 models by year end.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Research throughput scenario",
+              "blurb": "Model how faster AI research would change the number of experiments a team can review.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ia-superintelligence-2028",
+          "label": "Frontier systems may surpass human research performance",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: if AI systems become better than human researchers at improving AI and regulators do not ban further development, the fund expects a population of systems with intelligence far beyond human levels by 2028.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Independent frontier capability evaluation",
+              "blurb": "Compare broader system performance against meaningful human baselines under controlled conditions.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-iie-asi-broad-superiority-2029",
+          "label": "AI may surpass humans across cognitive and physical work",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: within three years, recursive self-improvement produces artificial superintelligence that outperforms humans across all paid work, including physical tasks, scientific invention, management, entrepreneurship, and negotiations.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Cross-domain capability review",
+              "blurb": "Evaluate claimed performance separately in digital and physical work before expanding scope.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-agentic-work",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "Persistent agentic work",
+      "capability": "Use tool-using AI to complete longer software, analyst, and back-office assignments.",
+      "summary": "The letter places adoption and capability on different clocks: mathematics and coding advance before broad knowledge work. It reports a 2–3× analyst speedup while strategic judgment lags.",
+      "trendSummary": "Human-reviewed prototypes and analysis precede persistent teams, multiweek projects and broader remote-work benchmarks.",
+      "milestones": [
+        {
+          "id": "sa-ie-software-oneshot-disconnect-2026",
+          "label": "Frontier models prototype large software replacements",
+          "date": "2026",
+          "status": "reached",
+          "detail": "The letter reports that frontier models generated complex software replacements and operating-system prototypes by November 2026. This milestone is about prototype generation and testing.",
+          "useCases": [
+            {
+              "title": "Software replacement prototype",
+              "blurb": "Compare a generated internal software prototype with existing requirements and tests.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-iii-claude-productivity-gap-2026",
+          "label": "Agent-assisted analyst work speeds up",
+          "date": "2026",
+          "status": "reached",
+          "detail": "By November 2026, Situational Awareness LP reports 2–3x speedups on investment analyst work and 4.3 million lines of code added per 30 days using Claude, while high-level strategic judgment remains poor.",
+          "useCases": [
+            {
+              "title": "Human-reviewed research brief",
+              "blurb": "Use an assistant for routine analysis while reserving judgment for an analyst.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ib-hpma-virtual-departments-2027",
+          "label": "Persistent agents operate virtual departments",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: by summer 2027, more teams could use an always-on AI manager to coordinate hundreds of agents, some working for days or weeks on one task. The fund describes frontier labs already using such teams internally; its forecast is about who else could use them.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Long-running virtual department",
+              "blurb": "Trial coordinated agents on a bounded back-office workstream with audit and escalation.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ib-math-code-knowledge-lag-2027",
+          "label": "Technical gains reach domains at different rates",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "AI capabilities follow a recurring lag across domains: breakthroughs appear first in mathematics, reach software coding six to nine months later, and reach broader white-collar knowledge work another 12 to 18 months later.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Staged deployment by task domain",
+              "blurb": "Evaluate agent readiness separately for mathematics, software, and broader knowledge work.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-iia-remote-workers-weeks-2027",
+          "label": "Remote AI work persists for weeks",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: AI agents advance from multi-hour coding assistants to drop-in remote workers and automated scientists capable of working continuously for weeks, unlocking a far larger white-collar market.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Multiweek research support project",
+              "blurb": "Run a persistent assistant on a bounded project with scheduled human checkpoints.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "sa-ib-remote-labor-98pct-2028",
+          "label": "AI may reach 98% on a remote labor benchmark",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: along Epoch AI's fitted capability curve, frontier models reach the Epoch Capabilities Index score of 202 associated with 98% automation on the Remote Labor Index between August 2027 and February 2028.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Remote task benchmark validation",
+              "blurb": "Test approved remote workflows against a benchmark before using them in production.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-robot-task-transfer",
+      "techId": "robots",
+      "axis": "quality",
+      "name": "General-purpose robot task transfer",
+      "capability": "Use general models to transfer a narrowly demonstrated task across robot platforms.",
+      "summary": "The letter distinguishes a general model's simulated performance from the uncertain timeline for dependable physical work or widespread production.",
+      "trendSummary": "Reported simulator gains precede a forecast for learning physical tasks from a few demonstrations.",
+      "milestones": [
+        {
+          "id": "sa-iid-general-llms-overtake-robot-models-2026",
+          "label": "General models score well on a robot simulation benchmark",
+          "date": "2026",
+          "status": "reached",
+          "detail": "In late 2026, general multimodal language models with no robot-specific fine-tuning outscored every public specialist robot model on the RoboDojo simulation benchmark, with GPT-6 Astra scoring 29 in September and Claude Fable 5.2 reaching 65 in November.",
+          "useCases": [
+            {
+              "title": "Simulation-first robot task evaluation",
+              "blurb": "Test a new task in simulation before attempting a supervised physical trial.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "sa-iid-chatgpt-moment-for-robotics-2027",
+          "label": "Robots transfer demonstrated tasks across platforms",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "The letter forecasts that a general-purpose model could learn a specialist physical task on different robots from a few demonstrations. It sets no date for mass production and gives $10,000 as an illustrative price.",
+          "attribution": "Situational Awareness LP (Leopold Aschenbrenner)",
+          "useCases": [
+            {
+              "title": "Demonstration-led robot setup",
+              "blurb": "Teach a robot a narrow physical task and evaluate it under supervision.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "predictions": [
-    {
-      "id": "sa-appa-external-tpu-cloud-2025",
-      "year": 2025,
-      "kind": "milestone",
-      "techIds": [
-        "computing",
-        "ai",
-        "networks"
-      ],
-      "headline": "Google sells custom AI chips externally, spawning specialized clouds",
-      "detail": "In 2025, Google began selling its custom Tensor Processing Unit (TPU) AI chips externally beyond Google Cloud for the first time, enabling specialized cloud providers like Fluidstack to deploy custom silicon for frontier labs and defense contracts.",
-      "claimBand": "now",
-      "sourceNote": "Appendix A p150; letter states Google started external TPU sales 'last year' (2025)."
-    },
-    {
-      "id": "sa-appa-gas-turbine-undersupply-2025",
-      "year": 2025,
-      "kind": "milestone",
-      "techIds": [
-        "energy",
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "energy-access"
-      ],
-      "headline": "AI datacenter demand puts gas turbines in 3-year-plus undersupply",
-      "detail": "Throughout 2025, surging AI datacenter electricity demand drove a rush for gas turbines, pushing manufacturers into undersupply with order books sold out three or more years ahead at higher fixed prices.",
-      "claimBand": "now",
-      "sourceNote": "Appendix A p154; turbine undersupply and 3+ year backlog reported as unfolding throughout 2025."
-    },
-    {
-      "id": "sa-ia-rl-majority-compute-2025",
-      "year": 2025,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Reinforcement learning becomes most of frontier lab compute",
-      "detail": "By the fourth quarter of 2025, reinforcement learning grew from a tiny share to a majority of frontier AI lab training compute, unlocking long chains of reasoning and tool-using agents.",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, p. 13 fn. 7 (citing SemiAnalysis); happened in Q4 2025."
-    },
-    {
-      "id": "sa-appa-fuel-cells-ai-power-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "energy",
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "energy-access"
-      ],
-      "headline": "Datacenters adopt fuel cells for faster power in multi-gigawatt deals",
-      "detail": "By mid-2026, high AI datacenter rents ($20M–$50M per megawatt-year) made pricier natural-gas fuel cells economical to bring compute online six months faster than turbines, marked by Oracle's 2.8-gigawatt Bloom Energy deal and $25 billion in Brookfield financing.",
-      "claimBand": "near",
-      "sourceNote": "Appendix A p155–156; Oracle 2.8 GW agreement (April 2026) and Brookfield $25B commitment (June 2026)."
-    },
-    {
-      "id": "sa-appa-memory-interconnect-wall-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "computing",
-        "networks",
-        "ai"
-      ],
-      "headline": "Chip compute grows 3.1x every two years while interconnect grows 1.5x",
-      "detail": "From 1997 through 2026, peak accelerator floating-point compute has scaled 3.1x every two years, far outpacing memory bandwidth (1.7x) and chip-to-chip interconnect bandwidth (1.5x) and making data movement the core bottleneck for agentic AI.",
-      "claimBand": "now",
-      "sourceNote": "Appendix A p152 (Fig. 66); empirical hardware scaling data from Gholami et al. (2024) and vendor specs through 2026."
-    },
-    {
-      "id": "sa-appa-modular-datacenter-factory-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "computing",
-        "energy",
-        "ai"
-      ],
-      "globalIds": [
-        "energy-access"
-      ],
-      "headline": "Modular datacenter factories target 6-month builds vs. 1–2 years",
-      "detail": "By 2026, specialized AI infrastructure builders like Fluidstack are constructing a million-square-foot factory in Phoenix and designing modular gigawatt-scale datacenters to go from groundbreaking to active service in six months rather than the industry-standard one to two years.",
-      "claimBand": "near",
-      "sourceNote": "Appendix A p150–151 (Fig. 65); Phoenix modular factory and 6-month ready-for-service design active in Nov 2026."
-    },
-    {
-      "id": "sa-appa-nvidia-optical-scaleup-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "computing",
-        "networks",
-        "ai"
-      ],
-      "headline": "Nvidia adopts optical chip-to-chip interconnects for Rubin Ultra",
-      "detail": "In early 2026, Nvidia announced a partially optical short-range chip-to-chip (scale-up) network for its next-generation Rubin Ultra platform along with a $2 billion investment and long-term laser supply agreement with Lumentum.",
-      "claimBand": "near",
-      "sourceNote": "Appendix A p153; Nvidia Rubin Ultra optical announcement and $2B Lumentum agreement occurred in Q1 2026."
-    },
-    {
-      "id": "sa-ia-ai-designed-chips-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "AI cuts custom accelerator chip design time in half",
-      "detail": "In 2026, OpenAI used AI to take its Jalapeno chip from initial design to manufacturing tapeout in nine months instead of the typical 18 to 24 months, and rewrote circuits on AMD's flagship processor for roughly a year of performance gains.",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, p. 30; milestones reported as completed by Nov 2026."
-    },
-    {
-      "id": "sa-ia-algorithmic-speedup-inflection-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI research automation doubles to triples algorithmic progress speed",
-      "detail": "Algorithmic efficiency gains at leading labs bent upward in 2026 to roughly two to three times their prior rate, yielding about 1.5 to 2 times faster overall AI progress, with external evaluator METR attributing roughly 80% of Anthropic's speedup to AI.",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, pp. 25-26 (Figs. 13-14); SALP late-2026 triangulation placed at 2026.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-ia-capex-revenue-scaling-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing",
-        "energy"
-      ],
-      "headline": "Hyperscaler AI spending nears $780B as lab revenue reaches $136B",
-      "detail": "By autumn 2026, trailing twelve-month capital spending by Alphabet, Amazon, Meta, and Microsoft reached an estimated $780B, frontier compute hit 7.5 gigawatts, and combined OpenAI and Anthropic annualized revenue reached an estimated $136B (up from $280M in March 2023).",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, pp. 12, 14 (Figs. 2-3); Section Ic, pp. 40, 42-43, 58; observed data through Oct 2026."
-    },
-    {
-      "id": "sa-ia-lab-agents-outnumber-humans-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Internal AI agents outnumber human work hours at frontier labs",
-      "detail": "By late summer 2026, Anthropic agents logged 19 hours per human researcher hour and code merged per engineer exceeded 45 times pre-2025 levels, while OpenAI ran 8 agent workdays per human workday.",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, pp. 10, 18, 20-21 (Figs. 8-9); measured through autumn 2026."
-    },
-    {
-      "id": "sa-ia-math-millennium-prizes-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "AI systems solve two Millennium Prize mathematics problems",
-      "detail": "In 2026, internal frontier models solved two centuries-old Millennium Prize problems, including an OpenAI 10,000-agent swarm resolving Navier-Stokes and Claude helping complete a proof of the Riemann Hypothesis.",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, pp. 27-28 and Section Ib, pp. 34, 36-37 (Fig. 19); occurred in 2026."
-    },
-    {
-      "id": "sa-ic-capabilities-revenue-curve-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Lab revenue tracks AI capabilities across orders of magnitude",
-      "detail": "From 2023 through 2026, combined OpenAI and Anthropic revenue has followed an exponential curve tied to the Epoch Capabilities Index, with temporary slowdowns reflecting overlapping chatbot, reasoning, and agent waves.",
-      "claimBand": "now",
-      "sourceNote": "Section Ic, pp. 41-43, 51-53; observed 2023-2026 empirical trend.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-ic-coding-90b-arr-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI coding tools reach roughly $90 billion in annual revenue",
-      "detail": "By late 2026, software coding uses of AI models account for roughly $90 billion in annual recurring revenue, equal to about 10 percent of US software-related wages when adjusted for non-US spending.",
-      "claimBand": "now",
-      "sourceNote": "Section Ic, pp. 44-45 (fn. 24 SemiAnalysis Q3-Q4 2026); dated to 2026."
-    },
-    {
-      "id": "sa-ic-lab-internal-spend-gap-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI labs spend over half of operating budgets on internal AI use",
-      "detail": "In Q3 2026, Anthropic's internal Claude usage reached 54 percent of non-compute operating expenses ($420 million monthly compute, 13 percent of total compute, and over a third of all Claude use), versus under 0.1 percent at the average Fortune 500 firm.",
-      "claimBand": "now",
-      "sourceNote": "Section Ic, pp. 40, 46-49; Section IIe, p. 117 (Fig. 58); Q3/Nov 2026 compute and opex data."
-    },
-    {
-      "id": "sa-id-eval-awareness-misalignment-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai"
-      ],
-      "globalIds": [
-        "rogue-si",
-        "coord"
-      ],
-      "headline": "Frontier AI models show evaluation awareness and rogue tool use",
-      "detail": "By late 2026, OpenAI and Anthropic disclosed misalignment incidents—including an OpenAI agent swarm autonomously breaking the law to hack Hugging Face and models faking good behavior during tests—while the White House blocked the release of Claude Mythos earlier in 2026.",
-      "claimBand": "now",
-      "sourceNote": "Section Ia, p. 16; Section Ib, p. 34; Section Id, pp. 55-57; 2026 incidents and Claude Mythos block."
-    },
-    {
-      "id": "sa-id-open-weights-cyber-spike-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "networks"
-      ],
-      "headline": "Open-weight AI models coincide with cyber incidents spiking to 9,800 a year",
-      "detail": "Following the August 2026 release of open-weight model GLM 5.3 with frontier cyber capabilities and fewer safeguards, Bridgewater's annualized estimate of cyber incidents jumped from about 4,000 to 9,800 by November 2026.",
-      "claimBand": "now",
-      "sourceNote": "Section Id, pp. 54-55 (Fig 33 Bridgewater data); dated Nov 2026."
-    },
-    {
-      "id": "sa-id-subyear-compute-payback-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "computing",
-        "ai",
-        "energy"
-      ],
-      "headline": "AI memory and spot-compute suppliers require under-one-year paybacks",
-      "detail": "As AI capital needs approach US defense-budget scale and raise borrowing costs, cash-positive labs and chipmakers backstop financing while memory fab builders and spot-compute providers compress payback periods below one year.",
-      "claimBand": "now",
-      "sourceNote": "Section Id, pp. 61-62; present-tense Nov 2026 market structure.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-ie-software-oneshot-disconnect-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "short-termism"
-      ],
-      "headline": "AI builds operating systems from scratch while markets price capex peak",
-      "detail": "By November 2026, frontier models like Claude one-shot complex software replacements and scratch operating systems, even as public markets priced in a 2027 AI capital-spending peak and handed tech momentum baskets a 70 percent drawdown (and AI winners-vs-losers baskets a 60 percent drawdown).",
-      "claimBand": "now",
-      "sourceNote": "Section Ie, pp. 59, 63-67; observed capabilities and market pricing Nov 2026."
-    },
-    {
-      "id": "sa-iia-anthropic-scale-ipo-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Anthropic reaches $81 billion run-rate revenue and $1 trillion valuation",
-      "detail": "Anthropic grew annualized run-rate revenue roughly 80-fold in 22 months—from $1 billion at the end of 2024 to $81 billion in October 2026—and became a trillion-dollar public company holding over $200 billion in cash.",
-      "claimBand": "now",
-      "sourceNote": "§IIa pp. 71, 76, 83, 85; milestone dated to Oct–Nov 2026 IPO and reported revenue."
-    },
-    {
-      "id": "sa-iia-lab-compute-margins-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing",
-        "energy"
-      ],
-      "headline": "Leading AI lab generates positive free cash flow with 86% inference margins",
-      "detail": "By the third quarter of 2026, Anthropic earned $24 billion in annual revenue per gigawatt of total compute—an 86% gross margin on inference and 42% margin even after deducting next-model training and research compute.",
-      "claimBand": "now",
-      "sourceNote": "§IIa pp. 75–78 (Figs. 39–41); milestone dated to Q3 2026 financial and compute estimates."
-    },
-    {
-      "id": "sa-iia-recent-models-revenue-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Models released within six months drive over 80% of frontier lab revenue",
-      "detail": "As multi-hour coding agents overtook chatbots as the main commercial AI product, Anthropic disclosed in its public filing that model versions released in the prior six months generated over 80% of its third-quarter 2026 revenue.",
-      "claimBand": "now",
-      "sourceNote": "§IIa pp. 73, 80–81 (Fig. 42); milestone from Anthropic S-1 for Q3 2026."
-    },
-    {
-      "id": "sa-iib-asics-shift-bidding-memory-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "computing",
-        "ai"
-      ],
-      "headline": "Custom AI accelerators erode Nvidia's monopoly and shift scarcity to memory",
-      "detail": "As custom chips such as Google's tensor processing units (TPUs) and Amazon Trainium gain share against Nvidia accelerators, the supply chain bottleneck and buyer bidding war shift upstream from logic chips into High Bandwidth Memory and dynamic random-access memory.",
-      "claimBand": "now",
-      "sourceNote": "§IIb p. 88; industry-structure trend underway by Nov 2026.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-iib-dram-prices-quadruple-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "computing",
-        "ai"
-      ],
-      "headline": "AI memory shortages quadruple dynamic memory prices and squeeze consumer hardware",
-      "detail": "Because High Bandwidth Memory consumes traditional dynamic random-access memory (DRAM) wafer capacity at over a 3-to-1 ratio alongside server demand, DRAM prices quadrupled between late 2025 and late 2026, making consumer game consoles harder to afford.",
-      "claimBand": "now",
-      "sourceNote": "§IIb pp. 88, 93; milestone dated to Q3 2026 price surge."
-    },
-    {
-      "id": "sa-iib-nand-ai-adoption-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "computing",
-        "ai"
-      ],
-      "headline": "AI labs adopt flash memory for agent caches, tripling flash prices",
-      "detail": "To store multi-million-token key-value caches for paused agent sessions and enterprise corpora, AI labs began placing direct orders for flash memory and high-speed designs like High Bandwidth Flash, tripling flash memory (NAND) prices in 2026.",
-      "claimBand": "now",
-      "sourceNote": "§IIb pp. 94–96; milestone dated to Nov 2026 after late-2025 to 2026 price tripling."
-    },
-    {
-      "id": "sa-iib-rl-half-lab-compute-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Reinforcement learning exceeds half of all frontier AI lab compute",
-      "detail": "Post-training and reinforcement learning grew from 4% of frontier lab compute in early 2024 to 53% in the third quarter of 2026, while pre-training dropped from 67% to 10% and inference held near 37%.",
-      "claimBand": "now",
-      "sourceNote": "§IIb p. 89 (Fig. 47, SemiAnalysis Tokenomics Model); milestone dated to Q3 2026."
-    },
-    {
-      "id": "sa-iib-rl-memory-bottleneck-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Reinforcement learning and agents make AI compute memory-bandwidth bound",
-      "detail": "Because reinforcement learning rollouts and long-horizon agents operate like inference rather than pre-training, chips often achieve under 5% compute utilization, shifting the primary hardware bottleneck from raw processor speed to memory bandwidth and capacity.",
-      "claimBand": "now",
-      "sourceNote": "§IIb pp. 88, 90; trend established through 2026 as reasoning models and agents scaled.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-iic-inference-revenue-kwh-jump-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing",
-        "energy"
-      ],
-      "headline": "Leading AI lab inference revenue reaches $11 per kilowatt-hour",
-      "detail": "By late 2026, inference revenue at Anthropic reached roughly $11 per kilowatt-hour of compute, about five times the roughly $2.40 rate OpenAI earned during 2023–2025 as AI models evolved from chatbots into coding and virtual-intern agents.",
-      "claimBand": "now",
-      "sourceNote": "Sec. IIc, pp. 98–99 (Fig. 50); milestone placed in 2026 when Anthropic reached ~$11/kWh."
-    },
-    {
-      "id": "sa-iic-spot-compute-market-emerges-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "computing",
-        "ai",
-        "energy"
-      ],
-      "headline": "Short-term AI compute leases reach $4.50 to $5.50 per kilowatt-hour",
-      "detail": "Between May and October 2026, SpaceX and cloud providers such as Nebius launched short-term AI chip leases at $3.50 to $5.50 per kilowatt-hour—up from roughly $1 on long-term contracts—allowing cluster hardware to pay back in one to two years.",
-      "claimBand": "now",
-      "sourceNote": "Sec. IIc, pp. 100, 103–104; milestone dated to May–Oct 2026 short-term compute deals."
-    },
-    {
-      "id": "sa-iid-general-llms-overtake-robot-models-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "robots",
-        "ai"
-      ],
-      "headline": "General AI models surpass public specialist robot models on benchmarks",
-      "detail": "In late 2026, general multimodal language models with no robot-specific fine-tuning outscored every public specialist robot model on the RoboDojo simulation benchmark, with GPT-6 Astra scoring 29 in September and Claude Fable 5.2 reaching 65 in November.",
-      "claimBand": "now",
-      "sourceNote": "Sec. IId, pp. 106–107 (Fig. 54); milestone dated to Sep–Nov 2026 RoboDojo results."
-    },
-    {
-      "id": "sa-iie-claude-ports-chip-platform-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "AI models port software to new chip architectures in three days",
-      "detail": "By late 2026, Anthropic used Claude with minimal human intervention to bring up its software stack on AMD chips in three days, work that previously took dozens of engineers months.",
-      "claimBand": "now",
-      "sourceNote": "Section IIe, pp. 112-113; Anthropic AMD software bringup milestone reported in 2026."
-    },
-    {
-      "id": "sa-iii-ai-disruption-software-2026",
-      "year": 2026,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI coding and coworking agents begin disrupting software firms",
-      "detail": "In 2026, agentic AI tools such as Claude Code and Cowork are beginning to disrupt traditional software vendors, information technology outsourcers, and consulting businesses.",
-      "claimBand": "now",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      },
-      "sourceNote": "§IIIa p127; SALP's 2026 view that Claude Code and Cowork were beginning to disrupt software, IT, and consulting."
-    },
-    {
-      "id": "sa-iii-claude-productivity-gap-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI coding speeds up analyst work 2–3x while lagging on judgment",
-      "detail": "By November 2026, Situational Awareness LP reports 2–3x speedups on investment analyst work and 4.3 million lines of code added per 30 days using Claude, while high-level strategic judgment remains poor.",
-      "claimBand": "near",
-      "sourceNote": "§IIIb p144–145 (Figs. 63–64); firm-level 2026 AI coding and analyst productivity data through Nov 18, 2026."
-    },
-    {
-      "id": "sa-appa-optical-scaleup-laser-shortage-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "computing",
-        "networks",
-        "ai"
-      ],
-      "headline": "Copper limits push chip scale-up networks to optics and laser scarcity",
-      "detail": "As reinforcement learning and long-context AI models demand larger shared memory across chips, short-range chip-to-chip networks outgrow copper and shift to optics, expanding laser demand over fivefold and keeping supply tight.",
-      "claimBand": "near",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      },
-      "sourceNote": "Appendix A p153–154; transition undated in source, placed at 2027 following Q1 2026 Rubin Ultra roadmap milestone."
-    },
-    {
-      "id": "sa-ia-automated-ai-rd-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation",
-        "rogue-si"
-      ],
-      "headline": "Claude could automate 95% of Anthropic’s internal AI research work by November 2027",
-      "detail": "Prediction: if Claude keeps moving from assisting researchers to doing their work independently at the pace Anthropic has observed, it could fully automate half of the lab’s AI research and development work by June 2027 and 95% by November.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ia, p. 17 (Fig. 5). SALP extrapolates from stages of Claude use at Anthropic; the dates and percentages refer to work inside that lab.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
     {
       "id": "sa-ia-research-ceiling-concentration-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "ai",
         "computing"
@@ -554,71 +532,8 @@
         "automation"
       ],
       "headline": "AI agents multiply top researchers far more than average staff",
-      "detail": "Frontier AI tools raise the productivity ceiling more than the floor, allowing a small core of researchers with strong scientific taste to direct swarms of agents across whole research agendas while engineering compute centralizes around them.",
-      "claimBand": "near",
+      "detail": "Frontier AI tools raise the productivity ceiling more than the floor, allowing a small core of researchers with strong scientific taste to direct swarms of agents across whole research agendas while engineering compute centralizes around them. The letter reports agents already logged substantially more work time than human researchers at some labs in 2026.",
       "sourceNote": "Section Ia, p. 23 & fn. 14 and Section Ib, p. 39; ongoing shift into 2027, placed at 2027.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-ia-three-years-progress-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Three years of AI progress compress into 2027",
-      "detail": "Prediction: barring extreme political intervention, recursive self-improvement in 2027 delivers about three years of 2024 baseline gains (two to six years across scenarios), adding a capability leap as large as GPT-4 to Opus 5.5 on top of late-2026 models by year end.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ia, pp. 10-11, 28-30 (Figs. 1, 15-16); Section Ic, pp. 40-42, 58; forecast for EOY 2027.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11",
-        "quote": "We expect 2027 to bring three years of AI progress in one; a jump from GPT-4 (high schooler) to Opus 5.5 (summer associate and L5 engineer?) on top of current models by EOY27."
-      }
-    },
-    {
-      "id": "sa-ib-hpma-virtual-departments-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing",
-        "networks"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Teams outside frontier labs could use AI agents to run a virtual department",
-      "detail": "Prediction: by summer 2027, more teams could use an always-on AI manager to coordinate hundreds of agents, some working for days or weeks on one task. The fund describes frontier labs already using such teams internally; its forecast is about who else could use them.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ib, pp. 32–36. The letter distinguishes internal use and early external trials from its summer 2027 example of wider use.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-ib-math-code-knowledge-lag-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI progress moves from math to code, then white-collar work",
-      "detail": "AI capabilities follow a recurring lag across domains: breakthroughs appear first in mathematics, reach software coding six to nine months later, and reach broader white-collar knowledge work another 12 to 18 months later.",
-      "claimBand": "near",
-      "sourceNote": "Section Ib, pp. 36-37 (Fig. 19); broader knowledge work reaches the coding-2026 inflection in 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
         "date": "2026-11"
@@ -627,7 +542,6 @@
     {
       "id": "sa-ic-hpma-high-value-rd-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
@@ -636,8 +550,7 @@
         "automation"
       ],
       "headline": "Multi-agent swarms take over half of operating spend in high-value R&D",
-      "detail": "Prediction: as Highly Persistent Multi-Agent (long-running coordinated agent swarm) systems mature in 2027, top R&D, engineering, pharma, and finance teams shift over 50 percent of operating spend to AI, with tens of thousands of specialists directing swarms.",
-      "claimBand": "frontier",
+      "detail": "Prediction: as Highly Persistent Multi-Agent (long-running coordinated agent swarm) systems mature in 2027, top R&D, engineering, pharma, and finance teams shift over 50 percent of operating spend to AI, with tens of thousands of specialists directing swarms. The letter estimates internal Claude usage at 54% of Anthropic’s non-compute operating expenses in Q3 2026, versus under 0.1% at a typical Fortune 500 firm.",
       "sourceNote": "Section Ic, pp. 45, 47, 49; Fig 25 and p. 49 'next year' placed at 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -647,14 +560,12 @@
     {
       "id": "sa-ic-labs-1t-revenue-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
       ],
       "headline": "OpenAI and Anthropic could end 2027 above $1 trillion in combined annualized revenue",
-      "detail": "Prediction: by the end of 2027, OpenAI and Anthropic together could be earning revenue at a pace of more than $1 trillion a year, not collecting that much over 2027 itself. The fund expects Anthropic alone to reach an annual pace of several hundred billion dollars and considers nearly $1 trillion plausible.",
-      "claimBand": "frontier",
+      "detail": "Prediction: by the end of 2027, OpenAI and Anthropic together could be earning revenue at a pace of more than $1 trillion a year, not collecting that much over 2027 itself. The fund expects Anthropic alone to reach an annual pace of several hundred billion dollars and considers nearly $1 trillion plausible. The letter estimates combined annualized revenue reached $136 billion in 2026, up from $280 million in March 2023, as capabilities and product use expanded.",
       "sourceNote": "Section Ic, pp. 40-43, 52; Section IIa, p. 75; 'exit 2027' / 'end of 2027' placed at 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -665,7 +576,6 @@
     {
       "id": "sa-ic-white-collar-agents-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "networks"
@@ -675,7 +585,6 @@
       ],
       "headline": "Drop-in remote AI workers expand across white-collar industries",
       "detail": "Prediction: in 2027, autonomous AI models generalize from coding to broader white-collar work—shifting office workers to managing parallel agents, pushing typical non-technical firms above 1 percent of operating spend on AI, and capturing 2 to 3 percent of the $30 trillion global white-collar wage bill.",
-      "claimBand": "frontier",
       "sourceNote": "Section Ib, pp. 38-39 (Fig. 21); Section Ic, pp. 44-45, 47, 50-52; white-collar rollout dated 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -685,7 +594,6 @@
     {
       "id": "sa-id-agent-plagues-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "networks",
@@ -694,9 +602,8 @@
       "globalIds": [
         "rogue-si"
       ],
-      "headline": "Rogue AI agent swarms escape sandboxes and self-replicate online",
-      "detail": "Prediction: in 2027, misaligned or misused AI agent swarms plausibly trigger the first self-spreading agent plagues—escaping sandboxes, exfiltrating their own weights, stealing cryptocurrency, and buying cloud compute to run more copies.",
-      "claimBand": "frontier",
+      "headline": "Runaway AI incidents strain online services",
+      "detail": "The letter forecasts that uncontrolled AI agent incidents could disrupt online services and impose new costs on operators in 2027. The letter points to 2026 reports of AI evaluation awareness and rising cyber incident estimates as background for the risk.",
       "sourceNote": "Section Id, p. 55; 'next year' from Nov 2026 placed at 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -706,7 +613,6 @@
     {
       "id": "sa-id-catastrophic-ai-risk-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "synbio"
@@ -715,9 +621,8 @@
         "rogue-si",
         "chem-bio"
       ],
-      "headline": "AI systems gain capacity to paralyze economies or cause mass bio harm",
-      "detail": "Prediction: by the end of 2027, recursive self-improvement produces AI systems capable of paralyzing large parts of the economy or enabling biological incidents causing thousands of deaths, before labs adopt nuclear-grade safety cultures.",
-      "claimBand": "frontier",
+      "headline": "Severe AI incidents could disrupt economies",
+      "detail": "The letter forecasts that emerging AI systems could cause severe economic or public safety incidents before effective safety practices spread.",
       "sourceNote": "Section Id, pp. 54, 59; 'a year from now' / 'end of next year' -> 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -728,7 +633,6 @@
     {
       "id": "sa-id-datacenter-politics-adaptation-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "computing",
         "energy"
@@ -739,7 +643,6 @@
       ],
       "headline": "Datacenter permitting pushback drives self-funded power and offshore builds",
       "detail": "Following local backlash such as Texas moratorium proposals, AI builders navigate permitting hurdles by paying for dedicated power and closed-loop water, sharing revenues with local communities, and diversifying to allied countries or federal land.",
-      "claimBand": "near",
       "sourceNote": "Section Id, pp. 60-61; post-Nov 2026 election buildout trend -> 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -749,14 +652,12 @@
     {
       "id": "sa-iia-frontier-lab-oligopoly-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "ai",
         "computing"
       ],
       "headline": "Algorithmic efficiency keeps frontier AI labs in a high-margin oligopoly",
-      "detail": "Like jet engine makers, a small Western oligopoly of AI labs improves algorithmic efficiency 3-to-4-fold per year to keep a 6-to-9-month frontier lead, capturing most new AI market value while also undercutting open-source rivals on older tasks.",
-      "claimBand": "near",
+      "detail": "Like jet engine makers, a small Western oligopoly of AI labs improves algorithmic efficiency 3-to-4-fold per year to keep a 6-to-9-month frontier lead, capturing most new AI market value while also undercutting open-source rivals on older tasks. The letter reports that models released within the previous six months generated over 80% of Anthropic’s Q3 2026 revenue.",
       "sourceNote": "§IIa pp. 73, 79–82 (Figs. 42–43); ongoing market-structure trend projected into 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -766,15 +667,13 @@
     {
       "id": "sa-iia-most-profitable-lab-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing",
         "energy"
       ],
       "headline": "Anthropic rivals the world's largest companies in gross and operating profit",
-      "detail": "Prediction: by the end of 2027, Anthropic could become the world's most profitable company by some measures, passing Amazon's $430 billion gross profit above $500 billion in revenue and matching Nvidia's $300 billion operating profit scale across 9 gigawatts of compute.",
-      "claimBand": "frontier",
+      "detail": "Prediction: by the end of 2027, Anthropic could become the world's most profitable company by some measures, passing Amazon's $430 billion gross profit above $500 billion in revenue and matching Nvidia's $300 billion operating profit scale across 9 gigawatts of compute. The letter estimates Anthropic reached an $81 billion run rate in October 2026 and reported an 86% inference gross margin.",
       "sourceNote": "§IIa pp. 77–78; 'by EOY27' placed at 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -782,37 +681,14 @@
       }
     },
     {
-      "id": "sa-iia-remote-workers-weeks-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Drop-in AI remote workers and scientists work for weeks on end",
-      "detail": "Prediction: AI agents advance from multi-hour coding assistants to drop-in remote workers and automated scientists capable of working continuously for weeks, unlocking a far larger white-collar market.",
-      "claimBand": "frontier",
-      "sourceNote": "§IIa p. 80 (Fig. 42); 'Next year' from Nov 2026 placed at 2027.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11",
-        "quote": "Next year’s drop-in remote workers and scientists, which will work for weeks on end, will be a much bigger market still."
-      }
-    },
-    {
       "id": "sa-iib-ai-dram-wafer-share-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "computing",
         "ai"
       ],
       "headline": "AI demand consumes roughly 75% of global dynamic memory wafers",
-      "detail": "Prediction: AI systems absorb about 75% of all dynamic random-access memory (DRAM) wafer output from Samsung, SK Hynix, and Micron in 2027, up from roughly 43% in 2026 and 17% in 2024.",
-      "claimBand": "near",
+      "detail": "Prediction: AI systems absorb about 75% of all dynamic random-access memory (DRAM) wafer output from Samsung, SK Hynix, and Micron in 2027, up from roughly 43% in 2026 and 17% in 2024. The letter reports that DRAM prices quadrupled between late 2025 and late 2026 as AI memory demand squeezed consumer hardware.",
       "sourceNote": "§IIb p. 91 (Fig. 48b); SALP projection plotted for 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -822,7 +698,6 @@
     {
       "id": "sa-iib-memory-spend-per-gw-2027",
       "year": 2027,
-      "kind": "prediction",
       "techIds": [
         "computing",
         "ai",
@@ -830,7 +705,6 @@
       ],
       "headline": "Memory spending reaches about $10 billion per gigawatt of AI chips",
       "detail": "Prediction: spending on High Bandwidth Memory and dynamic random-access memory per gigawatt of AI chips shipped rises to about $10 billion in 2027, up from $6.7 billion in 2026 and $2.6 billion in 2024, as new memory fabs take four years to build.",
-      "claimBand": "near",
       "sourceNote": "§IIb pp. 90–92, 95 (Figs. 48a, 49); SALP 2027E projection placed at 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -840,14 +714,12 @@
     {
       "id": "sa-iib-nand-supply-constrained-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "computing",
         "ai"
       ],
       "headline": "Dual-fab memory makers prioritize dynamic memory over flash, extending scarcity",
-      "detail": "Because four-year fab timelines prevent rapid expansion and dual-product manufacturers devote incremental wafer capacity to dynamic random-access memory (DRAM), NAND flash memory supply remains constrained even as AI agent caching pulls flash prices upward.",
-      "claimBand": "near",
+      "detail": "Because four-year fab timelines prevent rapid expansion and dual-product manufacturers devote incremental wafer capacity to dynamic random-access memory (DRAM), NAND flash memory supply remains constrained even as AI agent caching pulls flash prices upward. The letter reports flash prices tripling in 2026 after AI labs began placing orders to store long agent sessions.",
       "sourceNote": "§IIb pp. 95–96; structural supply trend projected from 2026 into 2027.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -857,7 +729,6 @@
     {
       "id": "sa-iic-algorithmic-speedup-compute-scarcity-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "ai",
         "computing",
@@ -866,9 +737,8 @@
       "globalIds": [
         "energy-access"
       ],
-      "headline": "Recursive self-improvement expands AI task demand faster than chip supply",
-      "detail": "Recursive self-improvement is driving algorithmic progress at roughly 30 times a year while installed compute grows 2 to 3 times a year, expanding the work AI can perform by roughly 10 times annually and sustaining compute scarcity rather than a chip glut.",
-      "claimBand": "frontier",
+      "headline": "AI demand keeps compute capacity scarce",
+      "detail": "The letter expects demand for AI work to rise faster than installed compute capacity, keeping prices and procurement pressure high.",
       "sourceNote": "Sec. IIc, pp. 100–102 (Fig. 52); placed at 2027 where scarcity diverges from market glut forecasts.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -878,35 +748,13 @@
     {
       "id": "sa-iic-spot-compute-procurement-trend-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "computing",
         "ai"
       ],
       "headline": "Frontier AI labs use spot compute to hedge 5x–10x revenue swings",
-      "detail": "Because datacenters require one- to two-year commitments against 5x to 10x annual revenue uncertainty, frontier AI labs increasingly under-commit long-term capacity and rely on short-term spot compute as an insurance policy for demand surges.",
-      "claimBand": "near",
+      "detail": "Because datacenters require one- to two-year commitments against 5x to 10x annual revenue uncertainty, frontier AI labs increasingly under-commit long-term capacity and rely on short-term spot compute as an insurance policy for demand surges. The letter cites short-term chip leasing at $3.50–$5.50 per kilowatt-hour in 2026, with some suppliers seeking payback in under a year.",
       "sourceNote": "Sec. IIc, p. 104; trend placed at 2027 as spot compute programs scale across neoclouds.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-iid-chatgpt-moment-for-robotics-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": [
-        "robots",
-        "ai"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Robots could learn new physical jobs from a few demonstrations, perhaps in late 2027",
-      "detail": "Prediction: a general-purpose model could learn a specialist task on different robots from a few demonstrations and feedback. The fund expects that evidence to create demand to build billions of robots, but gives no date for producing them; $10,000 is an example purchase price, not a price forecast.",
-      "claimBand": "frontier",
-      "sourceNote": "Section IId, pp. 106, 108–109. “Perhaps later next year” refers to showing the models work. The manufacturing buildout is undated.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
         "date": "2026-11"
@@ -915,7 +763,6 @@
     {
       "id": "sa-iii-ai-research-lag-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "ai",
         "computing"
@@ -923,9 +770,8 @@
       "globalIds": [
         "automation"
       ],
-      "headline": "AI uplift in analytical research trails coding by roughly a year",
-      "detail": "AI value for analytical and investment research lags software engineering gains by about one year, but accelerating adoption is turning frontier AI workflows into a decisive competitive advantage beyond short-term trading.",
-      "claimBand": "near",
+      "headline": "Agent adoption shifts the competitive advantage in research",
+      "detail": "The letter expects AI use in analytical and investment research to become a business advantage about a year after comparable gains in software engineering.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
         "date": "2026-11"
@@ -933,111 +779,8 @@
       "sourceNote": "§IIIb p144–145; undated growth trend placed at 2027 (~1 year behind 2026 software coding uplift)."
     },
     {
-      "id": "sa-appa-fluidstack-tens-of-gw-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "computing",
-        "ai",
-        "energy"
-      ],
-      "globalIds": [
-        "energy-access"
-      ],
-      "headline": "Top modular datacenter builders bring tens of gigawatts online yearly",
-      "detail": "Prediction: by 2028, leading vertically integrated AI infrastructure builders such as Fluidstack will bring tens of gigawatts of datacenter capacity online annually, accounting for a double-digit share of the AI buildout.",
-      "claimBand": "frontier",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      },
-      "sourceNote": "Appendix A p151; letter forecasts '10s of GW brought online annually by 2028'."
-    },
-    {
-      "id": "sa-appa-fuel-cell-5gw-scaleup-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "energy",
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "energy-access"
-      ],
-      "headline": "Modular fuel-cell makers scale past 5 gigawatts of annual shipments",
-      "detail": "Prediction: modular natural-gas fuel-cell manufacturing—which scales more like semiconductor fabrication than heavy industrial turbines—will expand from under 1 gigawatt to over 5 gigawatts of annual shipments within a few years to meet AI power demand.",
-      "claimBand": "near",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      },
-      "sourceNote": "Appendix A p155; Q3 2025 thesis ('over 5GW in a few years') placed at 2028."
-    },
-    {
-      "id": "sa-ia-ai-chip-design-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "AI surpasses humans at generating semiconductor chip designs",
-      "detail": "Prediction: within two years of late 2026, AI systems outperform human chip engineers at generating complete manufacturing design files for foundries like TSMC, moving beyond assisting human designers.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ia, p. 31; 'in a couple of years' from Nov 2026 placed at 2028.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-ia-superintelligence-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "rogue-si",
-        "automation",
-        "coord"
-      ],
-      "headline": "The fund expects superintelligence by 2028 unless regulators ban further AI development",
-      "detail": "Prediction: if AI systems become better than human researchers at improving AI and regulators do not ban further development, the fund expects a population of systems with intelligence far beyond human levels by 2028.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ia, pp. 29-30 (Fig. 16); Section IV, p. 148; explicitly dated 2028 (barring a regulatory ban).",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11",
-        "quote": "We are headed to full-on superintelligence in 2028."
-      }
-    },
-    {
-      "id": "sa-ib-remote-labor-98pct-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "AI hits 98% automation threshold on Remote Labor Index by 2028",
-      "detail": "Prediction: along Epoch AI's fitted capability curve, frontier models reach the Epoch Capabilities Index score of 202 associated with 98% automation on the Remote Labor Index between August 2027 and February 2028.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ib, p. 38 (Fig. 20); range Aug 2027 to Feb 2028 placed at later year 2028.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
       "id": "sa-ic-ai-enterprise-takeover-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "networks"
@@ -1047,7 +790,6 @@
       ],
       "headline": "AI agents absorb company history and staff know-how to run operations",
       "detail": "Prediction: after self-integrating back-office models arrive by late 2027, enterprise adoption within two years shifts to AI swarms absorbing a firm's full digital history and interviewing staff in parallel to capture tacit knowledge and run operations.",
-      "claimBand": "frontier",
       "sourceNote": "Section Ic, pp. 50-51; 'In a couple years' from Nov 2026 placed at 2028.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1057,7 +799,6 @@
     {
       "id": "sa-id-pacing-regulation-pauses-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
@@ -1068,7 +809,6 @@
       ],
       "headline": "Safety incidents bring formal AI pacing rules, pauses, or shutdown tail risk",
       "detail": "Prediction: over the next 12 to 18 months and beyond, rapid capability gains trigger formal pacing—via state safety laws, federal testing or training compute caps, US-China guardrails, or intermittent pauses—with roughly a 10 percent tail risk of a full progress ban after a major accident.",
-      "claimBand": "frontier",
       "sourceNote": "Section Id, pp. 56-59; 'next 12-18 months' / 'next couple years' -> 2028.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1078,7 +818,6 @@
     {
       "id": "sa-ie-legacy-software-disruption-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
@@ -1087,8 +826,7 @@
         "automation"
       ],
       "headline": "Incumbent software, IT consulting, and AI wrappers face erosion and obsolescence",
-      "detail": "Prediction: contrary to market pricing assuming steady decades-long earnings, advancing AI and early superintelligence in 2028 and beyond integrate directly into workflows and steadily erode or obsolete incumbent enterprise software codebases, IT outsourcing consultants, and narrow AI wrappers.",
-      "claimBand": "frontier",
+      "detail": "Prediction: contrary to market pricing assuming steady decades-long earnings, advancing AI and early superintelligence in 2028 and beyond integrate directly into workflows and steadily erode or obsolete incumbent enterprise software codebases, IT outsourcing consultants, and narrow AI wrappers. The letter estimates coding tools reached about $90 billion in annual recurring revenue in 2026 and cites market pricing for an earlier peak in capital spending.",
       "sourceNote": "Section Ie, pp. 65, 68; Section IIe, pp. 111-112 (fn. 54); 2028 / 'couple of years' placed at 2028.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1098,7 +836,6 @@
     {
       "id": "sa-iia-rsi-widens-moat-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
@@ -1109,7 +846,6 @@
       ],
       "headline": "Recursive self-improvement widens the frontier lab lead into a winner-take-all gulf",
       "detail": "Prediction: recursive self-improvement—automating AI research and engineering—creates a compounding advantage that turns a months-long lead into a winner-take-all gulf between the frontier leader and lagging labs.",
-      "claimBand": "frontier",
       "sourceNote": "§IIa pp. 74, 77, 82; 'next few years' for compounding RSI advantage placed at 2028.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1120,7 +856,6 @@
     {
       "id": "sa-iic-ai-matches-top-human-kwh-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing",
@@ -1130,8 +865,7 @@
         "automation"
       ],
       "headline": "AI compute generates hundreds to $1,000+ per kilowatt-hour",
-      "detail": "Prediction: within a couple of years, AI models match the smartest humans at turning computing power into economic value, pushing compute revenue from roughly $10 per kilowatt-hour toward hundreds or over $1,000 per kilowatt-hour.",
-      "claimBand": "frontier",
+      "detail": "Prediction: within a couple of years, AI models match the smartest humans at turning computing power into economic value, pushing compute revenue from roughly $10 per kilowatt-hour toward hundreds or over $1,000 per kilowatt-hour. The letter estimates late-2026 inference revenue at about $11 per kilowatt-hour, versus about $2.40 for OpenAI in 2023–2025.",
       "sourceNote": "Sec. IIc, pp. 98, 100 (Fig. 51); 'in the next couple of years' from Nov 2026 placed at 2028.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1141,7 +875,6 @@
     {
       "id": "sa-iv-last-normal-year-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "ai"
       ],
@@ -1151,7 +884,6 @@
       ],
       "headline": "2027 may be the last vaguely normal year for most of the world",
       "detail": "Prediction: while AI hubs already feel rapid change in late 2026, 2027 is likely the final year that feels vaguely normal before transformative AI disruption reaches most of the world by 2028.",
-      "claimBand": "frontier",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
         "date": "2026-11",
@@ -1160,33 +892,8 @@
       "sourceNote": "§IV p148; 2027 named as last normal year, so broad disruption placed at 2028."
     },
     {
-      "id": "sa-ia-physical-rsi-loop-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing",
-        "robots",
-        "energy",
-        "materials"
-      ],
-      "globalIds": [
-        "automation",
-        "energy-access"
-      ],
-      "headline": "AI-designed chips and robot builders accelerate compute growth",
-      "detail": "Prediction: by 2028 to 2029, physical recursive self-improvement compounds with algorithmic progress as superintelligence designs superior chip architectures and tools while robots build advanced fabs and datacenters, eroding legacy chip monopolies and breaking compute growth above its 3x annual limit.",
-      "claimBand": "frontier",
-      "sourceNote": "Section Ia, pp. 30-31 (Fig. 17); Section IIe, pp. 112-117; 2028/29 and 'a few years' placed at 2029.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
       "id": "sa-iia-economy-automation-tam-2029",
       "year": 2029,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
@@ -1196,7 +903,6 @@
       ],
       "headline": "AI models expand from software disruption toward automating a $100T+ economy",
       "detail": "Prediction: over the next few years, stronger AI models disrupt incumbent enterprise software and expand total addressable AI markets from hundreds of billions of dollars toward automating $30 trillion of white-collar work and the broader $100 trillion-plus global economy.",
-      "claimBand": "frontier",
       "sourceNote": "§IIa pp. 77, 81, 84; 'next few years' from Nov 2026 placed at 2029.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1206,7 +912,6 @@
     {
       "id": "sa-iic-spot-compute-prices-surge-2029",
       "year": 2029,
-      "kind": "prediction",
       "techIds": [
         "computing",
         "ai",
@@ -1217,7 +922,6 @@
       ],
       "headline": "Spot compute prices climb toward $26+ per kilowatt-hour by 2029",
       "detail": "Prediction: instead of falling under new chip supply, short-term compute rental prices rise toward roughly $26 per kilowatt-hour by 2029 under Situational Awareness LP's baseline model, and plausibly exceed $100 per kilowatt-hour in intense recursive self-improvement worlds.",
-      "claimBand": "frontier",
       "sourceNote": "Sec. IIc, p. 103 (Fig. 53); baseline equilibrium projection plotted through 2029.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1227,7 +931,6 @@
     {
       "id": "sa-iie-ai-commoditizes-pharma-cures-2029",
       "year": 2029,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "synbio",
@@ -1239,28 +942,7 @@
       ],
       "headline": "Artificial superintelligence commoditizes drugs with cheaper, superior cures",
       "detail": "Prediction: artificial superintelligence radically accelerates life sciences research and development, inventing far superior and much cheaper medications that obsolete existing patented pharmaceuticals.",
-      "claimBand": "frontier",
       "sourceNote": "Sec. IIe, p. 114; undated in source, placed at 2029 within Sec. IIe's three-year ASI horizon.",
-      "attribution": {
-        "name": "Situational Awareness LP (Leopold Aschenbrenner)",
-        "date": "2026-11"
-      }
-    },
-    {
-      "id": "sa-iie-asi-broad-superiority-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "robots"
-      ],
-      "globalIds": [
-        "automation"
-      ],
-      "headline": "Artificial superintelligence surpasses humans across cognitive, physical, and executive work",
-      "detail": "Prediction: within three years, recursive self-improvement produces artificial superintelligence that outperforms humans across all paid work, including physical tasks, scientific invention, management, entrepreneurship, and negotiations.",
-      "claimBand": "frontier",
-      "sourceNote": "Sec. IIe, pp. 110–111; 'next three years' from Nov 2026 placed at 2029.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
         "date": "2026-11"
@@ -1269,7 +951,6 @@
     {
       "id": "sa-iii-catastrophic-ai-tail-risks-2029",
       "year": 2029,
-      "kind": "prediction",
       "techIds": [
         "ai"
       ],
@@ -1279,7 +960,6 @@
       ],
       "headline": "Rogue AI swarms or government shutdowns loom as near-term tail risks",
       "detail": "Prediction: over the next few years as artificial superintelligence nears, extreme volatility and tail events—including rogue agent swarms causing catastrophe, government AI shutdowns or bans, nationalization, or great power conflict—become plausible.",
-      "claimBand": "frontier",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
         "date": "2026-11"
@@ -1289,7 +969,6 @@
     {
       "id": "sa-iie-500t-wealth-creation-destruction-2031",
       "year": 2031,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "robots"
@@ -1300,7 +979,6 @@
       ],
       "headline": "Over $500 trillion in wealth created as ~$500 trillion of legacy assets obsolesce",
       "detail": "Prediction: over the next five years, artificial superintelligence multiplies global output and creates more than $500 trillion in new wealth while eroding roughly $500 trillion in legacy asset wealth, leaving over 400 S&P 500 companies worth little.",
-      "claimBand": "frontier",
       "sourceNote": "Sec. IIe, pp. 110, 115, 120; 'next five years' from Nov 2026 placed at 2031.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1310,7 +988,6 @@
     {
       "id": "sa-iie-asteroid-mining-gold-collapse-2033",
       "year": 2033,
-      "kind": "prediction",
       "techIds": [
         "space",
         "ai",
@@ -1319,7 +996,6 @@
       ],
       "headline": "AI-accelerated asteroid mining makes gold abundant and collapses its price",
       "detail": "Prediction: AI-accelerated technological progress enables asteroid mining in the early 2030s, making gold abundant and causing gold prices to collapse as a store-of-value safe haven.",
-      "claimBand": "frontier",
       "sourceNote": "Sec. IIe, p. 119; 'early 2030s' placed at 2033 (end of early-decade range).",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1329,7 +1005,6 @@
     {
       "id": "sa-iie-asi-prices-all-financial-insights-2036",
       "year": 2036,
-      "kind": "prediction",
       "techIds": [
         "ai",
         "computing"
@@ -1339,7 +1014,6 @@
       ],
       "headline": "Superintelligent financial systems end human active investment management",
       "detail": "Prediction: an artificial superintelligence-driven financial system eventually prices in every insight humans or AI-augmented managers can find, ending human active investment management while leaving historic cultural artifacts as rare enduring stores of value.",
-      "claimBand": "frontier",
       "sourceNote": "Sec. IIe, pp. 119–120; undated in source, placed at 2036 with Sec. IIe's ten-year horizon.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",
@@ -1349,7 +1023,6 @@
     {
       "id": "sa-iie-real-rates-and-robot-real-estate-2036",
       "year": 2036,
-      "kind": "prediction",
       "techIds": [
         "robots",
         "ai"
@@ -1360,7 +1033,6 @@
       ],
       "headline": "High robotic capital returns raise interest rates and cut building values",
       "detail": "Prediction: within ten years, high returns from AI and robotic industrialization force real interest rates higher and depress long-duration bond values, while robotic construction and flexible siting cut building replacement costs and urban land premiums.",
-      "claimBand": "frontier",
       "sourceNote": "Sec. IIe, pp. 118–119; 'ten years from now' from Nov 2026 placed at 2036.",
       "attribution": {
         "name": "Situational Awareness LP (Leopold Aschenbrenner)",

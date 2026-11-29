@@ -24,6 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { TECHS } from "../data.js";
+import { resolveScenarioPremise } from "../companion-context.js";
 import {
   allCatalogTechIds,
   catalogTrack,
@@ -39,7 +40,7 @@ import { parseGrounding, parseGroundingTechId } from "./grounding-parser.js";
  * log-scale chart only, while surfacing:
  *   - the Quest's authored milestone (replacing the generic catalog 2026 row when present),
  *   - otherwise the latest reached catalog milestone,
- *   - 1-2 forecast/prediction milestones ahead (catalog + up to 1 distinct prediction-bank row),
+ *   - 1-2 forecast milestones ahead,
  *   - all Collector Card milestones and any already-dealt milestones.
  *
  * @param {object[]} milestones
@@ -117,23 +118,6 @@ export function selectPlayableMilestones(
         (m) => m.origin === "catalog" && m.status === "predicted"
       );
       if (catPred.length) add(catPred[0]);
-      const existingPredYears = new Set(
-        chosen
-          .filter((m) => m.status === "predicted")
-          .map((m) => Number(m.year))
-      );
-      const bankPred = nonTrend.filter(
-        (m) =>
-          m.origin === "bank" &&
-          m.status === "predicted" &&
-          !existingPredYears.has(Number(m.year))
-      );
-      if (
-        bankPred.length &&
-        chosen.filter((m) => m.status === "predicted").length < 2
-      ) {
-        add(bankPred[0]);
-      }
     }
 
     if (!chosen.length) add(capTrendRows.at(-1) || list.at(-1));
@@ -157,22 +141,12 @@ export function selectPlayableMilestones(
     }
   }
 
-  // Forecast / prediction milestones (quest + catalog + up to 1 distinct-year bank prediction)
+  // Forecast milestones from the quest and catalog.
   const questPred = nonTrend.filter((m) => m.origin === "quest" && m.status === "predicted");
   for (const m of questPred.slice(0, 1)) add(m);
 
   const catPred = nonTrend.filter((m) => m.origin === "catalog" && m.status === "predicted");
   if (catPred.length) add(catPred[0]);
-
-  const existingPredYears = new Set(
-    chosen.filter((m) => m.status === "predicted").map((m) => Number(m.year))
-  );
-  const bankPred = nonTrend.filter(
-    (m) => m.origin === "bank" && m.status === "predicted" && !existingPredYears.has(Number(m.year))
-  );
-  if (bankPred.length && chosen.filter((m) => m.status === "predicted").length < 2) {
-    add(bankPred[0]);
-  }
 
   // Fallback if everything was filtered
   if (!chosen.length) add(list.at(-1));
@@ -221,12 +195,33 @@ function structuredMilestones(entry, world) {
   });
 }
 
+/** Project exact bank targets so a Quest's same-ID trend override cannot change a grant. */
+export function scenarioMilestones(mission, bank, year) {
+  const { premise } = resolveScenarioPremise(mission?.companion, bank, year);
+  const overrides = new Set((mission?.trends || []).map((trend) => trend.id));
+  const projected = [];
+  for (const grant of premise?.grants || []) {
+    if (!grant.trendId) continue;
+    const trend = bank.trends.find((item) => item.id === grant.trendId);
+    const authored = trend.milestones.find((item) => item.id === grant.milestoneId);
+    const base = catalogTrack(trend.techId);
+    if (!base) continue;
+    const supplemental = overrides.has(trend.id);
+    const track = mergeExternalMilestones({ ...base, milestones: [] },
+      [{ ...trend, source: "bank", milestones: [authored] }], bank.attribution, { supplemental });
+    const [milestone] = track.milestones;
+    if (milestone) projected.push({ techId: trend.techId, milestone, supplemental });
+  }
+  return projected;
+}
+
 /**
  * @param {string} techId
  * @param {{
  *   quest?: object|null,
  *   techs?: object[],
- *   predictions?: object[],
+ *   bankAttribution?: object|null,
+ *   supplementalMilestones?: object[],
  *   trends?: object[],
  *   collectorCards?: object[],
  * }} [ctx]
@@ -283,16 +278,17 @@ export function resolveTechTrack(techId, ctx = {}) {
       trends: trendRows,
       milestones: base?.milestones || [],
     },
-    ctx.predictions || [],
-    trendRows
+    trendRows,
+    ctx.bankAttribution
   );
 
   const byKey = new Map();
   for (const m of questMilestones) byKey.set(`${m.year}|${m.label.toLowerCase()}`, copyMilestone(m, "quest"));
   for (const m of merged?.milestones || []) {
-    const key = `${m.year}|${m.capabilityId || ""}|${m.label.toLowerCase()}`;
+    const key = m.capabilityId ? m.id : `${m.year}|${m.label.toLowerCase()}`;
     if (!byKey.has(key)) byKey.set(key, copyMilestone(m, m.origin || "catalog"));
   }
+  for (const m of ctx.supplementalMilestones || []) byKey.set(m.id, m);
   for (const m of collectorMilestonesForTech(ctx.collectorCards, id, { world })) {
     const key = `${m.year}|${m.label.toLowerCase()}`;
     if (!byKey.has(key)) byKey.set(key, m);
@@ -427,7 +423,7 @@ function backcastMilestones(track, year) {
  *   howText?: string,
  *   title?: string,
  *   quest?: object|null,
- *   predictions?: object[],
+ *   bankAttribution?: object|null,
  *   trends?: object[],
  *   collectorCards?: object[],
  *   year?: number,
@@ -492,7 +488,7 @@ export function buildBackcastCandidates(opts = {}) {
  *   timingLevel?: string|null,
  *   timingReason?: string,
  *   quest?: object|null,
- *   predictions?: object[],
+ *   bankAttribution?: object|null,
  *   trends?: object[],
  *   collectorCards?: object[],
  *   aiBackcast?: object|null,

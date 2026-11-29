@@ -93,7 +93,7 @@ export function createCapabilityExplorer(host, dependencies = {}) {
     d.open = openRows.has(row.id) || selectedRow === row.id || selectedYear?.includes(row.year);
     d.addEventListener('toggle', () => { if (d.open) openRows.add(row.id); else openRows.delete(row.id); });
     appendText(d, 'p', row.detail);
-    appendText(d, 'p', `Claim band: ${row.claimBand} · ${Number(row.year) <= Number(snapshot.year) ? "At or before this quest's year" : "Ahead of this quest's year"}. Passing the date does not verify the claim.`);
+    appendText(d, 'p', `${Number(row.year) <= Number(snapshot.year) ? "At or before this quest's year" : "Ahead of this quest's year"}. Passing the date does not verify the claim.`);
     if (model.selectedTrend && (row.year < Math.min(model.selectedTrend.domain.start, Number(snapshot.year)) || row.year > Math.max(model.selectedTrend.domain.end, Number(snapshot.year)))) appendText(d, 'p', "Outside this chart's range");
     if (row.sourceNote) appendText(d, 'p', `Source note: ${row.sourceNote}`);
     if (row.attribution) {

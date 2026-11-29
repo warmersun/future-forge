@@ -19,7 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Validate package-local prediction banks for a quest source tree or extracted package.
+ * Validate package-local v2 banks and scenario grant targets for a quest source tree or extracted package.
  * Usage: node scripts/validate-quest-package.mjs <srcdir>
  *
  * Prints one JSON object: { ok, errors, warnings, bindings }.
@@ -32,7 +32,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { allTechIds } = await import(pathToFileURL(path.join(root, "js/data.js")).href);
-const { validatePackageBanks } = await import(
+const { predictionBankIdOf, validatePackageBanks } = await import(
   pathToFileURL(path.join(root, "js/quest-package.js")).href
 );
 
@@ -67,12 +67,7 @@ const quests = readJsonDir(path.join(abs, "quests")).map((row) => ({
 }));
 const bankRows = readJsonDir(path.join(abs, "predictions"));
 const banks = Object.fromEntries(bankRows.map((row) => [row.name, row.doc]));
-const hasWorld =
-  bankRows.length > 0 ||
-  quests.some((quest) => {
-    const id = quest.tile?.predictionBankId;
-    return typeof id === "string" && id.trim();
-  });
+const hasWorld = bankRows.length > 0 || quests.some((quest) => predictionBankIdOf(quest.tile));
 
 const result = hasWorld
   ? validatePackageBanks({ quests, banks, techIds: allTechIds(), requireBanks: true })

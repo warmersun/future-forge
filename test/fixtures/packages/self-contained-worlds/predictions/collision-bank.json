@@ -1,5 +1,5 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "collision-bank",
   "title": "TEST DATA: same bank id, different package calendar",
   "attribution": {
@@ -9,11 +9,11 @@
     {
       "id": "other-package-row-2028",
       "year": 2028,
-      "kind": "trend",
-      "techIds": ["networks"],
-      "headline": "TEST: other package uses the same bank id",
-      "detail": "Invented test claim: this row must not merge with kiln-ferry-bank from another package. Not a real trend.",
-      "claimBand": "now",
+      "techIds": [
+        "networks"
+      ],
+      "headline": "TEST: Shared network rates fall in the other package",
+      "detail": "Invented test forecast: the other package's cooperative cuts network fees in 2028.",
       "sourceNote": "Synthetic collision fixture. Not a source."
     }
   ]

@@ -215,7 +215,8 @@ export function packageQuestProjection(resolved, decision) {
   if (resolved.bank) {
     card.world = {
       bankId: resolved.bank.id,
-      predictions: resolved.bank.predictions,
+      trends: resolved.bank.trends || [],
+      predictions: resolved.bank.predictions || [],
     };
   }
   return card;

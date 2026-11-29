@@ -124,6 +124,10 @@ async function readAndValidate(ref, opts) {
   return { ok: true, bank: v.bank, warnings: v.warnings };
 }
 
+function bankCount(bank) {
+  return (bank.trends?.length || 0) + (bank.predictions?.length || 0);
+}
+
 /**
  * Load, validate, and activate the bank.
  * @param {{
@@ -148,7 +152,7 @@ export async function loadPredictionsBank(opts = {}) {
       source: requested,
       requested,
       fallback: false,
-      count: getWorldForesightBank().predictions.length,
+      count: bankCount(getWorldForesightBank()),
       errors,
       warnings: first.warnings,
     };
@@ -169,7 +173,7 @@ export async function loadPredictionsBank(opts = {}) {
         source: defaultFile,
         requested,
         fallback: true,
-        count: getWorldForesightBank().predictions.length,
+        count: bankCount(getWorldForesightBank()),
         errors,
         warnings: fb.warnings,
       };
@@ -183,11 +187,11 @@ export async function loadPredictionsBank(opts = {}) {
   }
 
   lastLoad = {
-    ok: getWorldForesightBank().predictions.length > 0,
+    ok: bankCount(getWorldForesightBank()) > 0,
     source: lastLoad?.source || "",
     requested,
     fallback: false,
-    count: getWorldForesightBank().predictions.length,
+    count: bankCount(getWorldForesightBank()),
     errors,
     warnings: [],
   };
@@ -233,12 +237,12 @@ export function logPredictionsLoad(load, log = console) {
   const where = displaySource(load.source);
   if (load.ok) {
     log.log(
-      `Predictions bank: ${getWorldForesightBank().title} — ${load.count} row(s) from ${where}${
+      `Predictions bank: ${getWorldForesightBank().title} — ${load.count} trend(s) and prediction(s) from ${where}${
         load.fallback ? " (fallback)" : ""
       }`
     );
   } else {
-    log.warn("Predictions bank: none loaded — year dialog and AI world clock are empty");
+    log.warn("Predictions bank: no bank loaded");
   }
   for (const e of load.errors) {
     log.warn(

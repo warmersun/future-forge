@@ -26,9 +26,9 @@ import { resolveExplorerBank, selectRelatedEvidence, buildCapabilityExplorerMode
 
 const rawTrend = JSON.parse(readFileSync(new URL("../test/fixtures/trends/gene-seq-cost-per-genome.json", import.meta.url)));
 const trend = validateCapabilityTrend(rawTrend).trend;
-const row = (id, year, techIds = ["gene-sequencing"], extra = {}) => ({ id, year, kind: "prediction", headline: id, detail: `Detail ${id}`, claimBand: "near", techIds, ...extra });
-const makeBank = (rows, id = "shared") => ({ schema: "future-forge.predictions/v1", id, title: "Bank", attribution: { name: "Bank author", url: "https://example.com", date: "2025", quote: "Quote" }, predictions: rows });
-const bank = makeBank([row("past", 2024), row("b", 2029), row("a", 2029, undefined, { kind: "trend", attribution: { name: "Row author", quote: "Specific" } }), row("future", 2035), row("theme", 2028, [], { globalIds: ["climate"] }), row("other", 2028, ["ai"])]);
+const row = (id, year, techIds = ["gene-sequencing"], extra = {}) => ({ id, year, headline: id, detail: `Detail ${id}`, techIds, ...extra });
+const makeBank = (rows, id = "shared") => ({ schema: "future-forge.predictions/v2", id, title: "Bank", attribution: { name: "Bank author", url: "https://example.com", date: "2025", quote: "Quote" }, predictions: rows });
+const bank = makeBank([row("past", 2024), row("b", 2029), row("a", 2029, undefined, { attribution: { name: "Row author", quote: "Specific" } }), row("future", 2035), row("theme", 2028, [], { globalIds: ["climate"] }), row("other", 2028, ["ai"])]);
 assert.equal(validatePredictionsBank(bank).ok, true);
 const ref = { packageId: "pkg-a", questId: "quest-a", revision: `sha256:${"a".repeat(64)}` };
 const mission = { id: "quest-a", packageRef: ref, predictionBankId: "shared" };
@@ -76,7 +76,17 @@ describe("capability explorer model", () => {
     assert.deepEqual(result.nearest.map(r => r.id), ["a", "b", "past"]);
     assert.equal(result.all[0].attribution.url, "https://example.com");
     assert.equal(result.all[1].attribution.name, "Row author");
-    assert.equal(result.all[1].kind, "trend");
+    assert.equal(result.all[1].kind, undefined);
+  });
+  it("includes curves from a trends-only bank while preserving distinct catalog tracks", () => {
+    const bankTrend = { ...trend, id: "bank-sequencing", name: "Bank sequencing curve" };
+    const ambientBank = { ...makeBank([]), trends: [bankTrend] };
+    const model = buildCapabilityExplorerModel({ ...base, ambientBank }, "trend:bank-sequencing");
+    assert.equal(model.selectedTrend.source, "bank");
+    assert.equal(model.currentYear.inDomain, true);
+    assert.ok(model.currentYear.value > 0);
+    assert.ok(model.trends.some((row) => row.id === trend.id && row.source === "catalog"));
+    assert.deepEqual(model.evidence.all, []);
   });
   it("prioritizes focus, falls back to stack, and avoids an unscoped catalog wall", () => {
     const ai = { ...trend, id: "ai-trend", techId: "ai", name: "AI" };

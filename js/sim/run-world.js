@@ -73,13 +73,22 @@ export function prepareRunWorld(mission, opts = {}) {
  * @param {{ runWorld?: object|null, mission?: object|null, pinnedPredictionsBank?: object|null }} state
  */
 export function bankForRun(state) {
-  const run = state?.runWorld;
+  const run = state?.runWorld || state?.mission?.runWorld;
   if (run?.packageRef) return run.bank || null;
   if (run?.bank?.id) return run.bank;
   if (state?.pinnedPredictionsBank?.id) return state.pinnedPredictionsBank;
   const carried = state?.mission?.pinnedPredictionsBank;
   if (carried?.id && carried.id !== "empty") return carried;
   return null;
+}
+
+/** Resolve a run's calendar for selectors. Undefined permits the ambient bank. */
+export function foresightBankForRun(state) {
+  const mission = state?.mission;
+  const world = state?.runWorld || mission?.runWorld;
+  const bound = world?.packageRef || mission?.packageRef || mission?.predictionBankId ||
+    mission?.companion?.exploration?.premise?.mode === "assumed";
+  return bankForRun(state) || (bound ? null : undefined);
 }
 
 /**

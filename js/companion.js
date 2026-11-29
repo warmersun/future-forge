@@ -153,12 +153,25 @@ const EXPLORATION_KEYS = new Set([
   "reflectionPrompt",
 ]);
 const PREMISE_KEYS = new Set(["mode", "bankId", "statement", "grants"]);
-const GRANT_KEYS = new Set(["predictionId", "scope", "limits"]);
+const GRANT_KEYS = new Set(["predictionId", "trendId", "milestoneId", "scope", "limits"]);
 const PRESSURE_ROLES = new Set(["local", "global", "support"]);
 const CHALLENGE_ANGLES = ["nature", "moloch", "ethicist", "stakeholder"];
 const LINK_KEYS = new Set(["connection", "criterion"]);
 const CHALLENGE_KEYS = new Set(["connection", "question"]);
 const REF_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+
+/** Identify exactly one authored grant target. */
+export function scenarioGrantTarget(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const prediction = Object.hasOwn(raw, "predictionId");
+  const milestone = Object.hasOwn(raw, "trendId") || Object.hasOwn(raw, "milestoneId");
+  const valid = (id) => typeof id === "string" && REF_ID_RE.test(id);
+  if (prediction && !milestone && valid(raw.predictionId)) return { predictionId: raw.predictionId };
+  if (milestone && !prediction && valid(raw.trendId) && valid(raw.milestoneId)) {
+    return { trendId: raw.trendId, milestoneId: raw.milestoneId };
+  }
+  return null;
+}
 
 function explorationText(raw, max, details, key, required = true) {
   if (raw == null) {
@@ -253,12 +266,16 @@ export function parseExploration(raw, details) {
           continue;
         }
         rejectUnknown(item, GRANT_KEYS, details, "exploration_unknown_key");
-        const predictionId = explorationId(item.predictionId, details, "predictionId");
-        if (predictionId && seen.has(predictionId)) details.push("exploration_duplicate_prediction");
-        if (predictionId) seen.add(predictionId);
+        const target = scenarioGrantTarget(item);
+        if (!target) details.push("exploration_bad_grant_target");
+        const key = target ? JSON.stringify(target) : "";
+        if (key && seen.has(key)) {
+          details.push(target.predictionId ? "exploration_duplicate_prediction" : "exploration_duplicate_milestone");
+        }
+        if (key) seen.add(key);
         const scope = explorationText(item.scope, 500, details, "scope");
         const limits = explorationText(item.limits, 500, details, "limits");
-        if (predictionId && scope && limits) grants.push({ predictionId, scope, limits });
+        if (target && scope && limits) grants.push({ ...target, scope, limits });
       }
       premise.grants = grants;
     }

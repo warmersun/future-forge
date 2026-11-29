@@ -25,7 +25,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-it('sideload preserves an explicit v1 developer bank and isolates v2 without starting a server', () => {
+it('sideload preserves a developer bank for v1 packages and isolates v2 package worlds', () => {
   const scratch = process.env.TMPDIR || path.join(process.env.HOME, '.hermes/cache/scratch');
   fs.mkdirSync(scratch, { recursive: true });
   const dir = fs.mkdtempSync(path.join(scratch, 'sideload-test-'));

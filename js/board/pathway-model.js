@@ -26,6 +26,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { TECHS } from "../data.js";
 import { semanticDigest } from "../semantic-digest.js";
 import { neighbor } from "../hex/hex-tile-grid.js";
+import { scenarioMilestones } from "../ontology/index.js";
 import { collectorInventionIsFree } from "../ontology/collector-ontology.js";
 import { crisisMeterLevel } from "../sim/collapse.js";
 
@@ -418,6 +419,14 @@ export function dealMilestone(board, techId, milestone) {
     };
   }
   return bump(next);
+}
+
+/** Deal the same exact bank grant on every freshly seeded board. */
+export function seedScenarioMilestones(board, mission, bank, year) {
+  const milestones = scenarioMilestones(mission, bank, year);
+  if (!milestones.length) return board;
+  return milestones.reduce((next, { techId, milestone }) =>
+    dealMilestone(next, techId, milestone), migrateToPathwayBoard(board));
 }
 
 /**

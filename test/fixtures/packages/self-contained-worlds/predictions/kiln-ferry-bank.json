@@ -1,5 +1,5 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "kiln-ferry-bank",
   "title": "TEST DATA: Kiln Ferry invented calendar",
   "attribution": {
@@ -11,21 +11,21 @@
     {
       "id": "kiln-ferry-due-2026",
       "year": 2026,
-      "kind": "prediction",
-      "techIds": ["robots"],
-      "headline": "TEST: Kiln ferry robots load the morning run",
-      "detail": "Invented test claim: in this fictional calendar, loading robots are assumed due in 2026. Not a real forecast and not verified.",
-      "claimBand": "frontier",
+      "techIds": [
+        "robots"
+      ],
+      "headline": "TEST: Kiln Ferry hiring shifts to logistics",
+      "detail": "Invented test forecast: the fictional ferry hires more dispatchers while the loading crew shrinks in 2026.",
       "sourceNote": "Synthetic fixture row. Not a source."
     },
     {
       "id": "kiln-ferry-ahead-2032",
       "year": 2032,
-      "kind": "prediction",
-      "techIds": ["solar"],
-      "headline": "TEST: Kiln slip sheds make their own night power",
-      "detail": "Invented test claim: night power at the fictional slips is still ahead in 2032. Not a real forecast.",
-      "claimBand": "frontier",
+      "techIds": [
+        "solar"
+      ],
+      "headline": "TEST: Kiln harbor raises night-power fees",
+      "detail": "Invented test forecast: harbor operators revise the night-power fee structure in 2032.",
       "sourceNote": "Synthetic fixture row. Not a source."
     }
   ]

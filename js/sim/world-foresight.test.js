@@ -28,7 +28,6 @@ import {
   validatePredictionsBank,
   setWorldForesightBank,
   getWorldForesightBank,
-  getWorldForesightEvents,
   foresightForYear,
   foresightForStack,
   worldClockForYear,
@@ -45,10 +44,8 @@ function row(over = {}) {
   return {
     id: "r1",
     year: 2028,
-    kind: "prediction",
     headline: "Headline",
     detail: "Prediction: detail.",
-    claimBand: "near",
     ...over,
   };
 }
@@ -57,13 +54,33 @@ function bank(predictions, over = {}) {
   return { schema: PREDICTIONS_SCHEMA, id: "t", title: "Test bank", predictions, ...over };
 }
 
+const capability = {
+  id: "robot-handling", techId: "robots", name: "Robot handling",
+  capability: "Dexterous packing", summary: "Robots handle mixed cartons.",
+  trendSummary: "Grasping improves with practice.",
+  milestones: [{ id: "mixed-cartons", label: "Handles mixed cartons", date: "2029", status: "predicted",
+    useCases: [{ title: "Mixed-carton packing", blurb: "Pack mixed cartons.", world: "atoms" }] }],
+};
+
+it("validates v2 banks with either or both content arrays", () => {
+  const doc = { schema: "future-forge.predictions/v2", id: "v2", title: "World" };
+  for (const content of [{ trends: [capability] }, { predictions: [row()] },
+    { trends: [capability], predictions: [row()] }]) {
+    assert.equal(validatePredictionsBank({ ...doc, ...content }).ok, true);
+  }
+  assert.equal(validatePredictionsBank({ ...doc, trends: [], predictions: [] }).ok, false);
+  assert.equal(validatePredictionsBank({ ...doc, trends: [capability, capability] }).ok, false);
+  assert.equal(validatePredictionsBank({ ...doc, trends: [{ ...capability, capability: "" }] }).ok, false);
+  assert.equal(validatePredictionsBank({ ...doc, schema: "future-forge.predictions/v1", predictions: [row()] }).ok, false);
+});
+
 describe("validatePredictionsBank", () => {
   it("accepts the shipped default and the Musk example against TECHS", () => {
     for (const doc of [DEFAULT, MUSK]) {
       const r = validatePredictionsBank(doc, TECH_IDS);
       assert.equal(r.ok, true, r.errors.slice(0, 5).join("; "));
     }
-    assert.ok(validatePredictionsBank(DEFAULT, TECH_IDS).count >= 50);
+    assert.ok(validatePredictionsBank(DEFAULT, TECH_IDS).bank.trends.length > 10);
   });
 
   it("rejects wrong schema, missing id/title, and empty predictions", () => {
@@ -74,15 +91,13 @@ describe("validatePredictionsBank", () => {
     assert.match(msg, /schema must be/);
     assert.match(msg, /id required/);
     assert.match(msg, /title required/);
-    assert.match(msg, /predictions is empty/);
+    assert.match(msg, /at least one trend or prediction/);
   });
 
-  it("rejects bad rows: year range, kind, claimBand, duplicate id, unknown tech", () => {
+  it("rejects bad rows: year range, duplicate id, unknown tech", () => {
     const r = validatePredictionsBank(
       bank([
         row({ id: "a", year: 2050 }),
-        row({ id: "b", kind: "rumor" }),
-        row({ id: "c", claimBand: "soon" }),
         row({ id: "d" }),
         row({ id: "d" }),
         row({ id: "e", techIds: ["not-a-tech"] }),
@@ -92,8 +107,6 @@ describe("validatePredictionsBank", () => {
     assert.equal(r.ok, false);
     const msg = r.errors.join(" | ");
     assert.match(msg, /a: year must be an integer 2024–2040/);
-    assert.match(msg, /b: kind must be one of/);
-    assert.match(msg, /c: claimBand must be one of/);
     assert.match(msg, /d: duplicate id/);
     assert.match(msg, /e: unknown tech not-a-tech/);
   });
@@ -104,10 +117,13 @@ describe("validatePredictionsBank", () => {
   });
 
   it("warns on unknown keys without failing", () => {
-    const r = validatePredictionsBank(bank([row({ claimKeywords: ["x"] })], { extra: 1 }));
+    const r = validatePredictionsBank(bank([row({ claimKeywords: ["x"], kind: "prediction", claimBand: "near" })], { extra: 1 }));
     assert.equal(r.ok, true);
     assert.ok(r.warnings.some((w) => /unknown top-level key extra/.test(w)));
     assert.ok(r.warnings.some((w) => /unknown key claimKeywords/.test(w)));
+    assert.match(r.warnings.join(" "), /unknown key kind.*unknown key claimBand/);
+    assert.equal("kind" in r.bank.predictions[0], false);
+    assert.equal("claimBand" in r.bank.predictions[0], false);
   });
 });
 
@@ -163,7 +179,7 @@ describe("active bank", () => {
     assert.equal(getWorldForesightBank().id, "future-forge-default");
     const ok = setWorldForesightBank(MUSK);
     assert.equal(ok.ok, true);
-    assert.equal(getWorldForesightEvents().length, MUSK.predictions.length);
+    assert.equal(getWorldForesightBank().predictions.length, MUSK.predictions.length);
   });
 
   it("re-validating a served bank is idempotent", () => {
@@ -173,96 +189,80 @@ describe("active bank", () => {
     assert.deepEqual(getWorldForesightBank(), served);
   });
 
-  it("foresightForYear returns 3–6 due items deterministically", () => {
+  it("foresightForYear returns up to six diverse highlights deterministically", () => {
     const a = foresightForYear(2030, { seed: "t", limit: 5 });
     const b = foresightForYear(2030, { seed: "t", limit: 5 });
     assert.deepEqual(a.map((x) => x.id), b.map((x) => x.id));
     assert.ok(a.length >= 3 && a.length <= 6);
-    assert.ok(a.every((x) => x.year <= 2030));
+    assert.deepEqual(new Set(a.map((item) => item.kind)), new Set(["milestone", "trend", "prediction"]));
+    assert.ok(a.filter((item) => item.kind !== "prediction").every((item) => item.year <= 2030));
   });
 
   it("bulletinHighlight omits attribution when the row has none", () => {
-    const h = bulletinHighlight(getWorldForesightEvents()[0]);
-    assert.deepEqual(Object.keys(h).sort(), ["claimBand", "detail", "headline", "id", "kind"]);
+    const h = bulletinHighlight(foresightForYear(2030, { bank: DEFAULT })[0]);
+    assert.deepEqual(Object.keys(h).sort(), ["detail", "headline", "id", "kind", "year"]);
   });
 });
 
+const history = { ...capability.milestones[0], id: "carton-pilot", label: "Trial carton handling",
+  status: "reached", date: "2026-12-01" };
+const preferred = { ...capability, milestones: [history, ...capability.milestones] };
+const fallback = { ...preferred, id: "fallback-robots", name: "Catalog robots" };
+const social = row({ id: "warehouse-staffing", year: 2030, techIds: ["robots"],
+  headline: "Warehouse hiring shifts", detail: "More people are hired for dispatch." });
+const author = { name: "Test forecaster" };
+
 describe("worldClockForYear", () => {
-  const pool = [
-    row({ id: "due-ai", year: 2026, techIds: ["ai"], claimBand: "now" }),
-    row({ id: "due-solar", year: 2026, techIds: ["solar"], claimBand: "now" }),
-    row({ id: "due-theme", year: 2027, globalIds: ["climate"], claimBand: "near" }),
-    row({ id: "ahead-ai", year: 2029, techIds: ["ai"], claimBand: "near" }),
-    row({ id: "ahead-frontier", year: 2031, claimBand: "frontier", attribution: { name: "Elon Musk" } }),
-    row({ id: "ahead-irrelevant", year: 2030, techIds: ["solar"], claimBand: "near" }),
-  ];
+  const doc = bank([social], { trends: [preferred], attribution: author });
+  const historicalId = "trend:robot-handling:carton-pilot";
+  const predictedId = "trend:robot-handling:mixed-cartons";
 
-  it("splits due vs not_yet by year and ranks stack hits first", () => {
-    const rows = worldClockForYear(2027, { techIds: ["ai"], pool, limit: 12 });
-    const due = rows.filter((r) => r.status === "due").map((r) => r.id);
-    const ahead = rows.filter((r) => r.status === "not_yet").map((r) => r.id);
-    assert.equal(due[0], "due-ai");
-    assert.deepEqual(new Set(due), new Set(["due-ai", "due-solar", "due-theme"]));
-    assert.deepEqual(ahead, ["ahead-ai", "ahead-frontier"]);
+  it("combines milestones and forecasts and applies speaker fallback only to predicted milestones", () => {
+    const clock = worldClockForYear(2026, { techIds: ["robots"], bank: doc });
+    assert.deepEqual(clock.map((r) => [r.id, r.status, r.attribution]), [
+      [historicalId, "due", undefined],
+      [predictedId, "not_yet", author.name],
+      [social.id, "not_yet", author.name],
+    ]);
+    assert.equal(clock[0].kind, undefined);
+    assert.equal(worldClockForYear(2029, { bank: doc })[0].id, predictedId);
+    assert.equal(worldClockForYear(2029, { bank: doc })[0].status, "due");
   });
 
-  it("theme hits outrank unrelated due rows", () => {
-    const rows = worldClockForYear(2027, { globalId: "climate", pool, limit: 12 });
-    assert.equal(rows[0].id, "due-theme");
+  it("keeps a due row and reserves space for upcoming rows under the limit", () => {
+    const rows = worldClockForYear(2026, { techIds: ["robots"], bank: doc, limit: 2 });
+    assert.deepEqual(rows.map((r) => r.status), ["due", "not_yet"]);
   });
 
-  it("reserves slots for not_yet rows under a tight limit", () => {
-    const rows = worldClockForYear(2027, { techIds: ["ai"], pool, limit: 3 });
-    assert.equal(rows.length, 3);
-    assert.equal(rows.filter((r) => r.status === "not_yet").length, 2);
-  });
-
-  it("rows become due as the year advances", () => {
-    const early = worldClockForYear(2027, { techIds: ["ai"], pool });
-    const late = worldClockForYear(2029, { techIds: ["ai"], pool });
-    assert.equal(early.find((r) => r.id === "ahead-ai")?.status, "not_yet");
-    assert.equal(late.find((r) => r.id === "ahead-ai")?.status, "due");
-  });
-
-  it("slim rows carry attribution names only", () => {
-    const rows = worldClockForYear(2027, { pool });
-    const f = rows.find((r) => r.id === "ahead-frontier");
-    assert.equal(f.attribution, "Elon Musk");
-    assert.equal(f.sourceNote, undefined);
-  });
-
-  it("is empty for an empty pool", () => {
-    assert.deepEqual(worldClockForYear(2030, { pool: [] }), []);
+  it("does not read the ambient bank for a missing bound bank", () => {
+    assert.deepEqual(worldClockForYear(2030, { bank: null }), []);
   });
 });
 
 describe("foresightForStack", () => {
-  const pool = [
-    row({ id: "m-ai", year: 2026, kind: "milestone", techIds: ["ai"] }),
-    row({ id: "m-late", year: 2035, kind: "milestone", techIds: ["ai"] }),
-    row({ id: "t-theme", year: 2026, kind: "trend", globalIds: ["climate"] }),
-    row({ id: "t-any", year: 2026, kind: "trend" }),
-    row({ id: "p-past", year: 2026, kind: "prediction", techIds: ["ai"] }),
-    row({ id: "p-ahead", year: 2032, kind: "prediction", attribution: { name: "Elon Musk" } }),
-  ];
-
-  it("picks due milestone/trend and a prediction still ahead", () => {
-    const fs1 = foresightForStack(["ai"], "climate", 2028, { pool, seed: "s" });
-    assert.equal(fs1.milestone.id, "m-ai");
-    assert.equal(fs1.trend.id, "t-theme");
-    assert.equal(fs1.prediction.id, "p-ahead");
-    assert.equal(fs1.prediction.attribution.name, "Elon Musk");
+  it("prefers eligible bank milestones and trends and gives matching social forecasts priority", () => {
+    const opts = { seed: "s", trends: [fallback], bank: bank([social], { trends: [preferred] }) };
+    const fs1 = foresightForStack(["robots"], "automation", 2028, opts);
+    assert.equal(fs1.milestone.headline, history.label);
+    assert.equal(fs1.trend.id, preferred.id);
+    assert.equal(fs1.prediction.id, social.id);
+    assert.deepEqual(fs1, foresightForStack(["robots"], "automation", 2028, opts));
   });
 
-  it("is deterministic for the same seed", () => {
-    const a = foresightForStack(["ai"], null, 2028, { pool, seed: "x" });
-    const b = foresightForStack(["ai"], null, 2028, { pool, seed: "x" });
-    assert.deepEqual(a, b);
+  it("uses built-in trajectories and future milestones as fallbacks", () => {
+    const opts = { trends: [fallback], bank: bank([row({ techIds: ["ai"] })]) };
+    const fs1 = foresightForStack(["robots"], null, 2028, opts);
+    assert.equal(fs1.milestone.headline, history.label);
+    assert.equal(fs1.trend.id, fallback.id);
+    assert.equal(fs1.prediction.headline, capability.milestones[0].label);
+    const year = foresightForYear(2028, { ...opts, techIds: ["robots"] });
+    assert.deepEqual(year.map((item) => item.kind), ["milestone", "trend", "prediction"]);
   });
 
-  it("falls back to a past prediction when none is ahead", () => {
-    const fs1 = foresightForStack(["ai"], null, 2040, { pool, seed: "s" });
-    assert.ok(["p-past", "p-ahead"].includes(fs1.prediction.id));
+  it("honors quest and bank overlays even when a catalog track uses the same ID", () => {
+    const opts = { trends: [preferred], bank: bank([], { trends: [{ ...preferred, name: "Bank name" }] }),
+      questTrends: [{ ...preferred, name: "Quest name" }] };
+    assert.equal(foresightForStack(["robots"], null, 2028, opts).trend.headline, "Quest name");
   });
 });
 

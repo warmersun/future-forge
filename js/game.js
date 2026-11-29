@@ -173,7 +173,7 @@ import {
 } from "./idea-cards.js";
 import { localPose } from "./challenge-pose.js";
 import { createHexWorkshop } from "./hex/hex-workshop.js?v=calm-stage-2";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-8";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-9";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -328,7 +328,7 @@ import {
   CATALOG_ACCESS_CHIPS,
 } from "./quest-catalog.js";
 import { mergeTrendsForStack } from "./capability-trend.js";
-import { createCapabilityExplorer } from "./capability-explorer.js?v=calm-stage-1";
+import { createCapabilityExplorer } from "./capability-explorer.js?v=ontology-9";
 import {
   mountTrendChart,
   destroyTrendChart,
@@ -1467,12 +1467,8 @@ function reconcileStackFromBoard(nextIds, prevEcon) {
 }
 
 function dispatchSim(type, payload = {}) {
-  const pool = activePinnedBank()?.predictions;
-  const sent =
-    Array.isArray(pool) && payload.predictionsPool == null
-      ? { ...payload, predictionsPool: pool }
-      : payload;
-  const result = applyAction(simSliceFromState(state), { type, payload: sent }, {
+  const result = applyAction(simSliceFromState(state), { type, payload }, {
+    catalogTrends: state.hostedTrends,
     features: features(),
     apMax: state.apMax ?? GAME.apMax,
     techById,
@@ -1897,9 +1893,13 @@ function missionLocalTiming(how, techs, year) {
   return detectClaimStretch(how, techs, year);
 }
 
-function foresightPoolOpts(extra = {}) {
-  const pool = activePinnedBank()?.predictions;
-  return Array.isArray(pool) ? { ...extra, pool } : extra;
+function foresightOptions(extra = {}) {
+  return {
+    ...extra,
+    bank: activeWorkshopPredictionsBank(),
+    trends: state.hostedTrends,
+    questTrends: state.mission?.trends,
+  };
 }
 
 function ensureHexWorkshop() {
@@ -1928,19 +1928,8 @@ function ensureHexWorkshop() {
     getMission: () => state.mission || null,
     isTutorial: () => Boolean(state.tutorialRun),
     canFocusDialogControl: (el) => tutorialCtl.canFocusDialogControl(el),
-    getPredictions: () => activeWorkshopPredictionsBank()?.predictions || [],
-    getPredictionsBank: () => activeWorkshopPredictionsBank(),
-    getTrends: (techId) =>
-      mergeTrendsForStack({
-        catalog: state.hostedTrends || [],
-        questTrends: state.mission?.trends || [],
-        spotlightTrendIds: state.mission?.spotlightTrends || [],
-        selectedTechIds: techId
-          ? [String(techId)]
-          : state.selectedTechIds || [],
-        spotlightTechId: state.mission?.spotlight?.techId || null,
-        limit: techId ? 32 : 16,
-      }),
+    getPredictionsBank: activeWorkshopPredictionsBank,
+    getTrends: () => state.hostedTrends || [],
     openLearnTech: (techId) => {
       if (techId) openTechModal(String(techId));
     },
@@ -11748,6 +11737,7 @@ function trendsForWaitConfirm(ctx = {}) {
       : state.selectedTechIds || [];
   return mergeTrendsForStack({
     catalog: state.hostedTrends || [],
+    bankTrends: activeWorkshopPredictionsBank()?.trends,
     questTrends: m?.trends || [],
     spotlightTrendIds: m?.spotlightTrends || [],
     selectedTechIds: techIds,
@@ -18976,7 +18966,7 @@ function renderOutcome() {
     (o.techs || []).map((t) => t.id),
     state.global?.id || state.mission?.globalId,
     o.year,
-    foresightPoolOpts({ seed: state.mission?.id || "outcome" })
+    foresightOptions({ seed: state.mission?.id || "outcome" })
   );
   const fg = $("#outcome-foresight");
   if (fg) {
@@ -18992,7 +18982,7 @@ function renderOutcome() {
       </article>`;
     };
     const html =
-      card("milestone", "Milestone (already real)", fs.milestone) +
+      card("milestone", fs.milestone?.authoredStatus === "predicted" ? "Milestone (in play)" : "Milestone", fs.milestone) +
       card("trend", "Trend", fs.trend) +
       card("prediction", "Prediction", fs.prediction);
     fg.innerHTML = html || "<p class='empty-hint'>No foresight cards matched this stack.</p>";
@@ -22006,13 +21996,9 @@ function closeYearBulletinModal() {
 /** Click year in HUD — reopen foresight for this mission year (no market sequence). */
 function openYearForesightFromHud() {
   const b = state.lastYearBulletin;
-  if (b?.toYear != null && Number(b.toYear) === Number(state.year) && b.highlights?.length) {
-    showYearBulletinModal(b, { userOpen: true });
-    return;
-  }
   const highlights = foresightForYear(
     state.year,
-    foresightPoolOpts({
+    foresightOptions({
       techIds: state.selectedTechIds || [],
       globalId: state.global?.id || state.mission?.globalId,
       seed: `${state.mission?.id || "solo"}:hud:${state.year}`,
@@ -22020,7 +22006,7 @@ function openYearForesightFromHud() {
   );
   showYearBulletinModal(
     {
-      fromYear: Math.max(GAME.startYear || 2026, (state.year || 2026) - 1),
+      fromYear: b?.toYear === state.year ? b.fromYear : Math.max(GAME.startYear || 2026, (state.year || 2026) - 1),
       toYear: state.year || GAME.startYear || 2026,
       highlights: highlights.map(bulletinHighlight),
     },
@@ -22052,7 +22038,7 @@ function showYearBulletinModal(bulletin, opts = {}) {
           <h3 id="year-bulletin-title">Capabilities shift</h3>
           <p id="year-bulletin-body" class="market-news-body"></p>
           <ul class="year-bulletin-list" id="year-bulletin-list"></ul>
-          <p class="market-news-note muted">Claims in How it works are judged against this year. Predictions are forecasts — not free unlocks.</p>
+          <p class="market-news-note muted">The Quest year determines when capabilities are available. Societal forecasts describe the world around them.</p>
           <button type="button" class="btn btn-primary" id="year-bulletin-ok">Got it</button>
         </div>
       </div>`;
@@ -22080,7 +22066,7 @@ function showYearBulletinModal(bulletin, opts = {}) {
   const list = el.querySelector("#year-bulletin-list");
   const okBtn = el.querySelector("#year-bulletin-ok");
   if (kicker) {
-    const bank = activePinnedBank() || getWorldForesightBank();
+    const bank = activeWorkshopPredictionsBank();
     const bankLabel =
       bank?.id && bank.id !== "future-forge-default" && bank.title ? ` · ${bank.title}` : "";
     kicker.textContent = opts.userOpen
@@ -22090,8 +22076,8 @@ function showYearBulletinModal(bulletin, opts = {}) {
   if (title) title.textContent = `Year ${toY} — capabilities shift`;
   if (body) {
     body.textContent = opts.userOpen
-      ? "Major predicted milestones and near-term capabilities for this calendar year:"
-      : "The calendar advanced for everyone. Major predicted milestones and near-term capabilities for this year:";
+      ? "Capability milestones, trends, and forecasts for this Quest."
+      : "The calendar advanced. Here are the current capabilities, trends, and forecasts.";
   }
   if (list) {
     const rows = bulletin.highlights || [];
@@ -22100,7 +22086,7 @@ function showYearBulletinModal(bulletin, opts = {}) {
           .map((h) => {
             const kind = h.kind === "prediction" ? "Prediction" : h.kind === "trend" ? "Trend" : "Milestone";
             return `<li class="year-bulletin-item" data-kind="${escapeHtml(h.kind || "")}">
-              <span class="year-bulletin-kind">${escapeHtml(kind)}</span>
+              <span class="year-bulletin-kind">${escapeHtml(kind)}${h.year ? ` · ${escapeHtml(String(h.year))}` : ""}</span>
               <strong>${escapeHtml(h.headline || "")}</strong>
               <span class="year-bulletin-detail">${escapeHtml(h.detail || "")}</span>
               ${
@@ -24107,7 +24093,7 @@ async function loadPredictionsFromServer() {
     const set = setWorldForesightBank(data.bank);
     if (set.ok) {
       console.log(
-        `[predictions] Loaded ${set.count} predictions from ${data.source || "the server"}${
+        `[predictions] Loaded ${set.count} trends and predictions from ${data.source || "the server"}${
           data.fallback ? " (fallback)" : ""
         }`
       );

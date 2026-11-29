@@ -135,11 +135,13 @@ function grantsHtml(grants) {
   return grants
     .map((grant, i) => {
       const item = grant && typeof grant === "object" ? grant : {};
-      const id = item.predictionId ? String(item.predictionId) : `Grant ${i + 1}`;
+      const id = item.predictionId || item.milestoneId || `Grant ${i + 1}`;
       return block(
         id,
         dl([
           row("predictionId", item.predictionId),
+          row("trendId", item.trendId),
+          row("milestoneId", item.milestoneId),
           row("scope", item.scope),
           row("limits", item.limits),
         ])

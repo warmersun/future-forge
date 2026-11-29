@@ -1,51 +1,14 @@
-# Research, year placement, and attribution
+# Research and attribution
 
-The bank is the game's calendar of what is possible. The AI timing judge treats it as binding, so a wrong year makes the judge wrong. Accuracy beats drama.
+Record the outlook's as-of date. A speaker may describe a demonstrated result, project a capability threshold, or predict a change in the wider world. Read enough surrounding context to tell which claim the speaker makes. Keep conditions, measurement limits, and geographical scope with the relevant entry.
 
-## Evidence
+| Evidence | Placement |
+|----------|-----------|
+| Documented technological threshold | `reached` milestone in a capability track |
+| Projected technological threshold or capability limit | `predicted` milestone in a capability track |
+| Future social, labor, market, governance, or macroeconomic effect | `predictions[]` |
+| Historical or current market data | Context in a relevant trend summary or forecast detail |
 
-- **Milestones** must have happened by `year`. Prefer primary sources: regulator approvals, company deployment announcements, peer-reviewed results, official statistics.
-- **Trends** describe a direction backed by a series (cost curves, deployment counts). Place `year` where the trend is clearly visible, not where it started.
-- **Predictions** are forecasts. They need a person or organisation behind them (attributed), or a clear consensus outlook (unattributed, and say so in `sourceNote`).
-- No invented statistics, paper titles, or quotes. If a source is a secondary compilation, say so in `sourceNote`.
+Use the source's date when available. For a ranged or relative forecast, resolve it against the publication date and explain the placement. For a forecast with an unclear horizon, state the editorial year and why. Use `sourceNote` on a forecast and attribution or trend `sources` on a capability track. Write scenario assumptions as such and keep them distinct from what the original source said.
 
-## Year placement
-
-| Source says | `year` |
-|-------------|--------|
-| "by 2027" / "in 2027" | 2027 |
-| "2026–2027" | 2027 (the later year) |
-| "by the end of the decade" | 2030 |
-| "within 5 years" said in 2025 | 2030 |
-| "in 10–20 years" said in 2026 | 2036 (the earlier end, because "within" ranges usually mean the earliest plausible) |
-| Undated | Earliest year the framing allows; state "undated in the source" in `sourceNote` |
-| Beyond 2040 | 2040, and say so in `sourceNote` |
-
-Years outside 2024–2040 fail validation. The game calendar runs roughly 2026–2040.
-
-## `claimBand`
-
-- `now` — routine and widely available by `year`
-- `near` — pilots, early deployments, limited availability
-- `frontier` — a stretch claim even for its year. Most bold personal forecasts belong here.
-
-`frontier` rows are always eligible for the AI's "still ahead" list, even when they do not match the learner's stack. Use it for forecasts that should shape every timing call.
-
-## Attribution
-
-- Use the person's name as they are commonly known ("Elon Musk", "Ray Kurzweil").
-- Bank-level attribution applies to every row. Use it only when every row is that person's forecast.
-- `quote` must be verbatim. If you paraphrase, put the paraphrase in `detail` and leave `quote` out.
-- `url` must be `https://` and point to the statement or a reliable report of it.
-- Do not attribute milestones. Milestones are facts, not someone's opinion.
-
-## Honest copy
-
-| Fails | Passes |
-|-------|--------|
-| "AGI → ASI → abundance 🚀" | "Prediction: AI surpasses the intelligence of any individual human by 2026–2027." |
-| "Optimus > surgeons" | "Prediction: the Optimus humanoid robot becomes a better surgeon than the world's best human surgeons." |
-| "UHI" | "Universal high income: goods and services become so cheap that everyone can afford a high standard of living." |
-
-- `headline` is what the learner sees first. Make it a complete, plain statement.
-- `detail` explains. Introduce any term a high-school senior would not know.
+Validate the technology tags against the application's canonical IDs. Preserve attribution when it changes the meaning or certainty of the claim. Rely on row-level attribution for a different author and on milestone sources for historical evidence. [Schema](schema.md) · [Capability trend research](../../future-forge-trends/references/research.md)

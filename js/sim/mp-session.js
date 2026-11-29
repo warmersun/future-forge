@@ -54,6 +54,8 @@ import {
   freezeStagedDropPool,
 } from "./deploy.js";
 import { rankSurvivors } from "./mp-rank.js";
+import { seedScenarioMilestones } from "../board/pathway-model.js";
+import { foresightBankForRun } from "./run-world.js";
 import { bulletinHighlight, foresightForYear } from "./world-foresight.js";
 import {
   applyInventPhaseEvent,
@@ -352,7 +354,9 @@ function createInvent(seat, settings, mission = null) {
     inventionHow: "",
     inventionImpact: "",
     /** Hex invent board document (pathway source of truth) */
-    hexBoard: mission ? seedCrisisTiles(mission) : createEmptyBoard(),
+    hexBoard: mission
+      ? seedScenarioMilestones(seedCrisisTiles(mission), mission, foresightBankForRun({ mission }), startYear)
+      : createEmptyBoard(),
     concernsSummoned: false,
     pathwayHeld: false,
     /** @type {{ techId: string, addedBy: string, free?: boolean }[]} */
@@ -745,14 +749,13 @@ function passToNext(session, opts = {}) {
     for (const f of Object.values(next.invents || {})) {
       for (const x of f.stack || []) if (x.techId) stackIds.push(x.techId);
     }
-    const world = next.questMeta?.mission?.runWorld;
-    const pinnedPool = world?.packageRef ? world.bank?.predictions || []
-      : world?.bank?.predictions || next.questMeta?.mission?.pinnedPredictionsBank?.predictions;
+    const mission = next.questMeta?.mission;
     const highlights = foresightForYear(yearAfter, {
       techIds: stackIds,
       globalId: next.place?.globalId || next.questMeta?.globalId,
       seed: `${next.place?.mission?.id || "mp"}:r${next.round}:y${yearAfter}`,
-      ...(Array.isArray(pinnedPool) ? { pool: pinnedPool } : {}),
+      bank: foresightBankForRun({ mission }),
+      questTrends: mission?.trends,
     });
     next.place.lastYearBulletin = {
       fromYear: yearBefore,

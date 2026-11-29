@@ -12,7 +12,7 @@ Different calendars stay separate, even when unrelated packages use the same int
 
 A v2 release has an immutable `revision`: `sha256:` followed by the SHA-256 of compact UTF-8 JSON `[schema, packageId, [[path, digest], ...]]`. Member paths are sorted by raw UTF-8 bytes; file digests are lowercase hexadecimal without a prefix in this descriptor. Every source dependency contributes; generated `manifest.json` and `createdAt` do not. Repacking unchanged bytes retains the revision; changing a calendar, scope, Quest, lesson, or asset creates a new one.
 
-V2 `unpack` retains verified bytes in `raw/` and creates any delivery projection separately. Register `raw/` for integrity and world resolution; never hash a URL-rewritten projection as though it were the original release. Sideload installs this snapshot without changing the process-global calendar. V1 ordinary packages and an explicitly configured v1 developer bank remain supported.
+V2 `unpack` retains verified bytes in `raw/` and creates any delivery projection separately. Register `raw/` for integrity and world resolution; never hash a URL-rewritten projection as though it were the original release. Sideload installs this snapshot without changing the process-global calendar. V1 ordinary packages remain supported. An explicitly configured developer bank uses `future-forge.predictions/v2`.
 
 Archive safeguards reject unsafe paths, duplicate names, symbolic links, more than 512 entries, any decompressed member over 8,000,000 bytes, or total decompressed contents over 32,000,000 bytes.
 

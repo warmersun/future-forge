@@ -260,7 +260,7 @@ import {
   compactConversationPayload,
   conversationPromptVariant,
 } from "../js/server/coinvent-conversation-prompt.mjs";
-import { sanitizeSourceInquiry, scenarioGrantSuffix } from "../js/companion-context.js";
+import { predictionsBankForContext, sanitizeSourceInquiry, scenarioGrantSuffix } from "../js/companion-context.js";
 import { buildImageLlmInspect, buildLlmInspect } from "../js/server/llm-inspect.mjs";
 import {
   GROUNDING_HINT,
@@ -652,7 +652,7 @@ Role:
 - Help the learner apply unlocked use cases as a local application in this place/year (pilot-honest). Brainstorm or provide a finished invention when requested; the learner decides what to apply.
 - If context.spotlightAdvance is set, this lesson is pegged to a real recent advance (title, summary, asOf). The player-facing story deliberately never names it. Once the learner has the story (they have read the briefing, or asked about the place or what could help), name the advance, the emTech family it belongs to, and where it sits on its curve: what just became possible, and what is still years out. Say it in plain words first, then the term. Do not lead with the advance before the story, and never present it as the answer to invent — it is what makes the invent possible here.
 - Stay local to this place/year. emTech categories are always pickable; feasibility timing judges CLAIMS vs year/grounding, not card locks.
-- ${WORLD_CLOCK_CONTEXT_LINE} When teaching trends and predictions, use due rows as what is real now and not_yet rows as labeled forecasts.
+- ${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.
 
 Tutor style (hard rules for teaching):
 - Follow the learner’s explicit request over default pacing or curriculum sequence. Never require them to suggest ideas or demonstrate understanding before answering or sharing lesson content.
@@ -913,7 +913,7 @@ function buildUserPayload({ messages, context, mode }) {
     sourceConstraint,
     sourceInquiry: sanitizeSourceInquiry(context?.sourceInquiry, {
       mode,
-      bank: context?.predictionsBank || null,
+      bank: predictionsBankForContext(context),
       year: context?.year,
       angle: context?.challengeAngle,
     }),
@@ -1154,7 +1154,7 @@ function composeCoInventCall(body) {
   if (!fastSpec) {
     const inquiry = sanitizeSourceInquiry(context.sourceInquiry, {
       mode: isTutor ? "chat" : mode,
-      bank: context.predictionsBank || null,
+      bank: predictionsBankForContext(context),
       year: context.year,
     });
     const suffix = scenarioGrantSuffix(inquiry, isTutor ? "chat" : mode);
@@ -1171,7 +1171,7 @@ function composeCoInventCall(body) {
   if (!fastSpec && promptCompactEnabled() && isConversationalPromptMode(mode)) {
     const inquiry = sanitizeSourceInquiry(context.sourceInquiry, {
       mode: isTutor ? "chat" : mode,
-      bank: context.predictionsBank || null,
+      bank: predictionsBankForContext(context),
       year: context.year,
     });
     const grant = scenarioGrantSuffix(inquiry, isTutor ? "chat" : mode);
@@ -1180,7 +1180,7 @@ function composeCoInventCall(body) {
       tutor: isTutor,
       hexInvent: Boolean(context.hexInvent),
       worldClockLine: isTutor
-        ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching trends and predictions, use due rows as what is real now and not_yet rows as labeled forecasts.`
+        ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.`
         : WORLD_CLOCK_CONTEXT_LINE,
       searchLine: searchTools ? searchSystemLineForMode(mode) : "",
     });

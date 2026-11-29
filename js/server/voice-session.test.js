@@ -105,10 +105,9 @@ describe("voice sessions", () => {
           {
             id: "due",
             year: 2026,
-            kind: "prediction",
             headline: "server row",
             detail: "Invented.",
-            claimBand: "frontier",
+
           },
         ],
       },

@@ -1,232 +1,1169 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "future-forge-default",
   "title": "Future Forge curated foresight (2026 snapshot)",
+  "trends": [
+    {
+      "id": "solar-grid-scale",
+      "techId": "solar",
+      "axis": "scale",
+      "name": "Grid-scale solar and storage",
+      "capability": "Supply more electricity from solar paired with grid and storage capacity.",
+      "summary": "Solar paired with storage moves from low-cost new generation toward much larger regional buildouts.",
+      "trendSummary": "Solar paired with storage moves from low-cost new generation toward much larger regional buildouts.",
+      "milestones": [
+        {
+          "id": "solar-cheapest-new-2026",
+          "label": "Cheap renewables + storage are real",
+          "date": "2026",
+          "status": "reached",
+          "detail": "In many markets utility-scale solar and wind paired with storage already undercut new fossil generation — the local fight is siting, grids, and who gets the electrons.",
+          "useCases": [
+            {
+              "title": "Solar and storage procurement",
+              "blurb": "Pair utility solar with batteries for an evening electricity supply.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "solar-meets-current-demand-2030",
+          "label": "Solar scale vs today’s demand",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction: by ~2030 annual solar build can approach order-of-magnitude of *current* electricity use in leading regions when paired with storage and grids — still uneven by place.",
+          "useCases": [
+            {
+              "title": "Regional solar expansion plan",
+              "blurb": "Model annual production alongside grid upgrades and storage for a leading region.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "desal-solar-2030",
+          "label": "Solar-powered desal pilots expand",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction: more coastal towns run solar-linked desal/brackish treatment at pilot-to-program scale — energy and brine still constrain.",
+          "useCases": [
+            {
+              "title": "Solar-linked brackish water pilot",
+              "blurb": "Treat brackish water with a solar-supported system sized around energy and brine limits.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applied-ai-agents",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "Assistive and tool-using AI",
+      "capability": "Execute increasingly complex work with explicit oversight and defined environments.",
+      "summary": "Workplace copilots progress toward bounded workflows, tool use, and experimental general agents.",
+      "trendSummary": "Workplace copilots progress toward bounded workflows, tool use, and experimental general agents.",
+      "milestones": [
+        {
+          "id": "ai-copilots-everywhere-2026",
+          "label": "AI copilots are workplace tools",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Assistive models already draft, triage, and tutor with human oversight. Unsupervised general judgment in high-stakes domains is still the stretch claim.",
+          "useCases": [
+            {
+              "title": "Staff-reviewed drafting desk",
+              "blurb": "Draft forms and explanations for staff to verify before release.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "supervised-autonomy-default-2027",
+          "label": "Supervised autonomy is the honest default",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Through the late 2020s, designs that keep humans accountable remain more feasible than ‘no human’ slogans.",
+          "useCases": [
+            {
+              "title": "Operator-supervised automation",
+              "blurb": "Keep a human responsible for exceptions in a bounded automated service.",
+              "world": "split"
+            }
+          ]
+        },
+        {
+          "id": "agentic-workflows-2028",
+          "label": "Narrow agentic workflows in production",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: multi-step agents handle narrow ops (forms, logistics booking) with humans on exceptions — still not city-wide unsupervised control.",
+          "useCases": [
+            {
+              "title": "Exception-routed booking",
+              "blurb": "Complete routine forms and bookings, then route ambiguous cases to staff.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "agi-labs-2029",
+          "label": "AGI-class systems debated in labs",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction (uncertain): by ~2029 labs claim broadly capable agents; municipal deployment with full autonomy remains a governance and safety stretch, not a free unlock.",
+          "useCases": [
+            {
+              "title": "Supervised research sandbox",
+              "blurb": "Compare broad agents on a bounded task suite with human review.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "multimodal-agents-2030",
+          "label": "Multimodal agents in controlled sites",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction: vision+language agents operate tools in warehouses and labs with supervision; open-world freedom remains stretch.",
+          "useCases": [
+            {
+              "title": "Supervised warehouse tool use",
+              "blurb": "Let a multimodal agent use approved tools inside a controlled work area.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-inference",
+      "techId": "computing",
+      "axis": "quality",
+      "name": "Local inference",
+      "capability": "Run narrow models close to sensors and users with constrained power and connectivity.",
+      "summary": "Smaller models and specialized processors bring inference to more devices and field settings.",
+      "trendSummary": "Smaller models and specialized processors bring inference to more devices and field settings.",
+      "milestones": [
+        {
+          "id": "edge-inference-2027",
+          "label": "More inference moves to the edge",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Smaller models and on-device chips make offline clinic and field assistants more honest for 2027+ claims — still narrow workflows, not general AGI.",
+          "useCases": [
+            {
+              "title": "Offline field assistant",
+              "blurb": "Answer a fixed set of field questions without a live network connection.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "neuromorphic-edge-2033",
+          "label": "Neuromorphic chips in niches",
+          "date": "2033",
+          "status": "predicted",
+          "detail": "Prediction: ultra-low-power sensing chips appear in niches — not a full replacement for GPUs.",
+          "useCases": [
+            {
+              "title": "Low-power local event sensing",
+              "blurb": "Run a narrow detector on a device with a limited battery budget.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed-route-flight",
+      "techId": "drones",
+      "axis": "range",
+      "name": "Mapped aerial corridors",
+      "capability": "Carry small loads or run inspections along controlled routes.",
+      "summary": "Fixed-route drone services precede rare, more demanding medical passenger corridors.",
+      "trendSummary": "Fixed-route drone services precede rare, more demanding medical passenger corridors.",
+      "milestones": [
+        {
+          "id": "drone-corridors-2026",
+          "label": "Mapped drone corridors already fly",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Medical and inspection drones on fixed routes are real in several countries. Open-air free-flight fleets city-wide remain a later claim.",
+          "useCases": [
+            {
+              "title": "Scheduled clinic resupply",
+              "blurb": "Fly small medical parcels on a surveyed route between two facilities.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "urban-air-mobility-2033",
+          "label": "Urban air mobility stays limited",
+          "date": "2033",
+          "status": "predicted",
+          "detail": "Prediction: eVTOL corridors remain rare VIP/medical; mass flying taxis are still stretch marketing.",
+          "useCases": [
+            {
+              "title": "Restricted medical air corridor",
+              "blurb": "Trial a small number of hospital transfers on a controlled route.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mapped-autonomy",
+      "techId": "self-driving",
+      "axis": "range",
+      "name": "Mapped road autonomy",
+      "capability": "Run driverless service inside supported routes and conditions.",
+      "summary": "Autonomy expands from fixed sites and shuttle loops to selected metro robotaxi zones.",
+      "trendSummary": "Autonomy expands from fixed sites and shuttle loops to selected metro robotaxi zones.",
+      "milestones": [
+        {
+          "id": "autonomy-fixed-routes-2027",
+          "label": "Autonomy expands on fixed routes first",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Mapped sites and corridors get more reliable autonomy before messy open environments.",
+          "useCases": [
+            {
+              "title": "Mapped service corridors",
+              "blurb": "Automate a repeatable route with human dispatch and intervention.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "geofenced-shuttles-2028",
+          "label": "Geofenced driverless shuttles normalize",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: fixed-route, mapped shuttles become routine in some cities before open-road robotaxis everywhere.",
+          "useCases": [
+            {
+              "title": "Geofenced service shuttle",
+              "blurb": "Link a clinic or station to nearby stops on a mapped route.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "open-road-robotaxi-2033",
+          "label": "Open-road robotaxis still uneven",
+          "date": "2033",
+          "status": "predicted",
+          "detail": "Prediction: some metro robotaxi zones expand; weather, liability, and edge cases keep universal autonomy a stretch claim.",
+          "useCases": [
+            {
+              "title": "Bounded hospital pickup zone",
+              "blurb": "Operate a robotaxi transfer inside a supported service area.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthspan-research",
+      "techId": "genetic-engineering",
+      "axis": "quality",
+      "name": "Healthspan intervention research",
+      "capability": "Evaluate whether candidate interventions extend healthy life in controlled studies.",
+      "summary": "Healthspan interventions attract more attention while evidence for lasting benefit remains limited.",
+      "trendSummary": "Healthspan interventions attract more attention while evidence for lasting benefit remains limited.",
+      "milestones": [
+        {
+          "id": "longevity-escape-velocity-2030",
+          "label": "Longevity escape velocity debates",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction (highly uncertain): by ~2030 some researchers claim therapies that extend healthspan faster than aging — treat as frontier science, not a local clinic guarantee.",
+          "useCases": [
+            {
+              "title": "Healthspan evidence review",
+              "blurb": "Compare reported trial outcomes before any local treatment commitment.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-deployment",
+      "techId": "battery",
+      "axis": "capacity",
+      "name": "Battery performance and deployment",
+      "capability": "Store energy for vehicles and for clinics or grid services beyond short gaps.",
+      "summary": "Lower pack costs, denser cells, and longer-duration systems open different storage applications.",
+      "trendSummary": "Lower pack costs, denser cells, and longer-duration systems open different storage applications.",
+      "milestones": [
+        {
+          "id": "battery-cost-slide-2028",
+          "label": "Battery costs keep sliding",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Cheaper packs make clinic evening power and EV fleets more honest — recycling and fire safety still matter.",
+          "useCases": [
+            {
+              "title": "Evening clinic power",
+              "blurb": "Shift daytime electricity into evening clinic loads with cheaper packs.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "solid-state-battery-2031",
+          "label": "Solid-state packs leave niche",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "Prediction: denser, safer packs scale beyond pilots — still capital-heavy for poor grids.",
+          "useCases": [
+            {
+              "title": "Space-constrained fleet packs",
+              "blurb": "Pilot denser battery packs in vehicles with limited pack space.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "grid-storage-hours-2031",
+          "label": "Longer-duration storage expands",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "Prediction: multi-hour to seasonal storage mixes improve — still not free baseload everywhere.",
+          "useCases": [
+            {
+              "title": "Longer backup power",
+              "blurb": "Size a mix of storage systems for a site's long-duration service requirements.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specialist-quantum",
+      "techId": "quantum",
+      "axis": "quality",
+      "name": "Specialist quantum workloads",
+      "capability": "Run narrowly scoped experiments that can benefit from quantum hardware.",
+      "summary": "Hosted specialist applications develop while broad computing and cargo teleportation remain outside the capability.",
+      "trendSummary": "Hosted specialist applications develop while broad computing and cargo teleportation remain outside the capability.",
+      "milestones": [
+        {
+          "id": "quantum-niche-2032",
+          "label": "Useful quantum niches, not laptops",
+          "date": "2032",
+          "status": "predicted",
+          "detail": "Prediction: quantum remains specialized (materials, optimization) via cloud partners — not general municipal compute.",
+          "useCases": [
+            {
+              "title": "Hosted materials simulations",
+              "blurb": "Send a specialist materials problem to a quantum cloud partner.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "teleport-never-2036",
+          "label": "Teleportation not a logistics option",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "Prediction: quantum tech does not become cargo teleport — keep logistics invents physical.",
+          "useCases": [
+            {
+              "title": "Physical logistics planning",
+              "blurb": "Keep shipment plans tied to available transport and handling methods.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantum-link-trials",
+      "techId": "quantum-internet",
+      "axis": "range",
+      "name": "Limited quantum links",
+      "capability": "Test quantum networking between carefully prepared endpoints.",
+      "summary": "Small links move beyond the lab before any general city-scale backbone.",
+      "trendSummary": "Small links move beyond the lab before any general city-scale backbone.",
+      "milestones": [
+        {
+          "id": "quantum-internet-2034",
+          "label": "Limited quantum links leave the lab",
+          "date": "2034",
+          "status": "predicted",
+          "detail": "Prediction: early quantum networking trials exist; city-scale entanglement backbones stay frontier.",
+          "useCases": [
+            {
+              "title": "Point-to-point quantum trial",
+              "blurb": "Test a tightly scoped quantum link between two research sites.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restorative-bci",
+      "techId": "bci",
+      "axis": "quality",
+      "name": "Restorative brain interfaces",
+      "capability": "Restore selected speech or motor functions under clinical oversight.",
+      "summary": "Implants may serve more eligible patients while whole-brain uploading remains speculative.",
+      "trendSummary": "Implants may serve more eligible patients while whole-brain uploading remains speculative.",
+      "milestones": [
+        {
+          "id": "bci-clinical-routine-2030",
+          "label": "Clinical BCI expands for narrow groups",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction: speech/motor restoration implants become more routine for selected patients — not consumer mass mind control.",
+          "useCases": [
+            {
+              "title": "Clinical communication aid",
+              "blurb": "Restore a narrowly defined communication channel with specialist support.",
+              "world": "split"
+            }
+          ]
+        },
+        {
+          "id": "brain-upload-never-2036",
+          "label": "Mind upload remains science fiction",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "Prediction: even late-decade, whole-brain upload and digital immortality claims stay frontier hype for local invents.",
+          "useCases": [
+            {
+              "title": "Noninvasive neural signal research",
+              "blurb": "Study limited recorded signals under consent and clinical oversight.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modular-nuclear-power",
+      "techId": "nuclear",
+      "axis": "scale",
+      "name": "Licensable modular fission",
+      "capability": "Deliver commercial electricity from small modular units in suitable jurisdictions.",
+      "summary": "Early operating fleets emerge where licensing, financing, and public trust align.",
+      "trendSummary": "Early operating fleets emerge where licensing, financing, and public trust align.",
+      "milestones": [
+        {
+          "id": "smr-first-power-2032",
+          "label": "First SMR fleets online in some regions",
+          "date": "2032",
+          "status": "predicted",
+          "detail": "Prediction: small modular reactors begin commercial operation where politics allow — still long lead times and trust fights.",
+          "useCases": [
+            {
+              "title": "Industrial power offtake",
+              "blurb": "Test an offtake agreement where a licensed modular unit is already in operation.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tidal-island-power",
+      "techId": "tidal",
+      "axis": "capacity",
+      "name": "Tidal power for strong sites",
+      "capability": "Generate useful electricity from strong tidal resources at a limited set of sites.",
+      "summary": "Island pilots gain a meaningful electricity share where predictable tides and storage align.",
+      "trendSummary": "Island pilots gain a meaningful electricity share where predictable tides and storage align.",
+      "milestones": [
+        {
+          "id": "tidal-baseload-islands-2031",
+          "label": "Island tidal baseload pilots",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "Prediction: a few islands run meaningful tidal share with storage — not global coastal default.",
+          "useCases": [
+            {
+              "title": "Island tidal and storage mix",
+              "blurb": "Cover a portion of island electricity with a strong local tidal resource.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "marine-energy-2033",
+          "label": "Marine energy stays site-limited",
+          "date": "2033",
+          "status": "predicted",
+          "detail": "Prediction: tidal/wave wins are harbors and islands with strong resources — not universal coastal baseload.",
+          "useCases": [
+            {
+              "title": "Site-screened marine power",
+              "blurb": "Assess strong tidal or wave sites before sizing a harbor energy pilot.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinic-sequencing-turnaround",
+      "techId": "gene-sequencing",
+      "axis": "speed",
+      "name": "Clinic sequencing turnaround",
+      "capability": "Produce sequence results within hours at equipped clinics for specialist interpretation.",
+      "summary": "Equipped clinics can shorten sample-to-sequence turnaround while interpretation still takes expert work.",
+      "trendSummary": "Equipped clinics can shorten sample-to-sequence turnaround while interpretation still takes expert work.",
+      "milestones": [
+        {
+          "id": "pathogen-seq-hours-2027",
+          "label": "Sample-to-sequence keeps shrinking",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Hours-not-days pathogen sequencing becomes more realistic for equipped clinics — interpretation still needs people.",
+          "useCases": [
+            {
+              "title": "Equipped-clinic sequencing assessment",
+              "blurb": "Plan same-day sample logistics and reserve expert review for interpretation.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supervised-service-robotics",
+      "techId": "robots",
+      "axis": "quality",
+      "name": "Supervised service robotics",
+      "capability": "Use robotic helpers for bounded factory, care, home, and rebuilding tasks.",
+      "summary": "Factory cobots and repairable kits expand into supervised care and field work before broad home autonomy.",
+      "trendSummary": "Factory cobots and repairable kits expand into supervised care and field work before broad home autonomy.",
+      "milestones": [
+        {
+          "id": "factory-cobots-2026",
+          "label": "Cobots on factory floors are normal",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Collaborative robots in supervised industry are already boring; open-world care robots are the harder claim.",
+          "useCases": [
+            {
+              "title": "Collaborative factory station",
+              "blurb": "Use a cobot for one repeatable station with a trained operator nearby.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "open-source-robotics-2028",
+          "label": "Open robotics kits mature",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Shared designs lower barrier for local maintenance bots — safety certification still applies.",
+          "useCases": [
+            {
+              "title": "Repairable maintenance robot",
+              "blurb": "Assemble a narrowly scoped robot with replaceable parts and a safety review.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "robot-care-assist-2029",
+          "label": "Care-assist robots under supervision",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: more hospitals use supervised logistics and lift-assist robots; unsupervised home generalists stay frontier.",
+          "useCases": [
+            {
+              "title": "Supervised hospital logistics",
+              "blurb": "Move supplies between hospital wards while staff handle exceptions.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "general-household-robot-2034",
+          "label": "General household robots still stretch",
+          "date": "2034",
+          "status": "predicted",
+          "detail": "Prediction: better home robots handle chores in controlled homes; ‘any chore unsupervised’ stays frontier language.",
+          "useCases": [
+            {
+              "title": "Controlled-home chore pilot",
+              "blurb": "Run a bounded household task with the surroundings set up in advance.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "autonomous-rebuild-swarm-2034",
+          "label": "Rebuild robot swarms need humans",
+          "date": "2034",
+          "status": "predicted",
+          "detail": "Prediction: disaster rebuild uses more semi-autonomous machines under command; unsupervised city rebuild swarms stay fiction.",
+          "useCases": [
+            {
+              "title": "Crew-led clearance and rebuilding",
+              "blurb": "Use semi-autonomous machines for repeatable work under a human crew lead.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distributed-sensing",
+      "techId": "iot",
+      "axis": "quality",
+      "name": "Distributed sensing and alerts",
+      "capability": "Detect environmental conditions and route useful alerts with appropriate privacy controls.",
+      "summary": "Local sensing advances from simple alerts toward district data sharing and on-device aggregation.",
+      "trendSummary": "Local sensing advances from simple alerts toward district data sharing and on-device aggregation.",
+      "milestones": [
+        {
+          "id": "iot-flood-sensors-2026",
+          "label": "Flood and leak sensors are deployable",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Cheap sensing is real; governance and maintenance decide whether alerts become action.",
+          "useCases": [
+            {
+              "title": "Flood and leak alerts",
+              "blurb": "Place cheap sensors at recurring flood or leak points and assign responders.",
+              "world": "split"
+            }
+          ]
+        },
+        {
+          "id": "heat-early-warning-2026",
+          "label": "Heat and flood early warning exists",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Cities already run heat/flood alerts; the invent challenge is last-mile action and trust, not inventing meteorology.",
+          "useCases": [
+            {
+              "title": "Local early warning network",
+              "blurb": "Deliver heat and flood alerts to responders with a defined follow-up plan.",
+              "world": "split"
+            }
+          ]
+        },
+        {
+          "id": "privacy-preserving-sensing-2030",
+          "label": "Privacy-preserving sensing tools",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction: better on-device aggregation and proofs reduce raw camera dumps — community consent still required.",
+          "useCases": [
+            {
+              "title": "Neighborhood counts without raw footage",
+              "blurb": "Aggregate sensor counts on-device and release only agreed summaries.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-remote-monitoring",
+      "techId": "iot",
+      "axis": "quality",
+      "name": "Remote monitoring with escalation",
+      "capability": "Collect selected health observations at home and route them to clinic staff.",
+      "summary": "Supervised maternal monitoring expands toward continuous chronic-care loops.",
+      "trendSummary": "Supervised maternal monitoring expands toward continuous chronic-care loops.",
+      "milestones": [
+        {
+          "id": "maternal-remote-monitor-2028",
+          "label": "Remote maternal monitoring kits",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "More programs ship supervised home monitors with clinic escalation — not fully automated midwifery.",
+          "useCases": [
+            {
+              "title": "Escalation from home monitoring",
+              "blurb": "Route supervised maternal-monitoring alerts to a clinic team.",
+              "world": "split"
+            }
+          ]
+        },
+        {
+          "id": "wearable-continuous-care-2029",
+          "label": "Continuous wearable care loops",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Chronic-care programs use wearables + clinic escalation more often — still not autonomous diagnosis for all disease.",
+          "useCases": [
+            {
+              "title": "Chronic-care review queue",
+              "blurb": "Send wearable trends to staff and escalate deviations for review.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distributed-spare-parts",
+      "techId": "print3d",
+      "axis": "scale",
+      "name": "Distributed spare-part fabrication",
+      "capability": "Produce reviewed small components in local workshops and short-run microfactories.",
+      "summary": "Workshops and microfactories can cover more critical spares without supplying every consumer good.",
+      "trendSummary": "Workshops and microfactories can cover more critical spares without supplying every consumer good.",
+      "milestones": [
+        {
+          "id": "print3d-spares-2026",
+          "label": "Local spare-part printing works",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Workshops already print tools and some medical devices; full structural housing printers remain stretch.",
+          "useCases": [
+            {
+              "title": "Replacement part print service",
+              "blurb": "Produce small replacement parts from reviewed designs in a local workshop.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "agile-microfactories-2031",
+          "label": "Microfactories for local spares",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "Prediction: more towns run microfactories for critical spares after shocks — not full consumer goods independence.",
+          "useCases": [
+            {
+              "title": "Emergency spares microfactory",
+              "blurb": "Produce a limited inventory of approved critical spare parts after disruption.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-materials-screening",
+      "techId": "materials",
+      "axis": "speed",
+      "name": "AI-assisted materials screening",
+      "capability": "Shortlist candidate alloys and membranes for manufacturing and field tests.",
+      "summary": "Digital design brings more candidates to pilot manufacturing, where validation remains the constraint.",
+      "trendSummary": "Digital design brings more candidates to pilot manufacturing, where validation remains the constraint.",
+      "milestones": [
+        {
+          "id": "materials-design-ai-2029",
+          "label": "AI-accelerated materials design",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: AI shortlists new alloys and membranes faster — pilot manufacturing still lags the model.",
+          "useCases": [
+            {
+              "title": "Membrane candidate screening",
+              "blurb": "Shortlist membrane designs for subsequent pilot manufacturing and lab testing.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth-observation-and-uplinks",
+      "techId": "space",
+      "axis": "range",
+      "name": "Earth observation and satellite uplinks",
+      "capability": "Observe local environmental conditions and connect sensors beyond fixed networks.",
+      "summary": "Denser constellations widen monitoring and remote sensor access; orbital compute is still speculative.",
+      "trendSummary": "Denser constellations widen monitoring and remote sensor access; orbital compute is still speculative.",
+      "milestones": [
+        {
+          "id": "satellite-iot-2028",
+          "label": "Satellite IoT for remote sensors",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Cheap satellite uplinks make remote environmental sensors more honest far from fiber.",
+          "useCases": [
+            {
+              "title": "Remote sensor reporting",
+              "blurb": "Send readings from flood or weather sensors far from fixed broadband.",
+              "world": "split"
+            }
+          ]
+        },
+        {
+          "id": "space-eo-towns-2029",
+          "label": "Near-real-time Earth observation for towns",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: denser constellations make local environmental monitoring routine for small cities that can pay and act.",
+          "useCases": [
+            {
+              "title": "Town flood extent mapping",
+              "blurb": "Use current satellite imagery to prioritize inspections after heavy rain.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "orbital-data-centers-2035",
+          "label": "Orbital data centers remain speculative",
+          "date": "2035",
+          "status": "predicted",
+          "detail": "Prediction: most compute stays terrestrial; space-based clouds are marketing more than municipal infrastructure.",
+          "useCases": [
+            {
+              "title": "Orbital compute feasibility study",
+              "blurb": "Compare a small payload concept with terrestrial power and data costs.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deeper-geothermal",
+      "techId": "geothermal",
+      "axis": "range",
+      "name": "Deeper geothermal drilling",
+      "capability": "Reach usable geothermal resources at more sites.",
+      "summary": "Improved drilling expands the site envelope while local geology and financing still govern feasibility.",
+      "trendSummary": "Improved drilling expands the site envelope while local geology and financing still govern feasibility.",
+      "milestones": [
+        {
+          "id": "geothermal-drill-2029",
+          "label": "Advanced geothermal pilots scale",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: better drilling expands geothermal beyond classic basins — still site- and capital-limited.",
+          "useCases": [
+            {
+              "title": "Geothermal resource pilot",
+              "blurb": "Pilot deeper drilling where the site and budget justify it.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emerging-energy-limits",
+      "techId": "energy",
+      "axis": "quality",
+      "name": "Emerging energy performance and limits",
+      "capability": "Evaluate pilot energy options against measured performance and infrastructure requirements.",
+      "summary": "Hydrogen remains fleet-specific, and commercial municipal fusion remains beyond research pilots.",
+      "trendSummary": "Hydrogen remains fleet-specific, and commercial municipal fusion remains beyond research pilots.",
+      "milestones": [
+        {
+          "id": "free-energy-scam-always",
+          "label": "Free energy remains a red flag",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Unlimited free energy claims are not an honest near-term design — use real generation and storage.",
+          "useCases": [
+            {
+              "title": "Energy balance audit",
+              "blurb": "Compare measured power inputs, storage, and outputs before expanding a design.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "hydrogen-buses-2029",
+          "label": "Hydrogen fleets stay niche",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: some heavy fleets trial H2; most local invents still win with electrons and batteries where grids allow.",
+          "useCases": [
+            {
+              "title": "Heavy fleet hydrogen pilot",
+              "blurb": "Test refueling and operations for a limited heavy-duty route.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "fusion-not-yet-2036",
+          "label": "Commercial fusion still not municipal",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "Prediction: even late-decade fusion news stays research/pilot — not a local invent unlock for clinics and wards.",
+          "useCases": [
+            {
+              "title": "Research heat test stand",
+              "blurb": "Test a controlled fusion subsystem in a research facility.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nanoscale-material-performance",
+      "techId": "nano",
+      "axis": "quality",
+      "name": "Nanoscale tools and responsive materials",
+      "capability": "Improve selected sensors and material properties in controlled conditions.",
+      "summary": "Nanoscale manufacturing advances while medical swarms and city-scale programmable matter remain speculative.",
+      "trendSummary": "Nanoscale manufacturing advances while medical swarms and city-scale programmable matter remain speculative.",
+      "milestones": [
+        {
+          "id": "nano-swarm-frontier-2035",
+          "label": "Medical nanobot swarms stay frontier",
+          "date": "2035",
+          "status": "predicted",
+          "detail": "Prediction: nanoscale tools improve manufacturing and sensors; autonomous medical swarms that ‘cure everything’ remain speculative.",
+          "useCases": [
+            {
+              "title": "Industrial nanoscale sensor",
+              "blurb": "Test a small sensor in a controlled manufacturing line.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "programmable-matter-2036",
+          "label": "Programmable matter still not streets",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "Prediction: materials improve; buildings that grow and heal themselves city-wide stay frontier fiction for invent claims.",
+          "useCases": [
+            {
+              "title": "Durable material coupon test",
+              "blurb": "Test how repairable or responsive material samples perform under wear.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engineered-removal-pilots",
+      "techId": "materials",
+      "axis": "scale",
+      "name": "Engineered carbon removal pilots",
+      "capability": "Measure carbon removal at bounded pilot scale.",
+      "summary": "Engineered removal expands slowly, with permanence and deployment volume still limiting impact.",
+      "trendSummary": "Engineered removal expands slowly, with permanence and deployment volume still limiting impact.",
+      "milestones": [
+        {
+          "id": "carbon-removal-2032",
+          "label": "Carbon removal still niche",
+          "date": "2032",
+          "status": "predicted",
+          "detail": "Prediction: engineered removal scales slowly; local invents should not claim planetary CO₂ solved overnight.",
+          "useCases": [
+            {
+              "title": "Local carbon removal pilot",
+              "blurb": "Measure removal and permanence on a limited deployment.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-ai-validation",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "Clinically validated AI assistance",
+      "capability": "Develop local-language support and evaluate rare-condition models against real cohorts.",
+      "summary": "Better open models and synthetic examples extend development while outside validation remains necessary.",
+      "trendSummary": "Better open models and synthetic examples extend development while outside validation remains necessary.",
+      "milestones": [
+        {
+          "id": "open-source-medical-ai-2029",
+          "label": "Stronger open medical models",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: open weights improve local-language clinical aids — still require validation and liability design.",
+          "useCases": [
+            {
+              "title": "Local-language clinical drafts",
+              "blurb": "Support staff with locally validated draft explanations and review.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "synthetic-data-clinics-2029",
+          "label": "Synthetic data for rare conditions",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: better synthetic medical data helps rare-disease models — still needs real validation cohorts.",
+          "useCases": [
+            {
+              "title": "Rare-condition validation study",
+              "blurb": "Use synthetic examples to supplement development and test against real validation cohorts.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fermentation-ingredients",
+      "techId": "synbio",
+      "axis": "scale",
+      "name": "Fermentation-based ingredients",
+      "capability": "Make selected dairy proteins and specialty ingredients available through fermentation supply chains.",
+      "summary": "Specialty ingredients scale before broad substitution across diets.",
+      "trendSummary": "Specialty ingredients scale before broad substitution across diets.",
+      "milestones": [
+        {
+          "id": "precision-fermentation-2028",
+          "label": "Precision fermentation scales ingredients",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Dairy proteins and specialty molecules from fermentation enter more supply chains — full diet replacement is hype.",
+          "useCases": [
+            {
+              "title": "Fermentation ingredient sourcing",
+              "blurb": "Replace a specialty ingredient where an approved fermentation equivalent is available.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "district-operational-twins",
+      "techId": "computing",
+      "axis": "quality",
+      "name": "District operational twins",
+      "capability": "Connect partial operational models to flood and traffic decisions.",
+      "summary": "District models become more practical while complete live replicas remain limited by data and governance.",
+      "trendSummary": "District models become more practical while complete live replicas remain limited by data and governance.",
+      "milestones": [
+        {
+          "id": "digital-twin-city-2031",
+          "label": "Partial digital twins for districts",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "Prediction: district-scale operational twins help flood and traffic; full-city live twins remain partial and political.",
+          "useCases": [
+            {
+              "title": "District flood response model",
+              "blurb": "Join available sensor and map data to rehearse a neighborhood closure.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renewable-grid-controls",
+      "techId": "energy",
+      "axis": "quality",
+      "name": "Renewable grid controls",
+      "capability": "Stabilize renewable-heavy local grids and support black starts.",
+      "summary": "Grid-forming inverters make more independent local restarts feasible.",
+      "trendSummary": "Grid-forming inverters make more independent local restarts feasible.",
+      "milestones": [
+        {
+          "id": "grid-forming-inverters-2029",
+          "label": "Grid-forming inverters spread",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Renewable-heavy grids get more stable local control — black-start microgrids become more honest designs.",
+          "useCases": [
+            {
+              "title": "Black-start microgrid trial",
+              "blurb": "Recover a local renewable-heavy microgrid after an outage.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-evidence-workflows",
+      "techId": "ai",
+      "axis": "speed",
+      "name": "AI-assisted evidence workflows",
+      "capability": "Use existing evidence and shortlist candidates while retaining human verification.",
+      "summary": "AI helps generate and organize hypotheses faster than field or lab teams can validate them.",
+      "trendSummary": "AI helps generate and organize hypotheses faster than field or lab teams can validate them.",
+      "milestones": [
+        {
+          "id": "climate-attribution-2026",
+          "label": "Climate attribution is operational",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Science already links extremes to warming; local invents should focus on response and adaptation, not rediscovering the trend.",
+          "useCases": [
+            {
+              "title": "Climate event attribution review",
+              "blurb": "Use an existing attribution study when prioritizing local adaptation.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "ai-scientific-discovery-2030",
+          "label": "AI as lab copilot, not sole scientist",
+          "date": "2030",
+          "status": "predicted",
+          "detail": "Prediction: AI proposes experiments faster; wet-lab and field validation remain the bottleneck for local truth.",
+          "useCases": [
+            {
+              "title": "Experiment shortlist",
+              "blurb": "Use AI to organize candidate experiments for human selection and validation.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave-power-harbors",
+      "techId": "wave",
+      "axis": "scale",
+      "name": "Wave power in sheltered harbors",
+      "capability": "Generate useful power at a limited set of coastal installations.",
+      "summary": "Storm loads and maintenance confine practical wave-power projects to selected sites.",
+      "trendSummary": "Storm loads and maintenance confine practical wave-power projects to selected sites.",
+      "milestones": [
+        {
+          "id": "wave-power-harbors-2032",
+          "label": "Wave power stays harsh engineering",
+          "date": "2032",
+          "status": "predicted",
+          "detail": "Prediction: a handful of harbor projects work; storm survival keeps wave far from default coastal power.",
+          "useCases": [
+            {
+              "title": "Sheltered breakwater power pilot",
+              "blurb": "Measure wave equipment performance and storm survivability at one harbor.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "predictions": [
-    {
-      "id": "solar-cheapest-new-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "solar",
-        "wind",
-        "battery",
-        "energy"
-      ],
-      "headline": "Cheap renewables + storage are real",
-      "detail": "In many markets utility-scale solar and wind paired with storage already undercut new fossil generation — the local fight is siting, grids, and who gets the electrons.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "ai-copilots-everywhere-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing",
-        "networks"
-      ],
-      "headline": "AI copilots are workplace tools",
-      "detail": "Assistive models already draft, triage, and tutor with human oversight. Unsupervised general judgment in high-stakes domains is still the stretch claim.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "edge-inference-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing",
-        "iot"
-      ],
-      "headline": "More inference moves to the edge",
-      "detail": "Smaller models and on-device chips make offline clinic and field assistants more honest for 2027+ claims — still narrow workflows, not general AGI.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "drone-corridors-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "drones",
-        "robots"
-      ],
-      "headline": "Mapped drone corridors already fly",
-      "detail": "Medical and inspection drones on fixed routes are real in several countries. Open-air free-flight fleets city-wide remain a later claim.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "geofenced-shuttles-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "self-driving",
-        "transportation",
-        "networks"
-      ],
-      "headline": "Geofenced driverless shuttles normalize",
-      "detail": "Prediction: fixed-route, mapped shuttles become routine in some cities before open-road robotaxis everywhere.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "agi-labs-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "AGI-class systems debated in labs",
-      "detail": "Prediction (uncertain): by ~2029 labs claim broadly capable agents; municipal deployment with full autonomy remains a governance and safety stretch, not a free unlock.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot — labeled prediction"
-    },
-    {
-      "id": "agentic-workflows-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "networks"
-      ],
-      "headline": "Narrow agentic workflows in production",
-      "detail": "Prediction: multi-step agents handle narrow ops (forms, logistics booking) with humans on exceptions — still not city-wide unsupervised control.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "solar-meets-current-demand-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "solar",
-        "battery",
-        "energy",
-        "networks"
-      ],
-      "headline": "Solar scale vs today’s demand",
-      "detail": "Prediction: by ~2030 annual solar build can approach order-of-magnitude of *current* electricity use in leading regions when paired with storage and grids — still uneven by place.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot — labeled prediction"
-    },
-    {
-      "id": "longevity-escape-velocity-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "synbio",
-        "genetic-engineering",
-        "ai"
-      ],
-      "headline": "Longevity escape velocity debates",
-      "detail": "Prediction (highly uncertain): by ~2030 some researchers claim therapies that extend healthspan faster than aging — treat as frontier science, not a local clinic guarantee.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot — labeled prediction"
-    },
-    {
-      "id": "solid-state-battery-2031",
-      "year": 2031,
-      "kind": "prediction",
-      "techIds": [
-        "battery",
-        "self-driving",
-        "transportation"
-      ],
-      "headline": "Solid-state packs leave niche",
-      "detail": "Prediction: denser, safer packs scale beyond pilots — still capital-heavy for poor grids.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "quantum-niche-2032",
-      "year": 2032,
-      "kind": "prediction",
-      "techIds": [
-        "quantum",
-        "materials",
-        "ai"
-      ],
-      "headline": "Useful quantum niches, not laptops",
-      "detail": "Prediction: quantum remains specialized (materials, optimization) via cloud partners — not general municipal compute.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "quantum-internet-2034",
-      "year": 2034,
-      "kind": "prediction",
-      "techIds": [
-        "quantum-internet",
-        "quantum",
-        "networks"
-      ],
-      "headline": "Limited quantum links leave the lab",
-      "detail": "Prediction: early quantum networking trials exist; city-scale entanglement backbones stay frontier.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "bci-clinical-routine-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "bci",
-        "ai"
-      ],
-      "headline": "Clinical BCI expands for narrow groups",
-      "detail": "Prediction: speech/motor restoration implants become more routine for selected patients — not consumer mass mind control.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
     {
       "id": "alt-protein-parity-2029",
       "year": 2029,
-      "kind": "prediction",
       "techIds": [
         "alt-proteins",
         "synbio"
       ],
       "headline": "Alt proteins hit more price parity",
       "detail": "Prediction: plant and fermentation proteins reach parity in more institutional kitchens; cultured meat stays uneven.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "smr-first-power-2032",
-      "year": 2032,
-      "kind": "prediction",
-      "techIds": [
-        "nuclear",
-        "energy"
-      ],
-      "headline": "First SMR fleets online in some regions",
-      "detail": "Prediction: small modular reactors begin commercial operation where politics allow — still long lead times and trust fights.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "marine-energy-2033",
-      "year": 2033,
-      "kind": "prediction",
-      "techIds": [
-        "tidal",
-        "wave",
-        "energy"
-      ],
-      "headline": "Marine energy stays site-limited",
-      "detail": "Prediction: tidal/wave wins are harbors and islands with strong resources — not universal coastal baseload.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "gene-therapy-access-2028",
       "year": 2028,
-      "kind": "trend",
       "techIds": [
         "genetic-engineering",
         "gene-sequencing",
@@ -234,188 +1171,33 @@
       ],
       "headline": "Gene therapies widen slowly",
       "detail": "More approvals, still rare and expensive; sequencing vans get more common for outbreak response.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "pathogen-seq-hours-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "gene-sequencing",
-        "ai",
-        "networks"
-      ],
-      "headline": "Sample-to-sequence keeps shrinking",
-      "detail": "Hours-not-days pathogen sequencing becomes more realistic for equipped clinics — interpretation still needs people.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "robot-care-assist-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "robots",
-        "ai",
-        "bci"
-      ],
-      "headline": "Care-assist robots under supervision",
-      "detail": "Prediction: more hospitals use supervised logistics and lift-assist robots; unsupervised home generalists stay frontier.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "open-road-robotaxi-2033",
-      "year": 2033,
-      "kind": "prediction",
-      "techIds": [
-        "self-driving",
-        "ai",
-        "networks"
-      ],
-      "headline": "Open-road robotaxis still uneven",
-      "detail": "Prediction: some metro robotaxi zones expand; weather, liability, and edge cases keep universal autonomy a stretch claim.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "iot-flood-sensors-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "iot",
-        "networks"
-      ],
-      "headline": "Flood and leak sensors are deployable",
-      "detail": "Cheap sensing is real; governance and maintenance decide whether alerts become action.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "print3d-spares-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "print3d",
-        "materials"
-      ],
-      "headline": "Local spare-part printing works",
-      "detail": "Workshops already print tools and some medical devices; full structural housing printers remain stretch.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "materials-design-ai-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "materials",
-        "ai",
-        "nano"
-      ],
-      "headline": "AI-accelerated materials design",
-      "detail": "Prediction: AI shortlists new alloys and membranes faster — pilot manufacturing still lags the model.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "vr-therapy-covered-2028",
       "year": 2028,
-      "kind": "prediction",
       "techIds": [
         "vr",
         "ai"
       ],
       "headline": "VR therapy reimbursement spreads",
       "detail": "Prediction: more insurers cover structured VR therapy modules; entertainment metaverse claims stay separate.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "space-eo-towns-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "space",
-        "ai",
-        "networks"
-      ],
-      "headline": "Near-real-time Earth observation for towns",
-      "detail": "Prediction: denser constellations make local environmental monitoring routine for small cities that can pay and act.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "crypto-civic-rails-2028",
       "year": 2028,
-      "kind": "trend",
       "techIds": [
         "crypto",
         "networks"
       ],
       "headline": "Ledgers as boring civic rails",
       "detail": "Less hype, more procurement: transparent funds and supply proofs without get-rich claims.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "geothermal-drill-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "geothermal",
-        "energy"
-      ],
-      "headline": "Advanced geothermal pilots scale",
-      "detail": "Prediction: better drilling expands geothermal beyond classic basins — still site- and capital-limited.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "fusion-not-yet-2036",
-      "year": 2036,
-      "kind": "prediction",
-      "techIds": [
-        "energy",
-        "nuclear"
-      ],
-      "headline": "Commercial fusion still not municipal",
-      "detail": "Prediction: even late-decade fusion news stays research/pilot — not a local invent unlock for clinics and wards.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "nano-swarm-frontier-2035",
-      "year": 2035,
-      "kind": "prediction",
-      "techIds": [
-        "nano",
-        "synbio",
-        "robots"
-      ],
-      "headline": "Medical nanobot swarms stay frontier",
-      "detail": "Prediction: nanoscale tools improve manufacturing and sensors; autonomous medical swarms that ‘cure everything’ remain speculative.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "general-household-robot-2034",
-      "year": 2034,
-      "kind": "prediction",
-      "techIds": [
-        "robots",
-        "ai"
-      ],
-      "headline": "General household robots still stretch",
-      "detail": "Prediction: better home robots handle chores in controlled homes; ‘any chore unsupervised’ stays frontier language.",
-      "claimBand": "frontier",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "mesh-offline-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "networks",
         "iot",
@@ -423,13 +1205,11 @@
       ],
       "headline": "Community mesh gets clearer rules",
       "detail": "Spectrum and governance experiments make local mesh more honest for disaster nets — still not free global coverage.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "telemedicine-default-2028",
       "year": 2028,
-      "kind": "trend",
       "techIds": [
         "networks",
         "ai",
@@ -437,197 +1217,11 @@
       ],
       "headline": "Hybrid telemedicine as default",
       "detail": "Remote consults + local devices become normal where connectivity holds; last-mile still fails in blackouts without design.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "carbon-removal-2032",
-      "year": 2032,
-      "kind": "prediction",
-      "techIds": [
-        "energy",
-        "materials",
-        "synbio"
-      ],
-      "headline": "Carbon removal still niche",
-      "detail": "Prediction: engineered removal scales slowly; local invents should not claim planetary CO₂ solved overnight.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "autonomy-fixed-routes-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "self-driving",
-        "drones",
-        "robots"
-      ],
-      "headline": "Autonomy expands on fixed routes first",
-      "detail": "Mapped sites and corridors get more reliable autonomy before messy open environments.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "battery-cost-slide-2028",
-      "year": 2028,
-      "kind": "trend",
-      "techIds": [
-        "battery",
-        "solar",
-        "wind",
-        "transportation"
-      ],
-      "headline": "Battery costs keep sliding",
-      "detail": "Cheaper packs make clinic evening power and EV fleets more honest — recycling and fire safety still matter.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "open-source-medical-ai-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Stronger open medical models",
-      "detail": "Prediction: open weights improve local-language clinical aids — still require validation and liability design.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "desal-solar-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "solar",
-        "energy",
-        "materials"
-      ],
-      "headline": "Solar-powered desal pilots expand",
-      "detail": "Prediction: more coastal towns run solar-linked desal/brackish treatment at pilot-to-program scale — energy and brine still constrain.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "urban-air-mobility-2033",
-      "year": 2033,
-      "kind": "prediction",
-      "techIds": [
-        "drones",
-        "transportation",
-        "battery"
-      ],
-      "headline": "Urban air mobility stays limited",
-      "detail": "Prediction: eVTOL corridors remain rare VIP/medical; mass flying taxis are still stretch marketing.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "precision-fermentation-2028",
-      "year": 2028,
-      "kind": "trend",
-      "techIds": [
-        "synbio",
-        "alt-proteins"
-      ],
-      "headline": "Precision fermentation scales ingredients",
-      "detail": "Dairy proteins and specialty molecules from fermentation enter more supply chains — full diet replacement is hype.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "digital-twin-city-2031",
-      "year": 2031,
-      "kind": "prediction",
-      "techIds": [
-        "computing",
-        "iot",
-        "ai",
-        "networks"
-      ],
-      "headline": "Partial digital twins for districts",
-      "detail": "Prediction: district-scale operational twins help flood and traffic; full-city live twins remain partial and political.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "grid-forming-inverters-2029",
-      "year": 2029,
-      "kind": "trend",
-      "techIds": [
-        "energy",
-        "solar",
-        "battery",
-        "wind"
-      ],
-      "headline": "Grid-forming inverters spread",
-      "detail": "Renewable-heavy grids get more stable local control — black-start microgrids become more honest designs.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "privacy-preserving-sensing-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "iot",
-        "ai",
-        "crypto",
-        "networks"
-      ],
-      "headline": "Privacy-preserving sensing tools",
-      "detail": "Prediction: better on-device aggregation and proofs reduce raw camera dumps — community consent still required.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "maternal-remote-monitor-2028",
-      "year": 2028,
-      "kind": "trend",
-      "techIds": [
-        "iot",
-        "networks",
-        "ai"
-      ],
-      "headline": "Remote maternal monitoring kits",
-      "detail": "More programs ship supervised home monitors with clinic escalation — not fully automated midwifery.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "heat-early-warning-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "iot",
-        "networks",
-        "ai"
-      ],
-      "headline": "Heat and flood early warning exists",
-      "detail": "Cities already run heat/flood alerts; the invent challenge is last-mile action and trust, not inventing meteorology.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "multimodal-agents-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "robots",
-        "computing"
-      ],
-      "headline": "Multimodal agents in controlled sites",
-      "detail": "Prediction: vision+language agents operate tools in warehouses and labs with supervision; open-world freedom remains stretch.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "cultured-meat-scale-2032",
       "year": 2032,
-      "kind": "prediction",
       "techIds": [
         "alt-proteins",
         "synbio",
@@ -635,27 +1229,11 @@
       ],
       "headline": "Cultured meat still niche at scale",
       "detail": "Prediction: limited approvals and high energy keep cultured meat expensive; plant/fermentation carry more volume.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "orbital-data-centers-2035",
-      "year": 2035,
-      "kind": "prediction",
-      "techIds": [
-        "space",
-        "computing",
-        "energy"
-      ],
-      "headline": "Orbital data centers remain speculative",
-      "detail": "Prediction: most compute stays terrestrial; space-based clouds are marketing more than municipal infrastructure.",
-      "claimBand": "frontier",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "universal-basic-compute-2031",
       "year": 2031,
-      "kind": "prediction",
       "techIds": [
         "computing",
         "ai",
@@ -663,74 +1241,11 @@
       ],
       "headline": "Compute access still unequal",
       "detail": "Prediction: inference gets cheaper but energy, bandwidth, and skills keep ‘unlimited free compute for all’ a stretch claim.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "tidal-baseload-islands-2031",
-      "year": 2031,
-      "kind": "prediction",
-      "techIds": [
-        "tidal",
-        "battery",
-        "energy"
-      ],
-      "headline": "Island tidal baseload pilots",
-      "detail": "Prediction: a few islands run meaningful tidal share with storage — not global coastal default.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "wearable-continuous-care-2029",
-      "year": 2029,
-      "kind": "trend",
-      "techIds": [
-        "iot",
-        "ai",
-        "networks"
-      ],
-      "headline": "Continuous wearable care loops",
-      "detail": "Chronic-care programs use wearables + clinic escalation more often — still not autonomous diagnosis for all disease.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "autonomous-rebuild-swarm-2034",
-      "year": 2034,
-      "kind": "prediction",
-      "techIds": [
-        "robots",
-        "drones",
-        "ai",
-        "print3d"
-      ],
-      "headline": "Rebuild robot swarms need humans",
-      "detail": "Prediction: disaster rebuild uses more semi-autonomous machines under command; unsupervised city rebuild swarms stay fiction.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "climate-attribution-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "ai",
-        "computing",
-        "networks"
-      ],
-      "globalIds": [
-        "climate",
-        "weather"
-      ],
-      "headline": "Climate attribution is operational",
-      "detail": "Science already links extremes to warming; local invents should focus on response and adaptation, not rediscovering the trend.",
-      "claimBand": "now",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "shared-response-funds-2030",
       "year": 2030,
-      "kind": "prediction",
       "techIds": [
         "networks",
         "crypto",
@@ -742,13 +1257,11 @@
       ],
       "headline": "Cross-border response funds rare but real",
       "detail": "Prediction: a few regions run standing shared disaster funds with transparent rails — still not global automatic coordination.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "education-ai-tutor-2027",
       "year": 2027,
-      "kind": "trend",
       "techIds": [
         "ai",
         "networks",
@@ -759,52 +1272,11 @@
       ],
       "headline": "Hybrid human+AI tutoring spreads",
       "detail": "Where teachers are scarce, AI tutors fill drills; high-stakes certification still needs humans.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "brain-upload-never-2036",
-      "year": 2036,
-      "kind": "prediction",
-      "techIds": [
-        "bci",
-        "ai",
-        "computing"
-      ],
-      "headline": "Mind upload remains science fiction",
-      "detail": "Prediction: even late-decade, whole-brain upload and digital immortality claims stay frontier hype for local invents.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "teleport-never-2036",
-      "year": 2036,
-      "kind": "prediction",
-      "techIds": [
-        "quantum",
-        "transportation"
-      ],
-      "headline": "Teleportation not a logistics option",
-      "detail": "Prediction: quantum tech does not become cargo teleport — keep logistics invents physical.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "free-energy-scam-always",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "energy"
-      ],
-      "headline": "Free energy remains a red flag",
-      "detail": "Unlimited free energy claims are not an honest near-term design — use real generation and storage.",
-      "claimBand": "frontier",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "modular-shelter-2030",
       "year": 2030,
-      "kind": "prediction",
       "techIds": [
         "print3d",
         "materials",
@@ -816,125 +1288,11 @@
       ],
       "headline": "Modular shelter + digital ID pilots",
       "detail": "Prediction: better modular shelter systems scale in crises when funding and legitimacy exist — not automatic from tech alone.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "factory-cobots-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "robots",
-        "ai"
-      ],
-      "headline": "Cobots on factory floors are normal",
-      "detail": "Collaborative robots in supervised industry are already boring; open-world care robots are the harder claim.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "satellite-iot-2028",
-      "year": 2028,
-      "kind": "trend",
-      "techIds": [
-        "space",
-        "iot",
-        "networks"
-      ],
-      "headline": "Satellite IoT for remote sensors",
-      "detail": "Cheap satellite uplinks make remote environmental sensors more honest far from fiber.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "programmable-matter-2036",
-      "year": 2036,
-      "kind": "prediction",
-      "techIds": [
-        "nano",
-        "materials",
-        "print3d"
-      ],
-      "headline": "Programmable matter still not streets",
-      "detail": "Prediction: materials improve; buildings that grow and heal themselves city-wide stay frontier fiction for invent claims.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "hydrogen-buses-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "energy",
-        "transportation",
-        "battery"
-      ],
-      "headline": "Hydrogen fleets stay niche",
-      "detail": "Prediction: some heavy fleets trial H2; most local invents still win with electrons and batteries where grids allow.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "ai-scientific-discovery-2030",
-      "year": 2030,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "synbio",
-        "materials",
-        "computing"
-      ],
-      "headline": "AI as lab copilot, not sole scientist",
-      "detail": "Prediction: AI proposes experiments faster; wet-lab and field validation remain the bottleneck for local truth.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "grid-storage-hours-2031",
-      "year": 2031,
-      "kind": "prediction",
-      "techIds": [
-        "battery",
-        "energy",
-        "solar",
-        "wind"
-      ],
-      "headline": "Longer-duration storage expands",
-      "detail": "Prediction: multi-hour to seasonal storage mixes improve — still not free baseload everywhere.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "open-source-robotics-2028",
-      "year": 2028,
-      "kind": "trend",
-      "techIds": [
-        "robots",
-        "print3d",
-        "ai"
-      ],
-      "headline": "Open robotics kits mature",
-      "detail": "Shared designs lower barrier for local maintenance bots — safety certification still applies.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "synthetic-data-clinics-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "ai",
-        "computing"
-      ],
-      "headline": "Synthetic data for rare conditions",
-      "detail": "Prediction: better synthetic medical data helps rare-disease models — still needs real validation cohorts.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "urban-digital-id-2030",
       "year": 2030,
-      "kind": "prediction",
       "techIds": [
         "crypto",
         "networks",
@@ -947,56 +1305,11 @@
       ],
       "headline": "Portable digital identity pilots",
       "detail": "Prediction: more cities trial portable IDs for services — exclusion risk means design is political, not only technical.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "wave-power-harbors-2032",
-      "year": 2032,
-      "kind": "prediction",
-      "techIds": [
-        "wave",
-        "energy",
-        "battery"
-      ],
-      "headline": "Wave power stays harsh engineering",
-      "detail": "Prediction: a handful of harbor projects work; storm survival keeps wave far from default coastal power.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "agile-microfactories-2031",
-      "year": 2031,
-      "kind": "prediction",
-      "techIds": [
-        "print3d",
-        "materials",
-        "robots",
-        "ai"
-      ],
-      "headline": "Microfactories for local spares",
-      "detail": "Prediction: more towns run microfactories for critical spares after shocks — not full consumer goods independence.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "neuromorphic-edge-2033",
-      "year": 2033,
-      "kind": "prediction",
-      "techIds": [
-        "computing",
-        "ai",
-        "iot"
-      ],
-      "headline": "Neuromorphic chips in niches",
-      "detail": "Prediction: ultra-low-power sensing chips appear in niches — not a full replacement for GPUs.",
-      "claimBand": "near",
       "sourceNote": "curated 2026 foresight snapshot"
     },
     {
       "id": "global-early-warning-mesh-2032",
       "year": 2032,
-      "kind": "prediction",
       "techIds": [
         "networks",
         "space",
@@ -1010,22 +1323,6 @@
       ],
       "headline": "Patchy global early-warning mesh",
       "detail": "Prediction: better shared alerts exist between cooperating regions — still not automatic global response.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "supervised-autonomy-default-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "robots",
-        "self-driving",
-        "drones"
-      ],
-      "headline": "Supervised autonomy is the honest default",
-      "detail": "Through the late 2020s, designs that keep humans accountable remain more feasible than ‘no human’ slogans.",
-      "claimBand": "now",
       "sourceNote": "curated 2026 foresight snapshot"
     }
   ]

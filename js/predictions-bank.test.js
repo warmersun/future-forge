@@ -84,7 +84,8 @@ describe("loadPredictionsBank", () => {
     assert.equal(r.ok, true);
     assert.equal(r.fallback, false);
     assert.equal(getWorldForesightBank().id, "future-forge-default");
-    assert.ok(r.count >= 50);
+    const bank = getWorldForesightBank();
+    assert.equal(r.count, bank.trends.length + bank.predictions.length);
     assert.equal(lastPredictionsLoad(), r);
   });
 
@@ -94,6 +95,17 @@ describe("loadPredictionsBank", () => {
     assert.equal(r.fallback, false);
     assert.equal(getWorldForesightBank().id, "musk-abundance");
     assert.equal(getWorldForesightBank().predictions[0].attribution.name, "Elon Musk");
+  });
+
+  it("activates and serves a trends-only v2 bank", async () => {
+    const trendsOnly = JSON.parse(MUSK_TEXT);
+    delete trendsOnly.predictions;
+    const r = await loadPredictionsBank({ source: writeTmp("trends.json", trendsOnly) });
+    assert.equal(r.ok, true);
+    assert.equal(r.count, trendsOnly.trends.length);
+    const response = await predictionsApiResponse();
+    assert.equal(response.bank.trends.length, r.count);
+    assert.equal(response.bank.predictions, undefined);
   });
 
   it("side-loads an https URL through fetchImpl", async () => {
@@ -122,17 +134,16 @@ describe("loadPredictionsBank", () => {
       [
         {
           source: writeTmp("tech.json", {
-            schema: "future-forge.predictions/v1",
+            schema: "future-forge.predictions/v2",
             id: "x",
             title: "X",
             predictions: [
               {
                 id: "a",
                 year: 2028,
-                kind: "prediction",
                 headline: "h",
                 detail: "d",
-                claimBand: "near",
+
                 techIds: ["warp-drive"],
               },
             ],

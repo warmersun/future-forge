@@ -1,5 +1,5 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "harbor-clock-bank",
   "title": "TEST DATA: Harbor clock invented calendar",
   "attribution": {
@@ -7,26 +7,54 @@
     "date": "2026-10-23",
     "quote": "Invented test claim. Not a real forecast."
   },
-  "predictions": [
+  "trends": [
     {
-      "id": "harbor-tide-due-2027",
-      "year": 2027,
-      "kind": "milestone",
-      "techIds": ["iot"],
-      "headline": "TEST: Harbor clock reads the next tide without a person",
-      "detail": "Invented test claim: this fictional harbor assumes an unattended tide clock in 2027. Not a real milestone.",
-      "claimBand": "near",
-      "sourceNote": "Synthetic fixture row. Not a source."
+      "id": "harbor-tide-sensors",
+      "techId": "iot",
+      "name": "Harbor tide sensors",
+      "capability": "TEST: Harbor clock reads the next tide without a person",
+      "summary": "Invented test claim: this fictional harbor assumes an unattended tide clock in 2027. Not a real milestone.",
+      "trendSummary": "TEST: Harbor clock reads the next tide without a person",
+      "milestones": [
+        {
+          "id": "harbor-tide-due-2027",
+          "label": "TEST: Harbor clock reads the next tide without a person",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Invented test claim: this fictional harbor assumes an unattended tide clock in 2027. Not a real milestone.",
+          "useCases": [
+            {
+              "title": "Unattended tide gauge",
+              "blurb": "Read and record the next tide from a harbor gauge.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "harbor-lane-ahead-2034",
-      "year": 2034,
-      "kind": "prediction",
-      "techIds": ["ai"],
-      "headline": "TEST: Harbor lanes reroute themselves after a missed bell",
-      "detail": "Invented test claim: self-rerouting lanes stay ahead until 2034 in this fictional calendar. Not a real forecast.",
-      "claimBand": "frontier",
-      "sourceNote": "Synthetic fixture row. Not a source."
+      "id": "harbor-lane-routing",
+      "techId": "ai",
+      "name": "Harbor lane routing",
+      "capability": "TEST: Harbor lanes reroute themselves after a missed bell",
+      "summary": "Invented test claim: self-rerouting lanes stay ahead until 2034 in this fictional calendar. Not a real forecast.",
+      "trendSummary": "TEST: Harbor lanes reroute themselves after a missed bell",
+      "milestones": [
+        {
+          "id": "harbor-lane-ahead-2034",
+          "label": "TEST: Harbor lanes reroute themselves after a missed bell",
+          "date": "2034",
+          "status": "predicted",
+          "detail": "Invented test claim: self-rerouting lanes stay ahead until 2034 in this fictional calendar. Not a real forecast.",
+          "useCases": [
+            {
+              "title": "Fallback lane scheduling",
+              "blurb": "Choose a permitted alternate lane when a bell is missed.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

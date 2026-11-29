@@ -2631,14 +2631,13 @@ describe("pathway workshop", () => {
     assert.equal(h.board.techTracks["quantum-internet"].activeMilestoneIds.includes(qrngId), false);
   });
 
-  it("excludes bank rows from capability charts and keeps unassigned quest milestones", () => {
+  it("filters milestones by capability and keeps unassigned quest milestones", () => {
     const track = {
       activeTrend: { id: "range" },
       milestones: [
         { id: "quest" },
         { id: "km", capabilityId: "range", value: 25 },
         { id: "wh", capabilityId: "energy", value: 15000000 },
-        { id: "prediction", origin: "bank", year: 2031 },
       ],
     };
     assert.deepEqual(milestonesForCapability(track).map((m) => m.id), ["quest", "km"]);
@@ -2862,63 +2861,90 @@ describe("pathway workshop", () => {
     assert.deepEqual(billedTechs, ["gene-sequencing"]);
   });
 
-  it("surfaces side-loaded predictions in the emTech detail modal (preview + full Predictions tab) and refreshes when loaded asynchronously", () => {
+  it("shows only matching forecasts in a read-only Predictions tab and deals authored trend milestones", () => {
     let bank = null;
-    const h = harness({
-      api: {
-        getPredictions: () => bank?.predictions || [],
-        getPredictionsBank: () => bank,
-      },
-    });
-    h.ws.seedFromMission({
-      place: "Dust Ridge",
-      pressure: { "Power": 3 },
-      spotlight: { techId: "ai" },
-    });
-
-    // Initially no predictions loaded -> no Predictions tab
+    const h = harness({ api: { getPredictionsBank: () => bank } });
+    h.ws.seedFromMission({ place: "Dust Ridge", spotlight: { techId: "ai" } });
+    h.year = 2028;
     h.ws.openTechDetail("ai");
     assert.doesNotMatch(h.root.innerHTML, /data-tab="predictions"/);
 
-    // Side-loaded bank arrives asynchronously -> repaint invalidates trackFor cache and surfaces all rows
+    const use = { title: "Staff-reviewed form drafts", blurb: "Draft forms for review.", world: "bits" };
     bank = {
-      id: "situational-awareness-q3-2026",
-      title: "Situational Awareness LP: Letter 5 (Q3 2026) AI outlook",
+      id: "scenario", title: "Scenario bank",
+      trends: [{
+        id: "form-drafting", techId: "ai", name: "Form drafting",
+        capability: "Automated drafts for staff",
+        milestones: [{ id: "batch", year: 2029, label: "Drafts whole batches", status: "predicted", useCases: [use] }],
+      }],
       predictions: [
-        { id: "sa-1", year: 2025, kind: "milestone", techIds: ["ai"], headline: "RL becomes majority of frontier lab compute", detail: "Long reasoning chains.", claimBand: "now", attribution: { name: "Research & Analysis" }, sourceNote: "Section Ia" },
-        { id: "sa-2", year: 2026, kind: "milestone", techIds: ["ai"], headline: "AI cuts custom chip design time in half", detail: "RTL synthesis copilot.", claimBand: "near", sourceNote: "Section Ib" },
-        { id: "sa-3", year: 2027, kind: "prediction", techIds: ["ai"], headline: "Automated AI researcher speeds algorithmic gains", detail: "Autonomous lab loops.", claimBand: "near", sourceNote: "Section II" },
-        { id: "sa-4", year: 2028, kind: "prediction", techIds: ["ai"], headline: "Gigawatt training clusters go online", detail: "Dedicated power campuses.", claimBand: "frontier", sourceNote: "Appendix A" },
-        { id: "sa-5", year: 2031, kind: "prediction", techIds: ["ai"], headline: "Self-improving datacenter robotics supply chain", detail: "Closed-loop buildouts.", claimBand: "frontier", sourceNote: "Section IV" },
+        { id: "sta", year: 2027, techIds: ["ai"], headline: "Office shifts change", detail: "A social forecast.",
+          attribution: { name: "Research & Analysis" }, sourceNote: "Section I" },
+        { id: "stb", year: 2030, techIds: ["ai"], headline: "Clerical hiring falls", detail: "Another social forecast." },
+        { id: "stc", year: 2031, techIds: ["solar"], headline: "Solar employment expands", detail: "Unrelated here." },
       ],
     };
     h.ws.paint();
+    assert.match(h.root.innerHTML, /data-tab="predictions"[^>]*>🔮 Predictions \(2\)/);
+    assert.match(h.root.innerHTML, /Scenario bank/);
+    assert.match(h.root.innerHTML, /Drafts whole batches/);
+    assert.match(h.root.innerHTML, /Staff-reviewed form drafts/);
+    assert.deepEqual(h.board.useCases, {});
 
-    // Capabilities tab immediately shows bank preview + Predictions (5) tab
-    assert.match(h.root.innerHTML, /data-tab="predictions"[^>]*>🔮 Predictions \(5\)/);
-    assert.match(h.root.innerHTML, /Situational Awareness LP: Letter 5 \(Q3 2026\) AI outlook/);
-    assert.match(h.root.innerHTML, /See all 5 predictions →/);
-    assert.match(h.root.innerHTML, /AI cuts custom chip design time in half/);
-
-    // Switch to full Predictions tab -> all 5 predictions render across QUEST YEAR divider and can be picked
     h.ws.openTechDetail("ai", "predictions");
-    assert.match(h.root.innerHTML, /class="ff-tech-predictions-view"/);
-    assert.match(h.root.innerHTML, /Self-improving datacenter robotics supply chain/);
-    assert.match(h.root.innerHTML, /🔮 Recorded · In play<\/span>/);
-    assert.match(h.root.innerHTML, /🔮 Forecast · In play<\/span>/);
-    assert.match(h.root.innerHTML, /🔮 Forecast · Ahead<\/span>/);
-    assert.match(h.root.innerHTML, /Source: Research &amp; Analysis · Section Ia<\/span>/);
-    assert.match(h.root.innerHTML, /Source: Section Ib<\/span>/);
-    const predMatch = h.root.innerHTML.match(
-      /data-action="toggle-milestone" data-tech-id="ai" data-milestone-id="([^"]*sa-3[^"]*)"/
-    );
-    assert.ok(predMatch, "expected pickable side-loaded prediction milestone");
-    assert.equal(h.ws.toggleMilestone("ai", predMatch[1]), true);
-    assert.equal(h.board.techTracks.ai.activeMilestoneIds.includes(predMatch[1]), true);
-    assert.ok(Object.keys(h.board.useCases).length >= 1, "picking a prediction deals its Use Cases onto Lane 2");
+    const tab = h.root.innerHTML.split('class="ff-tech-predictions-view"')[1];
+    assert.match(tab, /Office shifts change[\s\S]*📅 QUEST YEAR: 2028[\s\S]*Clerical hiring falls/);
+    assert.match(tab, /Source: Research &amp; Analysis · Section I/);
+    assert.doesNotMatch(tab, /Solar employment expands|Pick milestone|toggle-milestone|Unlocks:/);
+    assert.equal(h.ws.toggleMilestone("ai", "ms-ai-bank-sta"), false);
+    assert.deepEqual(h.board.useCases, {});
 
-    h.year = 2024;
-    h.ws.paint();
-    assert.match(h.root.innerHTML, /🔮 Recorded · Ahead<\/span>/);
+    h.ws.openTechDetail("ai", "capabilities");
+    const milestoneId = "ms-ai-trend-form-drafting-batch";
+    assert.equal(h.ws.toggleMilestone("ai", milestoneId), true);
+    assert.ok(h.board.techTracks.ai.activeMilestoneIds.includes(milestoneId));
+    assert.ok(Object.values(h.board.useCases).some((item) => item.title === use.title));
+  });
+
+  it("keeps the exact granted milestone when the quest overrides its capability trend", () => {
+    const bank = { id: "scenario", trends: [{
+      id: "packing", techId: "robots", name: "Bank packing",
+      milestones: [{ id: "cartons", date: "2029", label: "Bank cartons", status: "predicted",
+        useCases: [{ title: "Bank packing case", blurb: "Pack mixed cartons.", world: "atoms" }] }],
+    }] };
+    const mission = {
+      place: "Dust Ridge",
+      companion: { exploration: { premise: { mode: "assumed", bankId: bank.id, grants: [
+        { trendId: "packing", milestoneId: "cartons", scope: "Cartons", limits: "Supervised packing" },
+      ] } } },
+      trends: [{ ...bank.trends[0], name: "Quest packing",
+        milestones: [{ ...bank.trends[0].milestones[0], label: "Quest cartons", useCases: [] }] }],
+    };
+    const h = harness({ api: { getPredictionsBank: () => bank, getMission: () => mission } });
+    h.ws.seedFromMission(mission);
+    assert.deepEqual(h.board.techTracks.robots.activeMilestoneIds, ["ms-robots-grant-packing-cartons"]);
+    assert.equal(Object.values(h.board.useCases)[0].title, "Bank packing case");
+    h.ws.openTechDetail("robots");
+    assert.match(h.root.innerHTML, /Quest packing/);
+    assert.match(h.root.innerHTML, /Bank cartons/);
+  });
+
+  it("seeds an assumed milestone grant and its use cases onto the board", () => {
+    const bank = {
+      id: "scenario", trends: [{
+        id: "packing", techId: "robots", name: "Packing",
+        milestones: [{ id: "cartons", date: "2029", label: "Handles mixed cartons", status: "predicted",
+          useCases: [{ title: "Mixed-carton packing", blurb: "Pack mixed cartons.", world: "atoms" }] }],
+      }],
+    };
+    const h = harness({ api: { getPredictionsBank: () => bank } });
+    h.ws.seedFromMission({ place: "Dust Ridge", companion: { exploration: { premise: {
+      mode: "assumed", bankId: bank.id, grants: [{
+        trendId: "packing", milestoneId: "cartons", scope: "Cartons", limits: "Supervised packing",
+      }],
+    } } } });
+    const id = "ms-robots-trend-packing-cartons";
+    assert.ok(h.board.techTracks.robots.activeMilestoneIds.includes(id));
+    assert.equal(Object.values(h.board.useCases).find((item) => item.milestoneId === id).milestoneYear, 2029);
   });
 });

@@ -58,7 +58,12 @@ The outcome screen can show **Back to the idea**. The reflection is optional. Co
 
 `exploration.version` is the integer `1`. Required strings: `focus` ≤280, `bridge` ≤500, `reflectionPrompt` ≤400. `premise.mode` is `assumed` or `evidence-grounded`. Never infer it.
 
-`assumed` requires `premise.bankId` and one to three grants. `evidence-grounded` omits `bankId` and uses an empty `grants` array. Each grant has only `predictionId`, `scope` ≤500, and `limits` ≤500. The row's year, kind, headline, and status come from the pinned predictions bank. A matching technology id is not a grant.
+`assumed` requires `premise.bankId` and one to three grants. `evidence-grounded` omits `bankId` and uses an empty `grants` array. Every grant includes `scope` and `limits` of up to 500 characters each and chooses exactly one of these target shapes.
+
+- `{ trendId, milestoneId, scope, limits }` references a capability milestone in the matching v2 bank's `trends[]`. The milestone and its authored Use Cases appear on Lanes 1–2.
+- `{ predictionId, scope, limits }` references a societal forecast in the bank's `predictions[]`.
+
+The bank supplies the entry's year, headline, and detail. The game computes whether the grant is due from the Quest year. Grants with mixed target fields or unresolved IDs fail validation.
 
 `pressureLinks` has one to three of `local`, `global`, `support`. Each has `connection` ≤280 and `criterion` ≤400. `challenges` has exactly `nature`, `moloch`, `ethicist`, and `stakeholder`, each with `connection` ≤280 and `question` ≤400.
 
@@ -75,7 +80,7 @@ node scripts/build-companion-dock-example.mjs <output-directory>
 
 For an explicitly requested legacy/developer run of the unbound fixture only, `FF_PREDICTIONS_FILE=test/fixtures/predictions/companion-dock-test.json npm start` remains supported. Missing or invalid saved banks must not fall back to the current process bank.
 
-The worked opinion tile uses bank id `companion-dock-test` and row `dock-inspection-2026`. That row is a fictional test assumption. It is not a forecast by the podcast guest. A public quest uses a researched row from `skills/future-forge-predictions/`.
+The worked opinion tile uses bank `companion-dock-test`, trend `dock-inspection`, and milestone `dock-inspection-2026`. The milestone describes a fictional Quest assumption. A public quest uses a researched row from `skills/future-forge-predictions/`.
 
 `test/fixtures/companions/synthetic-moves.json` holds test-only companions for milestone, trend, idea, and prediction. They are labeled synthetic. They are not discoveries or published forecasts.
 

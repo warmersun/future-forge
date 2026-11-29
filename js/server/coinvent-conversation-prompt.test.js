@@ -64,18 +64,18 @@ describe("conversational prompt composer", () => {
   });
 
   it("includes the world-clock line only when the caller passes it", () => {
-    const teaching = `${WORLD_CLOCK_CONTEXT_LINE} When teaching trends and predictions, use due rows as what is real now and not_yet rows as labeled forecasts.`;
+    const teaching = `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.`;
     const tutor = composeConversationSystem({ mode: "chat", tutor: true, worldClockLine: teaching });
     assert.match(tutor, /not_yet/);
-    assert.match(tutor, /already due/);
+    assert.match(tutor, /due milestones/);
     const plain = composeConversationSystem({ mode: "chat", tutor: false });
-    assert.doesNotMatch(plain, /already due/);
+    assert.doesNotMatch(plain, /due milestones/);
     const chat = composeConversationSystem({
       mode: "chat",
       tutor: false,
       worldClockLine: WORLD_CLOCK_CONTEXT_LINE,
     });
-    assert.match(chat, /already due/);
+    assert.match(chat, /due milestones/);
     assert.doesNotMatch(chat, /For assess-feasibility/);
   });
 
@@ -87,7 +87,7 @@ describe("conversational prompt composer", () => {
       const block = src.slice(at, src.indexOf("});", at));
       assert.match(block, /worldClockLine:/);
       assert.match(block, /WORLD_CLOCK_CONTEXT_LINE/);
-      assert.match(block, /not_yet rows as labeled forecasts/);
+      assert.match(block, /current Quest year or is still ahead/);
       assert.doesNotMatch(block, /WORLD_CLOCK_TIMING_LINE/);
     }
   });

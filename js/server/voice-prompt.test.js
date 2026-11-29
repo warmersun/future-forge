@@ -324,33 +324,31 @@ describe("inventStateSnapshot / session.update", () => {
     assert.equal(worldClockVoiceBlock(hexCtx), "");
     assert.deepEqual(inventStateSnapshot(hexCtx).worldClock, []);
     setWorldForesightBank({
-      schema: "future-forge.predictions/v1",
+      schema: "future-forge.predictions/v2",
       id: "voice-test",
       title: "Voice test",
       predictions: [
         {
           id: "kelp-farms",
           year: 2027,
-          kind: "milestone",
           techIds: ["synbio"],
           headline: "Engineered kelp farms in trials",
           detail: "Trials run in the North Sea.",
-          claimBand: "near",
+
         },
         {
           id: "robot-surgeons",
           year: 2029,
-          kind: "prediction",
           techIds: ["robots"],
           headline: "Robots out-operate surgeons",
           detail: "Prediction: …",
-          claimBand: "frontier",
+
           attribution: { name: "Elon Musk" },
         },
       ],
     });
     const text = buildVoiceInstructions(hexCtx);
-    assert.match(text, /Already real by now: Engineered kelp farms in trials\./);
+    assert.match(text, /Due in this Quest: Engineered kelp farms in trials\./);
     assert.match(text, /Still ahead, forecasts only: Robots out-operate surgeons \(Elon Musk\) in 2029\./);
     assert.equal(text.includes("http"), false);
     const snap = inventStateSnapshot(hexCtx);

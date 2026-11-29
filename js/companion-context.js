@@ -25,11 +25,13 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * bank. It is not a second calendar and not a claim that the source is true.
  */
 
+import { scenarioGrantTarget } from "./companion.js";
 import { semanticDigest } from "./semantic-digest.js";
 import {
   getWorldForesightBank,
+  milestoneClockId,
+  milestoneEvent,
   validatePredictionsBank,
-  worldClockForYear,
 } from "./sim/world-foresight.js";
 
 /** Refuse to pin a bank whose JSON would crowd the 400_000-byte run cap. */
@@ -42,7 +44,7 @@ export const REF_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
  * always-on grounding and world-clock lines.
  */
 export const SCENARIO_GRANT_RULE =
-  "Scenario grant exception: if premise.mode is assumed and a grant status is due, that grant is available inside its stated scope and limits even when grounding says it is not yet real. Do not mark a claim too early solely for using that covered capability. A coherent mechanism wholly inside an active grant may be green under this Quest's assumptions. Say the judgement is under this Quest's assumptions, not that the prediction is verified. Anything outside that scope, and every ungranted capability, follows grounding and worldClock. A not_yet grant is not available. Do not widen a grant. Do not mint a grant from the player's request. A matching technology id is not coverage.";
+  "Scenario grant exception: if premise.mode is assumed and a grant status is due, that capability milestone or societal condition applies within its stated scope and limits. Only a milestone grant can make a specific capability available when grounding says it is too early. Do not mark a claim too early solely for using that covered capability. A coherent mechanism wholly inside an active grant may be green under this Quest's assumptions. Say the judgement is under this Quest's assumptions, not that the prediction is verified. Anything outside that scope, and every ungranted capability, follows grounding and worldClock. A not_yet grant is not available. Do not widen a grant. Do not mint a grant from the player's request. A matching technology id is not coverage.";
 
 export const PATHWAY_PREMISE_LINE =
   "Do not deny an accepted premise. Score relief from the mechanism and the local pressures. An invention may rely on a due grant inside its scope. Do not reject a low-tech solution merely because it avoids the highlighted technology, and do not require source keywords.";
@@ -107,34 +109,34 @@ function evidenceSlice(companion) {
   return out;
 }
 
-function rowById(bank) {
-  const map = new Map();
-  for (const row of bank?.predictions || []) {
-    if (row && row.id) map.set(row.id, row);
+export function scenarioGrantId(grant) {
+  const target = scenarioGrantTarget(grant);
+  if (!target) return "";
+  return target.predictionId || milestoneClockId(target.trendId, target.milestoneId);
+}
+
+function resolveGrant(grant, bank, year) {
+  const target = scenarioGrantTarget(grant);
+  if (!target) return null;
+  let row;
+  if (target.predictionId) {
+    row = bank.predictions?.find((prediction) => prediction.id === target.predictionId);
+  } else {
+    const trend = bank.trends?.find((item) => item.id === target.trendId);
+    const milestones = trend?.milestones?.filter((item) => item.id === target.milestoneId);
+    if (milestones?.length === 1) row = milestoneEvent(trend, milestones[0], bank.attribution);
   }
-  return map;
-}
-
-function attributionName(row) {
-  const name = row?.attribution?.name;
-  return typeof name === "string" && name.trim() ? name.trim().slice(0, 80) : "";
-}
-
-function grantFromRow(grant, row, year) {
-  const y = Number(year);
-  const status = Number.isFinite(y) && Number(row.year) <= y ? "due" : "not_yet";
-  const name = attributionName(row);
+  if (!row) return null;
+  const name = clip(row.attribution?.name || (target.predictionId && bank.attribution?.name), 160);
   return {
-    predictionId: row.id,
-    year: Number(row.year),
-    kind: row.kind,
+    ...target,
+    year: row.year,
     headline: row.headline,
     detail: row.detail,
-    claimBand: row.claimBand,
-    status,
+    status: row.year <= Number(year) ? "due" : "not_yet",
     scope: clip(grant.scope, 500),
     limits: clip(grant.limits, 500),
-    techIds: Array.isArray(row.techIds) ? row.techIds.map(String) : [],
+    techIds: row.techIds || [],
     ...(name ? { attribution: name } : {}),
   };
 }
@@ -172,13 +174,19 @@ export function resolveScenarioPremise(companion, validatedBank, year) {
   if (!validatedBank || validatedBank.id !== bankId || bankId === "empty" || !bankId) {
     return { ok: false, error: "bank_mismatch", premise: null };
   }
-  const rows = rowById(validatedBank);
+  if (!Array.isArray(premise.grants) || premise.grants.length < 1 || premise.grants.length > 3) {
+    return { ok: false, error: "bad_grants", premise: null };
+  }
   const grants = [];
-  for (const grant of premise.grants || []) {
-    const id = grant?.predictionId;
-    const row = rows.get(id);
-    if (!row) return { ok: false, error: "missing_row", premise: null };
-    grants.push(grantFromRow(grant, row, year));
+  const seen = new Set();
+  for (const grant of premise.grants) {
+    const id = scenarioGrantId(grant);
+    if (!id || seen.has(id)) return { ok: false, error: "bad_grant_target", premise: null };
+    const resolved = resolveGrant(grant, validatedBank, year);
+    if (!resolved) return { ok: false, error: "missing_row", premise: null };
+    if (!resolved.scope || !resolved.limits) return { ok: false, error: "bad_grants", premise: null };
+    seen.add(id);
+    grants.push(resolved);
   }
   return {
     ok: true,
@@ -201,16 +209,15 @@ export function clockWithPremiseRows(rows, premise) {
   const list = Array.isArray(rows) ? rows.slice() : [];
   const seen = new Set(list.map((row) => row && row.id).filter(Boolean));
   for (const grant of premise?.grants || []) {
-    const id = grant?.predictionId;
+    const id = scenarioGrantId(grant);
     if (!id || seen.has(id)) continue;
     seen.add(id);
     list.push({
       id,
       year: grant.year,
-      kind: grant.kind,
+      ...(grant.trendId ? { trendId: grant.trendId } : {}),
       headline: grant.headline,
       detail: grant.detail,
-      claimBand: grant.claimBand,
       status: grant.status === "due" ? "due" : "not_yet",
       ...(grant.attribution ? { attribution: grant.attribution } : {}),
     });
@@ -331,16 +338,16 @@ export function buildSourceInquiry(companion, options = {}) {
 }
 
 function sanitizeGrantList(rawGrants, bank, year) {
-  const rows = rowById(bank);
   const grants = [];
   const seen = new Set();
   if (!Array.isArray(rawGrants)) return grants;
   for (const grant of rawGrants) {
-    if (!grant || typeof grant !== "object") continue;
-    const id = grant.predictionId;
-    if (!isRefId(id) || seen.has(id) || !rows.has(id)) continue;
+    const id = scenarioGrantId(grant);
+    if (!id || seen.has(id)) continue;
+    const resolved = resolveGrant(grant, bank, year);
+    if (!resolved?.scope || !resolved.limits) continue;
     seen.add(id);
-    grants.push(grantFromRow(grant, rows.get(id), year));
+    grants.push(resolved);
     if (grants.length >= 3) break;
   }
   return grants;
@@ -437,10 +444,8 @@ function bankRowsForKey(bank) {
   return (bank?.predictions || []).map((row) => ({
     id: row?.id || "",
     year: Number(row?.year) || 0,
-    kind: row?.kind || "",
     headline: row?.headline || "",
     detail: row?.detail || "",
-    claimBand: row?.claimBand || "",
     techIds: Array.isArray(row?.techIds) ? [...row.techIds].map(String).sort() : [],
     globalIds: Array.isArray(row?.globalIds) ? [...row.globalIds].map(String).sort() : [],
     sourceNote: row?.sourceNote || "",
@@ -455,7 +460,7 @@ function bankRowsForKey(bank) {
  * Package identity is additive, never a substitute for effective bank contents.
  */
 export function predictionsContextKey(bank, year, packageRef = null) {
-  return semanticDigest("predictions-context-v1", {
+  return semanticDigest("predictions-context-v2", {
     packageId: packageRef?.packageId || "",
     revision: packageRef?.revision || "",
     questId: packageRef?.questId || "",
@@ -463,6 +468,7 @@ export function predictionsContextKey(bank, year, packageRef = null) {
     schema: bank?.schema || "",
     attribution: bank?.attribution || null,
     rows: bankRowsForKey(bank),
+    trends: bank?.trends || [],
     year: Number(year) || 0,
   });
 }
@@ -488,7 +494,7 @@ export function sourceInquiryKey(companion, validatedBank, year, packageRef = nu
   const premise = exploration?.premise || null;
   const resolved = resolveScenarioPremise(companion, validatedBank, y);
   const statuses = (resolved.premise?.grants || []).map((grant) => ({
-    predictionId: grant.predictionId,
+    ...scenarioGrantTarget(grant),
     status: grant.status,
     scope: grant.scope,
     limits: grant.limits,
@@ -510,7 +516,7 @@ export function sourceInquiryKey(companion, validatedBank, year, packageRef = nu
     statement: premise?.statement || "",
     grants: Array.isArray(premise?.grants)
       ? premise.grants.map((grant) => ({
-          predictionId: grant?.predictionId || "",
+          ...scenarioGrantTarget(grant),
           scope: grant?.scope || "",
           limits: grant?.limits || "",
         }))
@@ -532,8 +538,8 @@ export function sourceInquiryKey(companion, validatedBank, year, packageRef = nu
 export function provisionalScenarioTiming(premise) {
   if (!premise || premise.mode !== "assumed") return null;
   const ids = (premise.grants || [])
-    .filter((grant) => grant && grant.status === "due" && grant.predictionId)
-    .map((grant) => grant.predictionId);
+    .filter((grant) => grant?.status === "due")
+    .map(scenarioGrantId).filter(Boolean);
   if (!ids.length) return null;
   return {
     level: "yellow",
@@ -566,45 +572,28 @@ export function scenarioGrantSuffix(inquiry, mode = "") {
 }
 
 /**
- * Choose the predictions pool for one call.
+ * Choose the complete predictions bank for one call.
  * A bound id that does not resolve returns null so callers do not fall
  * back to the process-global clock. Unbound calls return undefined.
  * @param {object|null|undefined} context
  * @param {{ predictionsBank?: object, predictionsBankId?: string }} [opts]
- * @returns {object[]|null|undefined}
+ * @returns {object|null|undefined}
  */
-export function predictionsPoolForContext(context, opts = {}) {
+export function predictionsBankForContext(context, opts = {}) {
   const explicit = opts.predictionsBank || context?.predictionsBank;
   const id = opts.predictionsBankId || context?.predictionsBankId || "";
   if (explicit && typeof explicit === "object") {
     const validated = validatePredictionsBank(explicit);
     if (!validated.ok || !validated.bank) return null;
     if (id && validated.bank.id !== id) return null;
-    return validated.bank.predictions;
+    return validated.bank;
   }
   if (id) {
     const loaded = getWorldForesightBank();
-    if (loaded && loaded.id === id && loaded.id !== "empty") return loaded.predictions;
+    if (loaded && loaded.id === id && loaded.id !== "empty") return loaded;
     return null;
   }
   return undefined;
-}
-
-/**
- * Ranked world clock plus any selected premise rows the ranking omitted.
- * @param {number} year
- * @param {object} context
- * @param {{ techIds?: string[], limit?: number, globalId?: string|null, pool?: object[] }} [opts]
- */
-export function worldClockWithPremise(year, context, opts = {}) {
-  const pool = opts.pool;
-  const rows = worldClockForYear(year, {
-    techIds: opts.techIds,
-    globalId: opts.globalId,
-    limit: opts.limit ?? 12,
-    ...(pool ? { pool } : {}),
-  });
-  return clockWithPremiseRows(rows, context?.sourceInquiry?.premise);
 }
 
 /** Stable recovery contract: never discard or replace an unreproducible save. */
@@ -710,8 +699,8 @@ export function sanitizeScenarioTiming(raw, premise) {
   if (!level) return null;
   const due = new Set(
     (premise?.mode === "assumed" ? premise.grants || [] : [])
-      .filter((grant) => grant?.status === "due" && grant.predictionId)
-      .map((grant) => grant.predictionId)
+      .filter((grant) => grant?.status === "due")
+      .map(scenarioGrantId).filter(Boolean)
   );
   const requested = Array.isArray(raw?.assumedPredictionIds) ? raw.assumedPredictionIds : [];
   const assumedPredictionIds = [];

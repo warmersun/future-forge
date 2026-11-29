@@ -327,8 +327,8 @@ describe("Neon player routes (offline SQL adapter)", () => {
   it("stores large official calendars as compact references and hydrates a single copy", async () => {
     const db = fakeDb();
     const ref = { packageId: "official-world", questId: "q1", revision: `sha256:${"ab".repeat(32)}` };
-    const bank = { schema: "future-forge.predictions/v1", id: "unicode-bank", title: "Synthetic test calendar",
-      predictions: Array.from({ length: 120 }, (_, index) => ({ id: `row-${index}`, year: 2026, kind: "prediction", claimBand: "now", headline: "Synthetic", detail: "界".repeat(650) })) };
+    const bank = { schema: "future-forge.predictions/v2", id: "unicode-bank", title: "Synthetic test calendar",
+      predictions: Array.from({ length: 120 }, (_, index) => ({ id: `row-${index}`, year: 2026, headline: "Synthetic", detail: "界".repeat(650) })) };
     const api = createPlayerRoutes({ db, loadCatalog: async () => ({ ok: true, quests: [{ id: "q1", packageRef: ref }] }),
       resolvePackage: async () => ({ ok: true, packageRef: ref, record: { mission: { id: "q1", predictionBankId: bank.id } }, runWorld: { bank, packageRef: ref, trust: "official" } }) });
     const start = await call(api, "/api/me/runs/start", "POST", { questId: "q1" });

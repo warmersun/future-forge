@@ -35,7 +35,7 @@ import {
   readSyncRdCount,
 } from "./economy.js";
 import { bulletinHighlight, foresightForYear } from "./world-foresight.js";
-import { bankForRun } from "./run-world.js";
+import { foresightBankForRun } from "./run-world.js";
 import {
   cloneRules,
   liveRulesOrSeed,
@@ -83,7 +83,7 @@ function syncAllocatedCapacity(sim, techById) {
 /**
  * @param {object} sim — sim slice (pressure, year, turn, waits, ap, budget, budgetCap, will, willCap, rdCount, …)
  * @param {{ type: string, payload?: object }} action
- * @param {{ features?: object, apMax?: number, techById?: (id: string) => object|null }} [opts]
+ * @param {{ features?: object, apMax?: number, catalogTrends?: object[], techById?: (id: string) => object|null }} [opts]
  * @returns {{ ok: boolean, error?: string, events?: object[], sim: object }}
  */
 export function applyAction(sim, action, opts = {}) {
@@ -385,14 +385,13 @@ export function applyAction(sim, action, opts = {}) {
     const endRise =
       action.payload?.mission?.pressureRise || next.mission?.pressureRise || {};
     next.pressure = applyPressureRiseYears(next.pressure, endRise, 1);
-    const pinnedPool = next.runWorld?.packageRef
-      ? bankForRun(next)?.predictions || []
-      : bankForRun(next)?.predictions || action.payload?.predictionsPool;
     const highlights = foresightForYear(next.year, {
       techIds: next.selectedTechIds || [],
       globalId: next.globalId || next.mission?.globalId,
       seed: `${next.mission?.id || "solo"}:y${next.year}`,
-      ...(Array.isArray(pinnedPool) ? { pool: pinnedPool } : {}),
+      bank: foresightBankForRun(next),
+      trends: opts.catalogTrends,
+      questTrends: next.mission?.trends,
     });
     next.lastYearBulletin = {
       fromYear: yearBefore,
@@ -443,15 +442,14 @@ export function applyAction(sim, action, opts = {}) {
     next.apSpentThisTurn = 0;
     next.challengePassed = false;
     next.challengeVerdict = null;
-    const pinnedPool = next.runWorld?.packageRef
-      ? bankForRun(next)?.predictions || []
-      : bankForRun(next)?.predictions || mission.runWorld?.bank?.predictions ||
-        action.payload?.predictionsPool || mission.pinnedPredictionsBank?.predictions;
+    const bank = foresightBankForRun(next);
     const highlights = foresightForYear(next.year, {
       techIds: next.selectedTechIds || action.payload?.techs?.map((t) => t.id) || [],
       globalId: mission.globalId || next.globalId,
       seed: `${mission.id || "solo"}:y${next.year}:wait`,
-      ...(Array.isArray(pinnedPool) ? { pool: pinnedPool } : {}),
+      bank: bank === undefined ? foresightBankForRun({ mission }) : bank,
+      trends: opts.catalogTrends,
+      questTrends: mission.trends || next.mission?.trends,
     });
     next.lastYearBulletin = {
       fromYear: yearBeforeWait,
@@ -535,6 +533,8 @@ export function simSliceFromState(state) {
         }
       : null,
     mission: state.mission || null,
+    runWorld: state.runWorld || null,
+    pinnedPredictionsBank: state.pinnedPredictionsBank || null,
     globalId: state.global?.id || state.globalId || null,
     ...(Array.isArray(state.rules) ? { rules: cloneRules(state.rules) } : {}),
   };

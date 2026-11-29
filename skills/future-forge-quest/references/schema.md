@@ -53,7 +53,7 @@ Also set: `id`, `title`, `spotlight` fields, years, stakeholder as in the output
 
 ## Package-local calendar (v2 envelope)
 
-Top-level `predictionBankId` is optional for ordinary loose/v1 Quests and required for every playable v2 member. It is an exact lowercase bank ID, not a path or URL; include `predictions/<bank-id>.json`. An assumed companion's `premise.bankId` must match it. A module wrapper has no bank binding. The bank schema stays `future-forge.predictions/v1`; the package envelope is `future-forge.quest-package/v2`.
+Top-level `predictionBankId` is optional for ordinary loose/v1 Quests and required for every playable v2 member. It is an exact lowercase bank ID, not a path or URL; include `predictions/<bank-id>.json`. An assumed companion's `premise.bankId` must match it. A module wrapper has no bank binding. Use a `future-forge.predictions/v2` bank inside the `future-forge.quest-package/v2` envelope. The bank can contain capability tracks with authored Use Cases and future societal forecasts. A grant targets either a trend and milestone ID pair or a prediction ID. [Companion grants](companion.md)
 
 Share a bank only when the complete calendar is deliberately shared. Required dependencies must be local; a loose package-bound Quest requires its archive. `packageRef` and `runWorld` are runtime projections, not author-authored alternatives to `predictionBankId`. See `docs/quest-package.md`.
 

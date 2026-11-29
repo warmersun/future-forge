@@ -32,6 +32,21 @@ import {
 import { TECHS } from "../data.js";
 
 describe("resolveTechTrack", () => {
+  it("gives bank capability milestones to backcast and ignores societal forecast rows", () => {
+    const opts = {
+      techId: "ai", title: "Public form drafting",
+      predictions: [{ id: "hiring", year: 2030, techIds: ["ai"], headline: "Clerical hiring falls" }],
+      trends: [{ id: "forms", techId: "ai", source: "bank", name: "Form drafting",
+        milestones: [{ id: "bulk", year: 2030, label: "Bulk form drafting", status: "predicted",
+          useCases: [{ title: "Routine public form drafts", blurb: "Prepare drafts for human review." }] }] }],
+    };
+    const track = resolveTechTrack("ai", opts);
+    assert.ok(track.milestones.some((row) => row.authoredId === "bulk"));
+    assert.equal(track.milestones.some((row) => row.label === "Clerical hiring falls"), false);
+    const [candidates] = buildBackcastCandidates(opts).tracks;
+    assert.ok(candidates.milestones.some((row) => row.id === "ms-ai-trend-forms-bulk"));
+  });
+
   it("prefers structured quest ontology over the catalog label", () => {
     const track = resolveTechTrack("ai", {
       quest: {

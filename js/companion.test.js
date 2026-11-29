@@ -515,6 +515,23 @@ function validExploration(over = {}) {
 }
 
 describe("parseExploration", () => {
+  it("parses a milestone grant and rejects mixed or incomplete targets", () => {
+    const base = validExploration();
+    const { scope, limits } = base.premise.grants[0];
+    const milestone = { trendId: "dock-inspection", milestoneId: "dock-inspection-2026", scope, limits };
+    const parse = (grant, details) => parseExploration({
+      ...base, premise: { ...base.premise, grants: [grant] },
+    }, details);
+    const details = [];
+    assert.deepEqual(parse(milestone, details).premise.grants, [milestone]);
+    assert.deepEqual(details, []);
+    for (const target of [{ ...milestone, predictionId: "forecast" }, { ...milestone, milestoneId: undefined }]) {
+      const errors = [];
+      parse(target, errors);
+      assert.ok(errors.includes("exploration_bad_grant_target"));
+    }
+  });
+
   it("keeps a complete assumed exploration and an evidence-grounded one", () => {
     const details = [];
     const assumed = parseExploration(validExploration(), details);

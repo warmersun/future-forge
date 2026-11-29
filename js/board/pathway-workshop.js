@@ -25,16 +25,17 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * - Custom inventions and edited pathways run real timing feasibility & card art pipelines.
  */
 
+import { layerCapabilityTrends, valueAtYear } from "../capability-trend.js";
 import { TECHS, GAME, detectClaimStretch } from "../data.js";
 import {
   resolveTechTrack,
+  scenarioMilestones,
   selectPlayableMilestones,
   trendRateSummary,
   buildBackcastCandidates,
   matchIdeaToOntology,
 } from "../ontology/index.js";
 import { collectorMilestonesForTech } from "../ontology/collector-ontology.js";
-import { valueAtYear } from "../capability-trend.js";
 import {
   ideaImageId,
   ideasOrFallback,
@@ -111,6 +112,7 @@ import {
   setChallengerAnswer,
   resolveChallengerLamp,
   migrateToPathwayBoard,
+  seedScenarioMilestones,
   projectToTiles,
   effectiveTiming,
   pathwayContentFingerprint,
@@ -246,7 +248,6 @@ function parseFeasibilityResult(data, fallbackText, techId, questYear) {
 }
 
 export function createPathwayWorkshop(api) {
-  const tracks = new Map();
   const sparkBatches = new Map();
   /** @type {Map<string, object>} */
   const charts = new Map();
@@ -906,44 +907,39 @@ export function createPathwayWorkshop(api) {
     return TECHS.find((t) => t.id === id) || null;
   }
 
-  function trendsForTech(techId) {
-    const list = api.getTrends?.(techId);
-    if (Array.isArray(list)) {
-      return list.filter((t) => t && (!techId || t.techId === techId));
-    }
-    return [];
+  function trendsForTech(techId, bank = api.getPredictionsBank?.()) {
+    const mission = api.getMission?.();
+    const spotlight = new Set(mission?.spotlightTrends || []);
+    return layerCapabilityTrends({
+      catalog: api.getTrends?.(techId) || [],
+      bankTrends: bank?.trends,
+      questTrends: mission?.trends,
+    })
+      .filter((trend) => !techId || trend.techId === techId)
+      .sort((a, b) => Number(spotlight.has(b.id)) - Number(spotlight.has(a.id)));
   }
 
   function backcastTrends(techId) {
+    const bank = api.getPredictionsBank?.();
     return techId
-      ? trendsForTech(techId)
-      : TECHS.flatMap((tech) => trendsForTech(tech.id));
+      ? trendsForTech(techId, bank)
+      : TECHS.flatMap((tech) => trendsForTech(tech.id, bank));
   }
 
-  function trackFor(techId) {
-    const cached = tracks.get(techId);
-    const liveTrends = trendsForTech(techId);
-    const livePredictions = api.getPredictions?.() || [];
-    const predSig = `${livePredictions.length}:${livePredictions[0]?.id || ""}:${livePredictions.at(-1)?.id || ""}`;
-    if (
-      cached &&
-      cached._trendCount === liveTrends.length &&
-      cached._predSig === predSig
-    ) {
-      return cached;
-    }
-    const track = resolveTechTrack(techId, {
-      quest: api.getMission?.() || null,
-      predictions: livePredictions,
-      trends: liveTrends,
+  function trackFor(techId, bank = api.getPredictionsBank?.()) {
+    const quest = api.getMission?.();
+    const supplementalMilestones = quest?.trends?.length
+      ? scenarioMilestones(quest, bank, year())
+          .filter((item) => item.supplemental && item.techId === techId)
+          .map((item) => item.milestone)
+      : [];
+    return resolveTechTrack(techId, {
+      quest,
+      supplementalMilestones,
+      trends: trendsForTech(techId, bank),
+      bankAttribution: bank?.attribution,
       collectorCards: collectionCards || [],
     });
-    if (track) {
-      track._trendCount = liveTrends.length;
-      track._predSig = predSig;
-      tracks.set(techId, track);
-    }
-    return track;
   }
 
   function enforceWorlds() {
@@ -1003,6 +999,7 @@ export function createPathwayWorkshop(api) {
 
   function viewOf(current) {
     const y = year();
+    const predictionsBank = api.getPredictionsBank?.();
     const mission = api.getMission?.() || {};
     const pressure = api.getPressure?.() || {};
     const winMax = mission.winMax || {};
@@ -1048,9 +1045,9 @@ export function createPathwayWorkshop(api) {
     const trackRows = Object.values(current?.techTracks || {})
       .sort((a, b) => (a.addedOrder || 0) - (b.addedOrder || 0))
       .map((row) => {
-        const resolved = trackFor(row.techId);
+        const resolved = trackFor(row.techId, predictionsBank);
         const dealt = new Set(row.activeMilestoneIds || []);
-        const allTrends = resolved?.trends?.length ? resolved.trends : trendsForTech(row.techId);
+        const allTrends = resolved?.trends?.length ? resolved.trends : trendsForTech(row.techId, predictionsBank);
         const pickedTrendId = selectedTrendByTech.get(row.techId);
         const activeTrend =
           allTrends.find((t) => t.id === pickedTrendId) || allTrends[0] || null;
@@ -1185,13 +1182,13 @@ export function createPathwayWorkshop(api) {
 
     const techModalTrack = (() => {
       if (!techModalOpen || techModalView !== "detail" || !techModalTechId) return null;
-      const resolved = trackFor(techModalTechId);
+      const resolved = trackFor(techModalTechId, predictionsBank);
       if (!resolved) return null;
       const row = current?.techTracks?.[techModalTechId] || null;
       const dealt = new Set(row?.activeMilestoneIds || []);
       const allTrends = resolved?.trends?.length
         ? resolved.trends
-        : trendsForTech(techModalTechId);
+        : trendsForTech(techModalTechId, predictionsBank);
       const pickedTrendId = selectedTrendByTech.get(techModalTechId);
       const activeTrend =
         allTrends.find((t) => t.id === pickedTrendId) || allTrends[0] || null;
@@ -1270,7 +1267,9 @@ export function createPathwayWorkshop(api) {
         techId: techModalTechId,
         tab: techModalTab,
         track: techModalTrack,
-        predictionsBankTitle: String(api.getPredictionsBank?.()?.title || "").trim(),
+        predictionsBankTitle: predictionsBank?.title,
+        predictions: (predictionsBank?.predictions || [])
+          .filter((row) => row.techIds?.includes(techModalTechId)),
       },
       customUseOpen,
       writeOpen,
@@ -1681,7 +1680,6 @@ export function createPathwayWorkshop(api) {
   }
 
   function seedFromMission(mission) {
-    tracks.clear();
     sparkBatches.clear();
     expandedDescTechs.clear();
     selectedTrendByTech.clear();
@@ -1718,9 +1716,9 @@ export function createPathwayWorkshop(api) {
     const uniqueStarter = [...new Set(starterIds)].slice(0, 1);
     for (const techId of uniqueStarter) {
       next = addTechTrack(next, techId);
-      trackFor(techId);
       focusedTechId = techId;
     }
+    next = seedScenarioMilestones(next, mission, api.getPredictionsBank?.(), year());
     if (api.isTutorial?.()) {
       const firstCrisis = Object.values(next.crises || {})[0];
       if (firstCrisis) {
@@ -1741,7 +1739,6 @@ export function createPathwayWorkshop(api) {
   }
 
   function restoreFromBoard(incomingBoard, opts = {}) {
-    tracks.clear();
     sparkBatches.clear();
     expandedDescTechs.clear();
     selectedTrendByTech.clear();
@@ -1885,7 +1882,6 @@ export function createPathwayWorkshop(api) {
     expandCard("tech", techId);
     traceSelection = { type: "tech", id: techId };
     chartOverride.clear();
-    trackFor(techId);
     let current = board();
     if (!isPathwayBoard(current)) current = migrateToPathwayBoard(current || {});
     if (opts.openDetail === false) {
@@ -2012,7 +2008,7 @@ export function createPathwayWorkshop(api) {
       milestoneId: opts.keepBackcastLink ? ing.linkedMilestoneId : null,
       world: ing.world,
       quest: api.getMission?.() || null,
-      predictions: api.getPredictions?.() || [],
+      bankAttribution: api.getPredictionsBank?.()?.attribution,
       trends: backcastTrends(assessmentTechId),
       collectorCards: collectionCards || [],
       year: y,
@@ -3440,7 +3436,6 @@ export function createPathwayWorkshop(api) {
     if (!milestone) return;
     if (!Array.isArray(collectionCards)) collectionCards = [];
     if (!collectionCards.some((c) => c?.id === card.id)) collectionCards.push(card);
-    tracks.delete(card.techId);
     let next = addTechTrack(
       isPathwayBoard(current) ? current : migrateToPathwayBoard(current || {}),
       card.techId

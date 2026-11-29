@@ -135,17 +135,16 @@ describe("parseRunStateBody", () => {
 
   it("rejects a predictions bank that is too large to pin", () => {
     const huge = {
-      schema: "future-forge.predictions/v1",
+      schema: "future-forge.predictions/v2",
       id: "too-big",
       title: "Too big",
       predictions: [
         {
           id: "row-1",
           year: 2026,
-          kind: "milestone",
           headline: "x",
           detail: "y".repeat(120_000),
-          claimBand: "now",
+
         },
       ],
     };
@@ -182,7 +181,7 @@ describe("parseRunStateBody", () => {
     const tile = JSON.parse(fs.readFileSync(new URL("../../test/fixtures/quests/companion-moonshots-304.json", import.meta.url), "utf8"));
     const bank = JSON.parse(fs.readFileSync(new URL("../../test/fixtures/predictions/companion-dock-test.json", import.meta.url), "utf8"));
     for (const predictionsBank of [null, false, "invalid", {}, { ...bank, id: "other-bank" },
-      { ...bank, predictions: [] }, { ...bank, title: "界".repeat(40_000) }]) {
+      { ...bank, trends: [], predictions: [] }, { ...bank, title: "界".repeat(40_000) }]) {
       const snapshot = { questId: tile.id, play: { mission: { id: tile.id, access: "account", companion: tile.companion }, predictionsBank, reflection: "Keep this private note." } };
       const before = structuredClone(snapshot);
       assert.deepEqual(parseRunStateBody(snapshot), { ok: false, error: "legacy_world_unresolved" });

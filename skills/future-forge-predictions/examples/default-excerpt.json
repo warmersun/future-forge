@@ -1,106 +1,171 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "future-forge-default-excerpt",
   "title": "Excerpt of the shipped default bank",
-  "predictions": [
+  "trends": [
     {
-      "id": "solar-cheapest-new-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "solar",
-        "wind",
-        "battery",
-        "energy"
-      ],
-      "headline": "Cheap renewables + storage are real",
-      "detail": "In many markets utility-scale solar and wind paired with storage already undercut new fossil generation — the local fight is siting, grids, and who gets the electrons.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
+      "id": "solar-grid-scale",
+      "techId": "solar",
+      "axis": "scale",
+      "name": "Grid-scale solar and storage",
+      "capability": "Supply more electricity from solar paired with grid and storage capacity.",
+      "summary": "Solar paired with storage moves from low-cost new generation toward much larger regional buildouts.",
+      "trendSummary": "Solar paired with storage moves from low-cost new generation toward much larger regional buildouts.",
+      "milestones": [
+        {
+          "id": "solar-cheapest-new-2026",
+          "label": "Cheap renewables + storage are real",
+          "date": "2026",
+          "status": "reached",
+          "detail": "In many markets utility-scale solar and wind paired with storage already undercut new fossil generation — the local fight is siting, grids, and who gets the electrons.",
+          "useCases": [
+            {
+              "title": "Solar and storage procurement",
+              "blurb": "Pair utility solar with batteries for an evening electricity supply.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "iot-flood-sensors-2026",
-      "year": 2026,
-      "kind": "milestone",
-      "techIds": [
-        "iot",
-        "networks"
-      ],
-      "headline": "Flood and leak sensors are deployable",
-      "detail": "Cheap sensing is real; governance and maintenance decide whether alerts become action.",
-      "claimBand": "now",
-      "sourceNote": "curated 2026 foresight snapshot"
+      "id": "local-inference",
+      "techId": "computing",
+      "axis": "quality",
+      "name": "Local inference",
+      "capability": "Run narrow models close to sensors and users with constrained power and connectivity.",
+      "summary": "Smaller models and specialized processors bring inference to more devices and field settings.",
+      "trendSummary": "Smaller models and specialized processors bring inference to more devices and field settings.",
+      "milestones": [
+        {
+          "id": "edge-inference-2027",
+          "label": "More inference moves to the edge",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Smaller models and on-device chips make offline clinic and field assistants more honest for 2027+ claims — still narrow workflows, not general AGI.",
+          "useCases": [
+            {
+              "title": "Offline field assistant",
+              "blurb": "Answer a fixed set of field questions without a live network connection.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "edge-inference-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "ai",
-        "computing",
-        "iot"
-      ],
-      "headline": "More inference moves to the edge",
-      "detail": "Smaller models and on-device chips make offline clinic and field assistants more honest for 2027+ claims — still narrow workflows, not general AGI.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
+      "id": "mapped-autonomy",
+      "techId": "self-driving",
+      "axis": "range",
+      "name": "Mapped road autonomy",
+      "capability": "Run driverless service inside supported routes and conditions.",
+      "summary": "Autonomy expands from fixed sites and shuttle loops to selected metro robotaxi zones.",
+      "trendSummary": "Autonomy expands from fixed sites and shuttle loops to selected metro robotaxi zones.",
+      "milestones": [
+        {
+          "id": "autonomy-fixed-routes-2027",
+          "label": "Autonomy expands on fixed routes first",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Mapped sites and corridors get more reliable autonomy before messy open environments.",
+          "useCases": [
+            {
+              "title": "Mapped service corridors",
+              "blurb": "Automate a repeatable route with human dispatch and intervention.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "geofenced-shuttles-2028",
+          "label": "Geofenced driverless shuttles normalize",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "Prediction: fixed-route, mapped shuttles become routine in some cities before open-road robotaxis everywhere.",
+          "useCases": [
+            {
+              "title": "Geofenced service shuttle",
+              "blurb": "Link a clinic or station to nearby stops on a mapped route.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "autonomy-fixed-routes-2027",
-      "year": 2027,
-      "kind": "trend",
-      "techIds": [
-        "self-driving",
-        "drones",
-        "robots"
-      ],
-      "headline": "Autonomy expands on fixed routes first",
-      "detail": "Mapped sites and corridors get more reliable autonomy before messy open environments.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
+      "id": "supervised-service-robotics",
+      "techId": "robots",
+      "axis": "quality",
+      "name": "Supervised service robotics",
+      "capability": "Use robotic helpers for bounded factory, care, home, and rebuilding tasks.",
+      "summary": "Factory cobots and repairable kits expand into supervised care and field work before broad home autonomy.",
+      "trendSummary": "Factory cobots and repairable kits expand into supervised care and field work before broad home autonomy.",
+      "milestones": [
+        {
+          "id": "autonomous-rebuild-swarm-2034",
+          "label": "Rebuild robot swarms need humans",
+          "date": "2034",
+          "status": "predicted",
+          "detail": "Prediction: disaster rebuild uses more semi-autonomous machines under command; unsupervised city rebuild swarms stay fiction.",
+          "useCases": [
+            {
+              "title": "Crew-led clearance and rebuilding",
+              "blurb": "Use semi-autonomous machines for repeatable work under a human crew lead.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "geofenced-shuttles-2028",
-      "year": 2028,
-      "kind": "prediction",
-      "techIds": [
-        "self-driving",
-        "transportation",
-        "networks"
-      ],
-      "headline": "Geofenced driverless shuttles normalize",
-      "detail": "Prediction: fixed-route, mapped shuttles become routine in some cities before open-road robotaxis everywhere.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
+      "id": "distributed-sensing",
+      "techId": "iot",
+      "axis": "quality",
+      "name": "Distributed sensing and alerts",
+      "capability": "Detect environmental conditions and route useful alerts with appropriate privacy controls.",
+      "summary": "Local sensing advances from simple alerts toward district data sharing and on-device aggregation.",
+      "trendSummary": "Local sensing advances from simple alerts toward district data sharing and on-device aggregation.",
+      "milestones": [
+        {
+          "id": "iot-flood-sensors-2026",
+          "label": "Flood and leak sensors are deployable",
+          "date": "2026",
+          "status": "reached",
+          "detail": "Cheap sensing is real; governance and maintenance decide whether alerts become action.",
+          "useCases": [
+            {
+              "title": "Flood and leak alerts",
+              "blurb": "Place cheap sensors at recurring flood or leak points and assign responders.",
+              "world": "split"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "space-eo-towns-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": [
-        "space",
-        "ai",
-        "networks"
-      ],
-      "headline": "Near-real-time Earth observation for towns",
-      "detail": "Prediction: denser constellations make local environmental monitoring routine for small cities that can pay and act.",
-      "claimBand": "near",
-      "sourceNote": "curated 2026 foresight snapshot"
-    },
-    {
-      "id": "autonomous-rebuild-swarm-2034",
-      "year": 2034,
-      "kind": "prediction",
-      "techIds": [
-        "robots",
-        "drones",
-        "ai",
-        "print3d"
-      ],
-      "headline": "Rebuild robot swarms need humans",
-      "detail": "Prediction: disaster rebuild uses more semi-autonomous machines under command; unsupervised city rebuild swarms stay fiction.",
-      "claimBand": "frontier",
-      "sourceNote": "curated 2026 foresight snapshot"
+      "id": "earth-observation-and-uplinks",
+      "techId": "space",
+      "axis": "range",
+      "name": "Earth observation and satellite uplinks",
+      "capability": "Observe local environmental conditions and connect sensors beyond fixed networks.",
+      "summary": "Denser constellations widen monitoring and remote sensor access; orbital compute is still speculative.",
+      "trendSummary": "Denser constellations widen monitoring and remote sensor access; orbital compute is still speculative.",
+      "milestones": [
+        {
+          "id": "space-eo-towns-2029",
+          "label": "Near-real-time Earth observation for towns",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: denser constellations make local environmental monitoring routine for small cities that can pay and act.",
+          "useCases": [
+            {
+              "title": "Town flood extent mapping",
+              "blurb": "Use current satellite imagery to prioritize inspections after heavy rain.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

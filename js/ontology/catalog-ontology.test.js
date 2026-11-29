@@ -55,23 +55,25 @@ describe("catalog ontology", () => {
     assert.equal(text, "Cost halves about every 18 months");
   });
 
-  it("does not relabel a predicted bank row when the year is still ahead", () => {
+  it("projects only authored use cases and attributes predicted bank milestones", () => {
     const base = catalogTrack("ai");
-    const merged = mergeExternalMilestones(base, [
-      {
-        id: "edge-later",
-        year: 2029,
-        kind: "prediction",
-        techIds: ["ai"],
-        headline: "Offline agents hold a week of tutoring",
-        claimBand: "near",
-        sourceNote: "test bank",
-      },
-    ]);
-    const row = merged.milestones.find((m) => m.id.includes("edge-later"));
-    assert.equal(row.status, "predicted");
-    assert.equal(row.origin, "bank");
-    assert.equal(authoredStatus(row), "predicted");
+    const explicit = { title: "Human-reviewed draft", blurb: "Draft for review.", world: "bits" };
+    const trend = {
+      id: "ai-drafting", techId: "ai", name: "AI drafting", source: "bank",
+      capability: "Drafts documents",
+      milestones: [
+        { id: "past", label: "Early trial", date: "2025-12", status: "reached" },
+        { id: "future", label: "Routine drafting", date: "2028-09", status: "predicted", useCases: [explicit] },
+      ],
+    };
+    const merged = mergeExternalMilestones(base, [trend], { name: "Speaker" });
+    const [past, future] = merged.milestones.filter((item) => item.capabilityId === trend.id);
+    assert.equal(past.year, 2025);
+    assert.equal(past.attribution, undefined);
+    assert.deepEqual(past.useCases, []);
+    assert.equal(future.year, 2028);
+    assert.equal(future.attribution, "Speaker");
+    assert.deepEqual(future.useCases.map((item) => item.title), [explicit.title]);
   });
 
   it("resolveTechTrack keeps predicted status after a year argument", () => {
@@ -89,7 +91,7 @@ describe("catalog ontology", () => {
       }
     }
     const seq = catalogTrack("gene-sequencing");
-    const merged = mergeExternalMilestones(seq, [], [
+    const merged = mergeExternalMilestones(seq, [
       {
         id: "gene-seq-cost-per-genome",
         techId: "gene-sequencing",
@@ -113,13 +115,12 @@ describe("catalog ontology", () => {
         { id: "c-2026", year: 2026, label: "Catalog 2026", status: "reached", origin: "catalog" },
         { id: "q-2026", year: 2026, label: "Quest 2026", status: "reached", origin: "quest" },
         { id: "c-2029", year: 2029, label: "Catalog forecast", status: "predicted", origin: "catalog" },
-        { id: "b-2031", year: 2031, label: "Bank forecast", status: "predicted", origin: "bank" },
       ],
       2026
     );
     assert.deepEqual(
       playable.map((m) => m.id),
-      ["q-2026", "c-2029", "b-2031"]
+      ["q-2026", "c-2029"]
     );
   });
 
@@ -165,7 +166,7 @@ describe("catalog ontology", () => {
         },
       ],
     };
-    const merged = mergeExternalMilestones(base, [], [qrng, qkd]);
+    const merged = mergeExternalMilestones(base, [qrng, qkd]);
     const activeQrng = selectPlayableMilestones(merged.milestones, 2026, new Set(), {
       activeCapabilityId: "quantum-random-number-generation",
     });
@@ -175,21 +176,12 @@ describe("catalog ontology", () => {
     assert.equal(activeQrng.some((m) => m.capabilityId === "qkd-fiber-distance-km"), false);
   });
 
-  it("merges all matching side-loaded predictions without truncating past 3 rows", () => {
+  it("preserves distinct authored milestones in the same year", () => {
     const base = catalogTrack("ai");
-    const rows = [2025, 2026, 2027, 2028, 2029, 2031].map((yr, i) => ({
-      id: `sa-row-${i + 1}`,
-      year: yr,
-      kind: yr > 2026 ? "prediction" : "milestone",
-      techIds: ["ai", "computing"],
-      headline: `AI milestone ${yr} #${i + 1}`,
-      detail: `Detailed AI milestone for ${yr}.`,
-      claimBand: yr > 2026 ? "near" : "now",
-      sourceNote: `Letter p${i + 1}`,
-    }));
-    const merged = mergeExternalMilestones(base, rows);
-    const bankRows = merged.milestones.filter((m) => m.origin === "bank");
-    assert.equal(bankRows.length, 6);
-    assert.ok(bankRows.some((m) => m.year === 2031 && m.status === "predicted"));
+    const milestones = ["June", "July"].map((label) => ({ label, date: "2027", status: "predicted" }));
+    const merged = mergeExternalMilestones(base, [{ id: "model-trend", techId: "ai", milestones }]);
+    const rows = merged.milestones.filter((m) => m.capabilityId === "model-trend");
+    assert.equal(rows.length, 2);
+    assert.equal(new Set(rows.map((item) => item.id)).size, 2);
   });
 });

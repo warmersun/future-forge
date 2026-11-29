@@ -25,15 +25,13 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * FF_PREDICTIONS_FILE) and the browser sets it from GET /api/predictions.
  */
 
+import { layerCapabilityTrends, validateCapabilityTrend, yearFromDate } from "../capability-trend.js";
 import { hashSeed, mulberry32 } from "./economy.js";
 
-export const PREDICTIONS_SCHEMA = "future-forge.predictions/v1";
+export const PREDICTIONS_SCHEMA = "future-forge.predictions/v2";
 
 export const PREDICTION_YEAR_MIN = 2024;
 export const PREDICTION_YEAR_MAX = 2040;
-
-const KINDS = ["milestone", "prediction", "trend"];
-const CLAIM_BANDS = ["now", "near", "frontier"];
 
 const CAPS = {
   id: 80,
@@ -49,14 +47,12 @@ const CAPS = {
   rows: 500,
 };
 
-const DOC_KEYS = new Set(["schema", "id", "title", "attribution", "predictions"]);
+const DOC_KEYS = new Set(["schema", "id", "title", "attribution", "trends", "predictions"]);
 const ROW_KEYS = new Set([
   "id",
   "year",
-  "kind",
   "headline",
   "detail",
-  "claimBand",
   "techIds",
   "globalIds",
   "sourceNote",
@@ -73,15 +69,13 @@ const ATTRIBUTION_KEYS = new Set(["name", "url", "date", "quote"]);
  */
 
 /**
- * @typedef {object} WorldCapabilityEvent
+ * @typedef {object} Prediction
  * @property {string} id
  * @property {number} year
- * @property {"milestone"|"prediction"|"trend"} kind
  * @property {string[]} [techIds]
  * @property {string[]} [globalIds]
  * @property {string} headline
  * @property {string} detail
- * @property {"now"|"near"|"frontier"} claimBand
  * @property {string} [sourceNote]
  * @property {PredictionAttribution} [attribution] — row value, else the bank default
  */
@@ -92,7 +86,8 @@ const ATTRIBUTION_KEYS = new Set(["name", "url", "date", "quote"]);
  * @property {string} id
  * @property {string} title
  * @property {PredictionAttribution} [attribution]
- * @property {WorldCapabilityEvent[]} predictions
+ * @property {object[]} [trends]
+ * @property {Prediction[]} [predictions]
  */
 
 /** @type {PredictionsBank} */
@@ -207,14 +202,33 @@ export function validatePredictionsBank(doc, techIds = null) {
   if (!title) errors.push("title required");
   const bankAttribution = normalizeAttribution(d.attribution, "attribution", errors, warnings);
 
-  const rawRows = Array.isArray(d.predictions) ? d.predictions : null;
-  if (!rawRows) errors.push("predictions must be an array");
-  else if (!rawRows.length) errors.push("predictions is empty");
-  else if (rawRows.length > CAPS.rows) errors.push(`more than ${CAPS.rows} predictions`);
+  const rawRows = Array.isArray(d.predictions) ? d.predictions : [];
+  const rawTrends = Array.isArray(d.trends) ? d.trends : [];
+  if (d.predictions !== undefined && !Array.isArray(d.predictions)) errors.push("predictions must be an array");
+  if (d.trends !== undefined && !Array.isArray(d.trends)) errors.push("trends must be an array");
+  if (!rawRows.length && !rawTrends.length) errors.push("at least one trend or prediction is required");
+  if (rawRows.length > CAPS.rows) errors.push(`more than ${CAPS.rows} predictions`);
+
+  const trends = [];
+  const trendIds = new Set();
+  rawTrends.forEach((raw, i) => {
+    const result = validateCapabilityTrend(raw, { techIds });
+    const where = `trends[${i}]`;
+    if (!result.ok) {
+      errors.push(`${where}: ${(result.details || [result.error]).join(", ")}`);
+      return;
+    }
+    if (trendIds.has(result.trend.id)) {
+      errors.push(`${where}: duplicate trend id ${result.trend.id}`);
+      return;
+    }
+    trendIds.add(result.trend.id);
+    trends.push(result.trend);
+  });
 
   const known = Array.isArray(techIds) ? new Set(techIds) : null;
   const ids = new Set();
-  /** @type {WorldCapabilityEvent[]} */
+  /** @type {Prediction[]} */
   const predictions = [];
 
   (rawRows || []).slice(0, CAPS.rows).forEach((raw, i) => {
@@ -241,10 +255,6 @@ export function validatePredictionsBank(doc, techIds = null) {
     if (!Number.isInteger(year) || year < PREDICTION_YEAR_MIN || year > PREDICTION_YEAR_MAX) {
       fail(`year must be an integer ${PREDICTION_YEAR_MIN}–${PREDICTION_YEAR_MAX}`);
     }
-    if (!KINDS.includes(/** @type {string} */ (r.kind))) fail(`kind must be one of ${KINDS.join("|")}`);
-    if (!CLAIM_BANDS.includes(/** @type {string} */ (r.claimBand))) {
-      fail(`claimBand must be one of ${CLAIM_BANDS.join("|")}`);
-    }
     const headline = str(r.headline, CAPS.headline);
     if (!headline) fail("headline required");
     const detail = str(r.detail, CAPS.detail);
@@ -262,14 +272,12 @@ export function validatePredictionsBank(doc, techIds = null) {
     const attribution = rowAttribution || bankAttribution;
 
     if (!rowOk) return;
-    /** @type {WorldCapabilityEvent} */
+    /** @type {Prediction} */
     const row = {
       id: rowId,
       year,
-      kind: /** @type {WorldCapabilityEvent["kind"]} */ (r.kind),
       headline,
       detail,
-      claimBand: /** @type {WorldCapabilityEvent["claimBand"]} */ (r.claimBand),
     };
     if (rowTechIds) row.techIds = rowTechIds;
     if (globalIds) row.globalIds = globalIds;
@@ -285,7 +293,8 @@ export function validatePredictionsBank(doc, techIds = null) {
     id,
     title,
     ...(bankAttribution ? { attribution: bankAttribution } : {}),
-    predictions,
+    ...(d.trends !== undefined ? { trends } : {}),
+    ...(d.predictions !== undefined ? { predictions } : {}),
   };
   return {
     ok,
@@ -293,259 +302,190 @@ export function validatePredictionsBank(doc, techIds = null) {
     errors,
     warnings,
     bank: ok ? bank : null,
-    count: predictions.length,
+    count: trends.length + predictions.length,
   };
 }
 
-/**
- * Replace the active bank. Accepts a raw document or an already-validated bank.
- * @param {unknown} doc
- * @returns {{ ok: boolean, errors: string[], count: number }}
- */
+/** Replace the active bank with a validated document. */
 export function setWorldForesightBank(doc) {
-  const v = validatePredictionsBank(doc);
-  if (!v.ok || !v.bank) return { ok: false, errors: v.errors, count: 0 };
-  activeBank = v.bank;
-  return { ok: true, errors: [], count: v.bank.predictions.length };
+  const result = validatePredictionsBank(doc);
+  if (!result.ok) return { ok: false, errors: result.errors, count: 0 };
+  activeBank = result.bank;
+  return { ok: true, errors: [], count: result.count };
 }
 
-/** @returns {PredictionsBank} */
 export function getWorldForesightBank() {
   return activeBank;
 }
 
-/** @returns {WorldCapabilityEvent[]} */
-export function getWorldForesightEvents() {
-  return activeBank.predictions;
+/** A qualified milestone reference for the clock and scenario timing. */
+export function milestoneClockId(trendId, milestoneId) {
+  return `trend:${trendId}:${milestoneId}`;
 }
 
-/**
- * Events that are "active" by calendar year (year ≤ Y).
- * @param {number} year
- * @param {WorldCapabilityEvent[]} [pool]
- */
-export function foresightActiveByYear(year, pool = activeBank.predictions) {
-  const y = Number(year) || 2026;
-  return (pool || []).filter((e) => e && Number(e.year) <= y);
+export function milestoneEvent(trend, milestone, bankAttribution, index) {
+  const year = Math.floor(yearFromDate(milestone.date ?? milestone.year));
+  const name = milestone.attribution || (milestone.status === "predicted" ? bankAttribution?.name : "");
+  return {
+    id: milestoneClockId(trend.id, milestone.id || `#${index}`),
+    kind: "milestone",
+    trendId: trend.id,
+    year,
+    headline: milestone.label,
+    detail: milestone.detail || trend.capability,
+    techIds: [trend.techId],
+    ...(name ? { attribution: { name } } : {}),
+  };
 }
 
-/**
- * Events that become newly salient this year (exact year match).
- * @param {number} year
- * @param {WorldCapabilityEvent[]} [pool]
- */
-export function foresightNewInYear(year, pool = activeBank.predictions) {
-  const y = Number(year) || 2026;
-  return (pool || []).filter((e) => e && Number(e.year) === y);
+function eventsForTrends(trends, bankAttribution) {
+  return trends.flatMap((trend) => (trend.milestones || []).map((milestone, index) => ({
+    ...milestoneEvent(trend, milestone, trend.source === "bank" ? bankAttribution : null, index),
+    authoredStatus: milestone.status,
+    source: trend.source,
+  })));
 }
 
-/**
- * Pick 3–6 highlights for the year bulletin.
- * @param {number} year
- * @param {object} [opts]
- * @param {string[]} [opts.techIds]
- * @param {string|null} [opts.globalId]
- * @param {number} [opts.limit]
- * @param {string|number} [opts.seed]
- * @param {WorldCapabilityEvent[]} [opts.pool]
- * @returns {WorldCapabilityEvent[]}
- */
+function predictionEvents(bank) {
+  return (bank?.predictions || []).map((row) => ({
+    ...row,
+    kind: "prediction",
+    attribution: row.attribution || bank.attribution,
+  }));
+}
+
+function relevanceFor(techIds, globalId) {
+  const techs = new Set(techIds || []);
+  return (row) => ((row.techIds || []).some((id) => techs.has(id)) ? 4 : 0) +
+    (globalId && (row.globalIds || []).includes(globalId) ? 3 : 0);
+}
+
+function highlightPools(year, opts) {
+  const bank = opts.bank === undefined ? activeBank : opts.bank;
+  const trends = layerCapabilityTrends({
+    catalog: opts.trends,
+    bankTrends: bank?.trends,
+    questTrends: opts.questTrends,
+  });
+  const relevance = relevanceFor(opts.techIds, opts.globalId);
+  const events = eventsForTrends(trends, bank?.attribution);
+  const due = events.filter((row) => row.year <= year);
+  const preferBank = (rows) => {
+    const bankTechs = new Set(rows.filter((row) => row.source === "bank").map((row) => row.techIds[0]));
+    return rows.filter((row) => row.source !== "catalog" || !bankTechs.has(row.techIds[0]));
+  };
+  const latestByTrend = new Map();
+  for (const row of due) {
+    if ((latestByTrend.get(row.trendId)?.year ?? -Infinity) < row.year) latestByTrend.set(row.trendId, row);
+  }
+  const trajectories = trends.flatMap((trend) => {
+    const milestone = latestByTrend.get(trend.id);
+    return milestone ? [{
+      id: trend.id,
+      kind: "trend",
+      year: milestone.year,
+      headline: trend.name,
+      detail: trend.trendSummary,
+      techIds: [trend.techId],
+      source: trend.source,
+    }] : [];
+  });
+  let predictions = predictionEvents(bank);
+  const matching = predictions.filter(relevance);
+  if (matching.length) predictions = matching;
+  else if (!predictions.length || opts.techIds?.length || opts.globalId) {
+    const future = events.filter((row) => row.authoredStatus === "predicted" && row.year > year);
+    const relevantFuture = future.filter(relevance);
+    const fallback = relevantFuture.length ? relevantFuture : future;
+    if (fallback.length) predictions = preferBank(fallback).map((row) => ({ ...row, kind: "prediction" }));
+  }
+  return { milestone: preferBank(due), trend: preferBank(trajectories), prediction: predictions };
+}
+
+function highlight(row) {
+  const { id, kind, year, headline, detail, attribution, authoredStatus } = row;
+  return { id, kind, year, headline, detail, ...(attribution ? { attribution } : {}),
+    ...(authoredStatus ? { authoredStatus } : {}) };
+}
+
+/** Deterministic year bulletin with one highlight per available category before filling. */
 export function foresightForYear(year, opts = {}) {
   const y = Number(year) || 2026;
   const limit = Math.max(3, Math.min(6, opts.limit ?? 5));
-  const pool = opts.pool || activeBank.predictions;
-  const techSet = new Set(opts.techIds || []);
-  const globalId = opts.globalId || null;
-  const rng = mulberry32(hashSeed(`${opts.seed ?? "foresight"}:${y}:${globalId || ""}`));
-
-  const score = (e) => {
-    let s = 0;
-    if (Number(e.year) === y) s += 10;
-    else if (Number(e.year) === y - 1) s += 4;
-    if ((e.techIds || []).some((id) => techSet.has(id))) s += 6;
-    if (globalId && (e.globalIds || []).includes(globalId)) s += 5;
-    if (e.kind === "prediction") s += 2;
-    if (e.kind === "milestone") s += 1;
-    s += rng() * 0.5;
-    return s;
-  };
-
-  const active = foresightActiveByYear(y, pool);
-  const fresh = foresightNewInYear(y, pool);
-  const ranked = [
-    ...fresh.sort((a, b) => score(b) - score(a)),
-    ...active
-      .filter((e) => !fresh.some((f) => f.id === e.id))
-      .sort((a, b) => score(b) - score(a)),
-  ];
-
-  const picked = [];
-  const domainsSeen = new Set();
-  for (const e of ranked) {
-    if (picked.length >= limit) break;
-    const tech0 = (e.techIds || [])[0];
-    // light diversity: skip if we already have one from the same first tech
-    if (tech0 && domainsSeen.has(tech0) && picked.length >= 3) continue;
-    picked.push(e);
-    if (tech0) domainsSeen.add(tech0);
-  }
-
-  while (picked.length < Math.min(3, ranked.length)) {
-    const next = ranked.find((e) => !picked.some((p) => p.id === e.id));
-    if (!next) break;
-    picked.push(next);
-  }
-  return picked;
+  const pools = highlightPools(y, opts);
+  const relevance = relevanceFor(opts.techIds, opts.globalId);
+  const random = mulberry32(hashSeed(`${opts.seed ?? "foresight"}:${y}:${opts.globalId || ""}`));
+  const rank = (row) => relevance(row) * 2 + (row.source === "bank" ? 1 : 0)
+    + (row.year === y ? 10 : row.year === y - 1 ? 4 : 0) + random() * 0.5;
+  const ranked = Object.values(pools).map((rows) => rows
+    .map((row) => ({ row, score: rank(row) }))
+    .sort((a, b) => b.score - a.score));
+  const first = ranked.flatMap((rows) => rows.slice(0, 1));
+  const rest = ranked.flatMap((rows) => rows.slice(1)).sort((a, b) => b.score - a.score);
+  return [...first, ...rest].slice(0, limit).map(({ row }) => highlight(row));
 }
 
-/**
- * Slim highlight row for bulletins (sim state + MP snapshots).
- * @param {WorldCapabilityEvent} e
- */
-export function bulletinHighlight(e) {
+/** Slim highlight row for sim state and multiplayer snapshots. */
+export function bulletinHighlight(event) {
   return {
-    id: e.id,
-    kind: e.kind,
-    headline: e.headline,
-    detail: e.detail,
-    claimBand: e.claimBand,
-    ...(e.attribution?.name ? { attribution: e.attribution.name } : {}),
+    id: event.id,
+    kind: event.kind,
+    year: event.year,
+    headline: event.headline,
+    detail: event.detail,
+    ...(event.attribution?.name ? { attribution: event.attribution.name } : {}),
   };
 }
 
-/**
- * Foresight rows touching a tech stack.
- * @param {string[]} techIds
- * @param {number} year
- * @param {object} [opts]
- */
-export function foresightForTechs(techIds, year, opts = {}) {
-  const set = new Set(techIds || []);
-  const y = Number(year) || 2026;
-  const pool = opts.pool || activeBank.predictions;
-  return foresightActiveByYear(y, pool).filter((e) =>
-    (e.techIds || []).some((id) => set.has(id))
-  );
-}
-
-/**
- * @typedef {object} WorldClockRow
- * @property {string} id
- * @property {number} year
- * @property {string} kind
- * @property {string} headline
- * @property {string} detail
- * @property {string} claimBand
- * @property {"due"|"not_yet"} status
- * @property {string} [attribution]
- */
-
-/**
- * Year slice of the bank for AI context: rows already due by `year`
- * (stack/theme first, then due frontier claims, newest first), plus the
- * nearest not-yet rows that are frontier or touch the stack.
- * @param {number} year
- * @param {object} [opts]
- * @param {string[]} [opts.techIds]
- * @param {string|null} [opts.globalId]
- * @param {number} [opts.limit]
- * @param {WorldCapabilityEvent[]} [opts.pool]
- * @returns {WorldClockRow[]}
- */
+/** Ranked due and upcoming rows from the bound bank, or the process bank when unbound. */
 export function worldClockForYear(year, opts = {}) {
   const y = Number(year) || 2026;
   const limit = Math.max(1, Math.min(40, opts.limit ?? 12));
-  const pool = opts.pool || activeBank.predictions;
-  const techSet = new Set(opts.techIds || []);
-  const globalId = opts.globalId || null;
+  const bank = opts.bank === undefined ? activeBank : opts.bank;
+  const trends = (bank?.trends || []).map((trend) => ({ ...trend, source: "bank" }));
+  const events = [...eventsForTrends(trends, bank?.attribution), ...predictionEvents(bank)];
+  const relevance = relevanceFor(opts.techIds, opts.globalId);
+  const due = events.filter((row) => row.year <= y)
+    .sort((a, b) => relevance(b) - relevance(a) || b.year - a.year);
+  const future = events.filter((row) => row.year > y)
+    .sort((a, b) => relevance(b) - relevance(a) || a.year - b.year);
 
-  const relevance = (e) => {
-    let s = 0;
-    if ((e.techIds || []).some((id) => techSet.has(id))) s += 4;
-    if (globalId && (e.globalIds || []).includes(globalId)) s += 3;
-    return s;
-  };
-
-  const due = (pool || [])
-    .filter((e) => e && Number(e.year) <= y)
-    .map((e) => ({
-      e,
-      s: relevance(e) + (e.claimBand === "frontier" ? 2 : 0) + (Number(e.year) >= y - 1 ? 1 : 0),
-    }))
-    .sort((a, b) => b.s - a.s || Number(b.e.year) - Number(a.e.year))
-    .map((x) => x.e);
-
-  const future = (pool || [])
-    .filter((e) => e && Number(e.year) > y && (e.claimBand === "frontier" || relevance(e) > 0))
-    .sort(
-      (a, b) =>
-        Number(a.year) - Number(b.year) ||
-        relevance(b) - relevance(a) ||
-        (b.claimBand === "frontier" ? 1 : 0) - (a.claimBand === "frontier" ? 1 : 0)
-    );
-
-  const notYetReserve = Math.min(future.length, limit, Math.max(2, Math.round(limit / 3)));
-  const dueTake = due.slice(0, limit - notYetReserve);
-  const notYetTake = future.slice(0, limit - dueTake.length);
-
-  /** @param {WorldCapabilityEvent} e @param {"due"|"not_yet"} status */
-  const slim = (e, status) => ({
-    id: e.id,
-    year: e.year,
-    kind: e.kind,
-    headline: e.headline,
-    detail: e.detail,
-    claimBand: e.claimBand,
+  const reserve = Math.min(future.length, due.length ? limit - 1 : limit, Math.max(2, Math.round(limit / 3)));
+  const dueTake = due.slice(0, limit - reserve);
+  const slim = (row, status) => ({
+    id: row.id,
+    year: row.year,
+    headline: row.headline,
+    detail: row.detail,
     status,
-    ...(e.attribution?.name ? { attribution: e.attribution.name } : {}),
+    ...(row.trendId ? { trendId: row.trendId } : {}),
+    ...(row.attribution?.name ? { attribution: row.attribution.name } : {}),
   });
 
   return [
-    ...dueTake.map((e) => slim(e, "due")),
-    ...notYetTake.map((e) => slim(e, "not_yet")),
+    ...dueTake.map((row) => slim(row, "due")),
+    ...future.slice(0, limit - dueTake.length).map((row) => slim(row, "not_yet")),
   ];
 }
 
-/**
- * One milestone, trend, and prediction for the outcome screen.
- * Milestones and trends must be due by `year`; the prediction prefers a row
- * still ahead of `year`. Stack hits beat theme hits beat any row of that kind.
- * @param {string[]} techIds
- * @param {string|null} globalId
- * @param {number} [year]
- * @param {{ pool?: WorldCapabilityEvent[], seed?: string|number }} [opts]
- */
+/** One milestone, trajectory, and prediction for the outcome screen. */
 export function foresightForStack(techIds, globalId, year = 2026, opts = {}) {
   const y = Number(year) || 2026;
-  const pool = opts.pool || activeBank.predictions;
-  const set = new Set(techIds || []);
-  const rng = mulberry32(
-    hashSeed(`${opts.seed ?? "stack"}:${y}:${globalId || ""}:${[...set].sort().join(",")}`)
-  );
-  const pickFrom = (rows) => (rows.length ? rows[Math.floor(rng() * rows.length)] : null);
-  const techHit = (e) => (e.techIds || []).some((id) => set.has(id));
-  const globalHit = (e) => Boolean(globalId && (e.globalIds || []).includes(globalId));
-
-  const pick = (kind) => {
-    let rows = pool.filter((e) => e && e.kind === kind);
-    if (kind === "prediction") {
-      const ahead = rows.filter((e) => Number(e.year) > y);
-      if (ahead.length) rows = ahead;
-    } else {
-      rows = rows.filter((e) => Number(e.year) <= y);
-    }
+  const pools = highlightPools(y, { ...opts, techIds, globalId });
+  const relevance = relevanceFor(techIds, globalId);
+  const random = mulberry32(hashSeed(`${opts.seed ?? "stack"}:${y}:${globalId || ""}:${[...(techIds || [])].sort().join(",")}`));
+  const pick = (rows, preferFuture = false) => {
     if (!rows.length) return null;
-    const tech = rows.filter(techHit);
-    if (tech.length) return pickFrom(tech);
-    const theme = rows.filter(globalHit);
-    if (theme.length) return pickFrom(theme);
-    return pickFrom(rows);
+    const score = (row) => relevance(row) * 4 + (row.source === "bank" ? 2 : 0)
+      + (preferFuture && row.year > y ? 1 : 0);
+    const highest = Math.max(...rows.map(score));
+    const best = rows.filter((row) => score(row) === highest);
+    return highlight(best[Math.floor(random() * best.length)]);
   };
-
   return {
     year: y,
-    milestone: pick("milestone"),
-    trend: pick("trend"),
-    prediction: pick("prediction"),
+    milestone: pick(pools.milestone),
+    trend: pick(pools.trend),
+    prediction: pick(pools.prediction, true),
   };
 }

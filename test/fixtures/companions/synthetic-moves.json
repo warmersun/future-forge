@@ -32,7 +32,8 @@
             "statement": "For this Quest, assume the reported inspection capability is available on this dock's lit bench, inside the grant's scope. Power, physical handling, staffing, and responsibility are not solved for you.",
             "grants": [
               {
-                "predictionId": "dock-inspection-2026",
+                "trendId": "dock-inspection",
+                "milestoneId": "dock-inspection-2026",
                 "scope": "Reliable inspection of visible parcel damage and workable sorting instructions for this dock's ordinary parcel mix, from the Quest's starting year.",
                 "limits": "Power, physical handling, staffing, and responsibility are not granted. The grant is not a capable robot and not a proof that AGI exists."
               }
@@ -105,7 +106,8 @@
             "statement": "For this Quest, assume inspection instructions are cheap enough to run on this dock's ordinary circuit from the row's year. Power, handling, and responsibility stay constrained.",
             "grants": [
               {
-                "predictionId": "dock-inspection-2026",
+                "trendId": "dock-inspection",
+                "milestoneId": "dock-inspection-2026",
                 "scope": "Reliable inspection of visible parcel damage and workable sorting instructions for this dock's ordinary parcel mix, from the Quest's starting year.",
                 "limits": "Power, physical handling, staffing, and responsibility are not granted. The grant is not a capable robot and not a proof that AGI exists."
               }
@@ -177,7 +179,8 @@
             "statement": "For this Quest, assume that enabling mechanism works for ordinary visible parcels. Invent the rest of the shift. Handling and power are not granted.",
             "grants": [
               {
-                "predictionId": "dock-inspection-2026",
+                "trendId": "dock-inspection",
+                "milestoneId": "dock-inspection-2026",
                 "scope": "Reliable inspection of visible parcel damage and workable sorting instructions for this dock's ordinary parcel mix, from the Quest's starting year.",
                 "limits": "Power, physical handling, staffing, and responsibility are not granted. The grant is not a capable robot and not a proof that AGI exists."
               }
@@ -250,7 +253,8 @@
             "statement": "For this Quest, assume that forecast holds inside the grant's scope from its bank year. Playing does not verify the forecast.",
             "grants": [
               {
-                "predictionId": "dock-inspection-2026",
+                "trendId": "dock-inspection",
+                "milestoneId": "dock-inspection-2026",
                 "scope": "Reliable inspection of visible parcel damage and workable sorting instructions for this dock's ordinary parcel mix, from the Quest's starting year.",
                 "limits": "Power, physical handling, staffing, and responsibility are not granted. The grant is not a capable robot and not a proof that AGI exists."
               }

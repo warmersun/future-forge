@@ -49,36 +49,33 @@ import { buildSourceInquiry } from "../companion-context.js";
 import { formatTimingLog } from "../captain-log.js";
 
 const CLOCK_BANK = {
-  schema: "future-forge.predictions/v1",
+  schema: "future-forge.predictions/v2",
   id: "clock-test",
   title: "Clock test",
   predictions: [
     {
       id: "ai-copilots",
       year: 2026,
-      kind: "milestone",
       techIds: ["ai"],
       headline: "AI copilots in clinics",
       detail: "Copilots draft notes.",
-      claimBand: "now",
+
     },
     {
       id: "drone-corridors",
       year: 2026,
-      kind: "milestone",
       techIds: ["drones"],
       headline: "Drone corridors",
       detail: "Blood deliveries.",
-      claimBand: "now",
+
     },
     {
       id: "ai-beyond-humans",
       year: 2031,
-      kind: "prediction",
       techIds: ["ai"],
       headline: "AI beyond all humanity",
       detail: "Prediction: …",
-      claimBand: "frontier",
+
       attribution: { name: "Elon Musk" },
     },
   ],
@@ -195,10 +192,10 @@ describe("FAST_EVAL_MODES", () => {
   it("assess binds timing to worldClock; sparks and search respect it", () => {
     assert.equal(ASSESS_FEASIBILITY_SYSTEM.includes(WORLD_CLOCK_TIMING_LINE), true);
     assert.match(WORLD_CLOCK_TIMING_LINE, /binding/);
-    assert.match(WORLD_CLOCK_TIMING_LINE, /"due" row counts as demonstrated/);
-    assert.match(WORLD_CLOCK_TIMING_LINE, /"not_yet".*yellow.*red/);
+    assert.match(WORLD_CLOCK_TIMING_LINE, /due milestone counts as demonstrated/);
+    assert.match(WORLD_CLOCK_TIMING_LINE, /not_yet milestone.*yellow.*red/);
     assert.match(WORLD_CLOCK_TIMING_LINE, /attribution/);
-    assert.match(WORLD_CLOCK_TIMING_LINE, /beats your own knowledge and search/);
+    assert.match(WORLD_CLOCK_TIMING_LINE, /takes precedence over model knowledge and search/);
     assert.equal(IDEA_SPARKS_SYSTEM.includes(WORLD_CLOCK_CONTEXT_LINE), true);
     assert.equal(POSE_CHALLENGE_SYSTEM.includes("worldClock"), false);
     assert.equal(SCORE_PATHWAY_SYSTEM.includes("worldClock"), false);
@@ -855,7 +852,7 @@ describe("assumed premise fast payloads", () => {
   it("timing and convergence omit the pressure rubric", () => {
     const timing = buildFastPayload("assess-feasibility", context("assess-feasibility"));
     assert.equal(Object.hasOwn(timing.sourceInquiry, "pressureLinks"), false);
-    assert.equal(timing.worldClock.some((row) => row.id === "dock-inspection-2026"), true);
+    assert.equal(timing.worldClock.some((row) => row.id === "trend:dock-inspection:dock-inspection-2026"), true);
     const convergence = buildFastPayload("evaluate-convergence", context("evaluate-convergence"));
     assert.equal(Object.hasOwn(convergence.sourceInquiry, "pressureLinks"), false);
     const system = fastEvalSystem("evaluate-convergence", context("evaluate-convergence"));
@@ -880,7 +877,7 @@ describe("assumed premise fast payloads", () => {
           level: "green",
           reason: "The check stays inside the granted inspection.",
           basis: "scenario",
-          assumedPredictionIds: ["forged-grant", "dock-inspection-2026"],
+          assumedPredictionIds: ["forged-grant", "trend:dock-inspection:dock-inspection-2026"],
         },
       },
       "ai",
@@ -888,7 +885,7 @@ describe("assumed premise fast payloads", () => {
     );
     assert.equal(covered.timing.level, "green");
     assert.equal(covered.timing.basis, "scenario");
-    assert.deepEqual(covered.timing.assumedPredictionIds, ["dock-inspection-2026"]);
+    assert.deepEqual(covered.timing.assumedPredictionIds, ["trend:dock-inspection:dock-inspection-2026"]);
     const forged = sanitizeFast(
       "assess-feasibility",
       {
@@ -916,7 +913,7 @@ describe("assumed premise fast payloads", () => {
           level: "green",
           reason: "Too soon.",
           basis: "scenario",
-          assumedPredictionIds: ["dock-inspection-2026"],
+          assumedPredictionIds: ["trend:dock-inspection:dock-inspection-2026"],
         },
       },
       "ai",
@@ -930,11 +927,9 @@ describe("assumed premise fast payloads", () => {
     const fillers = Array.from({ length: 12 }, (_, i) => ({
       id: `filler-${i}`,
       year: 2026,
-      kind: "milestone",
       techIds: ["solar"],
       headline: `Filler ${i}`,
       detail: "Unrelated filler row for ranking.",
-      claimBand: "now",
     }));
     const crowded = validatePredictionsBank({
       ...bank,
@@ -950,7 +945,7 @@ describe("assumed premise fast payloads", () => {
       { year, predictionsBank: crowded, sourceInquiry },
       { techIds: ["solar"], limit: 4 }
     );
-    assert.equal(clock.some((row) => row.id === "dock-inspection-2026"), true);
+    assert.equal(clock.some((row) => row.id === "trend:dock-inspection:dock-inspection-2026"), true);
     assert.equal(clock.filter((row) => row.id.startsWith("filler-")).length <= 4, true);
   });
 });

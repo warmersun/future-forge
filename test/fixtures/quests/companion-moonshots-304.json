@@ -73,7 +73,8 @@
         "statement": "For this Quest, assume an AI can reliably inspect visible parcel damage and produce workable sorting instructions across this dock's ordinary parcel mix. That capability is available in the scenario from its starting year. Power, physical handling, staffing, and responsibility are not solved for you.",
         "grants": [
           {
-            "predictionId": "dock-inspection-2026",
+            "trendId": "dock-inspection",
+            "milestoneId": "dock-inspection-2026",
             "scope": "Reliable inspection of visible parcel damage and workable sorting instructions for this dock's ordinary parcel mix, from the Quest's starting year.",
             "limits": "Power, physical handling, staffing, and responsibility are not granted. The grant is not a capable robot and not a proof that AGI exists."
           }

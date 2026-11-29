@@ -343,6 +343,8 @@ export function voiceContextFingerprint(context) {
       .map((grant) =>
         [
           grant?.predictionId || "",
+          grant?.trendId || "",
+          grant?.milestoneId || "",
           grant?.status || "",
           grant?.scope || "",
           grant?.limits || "",
@@ -351,7 +353,7 @@ export function voiceContextFingerprint(context) {
       )
       .join("|"),
     String(c.predictionsBankId || "").trim(),
-    c.predictionsBank ? JSON.stringify(c.predictionsBank.predictions || []) : "",
+    c.predictionsBank ? JSON.stringify(c.predictionsBank) : "",
   ].join("\u0001");
 }
 

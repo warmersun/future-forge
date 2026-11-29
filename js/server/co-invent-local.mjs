@@ -43,7 +43,7 @@ import { localWorkbenchLensDrafts } from "../board/workbench-methods.js";
 import { localScrutinyProposals } from "../scrutiny-shared.js";
 import { heuristicConverges, clampPathwayScore } from "../hex/evaluate.js";
 import { scopeCrisisScore } from "../hex/crisis-delta.js";
-import { provisionalScenarioTiming, sanitizeSourceInquiry } from "../companion-context.js";
+import { predictionsBankForContext, provisionalScenarioTiming, sanitizeSourceInquiry } from "../companion-context.js";
 
 /** Appended to invent/challenge modeHints when capability truth matters. */
 const GROUNDING_HINT =
@@ -545,7 +545,7 @@ function sanitizeScenarioList(rawList, context, techIds) {
 function localAssessFeasibility(context, selected, map, base) {
   const inquiry = sanitizeSourceInquiry(context?.sourceInquiry, {
     mode: "assess-feasibility",
-    bank: context?.predictionsBank || null,
+    bank: predictionsBankForContext(context),
     year: context?.year,
   });
   const provisional = provisionalScenarioTiming(inquiry?.premise);

@@ -63,6 +63,30 @@ const alwaysOk = () => 0.01;
 const alwaysFail = () => 0.99;
 
 describe("mp-session lobby & start", () => {
+  it("deals scenario milestones to each multiplayer invent on start", () => {
+    const bank = {
+      id: "shared", trends: [{
+        id: "packing", techId: "robots", name: "Packing",
+        milestones: [{ id: "cartons", label: "Mixed-carton packing", date: "2026", status: "predicted",
+          useCases: [{ title: "Parcel sorting", blurb: "Sort approved cartons.", world: "atoms" }] }],
+      }],
+    };
+    const bound = {
+      ...mission,
+      runWorld: { bank },
+      companion: { exploration: { premise: { mode: "assumed", bankId: bank.id, grants: [
+        { trendId: "packing", milestoneId: "cartons", scope: "Approved cartons", limits: "Supervised packing" },
+      ] } } },
+    };
+    const lobby = setMpQuest(createMpLobby(["Alex", "Bea"]), bound, "climate");
+    const result = startMpQuest(lobby);
+    assert.equal(result.ok, true);
+    for (const { hexBoard } of Object.values(result.session.invents)) {
+      assert.deepEqual(hexBoard.techTracks.robots.activeMilestoneIds, ["ms-robots-trend-packing-cartons"]);
+      assert.equal(Object.values(hexBoard.useCases)[0].title, "Parcel sorting");
+    }
+  });
+
   it("strips aiTutorContext when attaching a learning lesson", () => {
     const raw = {
       ...mission,
@@ -1639,6 +1663,22 @@ describe("mp-session pay_ap", () => {
 });
 
 describe("mp-session wrap hex pressureBase", () => {
+  it("uses both types of content from the room's run bank for the shared bulletin", () => {
+    let session = started();
+    session.questMeta.mission.runWorld = { bank: {
+      id: "room", trends: [{ id: "packing", techId: "robots", name: "Packing",
+        trendSummary: "More cartons per shift.", milestones: [{ id: "cartons", date: "2027",
+          label: "Mixed-carton packing", status: "predicted" }] }],
+      predictions: [{ id: "dispatch", year: 2028, headline: "Dispatch grows", detail: "More dispatch jobs." }],
+    } };
+    session = applyMpAction(session, { type: "end_turn" }).session;
+    const result = applyMpAction(session, { type: "end_turn" });
+    assert.equal(result.ok, true);
+    const rows = result.session.place.lastYearBulletin.highlights;
+    assert.ok(rows.some((row) => row.kind === "milestone" && row.year === 2027));
+    assert.ok(rows.some((row) => row.kind === "prediction" && row.id === "dispatch"));
+  });
+
   it("table wrap rises each seat hex pressureBase with shared meters", () => {
     let s = started();
     const floods0 = s.invents["seat-0"].hexBoard.pressureBase.Floods;

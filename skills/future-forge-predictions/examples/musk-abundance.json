@@ -1,123 +1,188 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "musk-abundance",
   "title": "Elon Musk: AI, robots, and abundance",
   "attribution": {
     "name": "Elon Musk"
   },
+  "trends": [
+    {
+      "id": "musk-general-digital-work",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "General-purpose AI for digital work",
+      "capability": "Perform broad knowledge work and software engineering at predicted superhuman levels.",
+      "summary": "Musk forecasts superhuman individual and digital work first, then performance beyond combined human intelligence.",
+      "trendSummary": "Musk forecasts superhuman individual and digital work first, then performance beyond combined human intelligence.",
+      "milestones": [
+        {
+          "id": "musk-ai-beyond-any-human-2027",
+          "label": "AI smarter than any single human",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: AI surpasses the intelligence of any individual human by 2026–2027. Paraphrased from a compiled list of public statements; the source gives 2026–2027, placed at the later year.",
+          "useCases": [
+            {
+              "title": "Cross-domain research review",
+              "blurb": "Use a general assistant to synthesize evidence across several specialist domains.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "musk-superhuman-digital-work-2027",
+          "label": "Superhuman AI for any digital work",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: by the end of 2027, AI can do anything digital that does not require shaping atoms, at a superhuman level. Paraphrased from a compiled list of public statements.",
+          "useCases": [
+            {
+              "title": "Digital workflow pilot",
+              "blurb": "Trial end-to-end handling of digital paperwork and analysis in an audited workspace.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "musk-software-engineering-2027",
+          "label": "Humans can't compete at software engineering",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "Prediction: AI reaches a point in software engineering where humans simply can't compete. Undated in the source list; placed with the end-of-2027 digital-work claim.",
+          "useCases": [
+            {
+              "title": "Software maintenance service",
+              "blurb": "Let an AI propose tested upgrades and maintenance changes for review.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "musk-ai-beyond-all-humanity-2031",
+          "label": "AI smarter than all humanity combined",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "Prediction: AI surpasses the combined intelligence of all humanity around 2030–2031. Source gives 2030–2031, placed at the later year.",
+          "useCases": [
+            {
+              "title": "Cross-discipline planning studio",
+              "blurb": "Compare complex research and planning options across disciplines.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "musk-humanoid-dexterity-scale",
+      "techId": "robots",
+      "axis": "quality",
+      "name": "General-purpose humanoid dexterity and scale",
+      "capability": "Perform fine clinical manipulation and deploy humanoid robots across large industrial fleets.",
+      "summary": "Musk forecasts surgical dexterity first and billion-unit production and deployment within a decade.",
+      "trendSummary": "Musk forecasts surgical dexterity first and billion-unit production and deployment within a decade.",
+      "milestones": [
+        {
+          "id": "musk-optimus-surgeon-2029",
+          "label": "Optimus out-operates the best surgeons",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "Prediction: the Optimus humanoid robot becomes a better surgeon than the world's best human surgeons, roughly within three years. Source says roughly three years; placed at 2029.",
+          "useCases": [
+            {
+              "title": "Supervised specialty surgery bay",
+              "blurb": "Plan a hospital service around predicted robotic dexterity and clinical supervision.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "musk-billion-humanoids-2036",
+          "label": "A billion humanoid robots at work",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "Prediction: at least one billion humanoid robots exist within ten years, each producing roughly five times the output of a human, together more productive than all humans combined. Source says within ten years; placed at 2036.",
+          "useCases": [
+            {
+              "title": "Regional robotic manufacturing",
+              "blurb": "Model a factory network with enough humanoids to staff multiple production lines.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "predictions": [
-    {
-      "id": "musk-ai-beyond-any-human-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": ["ai", "computing"],
-      "headline": "AI smarter than any single human",
-      "detail": "Prediction: AI surpasses the intelligence of any individual human by 2026–2027.",
-      "claimBand": "frontier",
-      "sourceNote": "Paraphrased from a compiled list of public statements; the source gives 2026–2027, placed at the later year."
-    },
-    {
-      "id": "musk-superhuman-digital-work-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": ["ai", "computing", "networks"],
-      "headline": "Superhuman AI for any digital work",
-      "detail": "Prediction: by the end of 2027, AI can do anything digital that does not require shaping atoms, at a superhuman level.",
-      "claimBand": "frontier",
-      "sourceNote": "Paraphrased from a compiled list of public statements."
-    },
-    {
-      "id": "musk-software-engineering-2027",
-      "year": 2027,
-      "kind": "prediction",
-      "techIds": ["ai", "computing"],
-      "headline": "Humans can't compete at software engineering",
-      "detail": "Prediction: AI reaches a point in software engineering where humans simply can't compete.",
-      "claimBand": "frontier",
-      "sourceNote": "Undated in the source list; placed with the end-of-2027 digital-work claim."
-    },
-    {
-      "id": "musk-optimus-surgeon-2029",
-      "year": 2029,
-      "kind": "prediction",
-      "techIds": ["robots", "ai"],
-      "headline": "Optimus out-operates the best surgeons",
-      "detail": "Prediction: the Optimus humanoid robot becomes a better surgeon than the world's best human surgeons, roughly within three years.",
-      "claimBand": "frontier",
-      "sourceNote": "Source says roughly three years; placed at 2029."
-    },
-    {
-      "id": "musk-ai-beyond-all-humanity-2031",
-      "year": 2031,
-      "kind": "prediction",
-      "techIds": ["ai", "computing"],
-      "headline": "AI smarter than all humanity combined",
-      "detail": "Prediction: AI surpasses the combined intelligence of all humanity around 2030–2031.",
-      "claimBand": "frontier",
-      "sourceNote": "Source gives 2030–2031, placed at the later year."
-    },
-    {
-      "id": "musk-billion-humanoids-2036",
-      "year": 2036,
-      "kind": "prediction",
-      "techIds": ["robots", "ai", "energy"],
-      "headline": "A billion humanoid robots at work",
-      "detail": "Prediction: at least one billion humanoid robots exist within ten years, each producing roughly five times the output of a human, together more productive than all humans combined.",
-      "claimBand": "frontier",
-      "sourceNote": "Source says within ten years; placed at 2036."
-    },
     {
       "id": "musk-economy-doubles-2036",
       "year": 2036,
-      "kind": "prediction",
-      "techIds": ["ai", "robots"],
-      "globalIds": ["poverty"],
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "globalIds": [
+        "poverty"
+      ],
       "headline": "AI and robots double the world economy",
       "detail": "Prediction: AI and robots more than double the global economy in less than ten years.",
-      "claimBand": "frontier",
       "sourceNote": "Source says less than ten years; placed at 2036."
     },
     {
       "id": "musk-universal-high-income-2036",
       "year": 2036,
-      "kind": "prediction",
-      "techIds": ["ai", "robots"],
-      "globalIds": ["automation", "poverty"],
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "globalIds": [
+        "automation",
+        "poverty"
+      ],
       "headline": "Universal high income, work optional",
       "detail": "Prediction: AI and robots lead to universal high income, and work becomes optional.",
-      "claimBand": "frontier",
       "sourceNote": "Framed in the source as the coming decade; placed with the ten-year robot and economy claims."
     },
     {
       "id": "musk-work-by-choice-2036",
       "year": 2036,
-      "kind": "prediction",
-      "techIds": ["ai", "robots"],
-      "globalIds": ["automation"],
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "globalIds": [
+        "automation"
+      ],
       "headline": "Work becomes a choice, not survival",
       "detail": "Prediction: work shifts from something people need to do to survive economically into something they choose to do.",
-      "claimBand": "frontier",
       "sourceNote": "Undated in the source list; placed with the universal-high-income claim."
     },
     {
       "id": "musk-retirement-saving-irrelevant-2036",
       "year": 2036,
-      "kind": "prediction",
-      "techIds": ["ai", "robots"],
-      "globalIds": ["ageing", "poverty"],
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "globalIds": [
+        "ageing",
+        "poverty"
+      ],
       "headline": "Saving for retirement stops mattering",
       "detail": "Prediction: if AI-driven abundance develops as predicted, saving for retirement eventually becomes irrelevant.",
-      "claimBand": "frontier",
       "sourceNote": "Conditional and undated in the source list; placed with the universal-high-income claim."
     },
     {
       "id": "musk-age-of-abundance-2040",
       "year": 2040,
-      "kind": "trend",
-      "techIds": ["ai", "robots", "solar", "energy"],
+      "techIds": [
+        "ai",
+        "robots",
+        "solar",
+        "energy"
+      ],
       "headline": "An age of extraordinary abundance",
       "detail": "Prediction: the long-term outcome is an age of extraordinary abundance driven by AI, robotics, and abundant energy.",
-      "claimBand": "frontier",
       "sourceNote": "Long-term and undated in the source list; placed at the last year the game's calendar covers."
     }
   ]

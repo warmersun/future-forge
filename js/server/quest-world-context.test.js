@@ -24,17 +24,16 @@ import { buildSessionUpdate } from "./voice-prompt.mjs";
 import { createVoiceSessionStore } from "./voice-session.mjs";
 
 const bank = {
-  schema: "future-forge.predictions/v1",
+  schema: "future-forge.predictions/v2",
   id: "kiln-ferry-bank",
   title: "TEST DATA",
   predictions: [
     {
       id: "kiln-ferry-due-2026",
       year: 2026,
-      kind: "prediction",
       headline: "TEST: morning robots",
       detail: "Invented test claim.",
-      claimBand: "frontier",
+
       attribution: { name: "Test fixture speaker" },
     },
   ],

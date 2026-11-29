@@ -50,8 +50,8 @@ test("Continue rejects missing/foreign rows and mismatched refs; preserves legac
 });
 
 test("large Unicode official worlds hydrate once and persist only references", async () => {
-  const validated = validatePredictionsBank({ schema: "future-forge.predictions/v1", id: "unicode-bank", title: "Synthetic test calendar",
-    predictions: Array.from({ length: 120 }, (_, index) => ({ id: `row-${index}`, year: 2026, kind: "prediction", claimBand: "now", headline: "Synthetic", detail: "界".repeat(650) })) });
+  const validated = validatePredictionsBank({ schema: "future-forge.predictions/v2", id: "unicode-bank", title: "Synthetic test calendar",
+    predictions: Array.from({ length: 120 }, (_, index) => ({ id: `row-${index}`, year: 2026, headline: "Synthetic", detail: "界".repeat(650) })) });
   assert.equal(validated.ok, true);
   const bank = validated.bank;
   const bankBytes = Buffer.byteLength(JSON.stringify(bank), "utf8");

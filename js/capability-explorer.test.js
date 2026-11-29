@@ -41,8 +41,8 @@ function find(root, text) { if (root.tagName === 'BUTTON' && root.textContent ==
 function click(host, el) { host.events.click({ target: el }); }
 const trend = JSON.parse(readFileSync(new URL('../test/fixtures/trends/gene-seq-cost-per-genome.json', import.meta.url)));
 const summary = '<img src=x onerror=alert(1)> ' + 'Long descriptive text '.repeat(35);
-const row = (id,year) => ({ id, year, kind:'prediction', headline:id, detail:`Detail ${id}`, claimBand:'near', techIds:['gene-sequencing'] });
-const bank = { schema:'future-forge.predictions/v1', id:'test', title:'Test', attribution:{name:'Bank author',url:'https://example.com'}, predictions:[row('a',2027),row('b',2027),row('c',2030),row('d',2040)] };
+const row = (id,year) => ({ id, year, headline:id, detail:`Detail ${id}`, techIds:['gene-sequencing'] });
+const bank = { schema:'future-forge.predictions/v2', id:'test', title:'Test', attribution:{name:'Bank author',url:'https://example.com'}, predictions:[row('a',2027),row('b',2027),row('c',2030),row('d',2040)] };
 const snapshot = { viewIdentity:'run-seat', mission:{}, focusedTechId:'gene-sequencing', catalogTrends:[{...trend,summary}], ambientBank:bank, year:2028 };
 
 test('renders text, manages one chart, local controls and idempotent updates', () => {
@@ -61,6 +61,8 @@ test('discloses predictions, grouped markers, attribution and outside range', ()
   explorer.update(snapshot); layout({scales:{x:{getPixelForValue:y=>y*2}},chartArea:{left:4010,right:4072}});
   const marker=find(host,'2027–2030 (3)'); assert.ok(marker); assert.equal(marker.style.left,'4054px');
   click(host,marker); assert.ok(host.textContent.includes('Detail a')); assert.ok(host.textContent.includes('Bank author'));
+  assert.match(host.textContent, /At or before this quest's year/);
+  assert.doesNotMatch(host.textContent, /Claim band/);
   click(host,find(host,'Show all related evidence (4)')); assert.ok(host.textContent.includes("Outside this chart's range"));
   assert.ok(host.textContent.includes('Related by technology; not measurements of this curve.'));
   explorer.destroy();

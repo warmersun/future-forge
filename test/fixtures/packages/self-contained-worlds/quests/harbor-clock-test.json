@@ -19,7 +19,8 @@
         "statement": "TEST DATA: the unattended tide clock is assumed due. Not a real milestone.",
         "grants": [
           {
-            "predictionId": "harbor-tide-due-2027",
+            "trendId": "harbor-tide-sensors",
+            "milestoneId": "harbor-tide-due-2027",
             "scope": "Only the fictional unattended tide reading.",
             "limits": "Does not make the 2034 lane forecast due, and does not verify the claim."
           }

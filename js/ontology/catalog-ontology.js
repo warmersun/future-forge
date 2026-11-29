@@ -818,133 +818,36 @@ export function allCatalogTechIds() {
   return TECHS.map((t) => t.id);
 }
 
-/**
- * Build milestone-specific general use cases from a prediction-bank or trend row
- * so external milestones unlock their own relevant cards rather than identical copies.
- */
-function deriveExternalUseCases({ techId, world, idSlug, headline, detail, fallback }) {
-  const cleanHead = String(headline || "").replace(/\.$/, "").trim();
-  const cleanDetail = String(detail || "").replace(/\s+/g, " ").trim();
-  const sentences = cleanDetail
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 12 && !/^this chart\b/i.test(s));
-
-  const primaryTitle = cleanHead.length > 64 ? `${cleanHead.slice(0, 61).trim()}…` : cleanHead || "Unlocked capability";
-  const primaryBlurb =
-    sentences[0] || fallback?.[0]?.blurb || cleanHead || "Apply this capability threshold in a concrete workflow.";
-  const out = [
-    {
-      id: `uc-${techId}-${idSlug}-1`,
-      title: primaryTitle,
-      blurb: primaryBlurb.slice(0, 280),
-      world,
-      origin: "bank",
-    },
-  ];
-  if (fallback?.[0] && fallback[0].title !== primaryTitle) {
-    out.push({
-      ...fallback[0],
-      id: `uc-${techId}-${idSlug}-2`,
-      origin: "catalog",
-    });
-  } else if (sentences[1]) {
-    const words = sentences[1].replace(/\.$/, "").split(/\s+/).slice(0, 6).join(" ");
-    out.push({
-      id: `uc-${techId}-${idSlug}-2`,
-      title: words.slice(0, 64) || "Paired workflow",
-      blurb: sentences[1].slice(0, 280),
-      world,
-      origin: "bank",
-    });
-  }
-  return out;
-}
-
-/**
- * Bank and trend rows become extra milestones. Status is copied, never upgraded.
- * @param {object} track
- * @param {object[]} [predictions]
- * @param {object[]} [trends]
- */
-export function mergeExternalMilestones(track, predictions = [], trends = []) {
+/** Project capability trends and their authored use cases onto an emTech track. */
+export function mergeExternalMilestones(track, trends = [], bankAttribution = null, { supplemental = false } = {}) {
   if (!track) return track;
   const milestones = track.milestones.map((m) => ({
     ...m,
     useCases: m.useCases.map((u) => ({ ...u })),
   }));
-  const seen = new Set(milestones.map((m) => `${m.year}|${m.label.toLowerCase()}`));
-  const fallbackUses = (status) =>
-    (milestones.find((m) => m.status === status && !m.isHistoryAnchor) || milestones[0])?.useCases || [];
-
-  for (const row of predictions || []) {
-    if (!row || !Array.isArray(row.techIds) || !row.techIds.includes(track.techId)) continue;
-    const year = Number(row.year);
-    if (!Number.isFinite(year)) continue;
-    const label = String(row.headline || "").trim();
-    if (!label) continue;
-    const key = `${year}|${label.toLowerCase()}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const status =
-      year > 2026 || row.kind === "prediction" || row.claimBand === "near" || row.claimBand === "frontier"
-        ? "predicted"
-        : "reached";
-    const attributionName =
-      typeof row.attribution === "string" ? row.attribution : row.attribution?.name;
-    const slug = `bank-${row.id || year}`;
-    milestones.push({
-      id: `ms-${track.techId}-${slug}`,
-      year,
-      label,
-      detail: String(row.detail || "").slice(0, 280),
-      status,
-      attribution: String(row.speaker || attributionName || "").trim().slice(0, 160),
-      sourceNote: String(row.sourceNote || "").trim().slice(0, 200),
-      origin: "bank",
-      useCases: deriveExternalUseCases({
-        techId: track.techId,
-        world: track.world,
-        idSlug: slug,
-        headline: label,
-        detail: row.detail,
-        status,
-        fallback: fallbackUses(status),
-      }),
-    });
-  }
 
   for (const trend of trends || []) {
     if (!trend || trend.techId !== track.techId) continue;
     const topUses = Array.isArray(trend.useCases) ? trend.useCases : [];
-    for (const m of trend.milestones || []) {
-      const year = Math.round(Number(m.year ?? String(m.date || "").slice(0, 4)));
+    for (const [index, m] of (trend.milestones || []).entries()) {
+      const year = Math.floor(Number(m.year ?? String(m.date || "").slice(0, 4)));
       const label = String(m.label || "").trim();
       if (!Number.isFinite(year) || !label) continue;
-      const key = `${year}|${trend.id || ""}|${label.toLowerCase()}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
       const status = m.status === "reached" ? "reached" : "predicted";
-      const slug = `trend-${trend.id}-${m.id || year}`;
-      const authoredUses =
-        Array.isArray(m.useCases) && m.useCases.length ? m.useCases : topUses;
-      const hasAuthoredUseCases = authoredUses.length > 0;
-      const useCases = hasAuthoredUseCases
-        ? authoredUses.map((u, i) => ({
-            id: u.id || `uc-${track.techId}-${slug}-${i + 1}`,
-            title: String(u.title || "Unlocked use case").slice(0, 80),
-            blurb: String(u.blurb || u.title || "").slice(0, 280),
-            world: u.world || track.world,
-            origin: "trend",
-          }))
-        : deriveExternalUseCases({
-            techId: track.techId,
-            world: track.world,
-            idSlug: slug,
-            headline: label,
-            detail: m.detail || m.note || trend.capability || "",
-            fallback: fallbackUses(status),
-          });
+      const sameYear = !m.id && trend.milestones.filter((item) =>
+        Math.floor(Number(item.year ?? String(item.date || "").slice(0, 4))) === year).length > 1;
+      const key = m.id || (sameYear ? `${year}-${index + 1}` : year);
+      const slug = `${supplemental ? "grant" : "trend"}-${trend.id}-${key}`;
+      const authoredUses = m.useCases?.length ? m.useCases : topUses;
+      const useCases = authoredUses.map((u, i) => ({
+        id: (!supplemental && u.id) || `uc-${track.techId}-${slug}-${i + 1}`,
+        title: u.title,
+        blurb: u.blurb,
+        world: u.world || track.world,
+        origin: "trend",
+      }));
+      const attribution = m.attribution ||
+        (status === "predicted" && trend.source === "bank" ? bankAttribution?.name : "");
       const detailText =
         m.detail ||
         (trend.capability
@@ -955,12 +858,12 @@ export function mergeExternalMilestones(track, predictions = [], trends = []) {
         year,
         label,
         detail: detailText ? String(detailText).slice(0, 280) : undefined,
-        attribution: m.attribution ? String(m.attribution).slice(0, 160) : undefined,
+        attribution: attribution || undefined,
         status,
-        value: m.value,
-        capabilityId: trend.id,
+        ...(!supplemental ? { value: m.value, capabilityId: trend.id } : {}),
+        authoredId: m.id,
         capabilityName: trend.name,
-        hasAuthoredUseCases,
+        hasAuthoredUseCases: useCases.length > 0,
         origin: "trend",
         useCases,
       });

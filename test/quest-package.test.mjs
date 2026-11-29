@@ -438,6 +438,28 @@ describe("self-contained quest worlds", { skip: python.status !== 0 }, () => {
     assert.match(packed.stderr, /unresolved grant|missing prediction|not-in-this-bank/i);
   });
 
+  it("rejects a missing capability milestone and an ambiguous grant during packaging", () => {
+    const src = tmp();
+    const work = tmp();
+    selfContainedWorldTree(src);
+    const file = path.join(src, "quests/harbor-clock-test.json");
+    const tile = JSON.parse(fs.readFileSync(file, "utf8"));
+    const grant = tile.companion.exploration.premise.grants[0];
+    grant.milestoneId = "missing";
+    writeJson(file, tile);
+    const output = path.join(work, "invalid-target.ffquest");
+    const missing = run(["pack", src, "-o", output, "--no-validate"]);
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /unresolved grant/);
+
+    grant.milestoneId = "harbor-tide-due-2027";
+    grant.predictionId = "another-target";
+    writeJson(file, tile);
+    const ambiguous = run(["pack", src, "-o", output, "--no-validate"]);
+    assert.notEqual(ambiguous.status, 0);
+    assert.match(ambiguous.stderr, /invalid scenario grants|bad_grant_target/);
+  });
+
   it("rejects an assumed premise whose bankId disagrees with predictionBankId", () => {
     const src = tmp();
     const work = tmp();

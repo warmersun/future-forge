@@ -19,13 +19,15 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { applyAction, simSliceFromState } from "./actions.js";
 import { bankForRun, createRunWorld, resetRunWorld, prepareRunWorld } from "./run-world.js";
 
 describe("run world", () => {
   it("starts a resolved package without a matching global bank and refuses missing dependencies", () => {
     const bank = {
-      schema: "future-forge.predictions/v1", id: "bank-a", title: "Synthetic calendar",
-      predictions: [{ id: "test-row", year: 2026, kind: "prediction", claimBand: "now", headline: "Synthetic", detail: "Not a real prediction." }],
+      schema: "future-forge.predictions/v2", id: "bank-a", title: "Synthetic calendar",
+      predictions: [{ id: "test-row", year: 2026, headline: "Synthetic", detail: "Not a real prediction." }],
     };
     const packageRef = { packageId: "package-a", questId: "quest-a", revision: `sha256:${"ab".repeat(32)}` };
     const mission = {
@@ -40,6 +42,27 @@ describe("run world", () => {
     const missing = prepareRunWorld({ ...mission, runWorld: { ...mission.runWorld, bank: null } }, { loadedBank: bank });
     assert.equal(missing.ok, false);
     assert.equal(missing.error, "package_dependency_missing");
+  });
+
+  it("prepares a trends-only package with a milestone grant and rejects a missing target", () => {
+    const read = (file) => JSON.parse(readFileSync(new URL(
+      `../../test/fixtures/packages/self-contained-worlds/${file}`, import.meta.url)));
+    const bank = read("predictions/harbor-clock-bank.json");
+    const tile = read("quests/harbor-clock-test.json");
+    const packageRef = { packageId: "worlds", questId: tile.id, revision: `sha256:${"cd".repeat(32)}` };
+    const mission = { ...tile, packageRef, runWorld: createRunWorld({ bank, packageRef }) };
+    const started = prepareRunWorld(mission, { year: 2026 });
+    assert.equal(started.ok, true);
+    assert.equal(started.world.bank.predictions, undefined);
+    assert.equal(started.premise.grants[0].status, "not_yet");
+    assert.equal(prepareRunWorld(mission, { year: 2027 }).premise.grants[0].status, "due");
+    const sim = simSliceFromState({ year: 2026, runWorld: started.world, mission, pressure: {} });
+    const tick = applyAction(sim, { type: "end_turn" });
+    assert.ok(tick.sim.lastYearBulletin.highlights.some((item) =>
+      item.id === "trend:harbor-tide-sensors:harbor-tide-due-2027"));
+
+    mission.companion.exploration.premise.grants[0].milestoneId = "missing";
+    assert.equal(prepareRunWorld(mission).error, "package_dependency_missing");
   });
 
   it("does not silently restore an assumed legacy run without its saved bank", () => {

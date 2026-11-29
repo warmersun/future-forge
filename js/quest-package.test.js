@@ -60,10 +60,10 @@ describe("quest package banks", () => {
       kiln.predictions.map((row) => row.id),
       ["kiln-ferry-due-2026", "kiln-ferry-ahead-2032"]
     );
-    assert.equal(harbor.predictions.some((row) => row.id.startsWith("kiln-")), false);
+    assert.equal(harbor.predictions, undefined);
+    assert.equal(harbor.trends[0].milestones[0].id, "harbor-tide-due-2027");
     assert.equal(kiln.predictions[0].attribution.name, "Test fixture speaker");
     assert.equal(kiln.predictions[0].year, 2026);
-    assert.equal(kiln.predictions[0].claimBand, "frontier");
     const split = rowsByYear(kiln, 2026);
     assert.deepEqual(split.at.map((row) => row.id), ["kiln-ferry-due-2026"]);
     assert.deepEqual(split.after.map((row) => row.id), ["kiln-ferry-ahead-2032"]);

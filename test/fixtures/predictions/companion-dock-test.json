@@ -1,27 +1,66 @@
 {
-  "schema": "future-forge.predictions/v1",
+  "schema": "future-forge.predictions/v2",
   "id": "companion-dock-test",
   "title": "Synthetic dock test bank",
   "predictions": [
     {
-      "id": "dock-inspection-2026",
-      "year": 2026,
-      "kind": "prediction",
-      "techIds": ["ai"],
-      "headline": "Fictional dock inspection and sorting instructions",
-      "detail": "Synthetic test assumption: an AI can reliably inspect visible parcel damage and produce workable sorting instructions for an ordinary parcel mix. This row is not a real forecast and is not attributed to a podcast guest.",
-      "claimBand": "now",
-      "sourceNote": "synthetic test fixture, not a published forecast"
+      "id": "dock-staffing",
+      "year": 2033,
+      "techIds": [
+        "robots"
+      ],
+      "headline": "TEST: Staff shifts move to parcel dispatch",
+      "detail": "Synthetic test forecast: the fictional port moves more staff into dispatch roles."
+    }
+  ],
+  "trends": [
+    {
+      "id": "dock-inspection",
+      "techId": "ai",
+      "name": "Dock inspection",
+      "capability": "Fictional dock inspection and sorting instructions",
+      "summary": "Synthetic test assumption: an AI can reliably inspect visible parcel damage and produce workable sorting instructions for an ordinary parcel mix. This row is not a real forecast and is not attributed to a podcast guest.",
+      "trendSummary": "Fictional dock inspection and sorting instructions",
+      "milestones": [
+        {
+          "id": "dock-inspection-2026",
+          "label": "Fictional dock inspection and sorting instructions",
+          "date": "2026",
+          "status": "predicted",
+          "detail": "Synthetic test assumption: an AI can reliably inspect visible parcel damage and produce workable sorting instructions for an ordinary parcel mix. This row is not a real forecast and is not attributed to a podcast guest.",
+          "useCases": [
+            {
+              "title": "Parcel damage triage",
+              "blurb": "Identify visible damage and route a parcel to a human sorter.",
+              "world": "bits"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "dock-handling-2032",
-      "year": 2032,
-      "kind": "prediction",
-      "techIds": ["robots"],
-      "headline": "Fictional parcel handling robots",
-      "detail": "Synthetic test row. Physical handling robots are not granted by the dock inspection premise. Not a published forecast.",
-      "claimBand": "frontier",
-      "sourceNote": "synthetic test fixture, not a published forecast"
+      "id": "dock-handling",
+      "techId": "robots",
+      "name": "Dock handling",
+      "capability": "Fictional parcel handling robots",
+      "summary": "Synthetic test row. Physical handling robots are not granted by the dock inspection premise. Not a published forecast.",
+      "trendSummary": "Fictional parcel handling robots",
+      "milestones": [
+        {
+          "id": "dock-handling-2032",
+          "label": "Fictional parcel handling robots",
+          "date": "2032",
+          "status": "predicted",
+          "detail": "Synthetic test row. Physical handling robots are not granted by the dock inspection premise. Not a published forecast.",
+          "useCases": [
+            {
+              "title": "Supervised parcel handling",
+              "blurb": "Use a robot to move selected parcels to a nearby loading point.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

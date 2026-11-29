@@ -23,8 +23,8 @@ import { normalizeMission } from "./mission-normalize.js";
 import { createRunWorld, prepareRunWorld } from "./sim/run-world.js";
 
 const bank = {
-  schema: "future-forge.predictions/v1", id: "bank-a", title: "Synthetic calendar",
-  predictions: [{ id: "test-row", year: 2026, kind: "prediction", claimBand: "now", headline: "Synthetic", detail: "Not a real prediction." }],
+  schema: "future-forge.predictions/v2", id: "bank-a", title: "Synthetic calendar",
+  predictions: [{ id: "test-row", year: 2026, headline: "Synthetic", detail: "Not a real prediction." }],
 };
 const packageRef = { packageId: "package-a", questId: "quest-a", revision: `sha256:${"ab".repeat(32)}` };
 function mission(trust = "official") {

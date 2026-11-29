@@ -93,44 +93,63 @@ describe("buildSourceInquiry", () => {
       bank,
       year: 2026,
     });
-    assert.equal(inquiry.premise.grants[0].predictionId, "dock-inspection-2026");
+    assert.equal(inquiry.premise.grants[0].milestoneId, "dock-inspection-2026");
     assert.equal(inquiry.premise.grants[0].status, "due");
     assert.equal(Object.hasOwn(inquiry, "pressureLinks"), false);
   });
 
   it("a not-yet row stays not yet", () => {
     const later = structuredClone(companion);
-    later.exploration.premise.grants[0].predictionId = "dock-handling-2032";
+    Object.assign(later.exploration.premise.grants[0], { trendId: "dock-handling", milestoneId: "dock-handling-2032" });
     const inquiry = buildSourceInquiry(later, {
       mode: "assess-feasibility",
       bank,
       year: 2026,
     });
     assert.equal(inquiry.premise.grants[0].status, "not_yet");
-    assert.equal(inquiry.premise.grants[0].kind, "prediction");
+    assert.equal(inquiry.premise.grants[0].kind, undefined);
+  });
+
+  it("resolves both grant shapes in one premise and rejects unresolved or mixed targets", () => {
+    const mixed = structuredClone(companion);
+    const authored = mixed.exploration.premise.grants;
+    authored.push({ predictionId: "dock-staffing", scope: "Dispatch roles", limits: "Only at this dock" });
+    const resolved = resolveScenarioPremise(mixed, bank, 2026);
+    assert.equal(resolved.ok, true);
+    assert.deepEqual(resolved.premise.grants.map((grant) => grant.status), ["due", "not_yet"]);
+    assert.equal(resolved.premise.grants[1].predictionId, "dock-staffing");
+    assert.equal(resolved.premise.grants[0].claimBand, undefined);
+
+    const edited = structuredClone(bank);
+    edited.trends[0].milestones[0].detail += " Revised assumption.";
+    assert.notEqual(predictionsContextKey(edited, 2026), predictionsContextKey(bank, 2026));
+
+    authored[0].milestoneId = "missing";
+    assert.equal(resolveScenarioPremise(mixed, bank, 2026).error, "missing_row");
+    authored[0].predictionId = "dock-staffing";
+    assert.equal(resolveScenarioPremise(mixed, bank, 2026).error, "bad_grant_target");
   });
 
   it("appends a ranked-out premise row without mutating the general clock", () => {
     const fillers = Array.from({ length: 12 }, (_, i) => ({
       id: `filler-${i}`,
       year: 2026,
-      kind: "milestone",
       techIds: ["solar"],
       headline: `Filler ${i}`,
       detail: "Unrelated filler row for ranking.",
-      claimBand: "now",
+
     }));
     const crowded = validatedBank(fillers);
-    const ranked = worldClockForYear(2026, { techIds: ["solar"], limit: 4, pool: crowded.predictions });
-    assert.equal(ranked.some((row) => row.id === "dock-inspection-2026"), false);
+    const ranked = worldClockForYear(2026, { techIds: ["solar"], limit: 4, bank: crowded });
+    assert.equal(ranked.some((row) => row.id === "trend:dock-inspection:dock-inspection-2026"), false);
     const inquiry = buildSourceInquiry(companion, {
       mode: "assess-feasibility",
       bank: crowded,
       year: 2026,
     });
     const clock = clockWithPremiseRows(ranked, inquiry.premise);
-    assert.equal(clock.some((row) => row.id === "dock-inspection-2026"), true);
-    assert.equal(ranked.some((row) => row.id === "dock-inspection-2026"), false);
+    assert.equal(clock.some((row) => row.id === "trend:dock-inspection:dock-inspection-2026"), true);
+    assert.equal(ranked.some((row) => row.id === "trend:dock-inspection:dock-inspection-2026"), false);
   });
 });
 
@@ -204,7 +223,7 @@ describe("pinPredictionsBank", () => {
 
   it("prefers a matching restore bank and does not fall through", () => {
     const restore = structuredClone(bank);
-    restore.predictions = restore.predictions.filter((row) => row.id !== "dock-inspection-2026");
+    restore.trends = restore.trends.filter((trend) => trend.id !== "dock-inspection");
     const pinned = pinPredictionsBank(companion, {
       loadedBank: bank,
       restoreBank: restore,
@@ -255,7 +274,7 @@ describe("sourceInquiryKey and timing provenance", () => {
   it("keeps five tile keys fixed-size with a validated 500-row bank", () => {
     const fillers = Array.from({ length: 500 - bank.predictions.length }, (_, i) => ({
       id: `cache-filler-${i}`, year: 2026, kind: "milestone", techIds: ["solar"],
-      headline: `Unique bank headline ${i}`, detail: "海".repeat(180), claimBand: "now",
+      headline: `Unique bank headline ${i}`, detail: "海".repeat(180),
     }));
     const large = validatedBank(fillers);
     assert.equal(large.predictions.length, 500);
@@ -298,7 +317,7 @@ describe("sourceInquiryKey and timing provenance", () => {
       (c) => { c.exploration.premise.statement += " edited"; },
       (c) => { c.exploration.premise.mode = "evidence-grounded"; },
       (c) => { c.exploration.premise.bankId = "different-bank"; },
-      (c) => { c.exploration.premise.grants[0].predictionId = "dock-handling-2032"; },
+      (c) => { c.exploration.premise.grants[0].milestoneId = "unresolved"; },
       (c) => { c.exploration.premise.grants[0].scope += " edited"; },
       (c) => { c.exploration.premise.grants[0].limits += " edited"; },
       (c) => { c.exploration.pressureLinks.local.criterion += " edited"; },
@@ -311,7 +330,7 @@ describe("sourceInquiryKey and timing provenance", () => {
       change(copy);
       assert.notEqual(sourceInquiryKey(copy, bank, 2026), base, change.toString());
     }
-    for (const field of ["id", "year", "kind", "headline", "detail", "claimBand", "techIds", "globalIds", "sourceNote", "attribution"]) {
+    for (const field of ["id", "year", "headline", "detail", "techIds", "globalIds", "sourceNote", "attribution"]) {
       const copy = structuredClone(bank);
       copy.predictions[0][field] = field === "year" ? 2040
         : field.endsWith("Ids") ? ["edited"]
@@ -368,7 +387,7 @@ describe("sourceInquiryKey and timing provenance", () => {
     const timing = provisionalScenarioTiming(premise);
     assert.equal(timing.level, "yellow");
     assert.equal(timing.basis, "scenario");
-    assert.deepEqual(timing.assumedPredictionIds, ["dock-inspection-2026"]);
+    assert.deepEqual(timing.assumedPredictionIds, ["trend:dock-inspection:dock-inspection-2026"]);
     assert.match(timing.reason, /provisional/i);
     assert.equal(provisionalScenarioTiming(null), null);
   });

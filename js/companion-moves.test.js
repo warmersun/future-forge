@@ -69,7 +69,7 @@ describe("synthetic move companions", () => {
       assert.equal(inquiry.claim, row.companion.claim);
       assert.equal(inquiry.premise.mode, "assumed");
       assert.equal(inquiry.premise.bankId, "companion-dock-test");
-      assert.equal(inquiry.premise.grants[0].predictionId, "dock-inspection-2026");
+      assert.equal(inquiry.premise.grants[0].milestoneId, "dock-inspection-2026");
       assert.equal(inquiry.premise.grants[0].status, "due");
       assert.equal(Object.hasOwn(inquiry, "pressureLinks"), false);
     });

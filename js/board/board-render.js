@@ -1565,7 +1565,7 @@ function renderFallbackWires(
 
 export function milestonesForCapability(track, capabilityId = track?.activeTrend?.id) {
   return (track?.milestones || []).filter(
-    (m) => m.origin !== "bank" && (!capabilityId || !m.capabilityId || m.capabilityId === capabilityId)
+    (m) => !capabilityId || !m.capabilityId || m.capabilityId === capabilityId
   );
 }
 
@@ -1607,11 +1607,12 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
     const activeCapId = track.activeTrend?.id || capabilities[0]?.id;
     const activeCap = capabilities.find((c) => c.id === activeCapId) || capabilities[0];
     const allMilestones = Array.isArray(track.milestones) ? track.milestones : [];
-    const bankMilestones = allMilestones.filter((m) => m.origin === "bank");
+    const predictions = [...(techModal.predictions || [])]
+      .sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));
     const tab =
       techModal.tab === "learn"
         ? "learn"
-        : techModal.tab === "predictions" && bankMilestones.length > 0
+        : techModal.tab === "predictions" && predictions.length > 0
           ? "predictions"
           : "capabilities";
     const milestones = milestonesForCapability(
@@ -1620,32 +1621,33 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
     );
     const inPlay = milestones.filter((m) => Number(m.year) <= year);
     const ahead = milestones.filter((m) => Number(m.year) > year);
-    const bankInPlay = bankMilestones.filter((m) => Number(m.year) <= year);
-    const bankAhead = bankMilestones.filter((m) => Number(m.year) > year);
+    const bankInPlay = predictions.filter((m) => Number(m.year) <= year);
+    const bankAhead = predictions.filter((m) => Number(m.year) > year);
     const bankTitle =
       String(techModal.predictionsBankTitle || "").trim() || "Loaded Predictions Bank";
-    const bankPreview = (() => {
-      if (!bankMilestones.length) return [];
-      const picked = bankMilestones.filter((m) => m.dealt || m.needed);
-      const pickedIds = new Set(picked.map((m) => m.id));
-      const rest = bankMilestones
-        .filter((m) => !pickedIds.has(m.id))
-        .sort(
-          (a, b) =>
-            Math.abs(Number(a.year) - year) - Math.abs(Number(b.year) - year) ||
-            (Number(a.year) >= year ? 0 : 1) - (Number(b.year) >= year ? 0 : 1) ||
-            Number(a.year) - Number(b.year)
-        );
-      return [...picked, ...rest.slice(0, Math.max(4 - picked.length, 2))].sort(
-        (a, b) => Number(a.year) - Number(b.year) || String(a.id).localeCompare(String(b.id))
-      );
-    })();
+    const bankPreview = predictions.slice()
+      .sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))
+      .slice(0, 4)
+      .sort((a, b) => a.year - b.year);
+    const renderPrediction = (row) => {
+      const ahead = row.year > year;
+      const source = [row.attribution?.name, row.sourceNote].filter(Boolean).join(" · ");
+      return `<article class="ff-ms-card is-bank${ahead ? " is-early" : ""}">
+        <div class="ff-ms-card-top">
+          <span class="ontology-ms-year">🔮 ${escapeHtml(String(row.year))}</span>
+          <span class="ontology-ms-badge is-bank">${ahead ? "Ahead" : "In play"}</span>
+        </div>
+        <strong class="ff-ms-card-title">${escapeHtml(row.headline)}</strong>
+        <p class="ff-ms-card-detail">${escapeHtml(row.detail)}</p>
+        ${source ? `<span class="ontology-ms-attr">Source: ${escapeHtml(source)}</span>` : ""}
+      </article>`;
+    };
 
     const renderCapCard = (cap) => {
       const isSelected = cap.id === activeCap.id;
       const capMsCount = allTrends.length
         ? allMilestones.filter((m) => m.capabilityId === cap.id && m.dealt).length
-        : allMilestones.filter((m) => m.origin !== "bank" && m.dealt).length;
+        : allMilestones.filter((m) => m.dealt).length;
       return `<button type="button" class="ff-cap-card${isSelected ? " is-active" : ""}" data-action="select-capability" data-tech-id="${escapeHtml(track.techId)}" data-capability-id="${escapeHtml(cap.id)}" aria-pressed="${isSelected ? "true" : "false"}">
         <div class="ff-cap-card-top">
           <strong>${escapeHtml(cap.title)}</strong>
@@ -1659,23 +1661,16 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
 
     const renderMilestoneDetailRow = (m) => {
       const isForecast = m.status !== "reached";
-      const isBank = m.origin === "bank";
       const early = Number(m.year) > year;
       const icon =
         m.origin === "collector"
           ? "🃏"
-          : isBank
-            ? "🔮"
-            : isForecast
-              ? "◌"
-              : "●";
+          : isForecast ? "◌" : "●";
       const yearText = isForecast ? `~${m.year}` : String(m.year);
       const statusText =
         m.origin === "collector"
           ? "🃏 Collected"
-          : isBank
-            ? `🔮 ${isForecast ? "Forecast" : "Recorded"} · ${early ? "Ahead" : "In play"}`
-            : isForecast
+          : isForecast
               ? early
                 ? "◌ Forecast"
                 : "◌ Forecast · In play"
@@ -1694,10 +1689,10 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           : m.dealt
             ? "✓ On board"
             : "+ Pick milestone";
-      return `<button type="button" class="ff-ms-card${isBank ? " is-bank" : ""}${m.dealt ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(m.dealt)}"`}${m.linkedUseCases && !m.missingUseCases ? ' aria-disabled="true"' : ""}>
+      return `<button type="button" class="ff-ms-card${m.dealt ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(m.dealt)}"`}${m.linkedUseCases && !m.missingUseCases ? ' aria-disabled="true"' : ""}>
         <div class="ff-ms-card-top">
           <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>
-          <span class="ontology-ms-badge${isBank ? " is-bank" : ""}">${escapeHtml(statusText)}</span>
+          <span class="ontology-ms-badge">${escapeHtml(statusText)}</span>
           ${neededPill}
           <span class="ff-ms-toggle-pill${m.dealt ? " is-on" : ""}">${pickLabel}</span>
         </div>
@@ -1744,13 +1739,13 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           .join(" · ")}</div>`
       : "";
 
-    const predictionsPreviewHtml = bankMilestones.length
+    const predictionsPreviewHtml = predictions.length
       ? `<section class="ff-tech-predictions-preview" aria-label="Predictions bank preview">
           <div class="ff-section-head">
-            <h4>🔮 ${escapeHtml(bankTitle)} (${bankMilestones.length})</h4>
-            <button type="button" class="ontology-link-btn" data-action="tech-modal-tab" data-tab="predictions">See all ${bankMilestones.length} predictions →</button>
+            <h4>🔮 ${escapeHtml(bankTitle)} (${predictions.length})</h4>
+            <button type="button" class="ontology-link-btn" data-action="tech-modal-tab" data-tab="predictions">See all ${predictions.length} predictions →</button>
           </div>
-          <div class="ff-ms-list">${bankPreview.map(renderMilestoneDetailRow).join("")}</div>
+          <div class="ff-ms-list">${bankPreview.map(renderPrediction).join("")}</div>
         </section>`
       : "";
 
@@ -1758,12 +1753,12 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
       <div class="ff-section-head">
         <div>
           <h4>🔮 ${escapeHtml(bankTitle)}</h4>
-          <p class="ontology-meta">${bankMilestones.length} ${bankMilestones.length === 1 ? "prediction" : "predictions"} matching ${escapeHtml(track.name || track.techId)} — toggle any prediction to deal its Use Cases onto Lane 2.</p>
+          <p class="ontology-meta">${predictions.length} ${predictions.length === 1 ? "prediction" : "predictions"} matching ${escapeHtml(track.name || track.techId)}.</p>
         </div>
       </div>
       ${
         bankInPlay.length
-          ? `<div class="ff-ms-grid">${bankInPlay.map(renderMilestoneDetailRow).join("")}</div>`
+          ? `<div class="ff-ms-grid">${bankInPlay.map(renderPrediction).join("")}</div>`
           : `<p class="ontology-empty">No bank predictions at or before ${year}.</p>`
       }
       <div class="ontology-year-divider" role="separator" aria-label="Current quest year ${year}">
@@ -1771,7 +1766,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
       </div>
       ${
         bankAhead.length
-          ? `<div class="ff-ms-grid">${bankAhead.map(renderMilestoneDetailRow).join("")}</div>`
+          ? `<div class="ff-ms-grid">${bankAhead.map(renderPrediction).join("")}</div>`
           : `<p class="ontology-all-reached">All loaded predictions for ${escapeHtml(track.name || track.techId)} are in play by ${year}.</p>`
       }
     </div>`;
@@ -1829,8 +1824,8 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           <div class="ff-modal-tabs" role="tablist" aria-label="Technology views">
             <button type="button" class="ff-modal-tab${tab === "capabilities" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="capabilities" role="tab" aria-selected="${tab === "capabilities"}">📈 Capabilities &amp; Milestones</button>
             ${
-              bankMilestones.length > 0
-                ? `<button type="button" class="ff-modal-tab${tab === "predictions" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="predictions" role="tab" aria-selected="${tab === "predictions"}">🔮 Predictions (${bankMilestones.length})</button>`
+              predictions.length > 0
+                ? `<button type="button" class="ff-modal-tab${tab === "predictions" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="predictions" role="tab" aria-selected="${tab === "predictions"}">🔮 Predictions (${predictions.length})</button>`
                 : ""
             }
             <button type="button" class="ff-modal-tab${tab === "learn" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="learn" role="tab" aria-selected="${tab === "learn"}">📖 About</button>

@@ -132,6 +132,7 @@ export function authoritativeQuestContext(clientContext, resolved) {
   context.worldClock = worldClockContext(context, {
     predictionsBank: context.predictionsBank,
     predictionsBankId: bankId,
+    premise: context.sourceInquiry?.premise,
   });
   return { ok: true, context };
 }

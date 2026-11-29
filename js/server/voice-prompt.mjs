@@ -25,7 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { knownVoiceId } from "../voice-choices.js";
 import { listLessonMedia, tutorNotesForVoice } from "../lesson-media.js";
 import { worldClockContext } from "./fast-eval.mjs";
-import { sanitizeSourceInquiry, scenarioGrantSuffix } from "../companion-context.js";
+import { predictionsBankForContext, sanitizeSourceInquiry, scenarioGrantId, scenarioGrantSuffix } from "../companion-context.js";
 
 export const VOICE_MODEL = "grok-voice-latest";
 export const VOICE_SAMPLE_RATE = 24_000;
@@ -334,7 +334,7 @@ function voiceWorldClock(context, limit) {
 function voiceInquiry(context) {
   return sanitizeSourceInquiry(context?.sourceInquiry, {
     mode: "voice",
-    bank: context?.predictionsBank || null,
+    bank: predictionsBankForContext(context),
     year: context?.year,
   });
 }
@@ -346,7 +346,7 @@ export function worldClockVoiceBlock(context) {
   const grantIds = new Set(
     (assumed ? inquiry.premise.grants || [] : [])
       .filter((grant) => grant.status === "due")
-      .map((grant) => grant.predictionId)
+      .map(scenarioGrantId)
   );
   if (!rows.length && !assumed) return "";
   const say = (r) => `${r.headline}${r.attribution ? ` (${r.attribution})` : ""}`;
@@ -359,11 +359,11 @@ export function worldClockVoiceBlock(context) {
       `Available inside this Quest's assumptions, not verified as real-world fact: ${scenarioDue.join("; ")}.`
     );
   }
-  if (due.length) parts.push(`Already real by now: ${due.join("; ")}.`);
+  if (due.length) parts.push(`Due in this Quest: ${due.join("; ")}.`);
   if (ahead.length) parts.push(`Still ahead, forecasts only: ${ahead.join("; ")}.`);
   const tail = assumed
     ? "A due scenario grant is a condition of this Quest inside its scope. It does not mean the forecast has been verified. Anything outside that scope still follows grounding and the clock."
-    : "Build on what is already real. Treat what is still ahead as a forecast, not today's tool, and name who made the forecast when you cite one.";
+    : "Build on due capability milestones. Use societal forecasts as scenario context. Name who made a forecast when you cite it.";
   return `World clock for this year. ${parts.join(" ")} ${tail}`.trim();
 }
 
@@ -383,7 +383,7 @@ function voiceSourceBlock(context) {
   if (inquiry.premise?.statement) bits.push(inquiry.premise.statement);
   for (const grant of inquiry.premise?.grants || []) {
     if (grant.status !== "due") continue;
-    bits.push(`Active grant ${grant.predictionId} (${grant.year}): ${grant.scope} Limits: ${grant.limits}`);
+    bits.push(`Active grant ${scenarioGrantId(grant)} (${grant.year}): ${grant.scope} Limits: ${grant.limits}`);
   }
   const grounding = String(context?.grounding || "").trim();
   if (grounding) bits.push(`Capability grounding: ${grounding.slice(0, 900)}`);

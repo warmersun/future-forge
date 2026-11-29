@@ -102,6 +102,27 @@ describe("capability-trend", () => {
     assert.ok(samples.every((p) => p.y > 0));
   });
 
+  it("layers bank tracks by exact ID without dropping unrelated catalog capabilities", () => {
+    const catalog = [
+      { id: "overlap", techId: "ai", name: "Catalog version" },
+      { id: "catalog-only", techId: "robots", name: "Catalog robots" },
+    ];
+    const bankTrends = [
+      { ...catalog[0], name: "Bank version" },
+      { id: "bank-only", techId: "ai", name: "Another AI capability" },
+    ];
+    const options = { catalog, bankTrends, selectedTechIds: ["ai", "robots"] };
+    const sources = (rows) => Object.fromEntries(rows.map((row) => [row.id, row.source]));
+    assert.deepEqual(sources(mergeTrendsForStack(options)), {
+      overlap: "bank", "catalog-only": "catalog", "bank-only": "bank",
+    });
+    const questTrends = [{ ...catalog[0], techId: "robots", name: "Quest version" }];
+    const merged = mergeTrendsForStack({ ...options, questTrends });
+    assert.equal(merged.find((row) => row.id === "overlap").name, "Quest version");
+    assert.equal(mergeTrendsForStack({ ...options, questTrends, selectedTechIds: ["ai"] })
+      .some((row) => row.id === "overlap"), false);
+  });
+
   it("mergeTrendsForStack filters, overlays quest, spotlights, caps", () => {
     const gene = validateCapabilityTrend(
       JSON.parse(fs.readFileSync(FIXTURE, "utf8"))

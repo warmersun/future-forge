@@ -27,8 +27,8 @@ import fs from "node:fs";
 
 const ref = { packageId: "package-a", questId: "quest-a", revision: `sha256:${"ab".repeat(32)}` };
 const bank = {
-  schema: "future-forge.predictions/v1", id: "bank-a", title: "Synthetic calendar",
-  predictions: [{ id: "test-row", year: 2026, kind: "prediction", claimBand: "now", headline: "Synthetic", detail: "Not a real prediction." }],
+  schema: "future-forge.predictions/v2", id: "bank-a", title: "Synthetic calendar",
+  predictions: [{ id: "test-row", year: 2026, headline: "Synthetic", detail: "Not a real prediction." }],
 };
 const legacyTile = JSON.parse(fs.readFileSync(new URL("../../test/fixtures/quests/companion-moonshots-304.json", import.meta.url), "utf8"));
 const legacyBank = JSON.parse(fs.readFileSync(new URL("../../test/fixtures/predictions/companion-dock-test.json", import.meta.url), "utf8"));
@@ -40,7 +40,8 @@ describe("legacy Continue recovery", () => {
     for (const [companion, predictionsBank] of [
       [legacyTile.companion, undefined], [legacyTile.companion, false],
       [legacyTile.companion, {}], [legacyTile.companion, { ...legacyBank, id: "other" }],
-      [legacyTile.companion, { ...legacyBank, predictions: [] }], [malformed, legacyBank],
+      [legacyTile.companion, { ...legacyBank, trends: [], predictions: [] }],
+      [legacyTile.companion, { ...legacyBank, schema: "future-forge.predictions/v1" }], [malformed, legacyBank],
     ]) {
       const snapshot = { questId: legacyTile.id, runId: "saved", year: 2030, board: { tiles: { saved: {} } },
         play: { mission: { id: legacyTile.id, access: "account", companion }, predictionsBank, reflection: "Preserve me" } };

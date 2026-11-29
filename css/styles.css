@@ -21602,11 +21602,14 @@ body.ontology-board .ff-ms-card {
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.025);
   color: var(--text);
-  cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 
-body.ontology-board .ff-ms-card:hover {
+body.ontology-board button.ff-ms-card {
+  cursor: pointer;
+}
+
+body.ontology-board button.ff-ms-card:hover {
   border-color: rgba(56, 189, 248, 0.5);
   background: rgba(56, 189, 248, 0.08);
 }
@@ -21661,16 +21664,6 @@ body.ontology-board .ff-ms-card.is-bank {
   border-color: rgba(168, 85, 247, 0.36);
   background: rgba(168, 85, 247, 0.06);
   overflow-wrap: anywhere;
-}
-
-body.ontology-board .ff-ms-card.is-bank:hover {
-  border-color: rgba(192, 132, 252, 0.68);
-  background: rgba(168, 85, 247, 0.12);
-}
-
-body.ontology-board .ff-ms-card.is-bank.is-picked {
-  border-color: rgba(34, 197, 94, 0.68);
-  background: rgba(34, 197, 94, 0.1);
 }
 
 body.ontology-board .ontology-ms-badge.is-bank {

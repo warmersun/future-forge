@@ -23,6 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * DOM-free. Does not load the process-global foresight bank.
  */
 
+import { resolveScenarioPremise, scenarioGrantId } from "./companion-context.js";
 import { validatePredictionsBank } from "./sim/world-foresight.js";
 
 export const PACKAGE_SCHEMA_V1 = "future-forge.quest-package/v1";
@@ -56,35 +57,6 @@ function questKind(tile) {
   if (!tile || typeof tile !== "object" || Array.isArray(tile)) return "quest";
   const kind = String(/** @type {Record<string, unknown>} */ (tile).kind || "quest").trim();
   return kind || "quest";
-}
-
-/**
- * @param {unknown} tile
- * @returns {{ bankId?: string, grants: { predictionId: string }[] } | null}
- */
-function assumedPremise(tile) {
-  if (!tile || typeof tile !== "object") return null;
-  const root = /** @type {Record<string, unknown>} */ (tile);
-  const companion = root.companion ?? root.mission?.companion;
-  if (!companion || typeof companion !== "object" || Array.isArray(companion)) return null;
-  const exploration = /** @type {Record<string, unknown>} */ (companion).exploration;
-  if (!exploration || typeof exploration !== "object" || Array.isArray(exploration)) return null;
-  const premise = /** @type {Record<string, unknown>} */ (exploration).premise;
-  if (!premise || typeof premise !== "object" || Array.isArray(premise)) return null;
-  if (premise.mode !== "assumed") return null;
-  const bankId = typeof premise.bankId === "string" ? premise.bankId.trim() : "";
-  const grants = Array.isArray(premise.grants)
-    ? premise.grants
-        .map((item) => {
-          if (!item || typeof item !== "object") return null;
-          const predictionId = String(
-            /** @type {Record<string, unknown>} */ (item).predictionId || ""
-          ).trim();
-          return predictionId ? { predictionId } : null;
-        })
-        .filter(Boolean)
-    : [];
-  return { ...(bankId ? { bankId } : {}), grants: /** @type {{ predictionId: string }[]} */ (grants) };
 }
 
 /**
@@ -198,21 +170,23 @@ export function validatePackageBanks(input) {
       });
       continue;
     }
-    const premise = assumedPremise(tile);
-    if (premise?.bankId && premise.bankId !== bankId) {
+    const companion = tile?.companion ?? tile?.mission?.companion;
+    const premise = companion?.exploration?.premise;
+    if (premise?.mode !== "assumed") continue;
+    if (premise.bankId !== bankId) {
       errors.push({
         code: "package_dependency_missing",
         message: `${where}: mismatched premise bankId ${premise.bankId} (predictionBankId is ${bankId})`,
       });
+      continue;
     }
-    const rowIds = new Set((bank.predictions || []).map((row) => row.id));
-    for (const grant of premise?.grants || []) {
-      if (!rowIds.has(grant.predictionId)) {
-        errors.push({
-          code: "package_dependency_missing",
-          message: `${where}: unresolved grant ${grant.predictionId}`,
-        });
-      }
+    const result = resolveScenarioPremise(companion, bank, tile?.startYear);
+    if (!result.ok) {
+      const ids = Array.isArray(premise.grants) ? premise.grants.map(scenarioGrantId).filter(Boolean) : [];
+      errors.push({
+        code: "package_dependency_missing",
+        message: `${where}: ${result.error === "missing_row" ? "unresolved grant" : "invalid scenario grants"} ${ids.join(", ")} (${result.error})`,
+      });
     }
   }
 
@@ -238,16 +212,13 @@ export function validatePackageBanks(input) {
 
 /**
  * The complete bank a quest selected. Unrelated banks are not merged in.
- * @param {Record<string, { id: string, predictions?: object[] }>} banks
+ * @param {Record<string, object>} banks
  * @param {string} bankId
  */
 export function selectPackageBank(banks, bankId) {
   const bank = banks?.[bankId];
   if (!bank) return null;
-  return {
-    ...bank,
-    predictions: (bank.predictions || []).map((row) => ({ ...row })),
-  };
+  return structuredClone(bank);
 }
 
 /**
