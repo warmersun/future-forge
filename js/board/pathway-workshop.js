@@ -338,6 +338,10 @@ export function createPathwayWorkshop(api) {
   let techModalFamilyId = null;
   let techModalTechId = null;
   let techModalTab = "capabilities";
+  /** Milestone row expanded in the emTech detail list (one at a time). */
+  let expandedMilestoneId = null;
+  /** Milestone row to scroll into view after the next paint (chart dot click). */
+  let pendingMilestoneScroll = null;
   let customUseOpen = false;
   let writeOpen = false;
   let draftHow = "";
@@ -1267,7 +1271,10 @@ export function createPathwayWorkshop(api) {
         techId: techModalTechId,
         tab: techModalTab,
         track: techModalTrack,
+        expandedMilestoneId,
+        predictionsBankId: predictionsBank?.id || "",
         predictionsBankTitle: predictionsBank?.title,
+        predictionsBankAttribution: predictionsBank?.attribution?.name || "",
         predictions: (predictionsBank?.predictions || [])
           .filter((row) => row.techIds?.includes(techModalTechId)),
       },
@@ -1422,6 +1429,10 @@ export function createPathwayWorkshop(api) {
       `${dialog.id}:${dialog.dataset.dialogScreen || ""}`,
       dialog.querySelector(".ff-fullscreen-body").scrollTop,
     ]));
+    const paneScroll = new Map([...root.querySelectorAll(".ff-fullscreen-modal [data-scroll-key]")].map((pane) => [
+      `${pane.closest(".ff-fullscreen-modal")?.id || ""}:${pane.getAttribute("data-scroll-key")}`,
+      pane.scrollTop,
+    ]));
 
     const view = isPathwayBoard(current) ? viewOf(current) : viewOf(null);
     lastHighlight = resolveChainHighlight(view);
@@ -1434,6 +1445,17 @@ export function createPathwayWorkshop(api) {
     for (const dialog of root.querySelectorAll(".ff-fullscreen-modal")) {
       const scrollTop = scrollByScreen.get(`${dialog.id}:${dialog.dataset.dialogScreen || ""}`);
       if (scrollTop) dialog.querySelector(".ff-fullscreen-body").scrollTop = scrollTop;
+      for (const pane of dialog.querySelectorAll("[data-scroll-key]")) {
+        const top = paneScroll.get(`${dialog.id}:${pane.getAttribute("data-scroll-key")}`);
+        if (top) pane.scrollTop = top;
+      }
+    }
+    if (pendingMilestoneScroll) {
+      const msId = pendingMilestoneScroll;
+      pendingMilestoneScroll = null;
+      const row = [...root.querySelectorAll("[data-ms-row]")]
+        .find((el) => el.getAttribute("data-ms-row") === msId);
+      row?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
     }
     if (prevScrollTop) root.scrollTop = prevScrollTop;
     const scrollerEl = root.querySelector?.("[data-lanes-scroll]");
@@ -1501,7 +1523,10 @@ export function createPathwayWorkshop(api) {
         playableMilestones,
         ...(neededThreshold ? { neededThreshold } : {}),
         onClickMilestone: (milestoneId) => {
-          if (milestoneId) toggleMilestone(techId, milestoneId);
+          if (!milestoneId) return;
+          expandedMilestoneId = milestoneId;
+          pendingMilestoneScroll = milestoneId;
+          toggleMilestone(techId, milestoneId);
         },
       });
       if (chart) charts.set(techId, chart);
@@ -1700,6 +1725,7 @@ export function createPathwayWorkshop(api) {
     techModalFamilyId = null;
     techModalTechId = null;
     techModalTab = "capabilities";
+    expandedMilestoneId = null;
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
@@ -1762,6 +1788,7 @@ export function createPathwayWorkshop(api) {
     techModalFamilyId = null;
     techModalTechId = null;
     techModalTab = "capabilities";
+    expandedMilestoneId = null;
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
@@ -1854,6 +1881,7 @@ export function createPathwayWorkshop(api) {
     focusedTechId = id;
     chartOverride.clear();
     trackFor(id);
+    if (techModalTechId !== id) expandedMilestoneId = null;
     techModalOpen = true;
     techModalView = "detail";
     techModalTechId = id;
@@ -5192,8 +5220,12 @@ export function createPathwayWorkshop(api) {
     } else if (action === "select-capability") {
       const capId = btn.getAttribute("data-capability-id");
       if (techId && capId) {
+        if (selectedTrendByTech.get(techId) !== capId) expandedMilestoneId = null;
         selectedTrendByTech.set(techId, capId);
       }
+    } else if (action === "expand-milestone") {
+      const msId = btn.getAttribute("data-milestone-id");
+      expandedMilestoneId = msId && expandedMilestoneId !== msId ? msId : null;
     } else if (action === "filter-picker-domain") {
       techModalFamilyId = btn.getAttribute("data-domain") || null;
     } else if (action === "pick-tech") {
@@ -5666,6 +5698,7 @@ export function createPathwayWorkshop(api) {
     if (!sel || !root?.contains(sel)) return;
     const techId = sel.getAttribute("data-tech-id");
     if (techId && sel.value) {
+      if (selectedTrendByTech.get(techId) !== sel.value) expandedMilestoneId = null;
       selectedTrendByTech.set(techId, sel.value);
       paint();
     }

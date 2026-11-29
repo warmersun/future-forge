@@ -447,6 +447,9 @@ describe("pathway workshop", () => {
     await h.ws.refreshAfterYearChange();
     h.ws.openTechDetail("drones");
     assert.match(h.root.innerHTML, new RegExp(`QUEST YEAR: ${predicted.year + 1}`));
+    // Collapsed rows keep the forecast glyph; the status word lives in the expanded body.
+    assert.match(h.root.innerHTML, new RegExp(`◌ ~${predicted.year}`));
+    h.click("expand-milestone", { "data-tech-id": "drones", "data-milestone-id": predicted.id });
     assert.match(h.root.innerHTML, /◌ Forecast/);
   });
 
@@ -2886,10 +2889,30 @@ describe("pathway workshop", () => {
     };
     h.ws.paint();
     assert.match(h.root.innerHTML, /data-tab="predictions"[^>]*>🔮 Predictions \(2\)/);
-    assert.match(h.root.innerHTML, /Scenario bank/);
+    // Side-loaded bank capability carries an attribution tag in the rail.
+    assert.match(h.root.innerHTML, /class="ff-src-tag"[^>]*>🔮 Scenario bank</);
+    assert.match(h.root.innerHTML, /class="ff-cap-attr">🔮 From <strong>Scenario bank<\/strong>/);
+    // Predictions preview collapses to a one-line link into the Predictions tab.
+    assert.match(h.root.innerHTML, /class="ff-ms-predictions-link"[^>]*>🔮 2 predictions from Scenario bank →/);
+    assert.doesNotMatch(h.root.innerHTML, /ff-tech-predictions-preview/);
     assert.match(h.root.innerHTML, /Drafts whole batches/);
-    assert.match(h.root.innerHTML, /Staff-reviewed form drafts/);
+    // Rows are collapsed until clicked; clicking the row expands without picking.
+    assert.doesNotMatch(h.root.innerHTML, /Staff-reviewed form drafts/);
+    const batchId = "ms-ai-trend-form-drafting-batch";
+    h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": batchId });
+    assert.match(h.root.innerHTML, /Unlocks: <span>Staff-reviewed form drafts<\/span>/);
+    assert.match(h.root.innerHTML, /Source: Scenario bank/);
+    assert.match(h.root.innerHTML, /data-ms-row="ms-ai-trend-form-drafting-batch"[\s\S]*?aria-expanded="true"/);
     assert.deepEqual(h.board.useCases, {});
+    h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": batchId });
+    assert.doesNotMatch(h.root.innerHTML, /Staff-reviewed form drafts/);
+
+    // The shipped default bank counts as built-in: no attribution tag.
+    bank = { ...bank, id: "future-forge-default", title: "Future Forge curated foresight" };
+    h.ws.paint();
+    assert.match(h.root.innerHTML, /Form drafting/);
+    assert.doesNotMatch(h.root.innerHTML, /ff-src-tag|ff-cap-attr|🔮 From/);
+    bank = { ...bank, id: "scenario", title: "Scenario bank" };
 
     h.ws.openTechDetail("ai", "predictions");
     const tab = h.root.innerHTML.split('class="ff-tech-predictions-view"')[1];

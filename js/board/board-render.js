@@ -337,6 +337,9 @@ function chainCardClass(highlight, type, id, idSet) {
   return " is-chain-dim";
 }
 
+/** Shipped predictions bank — treated as built-in, so its capabilities carry no attribution tag. */
+const DEFAULT_PREDICTIONS_BANK_ID = "future-forge-default";
+
 const PLURAL_TECH_IDS = new Set(["robots", "networks", "self-driving", "drones", "alt-proteins"]);
 
 function clipPhrase(raw, maxLen = 64) {
@@ -1580,6 +1583,12 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
   if (viewMode === "detail") {
     const track = techModal.track;
     const allTrends = Array.isArray(track.trends) ? track.trends : [];
+    const bankId = String(techModal.predictionsBankId || "").trim();
+    // Shipped default bank counts as built-in; only side-loaded banks get attribution.
+    const bankIsSideLoaded = Boolean(bankId) && bankId !== DEFAULT_PREDICTIONS_BANK_ID;
+    const bankFullTitle = String(techModal.predictionsBankTitle || "").trim();
+    const bankAttrName = String(techModal.predictionsBankAttribution || "").trim();
+    const bankShortName = bankAttrName || bankFullTitle || "Predictions bank";
     const capabilities = allTrends.length
       ? allTrends.map((t) => ({
           id: t.id,
@@ -1590,6 +1599,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           hasCurve: t.hasCurve !== false && Boolean(t.compounding),
           unit: t.unit || "",
           sources: Array.isArray(t.sources) ? t.sources.filter((s) => s?.label) : [],
+          sideLoaded: t.source === "bank" && bankIsSideLoaded,
         }))
       : [
           {
@@ -1601,6 +1611,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
             hasCurve: false,
             unit: "",
             sources: [],
+            sideLoaded: false,
           },
         ];
 
@@ -1643,25 +1654,52 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
       </article>`;
     };
 
+    const sideLoadedCapIds = new Set(capabilities.filter((c) => c.sideLoaded).map((c) => c.id));
+    const sideTag = () =>
+      `<span class="ff-src-tag" title="${escapeHtml(bankFullTitle || bankShortName)}">🔮 ${escapeHtml(bankShortName)}</span>`;
+
     const renderCapCard = (cap) => {
       const isSelected = cap.id === activeCap.id;
       const capMsCount = allTrends.length
         ? allMilestones.filter((m) => m.capabilityId === cap.id && m.dealt).length
         : allMilestones.filter((m) => m.dealt).length;
-      return `<button type="button" class="ff-cap-card${isSelected ? " is-active" : ""}" data-action="select-capability" data-tech-id="${escapeHtml(track.techId)}" data-capability-id="${escapeHtml(cap.id)}" aria-pressed="${isSelected ? "true" : "false"}">
-        <div class="ff-cap-card-top">
-          <strong>${escapeHtml(cap.title)}</strong>
-          <span class="ff-cap-badge">${cap.hasCurve ? "📈 Curve" : "📍 Milestones"}</span>
-        </div>
-        ${cap.summary ? `<p class="ff-cap-card-desc">${escapeHtml(cap.summary)}</p>` : ""}
-        ${cap.rate ? `<span class="ff-cap-card-rate">📉 ${escapeHtml(cap.rate)}</span>` : ""}
-        ${capMsCount > 0 ? `<span class="ff-cap-picked">${capMsCount} picked</span>` : ""}
-      </button>`;
+      const kindGlyph = cap.hasCurve ? "📈" : "📍";
+      const kindLabel = cap.hasCurve ? "Curve" : "Milestones";
+      const attribution = cap.sideLoaded
+        ? `<p class="ff-cap-attr">🔮 From <strong>${escapeHtml(bankFullTitle || bankShortName)}</strong>${bankAttrName && bankAttrName !== bankFullTitle ? ` · ${escapeHtml(bankAttrName)}` : ""}</p>`
+        : "";
+      return `<div class="ff-cap-item${isSelected ? " is-active" : ""}${cap.sideLoaded ? " is-side-loaded" : ""}">
+        <button type="button" class="ff-cap-row" data-action="select-capability" data-tech-id="${escapeHtml(track.techId)}" data-capability-id="${escapeHtml(cap.id)}" aria-pressed="${isSelected ? "true" : "false"}" aria-expanded="${isSelected ? "true" : "false"}">
+          <span class="ff-cap-row-main">
+            <strong class="ff-cap-row-title">${escapeHtml(cap.title)}</strong>
+            ${cap.sideLoaded ? sideTag() : ""}
+          </span>
+          <span class="ff-cap-glyphs">
+            <span class="ff-cap-glyph" title="${kindLabel}" aria-label="${kindLabel}">${kindGlyph}</span>
+            ${capMsCount > 0 ? `<span class="ff-cap-count" title="${capMsCount} picked" aria-label="${capMsCount} picked">${capMsCount}</span>` : ""}
+          </span>
+        </button>
+        ${
+          isSelected
+            ? `<div class="ff-cap-body">
+                ${cap.summary ? `<p class="ff-cap-card-desc">${escapeHtml(cap.summary)}</p>` : ""}
+                ${cap.rate ? `<span class="ff-cap-card-rate">📉 ${escapeHtml(cap.rate)}</span>` : ""}
+                <div class="ff-cap-body-meta">
+                  <span class="ff-cap-badge">${kindGlyph} ${kindLabel}</span>
+                  ${capMsCount > 0 ? `<span class="ff-cap-picked">${capMsCount} picked</span>` : ""}
+                </div>
+                ${attribution}
+              </div>`
+            : ""
+        }
+      </div>`;
     };
 
+    const expandedMsId = techModal.expandedMilestoneId || null;
     const renderMilestoneDetailRow = (m) => {
       const isForecast = m.status !== "reached";
       const early = Number(m.year) > year;
+      const isOpen = expandedMsId === m.id;
       const icon =
         m.origin === "collector"
           ? "🃏"
@@ -1678,34 +1716,51 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
                 ? "● History"
                 : "● Reached";
       const ucTitles = (m.useCases || []).map((u) => u.title).filter(Boolean);
-      const sourceText = [m.attribution, m.sourceNote].filter(Boolean).join(" · ");
-      const neededPill = m.needed
-        ? `<span class="ontology-ms-needed">🎯 Needed</span>`
-        : "";
+      const msSideLoaded = Boolean(m.capabilityId && sideLoadedCapIds.has(m.capabilityId));
+      const sourceText =
+        [m.attribution, m.sourceNote].filter(Boolean).join(" · ") ||
+        (msSideLoaded ? bankFullTitle || bankShortName : "");
       const pickLabel = m.missingUseCases
-        ? "↩ Restore missing Use Cases"
+        ? "↩ Restore"
         : m.linkedUseCases
-          ? "✓ On board · Used by a Pathway"
+          ? "✓ In a Pathway"
           : m.dealt
             ? "✓ On board"
-            : "+ Pick milestone";
-      return `<button type="button" class="ff-ms-card${m.dealt ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(m.dealt)}"`}${m.linkedUseCases && !m.missingUseCases ? ' aria-disabled="true"' : ""}>
-        <div class="ff-ms-card-top">
-          <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>
-          <span class="ontology-ms-badge">${escapeHtml(statusText)}</span>
-          ${neededPill}
-          <span class="ff-ms-toggle-pill${m.dealt ? " is-on" : ""}">${pickLabel}</span>
+            : "+ Pick";
+      const pickTitle = m.missingUseCases
+        ? "Restore missing Use Cases"
+        : m.linkedUseCases
+          ? "On board · Used by a Pathway"
+          : m.dealt
+            ? "On board — click to remove"
+            : "Pick milestone — deals its Use Cases onto Lane 2";
+      const bodyId = `ff-ms-body-${String(m.id).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+      return `<article class="ff-ms-row${m.dealt ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}${isOpen ? " is-open" : ""}${msSideLoaded ? " is-side-loaded" : ""}" data-ms-row="${escapeHtml(m.id)}">
+        <div class="ff-ms-row-head">
+          <button type="button" class="ff-ms-row-toggle" data-action="expand-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(bodyId)}">
+            <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>
+            <strong class="ff-ms-card-title">${escapeHtml(m.label)}</strong>
+            ${m.needed ? `<span class="ff-ms-flag is-needed" title="Needed by your Pathway" aria-label="Needed by your Pathway">🎯</span>` : ""}
+            ${msSideLoaded ? `<span class="ff-ms-flag is-side-loaded" title="From ${escapeHtml(bankFullTitle || bankShortName)}" aria-label="From ${escapeHtml(bankShortName)}">🔮</span>` : ""}
+          </button>
+          <button type="button" class="ff-ms-toggle-pill${m.dealt ? " is-on" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" title="${escapeHtml(pickTitle)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(m.dealt)}"`}${m.linkedUseCases && !m.missingUseCases ? ' aria-disabled="true"' : ""}>${pickLabel}</button>
         </div>
-        <strong class="ff-ms-card-title">${escapeHtml(m.label)}</strong>
-        ${m.detail ? `<p class="ff-ms-card-detail">${escapeHtml(m.detail)}</p>` : ""}
-        ${sourceText ? `<span class="ontology-ms-attr">Source: ${escapeHtml(sourceText)}</span>` : ""}
         ${
-          ucTitles.length
-            ? `<div class="ff-ms-uc-preview">Unlocks: ${ucTitles.map((t) => `<span>${escapeHtml(t)}</span>`).join(" · ")}</div>`
+          isOpen
+            ? `<div class="ff-ms-row-body" id="${escapeHtml(bodyId)}">
+                <span class="ontology-ms-badge">${escapeHtml(statusText)}</span>${m.needed ? ` <span class="ontology-ms-needed">🎯 Needed</span>` : ""}
+                ${m.detail ? `<p class="ff-ms-card-detail">${escapeHtml(m.detail)}</p>` : ""}
+                ${
+                  ucTitles.length
+                    ? `<div class="ff-ms-uc-preview">Unlocks: ${ucTitles.map((t) => `<span>${escapeHtml(t)}</span>`).join(" · ")}</div>`
+                    : ""
+                }
+                ${sourceText ? `<span class="ontology-ms-attr">Source: ${escapeHtml(sourceText)}</span>` : ""}
+                ${early ? `<em class="ontology-ms-early">⏳ ${isForecast ? "Forecast ahead" : "Ahead"} of ${year} — adds a dashed Too Early wire until ${m.year}</em>` : ""}
+              </div>`
             : ""
         }
-        ${early ? `<em class="ontology-ms-early">⏳ ${isForecast ? "Forecast ahead" : "Ahead"} of ${year} — adds a dashed Too Early wire until ${m.year}</em>` : ""}
-      </button>`;
+      </article>`;
     };
 
     const techObj = TECHS.find((t) => t.id === track.techId) || null;
@@ -1739,14 +1794,8 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           .join(" · ")}</div>`
       : "";
 
-    const predictionsPreviewHtml = predictions.length
-      ? `<section class="ff-tech-predictions-preview" aria-label="Predictions bank preview">
-          <div class="ff-section-head">
-            <h4>🔮 ${escapeHtml(bankTitle)} (${predictions.length})</h4>
-            <button type="button" class="ontology-link-btn" data-action="tech-modal-tab" data-tab="predictions">See all ${predictions.length} predictions →</button>
-          </div>
-          <div class="ff-ms-list">${bankPreview.map(renderPrediction).join("")}</div>
-        </section>`
+    const predictionsLinkHtml = predictions.length
+      ? `<button type="button" class="ff-ms-predictions-link" data-action="tech-modal-tab" data-tab="predictions">🔮 ${predictions.length} ${predictions.length === 1 ? "prediction" : "predictions"} from ${escapeHtml(bankTitle)} →</button>`
       : "";
 
     const predictionsTabBody = `<div class="ff-tech-predictions-view">
@@ -1777,27 +1826,26 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
         : tab === "predictions"
           ? predictionsTabBody
           : `<div class="ff-tech-detail-layout">
-              <section class="ff-tech-caps-section" aria-label="Capabilities">
+              <section class="ff-tech-caps-section" aria-label="Capabilities" data-scroll-key="caps">
                 <div class="ff-section-head">
                   <h4>Capabilities (${capabilities.length})</h4>
-                  <span class="ontology-meta">Select a capability to inspect its trajectory and milestones.</span>
                 </div>
                 ${allTrends.length && track.hasQuestOverride && track.capability ? `<p class="ff-cap-prose">${escapeHtml(track.capability)}</p>` : ""}
-                <div class="ff-cap-grid">${capabilities.map(renderCapCard).join("")}</div>
+                <div class="ff-cap-rail">${capabilities.map(renderCapCard).join("")}</div>
               </section>
-              <div class="ff-tech-split">
-                <section class="ff-tech-curve-pane" aria-label="Trajectory">
-                  ${activeCap.prose ? `<p class="ff-cap-prose">${escapeHtml(activeCap.prose)}</p>` : ""}
-                  ${sourcesHtml}
-                  ${chartSection}
-                </section>
-                <section class="ff-tech-milestones-pane" aria-label="Milestones of interest">
-                  <div class="ff-section-head">
-                    <h4>Milestones of interest</h4>
-                    <span class="ontology-meta">Toggle milestones to deal their Use Cases onto Lane 2.</span>
-                  </div>
-                  <div class="ff-ms-list">${inPlay.map(renderMilestoneDetailRow).join("")}</div>
-                  <div class="ontology-year-divider" role="separator" aria-label="Current quest year ${year}">
+              <section class="ff-tech-curve-pane" aria-label="Trajectory" data-scroll-key="curve:${escapeHtml(activeCap.id)}">
+                ${activeCap.prose ? `<p class="ff-cap-prose">${escapeHtml(activeCap.prose)}</p>` : ""}
+                ${sourcesHtml}
+                ${chartSection}
+              </section>
+              <section class="ff-tech-milestones-pane" aria-label="Milestones of interest">
+                <div class="ff-section-head">
+                  <h4>Milestones of interest</h4>
+                  <span class="ontology-meta">Pick milestones to deal their Use Cases onto Lane 2.</span>
+                </div>
+                <div class="ff-ms-scroll" data-scroll-key="ms:${escapeHtml(activeCap.id)}">
+                  ${inPlay.length ? `<div class="ff-ms-list">${inPlay.map(renderMilestoneDetailRow).join("")}</div>` : ""}
+                  <div class="ontology-year-divider is-sticky" role="separator" aria-label="Current quest year ${year}">
                     <span>📅 QUEST YEAR: ${year}</span>
                   </div>
                   ${
@@ -1805,9 +1853,9 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
                       ? `<div class="ff-ms-list">${ahead.map(renderMilestoneDetailRow).join("")}</div>`
                       : `<p class="ontology-all-reached">All listed milestones are in play by ${year}.</p>`
                   }
-                  ${predictionsPreviewHtml}
-                </section>
-              </div>
+                </div>
+                ${predictionsLinkHtml}
+              </section>
             </div>`;
 
     return `<div class="ontology-modal-scrim ff-fullscreen-scrim" data-action="close-picker">
