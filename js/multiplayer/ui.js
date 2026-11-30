@@ -175,8 +175,7 @@ export function initFriendsUi(api) {
   function formatMpMoves(ap, apMax) {
     const max = Math.max(1, Math.floor(Number(apMax) || 3));
     const have = Math.max(0, Math.min(max, Math.floor(Number(ap) || 0)));
-    if (max > 6) return `${have}/${max}`;
-    return `${"●".repeat(have)}${"○".repeat(max - have)}`;
+    return `${have}/${max}`;
   }
 
   function setLobbyStatus(msg) {

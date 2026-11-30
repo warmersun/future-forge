@@ -10297,11 +10297,10 @@ function syncEconomyChromeVisibility() {
   }
 }
 
-function formatMovesPips(ap, apMax) {
+function formatMoves(ap, apMax) {
   const max = Math.max(1, Math.floor(Number(apMax) || GAME.apMax || 3));
   const have = Math.max(0, Math.min(max, Math.floor(Number(ap) || 0)));
-  if (max > 6) return `${have}/${max}`;
-  return `${"●".repeat(have)}${"○".repeat(max - have)}`;
+  return `${have}/${max}`;
 }
 
 function paintResourceChips(prefix) {
@@ -10314,7 +10313,7 @@ function paintResourceChips(prefix) {
     if (apEl) {
       const ap = state.ap ?? 0;
       const apMax = state.apMax ?? GAME.apMax ?? 3;
-      apEl.textContent = `Moves ${formatMovesPips(ap, apMax)}`;
+      apEl.textContent = `Moves ${formatMoves(ap, apMax)}`;
       apEl.classList.toggle("is-empty", ap <= 0);
     }
   } else {
