@@ -37,7 +37,7 @@ import {
   sharedVoiceCallFor,
   hangupVoice,
   isVoiceLive,
-} from "./coinventor-voice.js?v=voice-19";
+} from "./coinventor-voice.js?v=hud-voice-1";
 import {
   beginAssistantSpeech,
   capVoiceHistory,
@@ -196,6 +196,9 @@ export class CoInventor {
     this.available = null;
     this.root = null;
     this._voice = null;
+    this._voiceStarting = false;
+    this._voiceError = "";
+    this._tutorCallOpen = false;
     this._voiceCaptionIndex = null;
     this._voicePending = null;
     this._voiceUserCaption = "";
@@ -300,8 +303,11 @@ export class CoInventor {
     this.renderMessages();
   }
 
-  mount(root) {
+  mount(root, { voiceHeader, onTutorCallChange } = {}) {
+    this.unmountVoiceHeader();
     this.root = root;
+    this.voiceHeader = voiceHeader;
+    this.onTutorCallChange = onTutorCallChange;
     root.innerHTML = `
       <div class="co-header">
         <div class="co-header-text">
@@ -360,46 +366,7 @@ export class CoInventor {
           rows="2"
           placeholder="${escapeHtml(this.placeholder)}"
         ></textarea>
-        <div class="co-voice-dock" id="co-voice-dock">
-          <button
-            type="button"
-            class="co-voice-icon-btn"
-            id="co-voice-speaker"
-            hidden
-            aria-pressed="false"
-            title="Mute co-inventor"
-          >${SPEAKER_ICON}</button>
-          <div class="co-voice-mic-pill" id="co-voice-mic-pill" hidden>
-            <span class="co-voice-activity" id="co-voice-activity" aria-hidden="true">${WAVEFORM_ICON}</span>
-            <button
-              type="button"
-              class="co-voice-icon-btn co-voice-mic"
-              id="co-voice-mic"
-              aria-pressed="false"
-              title="Mute microphone"
-            >${MIC_ICON}</button>
-          </div>
-          <label class="co-voice-pick">
-            <select id="co-voice-pick" aria-label="Co-inventor voice">
-              ${voicePickOptions(readStoredVoice())}
-            </select>
-          </label>
-          <button
-            type="button"
-            class="co-voice-btn"
-            id="co-voice"
-            aria-pressed="false"
-            title="${escapeHtml(this._voiceStartTitle())}"
-          >${WAVEFORM_ICON}</button>
-          <button
-            type="button"
-            class="co-voice-stop"
-            id="co-voice-stop"
-            hidden
-            title="Hang up"
-            aria-label="Hang up"
-          ><span class="co-voice-stop-mark" aria-hidden="true"></span></button>
-        </div>
+        ${voiceControlsHtml()}
         <button type="button" class="btn btn-ghost btn-sm" id="co-stop" hidden>Stop</button>
         <button type="submit" class="btn btn-primary btn-sm" id="co-send">Send</button>
       </form>
@@ -504,24 +471,12 @@ export class CoInventor {
         /* host */
       }
     });
-    root.querySelector("#co-voice")?.addEventListener("click", () => {
-      void this.toggleVoice();
-    });
-    root.querySelector("#co-voice-stop")?.addEventListener("click", () => {
-      this.ensureVoice().hangup();
-    });
-    root.querySelector("#co-voice-speaker")?.addEventListener("click", () => {
-      const voice = this.ensureVoice();
-      voice.setSpeakerMuted(!voice.speakerMuted);
-      this.syncVoiceChrome();
-    });
-    root.querySelector("#co-voice-mic")?.addEventListener("click", () => {
-      const voice = this.ensureVoice();
-      const next = !voice.micMuted;
-      voice.setMicMuted(next);
-      if (next) this._voiceHearing = false;
-      this.syncVoiceChrome();
-    });
+    this.bindVoiceControls(root);
+    if (voiceHeader) {
+      voiceHeader.innerHTML = voiceControlsHtml(voiceHeader.id + "-");
+      this.bindVoiceControls(voiceHeader, voiceHeader.id + "-");
+      voiceHeader.hidden = false;
+    }
     root.querySelector("#co-voice-pick")?.addEventListener("change", (e) => {
       const id = knownVoiceId(e.target?.value);
       if (!id) return;
@@ -538,6 +493,35 @@ export class CoInventor {
     this.checkHealth();
   }
 
+  bindVoiceControls(dock, prefix = "") {
+    dock.querySelector(`#${prefix}co-voice`)?.addEventListener("click", () => {
+      void this.toggleVoice();
+    });
+    dock.querySelector(`#${prefix}co-voice-stop`)?.addEventListener("click", () => {
+      this.ensureVoice().hangup();
+    });
+    dock.querySelector(`#${prefix}co-voice-speaker`)?.addEventListener("click", () => {
+      const voice = this.ensureVoice();
+      voice.setSpeakerMuted(!voice.speakerMuted);
+      this.syncVoiceChrome();
+    });
+    dock.querySelector(`#${prefix}co-voice-mic`)?.addEventListener("click", () => {
+      const voice = this.ensureVoice();
+      const next = !voice.micMuted;
+      voice.setMicMuted(next);
+      if (next) this._voiceHearing = false;
+      this.syncVoiceChrome();
+    });
+  }
+
+  unmountVoiceHeader() {
+    if (this.voiceHeader) {
+      this.voiceHeader.replaceChildren();
+      this.voiceHeader.hidden = true;
+      this.voiceHeader = null;
+    }
+  }
+
   ensureVoice() {
     this._voice = sharedVoiceCallFor(this);
     return this._voice;
@@ -545,7 +529,7 @@ export class CoInventor {
 
   async toggleVoice() {
     const voice = this.ensureVoice();
-    if (voice.state !== "idle" && voice.state !== "error") return;
+    if (this._voiceStarting || (voice.state !== "idle" && voice.state !== "error")) return;
     if (this.turnOwner) this._invalidateTurn("voice");
     if (!this.interactive || this.busy) return;
     if (this.available === false || this.aiLive === false) {
@@ -555,7 +539,15 @@ export class CoInventor {
       );
       return;
     }
-    await voice.start();
+    this._voiceError = "";
+    this._voiceStarting = true;
+    this.syncVoiceChrome();
+    try {
+      await voice.start();
+    } finally {
+      this._voiceStarting = false;
+      this.syncVoiceChrome();
+    }
   }
 
   noteVoiceContext() {
@@ -610,7 +602,14 @@ export class CoInventor {
   }
 
   onVoiceState(state, detail) {
-    this.syncVoiceChrome(state, detail);
+    if (state === "error") this._voiceError = detail?.error || "Voice dropped — try again";
+    else this._voiceError = "";
+    const tutorCallOpen = isVoiceLive() && this._historyKeyForState() === "tutor";
+    if (tutorCallOpen !== this._tutorCallOpen) {
+      this._tutorCallOpen = tutorCallOpen;
+      this.onTutorCallChange?.(tutorCallOpen);
+    }
+    this.syncVoiceChrome(state);
     this.setBusyUi(this.busy);
     if (state === "idle" || state === "error") {
       this._voiceCaptionIndex = null;
@@ -729,6 +728,8 @@ export class CoInventor {
     }
     if (type === "error") {
       const msg = String(ev.error || "Voice dropped");
+      this._voiceError = msg;
+      this.syncVoiceChrome();
       this.setVoiceCaption("Co-inventor", msg);
       this.pushAssistant({
         message: msg,
@@ -751,8 +752,8 @@ export class CoInventor {
 
   _voiceStartTitle() {
     return this._historyKeyForState() === "tutor"
-      ? "Start a tutoring call"
-      : "Start a co-inventor call";
+      ? "Talk to AI tutor"
+      : "Talk to AI co-inventor";
   }
 
   _selectVoice(id) {
@@ -797,21 +798,32 @@ export class CoInventor {
     );
   }
 
-  syncVoiceChrome(state, detail) {
-    const btn = this.root?.querySelector("#co-voice");
-    if (!btn) return;
+  syncVoiceChrome(state) {
     const st = state || this._voice?.state || "idle";
     const live = st === "connecting" || st === "listening" || st === "speaking";
+    if (this.root) this.paintVoiceControls(this.root, "", st, live);
+    if (this.voiceHeader) {
+      this.paintVoiceControls(this.voiceHeader, this.voiceHeader.id + "-", st, live);
+    }
+    this.root?.classList.toggle("co-voice-live", live);
+    this.syncTutorVoiceGate();
+  }
+
+  paintVoiceControls(dock, prefix, st, live) {
+    const select = (id) => dock.querySelector(`#${prefix}${id}`);
+    const btn = select("co-voice");
+    if (!btn) return;
     const micMuted = Boolean(this._voice?.micMuted);
     const speakerMuted = Boolean(this._voice?.speakerMuted);
     const hearing = Boolean(this._voiceHearing) && !micMuted;
+    const focused = dock.ownerDocument.activeElement;
     btn.hidden = live;
     btn.classList.toggle("is-connecting", st === "connecting");
     btn.setAttribute("aria-pressed", "false");
     const idleTitle = this._voiceStartTitle();
     const titles = {
       idle: idleTitle,
-      error: detail?.error || "Voice dropped — tap to try again",
+      error: this._voiceError || "Voice dropped — tap to try again",
     };
     const locked =
       Boolean(this.busy) ||
@@ -819,6 +831,8 @@ export class CoInventor {
       this.available === false ||
       this.aiLive === false;
     btn.disabled = locked && !live;
+    const label = select("co-voice-label");
+    if (label && label.textContent !== idleTitle) label.textContent = idleTitle;
     if (btn.disabled && !live) {
       if (!this.interactive && this._lockReason) btn.title = this._lockReason;
       else if (this.aiLive === false) {
@@ -831,19 +845,20 @@ export class CoInventor {
     } else {
       btn.title = titles[st] || idleTitle;
     }
-    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-label", label ? idleTitle : btn.title);
 
-    const speaker = this.root.querySelector("#co-voice-speaker");
-    const pill = this.root.querySelector("#co-voice-mic-pill");
-    const mic = this.root.querySelector("#co-voice-mic");
-    const stop = this.root.querySelector("#co-voice-stop");
-    const pick = this.root.querySelector("#co-voice-pick");
-    const activity = this.root.querySelector("#co-voice-activity");
+    const speaker = select("co-voice-speaker");
+    const pill = select("co-voice-mic-pill");
+    const mic = select("co-voice-mic");
+    const stop = select("co-voice-stop");
+    const pick = select("co-voice-pick");
+    const activity = select("co-voice-activity");
     if (speaker) {
       speaker.hidden = !live;
       speaker.classList.toggle("is-muted", speakerMuted);
       speaker.setAttribute("aria-pressed", speakerMuted ? "true" : "false");
-      speaker.title = speakerMuted ? "Unmute co-inventor" : "Mute co-inventor";
+      const speakerName = this._historyKeyForState() === "tutor" ? "AI tutor" : "co-inventor";
+      speaker.title = `${speakerMuted ? "Unmute" : "Mute"} ${speakerName}`;
       speaker.setAttribute("aria-label", speaker.title);
     }
     if (pill) pill.hidden = !live;
@@ -865,8 +880,13 @@ export class CoInventor {
       activity.classList.toggle("is-hearing", live && hearing);
       activity.classList.toggle("is-speaking", live && st === "speaking");
     }
-    this.root?.classList.toggle("co-voice-live", live);
-    this.syncTutorVoiceGate();
+    const status = select("co-voice-status");
+    if (status) {
+      const message = this._voiceError || (st === "connecting" ? "Connecting…" : "");
+      if (status.textContent !== message) status.textContent = message;
+    }
+    if (prefix && live && focused === btn) stop?.focus({ preventScroll: true });
+    if (prefix && !live && focused === stop && !btn.disabled) btn.focus({ preventScroll: true });
   }
 
   /**
@@ -2156,6 +2176,32 @@ const WAVEFORM_ICON = `<svg class="co-voice-icon" viewBox="0 0 24 24" aria-hidde
 const SPEAKER_ICON = `<svg class="co-voice-glyph co-voice-glyph-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9.5v5h3.2L12 19.2V4.8L6.2 9.5H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 9.2a3.6 3.6 0 0 1 0 5.6M17.8 7a6.2 6.2 0 0 1 0 10"/></svg><svg class="co-voice-glyph co-voice-glyph-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9.5v5h3.2L12 19.2V4.8L6.2 9.5H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></svg>`;
 
 const MIC_ICON = `<svg class="co-voice-glyph co-voice-glyph-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20"/></svg><svg class="co-voice-glyph co-voice-glyph-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20M5 19L19 5"/></svg>`;
+
+function voiceControlsHtml(prefix = "") {
+  return `
+    <div class="co-voice-dock" id="${prefix}co-voice-dock"${prefix ? ' role="group" aria-label="AI voice controls"' : ""}>
+      <button type="button" class="co-voice-icon-btn" id="${prefix}co-voice-speaker" hidden
+        aria-pressed="false" title="Mute co-inventor">${SPEAKER_ICON}</button>
+      <div class="co-voice-mic-pill" id="${prefix}co-voice-mic-pill" hidden>
+        <span class="co-voice-activity" id="${prefix}co-voice-activity" aria-hidden="true">${WAVEFORM_ICON}</span>
+        <button type="button" class="co-voice-icon-btn co-voice-mic" id="${prefix}co-voice-mic"
+          aria-pressed="false" title="Mute microphone">${MIC_ICON}</button>
+      </div>
+      ${prefix ? "" : `
+        <label class="co-voice-pick">
+          <select id="co-voice-pick" aria-label="Co-inventor voice">${voicePickOptions(readStoredVoice())}</select>
+        </label>
+      `}
+      <button type="button" class="co-voice-btn" id="${prefix}co-voice">
+        ${WAVEFORM_ICON}
+        ${prefix ? `<span id="${prefix}co-voice-label"></span>` : ""}
+      </button>
+      <button type="button" class="co-voice-stop" id="${prefix}co-voice-stop" hidden
+        title="Hang up" aria-label="Hang up"><span class="co-voice-stop-mark" aria-hidden="true"></span></button>
+      ${prefix ? `<span class="co-voice-status" id="${prefix}co-voice-status" role="status"></span>` : ""}
+    </div>
+  `;
+}
 
 const VOICE_STORAGE_KEY = "ff-co-voice-id";
 

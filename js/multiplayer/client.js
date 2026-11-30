@@ -347,9 +347,12 @@ export class RoomClient {
    * @returns {Promise<object>} co-invent style result
    */
   requestAiAsync(body = {}, opts = {}) {
-    if (!this.ws || this.ws.readyState !== 1) {
+    const socket = this.ws;
+    if (!socket || socket.readyState !== 1) {
       return Promise.reject(new Error("not_connected"));
     }
+    const abortError = () => Object.assign(new Error("aborted"), { name: "AbortError" });
+    if (opts.signal?.aborted) return Promise.reject(abortError());
     const clientActionId = body.requestId || `co-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const voice = body.mode === "voice";
     return new Promise((resolve, reject) => {
@@ -363,6 +366,7 @@ export class RoomClient {
         fn();
       };
       const t = setTimeout(() => {
+        if (voice) cancelRequest();
         finish(() => reject(Object.assign(new Error("ai_timeout"), { code: "interrupted" })));
       }, voice ? 90000 : (opts.timeoutMs || CO_INVENT_TURN_MS));
       const off = this.on((evt) => {
@@ -415,23 +419,24 @@ export class RoomClient {
           finish(() => reject(new Error(evt.error)));
         }
       });
-      const onAbort = () => {
+      const cancelRequest = () => {
         try {
-          this.ws?.send(JSON.stringify({ type: "cancel_ai", clientActionId }));
+          // The room processes these messages in order. A voice reservation can
+          // already exist on the server while its acknowledgement is in flight.
+          socket.send(JSON.stringify(voice
+            ? { type: "finish_ai", clientActionId, ok: false }
+            : { type: "cancel_ai", clientActionId }));
         } catch {
           /* socket already closed */
         }
-        finish(() => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
       };
-      if (opts.signal) {
-        if (opts.signal.aborted) {
-          onAbort();
-          return;
-        }
-        opts.signal.addEventListener("abort", onAbort, { once: true });
-      }
+      const onAbort = () => {
+        cancelRequest();
+        finish(() => reject(abortError()));
+      };
+      opts.signal?.addEventListener("abort", onAbort, { once: true });
       try {
-        this.ws.send(
+        socket.send(
           JSON.stringify({
             type: "request_ai",
             payload: {

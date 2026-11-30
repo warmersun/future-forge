@@ -571,6 +571,7 @@ function syncVisionDockChrome(layout) {
   });
 
   layout.querySelectorAll("[data-vision-rail-toggle]").forEach((btn) => {
+    btn.disabled = layout.hasAttribute("data-tutor-call");
     btn.setAttribute("aria-expanded", tucked && !peeking ? "false" : "true");
     btn.setAttribute(
       "aria-label",
@@ -595,8 +596,9 @@ export function setVisionRailPeek(layout, peek) {
 }
 
 export function setVisionRailCollapsed(layout, collapsed, opts = {}) {
-  if (!layout) return;
+  if (!layout || (collapsed && layout.hasAttribute("data-tutor-call"))) return;
   const want = !!collapsed;
+  if (want) delete layout.dataset.visionOpenedForTutor;
   const changed = layout.classList.contains("is-vision-collapsed") !== want;
   layout.classList.toggle("is-vision-collapsed", want);
   if (!want) layout.classList.remove("is-vision-peek");
@@ -627,10 +629,28 @@ function applyVisionRailPref(layout) {
     syncVisionDockChrome(layout);
     return;
   }
-  setVisionRailCollapsed(layout, readVisionRailCollapsedPref(), {
+  const collapse = !layout.hasAttribute("data-vision-opened-for-tutor") && readVisionRailCollapsedPref();
+  setVisionRailCollapsed(layout, collapse, {
     persist: false,
     focus: false,
   });
+}
+
+export function setTutorVisionCall(layout, active) {
+  if (!layout) return;
+  layout.toggleAttribute("data-tutor-call", active);
+  if (active) {
+    layout.dataset.visionOpenedForTutor = "";
+    setVisionRailCollapsed(layout, false, { persist: false, focus: false });
+  } else {
+    syncVisionDockChrome(layout);
+  }
+}
+
+export function resetTutorVisionDock(layout) {
+  if (!layout?.hasAttribute("data-vision-opened-for-tutor")) return;
+  delete layout.dataset.visionOpenedForTutor;
+  applyVisionRailPref(layout);
 }
 
 export function wireVisionDock(layout) {
@@ -715,7 +735,7 @@ export function initVisionDocks(root = document) {
     if (document.body.classList.contains("is-quest-briefing")) return;
     const active = document.activeElement;
     const layout = workshopLayoutFor(active instanceof Element ? active : null);
-    if (!layout) return;
+    if (!layout || layout.hasAttribute("data-tutor-call")) return;
 
     if (isVisionRailPeek(layout)) {
       e.preventDefault();

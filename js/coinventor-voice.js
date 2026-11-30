@@ -83,7 +83,7 @@ export function voiceUiState() {
  * @param {() => object} opts.getContext
  * @param {(mode: string) => boolean|Promise<boolean>} [opts.beforeRequest]
  * @param {(mode: string, ok: boolean) => void} [opts.afterRequest]
- * @param {(body: object) => Promise<unknown>} [opts.transport]
+ * @param {(body: object, options: { signal: AbortSignal }) => Promise<unknown>} [opts.transport]
  * @param {(ev: object) => void} [opts.onEvent]
  * @param {(state: VoiceUiState, detail?: object) => void} [opts.onState]
  */
@@ -120,6 +120,7 @@ export function createVoiceCall(opts) {
   let contextTimer = 0;
   let startedOk = false;
   let reserved = false;
+  let startup = null;
   /** Fingerprint of the invent snapshot already given to this call. */
   let sentFp = "";
   let sentMetricsPending = false;
@@ -315,6 +316,8 @@ export function createVoiceCall(opts) {
   };
 
   const hangup = () => {
+    startup?.abort();
+    startup = null;
     if (contextTimer) {
       clearTimeout(contextTimer);
       contextTimer = 0;
@@ -464,7 +467,7 @@ export function createVoiceCall(opts) {
     }
   };
 
-  const attachGraph = async (stream) => {
+  const attachGraph = async (stream, signal) => {
     mediaStream = stream;
     sourceNode = audioCtx.createMediaStreamSource(stream);
     const silent = audioCtx.createGain();
@@ -472,6 +475,7 @@ export function createVoiceCall(opts) {
     let captureNode = null;
     try {
       await audioCtx.audioWorklet.addModule(CAPTURE_WORKLET_URL);
+      if (signal.aborted) return;
       const node = new AudioWorkletNode(audioCtx, "voice-capture");
       node.port.onmessage = (ev) => {
         if (micMuted) return;
@@ -480,6 +484,7 @@ export function createVoiceCall(opts) {
       };
       captureNode = node;
     } catch {
+      if (signal.aborted) return;
       captureNode = audioCtx.createScriptProcessor(2048, 1, 1);
       captureNode.onaudioprocess = (ev) => {
         if (micMuted) return;
@@ -534,6 +539,8 @@ export function createVoiceCall(opts) {
           channelCount: 1,
         },
       });
+      // Permission can be denied before the asynchronous turn check finishes.
+      void micPromise.catch(() => {});
       audioCtx = new AudioContext();
       ensurePlaybackGain();
       void audioCtx.resume().catch(() => {});
@@ -563,22 +570,31 @@ export function createVoiceCall(opts) {
     sentMetricsPending = Boolean(ctx.metricsPending);
     pendingFp = "";
     pendingContext = null;
+    startup = new AbortController();
+    const { signal } = startup;
+    const cancelled = new Promise((resolve) => {
+      signal.addEventListener("abort", () => resolve(null), { once: true });
+    });
     live = call;
     setState("connecting");
     startedOk = false;
     try {
-      const streamPromise = micPromise;
+      const stream = await Promise.race([micPromise, cancelled]);
+      if (signal.aborted) return;
       if (typeof opts.transport === "function") {
-        await opts.transport({
+        const admission = opts.transport({
           mode: "voice",
           clientSessionId: getClientSessionId(),
           context: ctx,
           reservedAp: 1,
           tutor: Boolean(ctx.tutorMode),
-        });
+        }, { signal });
+        await Promise.race([admission, cancelled]);
       }
+      if (signal.aborted) return;
       const res = await apiFetch("/api/co-invent-voice/session", {
         method: "POST",
+        signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           clientSessionId: getClientSessionId(),
@@ -587,6 +603,7 @@ export function createVoiceCall(opts) {
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (signal.aborted) return;
       if (!res.ok) {
         if (data.error === "sign_in_required" && isClerkReady()) openCloudSignIn();
         throw new Error(cloudQuotaText(data));
@@ -605,7 +622,12 @@ export function createVoiceCall(opts) {
           clearTimeout(t);
           reject(new Error("Voice socket failed"));
         };
+        ws.onclose = () => {
+          clearTimeout(t);
+          reject(new Error("Voice socket closed"));
+        };
       });
+      if (signal.aborted) return;
       ws.onmessage = (ev) => {
         if (typeof ev.data !== "string") return;
         let event;
@@ -622,14 +644,10 @@ export function createVoiceCall(opts) {
         }
       };
       sendJson({ type: "auth", sessionId: data.sessionId, token: data.token });
-      const stream = await streamPromise;
-      if (live !== call) {
-        stopStream(stream);
-        return;
-      }
-      await attachGraph(stream);
-      scheduleContextFlush();
+      await attachGraph(stream, signal);
+      if (!signal.aborted) scheduleContextFlush();
     } catch (e) {
+      if (signal.aborted) return;
       const msg = String(e?.message || e);
       emit({ type: "error", error: msg });
       hangup();
@@ -773,7 +791,7 @@ export function sharedVoiceCallFor(host) {
     beforeRequest: (mode) =>
       boundHost?.beforeRequest ? boundHost.beforeRequest(mode) : true,
     afterRequest: (mode, ok) => boundHost?.afterRequest?.(mode, ok),
-    transport: (body) => boundHost?.transport?.(body),
+    transport: (body, options) => boundHost?.transport?.(body, options),
     onEvent: (ev) => boundHost?.onVoiceEvent?.(ev),
     onState: (st, detail) => boundHost?.onVoiceState?.(st, detail),
   });

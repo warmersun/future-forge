@@ -97,6 +97,10 @@ function syncButtons(doc) {
   hostPaneIcons(doc);
 }
 
+function tutorCallKeepsPaneHome(doc, id) {
+  return id === "coinventor" && Boolean(doc.querySelector("#screen-workshop [data-tutor-call]"));
+}
+
 function syncTabs(doc) {
   const panel = doc.querySelector("#screen-workshop .vision-panel");
   const visionAway = awayId === "vision";
@@ -347,7 +351,7 @@ async function popupFeatures(win) {
 }
 
 async function togglePane(doc, win, id) {
-  if (!PANES[id] || busy) return;
+  if (!PANES[id] || busy || tutorCallKeepsPaneHome(doc, id)) return;
   if (awayId === id) {
     restore(doc);
     closePopup();
@@ -362,7 +366,7 @@ async function togglePane(doc, win, id) {
   home = marker;
   try {
     const features = await popupFeatures(win);
-    if (!marker.isConnected) return;
+    if (!marker.isConnected || tutorCallKeepsPaneHome(doc, id)) return;
     suppressClose = true;
     let pop = popup && !popup.closed ? popup : null;
     const url = paneUrl(win);
@@ -383,6 +387,10 @@ async function togglePane(doc, win, id) {
     if (!marker.isConnected || !el.isConnected) {
       marker.remove();
       home = null;
+      return;
+    }
+    if (tutorCallKeepsPaneHome(doc, id)) {
+      closePopup();
       return;
     }
     place(pop, doc, win, el, id);

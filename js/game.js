@@ -51,9 +51,9 @@ import {
   bringAssessmentHome,
   bringCoInventorHome,
   initSecondScreen,
-} from "./second-screen.js?v=calm-stage-2";
+} from "./second-screen.js?v=hud-voice-1";
 import { claimOverlay } from "./overlay-queue.js";
-import { CoInventor, hangupVoice } from "./coinventor.js?v=calm-stage-1";
+import { CoInventor, hangupVoice } from "./coinventor.js?v=hud-voice-1";
 import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=voice-19";
 import { pathwayTilesForHow } from "./coinventor-how-apply.js?v=stream-1";
 import {
@@ -376,7 +376,7 @@ import {
   stopReadAloud,
   setReadAloudToast,
 } from "./read-aloud.js";
-import { initFriendsUi } from "./multiplayer/ui.js?v=stream-2";
+import { initFriendsUi } from "./multiplayer/ui.js?v=hud-voice-1";
 import { createHotseatBridge } from "./multiplayer/hotseat-bridge.js?v=hotseat-summon-2";
 import { createRoomBridge } from "./multiplayer/room-bridge.js?v=crisis-role-3";
 import {
@@ -393,6 +393,8 @@ import {
   isCoInventorTabMode,
   isVisionStackMode,
   revealVisionPanel,
+  setTutorVisionCall,
+  resetTutorVisionDock,
   CO_TAB_MQ,
 } from "./tech-drawer.js";
 import {
@@ -894,6 +896,10 @@ function assessmentPaneAway() {
   );
 }
 
+function workshopTutorCallActive() {
+  return Boolean($("#screen-workshop [data-tutor-call]"));
+}
+
 function applyInventSidePanes() {
   const visionAway = visionPaneAway();
   const coTab = isCoInventorTabMode();
@@ -917,17 +923,29 @@ function applyInventSidePanes() {
     tab = visionAway ? "coinventor" : "vision";
   }
   const panel = document.querySelector("#screen-workshop .vision-panel");
+  const tutorCall = workshopTutorCallActive();
+  const tutorUsesTab = tutorCall && (coTab || visionAway);
+  const tutorWithAssessment = tutorUsesTab && tab === "assessment";
+  panel?.querySelectorAll(".side-tab[data-tab]").forEach((btn) => {
+    btn.disabled = tutorUsesTab && btn.dataset.tab !== "coinventor" && btn.dataset.tab !== "assessment";
+  });
+  panel?.querySelectorAll('[data-second-screen="coinventor"], #co-collapse-toggle').forEach((btn) => {
+    btn.disabled = tutorCall;
+  });
+  if (tutorUsesTab && !tutorWithAssessment) tab = "coinventor";
   panel?.classList.remove("is-vision-split", "is-tutor-split");
   panel?.classList.toggle("is-vision-away", visionAway);
   panel?.classList.toggle("is-co-tabbed", Boolean(coTab));
+  panel?.classList.toggle("is-tutor-assessment", tutorWithAssessment);
   if (coTab || visionAway) {
     panel?.classList.remove("is-co-collapsed");
   } else if (panel && state.coInventorCollapsed != null) {
-    panel.classList.toggle("is-co-collapsed", Boolean(state.coInventorCollapsed));
+    const collapsed = !tutorCall && Boolean(state.coInventorCollapsed);
+    panel.classList.toggle("is-co-collapsed", collapsed);
     const button = panel.querySelector("#co-collapse-toggle");
     if (button) {
-      button.setAttribute("aria-expanded", String(!state.coInventorCollapsed));
-      const label = `${state.coInventorCollapsed ? "Expand" : "Collapse"} AI co-inventor`;
+      button.setAttribute("aria-expanded", String(!collapsed));
+      const label = `${collapsed ? "Expand" : "Collapse"} AI co-inventor`;
       button.setAttribute("aria-label", label);
       button.title = label;
     }
@@ -947,7 +965,7 @@ function applyInventSidePanes() {
   }
   if (stack) stack.hidden = false;
   if (vision) vision.hidden = tab !== "vision";
-  if (co) co.hidden = coTab || visionAway ? tab !== "coinventor" : false;
+  if (co) co.hidden = (coTab || visionAway) && tab !== "coinventor" && !tutorWithAssessment;
   if (trace) trace.hidden = tab !== "aitrace";
   if (log) log.hidden = tab !== "log";
   if (tilePane) tilePane.hidden = tab !== "assessment";
@@ -4844,7 +4862,6 @@ function tips() {
 }
 
 /* —— Screens —— */
-/** The waveform hangup is on the workshop compose bar. */
 function hangupVoiceOnScreenChange(prevScreenId, nextScreenId) {
   if (voiceHangsUpOnScreenChange(prevScreenId, nextScreenId)) hangupVoice();
 }
@@ -4862,6 +4879,7 @@ function resetWorkshopScroll() {
 }
 
 function setCoInventorCollapsed(collapsed) {
+  if (collapsed && workshopTutorCallActive()) return;
   state.coInventorCollapsed = Boolean(collapsed);
   const panel = document.querySelector("#screen-workshop .vision-panel");
   if (
@@ -4962,6 +4980,9 @@ function showScreen(id) {
   if (id !== "workshop") suspendCapabilityExplorer();
   if (prevScreen === "workshop" && id !== "workshop") crisisIntroduction.reset();
   hangupVoiceOnScreenChange(prevScreen, id);
+  if (prevScreen === "workshop" && id !== "workshop") {
+    resetTutorVisionDock($("#screen-workshop .workshop-layout"));
+  }
   if (id !== "workshop") {
     try {
       guidedTour.close();
@@ -19640,6 +19661,10 @@ function bindCoInventorTabMode() {
   const mql = window.matchMedia(CO_TAB_MQ);
   const onChange = () => {
     if (!mql.matches) bringAssessmentHome(document);
+    if (workshopTutorCallActive()) {
+      setSideTab("coinventor");
+      return;
+    }
     if (
       !mql.matches &&
       (state.sideTab === "coinventor" || state.sideTab === "assessment") &&
@@ -19662,11 +19687,15 @@ function bindCoInventorTabMode() {
 function setSideTab(tab) {
   const visionAway = visionPaneAway();
   const coTab = isCoInventorTabMode();
-  const assessmentAway = assessmentPaneAway();
+  const assessmentAvailable = coTab && !assessmentPaneAway();
+  const tutorCall = workshopTutorCallActive();
+  if (tutorCall && (coTab || visionAway) && !(tab === "assessment" && assessmentAvailable)) {
+    tab = "coinventor";
+  }
   if (tab === "coinventor" && !visionAway && !coTab) tab = "vision";
   if (tab === "vision" && visionAway) tab = "coinventor";
   if (tab === "aitrace" && !state.developer) tab = visionAway ? "coinventor" : "vision";
-  if (tab === "assessment" && (!coTab || assessmentAway)) {
+  if (tab === "assessment" && !assessmentAvailable) {
     tab = visionAway ? "coinventor" : "vision";
   }
   if (tab !== "aitrace" && tab !== "log" && tab !== "coinventor" && tab !== "assessment") tab = "vision";
@@ -19680,6 +19709,9 @@ function setSideTab(tab) {
     btn.setAttribute("aria-selected", on ? "true" : "false");
   });
   applyInventSidePanes();
+  if (tab === "assessment" && tutorCall) {
+    $("#side-assessment")?.scrollIntoView({ block: "nearest" });
+  }
   if (same) return;
   if (tab === "vision" || tab === "coinventor") {
     ensureCoInventor();
@@ -19882,6 +19914,20 @@ function coInventorRootEl() {
   return $("#co-inventor-root");
 }
 
+function onWorkshopTutorCallChange(active) {
+  const layout = $("#screen-workshop .workshop-layout");
+  setTutorVisionCall(layout, active);
+  if (active) {
+    bringCoInventorHome(document);
+    setCoInventorCollapsed(false);
+    if (isCoInventorTabMode() || visionPaneAway()) setSideTab("coinventor");
+    if (isVisionStackMode()) {
+      $("#side-coinventor")?.scrollIntoView({ block: "start" });
+    }
+  }
+  applyInventSidePanes();
+}
+
 function hexInventSurface() {
   return state.screen === "workshop" && isHexInventUi() ? "hex" : "legacy";
 }
@@ -19930,7 +19976,10 @@ function ensureCoInventor() {
   if (!root) return state.coInventor;
   const roomTransport = roomCoInventTransport();
   // The second-screen popup must not keep a co-inventor that this screen is about to replace.
-  if (state.coInventor?.root && state.coInventor.root !== root) bringCoInventorHome(document);
+  if (state.coInventor?.root && state.coInventor.root !== root) {
+    bringCoInventorHome(document);
+    state.coInventor.unmountVoiceHeader();
+  }
   // Remount when switching Invent ↔ Challenge ↔ Deploy so the panel lives on the active screen
   if (state.coInventor && state.coInventor.root === root) {
     state.coInventor.surface = hexInventSurface();
@@ -20090,7 +20139,10 @@ function ensureCoInventor() {
     },
     transport: roomTransport,
   });
-  state.coInventor.mount(root);
+  state.coInventor.mount(root, root.id === "co-inventor-root" ? {
+    voiceHeader: $("#workshop-ai-voice"),
+    onTutorCallChange: onWorkshopTutorCallChange,
+  } : undefined);
   if (prevHistories) {
     state.coInventor.importHistories(prevHistories);
   }
@@ -23803,6 +23855,7 @@ function bind() {
   });
 
   document.addEventListener("ff-co-inventor-toggle-collapse", () => {
+    if (workshopTutorCallActive()) return;
     const panel = document.querySelector("#screen-workshop .vision-panel");
     if (
       panel?.classList.contains("is-co-tabbed") ||

@@ -28,7 +28,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
     />
     <title>Future Forge — Invent Tomorrow</title>
     <link rel="icon" href="assets/brand/ff-mark-hex.png" type="image/png" />
-    <link rel="stylesheet" href="css/styles.css?v=ontology-9" />
+    <link rel="stylesheet" href="css/styles.css?v=hud-voice-1" />
   </head>
   <body class="ontology-board">
     <div id="ff-account" hidden>
@@ -447,6 +447,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           <button type="button" class="btn btn-ghost btn-sm" id="btn-hs-rotate">Pass device →</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-hs-leave">Exit</button>
         </div>
+        <div class="hud-ai-voice" id="hs-ai-voice" data-ai-voice-header hidden></div>
       </header>
       <!-- Play: same 3-column shell as solo workshop (mission pick uses solo global/mission screens) -->
       <div id="hs-play" class="workshop-layout mp-workshop" hidden>
@@ -739,6 +740,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           </button>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-mp-leave">Leave room</button>
         </div>
+        <div class="hud-ai-voice" id="mp-ai-voice" data-ai-voice-header hidden></div>
       </header>
 
       <div id="mp-play" class="workshop-layout mp-workshop">
@@ -1118,6 +1120,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
             ?
           </button>
         </div>
+        <div class="hud-ai-voice" id="workshop-ai-voice" data-ai-voice-header hidden></div>
       </header>
 
       <!-- Multiplayer chrome: invent tabs + unified End turn button (online rooms & hotseat) -->
@@ -2685,6 +2688,6 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
     <script src="js/vendor/chart.umd.min.js"></script>
     <script src="js/vendor/chartjs-plugin-annotation.min.js"></script>
-    <script type="module" src="js/main.js?v=ontology-9"></script>
+    <script type="module" src="js/main.js?v=hud-voice-1"></script>
   </body>
 </html>

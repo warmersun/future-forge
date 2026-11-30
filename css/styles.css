@@ -10758,6 +10758,41 @@ body.is-quest-briefing .workshop-layout > .vision-panel:has(.vision-canvas-wrap.
   display: none !important;
 }
 
+.hud-ai-voice {
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+
+.hud-ai-voice .co-voice-dock {
+  justify-content: flex-end;
+}
+
+.hud-ai-voice .co-voice-btn {
+  width: auto;
+  max-width: 100%;
+  gap: 0.35rem;
+  padding-inline: 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.hud-ai-voice .co-voice-icon {
+  flex: none;
+  color: var(--co-voice-wave, #3b82f6);
+}
+
+.co-voice-status {
+  max-width: min(22rem, 100%);
+  overflow-wrap: anywhere;
+  color: var(--text-mute);
+  font-size: 0.75rem;
+}
+
+.co-voice-status:empty {
+  position: absolute;
+}
+
 .co-voice-icon-btn {
   width: 36px;
   height: 36px;
@@ -14420,9 +14455,51 @@ body.ff-second-pane .btn-second-screen {
 
 /* Phone stacks the vision band above the board. One tab fills that band. */
 @media (max-width: 719px) {
-  #screen-workshop .workshop-layout > .vision-panel.is-co-tabbed:not(:has(.vision-canvas-wrap.is-briefing)) {
+  #screen-workshop .workshop-layout > .vision-panel.is-co-tabbed:not(.is-tutor-assessment, :has(.vision-canvas-wrap.is-briefing)) {
     height: min(58vh, 28rem);
     max-height: min(58vh, 28rem);
+  }
+}
+
+#screen-workshop .vision-panel.is-tutor-assessment > .vision-co-stack {
+  overflow-y: auto;
+}
+
+#screen-workshop .vision-panel.is-tutor-assessment #side-assessment {
+  flex: 2 1 0;
+  min-height: 10rem;
+}
+
+#screen-workshop .vision-panel.is-tutor-assessment #side-coinventor {
+  flex: 3 1 0;
+  min-height: 20rem;
+}
+
+#screen-workshop .vision-panel.is-tutor-assessment .co-actions,
+#screen-workshop .vision-panel.is-tutor-assessment .co-compose {
+  display: none;
+}
+
+#screen-workshop .vision-panel.is-tutor-assessment .co-inventor-root {
+  overflow-y: auto;
+}
+
+#screen-workshop .vision-panel.is-tutor-assessment .co-messages {
+  min-height: 6rem;
+}
+
+@media (max-width: 1024px) {
+  #screen-workshop .workshop-layout > .vision-panel.is-tutor-assessment {
+    height: auto;
+    max-height: none;
+  }
+
+  #screen-workshop .vision-panel.is-tutor-assessment #side-assessment {
+    flex: 0 0 14rem;
+  }
+
+  #screen-workshop .vision-panel.is-tutor-assessment #side-coinventor {
+    flex: 0 0 22rem;
   }
 }
 

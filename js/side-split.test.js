@@ -123,10 +123,12 @@ describe("workshop shared upper pane", () => {
         toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       },
       querySelector() { return stack; },
+      querySelectorAll() { return []; },
     };
     const state = {};
     const apply = runInNewContext(`(${source.slice(start, end)})`, {
       state,
+      workshopTutorCallActive: () => false,
       visionPaneAway: () => false,
       isCoInventorTabMode: () => false,
       document: {
@@ -157,7 +159,9 @@ describe("workshop shared upper pane", () => {
     const source = readFileSync(new URL("./game.js", import.meta.url), "utf8");
     const start = source.indexOf("function applyInventSidePanes()");
     const end = source.indexOf("function seedLearningVisionStill()", start);
-    const panes = Object.fromEntries(["vision", "coinventor", "log", "aitrace"].map((id) => [
+    const tabStart = source.indexOf("function setSideTab(tab)");
+    const tabEnd = source.indexOf("/** Stay pinned", tabStart);
+    const panes = Object.fromEntries(["vision", "coinventor", "log", "aitrace", "assessment"].map((id) => [
       `#side-${id}`,
       { hidden: false, classList: { add(name) { this[name] = true; } } },
     ]));
@@ -172,12 +176,23 @@ describe("workshop shared upper pane", () => {
         toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       },
       querySelector() { return stack; },
+      querySelectorAll() { return []; },
     };
     const state = {};
-    const apply = runInNewContext(`(${source.slice(start, end)})`, {
+    let tutorCall = false;
+    const { apply, setTab } = runInNewContext(`
+      ${source.slice(start, end)}
+      ${source.slice(tabStart, tabEnd)}
+      ({ apply: applyInventSidePanes, setTab: setSideTab })
+    `, {
       state,
+      $: (selector) => selector === "#side-assessment" ? { scrollIntoView() {} } : null,
+      $$: () => [],
+      workshopTutorCallActive: () => tutorCall,
       visionPaneAway: () => false,
+      assessmentPaneAway: () => false,
       isCoInventorTabMode: () => true,
+      refreshCoachMarks() {},
       document: {
         querySelector: (selector) => selector.includes(".vision-panel") ? panel : panes[selector],
         dispatchEvent() {},
@@ -195,6 +210,23 @@ describe("workshop shared upper pane", () => {
         assert.equal(panes[`#side-${id}`].hidden, id !== tab);
       }
     }
+    state.sideTab = "vision";
+    tutorCall = true;
+    apply();
+    assert.equal(panes["#side-coinventor"].hidden, false);
+    assert.equal(panes["#side-vision"].hidden, true);
+
+    setTab("assessment");
+    assert.equal(state.sideTab, "assessment");
+    assert.equal(panes["#side-assessment"].hidden, false);
+    assert.equal(panes["#side-coinventor"].hidden, false);
+    assert.equal(classes.has("is-tutor-assessment"), true);
+
+    tutorCall = false;
+    apply();
+    assert.equal(panes["#side-assessment"].hidden, false);
+    assert.equal(panes["#side-coinventor"].hidden, true);
+    assert.equal(classes.has("is-tutor-assessment"), false);
   });
 
   it("uncollapses co-inventor and switches cleanly to Log when Future vision is on a second screen (tall)", () => {
@@ -216,10 +248,12 @@ describe("workshop shared upper pane", () => {
         toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       },
       querySelector() { return stack; },
+      querySelectorAll() { return []; },
     };
     const state = { coInventorCollapsed: true, sideTab: "vision" };
     const apply = runInNewContext(`(${source.slice(start, end)})`, {
       state,
+      workshopTutorCallActive: () => false,
       visionPaneAway: () => true,
       isCoInventorTabMode: () => false,
       document: {
@@ -260,10 +294,12 @@ describe("workshop shared upper pane", () => {
         toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       },
       querySelector() { return stack; },
+      querySelectorAll() { return []; },
     };
     const state = { coInventorCollapsed: true, sideTab: "assessment" };
     const apply = runInNewContext(`(${source.slice(start, end)})`, {
       state,
+      workshopTutorCallActive: () => false,
       visionPaneAway: () => true,
       isCoInventorTabMode: () => true,
       document: {
