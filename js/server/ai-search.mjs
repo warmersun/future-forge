@@ -27,6 +27,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 export const AI_SEARCH_MODES = new Set([
   "assess-feasibility",
+  "assess-pathway-feasibility",
   "idea-sparks",
   "fact-check-argument",
 ]);
@@ -35,6 +36,7 @@ export const SEARCH_TOOLS = [{ type: "web_search" }, { type: "x_search" }];
 
 export const SEARCH_MAX_OUTPUT_TOKENS = {
   "assess-feasibility": 600,
+  "assess-pathway-feasibility": 600,
   "idea-sparks": 900,
   "fact-check-argument": 500,
 };

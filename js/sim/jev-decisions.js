@@ -62,6 +62,69 @@ export const PLAIN_OPTIONS = Object.freeze({
   not_possible: { code: "not_possible", level: "red", label: "Not physically possible" },
 });
 
+export const PATHWAY_TIMING_OPTIONS = Object.freeze({
+  coherent_in_year: {
+    code: "coherent_in_year",
+    level: "green",
+    pct: 82,
+    label: "Combined pathway is feasible in this year",
+  },
+  rd_hardened_in_year: {
+    code: "rd_hardened_in_year",
+    level: "green",
+    pct: 76,
+    label: "Feasible with extra R&D on hard parts",
+  },
+  thin_integration: {
+    code: "thin_integration",
+    level: "yellow",
+    pct: 55,
+    label: "Integration between ideas is vague",
+  },
+  missing_handoff: {
+    code: "missing_handoff",
+    level: "yellow",
+    pct: 52,
+    label: "Missing physical or operational handoff",
+  },
+  scale_not_ready: {
+    code: "scale_not_ready",
+    level: "yellow",
+    pct: 54,
+    label: "Combined scale not yet demonstrated",
+  },
+  uncertain_pathway: {
+    code: "uncertain_pathway",
+    level: "yellow",
+    pct: 52,
+    label: "Uncertain whole-pathway readiness",
+  },
+  contradictory_parts: {
+    code: "contradictory_parts",
+    level: "red",
+    pct: 22,
+    label: "Parts contradict or fail to connect",
+  },
+  too_early: {
+    code: "too_early",
+    level: "red",
+    pct: 22,
+    label: "Combined claims too early for this year",
+  },
+  blocked_by_rules: {
+    code: "blocked_by_rules",
+    level: "red",
+    pct: 20,
+    label: "Blocked by quest rules or limits",
+  },
+  not_possible: {
+    code: "not_possible",
+    level: "red",
+    pct: 18,
+    label: "Combined mechanism not physically possible",
+  },
+});
+
 export const BACKCAST_GAP_LABEL = "Beyond known forecasts";
 
 export const SCORE_OPTIONS = Object.freeze({
@@ -568,6 +631,243 @@ export function decideAssessPlain(answers = {}) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* 2b. assess-pathway-feasibility                                             */
+/* -------------------------------------------------------------------------- */
+
+function semanticPartTiming(level) {
+  if (level === "green") return "feasible_in_year";
+  if (level === "red") return "not_feasible_in_year";
+  return "partial_stretch_in_year";
+}
+
+function semanticRdOutcome(rdBoost) {
+  const factor = Number(rdBoost?.factor);
+  if (!Number.isFinite(factor)) return null;
+  if (factor > 1) {
+    return {
+      outcome: "succeeded_via_extra_rd",
+      note: `Hard invent that succeeded at extra R&D cost (${factor}x readiness boost).`,
+    };
+  }
+  if (factor < 1) {
+    return {
+      outcome: "stumbled_in_rd",
+      note: `Extra R&D investment stumbled (${factor}x readiness multiplier).`,
+    };
+  }
+  return {
+    outcome: "baseline_rd",
+    note: "Extra R&D investment yielded baseline readiness (1x).",
+  };
+}
+
+/**
+ * Build TypeSafe state + bundled atomic questions for `assess-pathway-feasibility`.
+ * Evaluates the whole pathway as one combined system, honoring per-idea R&D outcomes.
+ * @param {object} payload - Payload produced by buildFastPayload("assess-pathway-feasibility", context)
+ */
+export function buildAssessPathwayFeasibilityRequest(payload = {}) {
+  const year = Number(payload.year) || 2026;
+  const pw = payload?.pathway && typeof payload.pathway === "object" ? payload.pathway : {};
+  const rawParts = Array.isArray(pw.ingredients) ? pw.ingredients : [];
+
+  const parts = rawParts.slice(0, 8).map((ing) => {
+    const rd = semanticRdOutcome(ing?.rdBoost);
+    return {
+      title: clip(ing?.title, 80) || "Idea",
+      techId: ing?.techId ? String(ing.techId) : "non_emtech",
+      world: ing?.world ? String(ing.world) : "plain",
+      howText: clip(ing?.howText, 800),
+      individualAssessment: semanticPartTiming(ing?.timingLevel),
+      ...(ing?.timingReason ? { individualNote: clip(ing.timingReason, 280) } : {}),
+      ...(rd ? { rdOutcome: rd.outcome, rdNote: rd.note } : {}),
+    };
+  });
+
+  const hasRdSuccess = rawParts.some((ing) => Number(ing?.rdBoost?.factor) > 1);
+  const needsBridge = Boolean(pw.needsBridge);
+
+  const technologies = (Array.isArray(payload.stack) ? payload.stack : [])
+    .slice(0, 8)
+    .map((t) => ({
+      id: String(t.id || ""),
+      name: clip(t.name || t.id, 80),
+      domain: t.domain || null,
+      summary: clip(t.summary, 240),
+      readinessInQuestYear: precomputeReadyStatus(t.readyYear, year),
+    }))
+    .filter((t) => t.id || t.name);
+
+  const synergies = (Array.isArray(pw.convergences) ? pw.convergences : [])
+    .slice(0, 4)
+    .map((c) => ({
+      title: clip(c?.title, 80) || "Synergy",
+      ...(c?.reason ? { reason: clip(c.reason, 220) } : {}),
+    }));
+
+  const rules = formatRules(payload.rules);
+  const briefing = clip(payload.briefing, 1400) || null;
+  const grounding = clip(payload.grounding, 2400) || null;
+  const acceptedFacts = formatAcceptedFacts(payload);
+  const capabilityCalendar = formatWorldClock(payload.worldClock, year);
+
+  const combinedMechanism =
+    clip(pw.howText, 2000) ||
+    parts.map((p) => p.howText).filter(Boolean).join("\n\n").slice(0, 2000);
+
+  const state = {
+    questYear: year,
+    ...(payload.place ? { place: clip(payload.place, 120) } : {}),
+    pathway: {
+      combinedMechanism,
+      mechanismWasEditedByPlayer: Boolean(pw.hasCustomHow),
+      missingBitsAtomsBridge: needsBridge,
+      parts,
+      ...(synergies.length ? { synergies } : {}),
+    },
+    ...(technologies.length ? { technologies } : {}),
+    ...(briefing ? { questBriefing: briefing } : {}),
+    ...(rules ? { questRules: rules } : {}),
+    ...(grounding ? { questGrounding: grounding } : {}),
+    ...(capabilityCalendar ? { capabilityCalendar } : {}),
+    ...(acceptedFacts ? { acceptedFacts } : {}),
+  };
+
+  /** @type {Record<string, object>} */
+  const questions = {
+    parts_integrate_coherently: {
+      type: "noul",
+      instructions:
+        "Do the ideas in `pathway.parts` and `pathway.combinedMechanism` connect into a concrete, workable end-to-end process without unexplained gaps?",
+      criteria: {
+        true: "The parts fit together and describe concrete steps showing how one part feeds, enables, or supports the rest of the pathway.",
+        false: "The parts are unrelated, leave an unexplained leap between them, or `pathway.combinedMechanism` is too vague to tell how they operate together.",
+      },
+    },
+    parts_contradict: {
+      type: "noul",
+      instructions:
+        "Do any parts in `pathway.parts` or claims in `pathway.combinedMechanism` directly contradict each other or make the combined system mutually incompatible?",
+      criteria: {
+        true: "Two or more parts work against each other, rely on conflicting assumptions, or cancel each other out.",
+        false: "The parts are mutually compatible and can operate within the same workflow or system.",
+      },
+    },
+    combined_physically_impossible: {
+      type: "noul",
+      instructions:
+        "Does `pathway.combinedMechanism` rely on magic, fantasy, physics-breaking claims, or routine far-future science fiction (such as teleportation, perpetual motion, mind uploading, or routine consumer flying cars)?",
+      criteria: {
+        true: "Relies on impossible physics, magic, or far-future sci-fi treated as routine.",
+        false: "Describes a plausible real-world engineering, operational, or emerging technology combination.",
+      },
+    },
+    combined_readiness: {
+      type: "choice",
+      instructions:
+        "For `questYear`, taking `pathway.parts` (where `rdOutcome` equal to `succeeded_via_extra_rd` means that hard part succeeded at extra R&D cost), `pathway.combinedMechanism`, `technologies`, `capabilityCalendar` (`already_demonstrated_by_quest_year` vs `not_yet_ready_in_quest_year`), and `acceptedFacts` together, what is the technical readiness of this combined pathway as a whole?",
+      criteria: {
+        demonstrated_in_year:
+          "The combined system and workflow in `pathway.combinedMechanism` are operationally possible by `questYear`, honoring parts that succeeded via extra R&D (`succeeded_via_extra_rd`) or are backed by `already_demonstrated_by_quest_year` milestones or `acceptedFacts`.",
+        scale_or_handoff_gap:
+          "The underlying technologies exist by `questYear`, but combining them at the claimed scale, orchestration level, or physical-to-digital handoff is a stretch not yet demonstrated.",
+        too_early:
+          "The combined pathway depends on technical capability that does not exist yet in `questYear` (and is not overcome by `succeeded_via_extra_rd`), or relies on a `not_yet_ready_in_quest_year` milestone as if it were already working.",
+      },
+    },
+  };
+
+  if (rules || briefing || grounding) {
+    questions.violates_hard_limit = {
+      type: "noul",
+      instructions:
+        "Does `pathway.combinedMechanism` directly violate an explicit ban, law, ration, or stated 'cannot / not yet possible' prohibition in `questRules`, `questBriefing`, or `questGrounding` (ignoring items overturned by `acceptedFacts`)?",
+      criteria: {
+        true: "Directly contradicts an explicit prohibition, ban, or stated 'not yet possible' limit in the quest texts, and no entry in `acceptedFacts` overturns it.",
+        false: "Does not contradict any explicit prohibition or impossibility stated in the quest texts.",
+      },
+    };
+  }
+
+  return { state, questions, meta: { year, hasRdSuccess, needsBridge } };
+}
+
+/**
+ * Deterministic truth table for `assess-pathway-feasibility`.
+ * @param {Record<string, object>} answers
+ * @param {object} [payload]
+ * @param {object} [meta]
+ */
+export function decideAssessPathwayFeasibility(answers = {}, payload = {}, meta = {}) {
+  const integrates = noulVal(answers, "parts_integrate_coherently");
+  const contradicts = noulVal(answers, "parts_contradict");
+  const impossible = noulVal(answers, "combined_physically_impossible");
+  const violatesLimit = noulVal(answers, "violates_hard_limit");
+  const readiness = choiceVal(answers, "combined_readiness");
+  const needsBridge = Boolean(meta?.needsBridge ?? payload?.pathway?.needsBridge);
+  const hasRdSuccess = Boolean(
+    meta?.hasRdSuccess ??
+      (Array.isArray(payload?.pathway?.ingredients) &&
+        payload.pathway.ingredients.some((i) => Number(i?.rdBoost?.factor) > 1))
+  );
+
+  let opt = PATHWAY_TIMING_OPTIONS.uncertain_pathway;
+
+  if (impossible !== null && impossible >= THRESHOLDS.NOUL_YES) {
+    opt = PATHWAY_TIMING_OPTIONS.not_possible;
+  } else if (violatesLimit !== null && violatesLimit >= THRESHOLDS.NOUL_YES) {
+    opt = PATHWAY_TIMING_OPTIONS.blocked_by_rules;
+  } else if (contradicts !== null && contradicts >= THRESHOLDS.NOUL_YES) {
+    opt = PATHWAY_TIMING_OPTIONS.contradictory_parts;
+  } else if (readiness === "too_early") {
+    opt = PATHWAY_TIMING_OPTIONS.too_early;
+  } else if (readiness === "scale_or_handoff_gap") {
+    opt = needsBridge
+      ? PATHWAY_TIMING_OPTIONS.missing_handoff
+      : PATHWAY_TIMING_OPTIONS.scale_not_ready;
+  } else if (integrates !== null && integrates < THRESHOLDS.NOUL_NO) {
+    opt = PATHWAY_TIMING_OPTIONS.thin_integration;
+  } else if (readiness === "demonstrated_in_year") {
+    if (integrates !== null && integrates < THRESHOLDS.NOUL_YES) {
+      opt = PATHWAY_TIMING_OPTIONS.thin_integration;
+    } else if (needsBridge) {
+      opt = PATHWAY_TIMING_OPTIONS.missing_handoff;
+    } else if (hasRdSuccess) {
+      opt = PATHWAY_TIMING_OPTIONS.rd_hardened_in_year;
+    } else {
+      opt = PATHWAY_TIMING_OPTIONS.coherent_in_year;
+    }
+  }
+
+  // Monotonicity guard in code: later year for the same pathway cannot score harsher than priorTiming.
+  const prior = payload?.priorTiming;
+  if (
+    prior &&
+    typeof prior === "object" &&
+    Number(payload?.year) > Number(prior.year) &&
+    ["green", "yellow", "red"].includes(String(prior.level || ""))
+  ) {
+    const rank = { red: 0, yellow: 1, green: 2 };
+    if (rank[opt.level] < rank[prior.level]) {
+      opt =
+        prior.level === "green"
+          ? PATHWAY_TIMING_OPTIONS.coherent_in_year
+          : PATHWAY_TIMING_OPTIONS.scale_not_ready;
+    }
+  }
+
+  return {
+    source: "typesafe",
+    timing: {
+      level: opt.level,
+      pct: opt.pct,
+      reasonCode: opt.code,
+      reason: opt.label,
+    },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
 /* 3. score-pathway                                                           */
 /* -------------------------------------------------------------------------- */
 
@@ -989,6 +1289,10 @@ export const JEV_MODE_BUILDERS = Object.freeze({
   "assess-feasibility": {
     build: buildAssessFeasibilityRequest,
     decide: decideAssessFeasibility,
+  },
+  "assess-pathway-feasibility": {
+    build: buildAssessPathwayFeasibilityRequest,
+    decide: decideAssessPathwayFeasibility,
   },
   "assess-plain": {
     build: buildAssessPlainRequest,

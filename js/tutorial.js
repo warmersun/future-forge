@@ -133,6 +133,7 @@ export function tutorialCoInventResult(mode, extra) {
     case "score-pathway":
       return {};
     case "assess-feasibility":
+    case "assess-pathway-feasibility":
       return {};
     case "pose-challenge":
       return {};

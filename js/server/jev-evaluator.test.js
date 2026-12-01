@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { evaluateWithJev } from "./jev-evaluator.mjs";
-import { TIMING_OPTIONS, FACT_CHECK_OPTIONS } from "../sim/jev-decisions.js";
+import { TIMING_OPTIONS, PATHWAY_TIMING_OPTIONS, FACT_CHECK_OPTIONS } from "../sim/jev-decisions.js";
 
 describe("jev-evaluator (fail-closed)", () => {
   it("rejects disallowed modes with 403", async () => {
@@ -113,6 +113,70 @@ describe("jev-evaluator (fail-closed)", () => {
     assert.equal(out.llm.provider, "typesafe");
     assert.equal(out.llm.model, "jev-1.14.0");
     assert.equal(out._quotaTokens.inputTokens, 420);
+  });
+
+  it("evaluates assess-pathway-feasibility end-to-end through TypeSafe Jev with per-idea R&D context", async () => {
+    const mockClient = {
+      async systemOne(req) {
+        assert.equal(req.state.pathway.parts.length, 2);
+        assert.equal(req.state.pathway.parts[0].rdOutcome, "succeeded_via_extra_rd");
+        assert.ok(req.questions.parts_integrate_coherently);
+        assert.ok(req.questions.combined_readiness);
+        return {
+          model: "jev-1.14.0",
+          usage: { input_tokens: 510, output_tokens: 0 },
+          answers: {
+            parts_integrate_coherently: { type: "noul", noul: 0.9 },
+            parts_contradict: { type: "noul", noul: 0.03 },
+            combined_physically_impossible: { type: "noul", noul: 0.01 },
+            combined_readiness: {
+              type: "choice",
+              choice: "demonstrated_in_year",
+              confidence: 0.89,
+              probabilities: { demonstrated_in_year: 0.91, scale_or_handoff_gap: 0.07, too_early: 0.02 },
+            },
+          },
+        };
+      },
+    };
+    const out = await evaluateWithJev(
+      {
+        mode: "assess-pathway-feasibility",
+        context: {
+          year: 2026,
+          place: "Port Talbot, Wales",
+          selectedTechIds: ["computing", "iot"],
+          pathway: {
+            howText: "R&D-hardened local workstation feeds thermal alerts to shift tablets.",
+            hasCustomHow: false,
+            needsBridge: false,
+            ingredients: [
+              {
+                title: "Local workstation",
+                techId: "computing",
+                world: "bits",
+                howText: "Runs local thermal models.",
+                timingLevel: "yellow",
+                rdBoost: { factor: 2 },
+              },
+              {
+                title: "Shift tablet",
+                techId: "iot",
+                world: "split",
+                howText: "Operators confirm every alert before turning valves.",
+                timingLevel: "green",
+              },
+            ],
+          },
+        },
+      },
+      { client: mockClient, includeInspect: true }
+    );
+    assert.equal(out.source, "typesafe");
+    assert.equal(out.timing.level, "green");
+    assert.equal(out.timing.reasonCode, PATHWAY_TIMING_OPTIONS.rd_hardened_in_year.code);
+    assert.equal(out.timing.reason, PATHWAY_TIMING_OPTIONS.rd_hardened_in_year.label);
+    assert.equal(out._quotaTokens.inputTokens, 510);
   });
 });
 

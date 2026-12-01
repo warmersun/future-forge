@@ -269,6 +269,26 @@ When texts conflict, a hard limit in briefing or in rules wins, then an accepted
 Return JSON only:
 {"timing":{"level":"green","reason":"one sentence"}}`;
 
+export const ASSESS_PATHWAY_FEASIBILITY_SYSTEM = `You judge WHOLE-PATHWAY feasibility in Future Forge: taken together as ONE combined system in this place and year, does this pathway actually work?
+You are given pathway.ingredients[] (each idea's text, techId, world, individual timing assessment, and optional rdBoost) and pathway.howText (the combined or edited/woven pathway mechanism).
+Judge the whole combination — do NOT just repeat a single idea's check:
+- Do the ideas connect and integrate into a coherent, workable mechanism, or are they disconnected, contradictory, or hand-waving the link between them?
+- If pathway.howText was written or woven, are its combined claims realistic for year (no sci-fi leap beyond the parts or year)?
+- Does combining them mitigate an individual weakness (e.g. a bridge/oversight/enabling step) or compound risk (e.g. Bits + Atoms with no physical handoff, or unrealistic combined scale in place)?
+- Honor each ingredient's rdBoost context: if an ingredient has rdBoost with factor > 1, that specific invent was hard and succeeded at extra R&D cost — treat its technical difficulty as overcome rather than re-penalizing it. If factor < 1, extra R&D stumbled and drag remains.
+green (pct 68-95) = ideas and combined mechanism integrate coherently and are operationally feasible together in this place and year.
+yellow (pct 40-67) = plausible overall, but integration is vague, a handoff/bridge is thin, or combined scale is a stretch in this year.
+red (pct 10-39) = parts contradict each other, the combined mechanism leaps into sci-fi/not-yet capability, or a missing link makes the combined pathway unworkable in this year.
+If priorTiming is set with the same pathway claims, a later year must not score harsher.
+Write a concrete, complete reason of at most 400 characters explaining how the combined pathway holds up as a whole; do not cut a word or leave a sentence unfinished.
+${WORLD_CLOCK_TIMING_LINE}
+${ASSESS_GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+acceptedArguments (if present) are cases the player made against an earlier assessment. A fact-check already accepted them. Treat each as demonstrated where it bears on this pathway. Revise feasibility only where a case shows the earlier assessment was too harsh. Ignore a case that does not bear on this pathway.
+When texts conflict, a hard limit in briefing or in rules wins, then an accepted argument, then grounding. An accepted argument replaces a conflicting claim in grounding, including an explicit denial or a not-yet written in that essay, and it outranks a not_yet worldClock row. A hard limit is a ban, a law, a ration, or an explicit cannot.
+Return JSON only:
+{"timing":{"level":"green","pct":82,"reason":"one sentence"}}`;
+
 export const EVALUATE_CONVERGENCE_SYSTEM = `You judge whether two edge-adjacent invention tiles in Future Forge CONVERGE.
 
 Convergence is the interplay of emerging technologies: progress in one accelerates, catalyzes, or propels the other — including a demand loop. True: A makes B better (range, cost, capability, scale), AND better or more B increases demand or pull for A. Shape: better light high-capacity batteries → better drones; more drones → more demand for those batteries.
@@ -566,6 +586,89 @@ function buildAssessPlainPayload(context) {
   };
 }
 
+function slimPathwayFeasibilityIngredient(ing) {
+  if (!ing || typeof ing !== "object") return null;
+  const rdFactor = Number(ing?.rdBoost?.factor);
+  const rdBoost = Number.isFinite(rdFactor)
+    ? {
+        factor: rdFactor,
+        note:
+          rdFactor > 1
+            ? `Hard invent that succeeded at extra R&D cost (${rdFactor}x readiness boost).`
+            : rdFactor < 1
+              ? `Extra R&D investment stumbled (${rdFactor}x readiness multiplier).`
+              : "Extra R&D investment yielded baseline readiness (1x).",
+      }
+    : null;
+  return {
+    id: ing.id ? String(ing.id).slice(0, 80) : null,
+    title: clip(ing.title, 80) || null,
+    techId: ing.techId ? String(ing.techId).slice(0, 60) : null,
+    world: ing.world ? String(ing.world).slice(0, 24) : null,
+    howText: clip(ing.howText, 800),
+    timingLevel: ing.timingLevel || null,
+    timingPct: Number.isFinite(Number(ing.timingPct)) ? Math.round(Number(ing.timingPct)) : null,
+    timingReason: clip(ing.timingReason, 320) || null,
+    ...(rdBoost ? { rdBoost } : {}),
+  };
+}
+
+function buildAssessPathwayFeasibilityPayload(context) {
+  const pw = context?.pathway && typeof context.pathway === "object" ? context.pathway : {};
+  const ingredients = Array.isArray(pw.ingredients)
+    ? pw.ingredients.map(slimPathwayFeasibilityIngredient).filter(Boolean).slice(0, 8)
+    : [];
+  const techIds = Array.from(
+    new Set([
+      ...(Array.isArray(context?.selectedTechIds) ? context.selectedTechIds : []),
+      ...ingredients.map((i) => i.techId).filter(Boolean),
+    ].map(String))
+  );
+  const stack = slimStack({ ...context, selectedTechIds: techIds });
+  const inquiry = sourceInquiryOf(context, "assess-pathway-feasibility");
+  const worldClock = worldClockContext(
+    { ...context, selectedTechIds: techIds, sourceInquiry: inquiry },
+    {
+      techIds: clockTechIds({ ...context, selectedTechIds: techIds }, stack),
+      limit: 12,
+      premise: inquiry?.premise,
+    }
+  );
+  const mission = missionSlice(context);
+  const convergences = Array.isArray(pw.convergences)
+    ? pw.convergences
+        .filter((c) => c && typeof c === "object")
+        .slice(0, 4)
+        .map((c) => ({
+          title: clip(c.title, 80) || "Synergy",
+          reason: clip(c.reason, 240) || null,
+        }))
+    : [];
+  return {
+    mode: "assess-pathway-feasibility",
+    year: context?.year || null,
+    place: context?.place || null,
+    ...(briefingOf(context) ? { briefing: briefingOf(context) } : {}),
+    ...(mission.rules ? { rules: mission.rules } : {}),
+    grounding: groundingOf(context),
+    sourceConstraint: sourceConstraintOf(context),
+    ...(acceptedArgumentsOf(context)
+      ? { acceptedArguments: acceptedArgumentsOf(context) }
+      : {}),
+    pathway: {
+      howText: clip(pw.howText ?? context?.inventionHow, 2000),
+      hasCustomHow: Boolean(pw.hasCustomHow),
+      needsBridge: Boolean(pw.needsBridge),
+      ingredients,
+      ...(convergences.length ? { convergences } : {}),
+    },
+    stack,
+    priorTiming: context?.priorTiming || null,
+    ...(inquiry ? { sourceInquiry: inquiry } : {}),
+    ...(worldClock ? { worldClock } : {}),
+  };
+}
+
 function buildIdeaSparksPayload(context) {
   const mission = missionSlice(context);
   const focusId = context?.focusTechId || null;
@@ -739,6 +842,7 @@ function buildEvaluateConvergencePayload(context) {
 export function buildFastPayload(mode, context = {}) {
   if (mode === "score-pathway") return finishScorePathwayPayload(context);
   if (mode === "assess-feasibility") return buildAssessFeasibilityPayload(context);
+  if (mode === "assess-pathway-feasibility") return buildAssessPathwayFeasibilityPayload(context);
   if (mode === "fact-check-argument") return buildFactCheckPayload(context);
   if (mode === "evaluate-convergence") {
     return withInquiry(buildEvaluateConvergencePayload(context), context, mode);
@@ -839,6 +943,33 @@ function sanitizeTiming(parsed, source, context) {
     if (bc) out.backcast = bc;
   }
   return out;
+}
+
+function clampPctForLevel(rawPct, level) {
+  const n = Number(rawPct);
+  if (!Number.isFinite(n)) return null;
+  const rounded = Math.max(5, Math.min(98, Math.round(n)));
+  if (level === "green") return Math.max(68, Math.min(95, rounded));
+  if (level === "yellow") return Math.max(40, Math.min(67, rounded));
+  if (level === "red") return Math.max(10, Math.min(39, rounded));
+  return rounded;
+}
+
+function sanitizePathwayFeasibility(parsed, source, context) {
+  const raw = parsed?.timing || parsed;
+  const inquiry = sourceInquiryOf(context, "assess-pathway-feasibility");
+  const timing = sanitizeScenarioTiming(raw, inquiry?.premise);
+  if (timing) {
+    const pct = clampPctForLevel(
+      raw?.pct ?? raw?.timingPct ?? raw?.feasibilityPct ?? parsed?.pct,
+      timing.level
+    );
+    if (pct != null) timing.pct = pct;
+  }
+  return {
+    source,
+    timing,
+  };
 }
 
 function sanitizeIdeas(parsed, source, context) {
@@ -986,6 +1117,9 @@ function sanitizeFillQuestSummary(parsed, source) {
 export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "score-pathway") return sanitizeScorePathway(parsed, source, context);
   if (mode === "assess-feasibility") return sanitizeTiming(parsed, source, context);
+  if (mode === "assess-pathway-feasibility") {
+    return sanitizePathwayFeasibility(parsed, source, context);
+  }
   if (mode === "evaluate-convergence") {
     return sanitizeEvaluateConvergence(parsed, source, context);
   }
@@ -1013,6 +1147,12 @@ export const FAST_EVAL_MODES = {
   "assess-feasibility": {
     system: ASSESS_FEASIBILITY_SYSTEM,
     userPrefix: "Judge claim timing (JSON state):",
+    temperature: 0,
+    maxOutputTokens: 560,
+  },
+  "assess-pathway-feasibility": {
+    system: ASSESS_PATHWAY_FEASIBILITY_SYSTEM,
+    userPrefix: "Judge whole-pathway feasibility (JSON state):",
     temperature: 0,
     maxOutputTokens: 560,
   },

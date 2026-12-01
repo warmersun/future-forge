@@ -1155,4 +1155,60 @@ describe("workbench-lens fast-eval", () => {
     assert.equal(forged.backcast.beyondForecasts, true);
     assert.match(forged.backcast.gapReason, /Warp drives/);
   });
+
+  it("builds and sanitizes whole-pathway feasibility payloads with per-idea R&D context", () => {
+    assert.equal(isFastEvalMode("assess-pathway-feasibility"), true);
+    const payload = buildFastPayload("assess-pathway-feasibility", {
+      year: 2026,
+      place: "Port Talbot, Wales",
+      pathway: {
+        howText: "Local operators combine AI forecasting with upgraded workstation rigs.",
+        hasCustomHow: true,
+        needsBridge: false,
+        ingredients: [
+          {
+            id: "ing-1",
+            title: "Shift optimizer",
+            techId: "ai",
+            world: "bits",
+            howText: "AI assistant schedules furnace maintenance.",
+            timingLevel: "yellow",
+            timingPct: 58,
+            timingReason: "Needs human verification.",
+            rdBoost: { factor: 1.5 },
+          },
+          {
+            id: "ing-2",
+            title: "Control-room rig",
+            techId: "computing",
+            world: "bits",
+            howText: "Workstation runs local inference on site.",
+            timingLevel: "green",
+            timingPct: 84,
+            timingReason: "Demonstrated today.",
+          },
+        ],
+      },
+      selectedTechIds: ["ai", "computing"],
+    });
+    assert.equal(payload.mode, "assess-pathway-feasibility");
+    assert.equal(payload.pathway.ingredients.length, 2);
+    assert.equal(payload.pathway.ingredients[0].rdBoost.factor, 1.5);
+    assert.match(payload.pathway.ingredients[0].rdBoost.note, /succeeded at extra R&D cost/);
+    assert.equal(payload.pathway.ingredients[1].rdBoost, undefined);
+
+    // Clamps pct inside the returned level's band
+    const greenOut = sanitizeFast("assess-pathway-feasibility", {
+      timing: { level: "green", pct: 40, reason: "Works coherently together in 2026." },
+    });
+    assert.equal(greenOut.timing.level, "green");
+    assert.equal(greenOut.timing.pct, 68);
+    assert.match(greenOut.timing.reason, /Works coherently together/);
+
+    const redOut = sanitizeFast("assess-pathway-feasibility", {
+      timing: { level: "red", pct: 80, reason: "The combined mechanism contradicts itself." },
+    });
+    assert.equal(redOut.timing.level, "red");
+    assert.equal(redOut.timing.pct, 39);
+  });
 });

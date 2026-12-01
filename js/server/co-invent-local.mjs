@@ -823,6 +823,37 @@ function localCoInvent({ mode, messages, context }) {
     return localAssessPlain(context);
   }
 
+  if (mode === "assess-pathway-feasibility") {
+    const pw = context?.pathway && typeof context.pathway === "object" ? context.pathway : {};
+    const ings = Array.isArray(pw.ingredients) ? pw.ingredients : [];
+    const howText = String(pw.howText || context?.inventionHow || "").trim();
+    const hasRed = ings.some((i) => i?.timingLevel === "red");
+    const hasYellow = ings.some((i) => i?.timingLevel === "yellow");
+    const hasRdLift = ings.some((i) => Number(i?.rdBoost?.factor) > 1);
+    const level = hasRed
+      ? "red"
+      : pw.needsBridge
+        ? "yellow"
+        : howText.length < 24 || (hasYellow && !hasRdLift)
+          ? "yellow"
+          : "green";
+    const pct = level === "green" ? 80 : level === "yellow" ? 56 : 24;
+    const reason =
+      level === "green"
+        ? "The combined ideas connect into a coherent local mechanism that fits this year."
+        : pw.needsBridge
+          ? "Bits and Atoms ideas are combined without a clear human or physical handoff step."
+          : level === "yellow"
+            ? "The combined pathway is plausible, though how the parts connect in practice needs clearer grounding."
+            : "One or more combined claims exceed what can realistically operate together this year.";
+    return {
+      source: "local",
+      timing: { level, pct, reason },
+      proposals: base,
+      teaching: [],
+    };
+  }
+
   if (mode === "fill-quest-summary") {
     return { source: "local", summary: "", proposals: base, teaching: [] };
   }

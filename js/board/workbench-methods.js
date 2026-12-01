@@ -997,6 +997,8 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
     timingLevel: settledTiming ? ing.timingLevel : null,
     timingPct: settledTiming && ing.timingPct != null ? Number(ing.timingPct) : null,
     timingReason: settledTiming ? String(ing.timingReason || "").slice(0, 400) : "",
+    timingPending: false,
+    rdBoost: ing.rdBoost ? { ...ing.rdBoost } : null,
     linkedMilestoneId: ing.linkedMilestoneId || null,
     linkedMilestoneYear: ing.linkedMilestoneYear ?? null,
     linkedMilestoneStatus: ing.linkedMilestoneStatus || null,
@@ -1045,6 +1047,7 @@ export function draftToIngredientPartials(draft) {
         timingLevel: settledTiming ? draft.timingLevel : null,
         timingPct: settledTiming ? draft.timingPct : null,
         timingReason: settledTiming ? draft.timingReason || "" : "",
+        rdBoost: draft.rdBoost ? { ...draft.rdBoost } : null,
         collectorCardId: draft.collectorCardId || null,
       },
       {
@@ -1059,6 +1062,7 @@ export function draftToIngredientPartials(draft) {
         timingLevel: null,
         timingPct: null,
         timingReason: "",
+        rdBoost: null,
         collectorCardId: null,
       },
     ];
@@ -1088,6 +1092,7 @@ export function draftToIngredientPartials(draft) {
       timingLevel: settledTiming ? draft.timingLevel : null,
       timingPct: settledTiming ? draft.timingPct : null,
       timingReason: settledTiming ? draft.timingReason || "" : "",
+      rdBoost: draft.rdBoost ? { ...draft.rdBoost } : null,
       linkedMilestoneId: draft.linkedMilestoneId || null,
       linkedMilestoneYear: draft.linkedMilestoneYear ?? null,
       linkedMilestoneStatus: draft.linkedMilestoneStatus || null,

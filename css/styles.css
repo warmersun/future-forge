@@ -19709,27 +19709,6 @@ body.ontology-board .ff-fullscreen-body {
   padding: 0.72rem 1.05rem 0.85rem;
 }
 
-[data-workbench-chat]:not(:empty) {
-  flex: 0 0 auto;
-  height: min(18rem, 38dvh);
-  min-height: 8rem;
-  border-bottom: 1px solid var(--border);
-}
-
-[data-workbench-chat] .co-header {
-  padding-block: 0.35rem;
-}
-
-[data-workbench-chat] #co-actions,
-[data-workbench-chat] .co-collapse-toggle,
-[data-workbench-chat] [data-second-screen] {
-  display: none;
-}
-
-[data-workbench-chat] .co-compose {
-  flex-shrink: 0;
-}
-
 .is-co-inventor-target {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -20733,8 +20712,8 @@ body.ontology-board .ff-deliver-card .wb-inv-tile.is-solo {
 }
 
 body.ontology-board .ff-deliver-card .wb-inv-tile.is-part {
-  flex: 1 1 240px;
-  max-width: 320px;
+  flex: 1 1 260px;
+  max-width: 360px;
   display: flex;
   flex-direction: column;
 }
@@ -20745,12 +20724,140 @@ body.ontology-board .ff-deliver-card .wb-inv-tile .wb-inv-art-box {
 }
 
 body.ontology-board .ff-deliver-card .wb-inv-tile.is-part .wb-inv-art-box {
-  height: 165px;
+  height: 150px;
 }
 
 body.ontology-board .ff-deliver-card .wb-chain-link {
   align-self: center;
   padding: 0 0.25rem;
+}
+
+/* Per-idea feasibility assessment & per-idea R&D */
+body.ontology-board .wb-idea-assess {
+  margin-top: 0.48rem;
+  padding: 0.42rem 0.54rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+body.ontology-board .wb-idea-assess.is-green {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+body.ontology-board .wb-idea-assess.is-yellow {
+  border-color: rgba(250, 204, 21, 0.35);
+  background: rgba(234, 179, 8, 0.08);
+}
+
+body.ontology-board .wb-idea-assess.is-red,
+body.ontology-board .wb-idea-assess.is-error {
+  border-color: rgba(248, 113, 113, 0.42);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+body.ontology-board .wb-idea-assess-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .wb-idea-assess-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+body.ontology-board .wb-idea-assess-pill.is-green {
+  color: #6ee7b7;
+}
+
+body.ontology-board .wb-idea-assess-pill.is-yellow {
+  color: #fde047;
+}
+
+body.ontology-board .wb-idea-assess-pill.is-red {
+  color: #fca5a5;
+}
+
+body.ontology-board .wb-idea-assess-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+body.ontology-board .wb-idea-rd-btn {
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.ontology-board .wb-idea-rd-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.24);
+  color: #ffffff;
+}
+
+body.ontology-board .wb-idea-assess-reason {
+  margin: 0;
+  font-size: 0.71rem;
+  line-height: 1.38;
+  color: var(--text-dim);
+}
+
+body.ontology-board .wb-idea-card.is-red-blocked {
+  border-color: rgba(248, 113, 113, 0.48);
+}
+
+body.ontology-board .wb-mint-idea-btn.is-blocked,
+body.ontology-board .wb-mint-idea-btn:disabled {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.7);
+  color: var(--text-dim);
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+body.ontology-board .ff-deliver-plug-blocked {
+  margin: 0 0 0.45rem;
+  padding: 0.42rem 0.58rem;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+body.ontology-board .ff-crisis-target-pill.is-blocked,
+body.ontology-board .ff-crisis-target-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body.ontology-board .ontology-pop-note {
+  margin: 0 0 0.3rem;
+  padding: 0.32rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+  font-size: 0.71rem;
+  line-height: 1.3;
 }
 
 /* Deliver & Scoring Screen */

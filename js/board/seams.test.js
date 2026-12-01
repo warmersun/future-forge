@@ -37,6 +37,7 @@ import {
   plugWire,
   removePathway,
   setPathwayHow,
+  setPathwayTiming,
   summonChallenger,
   setChallengerAnswer,
   resolveChallengerLamp,
@@ -93,8 +94,16 @@ describe("pathway board seams", () => {
       { timingLevel: "yellow", timingPct: 44 },
       { timingLevel: "yellow", timingPct: 44 },
     ]);
-    assert.equal(boardWorstPathwayTiming(made.board).pct, 19);
-    const forecast = createPathway(made.board, { linkedMilestoneYear: 2030 });
+    assert.equal(boardWorstPathwayTiming(made.board).pending, true);
+    const settled = setPathwayTiming(made.board, made.pathwayId, {
+      level: "yellow",
+      pct: 19,
+      reason: "Combined stretch.",
+      pending: false,
+    });
+    assert.equal(boardWorstPathwayTiming(settled).pct, 19);
+    assert.equal(boardWorstPathwayTiming(settled).pending, false);
+    const forecast = createPathway(settled, { linkedMilestoneYear: 2030 });
     assert.deepEqual(boardWorstPathwayTiming(forecast.board), {
       level: "red", pct: 20, pending: false, count: 1, rdFactor: 1,
     });

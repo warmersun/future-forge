@@ -92,6 +92,7 @@ export function configureDecisionsApiOnly(config = {}) {
 /** The exact /api/co-invent evaluation modes allowed under FF_DECISIONS_API_ONLY. */
 export const DECISIONS_API_ALLOWED_MODES = new Set([
   "assess-feasibility",
+  "assess-pathway-feasibility",
   "assess-plain",
   "score-pathway",
   "evaluate-convergence",

@@ -615,7 +615,7 @@ function worstPathwayTiming(board, pathways, emptyLevel) {
   let pending = false;
   for (const pathway of pathways) {
     const row = effectiveTiming(pathway, board.useCases, board.questYear ?? 2026);
-    pending ||= pathway.ingredients.some((ing) => ing.timingPending);
+    pending ||= Boolean(row.pending) || pathway.ingredients.some((ing) => ing.timingPending);
     const level = row.timingLevel;
     if (!worst || (level === worst.level
       ? (row.timingPct ?? Infinity) < (worst.pct ?? Infinity)

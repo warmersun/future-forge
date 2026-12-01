@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   TIMING_OPTIONS,
+  PATHWAY_TIMING_OPTIONS,
   PLAIN_OPTIONS,
   SCORE_OPTIONS,
   CONVERGENCE_OPTIONS,
@@ -10,6 +11,8 @@ import {
   BACKCAST_GAP_LABEL,
   buildAssessFeasibilityRequest,
   decideAssessFeasibility,
+  buildAssessPathwayFeasibilityRequest,
+  decideAssessPathwayFeasibility,
   buildAssessPlainRequest,
   decideAssessPlain,
   buildScorePathwayRequest,
@@ -37,10 +40,12 @@ describe("FF_DECISIONS_API_ONLY config", () => {
     assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "off" }), false);
     assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "no" }), false);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("assess-feasibility"), true);
+    assert.equal(DECISIONS_API_ALLOWED_MODES.has("assess-pathway-feasibility"), true);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("score-pathway"), true);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("chat"), false);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("pose-challenge"), false);
     assert.equal(decisionsModeSkipsCloudQuota(true, "assess-feasibility"), true);
+    assert.equal(decisionsModeSkipsCloudQuota(true, "assess-pathway-feasibility"), true);
     assert.equal(decisionsModeSkipsCloudQuota(true, "score-pathway"), true);
     assert.equal(decisionsModeSkipsCloudQuota(true, "chat"), false);
     assert.equal(decisionsModeSkipsCloudQuota(false, "assess-feasibility"), false);
@@ -203,6 +208,124 @@ describe("jev-decisions: assess-plain", () => {
       decideAssessPlain({ is_nonsense_or_impossible: { noul: 0.1 }, is_clear_action: { noul: 0.25 } }).timing.reasonCode,
       PLAIN_OPTIONS.too_vague.code
     );
+  });
+});
+
+describe("jev-decisions: assess-pathway-feasibility", () => {
+  it("precomputes semantic part assessments, per-idea R&D outcomes, bridge status, and calendar readiness in state", () => {
+    const req = buildAssessPathwayFeasibilityRequest({
+      year: 2028,
+      place: "Port Talbot, Wales",
+      pathway: {
+        howText: "Local thermal workstation predicts furnace spikes and triggers shift-tablet valve checks.",
+        hasCustomHow: true,
+        needsBridge: true,
+        ingredients: [
+          {
+            title: "Local thermal workstation",
+            techId: "computing",
+            world: "bits",
+            howText: "On-site workstation runs thermal anomaly models.",
+            timingLevel: "yellow",
+            timingReason: "Needs cooling limits",
+            rdBoost: { factor: 1.5 },
+          },
+          {
+            title: "Valve actuator rig",
+            techId: "iot",
+            world: "atoms",
+            howText: "Sensorized valves throttle blast air.",
+            timingLevel: "green",
+            timingReason: "Possible in this year",
+            rdBoost: { factor: 0.75 },
+          },
+        ],
+        convergences: [{ title: "Computing × IoT", reason: "Edge inference closes the sensor loop." }],
+      },
+      stack: [
+        { id: "computing", name: "Computing", readyYear: 2026, summary: "Edge compute" },
+        { id: "iot", name: "IoT", readyYear: 2032, summary: "Autonomous industrial actuators" },
+      ],
+      rules: [{ kind: "limit", label: "Furnace safety", body: "No unverified automated blast-furnace overrides." }],
+    });
+
+    assert.equal(req.state.pathway.mechanismWasEditedByPlayer, true);
+    assert.equal(req.state.pathway.missingBitsAtomsBridge, true);
+    assert.equal(req.state.pathway.parts.length, 2);
+    assert.equal(req.state.pathway.parts[0].individualAssessment, "partial_stretch_in_year");
+    assert.equal(req.state.pathway.parts[0].rdOutcome, "succeeded_via_extra_rd");
+    assert.equal(req.state.pathway.parts[1].individualAssessment, "feasible_in_year");
+    assert.equal(req.state.pathway.parts[1].rdOutcome, "stumbled_in_rd");
+    assert.equal(req.state.technologies[0].readinessInQuestYear, "ready_by_quest_year");
+    assert.equal(req.state.technologies[1].readinessInQuestYear, "not_yet_ready_in_quest_year");
+    assert.ok(req.questions.parts_integrate_coherently);
+    assert.ok(req.questions.parts_contradict);
+    assert.ok(req.questions.combined_physically_impossible);
+    assert.ok(req.questions.combined_readiness);
+    assert.ok(req.questions.violates_hard_limit);
+    assert.equal(req.meta.hasRdSuccess, true);
+    assert.equal(req.meta.needsBridge, true);
+  });
+
+  it("maps Jev answers through the whole-pathway truth table, honors per-idea R&D, and enforces monotonicity", () => {
+    const baseOk = {
+      parts_integrate_coherently: { noul: 0.91 },
+      parts_contradict: { noul: 0.04 },
+      combined_physically_impossible: { noul: 0.02 },
+      violates_hard_limit: { noul: 0.05 },
+      combined_readiness: { choice: "demonstrated_in_year" },
+    };
+
+    const coherent = decideAssessPathwayFeasibility(baseOk, {}, { hasRdSuccess: false, needsBridge: false });
+    assert.equal(coherent.timing.level, "green");
+    assert.equal(coherent.timing.reasonCode, PATHWAY_TIMING_OPTIONS.coherent_in_year.code);
+
+    const rdHardened = decideAssessPathwayFeasibility(baseOk, {}, { hasRdSuccess: true, needsBridge: false });
+    assert.equal(rdHardened.timing.level, "green");
+    assert.equal(rdHardened.timing.reasonCode, PATHWAY_TIMING_OPTIONS.rd_hardened_in_year.code);
+
+    const missingBridge = decideAssessPathwayFeasibility(baseOk, {}, { hasRdSuccess: false, needsBridge: true });
+    assert.equal(missingBridge.timing.level, "yellow");
+    assert.equal(missingBridge.timing.reasonCode, PATHWAY_TIMING_OPTIONS.missing_handoff.code);
+
+    const thin = decideAssessPathwayFeasibility(
+      { ...baseOk, parts_integrate_coherently: { noul: 0.35 } },
+      {},
+      { hasRdSuccess: false, needsBridge: false }
+    );
+    assert.equal(thin.timing.level, "yellow");
+    assert.equal(thin.timing.reasonCode, PATHWAY_TIMING_OPTIONS.thin_integration.code);
+
+    const scaleGap = decideAssessPathwayFeasibility(
+      { ...baseOk, combined_readiness: { choice: "scale_or_handoff_gap" } },
+      {},
+      { hasRdSuccess: false, needsBridge: false }
+    );
+    assert.equal(scaleGap.timing.level, "yellow");
+    assert.equal(scaleGap.timing.reasonCode, PATHWAY_TIMING_OPTIONS.scale_not_ready.code);
+
+    const contradictory = decideAssessPathwayFeasibility({ ...baseOk, parts_contradict: { noul: 0.88 } });
+    assert.equal(contradictory.timing.level, "red");
+    assert.equal(contradictory.timing.reasonCode, PATHWAY_TIMING_OPTIONS.contradictory_parts.code);
+
+    const ruledOut = decideAssessPathwayFeasibility({ ...baseOk, violates_hard_limit: { noul: 0.9 } });
+    assert.equal(ruledOut.timing.level, "red");
+    assert.equal(ruledOut.timing.reasonCode, PATHWAY_TIMING_OPTIONS.blocked_by_rules.code);
+
+    const impossible = decideAssessPathwayFeasibility({ ...baseOk, combined_physically_impossible: { noul: 0.93 } });
+    assert.equal(impossible.timing.level, "red");
+    assert.equal(impossible.timing.reasonCode, PATHWAY_TIMING_OPTIONS.not_possible.code);
+
+    const tooEarly = decideAssessPathwayFeasibility({ ...baseOk, combined_readiness: { choice: "too_early" } });
+    assert.equal(tooEarly.timing.level, "red");
+    assert.equal(tooEarly.timing.reasonCode, PATHWAY_TIMING_OPTIONS.too_early.code);
+
+    const monotonic = decideAssessPathwayFeasibility(
+      { ...baseOk, combined_readiness: { choice: "too_early" } },
+      { year: 2030, priorTiming: { year: 2028, level: "green" } }
+    );
+    assert.equal(monotonic.timing.level, "green");
+    assert.equal(monotonic.timing.reasonCode, PATHWAY_TIMING_OPTIONS.coherent_in_year.code);
   });
 });
 

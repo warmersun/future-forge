@@ -1031,13 +1031,15 @@ function renderTimingAssessment(pw) {
   if (pw.decisionsApiOnly) {
     if (pw.timingPending) {
       return `<div class="ontology-timing-block is-pending">
-        <span class="ff-eval-tag is-pending"><span class="ontology-spinner" aria-hidden="true"></span> Checking readiness…</span>
+        <span class="ff-eval-tag is-pending"><span class="ontology-spinner" aria-hidden="true"></span> ${pw.isWholePathwayTiming ? "Checking pathway feasibility…" : "Checking readiness…"}</span>
       </div>`;
     }
     const label =
       reason ||
       (level === "green"
-        ? "Possible in this year"
+        ? pw.isWholePathwayTiming
+          ? "Combined pathway is feasible in this year"
+          : "Possible in this year"
         : level === "yellow"
           ? "Uncertain readiness"
           : "Too early");
@@ -1046,9 +1048,13 @@ function renderTimingAssessment(pw) {
     </div>`;
   }
   const barLabel = pw.timingPending
-    ? "⏳ Checking year honesty…"
+    ? pw.isWholePathwayTiming
+      ? "⏳ Checking pathway feasibility…"
+      : "⏳ Checking year honesty…"
     : level === "green"
-      ? `Honest for this year (${pct}%)`
+      ? pw.isWholePathwayTiming
+        ? `Feasible pathway (${pct}%)`
+        : `Honest for this year (${pct}%)`
       : level === "yellow"
         ? `Partial stretch (${pct}%)`
         : `Stretch claim (${pct}%)`;
@@ -1058,6 +1064,87 @@ function renderTimingAssessment(pw) {
       <span class="ontology-timing-label">${escapeHtml(barLabel)}</span>
     </div>
     ${reason ? `<p class="ontology-timing-reason">${escapeHtml(reason)}</p>` : ""}
+  </div>`;
+}
+
+function renderIdeaFeasibility(item, opts = {}) {
+  const err = String(item?.effTimingError ?? item?.timingError ?? "").trim();
+  if (err) {
+    const retryBtn =
+      opts.kind === "draft"
+        ? `<button type="button" class="btn btn-ghost btn-sm" data-action="retry-draft-timing" data-draft-id="${escapeHtml(item.id)}">↻ Retry</button>`
+        : opts.kind === "ingredient" && opts.pathwayId
+          ? `<button type="button" class="btn btn-ghost btn-sm" data-action="retry-ingredient-timing" data-pathway-id="${escapeHtml(opts.pathwayId)}" data-ingredient-id="${escapeHtml(item.id)}">↻ Retry</button>`
+          : "";
+    return `<div class="wb-idea-assess is-error">
+      <div class="wb-idea-assess-head">
+        <span class="ff-eval-tag is-error">⚠ ${escapeHtml(err)}</span>
+        <div class="wb-idea-assess-tools">${retryBtn}</div>
+      </div>
+    </div>`;
+  }
+  const pending = Boolean(item?.effTimingPending ?? item?.timingPending);
+  const level = item?.effTimingLevel || item?.timingLevel || "yellow";
+  const rawPct = item?.effTimingPct ?? item?.timingPct;
+  const pct =
+    rawPct != null && Number.isFinite(Number(rawPct))
+      ? Math.max(5, Math.min(99, Math.round(Number(rawPct))))
+      : level === "green"
+        ? 82
+        : level === "red"
+          ? 22
+          : 55;
+  const reason = !pending
+    ? String(item?.effTimingReason ?? item?.timingReason ?? "").trim()
+    : "";
+  const hasRd = Boolean(item?.rdBoost);
+  const rdBadge = hasRd
+    ? `<span class="ontology-badge is-rd wb-idea-rd-badge" title="Extra R&amp;D boost applied to this idea">🧪 R&amp;D ${escapeHtml(item.rdBoost.factor)}×</span>`
+    : "";
+  let rdBtn = "";
+  if (!hasRd && !pending && opts.kind === "draft") {
+    rdBtn = `<button type="button" class="wb-idea-rd-btn" data-action="tool-rd-draft" data-draft-id="${escapeHtml(item.id)}" title="Spend 1 Move + 1 Budget to roll an R&amp;D boost on this idea">🧪 Roll R&amp;D</button>`;
+  } else if (!hasRd && !pending && opts.kind === "ingredient" && opts.pathwayId) {
+    rdBtn = `<button type="button" class="wb-idea-rd-btn" data-action="tool-rd-ingredient" data-pathway-id="${escapeHtml(opts.pathwayId)}" data-ingredient-id="${escapeHtml(item.id)}" title="Spend 1 Move + 1 Budget to roll an R&amp;D boost on this idea">🧪 Roll R&amp;D</button>`;
+  }
+  if (opts.decisionsApiOnly || item?.decisionsApiOnly) {
+    if (pending) {
+      return `<div class="wb-idea-assess is-pending">
+        <div class="wb-idea-assess-head">
+          <span class="ff-eval-tag is-pending"><span class="ontology-spinner" aria-hidden="true"></span> Checking feasibility…</span>
+        </div>
+      </div>`;
+    }
+    const tagText =
+      reason ||
+      (level === "green"
+        ? "Possible in this year"
+        : level === "yellow"
+          ? "Uncertain readiness"
+          : "Too early");
+    return `<div class="wb-idea-assess is-${escapeHtml(level)}">
+      <div class="wb-idea-assess-head">
+        <span class="ff-eval-tag is-${escapeHtml(level)}">${escapeHtml(tagText)}</span>
+        <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}</div>
+      </div>
+    </div>`;
+  }
+  const label = pending
+    ? "⏳ Checking feasibility…"
+    : level === "green"
+      ? `Feasible (${pct}%)`
+      : level === "yellow"
+        ? `Stretch (${pct}%)`
+        : `Not feasible (${pct}%)`;
+  return `<div class="wb-idea-assess is-${escapeHtml(pending ? "pending" : level)}">
+    <div class="wb-idea-assess-head">
+      <span class="wb-idea-assess-pill is-${escapeHtml(pending ? "pending" : level)}">
+        ${lampDot(level, pending)}
+        <span>${escapeHtml(label)}</span>
+      </span>
+      <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}</div>
+    </div>
+    ${reason ? `<p class="wb-idea-assess-reason">${escapeHtml(reason)}</p>` : ""}
   </div>`;
 }
 
@@ -1314,9 +1401,12 @@ function renderPathwayCard(pw, crises, wires, opts) {
     pw.bridge && opts.enforceWorlds
       ? `<span class="ontology-badge is-bridge" title="Bits + Atoms fused without a Bridge or Non-emTech step">⚠️ Bridge?</span>`
       : "";
+  const ingRdCount = ings.filter((i) => i && i.rdBoost).length;
   const rd = pw.rdBoost
     ? `<span class="ontology-badge is-rd" title="Research boost applied">🧪 ${escapeHtml(pw.rdBoost.factor)}×</span>`
-    : "";
+    : ingRdCount > 0
+      ? `<span class="ontology-badge is-rd" title="Per-idea R&amp;D boost applied">🧪 R&amp;D${ingRdCount > 1 ? ` ×${ingRdCount}` : ` ${escapeHtml(ings.find((i) => i.rdBoost).rdBoost.factor)}×`}</span>`
+      : "";
   const ingPill = `<span class="ontology-pw-count-pill">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>`;
 
   const connectedCrisisIds = new Set(
@@ -1325,14 +1415,15 @@ function renderPathwayCard(pw, crises, wires, opts) {
 
   const plugMenu = crises.length
     ? `<details class="ontology-pop-menu" data-menu="plug">
-        <summary class="ontology-pill-btn is-plug" data-action="plug-into-menu">🔌 Plug (${connectedCrisisIds.size}/${crises.length}) ▾</summary>
+        <summary class="ontology-pill-btn is-plug${pw.plugBlocked ? " is-blocked" : ""}" data-action="plug-into-menu" title="${pw.plugBlocked ? escapeHtml(pw.plugBlockedReason || "Fix pathway feasibility first") : "Plug this pathway into a crisis"}">🔌 Plug (${connectedCrisisIds.size}/${crises.length}) ▾</summary>
         <div class="ontology-pop-list">
+          ${pw.plugBlocked ? `<p class="ontology-pop-note">${escapeHtml(pw.plugBlockedReason || "Whole-pathway feasibility must be yellow or green to plug in.")}</p>` : ""}
           ${crises
             .map((c) => {
               const wired = wires.find((w) => w.pathwayId === pw.id && w.crisisId === c.id);
               return wired
                 ? `<button type="button" class="is-wired" data-action="unplug" data-wire-id="${escapeHtml(wired.id)}">✓ ${escapeHtml(c.name || c.role)} (Unplug)</button>`
-                : `<button type="button" data-action="plug-pair" data-pathway-id="${escapeHtml(pw.id)}" data-crisis-id="${escapeHtml(c.id)}">→ ${escapeHtml(c.name || c.role)}</button>`;
+                : `<button type="button" data-action="plug-pair" data-pathway-id="${escapeHtml(pw.id)}" data-crisis-id="${escapeHtml(c.id)}" ${pw.plugBlocked ? `disabled title="${escapeHtml(pw.plugBlockedReason || "Fix pathway feasibility first")}"` : ""}>→ ${escapeHtml(c.name || c.role)}</button>`;
             })
             .join("")}
         </div>
@@ -2228,8 +2319,17 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], decisionsApiOnly = fal
     .join("");
 
   const pwList = Array.isArray(pathways) ? pathways : [];
+  const promoBlocked = Boolean(idea.promoteBlocked);
+  const promoPending = Boolean(idea.promotePending);
+  const promoTitle = escapeHtml(
+    idea.promoteBlockedReason || "Red idea cannot enter a Pathway — discard & rewrite, Remix, Roll R&D, or Look Ahead."
+  );
   let actionButtons = "";
-  if (pwList.length === 0) {
+  if (promoPending) {
+    actionButtons = `<button type="button" class="wb-mint-idea-btn is-blocked" disabled title="Checking idea feasibility…">⏳ Checking…</button>`;
+  } else if (promoBlocked) {
+    actionButtons = `<button type="button" class="wb-mint-idea-btn is-blocked" disabled title="${promoTitle}">🚫 Blocked${idea.effTimingError ? " (Retry)" : " (Red)"}</button>`;
+  } else if (pwList.length === 0) {
     actionButtons = `<button type="button" class="wb-mint-idea-btn" data-action="wb-start-pathway" data-idea-id="${escapeHtml(idea.id)}" title="Start a Pathway in Deliver with this idea">
       → Start Pathway
     </button>`;
@@ -2274,7 +2374,9 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], decisionsApiOnly = fal
     </div>`;
   }
 
-  return `<article class="wb-idea-card${!decisionsApiOnly && idea.artUrl ? " has-art" : ""}" data-wb-draft-id="${escapeHtml(idea.id)}" draggable="true">
+  const assessHtml = renderIdeaFeasibility(idea, { kind: "draft", decisionsApiOnly });
+
+  return `<article class="wb-idea-card${!decisionsApiOnly && idea.artUrl ? " has-art" : ""}${promoBlocked && !promoPending ? " is-red-blocked" : ""}" data-wb-draft-id="${escapeHtml(idea.id)}" draggable="${promoBlocked ? "false" : "true"}">
     <header class="wb-draft-head">
       <span class="wb-lens-tag is-${escapeHtml(idea.method || "seed")}">${escapeHtml(idea.lensLabel || "Idea")}</span>
       ${worldBadge(idea.world)}
@@ -2288,6 +2390,7 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], decisionsApiOnly = fal
         <p class="wb-draft-how">${escapeHtml(idea.howText)}</p>
       </div>
     </div>
+    ${assessHtml}
     <footer class="wb-draft-foot">
       <div class="wb-draft-meta">
         ${idea.eases ? `<span class="ontology-eases-tag">Aims at: ${escapeHtml(idea.eases)}</span>` : ""}
@@ -2703,17 +2806,23 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
       const worldMeta = WORLD_META[normalizeWorld(ing.world)] || WORLD_META.bits;
 
       const noArt = Boolean(view?.decisionsApiOnly);
+      const ingAssessHtml = renderIdeaFeasibility(ing, {
+        kind: "ingredient",
+        pathwayId: activePw.id,
+        decisionsApiOnly: noArt,
+      });
       const tile = noArt
-        ? `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"} is-no-art">
+        ? `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"} is-no-art" data-ingredient-id="${escapeHtml(ing.id)}">
         <div class="wb-inv-caption">
           <div class="wb-inv-caption-top">
             <span class="wb-inv-title-wrap">${worldDot(ing.world)} <strong class="wb-inv-title" title="${escapeHtml(ing.title)}">${escapeHtml(ing.title)}</strong></span>
             <button type="button" class="wb-inv-return-btn" data-action="wb-return-ingredient" data-pathway-id="${escapeHtml(activePw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" title="Return to Ideas" aria-label="Return ${escapeHtml(ing.title)} to Ideas">↩</button>
           </div>
           <span class="wb-inv-meta">${escapeHtml(techLabel)} · ${escapeHtml(worldMeta.label)}</span>
+          ${ingAssessHtml}
         </div>
       </div>`
-        : `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"}">
+        : `<div class="wb-inv-tile${multi ? " is-part" : " is-solo"}" data-ingredient-id="${escapeHtml(ing.id)}">
         <div class="wb-inv-art-box">
           ${artContent}
           <span class="wb-inv-world-overlay">${worldDot(ing.world)}</span>
@@ -2724,6 +2833,7 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
             <button type="button" class="wb-inv-return-btn" data-action="wb-return-ingredient" data-pathway-id="${escapeHtml(activePw.id)}" data-ingredient-id="${escapeHtml(ing.id)}" title="Return to Ideas" aria-label="Return ${escapeHtml(ing.title)} to Ideas">↩</button>
           </div>
           <span class="wb-inv-meta">${escapeHtml(techLabel)} · ${escapeHtml(worldMeta.label)}</span>
+          ${ingAssessHtml}
         </div>
       </div>`;
       const connector = nextIng
@@ -2815,7 +2925,7 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
           <span>✓ ${escapeHtml(c.name || c.role)}${dStr ? ` (${escapeHtml(dStr)})` : ""}</span>
         </button>`;
       }
-      return `<button type="button" class="ff-crisis-target-pill" data-action="plug-pair" data-pathway-id="${escapeHtml(activePw.id)}" data-crisis-id="${escapeHtml(c.id)}" title="Plug this pathway into ${escapeHtml(c.name || c.role)}">
+      return `<button type="button" class="ff-crisis-target-pill${activePw.plugBlocked ? " is-blocked" : ""}" data-action="plug-pair" data-pathway-id="${escapeHtml(activePw.id)}" data-crisis-id="${escapeHtml(c.id)}" ${activePw.plugBlocked ? `disabled title="${escapeHtml(activePw.plugBlockedReason || "Fix whole-pathway feasibility before plugging in")}"` : `title="Plug this pathway into ${escapeHtml(c.name || c.role)}"`}>
         <span>+ Target ${escapeHtml(c.name || c.role)}</span>
       </button>`;
     })
@@ -2870,7 +2980,9 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     })
     .join("");
 
-  const hasRd = Boolean(activePw.rdBoost);
+  const feasibilityNote = activePw.isWholePathwayTiming
+    ? "Whole-pathway assessment of how these ideas work together as one system."
+    : "Mirrors this idea’s feasibility until combined with another idea or edited.";
   return `<div class="ff-wb-screen is-deliver">
     <div class="ff-deliver-topbar">
       <div class="ff-pw-tabs" role="tablist" aria-label="Pathways">${pwTabs}</div>
@@ -2900,13 +3012,15 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     </div>
 
     <div class="ff-deliver-grid">
-      <section class="ff-deliver-panel" aria-label="Year readiness and research boosts">
-        <h4>Readiness &amp; Boosts</h4>
+      <section class="ff-deliver-panel" aria-label="Whole-pathway feasibility">
+        <div class="ff-section-head">
+          <h4>Pathway Feasibility</h4>
+          <span class="ontology-meta">${escapeHtml(feasibilityNote)}</span>
+        </div>
         ${timingBar}
         ${scoringBanner}
         ${convBadges || convErrorBadge || rdBadge || argBadges ? `<div class="ontology-badges">${convBadges}${convErrorBadge}${rdBadge}${argBadges}</div>` : ""}
         <div class="ff-deliver-boost-actions">
-          <button type="button" class="btn btn-secondary btn-sm" data-action="tool-rd" data-pathway-id="${escapeHtml(activePw.id)}" ${hasRd ? "disabled" : ""}>${hasRd ? "✓ R&amp;D boost applied" : "🧪 Roll R&amp;D boost"}</button>
           <button type="button" class="btn btn-secondary btn-sm" data-action="tool-argument" data-pathway-id="${escapeHtml(activePw.id)}">⚖️ File fact-checked argument</button>
         </div>
       </section>
@@ -2916,9 +3030,10 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
           <h4>Target Crises &amp; Scoring</h4>
           <span class="ontology-meta">Toggle which crises this pathway addresses.</span>
         </div>
+        ${activePw.plugBlocked ? `<p class="ff-deliver-plug-blocked">${escapeHtml(activePw.plugBlockedReason || "Whole-pathway feasibility must be yellow or green to plug into crises.")}</p>` : ""}
         <div class="ff-crisis-targets">${crisisPills || `<span class="ontology-meta">No crises on board yet.</span>`}</div>
         <div class="ff-deliver-scores">
-          ${wiredRows || `<p class="ontology-empty">Tap a Crisis pill above to plug in and score this pathway.</p>`}
+          ${wiredRows || `<p class="ontology-empty">${activePw.plugBlocked ? "Resolve pathway feasibility on the left to unlock crisis scoring." : "Tap a Crisis pill above to plug in and score this pathway."}</p>`}
         </div>
       </section>
     </div>
@@ -3021,7 +3136,6 @@ function renderWorkbenchModal(
           <button type="button" class="btn btn-primary btn-sm" data-action="toggle-workbench">Done</button>
         </div>
       </header>
-      ${view?.decisionsApiOnly ? "" : "<div data-workbench-chat></div>"}
       <div class="ff-fullscreen-body">${bodyHtml}</div>
     </section>
   </div>`;

@@ -104,7 +104,14 @@ export function composePathwayHow(pathway) {
 
 function clearWovenHow(pathway) {
   // Woven text names one ingredient set, so a changed set falls back to each idea.
-  if (pathway) pathway.customHow = "";
+  if (!pathway) return;
+  pathway.customHow = "";
+  pathway.pathwayTiming = null;
+}
+
+export function needsWholePathwayAssessment(pathway) {
+  if (!pathway || typeof pathway !== "object") return false;
+  return (pathway.ingredients?.length || 0) >= 2 || Boolean(String(pathway.customHow || "").trim());
 }
 
 export function needsBridgeWarning(pathway, enforceWorlds = true) {
@@ -126,6 +133,120 @@ function pctToTimingLevel(pct) {
   if (n >= 68) return "green";
   if (n >= 40) return "yellow";
   return "red";
+}
+
+function levelToDefaultPct(level) {
+  if (level === "green") return 82;
+  if (level === "red") return 22;
+  return 55;
+}
+
+/**
+ * Compute an individual idea/ingredient's effective feasibility, accounting for
+ * fail-closed errors, future forecast milestones, beyond-forecasts caps, and per-idea R&D boosts.
+ */
+export function effectiveIngredientTiming(ing, useCases, questYear) {
+  if (!ing || typeof ing !== "object") {
+    return {
+      timingLevel: "yellow",
+      timingPct: 55,
+      timingReason: "",
+      early: false,
+      beyondForecasts: false,
+      pending: false,
+      error: false,
+      timingError: null,
+      rdBoost: null,
+    };
+  }
+  const rdBoost = ing.rdBoost && Number.isFinite(Number(ing.rdBoost.factor)) ? ing.rdBoost : null;
+  if (ing.timingError) {
+    const errText = String(ing.timingError || "Assessment unavailable — retry");
+    return {
+      timingLevel: "red",
+      timingPct: 0,
+      timingReason: errText,
+      early: false,
+      beyondForecasts: false,
+      pending: false,
+      error: true,
+      timingError: errText,
+      rdBoost,
+    };
+  }
+  if (ing.timingPending) {
+    return {
+      timingLevel: ing.timingLevel || "yellow",
+      timingPct: Number.isFinite(Number(ing.timingPct)) ? Number(ing.timingPct) : 55,
+      timingReason: String(ing.timingReason || "").trim(),
+      early: false,
+      beyondForecasts: false,
+      pending: true,
+      error: false,
+      timingError: null,
+      rdBoost,
+    };
+  }
+
+  let earlyYear = null;
+  for (const id of ing.useCaseIds || []) {
+    const uc = useCases?.[id];
+    if (isUseCaseEarly(uc, questYear)) {
+      const my = Number(uc.milestoneYear);
+      if (earlyYear == null || my < earlyYear) earlyYear = my;
+    }
+  }
+  if (
+    ing.linkedMilestoneYear != null &&
+    Number(ing.linkedMilestoneYear) > Number(questYear)
+  ) {
+    const my = Number(ing.linkedMilestoneYear);
+    if (earlyYear == null || my < earlyYear) earlyYear = my;
+  }
+
+  let early = earlyYear != null;
+  let beyondForecasts = Boolean(ing.beyondForecasts);
+  let level = ing.timingLevel || "yellow";
+  let pct = Number.isFinite(Number(ing.timingPct))
+    ? Number(ing.timingPct)
+    : levelToDefaultPct(level);
+  let reason = String(ing.timingReason || "").trim();
+
+  if (beyondForecasts) {
+    level = "red";
+    pct = 18;
+    reason =
+      String(ing.gapReason || ing.timingReason || "").trim() ||
+      "Beyond known forecasts or honest limits for this technology.";
+  } else if (early) {
+    level = "red";
+    pct = 20;
+    reason = `Too early in ${questYear} — relies on ~${earlyYear} forecast`;
+  }
+
+  if (rdBoost) {
+    const factor = Number(rdBoost.factor);
+    pct = Math.max(5, Math.min(99, Math.round(pct * factor)));
+    level = pctToTimingLevel(pct);
+    if (factor > 1 && level !== "red") {
+      early = false;
+      beyondForecasts = false;
+    }
+  } else {
+    pct = Math.max(5, Math.min(99, Math.round(pct)));
+  }
+
+  return {
+    timingLevel: level,
+    timingPct: pct,
+    timingReason: reason,
+    early,
+    beyondForecasts,
+    pending: false,
+    error: false,
+    timingError: null,
+    rdBoost,
+  };
 }
 
 export function ingredientTechStatus(ing) {
@@ -157,50 +278,22 @@ export function selectedIngredientUseCaseIds(ing, useCases) {
 }
 
 /**
- * Cap timing when any ingredient rests on a forecast that is still ahead,
- * or exceeds known forecasts / honest limits.
- * Applies Convergence and R&D multipliers when present. Does not mutate milestoneStatus.
+ * Effective whole-pathway feasibility timing.
+ * - Unedited 1-idea pathways mirror that idea's effectiveIngredientTiming (including per-idea R&D).
+ * - Multi-idea or edited-mechanism pathways use `pathway.pathwayTiming` (the whole-pathway verdict)
+ *   when present, with Convergence (×1.25) and legacy pathway R&D applied on top.
+ * - Until that pathway verdict exists, the combination stays pending. Ingredient colors are not folded together.
+ * - Fail-closed errors on any ingredient or on `pathwayTiming.error` surface explicitly for retry.
  */
 export function effectiveTiming(pathway, useCases, questYear) {
-  const beyondIng = (pathway?.ingredients || []).find((ing) => Boolean(ing?.beyondForecasts));
-  if (beyondIng) {
-    return {
-      timingLevel: "red",
-      timingPct: 18,
-      early: false,
-      beyondForecasts: true,
-      pending: false,
-      timingReason:
-        String(beyondIng.gapReason || beyondIng.timingReason || "").trim() ||
-        "Beyond known forecasts or honest limits for this technology.",
-    };
-  }
-  const earlyYears = [];
-  for (const ing of pathway?.ingredients || []) {
-    for (const id of ing.useCaseIds || []) {
-      const uc = useCases?.[id];
-      if (isUseCaseEarly(uc, questYear)) earlyYears.push(Number(uc.milestoneYear));
-    }
-    if (
-      ing?.linkedMilestoneYear != null &&
-      Number(ing.linkedMilestoneYear) > Number(questYear)
-    ) {
-      earlyYears.push(Number(ing.linkedMilestoneYear));
-    }
-  }
-  if (earlyYears.length) {
-    const year = Math.min(...earlyYears);
-    return {
-      timingLevel: "red",
-      timingPct: 20,
-      early: true,
-      beyondForecasts: false,
-      pending: false,
-      timingReason: `Too early in ${questYear} — relies on ~${year} forecast`,
-    };
-  }
-  const erroredIng = (pathway?.ingredients || []).find((ing) => Boolean(ing?.timingError));
-  if (erroredIng) {
+  const ings = pathway?.ingredients || [];
+  const ingTimings = ings.map((ing) => ({
+    ing,
+    eff: effectiveIngredientTiming(ing, useCases, questYear),
+  }));
+
+  const erroredHit = ingTimings.find(({ eff }) => eff.error);
+  if (erroredHit) {
     return {
       timingLevel: "red",
       timingPct: 0,
@@ -208,58 +301,141 @@ export function effectiveTiming(pathway, useCases, questYear) {
       beyondForecasts: false,
       pending: false,
       error: true,
-      timingError: String(erroredIng.timingError || "Assessment unavailable — retry"),
-      timingReason: String(erroredIng.timingError || "Assessment unavailable — retry"),
+      timingError: erroredHit.eff.timingError,
+      timingReason: erroredHit.eff.timingError,
     };
   }
-  const pending = (pathway?.ingredients || []).some((ing) => Boolean(ing.timingPending));
-  const levels = (pathway?.ingredients || []).map((ing) => ing.timingLevel).filter(Boolean);
-  const rank = { red: 0, yellow: 1, green: 2 };
-  let worst = "green";
-  for (const level of levels) {
-    if ((rank[level] ?? 1) < (rank[worst] ?? 1)) worst = level;
+  const beyondHit = ingTimings.find(({ eff }) => eff.beyondForecasts && eff.timingLevel === "red");
+  if (beyondHit) {
+    return {
+      timingLevel: "red",
+      timingPct: beyondHit.eff.timingPct,
+      early: false,
+      beyondForecasts: true,
+      pending: false,
+      timingReason: beyondHit.eff.timingReason,
+    };
   }
-  if (!levels.length) worst = "yellow";
+  const earlyHit = ingTimings.find(({ eff }) => eff.early && eff.timingLevel === "red");
+  if (earlyHit) {
+    return {
+      timingLevel: "red",
+      timingPct: earlyHit.eff.timingPct,
+      early: true,
+      beyondForecasts: false,
+      pending: false,
+      timingReason: earlyHit.eff.timingReason,
+    };
+  }
 
-  const pcts = (pathway?.ingredients || [])
-    .map((ing) => Number(ing.timingPct))
-    .filter((n) => Number.isFinite(n));
-
-  let combinedPct = pcts.length
-    ? pcts.reduce((a, b) => a * b, 1) / 100 ** (pcts.length - 1)
-    : null;
-
+  const anyIngPending = ingTimings.some(({ eff }) => eff.pending);
   const rdFactor = Number(pathway?.rdBoost?.factor);
   const hasRd = Number.isFinite(rdFactor) && rdFactor !== 1;
   const hasConv = Array.isArray(pathway?.convergences) && pathway.convergences.length > 0;
 
-  if (combinedPct != null) {
-    if (hasConv) combinedPct *= CONVERGENCE_FACTOR;
-    if (hasRd) combinedPct *= rdFactor;
-    combinedPct = Math.max(5, Math.min(99, Math.round(combinedPct)));
-    if ((hasConv || hasRd) && worst !== "red") {
-      worst = pctToTimingLevel(combinedPct);
-    } else if (hasRd && rdFactor < 1 && combinedPct < 40) {
-      worst = "red";
-    } else if ((hasConv || (hasRd && rdFactor > 1)) && worst === "red" && combinedPct >= 45) {
-      worst = pctToTimingLevel(combinedPct);
+  const pwTiming = pathway?.pathwayTiming;
+  if (needsWholePathwayAssessment(pathway) && pwTiming && typeof pwTiming === "object") {
+    if (pwTiming.error) {
+      const errText = String(pwTiming.error || "Assessment unavailable — retry");
+      return {
+        timingLevel: "red",
+        timingPct: 0,
+        early: false,
+        beyondForecasts: false,
+        pending: false,
+        error: true,
+        timingError: errText,
+        timingReason: errText,
+        isWholePathway: true,
+      };
     }
+    const pending = Boolean(pwTiming.pending) || anyIngPending;
+    if (pending) {
+      return {
+        timingLevel: "yellow",
+        timingPct: Number.isFinite(Number(pwTiming.pct)) ? Math.round(Number(pwTiming.pct)) : 55,
+        early: false,
+        beyondForecasts: false,
+        pending: true,
+        timingReason: "",
+        isWholePathway: true,
+      };
+    }
+    let level =
+      pwTiming.level === "green" || pwTiming.level === "yellow" || pwTiming.level === "red"
+        ? pwTiming.level
+        : "yellow";
+    let pct = Number.isFinite(Number(pwTiming.pct))
+      ? Number(pwTiming.pct)
+      : levelToDefaultPct(level);
+    if (hasConv) pct *= CONVERGENCE_FACTOR;
+    if (hasRd) pct *= rdFactor;
+    pct = Math.max(5, Math.min(99, Math.round(pct)));
+    if ((hasConv || hasRd) && level !== "red") {
+      level = pctToTimingLevel(pct);
+    } else if (hasRd && rdFactor < 1 && pct < 40) {
+      level = "red";
+    } else if ((hasConv || (hasRd && rdFactor > 1)) && level === "red" && pct >= 45) {
+      level = pctToTimingLevel(pct);
+    }
+    return {
+      timingLevel: level,
+      timingPct: pct,
+      early: false,
+      beyondForecasts: false,
+      pending: false,
+      timingReason: String(pwTiming.reason || "").trim(),
+      isWholePathway: true,
+    };
   }
 
-  const sortedBySeverity = [...(pathway?.ingredients || [])].sort(
-    (a, b) => (rank[a.timingLevel] ?? 1) - (rank[b.timingLevel] ?? 1)
-  );
-  const reasons = sortedBySeverity
-    .map((ing) => String(ing.timingReason || "").trim())
-    .filter(Boolean);
+  if (ingTimings.length === 1 && !String(pathway?.customHow || "").trim()) {
+    const solo = ingTimings[0].eff;
+    let level = solo.timingLevel || "yellow";
+    let pct = solo.timingPct;
+    if (pct != null) {
+      if (hasConv) pct *= CONVERGENCE_FACTOR;
+      if (hasRd) pct *= rdFactor;
+      pct = Math.max(5, Math.min(99, Math.round(pct)));
+      if ((hasConv || hasRd) && level !== "red") {
+        level = pctToTimingLevel(pct);
+      } else if (hasRd && rdFactor < 1 && pct < 40) {
+        level = "red";
+      } else if ((hasConv || (hasRd && rdFactor > 1)) && level === "red" && pct >= 45) {
+        level = pctToTimingLevel(pct);
+      }
+    }
+    return {
+      timingLevel: solo.pending && level !== "red" ? "yellow" : level,
+      timingPct: pct,
+      early: false,
+      beyondForecasts: false,
+      pending: solo.pending,
+      timingReason: solo.timingReason,
+      isWholePathway: false,
+    };
+  }
+
+  if (needsWholePathwayAssessment(pathway)) {
+    return {
+      timingLevel: "yellow",
+      timingPct: 55,
+      early: false,
+      beyondForecasts: false,
+      pending: true,
+      timingReason: "",
+      isWholePathway: true,
+    };
+  }
 
   return {
-    timingLevel: pending && worst !== "red" ? "yellow" : worst,
-    timingPct: combinedPct,
+    timingLevel: "yellow",
+    timingPct: null,
     early: false,
     beyondForecasts: false,
-    pending,
-    timingReason: reasons[0] || "",
+    pending: anyIngPending,
+    timingReason: "",
+    isWholePathway: false,
   };
 }
 
@@ -297,8 +473,23 @@ export function settledPathwayAssessments(board, focusPathwayId = null) {
 
   for (const pw of allPathways) {
     const howFallback = composePathwayHow(pw);
+    const pwTiming = pw.pathwayTiming;
+    if (
+      pwTiming &&
+      !pwTiming.pending &&
+      !pwTiming.error &&
+      (pwTiming.level === "red" || pwTiming.level === "yellow" || pwTiming.level === "green")
+    ) {
+      timings.push({
+        tileId: pw.id,
+        techId: null,
+        howText: String(howFallback || "").slice(0, 400),
+        level: pwTiming.level,
+        reason: String(pwTiming.reason || "").slice(0, 400),
+      });
+    }
     for (const ing of pw.ingredients || []) {
-      if (ing.timingPending) continue;
+      if (ing.timingPending || ing.timingError) continue;
       const level = ing.timingLevel;
       if (level !== "red" && level !== "yellow" && level !== "green") continue;
       timings.push({
@@ -342,6 +533,7 @@ export function pathwayContentFingerprint(pathway, board = null) {
       ing.techId || "",
       String(ing.howText || "").trim(),
       ing.timingLevel || "",
+      ing.rdBoost?.factor || null,
       ing.useCaseIds || [],
     ])
     .sort((a, b) => String(a[0]).localeCompare(String(b[0])));
@@ -353,6 +545,7 @@ export function pathwayContentFingerprint(pathway, board = null) {
     String(pathway?.customHow || ""),
     acceptedClaims,
     pathway?.rdBoost?.factor || null,
+    pathway?.pathwayTiming?.level || "",
   ]);
 }
 
@@ -572,6 +765,14 @@ function ingredientFrom(next, partial, useCases) {
       : "",
     beyondForecasts: Boolean(partial.beyondForecasts),
     gapReason: partial.gapReason ? String(partial.gapReason).slice(0, 400) : "",
+    rdBoost:
+      partial.rdBoost && Number.isFinite(Number(partial.rdBoost.factor))
+        ? {
+            id: String(partial.rdBoost.id || nextId(next, "rd")),
+            factor: Number(partial.rdBoost.factor),
+            label: String(partial.rdBoost.label || "R&D").slice(0, 80),
+          }
+        : null,
     collectorCardId: partial.collectorCardId || first?.collectorCardId || null,
   };
 }
@@ -589,6 +790,7 @@ export function createPathway(board, partial = {}) {
     createdOrder: maxOrder + 1,
     ingredients: [ingredient],
     customHow: "",
+    pathwayTiming: null,
     convergences: [],
     rdBoost: null,
     argumentIds: [],
@@ -642,6 +844,7 @@ export function mintStagedDraftsToPathway(board, partials = [], opts = {}) {
     createdOrder: maxOrder + 1,
     ingredients,
     customHow: String(opts.customHow || "").slice(0, 4000),
+    pathwayTiming: null,
     convergences: convergenceRows(ingredients),
     rdBoost: null,
     argumentIds: [],
@@ -924,6 +1127,7 @@ export function unfuseIngredient(board, pathwayId, ingredientId) {
     createdOrder: maxOrder + 1,
     ingredients: [ing],
     customHow: "",
+    pathwayTiming: null,
     convergences: [],
     rdBoost: null,
     argumentIds: [],
@@ -995,6 +1199,45 @@ export function setPathwayHow(board, pathwayId, text, { preserveIngredients = fa
   } else {
     pathway.customHow = trimmed;
   }
+  pathway.pathwayTiming = null;
+  return bump(next);
+}
+
+export function setPathwayTiming(board, pathwayId, patch = {}) {
+  const next = clone(board);
+  const pathway = next.pathways?.[pathwayId];
+  if (!pathway) return next;
+  if (patch === null) {
+    pathway.pathwayTiming = null;
+    return bump(next);
+  }
+  const prev =
+    pathway.pathwayTiming && typeof pathway.pathwayTiming === "object"
+      ? pathway.pathwayTiming
+      : {};
+  pathway.pathwayTiming = {
+    level: patch.level !== undefined ? patch.level : prev.level ?? null,
+    pct: patch.pct !== undefined ? patch.pct : prev.pct ?? null,
+    reason:
+      patch.reason !== undefined
+        ? String(patch.reason || "").slice(0, 400)
+        : String(prev.reason || "").slice(0, 400),
+    reasonCode:
+      patch.reasonCode !== undefined
+        ? patch.reasonCode
+          ? String(patch.reasonCode).slice(0, 64)
+          : null
+        : prev.reasonCode ?? null,
+    error:
+      patch.error !== undefined
+        ? patch.error
+          ? String(patch.error).slice(0, 240)
+          : null
+        : prev.error ?? null,
+    pending: patch.pending !== undefined ? Boolean(patch.pending) : Boolean(prev.pending),
+    fingerprint:
+      patch.fingerprint !== undefined ? String(patch.fingerprint || "") : prev.fingerprint || "",
+  };
   return bump(next);
 }
 
@@ -1255,7 +1498,37 @@ export function seedCrises(board, crises) {
 
 export function countRdPathways(board) {
   if (!board || typeof board !== "object" || !board.pathways) return 0;
-  return Object.values(board.pathways).filter((p) => p && p.rdBoost).length;
+  let total = 0;
+  for (const p of Object.values(board.pathways)) {
+    if (!p) continue;
+    if (p.rdBoost) total += 1;
+    for (const ing of p.ingredients || []) {
+      if (ing && ing.rdBoost) total += 1;
+    }
+  }
+  return total;
+}
+
+export function attachIngredientRd(board, pathwayId, ingredientId, boost = {}) {
+  const next = clone(board);
+  const pathway = next.pathways?.[pathwayId];
+  const ing = pathway?.ingredients?.find((row) => row.id === ingredientId);
+  if (!pathway || !ing) return next;
+  // Strictly once per idea/ingredient — do not allow spam re-rolling.
+  if (ing.rdBoost && !boost?.force) return next;
+  const factor =
+    boost?.factor != null && Number.isFinite(Number(boost.factor))
+      ? Number(boost.factor)
+      : rollRdFactor(boost?.rng);
+  ing.rdBoost = {
+    id: boost?.id || nextId(next, "rd"),
+    factor,
+    label: String(boost?.label || "R&D").slice(0, 80),
+  };
+  if (needsWholePathwayAssessment(pathway)) {
+    pathway.pathwayTiming = null;
+  }
+  return bump(next);
 }
 
 export function attachRd(board, pathwayId, boost = {}) {
