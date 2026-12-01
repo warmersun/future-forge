@@ -386,4 +386,51 @@ describe("inventStateSnapshot / session.update", () => {
     );
     assert.equal(msg.session.tools.some((tool) => tool.name === "draft_life"), false);
   });
+
+  it("embeds live 4-lane session state, recent activity, and full workshop tools in voice session.update", async () => {
+    const { WORKSHOP_TOOL_VERSION, WORKSHOP_TOOL_SCHEMAS } = await import("../workshop-tools.js");
+    const { voiceContextFingerprint } = await import("../voice-context.js");
+    const makeWorkshop = (boardFlow, activity) => ({
+      version: WORKSHOP_TOOL_VERSION,
+      runId: "voice-4lane",
+      revision: "2",
+      sections: {
+        overview: {
+          year: 2028,
+          movesLeft: 3,
+          boardFlow,
+          evaluationPending: false,
+          activeDialog: "workbench",
+          focusedTechId: "synbio",
+        },
+        tech: [{ id: "synbio", name: "Synthetic Biology", world: "atoms", onBoard: true, recommended: true, dealtMilestones: ["ms-1"] }],
+        use_cases: [{ id: "uc-1", title: "Bio-kelp wave break", techId: "synbio", selected: true, early: false, year: 2027 }],
+        ideas: [{ id: "idea-1", title: "Kelp Baffle", how: "Floating kelp frames dampen storm surge.", techId: "synbio", techStatus: "committed" }],
+        pathways: [],
+        ingredients: [],
+        crises: [{ id: "c-1", name: "Floods", pressure: 4, goal: 1, lamp: null }],
+        connections: [],
+        roadblocks: [],
+        rules: [],
+        workbench: { open: true, flow: "quick", step: "ideate", method: "seed", fields: { idea_title: "Kelp Baffle", idea: "Floating kelp" } },
+        activity,
+      },
+    });
+    const ctx1 = {
+      ...pathwayCtx,
+      workshop: makeWorkshop("problem-first", [{ seq: 1, summary: "Switched to Problem-first view" }]),
+    };
+    const msg = buildSessionUpdate(ctx1, { voice: "eve" });
+    assert.deepEqual(msg.session.tools, WORKSHOP_TOOL_SCHEMAS);
+    assert.match(msg.session.instructions, /Problem-first/);
+    assert.match(msg.session.instructions, /Bio-kelp wave break/);
+    assert.match(msg.session.instructions, /Kelp Baffle/);
+    assert.match(msg.session.instructions, /Switched to Problem-first view/);
+
+    const ctx2 = {
+      ...pathwayCtx,
+      workshop: makeWorkshop("tech-first", [{ seq: 2, summary: "Switched to Tech-first view" }]),
+    };
+    assert.notEqual(voiceContextFingerprint(ctx1), voiceContextFingerprint(ctx2));
+  });
 });

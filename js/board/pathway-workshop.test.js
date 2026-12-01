@@ -19,6 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { resolveWorkshopTool } from "../workshop-tools.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
 import { resolveTechTrack } from "../ontology/index.js";
 import { localCoInvent } from "../server/co-invent-local.mjs";
@@ -3031,5 +3032,138 @@ describe("pathway workshop", () => {
     const id = "ms-robots-trend-packing-cartons";
     assert.ok(h.board.techTracks.robots.activeMilestoneIds.includes(id));
     assert.equal(Object.values(h.board.useCases).find((item) => item.milestoneId === id).milestoneYear, 2029);
+  });
+});
+
+describe("co-inventor workshop actions", () => {
+  function offer(h, name, args, id = "call") {
+    const context = { pathwayInvent: true, workshop: h.ws.getWorkshopToolSnapshot() };
+    return resolveWorkshopTool(name, args, context, id).action;
+  }
+
+  it("exposes early milestone provenance and selects dealt use cases without changing the board", () => {
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const forecast = resolveTechTrack("drones").milestones.find((m) => m.year > h.year && m.useCases.length);
+    assert.ok(forecast);
+    h.ws.dealMilestone("drones", forecast.id);
+    const { sections } = h.ws.getWorkshopToolSnapshot();
+    const early = sections.use_cases.find(({ milestoneId }) => milestoneId === forecast.id);
+    assert.equal(early.early, true);
+    const before = h.board;
+    const args = { kind: "use_case", id: early.id, selected: true };
+    const action = offer(h, "select_workbench_option", args);
+    assert.deepEqual(h.ws.runWorkshopToolActions([action]), [{ ok: true, status: "selected" }]);
+    assert.equal(h.board, before);
+    assert.deepEqual(h.ws.getWorkshopToolSnapshot().sections.overview.selectedUseCaseIds, [early.id]);
+    assert.equal(h.ws.runWorkshopToolActions([action])[0].ok, false);
+    assert.equal(h.ws.runWorkshopToolActions([offer(h, "select_workbench_option", args, "again")])[0].ok, true);
+    assert.deepEqual(h.ws.getWorkshopToolSnapshot().sections.overview.selectedUseCaseIds, [early.id]);
+  });
+
+  it("prefills the live field directly, overwrites on request, and invalidates stale proposals after the quest changes", () => {
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    h.ws.chooseWorkbenchFlow("quick");
+    const input = { value: "", getAttribute: () => "wb-draft-text", classList: { add() {} } };
+    const dialog = { id: "ontology-workbench-modal", querySelector: () => input };
+    h.root.querySelectorAll = (selector) => selector.includes('aria-modal') ? [dialog] : [];
+    const draft = offer(h, "prefill_workbench_draft", { field: "idea", text: "Map runoff where fields drain into a well." });
+    assert.equal(h.ws.runWorkshopToolActions([draft])[0].status, "prefilled");
+    assert.equal(input.value, draft.args.text);
+    assert.deepEqual(h.ws.getWorkbenchState().ideas, []);
+    const later = offer(h, "prefill_workbench_draft", { field: "idea", text: "Flag the broken sluices for repair." }, "later");
+    assert.equal(h.ws.runWorkshopToolActions([later])[0].status, "prefilled");
+    assert.equal(input.value, later.args.text);
+    h.root.querySelectorAll = () => [];
+    h.ws.seedFromMission({ pressure: { "Clean Water": 4 } });
+    assert.equal(h.ws.runWorkshopToolActions([later])[0].error, "stale_workshop");
+  });
+
+  it("executes full 4-lane co-inventor chain: add emTech, draft use case, stage Workbench invention, promote to Pathway, describe, and plug into Crisis", () => {
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const crisisId = Object.keys(h.board.crises)[0];
+    const snap = h.ws.getWorkshopToolSnapshot();
+    const ctx = { pathwayInvent: true, workshop: snap };
+
+    const actions = [
+      resolveWorkshopTool("select_emtech", { action: "add", techId: "battery" }, ctx, "c1").action,
+      resolveWorkshopTool("draft_use_case", {
+        title: "All-day paddy runoff patrols",
+        blurb: "Long-endurance battery pack keeps small monitoring drones flying across all lower paddies.",
+        techId: "battery",
+      }, ctx, "c2").action,
+      resolveWorkshopTool("draft_invention", {
+        title: "Battery Runoff Patrol",
+        howText: "Battery packs keep lightweight drones flying long enough to map every sluice after heavy rain as a pilot.",
+        techId: "battery",
+        useCaseIds: ["$last_use_case"],
+      }, ctx, "c3").action,
+      resolveWorkshopTool("make_connection", {
+        kind: "start_pathway",
+        ideaId: "$last_idea",
+      }, ctx, "c4").action,
+      resolveWorkshopTool("draft_pathway_description", {
+        pathwayId: "$last_pathway",
+        howText: "Battery-backed drones fly after each storm to map fertilizer runoff so keepers can close sluices before wells foul.",
+      }, ctx, "c5").action,
+      resolveWorkshopTool("make_connection", {
+        kind: "plug_pathway",
+        pathwayId: "$last_pathway",
+        crisisId,
+      }, ctx, "c6").action,
+    ];
+
+    const results = h.ws.runWorkshopToolActions(actions);
+    assert.equal(results.every((r) => r.ok), true, JSON.stringify(results));
+    assert.equal(results[0].status, "tech_added");
+    assert.equal(results[1].status, "use_case_drafted");
+    assert.equal(results[2].status, "invention_drafted");
+    assert.equal(results[3].status, "connected");
+    assert.equal(results[4].status, "pathway_updated");
+    assert.equal(results[5].status, "connected");
+
+    assert.ok(h.board.techTracks.battery);
+    const uc = h.board.useCases[results[1].useCaseId];
+    assert.equal(uc.title, "All-day paddy runoff patrols");
+    assert.equal(uc.origin, "custom");
+    const pw = h.board.pathways[results[3].pathwayId];
+    assert.ok(pw);
+    assert.equal(pw.ingredients[0].useCaseIds.includes(uc.id), true);
+    assert.match(pw.customHow, /Battery-backed drones/);
+    assert.ok(Object.values(h.board.wires).some((w) => w.pathwayId === pw.id && w.crisisId === crisisId));
+    const afterSnap = h.ws.getWorkshopToolSnapshot();
+    assert.ok(afterSnap.sections.activity.length > 0);
+  });
+
+  it("supports problem-first unbound invention drafting, flow switching, and later emTech binding", () => {
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const ctx = { pathwayInvent: true, workshop: h.ws.getWorkshopToolSnapshot() };
+    const actions = [
+      resolveWorkshopTool("select_emtech", { action: "set_flow", flow: "problem-first" }, ctx, "p1").action,
+      resolveWorkshopTool("draft_invention", {
+        title: "Early Nitrate Alert",
+        howText: "Automatically warn well keepers whenever nitrate runoff spikes in lower sluices before drinking water is fouled.",
+        unboundTech: true,
+      }, ctx, "p2").action,
+      resolveWorkshopTool("make_connection", {
+        kind: "start_pathway",
+        ideaId: "$last_idea",
+      }, ctx, "p3").action,
+      resolveWorkshopTool("make_connection", {
+        kind: "bind_tech",
+        techId: "iot",
+        pathwayId: "$last_pathway",
+      }, ctx, "p4").action,
+    ];
+    const results = h.ws.runWorkshopToolActions(actions);
+    assert.equal(results.every((r) => r.ok), true, JSON.stringify(results));
+    assert.equal(h.ws.getBoardFlow(), "problem-first");
+    const pw = h.board.pathways[results[2].pathwayId];
+    assert.equal(pw.ingredients[0].techId, "iot");
+    assert.equal(pw.ingredients[0].techStatus, "committed");
+    assert.ok(h.board.techTracks.iot);
   });
 });

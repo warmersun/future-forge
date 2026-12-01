@@ -958,8 +958,7 @@ export function renderOntologyBoard(view) {
     </div>
     </div>
     ${wbOpen ? "" : renderTraceBar(highlight, view)}
-    ${techModalHtml}
-    ${workbenchModalHtml}
+    ${view.techModal?.preview ? workbenchModalHtml + techModalHtml : techModalHtml + workbenchModalHtml}
     ${roadblockModal}
     ${argumentModal}`;
 }
@@ -2949,6 +2948,7 @@ function renderWorkbenchModal(
           <button type="button" class="btn btn-primary btn-sm" data-action="toggle-workbench">Done</button>
         </div>
       </header>
+      <div data-workbench-chat></div>
       <div class="ff-fullscreen-body">${bodyHtml}</div>
     </section>
   </div>`;

@@ -27,8 +27,16 @@ import {
   isConversationalStreamMode,
 } from "./coinvent-stream.mjs";
 import { readResponsesStream, streamCreateOpts, REASONING_PREVIEW_CAP } from "./coinvent-provider.mjs";
-import { readCoInventProviderStream } from "./coinvent-turn.mjs";
+import { executeStreamedCoInvent, readCoInventProviderStream, readWorkshopTextTurn } from "./coinvent-turn.mjs";
 import { publicCoInventResult } from "./coinvent-output.mjs";
+import {
+  resolveWorkshopTool,
+  WORKSHOP_TOOL_SCHEMAS,
+  WORKSHOP_TOOL_VERSION,
+  buildCompactWorkshopSummary,
+  buildVoiceWorkshopSummary,
+} from "../workshop-tools.js";
+import { voiceToolSchemas } from "./voice-prompt.mjs";
 
 function fakeRes() {
   const chunks = [];
@@ -284,5 +292,117 @@ describe("provider accept and quota", () => {
         return true;
       }
     );
+  });
+});
+
+describe("workshop tools in co-inventor turns", () => {
+  const workshop = {
+    version: WORKSHOP_TOOL_VERSION, runId: "solo-run", revision: "4",
+    sections: {
+      overview: { year: 2026, movesLeft: 4, boardFlow: "tech-first", activeDialog: null },
+      tech: [{ id: "drones", name: "Drones", world: "atoms", onBoard: true, recommended: true, dealtMilestones: [] }],
+      milestones: Array.from({ length: 14 }, (_, index) => ({ id: `milestone-${index}`, techId: "drones", forecast: true })),
+      use_cases: [],
+      pathways: [],
+      ingredients: [],
+      crises: [{ id: "c1", name: "Clean Water", pressure: 3, goal: 1, lamp: null }],
+      connections: [],
+      roadblocks: [],
+      rules: [],
+      ideas: [],
+      workbench: { open: false, flow: "quick", step: "picker", method: "seed", fields: { idea: "Player's current draft" } },
+      activity: [{ seq: 1, summary: "Opened Drones (capabilities)" }],
+    },
+  };
+  const context = { pathwayInvent: true, workshop };
+  const createOpts = { input: [], tools: WORKSHOP_TOOL_SCHEMAS, max_output_tokens: 800 };
+  const call = (name, args, id) => ({ type: "function_call", name, call_id: id, arguments: JSON.stringify(args) });
+
+  it("pages scoped inspection, validates args, exposes unified tools in tutor mode, and builds compact/voice summaries", () => {
+    const first = resolveWorkshopTool("inspect_workshop", { section: "milestones", target: "drones" }, context);
+    assert.equal(first.output.rows.length, 12);
+    assert.equal(first.output.nextCursor, 12);
+    const next = resolveWorkshopTool("inspect_workshop", { section: "milestones", cursor: 12 }, context);
+    assert.equal(next.output.rows.length, 2);
+    assert.equal(next.output.nextCursor, null);
+    assert.equal(resolveWorkshopTool("select_workbench_option", { kind: "use_case", id: "use" }, context).output.error, "invalid_arguments");
+    assert.equal(resolveWorkshopTool("inspect_workshop", "{", context).output.error, "invalid_arguments");
+    assert.equal(resolveWorkshopTool("select_emtech", { action: "add", techId: "battery" }, context, "t1").output.ok, true);
+    assert.equal(resolveWorkshopTool("draft_use_case", { title: "Storm patrols", techId: "drones" }, context, "t2").output.ref, "$last_use_case");
+    assert.equal(resolveWorkshopTool("draft_invention", { title: "Mapper", howText: "Maps storm runoff after rain." }, context, "t3").output.ref, "$last_idea");
+    assert.equal(resolveWorkshopTool("make_connection", { kind: "start_pathway", ideaId: "$last_idea" }, context, "t4").output.ref, "$last_pathway");
+    assert.deepEqual(voiceToolSchemas(context), WORKSHOP_TOOL_SCHEMAS);
+    const tutorTools = voiceToolSchemas({ ...context, tutorMode: true }).map(({ name }) => name);
+    assert.ok(tutorTools.includes("show_lesson_media"));
+    assert.ok(tutorTools.includes("end_tutoring"));
+    assert.ok(tutorTools.includes("draft_invention"));
+    assert.ok(tutorTools.includes("make_connection"));
+    const compact = buildCompactWorkshopSummary(workshop);
+    assert.equal(compact.boardTechs[0].id, "drones");
+    assert.equal(compact.recentActivity[0].summary, "Opened Drones (capabilities)");
+    assert.match(buildVoiceWorkshopSummary(workshop), /Opened Drones \(capabilities\)/);
+  });
+
+  it("feeds one inspection round back to the provider and returns only validated actions", async () => {
+    const requests = [];
+    const reasoning = { type: "reasoning", id: "reasoning-1", encrypted_content: "opaque" };
+    const output = [
+      { output: [reasoning, call("inspect_workshop", { section: "milestones", cursor: 12 }, "inspect")], usage: { input_tokens: 20, output_tokens: 120 } },
+      { output: [call("prefill_workbench_draft", { field: "idea", text: "Map runoff with drones." }, "draft")],
+        output_text: '{"message":"I’ll prepare a draft."}', usage: { input_tokens: 45, output_tokens: 60 } },
+    ];
+    const client = { responses: { async create(opts) { requests.push(opts); return output.shift(); } } };
+    const result = await readWorkshopTextTurn({ client, createOpts, context });
+    assert.equal(requests.length, 2);
+    assert.equal(requests[1].max_output_tokens, 680);
+    assert.equal(requests[1].input[0], reasoning);
+    assert.equal(requests[1].tools.some(({ name }) => name === "inspect_workshop"), false);
+    assert.equal(JSON.parse(requests[1].input.find((item) => item.type === "function_call_output").output).rows[0].id, "milestone-12");
+    assert.deepEqual(result.actions, [{
+      id: "draft", name: "prefill_workbench_draft", args: { field: "idea", text: "Map runoff with drones." },
+      runId: "solo-run", revision: "4", expected: "Player's current draft",
+    }]);
+    assert.deepEqual(result.usage, { input_tokens: 65, output_tokens: 180 });
+  });
+
+  it("delivers a function-only streamed result through the public envelope", async () => {
+    let calls = 0;
+    const client = { responses: { async create() {
+      calls += 1;
+      if (calls === 1) {
+        return (async function* () {
+          yield { type: "response.completed", response: {
+            output: [call("select_workbench_option", { kind: "flow", id: "quick" }, "selection")],
+            usage: { input_tokens: 10, output_tokens: 20 },
+          } };
+        })();
+      }
+      return (async function* () {
+        yield { type: "response.completed", response: {
+          output: [],
+          output_text: '{"message":"Opened Quick Invent for you."}',
+          usage: { input_tokens: 12, output_tokens: 14 },
+        } };
+      })();
+    } } };
+    const result = await executeStreamedCoInvent({
+      client, createOpts, workshopContext: context, delivery: {},
+      finalize: (parsed) => parsed,
+    });
+    assert.equal(publicCoInventResult(result).workshopActions[0].id, "selection");
+    assert.equal(publicCoInventResult(result).message, "Opened Quick Invent for you.");
+  });
+
+  it("does not run a second provider round after the turn is stopped", async () => {
+    const abort = new AbortController();
+    let requests = 0;
+    const client = { responses: { async create() {
+      requests++;
+      abort.abort();
+      return { output: [call("inspect_workshop", { section: "overview" }, "inspect")],
+        usage: { input_tokens: 10, output_tokens: 20 } };
+    } } };
+    await assert.rejects(readWorkshopTextTurn({ client, createOpts, context, signal: abort.signal }), { code: "cancelled" });
+    assert.equal(requests, 1);
   });
 });

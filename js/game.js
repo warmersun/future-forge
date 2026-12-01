@@ -1915,6 +1915,10 @@ function ensurePathwayWorkshop() {
   pathwayWorkshop = createPathwayWorkshop({
     $: (sel) => $(sel),
     getBoard: () => state.pathwayBoard || createEmptyBoard(),
+    getWorkshopCoInventorRoot: () => workshopToolsActive() ? $("#co-inventor-root") : null,
+    onWorkshopToolContextChange: () => {
+      if (workshopToolsActive()) state.coInventor?.noteVoiceContext?.();
+    },
     setBoard: (b) => {
       state.pathwayBoard = b;
       scheduleCloudRunState();
@@ -1987,7 +1991,10 @@ function ensurePathwayWorkshop() {
     flashUnaffordableTech: (id, error) => flashUnaffordableTech(id, error),
     coInvent: (mode, content, extra) => {
       if (state.tutorialRun) {
-        const canned = tutorialCoInventResult(mode, extra);
+        const hasDronesPathway = Object.values(state.pathwayBoard?.pathways || {}).some((pw) =>
+          (pw?.ingredients || []).some((ing) => ing?.techId === "drones")
+        );
+        const canned = tutorialCoInventResult(mode, { ...extra, hasDronesPathway });
         if (canned !== undefined) return canned;
       }
       return apiCoInvent(mode, content, extra);
@@ -19828,6 +19835,11 @@ function ensureCoInventor() {
     histories: prevHistories
       ? { tutor: prevHistories.tutor, coinventor: prevHistories.coinventor }
       : undefined,
+    runWorkshopActions: (actions, options) => workshopToolsActive()
+      ? ensurePathwayWorkshop().runWorkshopToolActions(actions, options)
+      : [{ ok: false, error: "workshop_unavailable" }],
+    getWorkshopContext: () => workshopToolsActive()
+      ? ensurePathwayWorkshop().getWorkshopToolSnapshot() : null,
     getContext: () => {
       const briefPlain = state.mission?.briefMd
         ? plainTextFromMarkdown(state.mission.briefMd).slice(0, 2800)
@@ -19987,6 +19999,14 @@ function ensureCoInventor() {
   state.coInventor.setInteractive?.(!spect && !isInventActionBusy(), reason);
   maybeSeedCoInventorWelcome();
   return state.coInventor;
+}
+
+function workshopToolsActive() {
+  if (!isPathwayWorkshopApply() || state.tutorialRun) return false;
+  if (isMpInventSpectator()) return false;
+  const bridge = mpBridge();
+  if (bridge && !bridge.isMyTurn?.()) return false;
+  return true;
 }
 
 function isPathwayWorkshopApply() {
@@ -22653,7 +22673,6 @@ function tutorialSnapshot() {
     timingPending: Boolean(base.pathway?.timingPending),
     challengeDisabled: Boolean(challengeBtn?.disabled),
     concernsOnBoard: base.concernsOnBoard,
-    tilePopupOpen: Boolean(base.ui?.tilePopupOpen),
     challengerDrawOpen: Boolean(base.ui?.challengerDrawOpen),
     visionUrl: String(
       document.querySelector("#vision-root .vision-image")?.getAttribute("src") || ""
@@ -22674,18 +22693,6 @@ function tutorialSnapshot() {
 
 /** One forced redraw per vision step. Repeating force:true restarts the request. */
 let tutorialVisionKick = "";
-
-/** Tuck the solo workshop catalog so a mint ring cannot sit on a tech card. */
-function tuckSoloTechRail() {
-  const layout = document.querySelector("#screen-workshop.active .workshop-layout");
-  if (!layout) return;
-  if (isTechDrawerMode()) {
-    setTechDrawerOpen(layout, false, { focus: false });
-    return;
-  }
-  setTechRailCollapsed(layout, true, { focus: false, persist: false });
-  setTechRailPeek(layout, false);
-}
 
 async function ensureTutorialTargetsVisible(step) {
   if (step?.openSideTab) {
@@ -22714,7 +22721,13 @@ async function ensureTutorialTargetsVisible(step) {
   }
   try {
     const workshop = ensurePathwayWorkshop();
-    if (!step?.pinPopup) workshop.hideTile?.();
+    if (step?.id === "plug-water") {
+      const firstPwId = Object.keys(state.pathwayBoard?.pathways || {})[0];
+      if (firstPwId) workshop.expandCard?.("pathway", firstPwId);
+    } else if (step?.id === "clear-roadblock") {
+      const firstCrisisId = Object.keys(state.pathwayBoard?.crises || {})[0];
+      if (firstCrisisId) workshop.expandCard?.("crisis", firstCrisisId);
+    }
   } catch {
     /* workshop not ready */
   }
@@ -22760,6 +22773,11 @@ function startTutorial() {
   syncWorkshopStage();
   try {
     startMission(mission);
+    try {
+      ensurePathwayWorkshop().setBoardFlow?.("tech-first");
+    } catch {
+      /* workshop flow default */
+    }
     if (state.ap < 5) {
       state.ap = 5;
       state.apMax = Math.max(state.apMax || 5, 5);

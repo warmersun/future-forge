@@ -34,15 +34,10 @@ import {
 
 export const TUTORIAL_DONE_KEY = "future-forge:tutorialDone";
 
-/** Exact strings the player must type. Pilot wording, no frontier claims. */
+/** Authored tutorial text strings (pilot wording, no frontier claims). */
 export const TUTORIAL_TEXT = {
-  scarceIot: "Clean well water",
-  mechIot:
-    "Cheap nitrate sensors at each sluice text the keepers before runoff reaches the wells, starting with a pilot on the lower paddies",
-  scarceDrones: "Early warning of runoff",
   mechDrones:
     "A small drone flies the paddies after each rain and maps where fertilizer runs off, so the keepers can agree one sluice calendar as a pilot",
-  scarceBattery: "A flight that lasts past one pass",
   mechBattery:
     "A pack on the drone keeps that one pilot flight in the air long enough to map the sluices after rain",
   pathwayHow:
@@ -50,9 +45,6 @@ export const TUTORIAL_TEXT = {
   answer:
     "Sita's growers' committee signs the sluice calendar. Year one the sensors are paid by the co-op loan; by year five the saved fertilizer pays for them. Nobody pays to drink.",
 };
-
-const PASTE_SCARCE = "What is scarce here?";
-const PASTE_MECH = "How does this emTech make it more abundant?";
 
 /**
  * @param {Storage|null|undefined} storage
@@ -155,7 +147,13 @@ export function tutorialCoInventResult(mode, extra) {
     case "workbench-lens":
     case "idea-sparks": {
       const techId = String(extra?.focusTechId || extra?.techId || "");
-      const battery = techId === "battery";
+      const techIds = Array.isArray(extra?.techIds) ? extra.techIds.map(String) : [];
+      const avoid = Array.isArray(extra?.avoidTitles) ? extra.avoidTitles.map(String) : [];
+      const battery =
+        techId === "battery" ||
+        techIds.includes("battery") ||
+        Boolean(extra?.hasDronesPathway) ||
+        avoid.some((t) => /runoff mapper/i.test(t));
       const how = battery ? TUTORIAL_TEXT.mechBattery : TUTORIAL_TEXT.mechDrones;
       return {
         ideas: [{
@@ -209,20 +207,6 @@ function sel(selector) {
   return { kind: "selector", selector };
 }
 
-function techTarget(id) {
-  return { kind: "tech", id };
-}
-
-
-
-
-
-
-
-
-
-
-
 function fieldOf(snap, path) {
   const parts = String(path || "").split(".");
   let cur = snap;
@@ -233,26 +217,11 @@ function fieldOf(snap, path) {
   return cur == null ? "" : cur;
 }
 
-
-
-
-
-
-
-function lastBriefBeat(snap) {
-  const b = snap?.briefing || {};
-  const n = Number(b.beatCount) || 0;
-  if (n <= 0) return false;
-  return (Number(b.index) || 0) >= n - 1;
-}
-
-function workshop(snap) {
-  return snap?.screen === "workshop";
-}
-
 const closeWorkbenchTarget = sel('#ontology-workbench-modal [data-action="toggle-workbench"]');
 const backToIdeasTarget = sel('#ontology-workbench-modal [data-action="wb-set-step"][data-step="ideate"]');
 const quickInventTarget = sel('#ontology-workbench-modal [data-action="wb-choose-flow"][data-flow="quick"]');
+const litMilestoneTarget = sel('#ontology-tech-detail .ff-ms-row:not(.is-early) [data-action="toggle-milestone"]');
+const closeTechModalTarget = sel('#ontology-tech-detail [data-action="close-tech-modal"]');
 
 /**
  * @typedef {{ kind: string, selector?: string, id?: string }} TutorialTarget
@@ -275,18 +244,25 @@ export const TUTORIAL_STEPS = [
   {
     id: "deal-drones",
     title: "1 · Open Drones & pick a 2026 milestone",
-    body: "Open Drones to view its capabilities and milestones, pick a lit 2026 milestone, then click Done → Back to 4-Lane View.",
+    body: (s) =>
+      (s.useCaseCount || 0) > 0 && s.ui?.pickerOpen
+        ? "Milestone picked! Click Done → Back to 4-Lane View."
+        : "Open Drones to view its capabilities and milestones, pick a lit 2026 milestone, then click Done → Back to 4-Lane View.",
     targets: (s) =>
       s.ui?.pickerOpen
-        ? [
-            sel('#ontology-tech-detail [data-action="toggle-milestone"]'),
-            sel('#ontology-tech-detail [data-action="close-tech-modal"]'),
-            sel("#ontology-tech-detail"),
-          ]
+        ? (s.useCaseCount || 0) > 0
+          ? [closeTechModalTarget, sel("#ontology-tech-detail")]
+          : [litMilestoneTarget, closeTechModalTarget, sel("#ontology-tech-detail")]
         : [
             sel('#ontology-lane-tech [data-tech-id="drones"] [data-action="open-tech-detail"]'),
             sel("#ontology-lane-tech"),
           ],
+    spotlight: (s) =>
+      s.ui?.pickerOpen
+        ? (s.useCaseCount || 0) > 0
+          ? [closeTechModalTarget]
+          : [litMilestoneTarget]
+        : [sel('#ontology-lane-tech [data-tech-id="drones"] [data-action="open-tech-detail"]')],
     dockVision: true,
     advanceWhen: (s) => (s.useCaseCount || 0) > 0 && !s.ui?.pickerOpen,
   },
@@ -302,29 +278,57 @@ export const TUTORIAL_STEPS = [
         ? s.pathwayCount > 0
           ? [closeWorkbenchTarget]
           : [
-            quickInventTarget,
-            sel('#ontology-workbench-modal [data-action="wb-deal-ai"]'),
-            sel('#ontology-workbench-modal [data-action="wb-start-pathway"]'),
-            closeWorkbenchTarget,
-          ]
+              quickInventTarget,
+              sel('#ontology-workbench-modal [data-action="wb-deal-ai"]'),
+              sel('#ontology-workbench-modal [data-action="wb-start-pathway"]'),
+              closeWorkbenchTarget,
+            ]
         : [sel("#btn-open-workbench")],
-    spotlight: (s) => (s.wb?.open ? [sel("#ontology-workbench-modal")] : [sel("#btn-open-workbench")]),
+    spotlight: (s) =>
+      !s.wb?.open
+        ? [sel("#btn-open-workbench")]
+        : s.pathwayCount > 0
+          ? [closeWorkbenchTarget]
+          : s.wb?.step === "picker"
+            ? [quickInventTarget]
+            : (s.wb?.ideaCount || 0) > 0
+              ? [sel('#ontology-workbench-modal [data-action="wb-start-pathway"]')]
+              : [sel('#ontology-workbench-modal [data-action="wb-deal-ai"]')],
     dockVision: true,
     advanceWhen: (s) => (s.pathwayCount || 0) >= 1 && !s.wb?.open,
   },
   {
     id: "add-battery",
     title: "3 · Add Battery from Power / Energy",
-    body: "Click + Add tech, open ⚡ Power / Energy → Battery, pick its lit 2026 milestone, then click Done.",
+    body: (s) =>
+      (s.batteryUseCount || 0) > 0 && s.ui?.pickerOpen
+        ? "Battery milestone picked! Click Done → Back to 4-Lane View."
+        : "Click + Add tech, open ⚡ Power / Energy → Battery, pick its lit 2026 milestone, then click Done → Back to 4-Lane View.",
     targets: (s) =>
       s.ui?.pickerOpen
-        ? [
-            sel('[data-action="expand-tech-family"][data-family-id="energy"]'),
-            sel('#ontology-tech-picker [data-tech-id="battery"]'),
-            sel('#ontology-tech-detail [data-action="toggle-milestone"]'),
-            sel('#ontology-tech-detail [data-action="close-tech-modal"]'),
-          ]
+        ? s.ui?.techModalView === "detail"
+          ? (s.batteryUseCount || 0) > 0
+            ? [closeTechModalTarget, sel("#ontology-tech-detail")]
+            : [litMilestoneTarget, closeTechModalTarget, sel("#ontology-tech-detail")]
+          : [
+              sel('[data-action="expand-tech-family"][data-family-id="energy"]'),
+              sel('#ontology-tech-picker [data-tech-id="battery"]'),
+              litMilestoneTarget,
+              closeTechModalTarget,
+              sel("#ontology-tech-picker"),
+            ]
         : [sel("#btn-add-tech")],
+    spotlight: (s) =>
+      !s.ui?.pickerOpen
+        ? [sel("#btn-add-tech")]
+        : s.ui?.techModalView === "detail"
+          ? (s.batteryUseCount || 0) > 0
+            ? [closeTechModalTarget]
+            : [litMilestoneTarget]
+          : [
+              sel('#ontology-tech-picker [data-tech-id="battery"]'),
+              sel('[data-action="expand-tech-family"][data-family-id="energy"]'),
+            ],
     dockVision: true,
     advanceWhen: (s) => (s.batteryUseCount || 0) > 0 && !s.ui?.pickerOpen,
   },
@@ -342,6 +346,14 @@ export const TUTORIAL_STEPS = [
             closeWorkbenchTarget,
           ]
         : [sel("#btn-open-workbench")],
+    spotlight: (s) =>
+      !s.wb?.open
+        ? [sel("#btn-open-workbench")]
+        : s.wb?.step === "picker"
+          ? [quickInventTarget]
+          : (s.wb?.ideaCount || 0) > 0
+            ? [sel('#ontology-workbench-modal [data-action="wb-add-to-pathway"]')]
+            : [sel('#ontology-workbench-modal [data-action="wb-deal-ai"]')],
     dockVision: true,
     advanceWhen: (s) => (s.pathwayCount || 0) >= 2 || Boolean(s.fused) || Boolean(s.hasBattery),
   },
@@ -378,24 +390,47 @@ export const TUTORIAL_STEPS = [
         ? s.wired
           ? [closeWorkbenchTarget]
           : [
-            sel('#ontology-workbench-modal [data-step="deliver"]'),
-            sel('#ontology-workbench-modal [data-action="plug-pair"]'),
-            closeWorkbenchTarget,
-          ]
+              sel('#ontology-workbench-modal [data-step="deliver"]'),
+              sel('#ontology-workbench-modal [data-action="plug-pair"]'),
+              closeWorkbenchTarget,
+            ]
         : [sel('[data-menu="plug"]'), sel('[data-action="open-pathway-detail"]')],
+    spotlight: (s) =>
+      s.wb?.open
+        ? s.wired
+          ? [closeWorkbenchTarget]
+          : s.wb?.step === "deliver"
+            ? [sel('#ontology-workbench-modal [data-action="plug-pair"]')]
+            : [sel('#ontology-workbench-modal [data-step="deliver"]')]
+        : [sel('[data-menu="plug"]')],
     dockVision: true,
     advanceWhen: (s) => Boolean(s.wired) && !s.wb?.open,
   },
   {
     id: "clear-roadblock",
     title: "5 · Clear the Stakeholder",
-    body: "Click Answer the hard questions to summon the Stakeholder onto the wire, then tap Fill tutorial reply →.",
+    body: (s) =>
+      s.ui?.openChallengerId
+        ? "Tap Fill tutorial reply → to defend your pathway against the Stakeholder."
+        : s.concernsOnBoard > 0
+          ? "Click the red Stakeholder roadblock to open their challenge, then tap Fill tutorial reply →."
+          : "Click Answer the hard questions to summon the Stakeholder onto the wire, then tap Fill tutorial reply →.",
     targets: (s) =>
       s.challengerDrawOpen
         ? [sel("#workshop-challenger-draw")]
-        : s.concernsOnBoard > 0
-          ? [sel('[data-action="roadblock-suggest"]'), sel("#ontology-roadblock"), sel('[data-action="open-roadblock"]')]
-          : [sel("#btn-to-challenge")],
+        : s.ui?.openChallengerId
+          ? [sel('[data-action="roadblock-suggest"]'), sel("#ontology-roadblock")]
+          : s.concernsOnBoard > 0
+            ? [sel('[data-action="open-roadblock"]'), sel('[data-action="roadblock-suggest"]'), sel("#ontology-roadblock")]
+            : [sel("#btn-to-challenge")],
+    spotlight: (s) =>
+      s.challengerDrawOpen
+        ? [sel("#workshop-challenger-draw")]
+        : s.ui?.openChallengerId
+          ? [sel('[data-action="roadblock-suggest"]')]
+          : s.concernsOnBoard > 0
+            ? [sel('[data-action="open-roadblock"]')]
+            : [sel("#btn-to-challenge")],
     pinPopup: (s) => Boolean(s.concernsOnBoard > 0),
     dockBottom: true,
     advanceWhen: (s) => Boolean(s.roadblockClear),
@@ -519,21 +554,21 @@ function clickableTargets(step) {
 
 /**
  * Controls inside an allowed container that must still wait.
- * @param {object|null} _step
+ * Prevents picking an unlit future forecast milestone during the 2026 tutorial.
+ * @param {object|null} step
  * @param {object} [_snap]
  * @returns {string[]} selectors
  */
-export function deniedSelectors(_step, _snap) {
+export function deniedSelectors(step, _snap) {
+  if (step?.id === "deal-drones" || step?.id === "add-battery") {
+    return ['#ontology-tech-detail .ff-ms-row.is-early [data-action="toggle-milestone"]'];
+  }
   return [];
 }
 
 function asList(value, snap) {
   const list = typeof value === "function" ? value(snap) : value;
   return Array.isArray(list) ? list : [];
-}
-
-function cssAttr(id) {
-  return String(id || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 
 function cssIdent(id) {

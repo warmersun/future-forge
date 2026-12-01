@@ -23,6 +23,7 @@ import {
   TUTORIAL_STEPS,
   TUTORIAL_TEXT,
   resolveTutorialStep,
+  deniedSelectors,
   typedMatches,
   typeHint,
   normalizeTyped,
@@ -65,25 +66,23 @@ function idAt(index) {
 describe("tutorial text", () => {
   it("normalizes curly quotes and whitespace", () => {
     assert.equal(normalizeTyped("  Clean   well\nwater "), "clean well water");
-    assert.equal(typedMatches("Clean  well water", TUTORIAL_TEXT.scarceIot), true);
+    assert.equal(typedMatches("Clean  well water", "Clean well water"), true);
     assert.equal(typedMatches("Sita\u2019s growers\u2019 committee signs the sluice calendar. Year one the sensors are paid by the co-op loan; by year five the saved fertilizer pays for them. Nobody pays to drink. Extra.", TUTORIAL_TEXT.answer), true);
-    assert.equal(typedMatches("clean well", TUTORIAL_TEXT.scarceIot), false);
-    assert.equal(typeHint("", TUTORIAL_TEXT.scarceIot), "Type this exactly.");
-    assert.equal(typeHint("clean well", TUTORIAL_TEXT.scarceIot), "Keep typing…");
-    assert.equal(typeHint("clean well water", TUTORIAL_TEXT.scarceIot), "That matches.");
-    assert.equal(typeHint("dirty well water", TUTORIAL_TEXT.scarceIot), "Almost — check the spelling.");
+    assert.equal(typedMatches("clean well", "Clean well water"), false);
+    assert.equal(typeHint("", "Clean well water"), "Type this exactly.");
+    assert.equal(typeHint("clean well", "Clean well water"), "Keep typing…");
+    assert.equal(typeHint("clean well water", "Clean well water"), "That matches.");
+    assert.equal(typeHint("dirty well water", "Clean well water"), "Almost — check the spelling.");
   });
 
   it("authors pilot how-text long enough for a yellow pathway", () => {
-    assert.ok(TUTORIAL_TEXT.mechIot.length >= 40);
     assert.ok(TUTORIAL_TEXT.mechDrones.length >= 40);
     assert.ok(TUTORIAL_TEXT.mechBattery.length >= 40);
     assert.ok(TUTORIAL_TEXT.answer.length >= 80);
-    assert.match(TUTORIAL_TEXT.mechIot, /\bpilot\b/i);
     assert.match(TUTORIAL_TEXT.mechDrones, /\bpilot\b/i);
     assert.match(TUTORIAL_TEXT.mechBattery, /\bpilot\b/i);
     assert.match(TUTORIAL_TEXT.pathwayHow, /\bpilot\b/i);
-    assert.equal(/\b(frontier|everyone|city-wide|routine)\b/i.test(TUTORIAL_TEXT.mechIot), false);
+    assert.equal(/\b(frontier|everyone|city-wide|routine)\b/i.test(TUTORIAL_TEXT.mechDrones), false);
   });
 });
 
@@ -98,9 +97,11 @@ describe("tutorial lesson copy", () => {
     for (const step of TUTORIAL_STEPS) {
       assert.equal(step.type, undefined);
       assert.equal(step.paste, undefined);
-      assert.equal(/\bisland\b/i.test(String(step.body)), false, step.id);
+      const body = typeof step.body === "function" ? step.body(snap({ screen: "workshop" })) : step.body;
+      assert.equal(/\bisland\b/i.test(String(body)), false, step.id);
     }
-    assert.match(TUTORIAL_STEPS[0].body, /Done → Back to 4-Lane View/);
+    const firstBody = resolveTutorialStep(snap({ screen: "workshop" }), 0).step.body;
+    assert.match(firstBody, /Done → Back to 4-Lane View/);
   });
 });
 
@@ -220,15 +221,33 @@ describe("tutorial gates", () => {
     assert.equal(tutorialCoInventResult("vision"), undefined);
   });
 
-  it("deals the authored tutorial card for each Workbench seed", () => {
+  it("deals the authored tutorial card for each Workbench seed and handles multi-tech / post-drones states", () => {
     for (const [techId, title] of [["drones", "Runoff Mapper"], ["battery", "Battery Flight Pack"]]) {
       const { ideas } = tutorialCoInventResult("workbench-lens", { method: "seed", focusTechId: techId });
       assert.deepEqual(ideas.map((idea) => [idea.techId, idea.title]), [[techId, title]]);
     }
+    const viaTechIds = tutorialCoInventResult("workbench-lens", {
+      method: "seed",
+      focusTechId: "drones",
+      techIds: ["drones", "battery"],
+    });
+    assert.equal(viaTechIds.ideas[0].techId, "battery");
+    const postDrones = tutorialCoInventResult("workbench-lens", {
+      method: "seed",
+      focusTechId: "drones",
+      hasDronesPathway: true,
+    });
+    assert.equal(postDrones.ideas[0].techId, "battery");
+  });
+
+  it("blocks future forecast milestones on milestone-picking steps", () => {
+    const deal = resolveTutorialStep(snap({ screen: "workshop", ui: { pickerOpen: true } }), 0).step;
+    assert.ok(deniedSelectors(deal).some((s) => s.includes(".is-early")));
+    assert.ok(deal.spotlight.some((t) => t.selector?.includes(":not(.is-early)")));
   });
 
   it("speaks a stable card string the TTS cache can reuse", () => {
-    const step = TUTORIAL_STEPS.find((s) => s.id === "deal-drones");
+    const step = resolveTutorialStep(snap({ screen: "workshop" }), 0).step;
     const once = tutorialCardSpeakText(step);
     assert.equal(tutorialCardSpeakText(step), once);
     assert.match(once, /Open Drones & pick a 2026 milestone/);

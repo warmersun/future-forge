@@ -171,12 +171,12 @@ export function createQuestRequestAuthority({ loadCatalog, resolvePackage, loadR
  * Player argument fields. A hosted portal that has not been updated omits them
  * when it rebuilds context. Grounding and the world clock stay the portal's.
  */
-const ARGUMENT_PLAYER_KEYS = ["claim", "assessments", "acceptedArguments"];
+const FORWARDED_PLAYER_KEYS = ["claim", "assessments", "acceptedArguments", "workshop"];
 
-function restoreArgumentPlayerFields(context, client) {
+function restoreForwardedPlayerFields(context, client) {
   if (!context || typeof context !== "object") return context;
   const src = client && typeof client === "object" ? client : {};
-  for (const key of ARGUMENT_PLAYER_KEYS) {
+  for (const key of FORWARDED_PLAYER_KEYS) {
     if (context[key] === undefined && src[key] !== undefined) context[key] = src[key];
   }
   return context;
@@ -198,7 +198,7 @@ export function createPortalQuestRequestAuthority({ origin, fetchImpl = fetch } 
       const client = body?.context && typeof body.context === "object" ? body.context : {};
       return {
         ok: true,
-        body: { ...body, context: restoreArgumentPlayerFields(result.context, client) },
+        body: { ...body, context: restoreForwardedPlayerFields(result.context, client) },
       };
     } catch { return deny("package_authority_unavailable", 503); }
   };

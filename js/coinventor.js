@@ -21,6 +21,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * AI Co-Inventor client — brainstorms with the learner via /api/co-invent
  */
 
+import { workshopFailureText } from "./workshop-tools.js";
 import { getClientSessionId } from "./client-session.js";
 import { inventDraftFieldsForContext } from "./lean-coinvent-context.js";
 import { apiFetch, isClerkReady, openCloudSignIn } from "./auth.js";
@@ -132,6 +133,31 @@ const HOW_GATED_MODES = new Set(["sit", "scamper"]);
 const HOW_GATED_DISABLED_TITLE = "Write how it works first (a short paragraph)";
 const HOW_GATED_DISABLED_TITLE_PATHWAY = "Commit at least one idea to a pathway first";
 
+function workshopActionFeedback(results) {
+  const labels = {
+    tech_added: "Added emTech to Lane 1.",
+    tech_focused: "Selected emTech.",
+    tech_removed: "Removed emTech from Lane 1.",
+    flow_changed: "Switched 4-lane flow direction.",
+    milestone_dealt: "Picked milestone onto Lane 2.",
+    milestone_undealt: "Removed milestone from Lane 2.",
+    use_case_drafted: "Added use case to Lane 2.",
+    invention_drafted: "Staged invention idea in Workbench.",
+    pathway_updated: "Updated pathway description.",
+    connected: "Connection updated.",
+    disconnected: "Connection removed.",
+    selected: "Selection updated.",
+    prefilled: "Draft filled in the Workbench.",
+    shown: "Target highlighted in the Workshop.",
+    needs_confirmation: "Review the proposed replacement before applying it.",
+  };
+  return [...new Set(results.flatMap((result) => {
+    if (!result?.ok) return [workshopFailureText(result?.error)];
+    return labels[result.status] ? [labels[result.status]] : [];
+  }))].join(" ");
+}
+
+
 export class CoInventor {
   /**
    * @param {object} opts
@@ -155,6 +181,8 @@ export class CoInventor {
   constructor(opts) {
     this.getContext = opts.getContext;
     this.applyProposals = opts.applyProposals;
+    this.runWorkshopActions = opts.runWorkshopActions || null;
+    this.getWorkshopContext = opts.getWorkshopContext || null;
     this.techById = opts.techById;
     this.beforeRequest = opts.beforeRequest || null;
     this.afterRequest = opts.afterRequest || null;
@@ -646,6 +674,20 @@ export class CoInventor {
 
   onVoiceEvent(ev) {
     const type = ev?.type;
+    if (type === "workshop_action") {
+      if (!isVoiceLive()) return { ok: false, error: "workshop_unavailable" };
+      const [result] = this.applyWorkshopActions([ev.action]);
+      const feedback = workshopActionFeedback([result]);
+      const replacement = result?.replacement;
+      if (feedback || replacement) {
+        this.messages.push({
+          role: "assistant", content: "", local: true,
+          workshopFeedback: feedback, workshopReplacements: replacement ? [replacement] : [],
+        });
+        this.renderMessages();
+      }
+      return result;
+    }
     if (type === "user_speech_started") {
       if (!this._voice?.micMuted) this._voiceHearing = true;
       this.syncVoiceChrome();
@@ -1663,9 +1705,12 @@ export class CoInventor {
       if (mode === "sit" || mode === "scamper") proposals = { ...emptyProposals() };
       const thoughts = settledThoughts(this._pending?.thoughts);
       this._pending = null;
+      const workshopResults = this.applyWorkshopActions(data?.workshopActions);
       this.messages.push({
         role: "assistant",
         content: data?.message || "",
+        workshopFeedback: workshopActionFeedback(workshopResults),
+        workshopReplacements: workshopResults.flatMap((result) => result?.replacement ? [result.replacement] : []),
         proposals,
         teaching: data?.teaching,
         endTutoring: Boolean(data?.endTutoring),
@@ -1763,6 +1808,7 @@ export class CoInventor {
 
   _buildRequestContext() {
     const ctx = this.getContext() || {};
+    const workshop = this.getWorkshopContext?.() || null;
     return {
       challenge: ctx.challenge
         ? {
@@ -1782,6 +1828,7 @@ export class CoInventor {
       pathwayInvent: Boolean(ctx.pathwayInvent),
       focusTechId: ctx.focusTechId || null,
       pathwayBoard: ctx.pathwayBoard || null,
+      ...(workshop ? { workshop } : {}),
       year: ctx.year,
       turn: ctx.turn,
       place: ctx.place,
@@ -1855,6 +1902,19 @@ export class CoInventor {
         const body = group.querySelector(".co-thoughts-body");
         if (body) body.hidden = !msg.traceOpen;
         btn.setAttribute("aria-expanded", msg.traceOpen ? "true" : "false");
+      });
+    });
+
+    box.querySelectorAll("[data-workshop-replacement]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const message = this.messages[Number(button.dataset.msg)];
+        const index = Number(button.dataset.workshopReplacement);
+        const replacement = message?.workshopReplacements?.[index];
+        if (!replacement) return;
+        const [result] = this.applyWorkshopActions([replacement], { confirmed: true });
+        message.workshopReplacements.splice(index, 1);
+        message.workshopFeedback = workshopActionFeedback([result]);
+        this.renderMessages();
       });
     });
 
@@ -1948,6 +2008,14 @@ export class CoInventor {
     });
 
     this._paintTransient(follow);
+  }
+
+  applyWorkshopActions(actions, options) {
+    if (!Array.isArray(actions) || !actions.length) return [];
+    if (!this.runWorkshopActions || !this.interactive) {
+      return [{ ok: false, error: "workshop_unavailable" }];
+    }
+    return this.runWorkshopActions(actions.slice(0, 12), options);
   }
 
   renderAssistant(m, idx) {
@@ -2045,9 +2113,16 @@ export class CoInventor {
       ? `<blockquote class="co-how-draft">${escapeHtml(quote)}</blockquote>`
       : "";
 
+    const feedback = m.workshopFeedback
+      ? `<p class="co-workshop-feedback" role="status">${escapeHtml(m.workshopFeedback)}</p>` : "";
+    const replacements = (m.workshopReplacements || []).map((action, index) => `
+      <blockquote class="co-how-draft">${escapeHtml(action.args.text)}</blockquote>
+      <button type="button" class="co-apply" data-msg="${idx}" data-workshop-replacement="${index}">Apply replacement</button>
+    `).join("");
+
     return `<div class="co-msg assistant">
       ${renderThoughtRows(m.thoughts, idx, m.traceOpen)}
-      <div class="co-bubble co-bubble-md">${html}${lesson}${draft}${teach}${actions}</div>
+      <div class="co-bubble co-bubble-md">${html}${lesson}${draft}${teach}${actions}${feedback}${replacements}</div>
     </div>`;
   }
 

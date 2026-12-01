@@ -30,6 +30,7 @@ const PUBLIC_RESULT_KEYS = [
   "source",
   "message",
   "proposals",
+  "workshopActions",
   "teaching",
   "endTutoring",
   "timing",

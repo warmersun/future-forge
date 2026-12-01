@@ -25,6 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { readResponsesStream, streamCreateOpts } from "./coinvent-provider.mjs";
 import { parseModelJson, publicCoInventResult } from "./coinvent-output.mjs";
+import { isWorkshopTool, resolveWorkshopTool } from "../workshop-tools.js";
 import { createCoInventSse } from "./coinvent-stream.mjs";
 import {
   assignUsageCounts,
@@ -93,10 +94,10 @@ export function applyOutputCap(createOpts, maxOutputTokens) {
  *   env?: Record<string, string|undefined>,
  * }} [delivery]
  */
-export async function readCoInventProviderStream(client, createOpts, delivery = {}) {
+export async function readCoInventProviderStream(client, createOpts, delivery = {}, signal) {
   let events;
   try {
-    events = await client.responses.create(streamCreateOpts(createOpts, delivery.env));
+    events = await client.responses.create(streamCreateOpts(createOpts, delivery.env), ...(signal ? [{ signal }] : []));
   } catch (cause) {
     // Not accepted yet. Leave quotaOutcome unset so a session refresh can run
     // and an unused hold is released. Retain starts only after accept.
@@ -276,11 +277,124 @@ export function createTurnLatency(meta = {}) {
   };
 }
 
+const WORKSHOP_TEXT_TOOL_LIMIT = 12;
+
+function workshopCalls(response) {
+  return (response?.output || []).filter((item) => item.type === "function_call" && isWorkshopTool(item.name));
+}
+
+function combinedUsage(first, second) {
+  const a = measureFromUsage(first);
+  const b = measureFromUsage(second);
+  if (!a && !b) return null;
+  return {
+    input_tokens: (a?.inputTokens || 0) + (b?.inputTokens || 0),
+    output_tokens: (a?.outputTokens || 0) + (b?.outputTokens || 0),
+  };
+}
+
+export async function readWorkshopTextTurn({ client, createOpts, delivery, context, signal }) {
+  const read = async (options, hooks) => {
+    if (delivery) return readCoInventProviderStream(client, options, hooks, signal);
+    const response = await client.responses.create(options, ...(signal ? [{ signal }] : []));
+    const assembled = response.output_text || "";
+    return { response, assembled, usage: response.usage, status: response.status };
+  };
+  const actions = [];
+  function resolve(call, allowInspect) {
+    if (call.name === "inspect_workshop" && !allowInspect) {
+      return { ok: false, error: "inspection_round_finished" };
+    }
+    const result = resolveWorkshopTool(call.name, call.arguments, context, call.call_id);
+    if (result.action && actions.length < WORKSHOP_TEXT_TOOL_LIMIT) actions.push(result.action);
+    return result.output;
+  }
+
+  let current = await read(createOpts, delivery || {});
+  let totalUsage = current.usage;
+  let runningInput = [...createOpts.input];
+  const cap = Number(createOpts.max_output_tokens);
+  let usedOutputTokens = measureFromUsage(current.usage)?.outputTokens ?? 0;
+
+  if (signal?.aborted || delivery?.shouldStopDelivery?.()) throw quotaError("cancelled", totalUsage);
+  if (current.status === "failed") throw quotaError("provider_failed", totalUsage);
+
+  for (let round = 0; round < 2; round += 1) {
+    const calls = workshopCalls(current.response);
+    if (!calls.length || current.status === "incomplete") {
+      return { ...current, usage: totalUsage, actions };
+    }
+    const allowInspect = round === 0;
+    const hasInspect = calls.some((item) => item.name === "inspect_workshop");
+    const hasMessageText = Boolean(parseModelJson(current.assembled).value?.message?.trim());
+    const toolOutputs = calls.map((call, index) => ({
+      type: "function_call_output",
+      call_id: call.call_id,
+      output: JSON.stringify(
+        index < WORKSHOP_TEXT_TOOL_LIMIT ? resolve(call, allowInspect) : { ok: false, error: "tool_limit" }
+      ),
+    }));
+    // If no inspect calls were made and we already got a valid JSON reply, we're done!
+    if (!hasInspect && hasMessageText) {
+      return { ...current, usage: totalUsage, actions };
+    }
+    if (cap > 0 && cap - usedOutputTokens < 64) {
+      return { ...current, usage: totalUsage, actions };
+    }
+    runningInput = [
+      ...runningInput,
+      ...(current.response?.output || []),
+      ...toolOutputs,
+      {
+        role: "user",
+        content:
+          round === 0
+            ? "Use the tool results above to finish the player's request. You may call follow-up workshop action tools (using '$last_use_case', '$last_idea', '$last_pathway' if chaining) and/or return the final JSON reply explaining what you did."
+            : "All workshop actions are queued. Return the final JSON reply only, briefly explaining what you changed on the board.",
+      },
+    ];
+    const nextOpts = {
+      ...createOpts,
+      input: runningInput,
+      tools:
+        round === 0
+          ? (createOpts.tools || []).filter((tool) => tool.name !== "inspect_workshop")
+          : [],
+    };
+    if (cap > 0) nextOpts.max_output_tokens = Math.max(64, cap - usedOutputTokens);
+    try {
+      current = await read(
+        nextOpts,
+        current.preview ? { ...delivery, onDelta: undefined } : delivery || {}
+      );
+    } catch (error) {
+      throw quotaError(
+        error.code || "provider_failed",
+        combinedUsage(totalUsage, error.quotaMeasure),
+        error
+      );
+    }
+    totalUsage = combinedUsage(totalUsage, current.usage);
+    usedOutputTokens += measureFromUsage(current.usage)?.outputTokens ?? 0;
+    if (signal?.aborted || delivery?.shouldStopDelivery?.()) throw quotaError("cancelled", totalUsage);
+    if (current.status === "failed") throw quotaError("provider_failed", totalUsage);
+  }
+
+  return { ...current, usage: totalUsage, actions };
+}
+
 export async function executeStreamedCoInvent(opts) {
-  const read = await readCoInventProviderStream(opts.client, opts.createOpts, opts.delivery || {});
+  const read = opts.workshopContext
+    ? await readWorkshopTextTurn({ ...opts, context: opts.workshopContext })
+    : await readCoInventProviderStream(opts.client, opts.createOpts, opts.delivery || {});
   if (read.status === "failed") throw quotaError("provider_failed", read.usage);
-  const parsed = acceptStreamedModelJson(read.assembled, read.usage);
+  const parsed = read.actions?.length
+    ? parseModelJson(read.assembled).value || { message: "", proposals: {} }
+    : acceptStreamedModelJson(read.assembled, read.usage);
   const out = opts.finalize(parsed, read);
-  if (out && typeof out === "object") out._streamPreview = read.preview || "";
+  if (out && typeof out === "object") {
+    out._streamPreview = read.preview || "";
+    if (read.actions?.length) out.workshopActions = read.actions;
+  }
   return stampQuota(out, read.usage);
 }

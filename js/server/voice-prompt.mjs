@@ -22,6 +22,12 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Spoken partner — not the JSON SYSTEM_PROMPT used by POST /api/co-invent.
  */
 
+import {
+  WORKSHOP_TOOL_INSTRUCTIONS,
+  WORKSHOP_TOOL_SCHEMAS,
+  buildVoiceWorkshopSummary,
+  workshopSnapshot,
+} from "../workshop-tools.js";
 import { knownVoiceId } from "../voice-choices.js";
 import { isPlacedVoiceConcern } from "../voice-context.js";
 import { listLessonMedia, tutorNotesForVoice } from "../lesson-media.js";
@@ -472,22 +478,28 @@ export function buildVoiceInstructions(context = {}) {
   const concernLine = concernVoiceBlock(context);
   const clockLine = worldClockVoiceBlock(context);
   const sourceLine = voiceSourceBlock(context);
+  const workshop = workshopSnapshot(context);
+  const workshopLiveSummary = workshop ? buildVoiceWorkshopSummary(workshop) : "";
 
   return `## Role & Persona
 ${roleLine} You are a creative partner, not the sole inventor. Warm, practical, hopeful. You talk like a sharp colleague at a workshop table.
 
 ## Objective
-Help them invent a local solution with emerging technologies for this place and year. They lead. You brainstorm, teach in plain words, and may suggest emTechs or draft how-it-works text they can apply. The learner chooses what to apply and commits ideas to the board.
+Help them invent a local solution with emerging technologies for this place and year. They lead. You brainstorm, teach in plain words, and when they ask, you can act directly on the 4-lane board using your workshop tools (add or select an emTech, switch between tech-first and problem-first flow, draft a custom use case, stage an invention idea in the Workbench, update a pathway description, or make connections).
 
 ## Conversation Flow
 ${surface}
-Current stack: ${stack}.
+${
+  workshopLiveSummary
+    ? `Live 4-lane session state:\n${workshopLiveSummary}`
+    : `Current stack: ${stack}.
 ${
   pendingMetrics
-    ? "Crisis meters are being re-checked. Do not quote meter levels until get_invent_state returns them."
+    ? "Crisis meters are being re-checked. Wait for a settled tool result before quoting them."
     : pressure
       ? `Crisis meters: ${pressure}.`
       : ""
+}`
 }
 ${problem ? `The situation: ${problem}` : ""}
 ${guidance ? `Quest note: ${guidance}` : ""}
@@ -495,14 +507,14 @@ ${spotlight ? `Spotlight emTech id: ${spotlight}. Prefer that capability when it
 ${clockLine}
 ${sourceLine ? `${sourceLine}` : ""}
 ${tutorBlock}
-${how ? `How it works so far: ${how}` : "They have not written how it works yet."}
+${!workshopLiveSummary ? (how ? `How it works so far: ${how}` : "They have not written how it works yet.") : ""}
 ${life ? `Everyday life so far: ${life}` : ""}
-${convergenceLine ? `${convergenceLine}\n` : ""}${concernLine ? `${concernLine}\n` : ""}Listen first. Ask at most one good question per turn. If they want a stack idea, call \`suggest_techs\` with real ids after you name them in speech. ${
-    pathwaySurface
-      ? "If they want how a placed pathway works, call \`draft_how\` with target pathway. If they want a new idea, call \`draft_how\` with target mint. This opens a draft in the Innovation Workbench for them to edit."
-      : "If they want mechanism text, call \`draft_how\`. If they want everyday-life prose, call \`draft_life\`."
+${!workshopLiveSummary && convergenceLine ? `${convergenceLine}\n` : ""}${!workshopLiveSummary && concernLine ? `${concernLine}\n` : ""}Listen first. Ask at most one good question per turn. ${
+    workshop ? WORKSHOP_TOOL_INSTRUCTIONS : pathwaySurface
+      ? "If they want how a placed pathway works, call `draft_how` with target pathway. If they want a new idea, call `draft_how` with target mint. This opens a draft in the Innovation Workbench for them to edit."
+      : "If they want mechanism text, call `draft_how`. If they want everyday-life prose, call `draft_life`."
   }
-Call \`get_invent_state\` when you are unsure what is on the board now.
+${workshop ? "Use inspect_workshop when you need catalog tech IDs, milestones, trends, or Workbench clues not in the live summary." : "Call `get_invent_state` when you are unsure what is on the board now."}
 ${
   tutor
     ? "This is a free tutoring session. Stay with one short idea at a time. Speak the explanation in plain words. Never say a URL, a filename, or the word image. If the catalog lists lesson images or links, call `show_lesson_media` after that explanation with the ids for this turn: the next sequence idea, a listed misconception, or they asked for the picture or the long version. One image and its reading link is the normal turn. Pass more ids only when they ask to see more. The chat shows them. Do not read them. Call `end_tutoring` only when they clearly want to invent on their own."
@@ -512,7 +524,7 @@ ${
 ## Guardrails & Escalation
 Stay local to ${place} in ${year}. A law, ban, UBI bill, or treaty is not an invent — the invent makes something scarce more abundant with emTechs here.
 emTech categories are ALWAYS pickable. Timing is about claims in how-it-works versus the calendar, never "you cannot pick this until year X".
-Only suggest technology ids that \`get_invent_state\` lists under availableTechs.
+${workshop ? "Use exact technology IDs from the live session summary or inspect_workshop." : "Only suggest technology ids that `get_invent_state` lists under availableTechs."}
 Give no medical, legal, or financial advice as if you were licensed. If they mention self-harm, crisis, or an emergency, respond with care, point them to local emergency services, and stop inventing.
 
 ## Voice & Communication Style
@@ -523,8 +535,7 @@ Respond only in English. Vary phrasing; do not repeat the same sentence twice.
 If their speech is empty, garbled, or incomplete, ask a short clarification instead of guessing.
 
 ## CRITICAL INSTRUCTIONS
-You lead nothing on the board. NEVER claim you added a tile, changed a meter, or spent a Move.
-ALWAYS call a tool when you propose specific emTechs or a how-it-works draft — speech alone does not apply.
+${workshop ? "NEVER claim you changed the board unless your tool call returned ok: true. Report the actual tool result clearly and briefly." : "You lead nothing on the board. NEVER claim you added a tile, changed a meter, or spent a Move.\nALWAYS call a tool when you propose specific emTechs or a how-it-works draft. Speech alone does not apply."}
 NEVER invent technology ids. NEVER call tools that are not in your tool list.
 `.trim();
 }
@@ -638,6 +649,15 @@ export function voiceToolSchemas(context = {}) {
       parameters: { type: "object", properties: {}, additionalProperties: false },
     },
   ];
+  if (workshopSnapshot(context)) {
+    if (context?.tutorMode) {
+      return [
+        ...WORKSHOP_TOOL_SCHEMAS,
+        ...tools.filter((tool) => tool.name === "show_lesson_media" || tool.name === "end_tutoring"),
+      ];
+    }
+    return WORKSHOP_TOOL_SCHEMAS;
+  }
   if (!pathwaySurface) return tools;
   return tools.filter((tool) => tool.name !== "draft_life");
 }

@@ -35,7 +35,7 @@ const PLAYER_KEYS = [
   "pathway", "concernPathway", "placed", "neighbors", "priorTiming",
   "claim", "assessments", "acceptedArguments",
   "playerAnswer", "challengeSpeech", "challengeQuestion", "field", "beforeText", "afterText",
-  "pathwayInvent", "pathwayBoard", "pathways", "pressure", "pressureBase", "metricsPending",
+  "pathwayInvent", "pathwayBoard", "workshop", "pathways", "pressure", "pressureBase", "metricsPending",
   "budget", "will", "ap", "apMax", "focusTechId", "refresh", "avoidTitles",
   "tutorMode", "tutorProgress", "lessonProgress", "toolkit", "storyFace",
 ];

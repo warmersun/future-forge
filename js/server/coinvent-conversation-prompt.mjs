@@ -136,7 +136,9 @@ export function composeConversationSystem(opts = {}) {
   ];
   if (opts.pathwayInvent) {
     parts.push(
-      "Pathway Workshop: categories are never locked by year. Feasibility checks a pathway's claims against the current year. A how draft uses howTarget mint for a new Innovation Workbench draft or pathway to update an existing pathway."
+      opts.workshopTools
+        ? "4-Lane Workshop: supports both Tech-first (Tech → Use Cases → Pathway → Problem) and Problem-first (Problem → Pathway → Use Cases → Tech) flows. Categories are never locked by year; feasibility checks claims against the Quest year. Use the provided workshop function tools to inspect catalog details or act directly on the board when requested — leave legacy proposals empty."
+        : "Pathway Workshop: categories are never locked by year. Feasibility checks a pathway's claims against the current year. A how draft uses howTarget mint for a new Innovation Workbench draft or pathway to update an existing pathway."
     );
   }
   if (opts.worldClockLine) parts.push(String(opts.worldClockLine));

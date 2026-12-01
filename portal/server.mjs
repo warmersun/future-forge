@@ -245,7 +245,17 @@ import {
 } from "../js/server/coinvent-stream.mjs";
 import { admissionKey, gameAdmission } from "../js/server/coinvent-admission.mjs";
 import {
+  WORKSHOP_TOOL_INSTRUCTIONS,
+  WORKSHOP_TOOL_SCHEMAS,
+  buildCompactWorkshopSummary,
+  workshopSnapshot,
+} from "../js/workshop-tools.js";
+import { CO_INVENT_TURN_MS } from "../js/coinventor-stream.js";
+import {
   executeStreamedCoInvent,
+  readWorkshopTextTurn,
+  quotaError,
+  stampQuota,
   applyOutputCap,
   openCoInventDelivery,
   finishCoInventDelivery,
@@ -1161,6 +1171,7 @@ function composeCoInventCall(body) {
       : `Co-invention session state and conversation (JSON):\n${buildUserPayload({ messages, context, mode })}\n\n` +
         `Respond with the required JSON object only.`;
 
+  const workshop = !fastSpec && isConversationalPromptMode(mode) ? workshopSnapshot(context) : null;
   if (!fastSpec && promptCompactEnabled() && isConversationalPromptMode(mode)) {
     const inquiry = sanitizeSourceInquiry(context.sourceInquiry, {
       mode: isTutor ? "chat" : mode,
@@ -1172,6 +1183,7 @@ function composeCoInventCall(body) {
       mode,
       tutor: isTutor,
       pathwayInvent: Boolean(context.pathwayInvent),
+      workshopTools: Boolean(workshop),
       worldClockLine: isTutor
         ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.`
         : WORLD_CLOCK_CONTEXT_LINE,
@@ -1188,6 +1200,11 @@ function composeCoInventCall(body) {
       ? "Tutor session state and conversation (JSON):"
       : "Co-invention session state and conversation (JSON):";
     userContent = `${label}\n${payloadJson}\n\n${conversationUserSuffix({ tutor: isTutor })}`;
+  }
+
+  if (workshop) {
+    systemContent += `\n${WORKSHOP_TOOL_INSTRUCTIONS}`;
+    userContent += `\nCurrent 4-Lane Workshop live state (JSON): ${JSON.stringify(buildCompactWorkshopSummary(workshop))}`;
   }
 
   const input = [
@@ -1219,7 +1236,11 @@ function composeCoInventCall(body) {
     const bump = SEARCH_MAX_OUTPUT_TOKENS[mode];
     if (bump) createOpts.max_output_tokens = bump;
   }
-  return { mode, context, messages, availableIds, systemContent, userContent, createOpts };
+  if (workshop) {
+    createOpts.tools = [...(createOpts.tools || []), ...WORKSHOP_TOOL_SCHEMAS];
+    createOpts.include = [...(createOpts.include || []), "reasoning.encrypted_content"];
+  }
+  return { mode, context, messages, availableIds, systemContent, userContent, createOpts, workshop };
 }
 
 function coInventLlm(call, extra = {}) {
@@ -1248,7 +1269,7 @@ function finalizePortalCoInvent(call, parsed, rawText) {
   if (isFastEvalMode(mode)) out = sanitizeFast(mode, parsed, "ai", context);
   else if (mode === "generate-scenarios") out = sanitizeScenariosResult(parsed, context, "ai");
   else {
-    out = sanitizeResult(parsed, availableIds, "ai", mode);
+    out = sanitizeResult(call.workshop ? { ...parsed, proposals: {} } : parsed, availableIds, "ai", mode);
   }
   return stampDeveloperLlm(out, coInventLlm(call, { sent: true, rawOutput: String(rawText || "") }));
 }
@@ -1265,6 +1286,8 @@ async function aiCoInvent(body, client, meta = {}) {
         client,
         createOpts,
         delivery: meta.delivery,
+        workshopContext: call.workshop ? call.context : null,
+        signal: meta.signal,
         finalize: (parsed, read) => finalizePortalCoInvent(call, parsed, read?.assembled),
       });
       const tokens = out?._quotaTokens;
@@ -1295,6 +1318,23 @@ async function aiCoInvent(body, client, meta = {}) {
   }
 
   const t0 = Date.now();
+  if (call.workshop) {
+    const read = await readWorkshopTextTurn({ client, createOpts, context, signal: meta.signal });
+    recordAiText({
+      mode,
+      source: "ai",
+      model: MODEL,
+      usage: read.usage,
+      latencyMs: Date.now() - t0,
+      ok: true,
+      sessionId,
+    });
+    const parsed = extractJson(read.assembled);
+    if (!parsed && !read.actions?.length) throw quotaError("malformed_output", read.usage);
+    const out = finalizePortalCoInvent(call, parsed || { message: "" }, read.assembled);
+    if (read.actions?.length) out.workshopActions = read.actions;
+    return stampQuota(out, read.usage);
+  }
   let response;
   try {
     response = await client.responses.create(createOpts);
@@ -1554,7 +1594,12 @@ async function handleCoInvent(body, opts = {}) {
     );
   }
 
-  const callMeta = { sessionId, maxOutputTokens: opts.maxOutputTokens, delivery: opts.delivery || null };
+  const callMeta = {
+    sessionId,
+    maxOutputTokens: opts.maxOutputTokens,
+    delivery: opts.delivery || null,
+    signal: opts.signal,
+  };
   try {
     return await aiCoInvent(body, client, callMeta);
   } catch (e) {
@@ -3840,7 +3885,21 @@ const server = http.createServer(async (req, res) => {
           delivery = turnLatency.watch(opened.delivery);
         }
         turnLatency.startProvider();
-        const result = await withClerkIdentity(req, () => handleCoInvent(authorizedBody, { delivery }));
+        const abort = new AbortController();
+        const stopWorkshopTurn = () => abort.abort();
+        const hasWorkshopTools = isConversationalPromptMode(mode) && workshopSnapshot(authorizedBody.context);
+        if (hasWorkshopTools) res.once("close", stopWorkshopTurn);
+        const signal = hasWorkshopTools
+          ? AbortSignal.any([abort.signal, AbortSignal.timeout(CO_INVENT_TURN_MS)])
+          : undefined;
+        let result;
+        try {
+          result = await withClerkIdentity(req, () =>
+            handleCoInvent(authorizedBody, { delivery, signal })
+          );
+        } finally {
+          if (hasWorkshopTools) res.off("close", stopWorkshopTurn);
+        }
         turnLatency.completeProvider(result?._quotaTokens);
         if (writer) finishCoInventDelivery(writer, result);
         recordTurnLatency(turnLatency, "ok");

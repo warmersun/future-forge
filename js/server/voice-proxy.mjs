@@ -24,6 +24,12 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { WebSocketServer, WebSocket } from "ws";
 import { VOICE_MODEL, VOICE_SAMPLE_RATE, buildSessionUpdate } from "./voice-prompt.mjs";
+import {
+  isWorkshopTool,
+  resolveWorkshopTool,
+  workshopSnapshot,
+  workshopSummaryFingerprint,
+} from "../workshop-tools.js";
 import { handleVoiceTool } from "./voice-tools.mjs";
 import { voiceContextFingerprint } from "../voice-context.js";
 import { knownVoiceId } from "../voice-choices.js";
@@ -33,6 +39,37 @@ import {
   DEFAULT_VOICE_IDLE_MS,
   VOICE_WS_PATH,
 } from "./voice-session.mjs";
+
+function upstreamContextFingerprint(context) {
+  const ws = workshopSnapshot(context);
+  return `${voiceContextFingerprint({ ...context, workshop: null })}|${ws ? workshopSummaryFingerprint(ws) : ""}`;
+}
+
+const ACTION_DETAIL_KEYS = [
+  "techId",
+  "techName",
+  "useCaseId",
+  "ideaId",
+  "pathwayId",
+  "wireId",
+  "ingredientId",
+  "crisisId",
+  "milestoneId",
+  "flow",
+  "kind",
+  "field",
+  "title",
+];
+
+function sanitizeActionDetail(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out = {};
+  for (const key of ACTION_DETAIL_KEYS) {
+    const val = raw[key];
+    if (typeof val === "string" && val.trim()) out[key] = val.trim().slice(0, 120);
+  }
+  return out;
+}
 
 /**
  * Mid-call voice change. An unknown or unchanged id keeps the current voice.
@@ -183,6 +220,27 @@ export function attachVoiceSockets(httpServer, opts) {
     let upstreamDrops = 0;
     /** @type {Promise<unknown>[]} */
     let toolBatch = [];
+    let workshopToolQueue = Promise.resolve();
+    const workshopWaiters = new Map();
+
+    function finishWorkshopWaiters(error) {
+      for (const waiter of workshopWaiters.values()) waiter.finish({ ok: false, error });
+    }
+
+    function sendWorkshopAction(action) {
+      return new Promise((resolve) => {
+        const finish = (output) => {
+          clearTimeout(timer);
+          workshopWaiters.delete(action.id);
+          resolve(output);
+        };
+        const timer = setTimeout(() => finish({ ok: false, error: "workshop_action_timeout" }), 5000);
+        workshopWaiters.set(action.id, { finish });
+        if (!safeSend(clientWs, { type: "workshop_action", action })) {
+          finish({ ok: false, error: "workshop_unavailable" });
+        }
+      });
+    }
     /** @type {{ done: boolean, timer: ReturnType<typeof setTimeout>|null, finish: (decision: "snapshot"|"retry") => void }[]} */
     let inventStateWaiters = [];
     /** Proposals the browser missed while the socket was not writable. */
@@ -274,6 +332,7 @@ export function attachVoiceSockets(httpServer, opts) {
     const hangup = (reason = "hangup") => {
       if (closed) return;
       closed = true;
+      finishWorkshopWaiters("workshop_unavailable");
       finishInventStateWaiters("retry");
       clearTimeout(authTimer);
       try {
@@ -354,7 +413,7 @@ export function attachVoiceSockets(httpServer, opts) {
       socket.on("open", () => {
         if (gen !== xaiGen || closed || !session) return;
         opening = false;
-        session.voiceFp = voiceContextFingerprint(session.context);
+        session.voiceFp = upstreamContextFingerprint(session.context);
         const update = buildSessionUpdate(session.context, {
           voice: session.voice || defaultVoice,
           sampleRate: VOICE_SAMPLE_RATE,
@@ -407,6 +466,7 @@ export function attachVoiceSockets(httpServer, opts) {
           // Old function-call ids die with this socket. Finish meter waits as
           // retry and let runTool drop the output (shouldForwardToolOutput).
           toolBatch = [];
+          finishWorkshopWaiters("workshop_unavailable");
           xaiWs = null;
           finishInventStateWaiters("retry");
           opening = false;
@@ -435,7 +495,11 @@ export function attachVoiceSockets(httpServer, opts) {
       }
       if (type === "response.function_call_arguments.done") {
         bumpIdle();
-        const p = runTool(event);
+        const generation = xaiGen;
+        const p = isWorkshopTool(event.name)
+          ? workshopToolQueue.then(() => runTool(event, generation))
+          : runTool(event, generation);
+        if (isWorkshopTool(event.name)) workshopToolQueue = p.catch(() => {});
         toolBatch.push(p);
         return;
       }
@@ -468,18 +532,33 @@ export function attachVoiceSockets(httpServer, opts) {
       sendClient(event);
     };
 
-    const runTool = async (event) => {
-      const startedGen = xaiGen;
+    const runTool = async (event, startedGen) => {
+      if (startedGen !== xaiGen) return;
       if (!session || closed) return { output: { error: "voice_context_unavailable" } };
       const checked = await sessions.revalidateAuthorizedContext(session.id);
       if (!checked || checked.ok === false || closed || !session) {
         if (!closed) hangup("authority_denied");
         return { output: { error: checked?.error || "voice_context_unavailable" } };
       }
-      const result =
-        String(event.name || "").trim() === "get_invent_state"
+      const context = session.context || {};
+      const workshopTool = isWorkshopTool(event.name);
+      let result;
+      if (workshopTool) {
+        const id = `voice-${session.id}-${startedGen}-${event.call_id}`;
+        result = resolveWorkshopTool(event.name, event.arguments, context, id);
+        if (result.action && startedGen === xaiGen && !closed) {
+          result.output = await sendWorkshopAction(result.action);
+        }
+      } else if (
+        workshopSnapshot(context) &&
+        !(context.tutorMode && (event.name === "show_lesson_media" || event.name === "end_tutoring"))
+      ) {
+        result = { output: { ok: false, error: "unknown_tool" } };
+      } else {
+        result = String(event.name || "").trim() === "get_invent_state"
           ? await waitForInventState()
-          : handleVoiceTool(event.name, event.arguments, session?.context || {});
+          : handleVoiceTool(event.name, event.arguments, context);
+      }
       if (
         !shouldForwardToolOutput({
           startedGen,
@@ -603,13 +682,24 @@ export function attachVoiceSockets(httpServer, opts) {
         return;
       }
 
+      if (msg.type === "workshop_action_result") {
+        const waiter = workshopWaiters.get(msg.id);
+        if (waiter) {
+          const status = String(msg.status || "").slice(0, 40);
+          const error = String(msg.error || "").slice(0, 40);
+          const detail = sanitizeActionDetail(msg.detail);
+          waiter.finish(msg.ok === true ? { ok: true, status, ...detail } : { ok: false, error });
+        }
+        return;
+      }
+
       if (msg.type === "context") {
         const updated = await sessions.updateAuthorizedContext(session.id, msg.context);
         if (!updated || updated.ok === false) {
           sendClient({ type: "error", error: updated?.error || "voice_context_unavailable" });
           return;
         }
-        const fp = voiceContextFingerprint(session.context);
+        const fp = upstreamContextFingerprint(session.context);
         const socketOpen = xaiWs && xaiWs.readyState === WebSocket.OPEN && !opening;
         const sameFp = fp === session.voiceFp;
         session.voiceFp = fp;

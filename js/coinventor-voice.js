@@ -141,7 +141,7 @@ export function createVoiceCall(opts) {
 
   const emit = (ev) => {
     try {
-      opts.onEvent?.(ev);
+      return opts.onEvent?.(ev);
     } catch {
       /* host */
     }
@@ -454,6 +454,40 @@ export function createVoiceCall(opts) {
     if (type === "response.done") {
       emit({ type: "assistant_turn_done" });
       setState("listening");
+      return;
+    }
+    if (type === "workshop_action") {
+      const result = emit({ type, action: event.action }) || { ok: false, error: "workshop_unavailable" };
+      const context = opts.getContext?.() || {};
+      const fingerprint = voiceContextFingerprint(context);
+      if (fingerprint !== sentFp && sendJson({ type: "context", context })) {
+        sentFp = fingerprint;
+        sentMetricsPending = Boolean(context?.metricsPending);
+        pendingContext = null;
+        pendingFp = "";
+      }
+      sendJson({
+        type: "workshop_action_result",
+        id: event.action?.id,
+        ok: result.ok,
+        status: result.status,
+        error: result.error,
+        detail: {
+          techId: result.techId,
+          techName: result.techName,
+          useCaseId: result.useCaseId,
+          ideaId: result.ideaId,
+          pathwayId: result.pathwayId,
+          wireId: result.wireId,
+          ingredientId: result.ingredientId,
+          crisisId: result.crisisId,
+          milestoneId: result.milestoneId,
+          flow: result.flow,
+          kind: result.kind,
+          field: result.field,
+          title: result.title,
+        },
+      });
       return;
     }
     if (type === "proposals") {

@@ -22,6 +22,8 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Fingerprint fields are the ones the spoken prompt actually reads.
  */
 
+import { workshopSummaryFingerprint } from "./workshop-tools.js";
+
 export const VOICE_HISTORY_CAP = 24;
 
 /** Hangup lives on the workshop compose bar. Any other screen hides it. */
@@ -320,6 +322,9 @@ export function voiceContextFingerprint(context) {
     c.turn ?? "",
     String(c.place || "").trim(),
     c.pathwayInvent ? "1" : "0",
+    c.workshop?.runId || "",
+    c.workshop?.revision || "",
+    workshopSummaryFingerprint(c.workshop),
     c.tutorMode ? "1" : "0",
     selected,
     available,
