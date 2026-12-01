@@ -202,7 +202,32 @@ export function serveContent(root, req, res) {
   });
 }
 
-export function serveStatic(root, req, res) {
+/**
+ * Stamp the server's FF_DECISIONS_API_ONLY value into the document element
+ * so the first paint matches the process that served the page.
+ * @param {string} html
+ * @param {boolean} enabled
+ */
+export function stampDecisionsApiOnly(html, enabled) {
+  const flag = enabled ? "1" : "0";
+  return String(html).replace(/<html\b([^>]*)>/i, (_full, attrs) => {
+    const next = /data-decisions-api-only\s*=/i.test(attrs)
+      ? attrs.replace(
+          /data-decisions-api-only\s*=\s*["'][^"']*["']/i,
+          `data-decisions-api-only="${flag}"`
+        )
+      : `${attrs} data-decisions-api-only="${flag}"`;
+    return `<html${next}>`;
+  });
+}
+
+/**
+ * @param {string} root
+ * @param {import('node:http').IncomingMessage} req
+ * @param {import('node:http').ServerResponse} res
+ * @param {{ decisionsApiOnly?: boolean }} [opts]
+ */
+export function serveStatic(root, req, res, opts = {}) {
   let urlPath = req.url === "/" ? "/index.html" : req.url || "/";
   const filePath = safePublicPath(root, urlPath);
   if (!filePath) {
@@ -220,7 +245,18 @@ export function serveStatic(root, req, res) {
     if (ext === ".html" || ext === ".js" || ext === ".css" || ext === ".mjs") {
       headers["Cache-Control"] = "no-store";
     }
+    let body = data;
+    if (
+      ext === ".html" &&
+      typeof opts.decisionsApiOnly === "boolean" &&
+      path.basename(filePath) === "index.html"
+    ) {
+      body = Buffer.from(
+        stampDecisionsApiOnly(data.toString("utf8"), opts.decisionsApiOnly),
+        "utf8"
+      );
+    }
     res.writeHead(200, headers);
-    res.end(data);
+    res.end(body);
   });
 }

@@ -319,6 +319,57 @@ describe("workshop shared upper pane", () => {
     assert.equal(panes["#side-assessment"].hidden, false);
     assert.equal(panes["#side-coinventor"].hidden, true);
   });
+
+  it("under decisionsApiOnly: shows #side-vision during quest briefing walk, then switches to #side-assessment", () => {
+    const source = readFileSync(new URL("./game.js", import.meta.url), "utf8");
+    const start = source.indexOf("function applyInventSidePanes()");
+    const end = source.indexOf("\nfunction seedLearningVisionStill()", start);
+    const makePane = (id) => ({ id, hidden: false, parentElement: null, classList: { add() {} } });
+    const panes = {
+      "#side-vision": makePane("side-vision"),
+      "#side-coinventor": makePane("side-coinventor"),
+      "#side-aitrace": makePane("side-aitrace"),
+      "#side-log": makePane("side-log"),
+      "#side-assessment": makePane("side-assessment"),
+    };
+    const handle = { hidden: false };
+    const stack = { hidden: false, insertBefore(node) { node.parentElement = stack; }, querySelector: () => handle };
+    const panel = {
+      classList: { add() {}, remove() {}, toggle() {} },
+      querySelector: (s) => (s === ".vision-co-stack" ? stack : s === ".vision-split-handle" ? handle : null),
+      querySelectorAll: () => [],
+    };
+    const bodyClasses = new Set(["is-quest-briefing"]);
+    const state = { sideTab: "assessment", developer: false };
+    const apply = runInNewContext(`(${source.slice(start, end)})`, {
+      GAME: { decisionsApiOnly: true },
+      state,
+      $$: () => [],
+      document: {
+        body: { classList: { contains: (c) => bodyClasses.has(c) } },
+        querySelector: (selector) => {
+          if (selector.includes(".vision-panel")) return panel;
+          if (selector === "#vision-root.is-briefing") return bodyClasses.has("is-quest-briefing") ? {} : null;
+          return panes[selector] || null;
+        },
+        dispatchEvent() {},
+      },
+      Event: class {},
+    });
+
+    // During briefing walk: #side-vision (briefing overlay host) must be visible, #side-assessment hidden
+    apply();
+    assert.equal(panes["#side-vision"].hidden, false);
+    assert.equal(panes["#side-assessment"].hidden, true);
+    assert.equal(panes["#side-coinventor"].hidden, true);
+
+    // After clicking Start inventing: #side-vision hidden, #side-assessment visible
+    bodyClasses.delete("is-quest-briefing");
+    apply();
+    assert.equal(panes["#side-vision"].hidden, true);
+    assert.equal(panes["#side-assessment"].hidden, false);
+    assert.equal(panes["#side-coinventor"].hidden, true);
+  });
 });
 
 describe("bindVisionSplit shared ratio", () => {

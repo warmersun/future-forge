@@ -47,7 +47,11 @@ import {
 } from "../idea-cards.js";
 import { localPose } from "../challenge-pose.js";
 import { paintCollectorPicker } from "../collector-cards.js";
-import { appendCaptainLog } from "../captain-log.js?v=crisis-role-3";
+import {
+  appendCaptainLog,
+  formatPathwayScoreLog,
+  formatTimingLog,
+} from "../captain-log.js?v=crisis-role-3";
 import { techCost, formatHeavyTechCost } from "../sim/economy.js";
 import { applyPressureRiseYears } from "../sim/pressure.js";
 import {
@@ -64,6 +68,7 @@ import {
   clampPathwayScore,
   timingLevelToPct,
 } from "../board/evaluate.js?v=calm-stage-1";
+import { scopeCrisisScore } from "./crisis-delta.js?v=crisis-role-3";
 import { mountTrendChart, destroyTrendChart } from "../trend-chart.js?v=explorer-1";
 import {
   milestonesForCapability,
@@ -98,6 +103,7 @@ import {
   ingredientHasUncommittedTech,
   selectedIngredientUseCaseIds,
   addDynamicConvergence,
+  setPathwayConvergenceError,
   plugWire,
   unplugWire,
   setPinnedRules,
@@ -968,28 +974,36 @@ export function createPathwayWorkshop(api) {
       const role = crisis?.role || "local";
       const awaitingTech = pathway?.ingredients?.some(ingredientHasUncommittedTech);
       const pending =
+        !impact?.error &&
         (isImpactRolePending(impact, role) || isScoringPathwayRole(wire.pathwayId, role)) &&
         !timing?.early && !awaitingTech;
       const summoning =
-        summoningState && summoningState.wireId === wire.id ? summoningState : null;
+        !GAME.decisionsApiOnly && summoningState && summoningState.wireId === wire.id
+          ? summoningState
+          : null;
       return {
         ...wire,
         pending,
+        error: impact?.error || null,
         summoning,
         state: timing?.early ? "early" : "solid",
         year: timing?.early ? Number(String(timing.timingReason).match(/~(\d+)/)?.[1]) : null,
         pathwayTitle:
           pathway?.ingredients?.map((i) => i.title).slice(0, 2).join(" · ") || "Pathway",
-        lamp: timing?.early ? "red" : crisis?.lamp || "red",
-        delta: timing?.early || awaitingTech ? 0 : impact?.crisisDelta?.[role] ?? crisis?.delta,
-        reason: timing?.early
-          ? timing.timingReason
-          : awaitingTech
-            ? "Commit the pathway’s required technology to score this connection."
-            : impact?.crisisReasons?.[role] || crisis?.reason || "",
-        challengers: Object.values(current.challengers || {}).filter(
-          (ch) => ch.wireId === wire.id
-        ),
+        lamp: timing?.early || impact?.error ? "red" : crisis?.lamp || "red",
+        delta: timing?.early || awaitingTech || impact?.error ? 0 : impact?.crisisDelta?.[role] ?? crisis?.delta,
+        reason: impact?.error
+          ? impact.error
+          : timing?.early
+            ? timing.timingReason
+            : awaitingTech
+              ? "Commit the pathway’s required technology to score this connection."
+              : impact?.crisisReasons?.[role] || crisis?.reason || "",
+        challengers: GAME.decisionsApiOnly
+          ? []
+          : Object.values(current.challengers || {}).filter(
+              (ch) => ch.wireId === wire.id
+            ),
       };
     });
   }
@@ -1136,13 +1150,16 @@ export function createPathwayWorkshop(api) {
             "Pathway",
           ingredients: enrichedIngredients,
           convergences: pw.convergences || [],
+          convergenceError: pw.convergenceError || null,
           howText:
             editingPathwayId === pw.id ? editHowBuffer : composePathwayHow(pw),
           hasCustomHow: Boolean(String(pw.customHow || "").trim()),
           timingLevel: timing.early ? "red" : timing.timingLevel,
           timingPct: timing.timingPct,
           timingReason: timing.timingReason,
+          timingError: timing.timingError || null,
           timingPending: timing.pending,
+          decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
           scoring: isScoringPathway(pw.id),
           polishing: polishingPathwayIds.has(pw.id),
           bridge: needsBridgeWarning(pw, enforceWorlds()),
@@ -1292,7 +1309,8 @@ export function createPathwayWorkshop(api) {
       argumentTargetPathwayId,
       argumentClaim,
       argumentBusy,
-      coInventorSupported: Boolean(api.openCoInventor),
+      decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
+      coInventorSupported: !GAME.decisionsApiOnly && Boolean(api.openCoInventor),
       selectedUseCaseIds,
       enforceWorlds: enforceWorlds(),
       catalog: TECHS.map((tech) => {
@@ -1312,9 +1330,10 @@ export function createPathwayWorkshop(api) {
           costLabel,
         };
       }).sort((a, b) => Number(b.recommended) - Number(a.recommended)),
-      openChallenger: open
-        ? { ...open, draft: roadblockDraft, drafting: draftingRoadblockId === open.id }
-        : null,
+      openChallenger:
+        !GAME.decisionsApiOnly && open
+          ? { ...open, draft: roadblockDraft, drafting: draftingRoadblockId === open.id }
+          : null,
     };
   }
 
@@ -1469,7 +1488,9 @@ export function createPathwayWorkshop(api) {
     const chatFocus = previousFocus?.closest?.("[data-workbench-chat]");
     undockCoInventor(root);
     root.innerHTML = renderOntologyBoard(view);
-    dockCoInventor(root, root.querySelector?.("[data-workbench-chat]"));
+    if (!GAME.decisionsApiOnly) {
+      dockCoInventor(root, root.querySelector?.("[data-workbench-chat]"));
+    }
     if (workshopToolHighlight && !paintToolHighlight(root)) workshopToolHighlight = null;
 
     restoreDialogFocus(root, previousDialog, previousFocus, findFocusedControl);
@@ -2089,6 +2110,8 @@ export function createPathwayWorkshop(api) {
 
     let result = null;
     let aiBackcast = null;
+    let timingError = null;
+    let timingReasonCode = null;
     const status = ingredientTechStatus(ing);
     const isPlainHuman = !ing.techId && status === "plain";
     const wantBackcast =
@@ -2136,16 +2159,27 @@ export function createPathwayWorkshop(api) {
                 ...(cases.length ? { acceptedArguments: cases } : {}),
               }
         );
-        aiBackcast = data?.backcast || null;
-        result = parseFeasibilityResult(
-          data,
-          assessedHow,
-          assessmentTechId || aiBackcast?.techId || fallbackTechId,
-          y
-        );
-      } catch {
-        result = parseFeasibilityResult(null, assessedHow, fallbackTechId, y);
+        if (GAME.decisionsApiOnly && (!data || data.error || data.source === "error")) {
+          timingError = String(data?.message || data?.error || "Assessment unavailable — retry").slice(0, 220);
+        } else {
+          aiBackcast = data?.backcast || null;
+          timingReasonCode = data?.timing?.reasonCode || null;
+          result = parseFeasibilityResult(
+            data,
+            assessedHow,
+            assessmentTechId || aiBackcast?.techId || fallbackTechId,
+            y
+          );
+        }
+      } catch (e) {
+        if (GAME.decisionsApiOnly) {
+          timingError = String(e?.message || "Assessment unavailable — retry").slice(0, 220);
+        } else {
+          result = parseFeasibilityResult(null, assessedHow, fallbackTechId, y);
+        }
       }
+    } else if (GAME.decisionsApiOnly) {
+      timingError = "Assessment unavailable — retry";
     } else {
       result = parseFeasibilityResult(null, assessedHow, fallbackTechId, y);
     }
@@ -2160,11 +2194,37 @@ export function createPathwayWorkshop(api) {
     if (!livePathwayId) return;
     const liveIng = latest.pathways[livePathwayId].ingredients.find((r) => r.id === ingredientId);
     if (!liveIng || String(liveIng.howText || "") !== assessedHow || liveIng.techId !== ing.techId) return;
+    if (timingError) {
+      const failed = setIngredientTiming(latest, livePathwayId, ingredientId, {
+        timingLevel: null,
+        timingReason: "",
+        timingReasonCode: null,
+        timingError,
+        timingPending: false,
+        needsTimingAssess: true,
+      });
+      appendCaptainLog({
+        kind: "assessment",
+        title: "Timing assessment unavailable",
+        detail: timingError,
+        ideas: [{ text: liveIng.title || assessedHow, tech: liveIng.techId || "" }],
+        tone: "red",
+      });
+      commit(failed, { bill: false });
+      return;
+    }
     const prevLevel = liveIng.timingLevel;
     let updated = setIngredientTiming(latest, livePathwayId, ingredientId, {
       ...result,
+      timingReasonCode,
+      timingError: null,
       timingPending: false,
       needsTimingAssess: false,
+    });
+    appendCaptainLog({
+      kind: "assessment",
+      ...formatTimingLog(result.timingLevel, result.timingReason),
+      ideas: [{ text: liveIng.title || assessedHow, tech: liveIng.techId || "" }],
     });
     if (wantBackcast) {
       const matched = matchIdeaToOntology({
@@ -2198,6 +2258,7 @@ export function createPathwayWorkshop(api) {
   }
 
   async function askForIdeas(opts = {}) {
+    if (GAME.decisionsApiOnly) return;
     const activeTech =
       focusedTechId || Object.keys(board()?.techTracks || {})[0] || null;
     if (!activeTech || createBusy) return;
@@ -2498,6 +2559,13 @@ export function createPathwayWorkshop(api) {
     traceSelection = { type: "pathway", id: created.pathwayId };
     const ok = commit(created.board, { bill: !unbound });
     if (ok) {
+      const newIng = created.board.pathways?.[created.pathwayId]?.ingredients?.[0];
+      appendCaptainLog({
+        kind: "action",
+        title: `Added ${newIng?.title || "invention"}`,
+        description: text,
+        ideas: [{ text: newIng?.title || text, tech: techId || "" }],
+      });
       if (!early) {
         assessIngredientFeasibility(created.pathwayId, created.ingredientId).catch((e) =>
           console.warn("[assess-feasibility]", e)
@@ -2605,8 +2673,21 @@ export function createPathwayWorkshop(api) {
     }
   }
 
+  function noteConvergenceFailure(pathwayId, message) {
+    const text = String(message || "Convergence check unavailable — retry").slice(0, 220);
+    api.flashToast?.(text);
+    const live = board();
+    if (!isPathwayBoard(live) || !live.pathways?.[pathwayId]) return;
+    commit(setPathwayConvergenceError(live, pathwayId, text), { bill: false });
+  }
+
+  function clearConvergenceFailure(pathwayId) {
+    const live = board();
+    if (!live?.pathways?.[pathwayId]?.convergenceError) return;
+    commit(setPathwayConvergenceError(live, pathwayId, null), { bill: false });
+  }
+
   async function checkAiConvergence(pathwayId) {
-    if (!api.coInvent) return;
     const current = board();
     const pw = current?.pathways?.[pathwayId];
     if (!pw || (pw.convergences || []).length > 0) return;
@@ -2615,6 +2696,10 @@ export function createPathwayWorkshop(api) {
     const placed = techIngs.at(-1);
     const neighbors = techIngs.slice(0, -1).filter((n) => n.techId !== placed.techId);
     if (!neighbors.length) return;
+    if (!api.coInvent) {
+      if (GAME.decisionsApiOnly) noteConvergenceFailure(pathwayId, "Assessment unavailable — retry");
+      return;
+    }
     try {
       const data = await api.coInvent("evaluate-convergence", "[Evaluate convergence]", {
         year: year(),
@@ -2622,8 +2707,15 @@ export function createPathwayWorkshop(api) {
         placed: { id: placed.id, techId: placed.techId, howText: placed.howText || "" },
         neighbors: neighbors.map((n) => ({ id: n.id, techId: n.techId, howText: n.howText || "" })),
       });
+      if (GAME.decisionsApiOnly && (!data || data.error || data.source === "error")) {
+        noteConvergenceFailure(pathwayId, data?.message || data?.error);
+        return;
+      }
       const hit = Array.isArray(data?.convergences) ? data.convergences[0] : null;
-      if (!hit) return;
+      if (!hit) {
+        clearConvergenceFailure(pathwayId);
+        return;
+      }
       const live = board();
       if (!isPathwayBoard(live) || !live.pathways?.[pathwayId]) return;
       const updated = addDynamicConvergence(live, pathwayId, {
@@ -2631,9 +2723,23 @@ export function createPathwayWorkshop(api) {
         factor: hit.factor,
         reason: hit.reason,
       });
+      appendCaptainLog({
+        kind: "assessment",
+        title: hit.converges === false ? "No mutual convergence" : `Convergence: ${hit.title || "Synergy"}`,
+        detail: hit.reason || "",
+        tone: hit.converges === false ? "neutral" : "green",
+      });
       commit(updated, { bill: false });
-    } catch {
-      /* optional AI convergence */
+    } catch (e) {
+      if (GAME.decisionsApiOnly) {
+        noteConvergenceFailure(pathwayId, e?.message);
+        appendCaptainLog({
+          kind: "assessment",
+          title: "Convergence check unavailable",
+          detail: String(e?.message || "Assessment unavailable — retry"),
+          tone: "red",
+        });
+      }
     }
   }
 
@@ -2653,6 +2759,11 @@ export function createPathwayWorkshop(api) {
     const ok = commit(result.board, { bill: false });
     if (ok) {
       const pw = result.board.pathways?.[result.pathwayId];
+      appendCaptainLog({
+        kind: "action",
+        title: "Combined pathways",
+        ideas: (pw?.ingredients || []).map((i) => ({ text: i.title || i.howText, tech: i.techId || "" })),
+      });
       if (pw && !(pw.convergences || []).length) {
         void checkAiConvergence(result.pathwayId);
       }
@@ -2797,24 +2908,26 @@ export function createPathwayWorkshop(api) {
       }));
       const heurOpts = { mission, rules, crisisRoles: rolesToScore };
       const heur = heuristicPathwayScore(inventions, y, heurOpts);
-      let score = heur;
+      let score = GAME.decisionsApiOnly ? null : heur;
+      let scoreError = null;
 
       if (api.coInvent) {
         addScoringRoles(pathwayId, rolesToScore);
         paint();
         try {
-          const concernsPayload = includeConcerns
-            ? pwChallengers.map((ch) => ({
-                angle: ch.angle,
-                challengeSpeech: ch.speech || "",
-                challengeQuestion: ch.question || "",
-                playerAnswer: ch.playerAnswer || "",
-                inventChanged: Boolean(
-                  ch.posedAgainstFingerprint && fp !== ch.posedAgainstFingerprint
-                ),
-                posedHowText: ch.posedHowText || "",
-              }))
-            : [];
+          const concernsPayload =
+            !GAME.decisionsApiOnly && includeConcerns
+              ? pwChallengers.map((ch) => ({
+                  angle: ch.angle,
+                  challengeSpeech: ch.speech || "",
+                  challengeQuestion: ch.question || "",
+                  playerAnswer: ch.playerAnswer || "",
+                  inventChanged: Boolean(
+                    ch.posedAgainstFingerprint && fp !== ch.posedAgainstFingerprint
+                  ),
+                  posedHowText: ch.posedHowText || "",
+                }))
+              : [];
           const acceptedArgs = acceptedArgumentsForPathway(snap, pathway);
           const ai = await api.coInvent("score-pathway", howCombined, {
             pathway: {
@@ -2846,7 +2959,21 @@ export function createPathwayWorkshop(api) {
             ...(concernsPayload.length ? { concerns: concernsPayload } : {}),
             ...(acceptedArgs.length ? { acceptedArguments: acceptedArgs } : {}),
           });
-          if (ai && (ai.crisisDelta || ai.concerns)) {
+          if (GAME.decisionsApiOnly) {
+            if (!ai || ai.error || ai.source === "error" || !ai.crisisDelta) {
+              scoreError = String(ai?.message || ai?.error || "Assessment unavailable — retry").slice(0, 220);
+            } else {
+              const scoped = scopeCrisisScore(
+                normalizePathwayScore(ai, rolesToScore),
+                rolesToScore
+              );
+              score = {
+                ...scoped,
+                crisisReasonCodes: ai.crisisReasonCodes || {},
+                concerns: {},
+              };
+            }
+          } else if (ai && (ai.crisisDelta || ai.concerns)) {
             score = clampPathwayScore(
               blendPathwayScore(
                 normalizePathwayScore(ai, rolesToScore),
@@ -2858,11 +2985,29 @@ export function createPathwayWorkshop(api) {
             );
             if (ai.concerns && !score.concerns) score.concerns = ai.concerns;
           }
-        } catch {
-          score = heur;
+        } catch (e) {
+          if (GAME.decisionsApiOnly) {
+            scoreError = String(e?.message || "Assessment unavailable — retry").slice(0, 220);
+          } else {
+            score = heur;
+          }
         } finally {
           removeScoringRoles(pathwayId, rolesToScore);
         }
+      } else if (GAME.decisionsApiOnly) {
+        scoreError = "Assessment unavailable — retry";
+      }
+
+      if (scoreError) {
+        results.push({
+          kind: "error",
+          pathwayId,
+          fingerprint: fp,
+          inventionIds,
+          roles: rolesToScore,
+          error: scoreError,
+        });
+        continue;
       }
 
       results.push({
@@ -2871,8 +3016,8 @@ export function createPathwayWorkshop(api) {
         fingerprint: fp,
         inventionIds,
         scoredRoles: missingRoles.length > 0 ? [...missingRoles] : [],
-        scoredConcerns: includeConcerns,
-        forceReset: forcePathway || Boolean(cached?.earlyBlocked),
+        scoredConcerns: !GAME.decisionsApiOnly && includeConcerns,
+        forceReset: forcePathway || Boolean(cached?.earlyBlocked) || Boolean(cached?.error),
         score,
       });
     }
@@ -2900,8 +3045,30 @@ export function createPathwayWorkshop(api) {
         continue;
       }
 
+      if (result.kind === "error") {
+        const pendingRoles = {};
+        for (const r of result.roles || []) pendingRoles[r] = true;
+        landing.pathwayImpacts[result.fingerprint] = {
+          ...(prev && !prev.earlyBlocked ? prev : {}),
+          pathwayId: result.pathwayId,
+          inventionIds: result.inventionIds,
+          error: result.error,
+          pendingRoles,
+          pending: false,
+        };
+        appendCaptainLog({
+          kind: "assessment",
+          title: "Pathway score unavailable",
+          detail: result.error,
+          ideas: (pathway.ingredients || []).map((i) => ({ text: i.title || i.howText, tech: i.techId || "" })),
+          tone: "red",
+        });
+        applied = true;
+        continue;
+      }
+
       if (result.kind === "cached") {
-        const keepLive = prev && !prev.pending && !prev.earlyBlocked;
+        const keepLive = prev && !prev.pending && !prev.earlyBlocked && !prev.error;
         if (!keepLive) {
           landing.pathwayImpacts[result.fingerprint] = result.impact;
         }
@@ -2958,7 +3125,12 @@ export function createPathwayWorkshop(api) {
         inventionIds: result.inventionIds,
         crisisDelta: baseDelta,
         crisisReasons: baseReasons,
+        crisisReasonCodes: {
+          ...(!result.forceReset && prev?.crisisReasonCodes ? prev.crisisReasonCodes : {}),
+          ...(result.score?.crisisReasonCodes || {}),
+        },
         concerns: mergedConcerns,
+        error: null,
         pendingRoles: nextPendingRoles,
         pending: Object.keys(nextPendingRoles).length > 0,
       };
@@ -2966,6 +3138,11 @@ export function createPathwayWorkshop(api) {
       applied = true;
 
       if (newlySettledRoles.length) {
+        appendCaptainLog({
+          kind: "assessment",
+          ...formatPathwayScoreLog(mergedImpact, { crisisRoles: newlySettledRoles }),
+          ideas: (pathway.ingredients || []).map((i) => ({ text: i.title || i.howText, tech: i.techId || "" })),
+        });
         const connected = new Set();
         for (const wire of Object.values(landing.wires || {})) {
           if (wire.pathwayId !== result.pathwayId) continue;
@@ -2998,12 +3175,20 @@ export function createPathwayWorkshop(api) {
   }
 
   async function plug(pathwayId, crisisId) {
-    const result = plugWire(board(), pathwayId, crisisId);
+    const before = board();
+    const result = plugWire(before, pathwayId, crisisId);
     if (!result.ok) return false;
     focusedPathwayId = pathwayId;
     expandCard("crisis", crisisId);
     traceSelection = { type: "pathway", id: pathwayId };
-    recordActivity(`Plugged ${pathwayId} into ${board()?.crises?.[crisisId]?.name || crisisId}`);
+    const crisisName = before?.crises?.[crisisId]?.name || crisisId;
+    const pw = result.board.pathways?.[pathwayId];
+    recordActivity(`Plugged ${pathwayId} into ${crisisName}`);
+    appendCaptainLog({
+      kind: "action",
+      title: `Plugged into ${crisisName}`,
+      ideas: (pw?.ingredients || []).map((i) => ({ text: i.title || i.howText, tech: i.techId || "" })),
+    });
     commit(result.board, { bill: false, silent: true });
     const scored = await scoreWired(board());
     return commit(scored, { bill: false });
@@ -3013,11 +3198,22 @@ export function createPathwayWorkshop(api) {
     if (traceSelection?.type === "wire" && traceSelection.id === wireId) {
       traceSelection = null;
     }
-    const next = unplugWire(board(), wireId);
-    return commit(next, { bill: false });
+    const before = board();
+    const wire = before?.wires?.[wireId];
+    const crisisName = wire ? before?.crises?.[wire.crisisId]?.name || wire.crisisId : "crisis";
+    const next = unplugWire(before, wireId);
+    const ok = commit(next, { bill: false });
+    if (ok && wire) {
+      appendCaptainLog({
+        kind: "action",
+        title: `Unplugged from ${crisisName}`,
+      });
+    }
+    return ok;
   }
 
   async function summonNextChallenger() {
+    if (GAME.decisionsApiOnly) return;
     if (api.canSummonChallengers && !api.canSummonChallengers()) {
       api.flashToast?.("Only this invent's owner can summon challengers.");
       return;
@@ -3148,6 +3344,10 @@ export function createPathwayWorkshop(api) {
   }
 
   async function draftRoadblockAi(id) {
+    if (GAME.decisionsApiOnly) {
+      api.flashToast?.("AI drafts are off in decisions-only mode.");
+      return;
+    }
     if (draftingRoadblockId) return;
     const current = board();
     const ch = current?.challengers?.[id];
@@ -3179,6 +3379,10 @@ export function createPathwayWorkshop(api) {
   }
 
   async function submitRoadblock(id, text, opts = {}) {
+    if (GAME.decisionsApiOnly) {
+      api.flashToast?.("Challenger judging is off in decisions-only mode.");
+      return;
+    }
     if (api.canAnswerConcern && !api.canAnswerConcern()) {
       api.flashToast?.("Only this invent's owner can answer the challenger.");
       return;
@@ -3260,6 +3464,7 @@ export function createPathwayWorkshop(api) {
   }
 
   async function polishHow(pathwayId) {
+    if (GAME.decisionsApiOnly) return;
     if (polishingPathwayIds.has(pathwayId)) return;
     const current = board();
     const pathway = current?.pathways?.[pathwayId];
@@ -3401,9 +3606,14 @@ export function createPathwayWorkshop(api) {
           place: api.getPlace?.() || "",
           grounding: api.getGrounding?.() || null,
         });
+        if (GAME.decisionsApiOnly && (!data || data.error || data.source === "error")) {
+          throw new Error(data?.message || data?.error || "Assessment unavailable — retry");
+        }
         const v = String(data?.verdict || "").toLowerCase();
         if (v === "accept" || v === "reject") verdict = v;
         reason = String(data?.reason || data?.message || "").slice(0, 280);
+      } else if (GAME.decisionsApiOnly) {
+        throw new Error("Assessment unavailable — retry");
       } else {
         verdict = "accept";
         reason = "Accepted in offline mode.";
@@ -3414,6 +3624,13 @@ export function createPathwayWorkshop(api) {
         return null;
       }
       let settled = settleArgument(board(), argId, verdict, reason);
+      appendCaptainLog({
+        kind: "assessment",
+        title: verdict === "accept" ? "Argument accepted" : "Argument rejected",
+        detail: reason,
+        description: claim,
+        tone: verdict === "accept" ? "green" : "red",
+      });
       api.flashToast?.(
         verdict === "accept"
           ? `⚖️ Argument accepted: ${reason || "attached to pathway."}`
@@ -4803,6 +5020,12 @@ export function createPathwayWorkshop(api) {
     }
 
     persistLocalWorkbench();
+    appendCaptainLog({
+      kind: "action",
+      title: `Started pathway: ${idea.title || "Idea"}`,
+      description: idea.howText || "",
+      ideas: [{ text: idea.title || idea.howText || "Idea", tech: idea.techId || "" }],
+    });
     runPostMintPipelines(minted.pathwayId, minted.ingredientIds, minted.board, y);
     const pw = minted.board.pathways?.[minted.pathwayId];
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
@@ -5097,6 +5320,12 @@ export function createPathwayWorkshop(api) {
     }
 
     persistLocalWorkbench();
+    const mintedIngs = minted.board.pathways?.[minted.pathwayId]?.ingredients || [];
+    appendCaptainLog({
+      kind: "action",
+      title: `Started pathway: ${mintedIngs.map((i) => i.title || "Idea").join(" + ") || "Pathway"}`,
+      ideas: mintedIngs.map((i) => ({ text: i.title || i.howText || "Idea", tech: i.techId || "" })),
+    });
     runPostMintPipelines(minted.pathwayId, minted.ingredientIds, minted.board, y);
     const pw = minted.board.pathways?.[minted.pathwayId];
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
@@ -5152,6 +5381,11 @@ export function createPathwayWorkshop(api) {
 
     notePathwayIngredientsChanged(pathwayId);
     persistLocalWorkbench();
+    appendCaptainLog({
+      kind: "action",
+      title: `Added ${drafts.map((d) => d.title || "idea").join(", ")} to pathway`,
+      ideas: drafts.map((d) => ({ text: d.title || d.howText || "Idea", tech: d.techId || "" })),
+    });
     runPostMintPipelines(pathwayId, fused.ingredientIds, fused.board, y);
     const pw = fused.board.pathways?.[pathwayId];
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
@@ -5465,6 +5699,27 @@ export function createPathwayWorkshop(api) {
     } else if (action === "polish-how") {
       polishHow(btn.getAttribute("data-pathway-id")).catch((e) => console.warn(e));
       return;
+    } else if (action === "retry-timing") {
+      const pid = btn.getAttribute("data-pathway-id");
+      const pw = board()?.pathways?.[pid];
+      if (pw) {
+        const targets = (pw.ingredients || []).filter((ing) => ing.timingError || ing.needsTimingAssess);
+        const list = targets.length ? targets : pw.ingredients || [];
+        Promise.all(list.map((ing) => assessIngredientFeasibility(pid, ing.id))).catch((e) => console.warn(e));
+      }
+      return;
+    } else if (action === "retry-convergence") {
+      const pid = btn.getAttribute("data-pathway-id");
+      if (pid) checkAiConvergence(pid).catch((e) => console.warn(e));
+      return;
+    } else if (action === "retry-score") {
+      const pid = btn.getAttribute("data-pathway-id");
+      if (pid) {
+        scoreWired(board(), { forcePathwayIds: new Set([pid]) })
+          .then((scored) => commit(scored, { bill: false }))
+          .catch((e) => console.warn(e));
+      }
+      return;
     } else if (action === "unplug") {
       unplug(btn.getAttribute("data-wire-id")).catch((e) => console.warn(e));
       return;
@@ -5576,6 +5831,7 @@ export function createPathwayWorkshop(api) {
       removeCustomClue(btn.getAttribute("data-clue-id"));
       return;
     } else if (action === "wb-deal-discover-ai") {
+      if (GAME.decisionsApiOnly) return;
       dealDiscoveryInsightsAi().catch((e) => console.warn(e));
       return;
     } else if (action === "wb-pick-hmw") {
@@ -5588,6 +5844,7 @@ export function createPathwayWorkshop(api) {
       restoreDismissedHmw();
       return;
     } else if (action === "wb-deal-hmw-ai") {
+      if (GAME.decisionsApiOnly) return;
       dealHmwOptionsAi().catch((e) => console.warn(e));
       return;
     } else if (action === "wb-lock-hmw") {
@@ -5647,6 +5904,7 @@ export function createPathwayWorkshop(api) {
       breakPathwayIntoIdeas(btn.getAttribute("data-pathway-id"));
       return;
     } else if (action === "wb-deal-ai") {
+      if (GAME.decisionsApiOnly) return;
       dealWorkbenchAiDrafts(btn.getAttribute("data-scope") || "focused").catch((e) =>
         console.warn(e)
       );
@@ -7064,7 +7322,7 @@ export function createPathwayWorkshop(api) {
     },
     afterYearPressureRise,
     afterWaitPressureRise: (rise) => afterYearPressureRise(rise, 2),
-    boardHolds: () => boardHoldsNow(board()),
+    boardHolds: () => boardHoldsNow(board(), { decisionsApiOnly: GAME.decisionsApiOnly }),
     getFocusedTechId: () => focusedTechId,
     hideTile: () => {
       if (openChallengerId) {

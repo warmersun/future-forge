@@ -40,6 +40,7 @@ import {
   refreshCrisisLamps,
   pathwayContentFingerprint,
   boardHolds,
+  setIngredientTiming,
   effectiveTiming,
   forecastWireState,
   applyBackcastLink,
@@ -657,5 +658,34 @@ describe("pathway board", () => {
     assert.equal(t.timingLevel, "red");
     assert.equal(t.beyondForecasts, true);
     assert.equal(boardHolds(gap.board, 2026), false);
+  });
+
+  it("holds without challengers under decisionsApiOnly and fails closed on timingError", () => {
+    let b = seedCrises(createPathwayBoard(), [
+      { id: "c-local", role: "local", name: "Shortage", meterKey: "Shortage", lamp: "red" },
+    ]);
+    b.pressureBase = { Shortage: 3 };
+    const created = createPathway(b, {
+      techId: "solar",
+      title: "Clinic Microgrid",
+      howText: "Solar panels and LFP packs run clinic refrigerators.",
+      timingLevel: "green",
+      timingPct: 86,
+      timingReason: "Possible in this year",
+    });
+    b = created.board;
+    const wired = plugWire(b, created.pathwayId, "c-local");
+    b = applyScoreToCrisis(wired.board, "c-local", { delta: -2, reason: "Strong relief" }, { Shortage: 1 });
+
+    // Without challengers: legacy mode does not hold, decisionsApiOnly holds
+    assert.equal(boardHolds(b, 2026), false);
+    assert.equal(boardHolds(b, 2026, { decisionsApiOnly: true }), true);
+
+    // Fail-closed: timingError blocks hold
+    const errored = setIngredientTiming(b, created.pathwayId, created.ingredientId, {
+      timingLevel: null,
+      timingError: "Assessment unavailable — retry",
+    });
+    assert.equal(boardHolds(errored, 2026, { decisionsApiOnly: true }), false);
   });
 });

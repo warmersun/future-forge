@@ -24,6 +24,8 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import {
   GAME,
   configureWorldDocking,
+  configureDecisionsApiOnly,
+  DECISIONS_API_ALLOWED_MODES,
   GLOBALS,
   THEME_SHELVES,
   START_HERE_THEME_IDS,
@@ -890,7 +892,179 @@ function workshopTutorCallActive() {
   return Boolean($("#screen-workshop [data-tutor-call]"));
 }
 
+function syncDecisionsApiMode() {
+  const on = Boolean(GAME.decisionsApiOnly);
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.dataset.decisionsApiOnly = on ? "1" : "0";
+  }
+  const foot = $("#invent-foot");
+  if (foot && on) {
+    foot.textContent = "Invent on the board · plug into crises · hold the pathway before the crisis wins.";
+  }
+  if (on && (state.sideTab === "vision" || state.sideTab === "coinventor" || !state.sideTab)) {
+    setSideTab("assessment");
+  } else {
+    applyInventSidePanes();
+  }
+  if (on) renderDecisionsAssessmentOverview();
+}
+
+function renderDecisionsAssessmentOverview() {
+  const box = $("#assessment-overview");
+  if (!box || !GAME.decisionsApiOnly) return;
+  const board = state.pathwayBoard;
+  if (!board || !isPathwayBoard(board)) {
+    box.innerHTML = `<p class="muted sm">Start a Quest to see live pathway assessments.</p>`;
+    return;
+  }
+  const y = Number(state.year) || 2026;
+  const holds = pathwayBoardHolds(board, y, { decisionsApiOnly: true });
+  const pathways = Object.values(board.pathways || {});
+  const crises = Object.values(board.crises || {});
+  const wires = Object.values(board.wires || {});
+  const pressure = state.pressure || board.pressureBase || {};
+  const winMax = state.mission?.winMax || {};
+
+  const crisisRows = crises
+    .map((c) => {
+      const key = c.meterKey || c.name || c.role;
+      const role = c.role || "local";
+      const lamp = escapeHtml(c.lamp || "red");
+      const level = pressure[key] != null ? Number(pressure[key]) : Number(board.pressureBase?.[key] ?? 0);
+      const goal = winMax[key] != null ? Number(winMax[key]) : 1;
+      const inbound = wires.filter((w) => w.crisisId === c.id && board.pathways?.[w.pathwayId]);
+      const wired = inbound.length > 0;
+      let anyPending = false;
+      let firstError = null;
+      for (const w of inbound) {
+        const pw = board.pathways[w.pathwayId];
+        const fp = pathwayContentFingerprint(pw, board);
+        const impact = board.pathwayImpacts?.[fp];
+        if (impact?.error && !firstError) firstError = impact.error;
+        else if (!impact || impact.pendingRoles?.[role] || impact.pending) anyPending = true;
+      }
+      const hasDelta = wired && !anyPending && !firstError && c.delta != null && Number.isFinite(Number(c.delta));
+      const deltaNum = hasDelta ? Number(c.delta) : null;
+      const deltaStr = deltaNum == null ? "" : deltaNum > 0 ? `+${deltaNum}` : String(deltaNum);
+      const deltaCls = deltaNum == null ? "" : deltaNum < 0 ? "is-good" : deltaNum > 0 ? "is-bad" : "is-flat";
+      const reason = String(c.reason || "").trim();
+      const statusHtml = firstError
+        ? `<span class="ff-eval-tag is-error">⚠ ${escapeHtml(firstError)}</span>`
+        : anyPending
+          ? `<span class="ff-eval-tag is-pending">Scoring…</span>`
+          : wired && reason
+            ? `<span class="ff-eval-tag ${deltaCls || `is-${lamp}`}">${escapeHtml(reason)}</span>`
+            : wired
+              ? `<span class="muted sm">Connected</span>`
+              : `<span class="muted sm">Not yet wired</span>`;
+      return `<div class="ff-assess-row is-${lamp}">
+        <div class="ff-assess-row-head">
+          <span class="ff-assess-crisis-name"><span class="ontology-lamp is-${lamp}" aria-hidden="true"></span><strong>${escapeHtml(c.name || c.role || "Crisis")}</strong></span>
+          <span class="ff-assess-crisis-meta">
+            <span class="ontology-meter-tag">${escapeHtml(String(level))}/5 · goal ≤${escapeHtml(String(goal))}</span>
+            ${hasDelta ? `<span class="ontology-delta-chip ${deltaCls}">${escapeHtml(deltaStr)}</span>` : ""}
+          </span>
+        </div>
+        ${statusHtml}
+      </div>`;
+    })
+    .join("");
+
+  const pwRows = pathways.length
+    ? pathways
+        .map((pw) => {
+          const t = effectiveTiming(pw, board.useCases, y);
+          const fp = pathwayContentFingerprint(pw, board);
+          const impact = board.pathwayImpacts?.[fp];
+          const title =
+            (pw.ingredients || []).map((i) => i.title).slice(0, 2).join(" + ") || "Pathway";
+          const tagCls = t.error
+            ? "is-error"
+            : t.pending
+              ? "is-pending"
+              : `is-${escapeHtml(t.timingLevel || "yellow")}`;
+          const tagText = t.error
+            ? t.timingError
+            : t.pending
+              ? "Checking readiness…"
+              : t.timingReason ||
+                (t.timingLevel === "green"
+                  ? "Possible in this year"
+                  : t.timingLevel === "yellow"
+                    ? "Uncertain readiness"
+                    : "Too early");
+          const errHtml = impact?.error
+            ? `<div class="ff-assess-err"><span class="ff-eval-tag is-error">⚠ ${escapeHtml(impact.error)}</span></div>`
+            : "";
+          return `<div class="ff-assess-row">
+            <div class="ff-assess-row-head"><strong>${escapeHtml(title)}</strong></div>
+            <span class="ff-eval-tag ${tagCls}">${escapeHtml(tagText)}</span>
+            ${errHtml}
+          </div>`;
+        })
+        .join("")
+    : `<p class="muted sm">No pathways built yet.</p>`;
+
+  box.innerHTML = `<div class="ff-assess-panel">
+    <div class="ff-assess-status is-${holds ? "green" : "yellow"}">
+      <strong>${holds ? "✓ Pathway holds" : "In progress"}</strong>
+      <span class="muted sm">${holds ? "All crises eased and timing passed." : "Wire feasible pathways to every crisis meter."}</span>
+    </div>
+    <section class="ff-assess-section">
+      <h4>Crisis meters</h4>
+      ${crisisRows || `<p class="muted sm">No active crises.</p>`}
+    </section>
+    <section class="ff-assess-section">
+      <h4>Pathway timing</h4>
+      ${pwRows}
+    </section>
+  </div>`;
+}
+
 function applyInventSidePanes() {
+  if (typeof GAME !== "undefined" && GAME.decisionsApiOnly) {
+    const panel = document.querySelector("#screen-workshop .vision-panel");
+    const stack = panel?.querySelector(".vision-co-stack");
+    const vision = document.querySelector("#side-vision");
+    const co = document.querySelector("#side-coinventor");
+    const handle = panel?.querySelector(".vision-split-handle");
+    const trace = document.querySelector("#side-aitrace");
+    const log = document.querySelector("#side-log");
+    const tilePane = document.querySelector("#side-assessment");
+    let tab =
+      state.sideTab === "aitrace" && state.developer
+        ? "aitrace"
+        : state.sideTab === "log"
+          ? "log"
+          : "assessment";
+    state.sideTab = tab;
+    panel?.classList.remove("is-vision-split", "is-tutor-split", "is-co-collapsed");
+    panel?.classList.add("is-co-tabbed");
+    for (const pane of [log, trace, tilePane]) {
+      if (stack && pane && pane.parentElement !== stack) {
+        stack.insertBefore(pane, handle || null);
+        pane.classList.add("vision-stack-top");
+      }
+    }
+    const inBriefing = Boolean(
+      document.body?.classList?.contains?.("is-quest-briefing") ||
+        document.querySelector("#vision-root.is-briefing")
+    );
+    if (stack) stack.hidden = false;
+    if (vision) vision.hidden = !inBriefing;
+    if (co) co.hidden = true;
+    if (handle) handle.hidden = true;
+    if (trace) trace.hidden = inBriefing || tab !== "aitrace";
+    if (log) log.hidden = inBriefing || tab !== "log";
+    if (tilePane) tilePane.hidden = inBriefing || tab !== "assessment";
+    $$(".side-tab[data-tab]").forEach((btn) => {
+      const on = btn.dataset.tab === tab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.dispatchEvent(new Event("ff-side-layout"));
+    return;
+  }
   const visionAway = visionPaneAway();
   const coTab = isCoInventorTabMode();
   const tilePane = document.querySelector("#side-assessment");
@@ -1928,6 +2102,7 @@ function ensurePathwayWorkshop() {
     setPressure: (p) => {
       state.pressure = p;
       renderHud();
+      if (GAME.decisionsApiOnly) renderDecisionsAssessmentOverview();
     },
     getWinMax: () => state.mission?.winMax || {},
     getPressureRise: () => state.mission?.pressureRise || {},
@@ -2125,6 +2300,7 @@ function ensurePathwayWorkshop() {
       renderFeasibility();
       updateChallengeButton();
       renderHud();
+      if (GAME.decisionsApiOnly) renderDecisionsAssessmentOverview();
       updateLearnButton?.();
       if (!seedingMissionBoard) updateVision({ debounceMs: 800 });
       refreshCoachMarks();
@@ -8390,7 +8566,7 @@ async function ensureScenarios(global, { force = false } = {}) {
     return cacheScenariosForGlobal(global.id, localPack);
   };
 
-  if (!force) {
+  if (!force || GAME.decisionsApiOnly) {
     return seedLocal();
   }
 
@@ -9205,13 +9381,15 @@ async function ensureMissionSummary(el) {
   if (!m || !el) return;
   const g = state.global || globalById(m.globalId);
   const spot = m.spotlight?.techId ? techById(m.spotlight.techId) : null;
-  const text = await ensureQuestSummary(m, el, () =>
-    apiCoInvent("fill-quest-summary", "[Fill quest summary]", {
-      globalTitle: g?.title || "",
-      spotlightTechName: spot?.name || "",
-      spotlightTechId: m.spotlight?.techId || "",
-    })
-  );
+  const text = GAME.decisionsApiOnly
+    ? await ensureQuestSummary(m, el, null)
+    : await ensureQuestSummary(m, el, () =>
+        apiCoInvent("fill-quest-summary", "[Fill quest summary]", {
+          globalTitle: g?.title || "",
+          spotlightTechName: spot?.name || "",
+          spotlightTechId: m.spotlight?.techId || "",
+        })
+      );
   if (text && state.mission?.id === m.id) cacheMissionSummary(state.mission, text);
 }
 
@@ -9296,6 +9474,7 @@ function renderWorkshop() {
   ensureMissionSummary($("#ws-mission-summary"));
   paintQuestJob($("#ws-quest-job"), m, { summary: m.summary });
   paintPolicyWeather();
+  if (GAME.decisionsApiOnly) renderDecisionsAssessmentOverview();
   const progressEl = $("#ws-lesson-progress");
   if (progressEl) {
     if (shouldShowInventLessonProgress(m)) {
@@ -9400,11 +9579,13 @@ function renderWorkshop() {
         if (snap?.mode === "walk") {
           const panel = $("#crisis-briefing");
           if (panel) panel.hidden = true;
+          applyInventSidePanes();
           syncBannerBriefingActions();
           refreshCoachMarks();
           return;
         }
         if (snap?.mode !== "off") return;
+        applyInventSidePanes();
         resetWorkshopScroll();
         syncWorkshopStage();
         syncBannerBriefingActions();
@@ -9428,10 +9609,12 @@ function renderWorkshop() {
       },
     });
     if (!briefing.active) {
+      applyInventSidePanes();
       syncWorkshopStage();
     } else {
       const panel = $("#crisis-briefing");
       if (panel) panel.hidden = true;
+      applyInventSidePanes();
       syncWorkshopStage();
     }
     syncBannerBriefingActions();
@@ -9794,7 +9977,10 @@ function assessFeasibility() {
   let timingNote = "Add technologies, then write how it works — timing judges claims, not category cards.";
   if (techs.length) {
     const key = timingCacheKey();
-    if (state.aiTiming?.forKey === key && state.aiTiming.level) {
+    if (GAME.decisionsApiOnly && state.aiTiming?.forKey === key && state.aiTiming.error) {
+      timingLevel = "red";
+      timingNote = state.aiTiming.error;
+    } else if (state.aiTiming?.forKey === key && state.aiTiming.level) {
       timingLevel = state.aiTiming.level;
       timingNote = state.aiTiming.reason || "AI timing assess.";
     } else {
@@ -10028,13 +10214,17 @@ function inventReadyForChallenge() {
 }
 
 function pathwayHoldsReady() {
-  return boardHolds(state.pathwayBoard) && pathwayTimingAllowsAct();
+  return (
+    boardHolds(state.pathwayBoard, { decisionsApiOnly: GAME.decisionsApiOnly }) &&
+    pathwayTimingAllowsAct()
+  );
 }
 
 function pathwayTimingBlockReason() {
   const t = boardWorstPathwayTiming(state.pathwayBoard);
   if (t.pending) return "Wait for timing to finish re-checking.";
   if (t.level === "red") {
+    if (GAME.decisionsApiOnly) return "Timing is red. Revise claims or Wait.";
     const n = t.pct != null ? `${Math.round(t.pct)}%` : "too low";
     return `Combined timing is red (${n}). Soften claims or Wait.`;
   }
@@ -10047,6 +10237,7 @@ function pathwayTimingAllowsAct() {
 
 function renderFeasibility() {
   syncPuzzleShareButton();
+  if (GAME.decisionsApiOnly) renderDecisionsAssessmentOverview();
   const box = $("#feasibility");
   if (!box) return;
   const board = state.pathwayBoard;
@@ -11027,6 +11218,7 @@ function ideaSparksContext(techId) {
 }
 
 async function fetchIdeaSparks(techId, opts = {}) {
+  if (GAME.decisionsApiOnly) return [];
   const tech = techById(techId);
   const force = Boolean(opts.force);
   const ctx = {
@@ -11092,6 +11284,7 @@ function fetchIdeaImage(idea) {
 }
 
 async function fetchIdeaImageRequest(idea) {
+  if (GAME.decisionsApiOnly) return null;
   const id =
     idea.artId ||
     ideaImageId({
@@ -11334,7 +11527,7 @@ function updateChallengeButton() {
     return;
   }
 
-  if (state.pathwayBoard?.concernsSummoned) {
+  if (GAME.decisionsApiOnly || state.pathwayBoard?.concernsSummoned) {
     const timingBlock = pathwayTimingBlockReason();
     const ready = pathwayHoldsReady() && !collapsed();
     btn.disabled = !ready || isInventActionBusy();
@@ -13356,6 +13549,20 @@ async function apiCoInventRequest(mode, userContent, extra = {}) {
     messages: [{ role: "user", content: userContent }],
     context,
   };
+  if (GAME.decisionsApiOnly && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
+    const message = `Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`;
+    recordAiTrace({
+      mode,
+      sent,
+      received: null,
+      ok: false,
+      error: "decisions_api_mode_disabled",
+      ms: 0,
+    });
+    const err = new Error(message);
+    err.code = "decisions_api_mode_disabled";
+    throw err;
+  }
   const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
   const elapsed = () => {
     const now = typeof performance !== "undefined" ? performance.now() : Date.now();
@@ -13503,14 +13710,17 @@ async function runAiTimingAssess(gen = _aiTimingGen) {
       if (edit) edit.how = true;
       return;
     }
-    const rawLevel = data.timing?.level || data.timingLevel;
-    const reason = data.timing?.reason || data.timingNote || data.message;
-    if (rawLevel && ["red", "yellow", "green"].includes(rawLevel)) {
+    const rawLevel = data?.timing?.level || data?.timingLevel;
+    const reason = data?.timing?.reason || data?.timingNote || data?.message;
+    const blocked =
+      GAME.decisionsApiOnly && (!data || data.error || data.source === "error");
+    if (!blocked && rawLevel && ["red", "yellow", "green"].includes(rawLevel)) {
       const level = applyTimingYearMonotonicity(rawLevel);
       state.aiTiming = {
         level,
         reason: String(reason || "").slice(0, 400),
         forKey: key,
+        error: null,
       };
       const timingRow = formatTimingLog(level, state.aiTiming.reason);
       appendCaptainLog({
@@ -13520,9 +13730,21 @@ async function runAiTimingAssess(gen = _aiTimingGen) {
         tone: timingRow.tone,
       });
       recordSettledTimingLevel(level);
+    } else if (GAME.decisionsApiOnly) {
+      state.aiTiming = {
+        level: null,
+        error: String(data?.message || data?.error || "Assessment unavailable — retry").slice(0, 400),
+        forKey: key,
+      };
     }
-  } catch {
-    /* client heuristic remains */
+  } catch (e) {
+    if (gen === _aiTimingGen && GAME.decisionsApiOnly) {
+      state.aiTiming = {
+        level: null,
+        error: String(e?.message || "Assessment unavailable — retry").slice(0, 400),
+        forKey: key,
+      };
+    }
   } finally {
     if (_aiTimingActiveGen === gen) {
       _aiTimingInFlight = false;
@@ -16535,6 +16757,7 @@ function clientSnapshotChallenge(seatId) {
 }
 
 async function coachChallenge(mode, userText) {
+  if (GAME.decisionsApiOnly) return;
   if (state.aiBusy) return;
   if (isChallengeSpectator()) {
     flashToast("You're watching — only the active seat can use AI help.");
@@ -17038,10 +17261,13 @@ function payScaleAttempt() {
 
 function snapshotTimingAtDeploy() {
   const techs = selectedTechs();
+  const key = timingCacheKey();
   const timingSnap =
-    state.aiTiming?.level && state.aiTiming?.forKey === timingCacheKey()
-      ? state.aiTiming.level
-      : missionLocalTiming(state.inventionHow, techs, state.year).level;
+    GAME.decisionsApiOnly && state.aiTiming?.forKey === key && state.aiTiming.error
+      ? "red"
+      : state.aiTiming?.level && state.aiTiming?.forKey === key
+        ? state.aiTiming.level
+        : missionLocalTiming(state.inventionHow, techs, state.year).level;
   state.timingLevelAtDeploy = timingSnap;
   return timingSnap;
 }
@@ -19193,6 +19419,7 @@ function syncWriteSnapshotFromState() {
 }
 
 function ensureVision() {
+  if (GAME.decisionsApiOnly) return;
   const root = $("#vision-root");
   if (!root) return;
   if (!state.vision) state.vision = new VisionRenderer(root);
@@ -19266,7 +19493,7 @@ function updateChallengeVisionLabels() {
  * @param {{ immediate?: boolean, force?: boolean, debounceMs?: number, context?: "invent"|"challenge" }} opts
  */
 function updateVision(opts = {}) {
-  if (!state.mission) return;
+  if (GAME.decisionsApiOnly || !state.mission) return;
 
   const contentKey = visionContentKey();
   // Rooms: skip only when we already have a frame for this exact invent content
@@ -19521,6 +19748,18 @@ function bindCoInventorTabMode() {
 }
 
 function setSideTab(tab) {
+  if (typeof GAME !== "undefined" && GAME.decisionsApiOnly) {
+    if (tab !== "assessment" && tab !== "log" && tab !== "aitrace") {
+      tab = "assessment";
+    }
+    if (tab === "aitrace" && !state.developer) tab = "assessment";
+    state.sideTab = tab;
+    applyInventSidePanes();
+    if (tab === "assessment") renderDecisionsAssessmentOverview();
+    if (tab === "log") renderCaptainLog();
+    if (tab === "aitrace") renderAiTrace();
+    return;
+  }
   const visionAway = visionPaneAway();
   const coTab = isCoInventorTabMode();
   const assessmentAvailable = coTab && !assessmentPaneAway();
@@ -19808,6 +20047,7 @@ function roomCoInventTransport() {
 }
 
 function ensureCoInventor() {
+  if (GAME.decisionsApiOnly) return null;
   const root = coInventorRootEl();
   if (!root) return state.coInventor;
   const roomTransport = roomCoInventTransport();
@@ -22555,8 +22795,8 @@ function tourSnapshot() {
   const mp = mpBridge();
   const beatCount = Array.isArray(brief.beats) ? brief.beats.length : 0;
   const holds = isPathwayBoard(board)
-    ? pathwayBoardHolds(board, questYear)
-    : boardHolds(board);
+    ? pathwayBoardHolds(board, questYear, { decisionsApiOnly: GAME.decisionsApiOnly })
+    : boardHolds(board, { decisionsApiOnly: GAME.decisionsApiOnly });
 
   return {
     screen: state.screen,
@@ -22631,6 +22871,7 @@ function tourSnapshot() {
     concernsOnBoard: concernsOnBoardCount,
     remainingConcerns: remainingConcernsCount,
     concernsSummoned: Boolean(board.concernsSummoned),
+    decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
     boardHolds: Boolean(holds),
     pathway: {
       timingLevel,
@@ -23371,8 +23612,8 @@ function bind() {
       );
       return;
     }
-    // Pathway holds → outcome (required challengers summoned)
-    if (state.pathwayBoard?.concernsSummoned) {
+    // Pathway holds → outcome (required challengers summoned, or skipped under FF_DECISIONS_API_ONLY)
+    if (GAME.decisionsApiOnly || state.pathwayBoard?.concernsSummoned) {
       if (!pathwayHoldsReady()) {
         flashToast(
           pathwayTimingBlockReason() || "Ease remaining red lights first."
@@ -23851,6 +24092,8 @@ async function refreshDeveloperModeFromHealth() {
     state.healthShareOrigin =
       typeof data?.shareOrigin === "string" ? data.shareOrigin : "";
     configureWorldDocking(data?.config);
+    configureDecisionsApiOnly(data?.config);
+    syncDecisionsApiMode();
     const next = Boolean(data?.developer);
     if (next === state.developer) return;
     state.developer = next;
@@ -23912,6 +24155,7 @@ export function init() {
   initWorkshopDocks(document);
   initSecondScreen(document);
   bindCoInventorTabMode();
+  syncDecisionsApiMode();
   document.addEventListener("ff-pane-home", () => applyInventSidePanes());
   document.addEventListener("ff-select-side-tab", (ev) => {
     const tab = ev.detail?.tab;

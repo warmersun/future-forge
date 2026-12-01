@@ -1,0 +1,220 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { evaluateWithJev } from "./jev-evaluator.mjs";
+import { TIMING_OPTIONS, FACT_CHECK_OPTIONS } from "../sim/jev-decisions.js";
+
+describe("jev-evaluator (fail-closed)", () => {
+  it("rejects disallowed modes with 403", async () => {
+    await assert.rejects(
+      () => evaluateWithJev({ mode: "chat", context: {} }, { client: null }),
+      (err) => err.status === 403 && err.code === "decisions_api_mode_disabled"
+    );
+    await assert.rejects(
+      () => evaluateWithJev({ mode: "pose-challenge", context: {} }, { client: null }),
+      (err) => err.status === 403 && err.code === "decisions_api_mode_disabled"
+    );
+  });
+
+  it("fails closed with 503 when TypeSafe API key / client is missing", async () => {
+    await assert.rejects(
+      () =>
+        evaluateWithJev(
+          {
+            mode: "assess-feasibility",
+            context: { year: 2026, inventionHow: "Solar microgrid powers water pumps." },
+          },
+          { client: null }
+        ),
+      (err) => err.status === 503 && err.code === "decisions_api_key_missing"
+    );
+  });
+
+  it("fails closed when the TypeSafe client throws or returns malformed output", async () => {
+    const failingClient = {
+      async systemOne() {
+        throw new Error("socket hang up");
+      },
+    };
+    await assert.rejects(
+      () =>
+        evaluateWithJev(
+          { mode: "assess-plain", context: { inventionHow: "Community water rota." } },
+          { client: failingClient }
+        ),
+      (err) => err.status === 503 && err.code === "decisions_api_unavailable"
+    );
+
+    const badClient = {
+      async systemOne() {
+        return { model: "jev-1.14.0", answers: null };
+      },
+    };
+    await assert.rejects(
+      () =>
+        evaluateWithJev(
+          { mode: "assess-plain", context: { inventionHow: "Community water rota." } },
+          { client: badClient }
+        ),
+      (err) => err.status === 502 && err.code === "decisions_api_invalid_response"
+    );
+  });
+
+  it("short-circuits fact-check with empty assessments without calling the client", async () => {
+    let called = false;
+    const client = {
+      async systemOne() {
+        called = true;
+        return {};
+      },
+    };
+    const out = await evaluateWithJev(
+      {
+        mode: "fact-check-argument",
+        context: { year: 2026, claim: "Solar works.", assessments: { timings: [], pathways: [] } },
+      },
+      { client }
+    );
+    assert.equal(called, false);
+    assert.equal(out.verdict, "reject");
+    assert.equal(out.reasonCode, FACT_CHECK_OPTIONS.rejected_no_assessments.code);
+  });
+
+  it("returns predefined options + developer inspect trace on success", async () => {
+    const mockClient = {
+      async systemOne(req) {
+        assert.ok(req.state.invention.howText.includes("Solar"));
+        return {
+          model: "jev-1.14.0",
+          usage: { input_tokens: 420, output_tokens: 0 },
+          answers: {
+            is_concrete_mechanism: { type: "noul", noul: 0.94 },
+            is_physically_impossible: { type: "noul", noul: 0.02 },
+            capability_maturity: {
+              type: "choice",
+              choice: "demonstrated_in_year",
+              confidence: 0.91,
+              probabilities: { demonstrated_in_year: 0.95, pilot_or_scale_gap: 0.04, too_early: 0.01 },
+            },
+          },
+        };
+      },
+    };
+    const out = await evaluateWithJev(
+      {
+        mode: "assess-feasibility",
+        context: { year: 2026, inventionHow: "Solar PV powers drip irrigation pumps." },
+      },
+      { client: mockClient, includeInspect: true }
+    );
+    assert.equal(out.source, "typesafe");
+    assert.equal(out.timing.level, "green");
+    assert.equal(out.timing.reasonCode, TIMING_OPTIONS.possible_in_year.code);
+    assert.equal(out.timing.reason, TIMING_OPTIONS.possible_in_year.label);
+    assert.equal(out.llm.provider, "typesafe");
+    assert.equal(out.llm.model, "jev-1.14.0");
+    assert.equal(out._quotaTokens.inputTokens, 420);
+  });
+});
+
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
+import { once } from "node:events";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+
+describe("server.mjs FF_DECISIONS_API_ONLY default HTTP gating", () => {
+  it("defaults ON, blocks disabled routes/modes with 403, and fails closed without a TypeSafe key", async () => {
+    const work = fs.mkdtempSync(path.join(os.tmpdir(), "ff-decisions-only-"));
+    const reservation = createServer();
+    reservation.listen(0, "127.0.0.1");
+    await once(reservation, "listening");
+    const port = reservation.address().port;
+    await new Promise((resolve) => reservation.close(resolve));
+
+    const child = spawn(process.execPath, ["server.mjs"], {
+      cwd: ROOT,
+      env: {
+        PATH: process.env.PATH,
+        HOME: work,
+        TMPDIR: os.tmpdir(),
+        FF_SKIP_GAME_ENV_FILE: "1",
+        FF_PORT: String(port),
+        FF_HOST: "127.0.0.1",
+        FF_QUESTS_DIR: path.join(work, "quests"),
+        FF_QUESTS_REMOTE_URL: "off",
+        FF_TRENDS_REMOTE_URL: "off",
+        FF_USAGE_ENABLED: "0",
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    const base = `http://127.0.0.1:${port}`;
+    try {
+      let health = null;
+      for (let i = 0; i < 40; i++) {
+        try {
+          const r = await fetch(`${base}/api/health`);
+          if (r.ok) {
+            health = await r.json();
+            break;
+          }
+        } catch {
+          await new Promise((r) => setTimeout(r, 100));
+        }
+      }
+      assert.ok(health, "server became healthy");
+      assert.equal(health.config.FF_DECISIONS_API_ONLY, true);
+      const page = await fetch(`${base}/`);
+      assert.equal(page.status, 200);
+      const html = await page.text();
+      assert.match(html, /<html[^>]*data-decisions-api-only="1"/);
+      assert.equal(health.coInventor, false);
+      assert.equal(health.vision, false);
+      assert.equal(health.features.tts, false);
+      assert.equal(health.features.voice, false);
+      assert.equal(health.ai, false);
+
+      for (const route of ["/api/vision", "/api/idea-image", "/api/tts", "/api/co-invent-voice/session"]) {
+        const res = await fetch(`${base}${route}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        });
+        assert.equal(res.status, 403, `${route} must be 403`);
+        const json = await res.json();
+        assert.equal(json.error, "decisions_api_only_disabled");
+      }
+
+      for (const mode of ["chat", "pose-challenge", "idea-sparks", "workbench-lens"]) {
+        const res = await fetch(`${base}/api/co-invent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode, context: {} }),
+        });
+        assert.equal(res.status, 403, `mode ${mode} must be 403`);
+        const json = await res.json();
+        assert.equal(json.error, "decisions_api_mode_disabled");
+      }
+
+      const failClosed = await fetch(`${base}/api/co-invent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "assess-feasibility",
+          context: { year: 2026, inventionHow: "Solar PV powers clinic cold-chain freezers." },
+        }),
+      });
+      assert.equal(failClosed.status, 503);
+      const failJson = await failClosed.json();
+      assert.equal(failJson.error, "decisions_api_key_missing");
+      assert.equal(failJson.retryable, true);
+    } finally {
+      child.kill("SIGTERM");
+      fs.rmSync(work, { recursive: true, force: true });
+    }
+  });
+});

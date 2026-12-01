@@ -131,6 +131,7 @@ export function snapOf(raw = {}) {
     concernsOnBoard: Number(raw.concernsOnBoard) || 0,
     remainingConcerns: Number(raw.remainingConcerns) || 0,
     concernsSummoned: Boolean(raw.concernsSummoned),
+    decisionsApiOnly: Boolean(raw.decisionsApiOnly),
     boardHolds: Boolean(raw.boardHolds),
     ap: Number.isFinite(Number(raw.ap)) ? Number(raw.ap) : 0,
     apEnabled: Boolean(raw.apEnabled),
@@ -578,7 +579,7 @@ export function resolveTourStep(raw) {
     );
   }
 
-  if (s.concernsSummoned && s.boardHolds) {
+  if ((s.decisionsApiOnly || s.concernsSummoned) && s.boardHolds) {
     return step(
       "H2",
       "The pathway holds",

@@ -40,6 +40,13 @@ export const GAME = {
   challengerCount: 1,
   /** From FF_ENFORCE_BITS_VS_ATOMS_WORLDS. Colors always remain. */
   enforceWorldDocking: true,
+  /**
+   * From FF_DECISIONS_API_ONLY (default ON on this branch; set 0/false/off/no to disable).
+   * When true, only TypeSafe Jev decision-model evaluations run; all generative AI
+   * (image gen, co-inventor, tutor, voice, cloud TTS, challengers, AI sparks/lens/scenarios)
+   * is hidden in the UI and blocked on the server.
+   */
+  decisionsApiOnly: true,
   features: {
     runReport: true,
     actionPoints: true,
@@ -61,6 +68,59 @@ export function configureWorldDocking(config = {}) {
   const value = String(config?.FF_ENFORCE_BITS_VS_ATOMS_WORLDS ?? "").trim().toLowerCase();
   GAME.enforceWorldDocking = !["0", "false", "off", "no"].includes(value);
 }
+
+/**
+ * Resolve FF_DECISIONS_API_ONLY from env/config (default true on this branch).
+ * Set FF_DECISIONS_API_ONLY=0|false|off|no to restore legacy generative AI modes.
+ * @param {Record<string, unknown>} [config]
+ * @returns {boolean}
+ */
+export function resolveDecisionsApiOnly(config = {}) {
+  const raw = config?.FF_DECISIONS_API_ONLY;
+  if (raw === undefined || raw === null || String(raw).trim() === "") return true;
+  if (typeof raw === "boolean") return raw;
+  const value = String(raw).trim().toLowerCase();
+  return !["0", "false", "off", "no"].includes(value);
+}
+
+/** Apply FF_DECISIONS_API_ONLY on the server and in the browser. */
+export function configureDecisionsApiOnly(config = {}) {
+  GAME.decisionsApiOnly = resolveDecisionsApiOnly(config);
+  return GAME.decisionsApiOnly;
+}
+
+/** The exact /api/co-invent evaluation modes allowed under FF_DECISIONS_API_ONLY. */
+export const DECISIONS_API_ALLOWED_MODES = new Set([
+  "assess-feasibility",
+  "assess-plain",
+  "score-pathway",
+  "evaluate-convergence",
+  "fact-check-argument",
+  "judge-contribution",
+]);
+
+/**
+ * Jev evaluations are not generative co-inventor calls. Hosted cloud quota
+ * (subscription reserve / 402) does not apply to the six allowed modes.
+ * @param {boolean} decisionsApiOnly
+ * @param {unknown} mode
+ */
+export function decisionsModeSkipsCloudQuota(decisionsApiOnly, mode) {
+  return Boolean(decisionsApiOnly) && DECISIONS_API_ALLOWED_MODES.has(String(mode || ""));
+}
+
+/**
+ * Browser boot: the page the server just sent is the source of truth.
+ * /api/health may confirm it later; a failed health check must not leave the
+ * hardcoded default in place when the HTML was stamped with the other value.
+ */
+function applyBootDecisionsApiOnly() {
+  if (typeof document === "undefined") return;
+  const raw = document.documentElement?.getAttribute?.("data-decisions-api-only");
+  if (raw == null || String(raw).trim() === "") return;
+  GAME.decisionsApiOnly = resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: raw });
+}
+applyBootDecisionsApiOnly();
 
 /**
  * @param {unknown} n

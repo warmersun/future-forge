@@ -70,7 +70,7 @@ async function spawnOfflineServer(entry, work, extra = {}, imports = []) {
   await new Promise((resolve) => reservation.close(resolve));
   const child = spawn(process.execPath, [...imports.flatMap((file) => ["--import", file]), entry, "--developer"], {
     cwd: ROOT, env: { PATH: process.env.PATH, HOME: work, TMPDIR: os.tmpdir(),
-      FF_SKIP_GAME_ENV_FILE: "1", FF_SKIP_PORTAL_ENV_FILE: "1",
+      FF_SKIP_GAME_ENV_FILE: "1", FF_SKIP_PORTAL_ENV_FILE: "1", FF_DECISIONS_API_ONLY: "0",
       FF_PORT: String(port), FF_HOST: "127.0.0.1", FF_QUESTS_DIR: path.join(work, "quests"),
       FF_QUESTS_REMOTE_URL: "off", FF_TRENDS_REMOTE_URL: "off", FF_USAGE_ENABLED: "0",
       FF_GROK_HOME: path.join(work, "grok"), FF_TTS_CACHE_DIR: path.join(work, "tts"), ...extra },

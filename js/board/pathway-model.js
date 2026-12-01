@@ -199,6 +199,19 @@ export function effectiveTiming(pathway, useCases, questYear) {
       timingReason: `Too early in ${questYear} — relies on ~${year} forecast`,
     };
   }
+  const erroredIng = (pathway?.ingredients || []).find((ing) => Boolean(ing?.timingError));
+  if (erroredIng) {
+    return {
+      timingLevel: "red",
+      timingPct: 0,
+      early: false,
+      beyondForecasts: false,
+      pending: false,
+      error: true,
+      timingError: String(erroredIng.timingError || "Assessment unavailable — retry"),
+      timingReason: String(erroredIng.timingError || "Assessment unavailable — retry"),
+    };
+  }
   const pending = (pathway?.ingredients || []).some((ing) => Boolean(ing.timingPending));
   const levels = (pathway?.ingredients || []).map((ing) => ing.timingLevel).filter(Boolean);
   const rank = { red: 0, yellow: 1, green: 2 };
@@ -1000,6 +1013,8 @@ export function setIngredientTiming(board, pathwayId, ingredientId, patch = {}) 
   if (patch.timingLevel !== undefined) ing.timingLevel = patch.timingLevel;
   if (patch.timingPct !== undefined) ing.timingPct = patch.timingPct;
   if (patch.timingReason !== undefined) ing.timingReason = String(patch.timingReason || "").slice(0, 400);
+  if (patch.timingReasonCode !== undefined) ing.timingReasonCode = patch.timingReasonCode ? String(patch.timingReasonCode).slice(0, 64) : null;
+  if (patch.timingError !== undefined) ing.timingError = patch.timingError ? String(patch.timingError).slice(0, 240) : null;
   if (patch.timingPending !== undefined) ing.timingPending = Boolean(patch.timingPending);
   if (patch.needsTimingAssess !== undefined) ing.needsTimingAssess = Boolean(patch.needsTimingAssess);
   if (patch.beyondForecasts !== undefined) ing.beyondForecasts = Boolean(patch.beyondForecasts);
@@ -1445,9 +1460,10 @@ export function refreshCrisisLamps(board, winMax = {}) {
   return { board: next, displayPressure };
 }
 
-export function boardHolds(board, questYear) {
+export function boardHolds(board, questYear, opts = {}) {
   if (!isPathwayBoard(board)) return false;
-  if (!board.concernsSummoned) return false;
+  const skipChallengers = Boolean(opts?.decisionsApiOnly);
+  if (!skipChallengers && !board.concernsSummoned) return false;
   const crises = Object.values(board.crises || {});
   if (!crises.length) return false;
   const wiredPathwayIds = new Set();
@@ -1460,17 +1476,24 @@ export function boardHolds(board, questYear) {
       const pathway = board.pathways[wire.pathwayId];
       const fp = pathwayContentFingerprint(pathway, board);
       const impact = board.pathwayImpacts?.[fp];
-      if (!impact || isImpactRolePending(impact, crisis.role || "local")) return false;
+      if (!impact || impact.error || isImpactRolePending(impact, crisis.role || "local")) return false;
     }
   }
   for (const pathwayId of wiredPathwayIds) {
     const pw = board.pathways[pathwayId];
     if ((pw?.ingredients || []).some((ing) => ingredientHasUncommittedTech(ing))) return false;
     const timing = effectiveTiming(pw, board.useCases, questYear);
-    if (timing.timingLevel === "red" || timing.early || timing.beyondForecasts || timing.pending) {
+    if (
+      timing.timingLevel === "red" ||
+      timing.early ||
+      timing.beyondForecasts ||
+      timing.pending ||
+      timing.error
+    ) {
       return false;
     }
   }
+  if (skipChallengers) return true;
   const challengers = Object.values(board.challengers || {});
   if (!challengers.length) return false;
   return challengers.every(
@@ -1661,10 +1684,19 @@ export function migrateToPathwayBoard(legacy) {
   return bump(next);
 }
 
+export function setPathwayConvergenceError(board, pathwayId, message) {
+  const next = clone(board);
+  const pw = next.pathways?.[pathwayId];
+  if (!pw) return next;
+  pw.convergenceError = message ? String(message).slice(0, 220) : null;
+  return bump(next);
+}
+
 export function addDynamicConvergence(board, pathwayId, row = {}) {
   const next = clone(board);
   const pw = next.pathways?.[pathwayId];
   if (!pw) return next;
+  pw.convergenceError = null;
   const key = String(row.key || `${row.a || ""}|${row.b || ""}`);
   if ((pw.convergences || []).some((c) => c.key === key)) return next;
   pw.convergences = [

@@ -19,6 +19,8 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { GAME } from "../data.js";
+import { clearCaptainLog, listCaptainLog } from "../captain-log.js?v=crisis-role-3";
 import { resolveWorkshopTool } from "../workshop-tools.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
 import { resolveTechTrack } from "../ontology/index.js";
@@ -26,6 +28,7 @@ import { localCoInvent } from "../server/co-invent-local.mjs";
 import { milestonesForCapability, renderOntologyBoard, resolveChainHighlight, formatChainSentence, worldBadge } from "./board-render.js";
 
 function harness(opts = {}) {
+  GAME.decisionsApiOnly = Boolean(opts.decisionsApiOnly);
   let board = null;
   let year = opts.year ?? 2026;
   const calls = [];
@@ -3165,5 +3168,160 @@ describe("co-inventor workshop actions", () => {
     assert.equal(pw.ingredients[0].techId, "iot");
     assert.equal(pw.ingredients[0].techStatus, "committed");
     assert.ok(h.board.techTracks.iot);
+  });
+
+  it("under decisionsApiOnly: hides AI deal/co-inventor controls, skips challengers, uses Jev tags directly, and fails closed on errors", async () => {
+    let failNext = true;
+    const h = harness({
+      decisionsApiOnly: true,
+      api: {
+        openCoInventor: () => {},
+        coInvent: async (mode) => {
+          h.calls.push(mode);
+          if (failNext) {
+            return { source: "error", error: "decisions_api_unavailable", message: "Assessment unavailable — retry" };
+          }
+          if (mode === "assess-feasibility") {
+            return { source: "typesafe", timing: { level: "green", reasonCode: "possible_in_year", reason: "Possible in this year" } };
+          }
+          if (mode === "score-pathway") {
+            return {
+              source: "typesafe",
+              crisisDelta: { local: -2 },
+              crisisReasons: { local: "Strong relief" },
+              crisisReasonCodes: { local: "strong_relief" },
+              concerns: {},
+            };
+          }
+          return {};
+        },
+      },
+    });
+    try {
+      clearCaptainLog();
+      h.ws.seedFromMission({ pressure: { "Clean Water": 3 }, winMax: { "Clean Water": 1 } });
+      // Workbench AI buttons and Ask Co-Inventor are absent
+      assert.equal(h.root.innerHTML.includes('data-action="ask-co-inventor"'), false);
+      assert.equal(h.root.innerHTML.includes('data-action="wb-deal-ai"'), false);
+
+      // Fail-closed timing error on custom idea
+      const idea = h.ws.addPlayerWorkbenchIdea({
+        techId: "solar",
+        howText: "Solar PV powers village pump filters.",
+      });
+      assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
+      await new Promise((r) => setTimeout(r, 15));
+      const pwId = Object.keys(h.board.pathways)[0];
+      assert.ok(pwId);
+      assert.ok(h.board.pathways[pwId].ingredients[0].timingError);
+      assert.equal(h.ws.boardHolds(), false);
+      assert.ok(h.root.innerHTML.includes('data-action="retry-timing"'));
+
+      // Retry succeeds with predefined Jev tags and holds without challengers
+      failNext = false;
+      const crisisId = Object.keys(h.board.crises)[0];
+      h.click("retry-timing", { "data-pathway-id": pwId });
+      await new Promise((r) => setTimeout(r, 20));
+      assert.equal(h.board.pathways[pwId].ingredients[0].timingError, null);
+      assert.equal(h.board.pathways[pwId].ingredients[0].timingReason, "Possible in this year");
+
+      await h.ws.plug(pwId, crisisId);
+      assert.equal(h.ws.boardHolds(), true);
+      // Captain's Log records both player actions and settled assessments
+      const actions = listCaptainLog({ filter: "action" });
+      const assessments = listCaptainLog({ filter: "assessment" });
+      assert.ok(actions.length >= 2, `expected >= 2 logged actions, got ${actions.length}`);
+      assert.ok(assessments.length >= 2, `expected >= 2 logged assessments, got ${assessments.length}`);
+      assert.ok(assessments.some((e) => e.detail.includes("Possible in this year")));
+      assert.ok(assessments.some((e) => e.detail.includes("Strong relief")));
+      // Opening Workbench Deliver omits AI chat dock and AI image placeholder boxes
+      h.click("open-pathway-detail", { "data-pathway-id": pwId });
+      assert.equal(h.root.innerHTML.includes("data-workbench-chat"), false);
+      assert.equal(h.root.innerHTML.includes("wb-inv-art-box"), false);
+      assert.equal(h.root.innerHTML.includes("wb-idea-thumb"), false);
+      assert.equal(h.root.innerHTML.includes("ontology-art-strip"), false);
+      // Summon challenger is a no-op under decisionsApiOnly
+      await h.ws.summonNextChallenger();
+      assert.equal(Object.keys(h.board.challengers || {}).length, 0);
+      assert.equal(h.calls.includes("pose-challenge"), false);
+      assert.equal(h.calls.includes("idea-sparks"), false);
+    } finally {
+      GAME.decisionsApiOnly = true;
+    }
+  });
+
+  it("under decisionsApiOnly: roadblock AI does not draft or judge, and a failed convergence check stays visible", async () => {
+    const toasts = [];
+    const h = harness({
+      decisionsApiOnly: true,
+      api: {
+        flashToast: (message) => toasts.push(String(message)),
+        coInvent: async (mode) => {
+          h.calls.push(mode);
+          if (mode === "evaluate-convergence") {
+            return {
+              source: "error",
+              error: "decisions_api_unavailable",
+              message: "Convergence check unavailable — retry",
+            };
+          }
+          if (mode === "assess-feasibility" || mode === "assess-plain") {
+            return {
+              source: "typesafe",
+              timing: { level: "green", reasonCode: "possible_in_year", reason: "Possible in this year" },
+            };
+          }
+          return {
+            source: "error",
+            error: "decisions_api_mode_disabled",
+            message: `Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`,
+          };
+        },
+      },
+    });
+    try {
+      clearCaptainLog();
+      h.ws.seedFromMission({ pressure: { "Clean Water": 3 }, winMax: { "Clean Water": 1 } });
+      const solar = h.ws.addPlayerWorkbenchIdea({
+        techId: "solar",
+        howText: "Solar PV powers the village pump filters.",
+      });
+      const nuclear = h.ws.addPlayerWorkbenchIdea({
+        techId: "nuclear",
+        howText: "A sealed nuclear battery keeps the night pumps running.",
+      });
+      assert.equal(h.ws.startPathwayFromIdea(solar.id), true);
+      assert.equal(h.ws.addIdeaToPathway(nuclear.id), true);
+      await new Promise((r) => setTimeout(r, 30));
+      const pwId = Object.keys(h.board.pathways)[0];
+      assert.ok(h.calls.includes("evaluate-convergence"));
+      assert.match(h.board.pathways[pwId].convergenceError, /Convergence check unavailable/);
+      assert.match(h.root.innerHTML, /data-action="retry-convergence"/);
+      assert.equal(h.calls.includes("chat"), false);
+      assert.equal(h.calls.includes("judge-challenge"), false);
+
+      h.board.challengers = {
+        ch1: {
+          id: "ch1",
+          angle: "stakeholder",
+          pathwayId: pwId,
+          wireId: "wire-1",
+          speech: "Who pays?",
+          question: "Who pays for year one?",
+          lamp: "red",
+        },
+      };
+      h.click("roadblock-draft-ai", { "data-challenger-id": "ch1" });
+      h.click("roadblock-submit", { "data-challenger-id": "ch1" });
+      await new Promise((r) => setTimeout(r, 20));
+      assert.equal(h.calls.includes("chat"), false);
+      assert.equal(h.calls.includes("judge-challenge"), false);
+      assert.equal(h.board.challengers.ch1.answerQuality ?? null, null);
+      assert.equal(h.root.innerHTML.includes("disabled under FF_DECISIONS_API_ONLY"), false);
+      assert.ok(toasts.some((t) => /AI drafts are off/.test(t)));
+      assert.ok(toasts.some((t) => /Challenger judging is off/.test(t)));
+    } finally {
+      GAME.decisionsApiOnly = true;
+    }
   });
 });

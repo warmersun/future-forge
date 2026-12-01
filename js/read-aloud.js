@@ -24,6 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { getClientSessionId } from "./client-session.js";
 import { apiFetch } from "./auth.js";
+import { GAME } from "./data.js";
 
 /** Hide control below this length (after normalize). */
 export const MIN_CHARS = 100;
@@ -688,6 +689,11 @@ async function playCloudOrFallback(text, rec, gen) {
  * @param {AbortSignal} signal
  */
 async function fetchCloudAudioUrl(text, signal) {
+  if (GAME.decisionsApiOnly) {
+    const err = new Error("Cloud TTS disabled under FF_DECISIONS_API_ONLY");
+    err.code = "cloud_unavailable";
+    throw err;
+  }
   const key = cacheKeyFor(text);
   const cached = audioCache.get(key);
   if (cached) return cached;

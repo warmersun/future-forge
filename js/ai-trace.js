@@ -457,6 +457,54 @@ function exchangeHtml(llm, { scope, requestCopy, responseCopy, metaTitle }) {
  */
 export function aiTraceDetailBlocks(entry) {
   const llm = entry?.llm;
+  if (llm && typeof llm === "object" && llm.provider === "typesafe") {
+    const meta = [
+      `provider: typesafe (Jev)`,
+      llm.mode ? `mode: ${llm.mode}` : "",
+      llm.model ? `model: ${llm.model}` : "",
+      llm.ms != null ? `latency: ${llm.ms}ms` : "",
+      llm.usage?.input_tokens != null ? `input_tokens: ${llm.usage.input_tokens}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    return (
+      detailsBlock({
+        className: "ai-trace-sec-meta",
+        open: true,
+        title: "TypeSafe Jev",
+        copy: "returned",
+        body: meta,
+      }) +
+      detailsBlock({
+        className: "ai-trace-sec-response",
+        open: true,
+        title: "Truth-table decision",
+        copy: "returned",
+        body: formatAiTraceJson(llm.decisions ?? entry?.received),
+      }) +
+      detailsBlock({
+        className: "ai-trace-sec-contract",
+        open: true,
+        title: "Jev answers & probabilities",
+        copy: "returned",
+        body: formatAiTraceJson(llm.answers),
+      }) +
+      detailsBlock({
+        className: "ai-trace-sec-instruction",
+        open: false,
+        title: "Questions sent",
+        copy: "sent",
+        body: formatAiTraceJson(llm.questions),
+      }) +
+      detailsBlock({
+        className: "ai-trace-sec-state",
+        open: false,
+        title: "State sent",
+        copy: "sent",
+        body: formatAiTraceJson(llm.state),
+      })
+    );
+  }
   if (!llm || typeof llm !== "object") {
     return `<div class="ai-trace-block">
       <div class="ai-trace-block-head">Sent<button type="button" class="btn btn-ghost btn-sm" data-ai-trace-copy="sent">Copy</button></div>
