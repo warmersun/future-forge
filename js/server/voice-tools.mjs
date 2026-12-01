@@ -117,7 +117,7 @@ export function filterTechIds(ids, allowed) {
 export function handleVoiceTool(name, args, context = {}) {
   const tool = String(name || "").trim();
   const a = parseToolArguments(args);
-  const hex = Boolean(context.hexInvent);
+  const pathwaySurface = Boolean(context.pathwayInvent);
   const tutor = Boolean(context.tutorMode);
 
   if (tool === "get_invent_state") {
@@ -182,7 +182,7 @@ export function handleVoiceTool(name, args, context = {}) {
     }
     const asked = String(a.target || "").trim().toLowerCase();
     const howTarget =
-      hex && (asked === "mint" || asked === "pathway") ? asked : null;
+      pathwaySurface && (asked === "mint" || asked === "pathway") ? asked : null;
     return {
       output: { ok: true, applied: false, howTarget },
       proposals: { ...emptyProposals(), inventionHow: text, howTarget },
@@ -192,7 +192,7 @@ export function handleVoiceTool(name, args, context = {}) {
   }
 
   if (tool === "draft_life") {
-    if (hex) {
+    if (pathwaySurface) {
       return {
         output: {
           ok: false,

@@ -196,8 +196,8 @@ describe("room-bridge", () => {
     assert.equal(state.stagedDropRemaining, 2);
   });
 
-  it("keeps a richer leftover local hex board unless forceHexBoard", () => {
-    // Solo abandon left inventions + a challenge tile in state.hexBoard.
+  it("keeps a richer leftover local pathway board unless forcePathwayBoard", () => {
+    // Solo abandon left inventions + a challenge tile in state.pathwayBoard.
     // New room invent is crisis-only with overlapping crisis ids — default
     // preferIncoming keeps the richer local board; enter-play must force.
     const incoming = {
@@ -221,23 +221,23 @@ describe("room-bridge", () => {
     b.attach(
       mockClient({
         invents: {
-          "seat-0": baseInvent({ hexBoard: incoming }),
+          "seat-0": baseInvent({ pathwayBoard: incoming }),
         },
       })
     );
     const state = {
       global: { id: "climate" },
       selectedTechIds: [],
-      hexBoard: leftover,
+      pathwayBoard: leftover,
     };
     b.setViewSeat("seat-0");
     b.hydrateSoloState(state, { global: state.global });
-    assert.ok(state.hexBoard.tiles.inv, "in-session prefer keeps leftover mint");
-    assert.ok(state.hexBoard.tiles["concern-moloch"]);
+    assert.ok(state.pathwayBoard.tiles.inv, "in-session prefer keeps leftover mint");
+    assert.ok(state.pathwayBoard.tiles["concern-moloch"]);
 
-    b.hydrateSoloState(state, { global: state.global, forceHexBoard: true });
-    assert.equal(state.hexBoard.tiles.inv, undefined);
-    assert.equal(state.hexBoard.tiles["concern-moloch"], undefined);
-    assert.ok(state.hexBoard.tiles["crisis-local"]);
+    b.hydrateSoloState(state, { global: state.global, forcePathwayBoard: true });
+    assert.equal(state.pathwayBoard.tiles.inv, undefined);
+    assert.equal(state.pathwayBoard.tiles["concern-moloch"], undefined);
+    assert.ok(state.pathwayBoard.tiles["crisis-local"]);
   });
 });

@@ -61,7 +61,7 @@ import {
   pairConverges,
 } from "./pathway-model.js";
 
-import { boardForWire } from "../hex/board-state.js";
+import { boardForWire } from "../board/board-state.js";
 
 const milestone = {
   id: "ms-drones-2026",
@@ -241,7 +241,7 @@ describe("pathway board", () => {
     assert.equal(boardHolds(lateWire.board, 2026), false);
   });
 
-  it("migrates a placed hex island into a pathway and a crisis wire", () => {
+  it("migrates adjacent inventions from an older save into a pathway and a crisis wire", () => {
     const legacy = {
       tiles: {
         "crisis-local": {
@@ -275,7 +275,8 @@ describe("pathway board", () => {
     const projected = projectToTiles(board);
     assert.equal(projected.tiles.inv.kind, "invention");
     assert.equal(projected.tiles.inv.techId, "drones");
-    assert.ok(projected.tiles.inv.q != null);
+    assert.equal(projected.tiles.inv.onBoard, true);
+    assert.equal("q" in projected.tiles.inv, false);
   });
 
   it("checks real TECHS.pairs convergence and multiplies effectiveTiming with R&D", () => {

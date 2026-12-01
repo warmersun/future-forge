@@ -26,7 +26,7 @@ import { VisionRenderer } from "../vision.js?v=calm-stage-1";
 import { bindVisionSplit } from "../side-split.js";
 import { CoInventor } from "../coinventor.js?v=hud-voice-1";
 import { visionStageIdForDeployStage } from "../sim/deploy.js";
-import { visionPathwaysFromBoard, visionGivensFromBoard, visionPeopleMood } from "../hex/evaluate.js?v=calm-stage-1";
+import { visionPathwaysFromBoard, visionGivensFromBoard, visionPeopleMood } from "../board/evaluate.js?v=calm-stage-1";
 import { briefingOwnsRoot } from "../briefing-ui.js?v=calm-stage-2";
 import { spotlightAdvanceForAi } from "../tech-why.js";
 
@@ -214,8 +214,8 @@ export class MpSidePanel {
     if (!this.vision) return;
     this.vision.attach(this.visionRoot);
 
-    const pathways = invent?.hexBoard
-      ? visionPathwaysFromBoard(invent.hexBoard, techById)
+    const pathways = invent?.pathwayBoard
+      ? visionPathwaysFromBoard(invent.pathwayBoard, techById)
       : [];
     const techsFromPathways = [];
     const seenTech = new Set();
@@ -232,7 +232,7 @@ export class MpSidePanel {
     const techs = techsFromPathways.length
       ? techsFromPathways
       : (invent?.stack || []).map((x) => techById(x.techId)).filter(Boolean);
-    if (!invent?.hexBoard && !pathways.length && (invent?.inventionHow || techs.length)) {
+    if (!invent?.pathwayBoard && !pathways.length && (invent?.inventionHow || techs.length)) {
       pathways.push({
         howText: String(invent?.inventionHow || ""),
         techs: techs.map((t) => ({
@@ -259,8 +259,8 @@ export class MpSidePanel {
     }
 
     // Content gate — skip Imagine if nothing invent-related changed
-    const givens = invent?.hexBoard
-      ? visionGivensFromBoard(invent.hexBoard, pathways)
+    const givens = invent?.pathwayBoard
+      ? visionGivensFromBoard(invent.pathwayBoard, pathways)
       : [];
     const pathBit = pathways
       .map((p) => {
@@ -276,7 +276,7 @@ export class MpSidePanel {
       stageId,
       techs.map((t) => t.id).sort().join(","),
       pathBit,
-      invent?.hexBoard ? visionPeopleMood(invent.hexBoard) : "neutral",
+      invent?.pathwayBoard ? visionPeopleMood(invent.pathwayBoard) : "neutral",
     ].join("¦");
     if (!opts.force && contentKey === this._lastVisionKey && this.vision.currentUrl) {
       return;
@@ -306,7 +306,7 @@ export class MpSidePanel {
       techs,
       pathways,
       givens,
-      peopleMood: invent?.hexBoard ? visionPeopleMood(invent.hexBoard) : "neutral",
+      peopleMood: invent?.pathwayBoard ? visionPeopleMood(invent.pathwayBoard) : "neutral",
       year: inventYear,
       place: mission.place || "",
       pressure: place.pressure || {},

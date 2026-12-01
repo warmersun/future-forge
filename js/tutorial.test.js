@@ -26,7 +26,6 @@ import {
   typedMatches,
   typeHint,
   normalizeTyped,
-  tutorialOccupyDecision,
   tutorialCoInventResult,
   tutorialCardSpeakText,
   readTutorialDone,
@@ -196,19 +195,6 @@ describe("resolveTutorialStep", () => {
 });
 
 describe("tutorial gates", () => {
-  it("refuses a drop that is not the glowing hex", () => {
-    const step = {
-      place: { techId: "iot", q: 2, r: 2 },
-      wrongPlaceHint: "Drop it on the glowing hex.",
-    };
-    assert.equal(tutorialOccupyDecision(step, { techId: "iot" }, 2, 2), true);
-    assert.equal(
-      tutorialOccupyDecision(step, { techId: "iot" }, 4, 4),
-      "Drop it on the glowing hex."
-    );
-    assert.match(String(tutorialOccupyDecision(step, { techId: "drones" }, 2, 2)), /named/);
-    assert.match(String(tutorialOccupyDecision({ id: "mint-iot" }, { techId: "iot" }, 2, 2)), /Not yet/);
-  });
 
   it("pins AI modes to local results", () => {
     assert.deepEqual(tutorialCoInventResult("score-pathway"), {});

@@ -19,6 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { createPathway, projectToTiles } from "../board/pathway-model.js";
 import {
   createMpLobby,
   setMpQuest,
@@ -81,9 +82,9 @@ describe("mp-session lobby & start", () => {
     const lobby = setMpQuest(createMpLobby(["Alex", "Bea"]), bound, "climate");
     const result = startMpQuest(lobby);
     assert.equal(result.ok, true);
-    for (const { hexBoard } of Object.values(result.session.invents)) {
-      assert.deepEqual(hexBoard.techTracks.robots.activeMilestoneIds, ["ms-robots-trend-packing-cartons"]);
-      assert.equal(Object.values(hexBoard.useCases)[0].title, "Parcel sorting");
+    for (const { pathwayBoard } of Object.values(result.session.invents)) {
+      assert.deepEqual(pathwayBoard.techTracks.robots.activeMilestoneIds, ["ms-robots-trend-packing-cartons"]);
+      assert.equal(Object.values(pathwayBoard.useCases)[0].title, "Parcel sorting");
     }
   });
 
@@ -116,13 +117,13 @@ describe("mp-session lobby & start", () => {
     assert.equal(activeSeatId(s), "seat-0");
   });
 
-  it("seeds crisis tiles on each personal hex board", () => {
+  it("seeds crisis tiles on each personal pathway board", () => {
     const s = started();
     for (const id of ["seat-0", "seat-1"]) {
-      const tiles = Object.values(s.invents[id].hexBoard.tiles || {});
+      const tiles = Object.values(s.invents[id].pathwayBoard.tiles || {});
       const crises = tiles.filter((t) => t.kind === "crisis");
       assert.equal(crises.length, 3, id);
-      assert.ok(s.invents[id].hexBoard.tiles["crisis-local"]);
+      assert.ok(s.invents[id].pathwayBoard.tiles["crisis-local"]);
     }
   });
 
@@ -430,7 +431,7 @@ describe("mp-session turns", () => {
   });
 });
 
-describe("mp-session hex board help", () => {
+describe("mp-session pathway board help", () => {
   function withIdeaTile(board, id = "inv-help") {
     const next = JSON.parse(JSON.stringify(board));
     next.tiles[id] = {
@@ -455,14 +456,14 @@ describe("mp-session hex board help", () => {
     const r = applyMpAction(s, {
       type: "board_commit",
       payload: {
-        hexBoard: withIdeaTile(s.invents["seat-0"].hexBoard),
+        pathwayBoard: withIdeaTile(s.invents["seat-0"].pathwayBoard),
         targetSeatId: "seat-0",
       },
     });
     assert.equal(r.ok, true, r.error);
-    assert.ok(r.session.invents["seat-0"].hexBoard.tiles["inv-help"]);
+    assert.ok(r.session.invents["seat-0"].pathwayBoard.tiles["inv-help"]);
     assert.equal(
-      r.session.invents["seat-0"].hexBoard.tiles["inv-help"].name,
+      r.session.invents["seat-0"].pathwayBoard.tiles["inv-help"].name,
       "Local tutor"
     );
   });
@@ -472,7 +473,7 @@ describe("mp-session hex board help", () => {
     assert.equal(s.invents["seat-0"].apSpentThisTurn, 0);
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: withIdeaTile(s.invents["seat-0"].hexBoard) },
+      payload: { pathwayBoard: withIdeaTile(s.invents["seat-0"].pathwayBoard) },
     });
     assert.equal(r.ok, true, r.error);
     assert.ok((r.session.invents["seat-0"].apSpentThisTurn || 0) >= 1);
@@ -500,7 +501,7 @@ describe("mp-session hex board help", () => {
     const budget0 = s.invents["seat-0"].budget;
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: withPlacedIdeaTile(s.invents["seat-0"].hexBoard) },
+      payload: { pathwayBoard: withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard) },
     });
     assert.equal(r.ok, true, r.error);
     const f = r.session.invents["seat-0"];
@@ -518,13 +519,13 @@ describe("mp-session hex board help", () => {
       payload: { techId: "solar" },
     }).session;
     const budgetAfterSelect = s.invents["seat-0"].budget;
-    const board = withPlacedIdeaTile(s.invents["seat-0"].hexBoard);
+    const board = withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard);
     board.pathwayImpacts = {
       fp1: { pending: false, crisisDelta: { local: -1, global: 0, support: 0 } },
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(r.ok, true, r.error);
     assert.equal(r.session.invents["seat-0"].budget, budgetAfterSelect + 1);
@@ -532,7 +533,7 @@ describe("mp-session hex board help", () => {
     assert.ok(r.events.some((e) => e.type === "pathway_income" && e.amount === 1));
     const again = applyMpAction(r.session, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(again.session.invents["seat-0"].budget, budgetAfterSelect + 1);
   });
@@ -544,13 +545,13 @@ describe("mp-session hex board help", () => {
       payload: { techId: "solar" },
     }).session;
     const budgetAfterSelect = s.invents["seat-0"].budget;
-    const board = withPlacedIdeaTile(s.invents["seat-0"].hexBoard);
+    const board = withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard);
     board.pathwayImpacts = {
       fp1: { pending: true, crisisDelta: { local: -1 } },
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(r.ok, true, r.error);
     assert.equal(r.session.invents["seat-0"].budget, budgetAfterSelect);
@@ -567,7 +568,7 @@ describe("mp-session hex board help", () => {
     const budgetAfterSelect = s.invents["seat-0"].budget;
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: withPlacedIdeaTile(s.invents["seat-0"].hexBoard) },
+      payload: { pathwayBoard: withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard) },
     });
     assert.equal(r.ok, true, r.error);
     assert.equal(r.session.invents["seat-0"].ap, apAfterSelect);
@@ -579,7 +580,7 @@ describe("mp-session hex board help", () => {
     s.invents["seat-0"].ap = 0;
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: withPlacedIdeaTile(s.invents["seat-0"].hexBoard) },
+      payload: { pathwayBoard: withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard) },
     });
     assert.equal(r.ok, false);
     assert.equal(r.error, "no_ap");
@@ -591,7 +592,7 @@ describe("mp-session hex board help", () => {
     const ap0 = s.invents["seat-0"].ap;
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: withIdeaTile(s.invents["seat-0"].hexBoard) },
+      payload: { pathwayBoard: withIdeaTile(s.invents["seat-0"].pathwayBoard) },
     });
     assert.equal(r.ok, true, r.error);
     assert.equal(r.session.invents["seat-0"].ap, ap0);
@@ -604,16 +605,16 @@ describe("mp-session hex board help", () => {
     const will0 = s.invents["seat-0"].will;
     const placed = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: withPlacedIdeaTile(s.invents["seat-0"].hexBoard) },
+      payload: { pathwayBoard: withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard) },
     });
     assert.equal(placed.ok, true, placed.error);
     const afterPlace = placed.session.invents["seat-0"];
     const apAfter = afterPlace.ap;
-    const lifted = JSON.parse(JSON.stringify(afterPlace.hexBoard));
+    const lifted = JSON.parse(JSON.stringify(afterPlace.pathwayBoard));
     delete lifted.tiles["inv-placed"];
     const r = applyMpAction(placed.session, {
       type: "board_commit",
-      payload: { hexBoard: lifted },
+      payload: { pathwayBoard: lifted },
     });
     assert.equal(r.ok, true, r.error);
     const f = r.session.invents["seat-0"];
@@ -635,7 +636,7 @@ describe("mp-session hex board help", () => {
     const r = applyMpAction(s, {
       type: "board_commit",
       payload: {
-        hexBoard: withPlacedIdeaTile(s.invents["seat-0"].hexBoard),
+        pathwayBoard: withPlacedIdeaTile(s.invents["seat-0"].pathwayBoard),
         targetSeatId: "seat-0",
       },
     });
@@ -651,8 +652,8 @@ describe("mp-session hex board help", () => {
     s = applyMpAction(s, {
       type: "board_commit",
       payload: {
-        hexBoard: withPlacedIdeaTile(
-          s.invents["seat-0"].hexBoard,
+        pathwayBoard: withPlacedIdeaTile(
+          s.invents["seat-0"].pathwayBoard,
           "inv-owner",
           "solar"
         ),
@@ -660,7 +661,7 @@ describe("mp-session hex board help", () => {
     }).session;
     s = applyMpAction(s, { type: "end_turn" }).session;
     const helperAp = s.invents["seat-1"].ap;
-    const helperBoard = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const helperBoard = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     delete helperBoard.tiles["inv-owner"];
     helperBoard.tiles["inv-help"] = {
       id: "inv-help",
@@ -673,42 +674,67 @@ describe("mp-session hex board help", () => {
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: helperBoard, targetSeatId: "seat-0" },
+      payload: { pathwayBoard: helperBoard, targetSeatId: "seat-0" },
     });
     assert.equal(r.ok, true, r.error);
     const ids = r.session.invents["seat-0"].stack.map((x) => x.techId).sort();
     assert.deepEqual(ids, ["iot", "solar"]);
-    assert.ok(r.session.invents["seat-0"].hexBoard.tiles["inv-owner"]);
+    assert.ok(r.session.invents["seat-0"].pathwayBoard.tiles["inv-owner"]);
     assert.equal(r.session.invents["seat-1"].ap, helperAp - 1);
   });
 
-  it("helper cannot occupy the hex of an owner tile they omitted", () => {
+  it("restores an omitted owner pathway to a four-lane board commit", () => {
+    let s = started();
+    const owner = createPathway(s.invents["seat-0"].pathwayBoard, {
+      id: "owner-pathway", techId: "solar", howText: "Run the pump from rooftop power.",
+    });
+    s = applyMpAction(s, {
+      type: "board_commit", payload: { pathwayBoard: projectToTiles(owner.board) },
+    }).session;
+    s = applyMpAction(s, { type: "end_turn" }).session;
+    const stale = structuredClone(s.invents["seat-0"].pathwayBoard);
+    delete stale.pathways[owner.pathwayId];
+    const helper = createPathway(stale, {
+      id: "helper-pathway", techId: "iot", howText: "Alert operators when the pump stops.",
+    });
+    const result = applyMpAction(s, {
+      type: "board_commit",
+      payload: { pathwayBoard: projectToTiles(helper.board), targetSeatId: "seat-0" },
+    });
+    assert.equal(result.ok, true, result.error);
+    const board = result.session.invents["seat-0"].pathwayBoard;
+    assert.equal(board.pathways[owner.pathwayId].ingredients[0].techId, "solar");
+    assert.equal(board.pathways[helper.pathwayId].ingredients[0].techId, "iot");
+    assert.equal(board.tiles[owner.ingredientId].onBoard, true);
+  });
+
+  it("helper cannot reuse the ID of an owner ingredient", () => {
     let s = started();
     s = applyMpAction(s, {
       type: "board_commit",
       payload: {
-        hexBoard: withPlacedIdeaTile(
-          s.invents["seat-0"].hexBoard,
+        pathwayBoard: withPlacedIdeaTile(
+          s.invents["seat-0"].pathwayBoard,
           "inv-owner",
           "solar"
         ),
       },
     }).session;
     s = applyMpAction(s, { type: "end_turn" }).session;
-    const helperBoard = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const helperBoard = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     delete helperBoard.tiles["inv-owner"];
-    helperBoard.tiles["inv-help"] = {
-      id: "inv-help",
+    helperBoard.tiles["inv-owner"] = {
+      id: "inv-owner",
       kind: "invention",
       techId: "iot",
       name: "Overwrite",
-      howText: "Same cell",
+      howText: "Reused ID",
       q: 2,
       r: 1,
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: helperBoard, targetSeatId: "seat-0" },
+      payload: { pathwayBoard: helperBoard, targetSeatId: "seat-0" },
     });
     assert.equal(r.ok, false);
     assert.equal(r.error, "not_your_layer");
@@ -719,8 +745,8 @@ describe("mp-session hex board help", () => {
     const r = applyMpAction(s, {
       type: "board_commit",
       payload: {
-        hexBoard: withPlacedIdeaTile(
-          s.invents["seat-0"].hexBoard,
+        pathwayBoard: withPlacedIdeaTile(
+          s.invents["seat-0"].pathwayBoard,
           "inv-x",
           "not-a-real-tech"
         ),
@@ -732,7 +758,7 @@ describe("mp-session hex board help", () => {
 
   it("board_commit rejects more than six placed emTechs", () => {
     let s = started();
-    const board = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const board = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     const ids = TECHS.slice(0, 7).map((t) => t.id);
     ids.forEach((techId, i) => {
       board.tiles[`inv-${techId}`] = {
@@ -747,7 +773,7 @@ describe("mp-session hex board help", () => {
     });
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(r.ok, false);
     assert.equal(r.error, "stack_full");
@@ -761,7 +787,7 @@ describe("mp-session hex board help", () => {
     seat.budgetCap = 0;
     seat.will = 0;
     seat.willCap = 0;
-    const board = JSON.parse(JSON.stringify(seat.hexBoard));
+    const board = JSON.parse(JSON.stringify(seat.pathwayBoard));
     board.tiles["inv-col"] = {
       id: "inv-col",
       kind: "invention",
@@ -775,7 +801,7 @@ describe("mp-session hex board help", () => {
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(r.ok, true, r.error);
     const f = r.session.invents["seat-0"];
@@ -790,7 +816,7 @@ describe("mp-session hex board help", () => {
     const seat0 = s.invents["seat-0"];
     const ap0 = seat0.ap;
     const budget0 = seat0.budget;
-    const board = JSON.parse(JSON.stringify(seat0.hexBoard));
+    const board = JSON.parse(JSON.stringify(seat0.pathwayBoard));
     board.tiles["inv-col"] = {
       id: "inv-col",
       kind: "invention",
@@ -804,12 +830,12 @@ describe("mp-session hex board help", () => {
     };
     const placed = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(placed.ok, true, placed.error);
     assert.equal(placed.session.invents["seat-0"].ap, ap0);
     assert.equal(placed.session.invents["seat-0"].budget, budget0);
-    const both = JSON.parse(JSON.stringify(placed.session.invents["seat-0"].hexBoard));
+    const both = JSON.parse(JSON.stringify(placed.session.invents["seat-0"].pathwayBoard));
     both.tiles["inv-paid"] = {
       id: "inv-paid",
       kind: "invention",
@@ -822,7 +848,7 @@ describe("mp-session hex board help", () => {
     };
     const billed = applyMpAction(placed.session, {
       type: "board_commit",
-      payload: { hexBoard: both },
+      payload: { pathwayBoard: both },
     });
     assert.equal(billed.ok, true, billed.error);
     const f = billed.session.invents["seat-0"];
@@ -834,7 +860,7 @@ describe("mp-session hex board help", () => {
   it("collector cards still count toward the stack cap", () => {
     let s = started();
     s.invents["seat-0"].ap = 0;
-    const board = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const board = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     const ids = ["computing", "energy", "ai", "drones", "solar", "wind", "battery"];
     ids.forEach((techId, i) => {
       board.tiles[`inv-${techId}`] = {
@@ -851,7 +877,7 @@ describe("mp-session hex board help", () => {
     });
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(r.ok, false);
     assert.equal(r.error, "stack_full");
@@ -864,7 +890,7 @@ describe("mp-session hex board help", () => {
       payload: { field: "inventionName", value: "A" },
     }).session;
     s = applyMpAction(s, { type: "end_turn" }).session;
-    const board = withIdeaTile(s.invents["seat-0"].hexBoard);
+    const board = withIdeaTile(s.invents["seat-0"].pathwayBoard);
     board.concernsSummoned = true;
     board.tiles["concern-moloch"] = {
       id: "concern-moloch",
@@ -875,7 +901,7 @@ describe("mp-session hex board help", () => {
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board, targetSeatId: "seat-0" },
+      payload: { pathwayBoard: board, targetSeatId: "seat-0" },
     });
     assert.equal(r.ok, false);
     assert.equal(r.error, "owner_only_challenge");
@@ -883,7 +909,7 @@ describe("mp-session hex board help", () => {
 
   it("owner can summon challenger tiles on own invent", () => {
     let s = started();
-    const board = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const board = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     board.tiles["concern-moloch"] = {
       id: "concern-moloch",
       kind: "concern",
@@ -893,15 +919,15 @@ describe("mp-session hex board help", () => {
     };
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: board },
+      payload: { pathwayBoard: board },
     });
     assert.equal(r.ok, true, r.error);
-    assert.ok(r.session.invents["seat-0"].hexBoard.tiles["concern-moloch"]);
+    assert.ok(r.session.invents["seat-0"].pathwayBoard.tiles["concern-moloch"]);
   });
 
   it("helper cannot answer a challenger on another invent", () => {
     let s = started();
-    const ownerBoard = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const ownerBoard = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     ownerBoard.concernsSummoned = true;
     ownerBoard.tiles["concern-moloch"] = {
       id: "concern-moloch",
@@ -912,18 +938,18 @@ describe("mp-session hex board help", () => {
     };
     s = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: ownerBoard },
+      payload: { pathwayBoard: ownerBoard },
     }).session;
     s = applyMpAction(s, {
       type: "buffer_write",
       payload: { field: "inventionName", value: "A" },
     }).session;
     s = applyMpAction(s, { type: "end_turn" }).session;
-    const helped = JSON.parse(JSON.stringify(s.invents["seat-0"].hexBoard));
+    const helped = JSON.parse(JSON.stringify(s.invents["seat-0"].pathwayBoard));
     helped.tiles["concern-moloch"].playerAnswer = "A bonded escrow after proof.";
     const r = applyMpAction(s, {
       type: "board_commit",
-      payload: { hexBoard: helped, targetSeatId: "seat-0" },
+      payload: { pathwayBoard: helped, targetSeatId: "seat-0" },
     });
     assert.equal(r.ok, false);
     assert.equal(r.error, "owner_only_challenge");
@@ -1662,7 +1688,7 @@ describe("mp-session pay_ap", () => {
   });
 });
 
-describe("mp-session wrap hex pressureBase", () => {
+describe("mp-session wrap pathway pressure", () => {
   it("uses both types of content from the room's run bank for the shared bulletin", () => {
     let session = started();
     session.questMeta.mission.runWorld = { bank: {
@@ -1679,10 +1705,10 @@ describe("mp-session wrap hex pressureBase", () => {
     assert.ok(rows.some((row) => row.kind === "prediction" && row.id === "dispatch"));
   });
 
-  it("table wrap rises each seat hex pressureBase with shared meters", () => {
+  it("table wrap rises each seat’s pressure baseline with shared meters", () => {
     let s = started();
-    const floods0 = s.invents["seat-0"].hexBoard.pressureBase.Floods;
-    const floods1 = s.invents["seat-1"].hexBoard.pressureBase.Floods;
+    const floods0 = s.invents["seat-0"].pathwayBoard.pressureBase.Floods;
+    const floods1 = s.invents["seat-1"].pathwayBoard.pressureBase.Floods;
     assert.equal(floods0, 2);
     assert.equal(floods1, 2);
     s = applyMpAction(s, {
@@ -1699,8 +1725,8 @@ describe("mp-session wrap hex pressureBase", () => {
     s = r.session;
     assert.ok(r.events.some((e) => e.type === "year_tick"));
     assert.equal(s.place.pressure.Floods, 3);
-    assert.equal(s.invents["seat-0"].hexBoard.pressureBase.Floods, 3);
-    assert.equal(s.invents["seat-1"].hexBoard.pressureBase.Floods, 3);
+    assert.equal(s.invents["seat-0"].pathwayBoard.pressureBase.Floods, 3);
+    assert.equal(s.invents["seat-1"].pathwayBoard.pressureBase.Floods, 3);
   });
 });
 

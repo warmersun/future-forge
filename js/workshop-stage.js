@@ -18,12 +18,13 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Pure post-briefing workshop disclosure state ("crises" -> "invent" -> "active").
+ * Pure post-briefing workshop disclosure state ("invent" -> "active").
  * No DOM access; safe for Node tests and the browser.
  */
 
+import { isBoardEntryPlaced } from "./board/board-state.js";
+
 export const WORKSHOP_STAGES = Object.freeze({
-  crises: "crises",
   invent: "invent",
   active: "active",
 });
@@ -31,7 +32,7 @@ export const WORKSHOP_STAGES = Object.freeze({
 const PLAYER_TILE_KINDS = new Set(["invention", "rd", "argument"]);
 
 /**
- * Count player-created activity on a hex board.
+ * Count player-created activity on the pathway board.
  * Unplaced AI spark cards do not count as a committed invention yet.
  *
  * @param {object|null|undefined} board
@@ -45,7 +46,7 @@ export function boardPlayerActivity(board) {
   for (const t of tiles) {
     if (!t || !PLAYER_TILE_KINDS.has(t.kind)) continue;
     total += 1;
-    const placed = t.q != null && t.r != null;
+    const placed = isBoardEntryPlaced(t);
     if (placed) onBoard += 1;
     const isUnplacedSpark = t.kind === "invention" && t.origin === "sparks" && !placed;
     if (!isUnplacedSpark) committed += 1;
@@ -57,25 +58,21 @@ export function boardPlayerActivity(board) {
  * Resolve which progressive-disclosure stage the workshop should display.
  *
  * - Tutorial runs bypass staging ("active") so scripted targets stay visible.
- * - Pending crisis-introduction cards always own Stage 0 ("crises").
  * - Restored Continue runs with saved progress or any committed/placed tile
  *   enter Stage 2 ("active").
  * - Fresh post-crisis runs with zero committed tiles stay in Stage 1 ("invent").
  *
  * @param {{
- *   crisisPending?: number,
  *   board?: object|null,
  *   inventionCount?: number,
  *   tutorialOpen?: boolean,
  *   restored?: boolean,
  *   concernsSummoned?: boolean,
  * }} [input]
- * @returns {"crises" | "invent" | "active"}
+ * @returns {"invent" | "active"}
  */
 export function resolveWorkshopStage(input = {}) {
   if (input.tutorialOpen) return WORKSHOP_STAGES.active;
-  const pending = Math.max(0, Number(input.crisisPending) || 0);
-  if (pending > 0) return WORKSHOP_STAGES.crises;
   if (input.concernsSummoned || input.board?.concernsSummoned) {
     return WORKSHOP_STAGES.active;
   }

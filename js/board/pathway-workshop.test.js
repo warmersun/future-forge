@@ -81,6 +81,68 @@ function harness(opts = {}) {
 }
 
 describe("pathway workshop", () => {
+  it("applies a co-inventor explanation at pathway level and scores it alongside the original ingredient", async () => {
+    const scores = [];
+    const h = harness({
+      api: {
+        coInvent: async (mode, _message, context) => {
+          if (mode === "score-pathway") scores.push(context.pathway);
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const original = "Drones map the sluice after heavy rain.";
+    const idea = h.ws.addPlayerWorkbenchIdea({ techId: "drones", howText: original });
+    assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
+    const [pathwayId] = Object.keys(h.board.pathways);
+    await h.ws.plug(pathwayId, "crisis-local");
+    const draft = "A co-op reviews each map and dispatches workers to repair leaking gates.";
+    assert.equal(h.ws.applyPathwayHow(pathwayId, draft), true);
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const pathway = h.board.pathways[pathwayId];
+    assert.equal(pathway.customHow, draft);
+    assert.equal(pathway.ingredients[0].howText, original);
+    assert.equal(scores.at(-1).howText, draft);
+    assert.equal(scores.at(-1).inventions[0].howText, original);
+  });
+
+  it("saves a Workbench draft with its proposed technology despite a conflicting use case", () => {
+    const h = harness();
+    h.ws.seedFromMission({
+      spotlight: { techId: "drones" }, pressure: { "Clean Water": 3 },
+    });
+    const reached = resolveTechTrack("drones").milestones.find((m) => m.year <= 2026 && m.useCases.length);
+    h.ws.dealMilestone("drones", reached.id);
+    const [useCaseId] = Object.keys(h.board.useCases);
+    assert.ok(useCaseId);
+    h.click("toggle-use", { "data-id": useCaseId });
+    h.ws.focusTech("battery");
+    assert.equal(h.ws.openWorkbenchDraft("A battery runs the pump through evening outages.", "battery"), true);
+    const idea = h.ws.addPlayerWorkbenchIdea();
+    assert.equal(idea.techId, "battery");
+    assert.deepEqual(idea.useCaseIds, []);
+
+    const next = h.ws.addPlayerWorkbenchIdea({ howText: "A drone surveys the canal gates after each storm." });
+    assert.equal(next.techId, "drones");
+    assert.deepEqual(next.useCaseIds, [useCaseId]);
+  });
+
+  it("restores a saved uncommitted idea into the Innovation Workbench", () => {
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    h.ws.restoreFromBoard(h.board, {
+      savedIdeas: [{
+        id: "old-spark", kind: "invention", origin: "sparks", techId: "drones",
+        name: "Canal mapper", howText: "Photograph the sluice after the rain.", artId: "old-art",
+      }],
+    });
+    h.ws.openWorkbench({ step: "ideate", flow: "quick" });
+    assert.match(h.root.innerHTML, /Canal mapper/);
+    assert.equal(Object.keys(h.board.pathways).length, 0);
+  });
+
   it("writes an unbound board idea, assesses it locally, and awards relief only after commitment", async () => {
     const bills = [];
     const awards = [];
@@ -96,7 +158,7 @@ describe("pathway workshop", () => {
     });
     h.ws.seedFromMission({ place: "Paddy Step Wells", pressure: { "Clean Water": 3 }, spotlight: { techId: "battery" } });
     h.ws.setBoardFlow("problem-first");
-    h.ws.fillMintHow("Drones fly a supervised aerial mapping route to identify irrigation leaks and mark repairs for the well crew.");
+    h.ws.setPathwayIdeaDraft("Drones fly a supervised aerial mapping route to identify irrigation leaks and mark repairs for the well crew.");
     h.click("write-pathway");
 
     const [pathwayId] = Object.keys(h.board.pathways);
@@ -145,7 +207,7 @@ describe("pathway workshop", () => {
     });
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
     h.ws.setBoardFlow("problem-first");
-    h.ws.fillMintHow("Drones lift full water tanks to cut deliveries off the flooded roads.");
+    h.ws.setPathwayIdeaDraft("Drones lift full water tanks to cut deliveries off the flooded roads.");
     h.click("write-pathway");
     const [pathwayId] = Object.keys(h.board.pathways);
     const ingredient = () => h.board.pathways[pathwayId].ingredients[0];
@@ -182,7 +244,7 @@ describe("pathway workshop", () => {
     });
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
     h.ws.setBoardFlow("problem-first");
-    h.ws.fillMintHow("Drones lift full water tanks to cut deliveries off the flooded roads.");
+    h.ws.setPathwayIdeaDraft("Drones lift full water tanks to cut deliveries off the flooded roads.");
     h.click("write-pathway");
     const [pathwayId] = Object.keys(h.board.pathways);
     const ingredient = () => h.board.pathways[pathwayId].ingredients[0];
@@ -310,7 +372,7 @@ describe("pathway workshop", () => {
         : [];
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 }, spotlight: { techId: "battery" } });
     h.ws.setBoardFlow("problem-first");
-    h.ws.fillMintHow("Drones provide pallet airlift to carry sealed water tanks across the ravine.");
+    h.ws.setPathwayIdeaDraft("Drones provide pallet airlift to carry sealed water tanks across the ravine.");
     h.click("write-pathway");
     await Promise.resolve();
     const [pathway] = Object.values(h.board.pathways);

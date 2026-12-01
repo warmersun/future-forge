@@ -97,7 +97,7 @@ export function buildWorldCard(body) {
 }
 
 /**
- * Connected invent islands for Imagine. `null` if the body still uses the
+ * Committed pathways for Imagine. `null` if the body still uses the
  * legacy single inventionHow (old clients / fixtures). Empty array = no pathways.
  * @param {object} body
  * @returns {{ howText: string, techs: {id: string, name: string, summary: string, narrative: string}[] }[] | null}
@@ -265,13 +265,13 @@ export function visionGeometryHappening(body, place) {
   return clipText(parts.join(" Meanwhile "), 900);
 }
 
-/** Everyday-life face only for legacy single-essay clients. Hex pathways skip it. */
+/** Everyday-life face only for legacy single-essay clients. Pathways skip it. */
 export function visionLifeNarrative(body, max = 700) {
   if (Array.isArray(body?.pathways)) return "";
   return clipText(body?.inventionImpact, max);
 }
 
-/** Cache key: per-island membership + inventHow. Never includes an invention name. */
+/** Cache key: pathway ingredients + inventHow. Never includes an invention name. */
 export function visionPathwaysKey(body) {
   const paths = visionPathwaysOf(body);
   if (paths) {
@@ -638,7 +638,7 @@ export async function directShot(body, prev, worldCard, client, opts = {}) {
         `Write what is VISIBLY happening in the frame, grounded in that setting.\n` +
         `If the invention involves rockets, networks, clinics, etc., describe them as they would appear ` +
         `in THIS setting's terrain and climate (use words from the setting).\n` +
-        `Each pathways[] entry is one local invent (connected island) with its inventHow — there is no invention name.\n` +
+        `Each pathways[] entry is one local pathway with its inventHow — there is no invention name.\n` +
         `status "idea" means it is not touching a crisis or concern: show a person who lives this situation considering the idea (thinking, sketching) — not installed in the streets.\n` +
         `status "applied" means it edge-touches those crises/concerns: show the invent in use addressing them.\n` +
         `givens with applied false are still visible as the unsolved local situation.\n` +

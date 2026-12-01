@@ -1196,7 +1196,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
         <div class="tech-drawer-backdrop" data-tech-drawer-backdrop hidden aria-hidden="true"></div>
 
         <main class="invent-center">
-          <div class="hex-emtech-bar">
+          <div class="workshop-tech-bar">
             <button
               type="button"
               class="btn btn-secondary btn-sm tech-drawer-open"
@@ -1283,17 +1283,16 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
             <div id="year-advance-banner" class="year-advance-banner" hidden aria-live="polite"></div>
           </div>
 
-          <div id="crisis-introduction-cards" class="crisis-introduction-cards" hidden></div>
           <div
-            id="hex-challenger-draw"
-            class="challenger-draw hex-challenger-draw"
+            id="workshop-challenger-draw"
+            class="challenger-draw workshop-challenger-draw"
             hidden
             aria-live="polite"
           >
             <p class="challenger-draw-kicker">Who challenges your invent?</p>
-            <p class="challenger-draw-status" id="hex-challenger-draw-status">Summoning the hard questions…</p>
+            <p class="challenger-draw-status" id="workshop-challenger-draw-status">Summoning the hard questions…</p>
             <div class="challenger-draw-viewport">
-              <div class="challenger-draw-track" id="hex-challenger-draw-reel"></div>
+              <div class="challenger-draw-track" id="workshop-challenger-draw-reel"></div>
             </div>
           </div>
 
@@ -1301,8 +1300,8 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
           <section id="invent-capability-explorer" class="capability-explorer" aria-label="Capability outlook" hidden></section>
 
-          <div class="invent-form invent-form-hex">
-            <!-- Hidden prose mirrors — derived from hexBoard for AI / MP / outcome -->
+          <div class="invent-form workshop-controls">
+            <!-- Hidden prose mirrors — derived from the pathway board for AI / MP / outcome -->
             <input id="invention-name" type="hidden" value="" />
             <textarea id="invention-how" hidden aria-hidden="true"></textarea>
             <textarea id="invention-impact" hidden aria-hidden="true"></textarea>
@@ -1315,205 +1314,20 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
             <button type="button" id="btn-open-coinventor" hidden></button>
             <section id="idea-panel" hidden></section>
 
-            <section class="hex-tile-create" id="hex-tile-create" aria-label="Invent">
-              <div class="hex-tile-create-head">
-                <div class="hex-tile-create-head-row">
-                  <h3 class="hex-tile-create-title" id="hex-tile-create-title">Invent</h3>
-                  <div class="hex-tile-create-head-actions">
-                    <button type="button" class="btn btn-ghost btn-sm hex-open-compose" id="btn-open-compose" hidden>Write your own</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-collector-cards" hidden>Collection</button>
-                  </div>
-                </div>
-                <p class="muted hex-tile-create-hint" id="hex-tile-create-hint">Pick an emTech to invent.</p>
-              </div>
-              <div id="selected-techs" class="selected-techs hex-invent-stack" aria-label="Tech stack"></div>
-              <div
-                id="hex-create-pending"
-                class="ai-pending hex-create-pending"
-                hidden
-                aria-live="polite"
-              >
-                <span class="ai-snake" aria-hidden="true"></span>
-                <span class="ai-pending-label" id="hex-create-pending-text">Working…</span>
-              </div>
-              <div class="hex-tile-create-body" id="hex-tile-create-body">
-                <div class="hex-tile-create-actions form-actions">
-                  <button type="button" class="btn btn-secondary btn-sm" id="btn-ask-ideas-legacy">Ask for ideas</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ideas" hidden>Refresh</button>
-                </div>
-                <div class="field" id="field-hex-how">
-                  <div class="hex-how-head">
-                    <label for="hex-how-text" id="hex-how-label">How it works</label>
-                    <button type="button" class="btn-link hex-how-mode" id="btn-how-mode" aria-pressed="false">Write freely</button>
-                  </div>
-                  <div class="hex-scaffold" id="hex-scaffold">
-                    <p class="hex-scaffold-lead muted">
-                      Technology takes something scarce and makes it abundant. Fill the two blanks.
-                    </p>
-                    <label class="hex-scaffold-field">
-                      <span class="hex-scaffold-q" id="hex-scaffold-scarce-label">What is scarce here?</span>
-                      <input type="text" id="hex-scaffold-scarce" maxlength="120" autocomplete="off" placeholder="Clean air at school…" />
-                    </label>
-                    <label class="hex-scaffold-field">
-                      <span class="hex-scaffold-q" id="hex-scaffold-mech-label">How does this emTech make it more abundant?</span>
-                      <textarea id="hex-scaffold-mech" rows="2" maxlength="240" placeholder="Who does what, with what, this year…"></textarea>
-                    </label>
-                    <p class="hex-scaffold-preview muted" id="hex-scaffold-preview" aria-live="polite"></p>
-                  </div>
-                  <textarea
-                    id="hex-how-text"
-                    rows="3"
-                    hidden
-                    placeholder="Describe your own idea for this place — then mint a tile…"
-                  ></textarea>
-                  <div class="hex-mint-actions">
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-mint-custom">Mint tile</button>
-                    <details class="hex-more-mints" id="hex-more-mints">
-                      <summary class="btn btn-ghost btn-sm hex-more-mints-toggle">More tile types</summary>
-                      <div class="hex-more-mints-row">
-                        <button type="button" class="btn btn-secondary btn-sm" id="btn-mint-plain" disabled>Mint non-emTech invention</button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="btn-mint-argument" disabled>Mint argument</button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="btn-mint-rd">Mint R&D</button>
-                      </div>
-                    </details>
-                  </div>
-                </div>
-                <div
-                  class="hex-idea-cards"
-                  id="hex-idea-cards"
-                  aria-label="Invention ideas ready to place"
-                ></div>
-                <div
-                  class="hex-discard"
-                  id="hex-discard"
-                  role="region"
-                  aria-label="Discard. Drop a tile here to throw it away."
-                >
-                  <svg
-                    class="hex-discard-icon"
-                    viewBox="0 0 24 24"
-                    width="22"
-                    height="22"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7m3 4v6m4-6v6"
-                    />
-                  </svg>
-                  <span class="hex-discard-label">Discard</span>
-                </div>
-              </div>
-              <div class="hex-idea-tray" id="hex-idea-tray" hidden aria-hidden="true"></div>
-            </section>
-
-            <div class="hex-board-dock">
-              <div class="hex-board-wrap" id="hex-board-wrap">
-              <div class="hex-board-toolbar">
-                <p class="hex-board-status" id="hex-board-status" aria-live="polite">Place ideas on the board. Looking at the board is the thinking.</p>
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-sm tech-drawer-open"
-                  data-tech-drawer-open
-                  aria-expanded="false"
-                  aria-controls="solo-tech-library"
-                >
-                  Emerging tech
-                  <span class="tech-drawer-count" data-tech-drawer-count hidden></span>
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-ghost btn-sm hex-board-expand"
-                  id="btn-hex-board-expand"
-                  aria-pressed="false"
-                  aria-label="Maximize hex board"
-                  title="Maximize hex board"
-                >
-                  <svg class="hex-board-expand-icon hex-board-expand-icon-max" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>
-                  </svg>
-                  <svg class="hex-board-expand-icon hex-board-expand-icon-restore" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/>
-                  </svg>
-                </button>
-              </div>
-              <div class="hex-board-lift" id="hex-board-lift" aria-hidden="true">
-                <p class="hex-board-lift-hint">Drop tiles here to lift them off the board.</p>
-              </div>
-              <div
-                id="hex-board-pending"
-                class="ai-pending hex-board-pending"
-                hidden
-                aria-live="polite"
-              >
-                <span class="ai-snake" aria-hidden="true"></span>
-                <span class="ai-pending-label" id="hex-board-pending-text">Challengers are reading your pathway…</span>
-              </div>
-              <div class="hex-board" id="hex-board">
-                <svg id="hex-board-svg" viewBox="0 0 1400 900" role="img" aria-label="Invention hex board"></svg>
-              </div>
-              <div
-                id="hex-score-chips"
-                class="hex-score-chips"
-                hidden
-                aria-live="polite"
-              ></div>
-              <div class="hex-board-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-share-puzzle disabled title="Wait for the Quest to finish loading">Share puzzle</button>
-              </div>
-              <div
-                id="hex-tile-popup"
-                class="hex-tile-popup"
-                hidden
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="hex-tile-popup-title"
-              >
-                <div class="hex-tile-popup-card">
-                  <img id="hex-tile-popup-art" class="hex-tile-popup-art" alt="" hidden />
-                  <h3 class="hex-tile-popup-title" id="hex-tile-popup-title">Tile</h3>
-                  <p class="hex-tile-popup-meta muted" id="hex-tile-popup-meta"></p>
-                  <div class="hex-tile-popup-body" id="hex-tile-popup-body"></div>
-                </div>
-              </div>
-              <div
-                id="hex-convergence-dialog"
-                class="hex-convergence-dialog"
-                hidden
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="hex-convergence-title"
-              >
-                <div class="hex-convergence-card">
-                  <h3 class="hex-convergence-title" id="hex-convergence-title">Convergence</h3>
-                  <p class="hex-convergence-meta muted" id="hex-convergence-meta"></p>
-                  <p class="hex-convergence-reason" id="hex-convergence-reason"></p>
-                  <p class="hex-convergence-pct" id="hex-convergence-pct"></p>
-                  <button type="button" class="btn btn-primary btn-sm" id="hex-convergence-ok">Got it</button>
-                </div>
-              </div>
-            </div>
-            </div>
-
+            <button type="button" data-share-puzzle hidden disabled>Share puzzle</button>
             <section class="pathway-panel" id="pathway-panel" aria-label="Pathway">
               <div class="feasibility" id="feasibility" aria-live="polite">
                 <div class="feasibility-head">
                   <div class="feasibility-light" id="feasibility-light" data-level="red" title="Pathway"></div>
                   <div>
                     <div class="feasibility-title"><dfn class="term" data-term="pathway" tabindex="0" role="button" title="Tap for plain words">Pathway</dfn> <span id="feasibility-level-label">red</span></div>
-                    <p class="feasibility-summary" id="feasibility-summary">Place invention tiles and ease the crisis lights.</p>
+                    <p class="feasibility-summary" id="feasibility-summary">Connect a pathway to a crisis to see its effect.</p>
                   </div>
                 </div>
                 <ul class="feasibility-dims" id="feasibility-dims"></ul>
                 <p class="feasibility-foot" id="feasibility-foot"></p>
               </div>
 
-              <div class="hex-island-how" id="hex-island-how" hidden></div>
 
               <div class="prompt-tip" id="prompt-tip"></div>
             </section>

@@ -53,7 +53,7 @@ Inspected `docs/predictions-bank.md`, `js/predictions-bank.mjs`, `js/sim/world-f
 | High | `js/coinventor.js:1241–1277` explicitly rebuilds request context but omits `sourceConstraint`. The context supplied by `game.js` therefore does not reach normal panel chat or its voice updates. | The most visible co-inventor interaction misses even the source safeguards already implemented. | Fix and test `_buildRequestContext()` itself, then trace the result to server consumers. Adding another field only at the game-level caller is insufficient. |
 | High | `js/server/voice-prompt.mjs:330–371,379–466` omits source context from both the invent-state tool snapshot and voice instructions; `js/voice-context.js:291–313` omits it from the update fingerprint. | Even after panel transport is fixed, voice does not receive or refresh source-specific boundaries. | Update instructions, snapshot, and fingerprint together. Voice's omission of capability grounding is a pre-existing parity gap that also needs resolution for this experience; do not mislabel it as a new regression. |
 | High | `js/companion.js:493–511` never adds `claim` to `sourceConstraintText()`. The fixed rule tail consumes most of its 500-character allowance. The fixture's invitation ends at “This night shif…”. | An evaluator receives warnings about a source without receiving the actual argument it should help the player explore. | Separate bounded source data from invariant prompt rules. Preserve complete claim, focus, limits, and relevant question. Do not merely increase the old concatenated string cap. |
-| High, design | `js/hex/hex-workshop.js:2258–2355` scores existing pressures; `:3044–3140` selects an ordinary critic and poses its question. The added companion instructions primarily prohibit misinterpretation; they do not define an accepted scenario premise or its consequences for invention. | A polished opening can lead to interchangeable gameplay, or critics can dispute the very capability the Quest invited the player to assume. | Author the bounded premise, its remaining constraints, and its connection to the problem. Critics test the proposed solution under that premise. |
+| High, design | `js/board/pathway-workshop.js` scores existing pressures and selects an ordinary critic and poses its question. The added companion instructions primarily prohibit misinterpretation; they do not define an accepted scenario premise or its consequences for invention. | A polished opening can lead to interchangeable gameplay, or critics can dispute the very capability the Quest invited the player to assume. | Author the bounded premise, its remaining constraints, and its connection to the problem. Critics test the proposed solution under that premise. |
 | High, content | `test/fixtures/quests/companion-moonshots-304.json:55–64` cites both “AGI is here” and diffusion/build-out; `:77–98` fixes the dock's cause as build-out. Its grounding also says forecasts are opinions until a shift can run them. | The distinction between a granted fictional condition and a real-world claim is unclear. Running a dock cannot establish AGI. | Make the premise operational and explicitly granted in this Quest; label the dock as fictional and remove the invalid AGI inference. Substantiate real-world assertions, but do not demand proof of an openly hypothetical grant. |
 | Medium | `js/game.js:8385–8417` renders a type chip, source name, and podcast link, but not the question/claim/connection. Article links are absent from that workshop strip. | The player cannot readily recover why this particular puzzle follows this particular piece. | Add a compact question/connection surface and accessible source details for every supported medium. |
 | Medium | `js/companion.js:428–485` does not return `claim`; `js/game.js:5842–5906` cannot render it. Quote and interpretation are optional. | A valid article companion can omit its substantive source claim from the opening entirely. | Show the attributed claim when no quote is supplied; keep source wording and our interpretation distinct. |
@@ -62,7 +62,7 @@ Inspected `docs/predictions-bank.md`, `js/predictions-bank.mjs`, `js/sim/world-f
 
 Line numbers are navigation aids for the reviewed working tree. Locate symbols again before editing.
 
-**Working path, not a defect:** Hex evaluations receive the current source string through `hex-workshop` → `apiCoInvent` → the lean-context wrapper → fast payloads. Its absence from individual hex call sites is not evidence of missing transport. The defects are missing source substance, the panel allowlist, and the separate voice consumers.
+**Working path, not a defect:** Pathway evaluations receive the current source string through `pathway-workshop` → `apiCoInvent` → the lean-context wrapper → fast payloads. Its absence from individual hex call sites is not evidence of missing transport. The defects are missing source substance, the panel allowlist, and the separate voice consumers.
 
 **Fallback boundary:** Local scoring and challenge generation in `js/server/co-invent-local.mjs` are mostly heuristic/canned; the new source excerpt appears in its generic conversational branch, not a semantic source judge. Preserve honest fallback labeling and deterministic authored questions. Do not claim a heuristic evaluated the speaker's argument.
 
@@ -361,7 +361,7 @@ For each invention, timing evaluation must distinguish the portion covered by an
 
 Carry a validated `assumedPredictionIds` list with the timing result, plus `basis: "scenario"` when the judgement depends on a selected premise (otherwise `"ordinary"`). This is provenance, not another score. Validate returned IDs against the selected due rows in the pinned bank. A scenario-dependent red/yellow still retains that provenance if another claim is unsupported. Show a visible assumptions label on affected timing feedback and outcomes; do not publish it as real-world readiness.
 
-Update both model and local paths. `detectClaimStretch()` (`js/data.js:1422`) currently flags frontier language before considering a scenario. `localTileTiming()` and `runTileTiming()` (`js/hex/hex-workshop.js:2376,2494`) use it for seeds and fallbacks. A prompt-only fix would still reject the premise through those paths. For assumed Quests where the local heuristic cannot determine grant coverage, return an explicitly provisional yellow result explaining that scenario-aware checking is unavailable; do not assert the premise is impossible or auto-certify the entire invention. Preserve the existing numeric mapping and normal resource rules; expose retry when a model becomes available. The no-model limitation must be disclosed, not hidden as semantic assessment.
+Update both model and local paths. `detectClaimStretch()` (`js/data.js:1422`) currently flags frontier language before considering a scenario. `localTileTiming()` and `runTileTiming()` (`js/board/pathway-workshop.js:2376,2494`) use it for seeds and fallbacks. A prompt-only fix would still reject the premise through those paths. For assumed Quests where the local heuristic cannot determine grant coverage, return an explicitly provisional yellow result explaining that scenario-aware checking is unavailable; do not assert the premise is impossible or auto-certify the entire invention. Preserve the existing numeric mapping and normal resource rules; expose retry when a model becomes available. The no-model limitation must be disclosed, not hidden as semantic assessment.
 
 The model must accept a selected due premise even where the original grounding says that capability is not yet available in reality. Reconcile `GROUNDING_LINE`, `ASSESS_GROUNDING_LINE`, `SOURCE_CONSTRAINT_LINE`, and `WORLD_CLOCK_TIMING_LINE`, plus text/voice equivalents, with this narrow precedence rule; otherwise their current instructions can veto it. Keep ordinary-game precedence unchanged. A real-world limitation outside the selected premise remains binding. No model may broaden a premise or mint one from a player's request.
 
@@ -455,7 +455,7 @@ Existing `challengeSpeech`, `challengeQuestion`, `posedFingerprints`, `posedHowT
 
 ### 7.3 Cache and async correctness
 
-Source rubric and active premise are evaluation inputs. A different grant, activation year, scope, or limit cannot reuse a settled result merely because the invention text is unchanged. Include these in timing keys as well as pathway/critic keys; the current `tileTimingCacheKey()` at `js/hex/evaluate.js:1558` has only tile/year/text/technology.
+Source rubric and active premise are evaluation inputs. A different grant, activation year, scope, or limit cannot reuse a settled result merely because the invention text is unchanged. Include these in timing keys as well as pathway/critic keys; the current `tileTimingCacheKey()` at `js/board/evaluate.js:1558` has only tile/year/text/technology.
 
 Pin the companion and predictions bank for the duration of a run. Add a separate `sourceInquiryKey` to board evaluation context, analogous to `rulesWeatherKey`, rather than changing invention IDs or reusing the policy-rules field. Include canonical bank contents (or a stable fingerprint of those contents), not just `bank.id`: a file can change without changing its ID. Include resolved premise rows/scope and current year/status. An operator refresh changes new runs, not a pinned active run.
 
@@ -541,7 +541,7 @@ assert.equal(buildSourceInquiry(null, { mode: "pose-challenge" }), null);
 
 ### Task 4 — Integrate text, fast-eval, portal, and voice consumers
 
-**Files:** Modify `js/game.js` (`sourceConstraintFields`, `leanCoInventContext`, `apiCoInvent`, `ideaSparksContext`, `ensureCoInventor`, `callCoInventMode`), `js/coinventor.js` (`_buildRequestContext`), `js/server/fast-eval.mjs` (including `worldClockContext`, timing prompts, and sanitizer), `js/server/co-invent-local.mjs`, `js/hex/hex-workshop.js` (timing seeds/fallback/response handling), `server.mjs`, `portal/server.mjs`, `js/server/voice-prompt.mjs` (`buildVoiceInstructions`, `inventStateSnapshot`), `js/voice-context.js` (`voiceContextFingerprint`), and their existing tests. Inspect all `detectClaimStretch()` callers in `js/data.js`, `js/hex/evaluate.js`, and `js/sim/policy-honesty.js`; adapt context-aware callers without globally weakening the ordinary heuristic. Add a focused `js/coinventor-context.test.js` if no current test covers the request allowlist.
+**Files:** Modify `js/game.js` (`sourceConstraintFields`, `leanCoInventContext`, `apiCoInvent`, `ideaSparksContext`, `ensureCoInventor`, `callCoInventMode`), `js/coinventor.js` (`_buildRequestContext`), `js/server/fast-eval.mjs` (including `worldClockContext`, timing prompts, and sanitizer), `js/server/co-invent-local.mjs`, `js/board/pathway-workshop.js` (timing seeds/fallback/response handling), `server.mjs`, `portal/server.mjs`, `js/server/voice-prompt.mjs` (`buildVoiceInstructions`, `inventStateSnapshot`), `js/voice-context.js` (`voiceContextFingerprint`), and their existing tests. Inspect all `detectClaimStretch()` callers in `js/data.js`, `js/board/evaluate.js`, and `js/sim/policy-honesty.js`; adapt context-aware callers without globally weakening the ordinary heuristic. Add a focused `js/coinventor-context.test.js` if no current test covers the request allowlist.
 
 1. Extend tests for each fast payload mode before changing builders. Assert complete base claim where relevant and mode-specific exclusions.
 2. Add shared source prompt/data helpers, imported by both server entry points. Keep source evidence separate from the resolved scenario premise. Reconcile grounding/source/world-clock precedence as §6.2a specifies, preserving ordinary behavior. Extend `worldClockContext()` with the validated pinned pool, not per-request global swaps.
@@ -563,7 +563,7 @@ assert.equal(buildSourceInquiry(null, { mode: "pose-challenge" }), null);
 
 ### Task 6 — Connect criteria to existing crisis scoring
 
-**Files:** Modify `js/server/fast-eval.mjs` (`buildScorePathwayPayload`, `SCORE_PATHWAY_SYSTEM`), `js/hex/hex-workshop.js` (`runPathwayScore` and crisis-detail rendering); tests in `js/server/fast-eval.test.js` and relevant hex tests.
+**Files:** Modify `js/server/fast-eval.mjs` (`buildScorePathwayPayload`, `SCORE_PATHWAY_SYSTEM`), `js/board/pathway-workshop.js` (`runPathwayScore` and crisis-detail rendering); tests in `js/server/fast-eval.test.js` and relevant board tests.
 
 1. Test that pressure links use canonical roles rather than translated meter labels.
 2. Include authored linked criteria alongside existing crisis descriptions and the bounded resolved premise. Accept the selected due capabilities; assess the invention's mechanism and remaining constraints.
@@ -574,7 +574,7 @@ assert.equal(buildSourceInquiry(null, { mode: "pose-challenge" }), null);
 
 ### Task 7 — Make critic generation and fallback source-specific
 
-**Files:** Modify `js/hex/hex-workshop.js` (`summon` flow near the current `pickAngle`, `localPose`, and concern enrichment), `js/challenge-pose.js`, `js/server/co-invent-local.mjs`, `js/server/fast-eval.mjs`; tests in `js/challenge-pose.test.js`, `js/server/fast-eval.test.js`, `js/hex/board-state.test.js`.
+**Files:** Modify `js/board/pathway-workshop.js` (`summon` flow near the current `pickAngle`, `localPose`, and concern enrichment), `js/challenge-pose.js`, `js/server/co-invent-local.mjs`, `js/server/fast-eval.mjs`; tests in `js/challenge-pose.test.js`, `js/server/fast-eval.test.js`, `js/board/pathway-model.test.js`.
 
 1. Test all four angles against authored source questions, including model-unavailable fallback.
 2. Resolve the authored question before calling AI; add a bounded source snapshot to the created concern.
@@ -585,7 +585,7 @@ assert.equal(buildSourceInquiry(null, { mode: "pose-challenge" }), null);
 
 ### Task 8 — Preserve the same question through answer, coaching, and re-score
 
-**Files:** Modify `js/hex/hex-workshop.js` (`submitConcernAnswer`, `dockedConcernScoreOpts`, coach/draft calls), `js/hex/board-state.js` (clone/wire/concern construction), `js/server/fast-eval.mjs` (judge/coach/draft/score projections); tests in their existing test files.
+**Files:** Modify `js/board/pathway-workshop.js` (`submitConcernAnswer`, `dockedConcernScoreOpts`, coach/draft calls), `js/board/board-state.js` (clone/wire/concern construction), `js/server/fast-eval.mjs` (judge/coach/draft/score projections); tests in their existing test files.
 
 1. Create a concern, change the live companion object or global bank, and assert the concern still references its original source question and pinned scenario. Recompute due/not-yet against the run's current year without rewriting the question.
 2. Pass that snapshot to judging, coaching, drafting, and re-scoring with the current pathway and original posed text.
@@ -595,14 +595,14 @@ assert.equal(buildSourceInquiry(null, { mode: "pose-challenge" }), null);
 
 ### Task 9 — Guard caches and late responses
 
-**Files:** Modify `js/hex/evaluate.js` near `syncRulesWeather`/`applyPathwayPressure` and `tileTimingCacheKey`, `js/hex/board-state.js`, `js/hex/hex-workshop.js` (timing/pathway/convergence jobs and cancellation), and associated tests.
+**Files:** Modify `js/board/evaluate.js` near `syncRulesWeather`/`applyPathwayPressure` and `tileTimingCacheKey`, `js/board/board-state.js`, `js/board/pathway-workshop.js` (timing/pathway/convergence jobs and cancellation), and associated tests.
 
 1. Add a separate source-context key with an empty default for ordinary Quests.
 2. Test that changing a criterion, selected row, scope, or same-ID bank contents invalidates affected timing/pathway/convergence results; identical normalized data does not. Wait must recompute row status. Global refresh must not alter a pinned run.
 3. Preserve all fields through cloning/wire persistence. Do not add a key that cloning silently drops.
 4. Capture the key when starting asynchronous work and reject a response from the previous key.
 5. Test quest switching while timing/pose/score/convergence is pending, late responses, changed rubric on restore, and concurrently evaluated runs with different pinned banks.
-6. Assert invalidation does not duplicate economic rewards or summon charges. Run hex and relevant `js/sim/pressure.test.js`/economy tests.
+6. Assert invalidation does not duplicate economic rewards or summon charges. Run board and relevant `js/sim/pressure.test.js`/economy tests.
 
 ### Task 10 — Repair Continue and pin run context
 

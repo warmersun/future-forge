@@ -24,7 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { TECHS } from "../data.js";
-import { polarityForTech } from "../hex/polarity.js";
+import { polarityForTech } from "../board/polarity.js";
 
 /**
  * Curated capability tracks for all 29 TECHS in js/data.js.

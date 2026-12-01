@@ -529,14 +529,13 @@ export function renderCollectorCardPage(row, opts) {
     }
     ::selection { background: rgba(var(--domain-rgb), 0.35); color: white; }
     :focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
-    .hexfield, .grain {
+    .grain {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
-    .hexfield { z-index: 0; opacity: 0.07; }
     .grain { z-index: 0; opacity: 0.04; mix-blend-mode: overlay; }
     .mast, main, footer { position: relative; z-index: 1; }
     .mast {
@@ -684,7 +683,7 @@ export function renderCollectorCardPage(row, opts) {
       height: 0.72rem;
       flex: none;
       background: rgb(var(--domain-rgb));
-      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      border-radius: 50%;
       filter: drop-shadow(0 0 6px rgba(var(--domain-rgb), 0.9));
     }
     .eyebrow-tech { color: rgb(var(--domain-rgb)); letter-spacing: 0.06em; }
@@ -771,7 +770,7 @@ export function renderCollectorCardPage(row, opts) {
       width: 0.62rem;
       height: 0.72rem;
       background: rgb(var(--domain-rgb));
-      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      border-radius: 50%;
     }
     .capability + .prose { margin-top: 1.25rem; }
     .record { margin-top: 1.5rem; }
@@ -830,12 +829,12 @@ export function renderCollectorCardPage(row, opts) {
         0 0 0 1px rgba(90, 58, 10, 0.35);
       transition: transform 0.2s var(--ease), filter 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-hex {
+    .collect-dot {
       width: 0.68rem;
-      height: 0.78rem;
+      height: 0.68rem;
       flex: none;
       background: #3a2a10;
-      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      border-radius: 50%;
     }
     #collect:hover:not([disabled]) {
       transform: translateY(-1px);
@@ -854,7 +853,7 @@ export function renderCollectorCardPage(row, opts) {
       letter-spacing: 0.14em;
       box-shadow: inset 0 0 0 1px rgba(228, 197, 106, 0.55);
     }
-    #collect.is-held .btn-hex { background: var(--gold); }
+    #collect.is-held .collect-dot { background: var(--gold); }
     #collect.is-quiet {
       background: #241c12;
       color: #d9cba8;
@@ -862,7 +861,7 @@ export function renderCollectorCardPage(row, opts) {
       filter: none;
       box-shadow: inset 0 0 0 1px rgba(228, 197, 106, 0.28);
     }
-    #collect.is-quiet .btn-hex { background: #d9cba8; }
+    #collect.is-quiet .collect-dot { background: #d9cba8; }
     #status {
       margin: 0.7rem 0 0;
       color: var(--read);
@@ -928,22 +927,6 @@ export function renderCollectorCardPage(row, opts) {
   </style>
 </head>
 <body style="--domain-rgb:${paint}">
-  <svg class="hexfield" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="hexes" width="28" height="49" patternUnits="userSpaceOnUse">
-        <path fill="#e4c56a" d="M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z"/>
-      </pattern>
-      <radialGradient id="hexfade" cx="50%" cy="42%" r="78%">
-        <stop offset="0%" stop-color="white"/>
-        <stop offset="62%" stop-color="white"/>
-        <stop offset="100%" stop-color="black"/>
-      </radialGradient>
-      <mask id="hexmask">
-        <rect width="100%" height="100%" fill="url(#hexfade)"/>
-      </mask>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#hexes)" mask="url(#hexmask)"/>
-  </svg>
   <svg class="grain" aria-hidden="true" focusable="false">
     <filter id="grain">
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
@@ -983,7 +966,7 @@ export function renderCollectorCardPage(row, opts) {
         ${bodyHtml}
         ${linkHtml}
         <div class="collect-dock">
-          <button type="button" id="collect"><span class="btn-hex" aria-hidden="true"></span><span id="collect-label">Collect this card</span></button>
+          <button type="button" id="collect"><span class="collect-dot" aria-hidden="true"></span><span id="collect-label">Collect this card</span></button>
           <p id="status" aria-live="polite"></p>
         </div>
       </article>

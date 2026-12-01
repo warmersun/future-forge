@@ -279,7 +279,7 @@ export function resolveTourStep(raw) {
   ) {
     const busyTarget =
       s.ui.summonBusy || s.ui.challengerDrawOpen
-        ? sel("#hex-challenger-draw", "#ontology-lane-problem")
+        ? sel("#workshop-challenger-draw", "#ontology-lane-problem")
         : s.ui.createBusy || s.wb.busy
           ? sel("#ontology-lane-pathway", "#ontology-board")
           : sel("#ontology-lane-problem", "#ontology-lane-pathway");

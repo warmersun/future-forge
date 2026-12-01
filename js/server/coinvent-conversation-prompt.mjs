@@ -122,7 +122,7 @@ const MODE_BLOCKS = {
 };
 
 /**
- * @param {{ mode?: string, tutor?: boolean, hexInvent?: boolean, worldClockLine?: string, searchLine?: string }} opts
+ * @param {{ mode?: string, tutor?: boolean, pathwayInvent?: boolean, worldClockLine?: string, searchLine?: string }} opts
  */
 export function composeConversationSystem(opts = {}) {
   const mode = MODE_SET.has(opts.mode) ? opts.mode : "chat";
@@ -134,9 +134,9 @@ export function composeConversationSystem(opts = {}) {
     `This turn's mode is ${mode}.`,
     MODE_BLOCKS[mode],
   ];
-  if (opts.hexInvent) {
+  if (opts.pathwayInvent) {
     parts.push(
-      "Hex workshop: categories are never locked by year. Feasibility judges whether a tile's how-it-works over-claims. A how draft uses howTarget mint for the new-tile box or pathway for one placed island."
+      "Pathway Workshop: categories are never locked by year. Feasibility checks a pathway's claims against the current year. A how draft uses howTarget mint for a new Innovation Workbench draft or pathway to update an existing pathway."
     );
   }
   if (opts.worldClockLine) parts.push(String(opts.worldClockLine));
@@ -167,7 +167,6 @@ const CONVERSATION_OMIT = [
   "scenarioCount",
   "seedMissions",
   "forceRegen",
-  "hexEval",
   "pathway",
   "pressureBase",
   "winMax",

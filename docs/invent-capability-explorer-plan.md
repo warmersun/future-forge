@@ -21,7 +21,7 @@ The learner must also keep the quest viable. An author can start a quest in a fu
 ### Must preserve
 
 - The existing emTech selector, its idea clues, focus/busy behavior, and stack semantics.
-- The quest title, place, briefing, spotlight/companion context, invention editor, Ask for ideas, minting, hex board, and feasibility/challenge flow.
+- The quest title, place, briefing, spotlight/companion context, invention editor, Ask for ideas, minting, four-lane board, and feasibility/challenge flow.
 - The existing right-hand Future vision / Log / AI inspect area and collapsible co-inventor. The image below omits that area to explain the new component; that is **not permission to remove it**.
 - Existing current-year, crisis and action displays, with all values derived from live state.
 - Existing Wait, End turn, multiplayer ownership and phase rules.
@@ -83,7 +83,7 @@ Add a dedicated host immediately after the quest banner and before `.invent-form
 - Proposed host ID: `invent-capability-explorer`.
 - Proposed component class prefix: `capability-explorer`.
 - Label the region “Capability outlook”.
-- Keep it outside `#hex-tile-create-body` and outside nodes that the hex renderer replaces or hides during minting.
+- Keep it outside the four-lane renderer’s mount so repainting the board preserves it.
 - Do not wrap, move or recreate the existing editor, selector, board, or right-hand panes.
 
 The main Invent column remains its existing vertical scroll owner. Avoid a nested scrolling description, prediction list or chart viewport.
@@ -98,7 +98,7 @@ The main Invent column remains its existing vertical scroll owner. Avoid a neste
 6. **Sources and milestone details:** progressive disclosure, not a wall of duplicate text.
 7. **One quiet reflection prompt:** “Which changes matter for your idea—and when might they be enough?” No answer control.
 
-Use existing theme tokens and typography. The reference image's ivory panel is not a requirement to override the app theme. Keep evidence colors distinct from traffic-light feasibility and hex polarity colors.
+Use existing theme tokens and typography. The reference image's ivory panel is not a requirement to override the app theme. Keep evidence colors distinct from traffic-light feasibility and Bits and Atoms colors.
 
 ### 4.3 Trend description is first-class content
 

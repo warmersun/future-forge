@@ -33,10 +33,10 @@ import {
 } from "./learn-stack.js";
 
 describe("learnTechIds", () => {
-  it("non-hex uses stack ∩ learnOrder, then any extra selected", () => {
+  it("legacy view uses stack ∩ learnOrder, then any extra selected", () => {
     assert.deepEqual(
       learnTechIds({
-        hexInvent: false,
+        pathwayInvent: false,
         focusedTechId: "ai",
         selectedTechIds: ["bio", "ai"],
         learnOrder: ["ai", "bio"],
@@ -45,10 +45,10 @@ describe("learnTechIds", () => {
     );
   });
 
-  it("non-hex ignores focused tech that is not on the stack", () => {
+  it("legacy view ignores focused tech that is not on the stack", () => {
     assert.deepEqual(
       learnTechIds({
-        hexInvent: false,
+        pathwayInvent: false,
         focusedTechId: "ai",
         selectedTechIds: [],
         learnOrder: [],
@@ -57,10 +57,10 @@ describe("learnTechIds", () => {
     );
   });
 
-  it("hex invent includes focused tech with an empty stack", () => {
+  it("the Pathway Workshop includes focused tech with an empty stack", () => {
     assert.deepEqual(
       learnTechIds({
-        hexInvent: true,
+        pathwayInvent: true,
         focusedTechId: "ai",
         selectedTechIds: [],
         learnOrder: [],
@@ -69,10 +69,10 @@ describe("learnTechIds", () => {
     );
   });
 
-  it("hex invent puts focused tech first, then stacked learnOrder", () => {
+  it("the Pathway Workshop puts focused tech first, then stacked learnOrder", () => {
     assert.deepEqual(
       learnTechIds({
-        hexInvent: true,
+        pathwayInvent: true,
         focusedTechId: "robotics",
         selectedTechIds: ["ai", "bio"],
         learnOrder: ["bio", "ai"],
@@ -81,10 +81,10 @@ describe("learnTechIds", () => {
     );
   });
 
-  it("hex invent does not duplicate focused tech already on the stack", () => {
+  it("the Pathway Workshop does not duplicate focused tech already on the stack", () => {
     assert.deepEqual(
       learnTechIds({
-        hexInvent: true,
+        pathwayInvent: true,
         focusedTechId: "ai",
         selectedTechIds: ["ai", "bio"],
         learnOrder: ["bio", "ai"],
@@ -95,17 +95,17 @@ describe("learnTechIds", () => {
 });
 
 describe("learnButtonMeta", () => {
-  it("disables when empty and uses hex-specific empty copy", () => {
-    const hex = learnButtonMeta([], { hexInvent: true });
-    assert.equal(hex.disabled, true);
-    assert.match(hex.title, /emTech/i);
-    const stack = learnButtonMeta([], { hexInvent: false });
+  it("disables when empty and uses Workshop empty copy", () => {
+    const workshop = learnButtonMeta([], { pathwayInvent: true });
+    assert.equal(workshop.disabled, true);
+    assert.match(workshop.title, /emTech/i);
+    const stack = learnButtonMeta([], { pathwayInvent: false });
     assert.equal(stack.disabled, true);
     assert.match(stack.title, /stack/i);
   });
 
-  it("enables for a single focused hex tech", () => {
-    const meta = learnButtonMeta(["ai"], { hexInvent: true });
+  it("enables for a single focused tech", () => {
+    const meta = learnButtonMeta(["ai"], { pathwayInvent: true });
     assert.equal(meta.disabled, false);
     assert.equal(meta.text, "Learn");
   });

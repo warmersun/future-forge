@@ -27,7 +27,7 @@ import { emptyRunWorld } from "../sim/run-world.js";
 import { clonePressure } from "../sim/pressure.js";
 import { cloneRules } from "../sim/policy-rules.js";
 import { inventYear, inventWaits } from "../sim/mp-session.js?v=crisis-role-3";
-import { preferIncomingHexBoard, mergeBoardArt } from "../hex/board-state.js?v=plain-1";
+import { preferIncomingPathwayBoard, mergeBoardArt } from "../board/board-state.js?v=plain-1";
 import {
   deriveInventPhase,
   inventPhaseToUiPhase,
@@ -316,24 +316,24 @@ export function createRoomBridge() {
     state.inventionName = view.inventionName || "";
     state.inventionHow = view.inventionHow || "";
     state.inventionImpact = view.inventionImpact || "";
-    if (view.hexBoard && typeof view.hexBoard === "object") {
+    if (view.pathwayBoard && typeof view.pathwayBoard === "object") {
       const seatChanged = Boolean(
         prevViewSeatId && vId && prevViewSeatId !== vId
       );
-      const takeIncoming = preferIncomingHexBoard(
-        state.hexBoard,
-        view.hexBoard,
+      const takeIncoming = preferIncomingPathwayBoard(
+        state.pathwayBoard,
+        view.pathwayBoard,
         {
-          forceIncoming: Boolean(opts.forceHexBoard || seatChanged),
-          keepLocal: Boolean(opts.keepLocalHexBoard),
+          forceIncoming: Boolean(opts.forcePathwayBoard || seatChanged),
+          keepLocal: Boolean(opts.keepLocalPathwayBoard),
         }
       );
       if (takeIncoming) {
-        const merged = mergeBoardArt(view.hexBoard, state.hexBoard);
+        const merged = mergeBoardArt(view.pathwayBoard, state.pathwayBoard);
         try {
-          state.hexBoard = JSON.parse(JSON.stringify(merged));
+          state.pathwayBoard = JSON.parse(JSON.stringify(merged));
         } catch {
-          state.hexBoard = merged;
+          state.pathwayBoard = merged;
         }
       }
     }

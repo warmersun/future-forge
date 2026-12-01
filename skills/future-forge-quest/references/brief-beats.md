@@ -90,7 +90,7 @@ Put files next to the tile under `assets/quests/<quest-id>/<beat-id>.jpg` in the
 
 ## Do not
 
-- Put the story on hex tiles (place and named person are not tiles).
+- Put the story in briefing beats and the localized crisis descriptions.
 - Dump tutor SEQUENCE or `grounding` into beats.
 - Replace `briefMd` with beats.
 - Emit empty `briefBeats: []`.

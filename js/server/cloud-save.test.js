@@ -72,7 +72,7 @@ describe("mapOutcome / sanitizeLastRun", () => {
     assert.equal(mapOutcome("collapse"), "collapse");
   });
 
-  it("drops board/hex/vision keys and unknown blobs", () => {
+  it("drops board/board/vision keys and unknown blobs", () => {
     const run = sanitizeLastRun({
       questId: "q1",
       outcome: "hold",

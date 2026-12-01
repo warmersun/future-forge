@@ -97,7 +97,7 @@ function optionalInt(raw, min, max) {
 }
 
 /**
- * Slim last-run from the client. Unknown keys (board, hex, vision) are dropped,
+ * Slim last-run from the client. Unknown keys (board and vision) are dropped,
  * never stored.
  * @param {unknown} raw
  * @returns {{

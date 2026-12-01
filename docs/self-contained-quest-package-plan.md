@@ -407,7 +407,7 @@ Each task below is a work package; break its steps into small edits. For every c
 
 ### Task 11 — Compact cache identity and reject stale responses
 
-**Files:** `js/companion-context.js`, `js/hex/evaluate.js`, `js/hex/hex-workshop.js`, `js/hex/board-state.js`, associated tests.
+**Files:** `js/companion-context.js`, `js/board/evaluate.js`, `js/board/pathway-workshop.js`, `js/board/board-state.js`, associated tests.
 
 1. Replace serialized-bank keys with compact semantic digests from §6.
 2. Test identical IDs/changed content produce new keys; irrelevant display-only changes follow the documented semantic policy.
@@ -415,7 +415,7 @@ Each task below is a work package; break its steps into small edits. For every c
 4. Assert no duplicate economy awards or costs during invalidation.
 5. Serialize a representative large-bank/five-tile board and prove key size is constant with respect to bank size; bank contents must not repeat per tile.
 
-**Run:** `node --test js/companion-context.test.js js/hex/*.test.js` and affected pressure/economy tests.
+**Run:** `node --test js/companion-context.test.js js/board/*.test.js` and affected pressure/economy tests.
 
 ### Task 12 — Migrate Continue without substituting worlds
 

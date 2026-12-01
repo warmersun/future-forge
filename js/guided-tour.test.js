@@ -185,7 +185,7 @@ describe("resolveTourStep", () => {
   it("M5 covers summonBusy, challengerDrawOpen, createBusy, scoringPending, timingPending, wb.busy", () => {
     assert.equal(
       resolveTourStep(base({ ui: { summonBusy: true } })).target.selector,
-      "#hex-challenger-draw"
+      "#workshop-challenger-draw"
     );
     assert.equal(
       resolveTourStep(base({ ui: { challengerDrawOpen: true } })).id,

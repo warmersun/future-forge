@@ -35,7 +35,7 @@ const legacyBank = JSON.parse(fs.readFileSync(new URL("../../test/fixtures/predi
 
 describe("legacy Continue recovery", () => {
   it("blocks invalid/missing banks and malformed saved companions before applying progress", () => {
-    const live = { cloudRunId: "live", year: 2026, hexBoard: { tiles: {} } };
+    const live = { cloudRunId: "live", year: 2026, pathwayBoard: { tiles: {} } };
     const malformed = { exploration: { premise: { mode: "assumed", bankId: legacyBank.id } } };
     for (const [companion, predictionsBank] of [
       [legacyTile.companion, undefined], [legacyTile.companion, false],
@@ -50,7 +50,7 @@ describe("legacy Continue recovery", () => {
       assert.equal(next.error, "legacy_world_unresolved");
       assert.match(next.message, /preserve|export/i);
       assert.equal(next.cloudRunId, live.cloudRunId);
-      assert.equal(next.hexBoard, live.hexBoard);
+      assert.equal(next.pathwayBoard, live.pathwayBoard);
       assert.equal(next.year, live.year);
       assert.equal(next.skipSeed, false);
       assert.deepEqual(snapshot, before);

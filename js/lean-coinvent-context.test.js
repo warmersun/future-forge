@@ -180,22 +180,22 @@ describe("leanCoInventContext other lean modes", () => {
 });
 
 describe("inventDraftFieldsForContext", () => {
-  it("omits name/how/impact keys on hex instead of sending null", () => {
-    const hex = inventDraftFieldsForContext({
-      hexInvent: true,
+  it("omits name/how/impact keys in the Workshop instead of sending null", () => {
+    const draft = inventDraftFieldsForContext({
+      pathwayInvent: true,
       inventionName: "Nope",
       inventionHow: "legacy how",
       inventionImpact: "legacy impact",
     });
-    assert.deepEqual(hex, {});
-    assert.equal(Object.hasOwn(hex, "inventionName"), false);
-    assert.equal(Object.hasOwn(hex, "inventionHow"), false);
-    assert.equal(Object.hasOwn(hex, "inventionImpact"), false);
+    assert.deepEqual(draft, {});
+    assert.equal(Object.hasOwn(draft, "inventionName"), false);
+    assert.equal(Object.hasOwn(draft, "inventionHow"), false);
+    assert.equal(Object.hasOwn(draft, "inventionImpact"), false);
   });
 
-  it("keeps draft fields for non-hex invent", () => {
+  it("keeps draft fields for the essay surface", () => {
     const legacy = inventDraftFieldsForContext({
-      hexInvent: false,
+      pathwayInvent: false,
       inventionName: "TideGate",
       inventionHow: "Sensors radio the crest.",
       inventionImpact: "Crews leave before the tide.",

@@ -34,8 +34,8 @@ Required:
 | `kind` | `"quest"` (playable) or `"module"` (learning-path wrapper). Packs not supported |
 | `globalId` | Must match a theme in `js/data.js` `GLOBALS` |
 | `spotlight.techId` | Must match `TECHS` id |
-| `mission.suggested` | Spotlight-first array, 1–5 valid unique tech ids: `[spotlight.techId, …supporting]`. The spotlight must be index 0 (`suggested_spotlight_not_first`); unknown ids fail (`suggested_bad_id:<id>`); more than 5 fails (`suggested_too_many`). This is the **For this place** shelf. |
-| `mission.suggestedWhy` | Optional `{ [techId]: string }`. One everyday-words sentence (≤120 chars) per suggested id: what that family could do in *this* place and which crisis meter label it eases. Shown under the card in the **For this place** shelf and in the crisis-hex "What could help here?" list. Falls back to the tech's capability line + hottest meter when absent. Unknown ids and non-strings are dropped; a non-object is a validation error. |
+| `mission.suggested` | Spotlight-first array, 1–5 valid unique tech ids: `[spotlight.techId, …supporting]`. The spotlight must be index 0 (`suggested_spotlight_not_first`); unknown ids fail (`suggested_bad_id:<id>`); more than 5 fails (`suggested_too_many`). These are the technologies recommended in the picker. |
+| `mission.suggestedWhy` | Optional `{ [techId]: string }`. One everyday-words sentence (≤120 chars) per suggested id: what that family could do in *this* place and which crisis meter label it eases. The technology picker can show this as a Quest-fit hint. When absent, the picker uses the technology summary. Unknown ids and non-strings are dropped; a non-object is a validation error. |
 | `mission.briefMd` | Non-empty Markdown brief |
 | `title`, `summary` | `summary` is required (≤420 chars). The **instance** of the global problem, as short as clarity allows. Shown whole on the invent banner and every catalog card. Naming the applicable emTech is allowed. |
 | `mission.title`, `mission.place`, `mission.scene` | Scene = plain-text design-challenge lede (≤500 chars; craft in `skills/future-forge-quest/references/scene-prose.md` / `js/scene-prose.js`) |
@@ -50,8 +50,8 @@ Optional: `placement.mode` (legacy: `replace-daily` | `alongside` | `library-onl
 | `mission.briefMd` | Briefing walkthrough (one card per paragraph, merged to 8), then full brief | Conversational co-inventor `challenge.problem` as plain text | **first 2800 chars** |
 | `mission.scene` | Co-inventor opening line; Future Vision fallback | Imagine locale lock; fast-eval `mission.scene` | 600 (fast-eval) |
 | `grounding` | — | Every fast-eval call (score, assess, sparks, pose, judge) and the co-inventor | **first 3000 chars** in fast-eval; 50k in chat |
-| `pressure[role].description` | Crisis hex popup | Idea sparks (240), score-pathway (400) | put the meaning in the first sentence |
-| `mission.suggestedWhy[id]` | Under each **For this place** card; red-hex "What could help here?" (reasons containing the meter label rank first) | — | 120 |
+| `pressure[role].description` | Crisis detail | Idea sparks (240), score-pathway (400) | put the meaning in the first sentence |
+| `mission.suggestedWhy[id]` | Quest-fit hint in the technology picker | — | 120 |
 | `spotlight.encourageCopy` | Under the Spotlight chip; synthesized **Your job** card when the brief has none | — | 280 |
 | `spotlight.advanceTitle` / `advanceSummary` / `asOf` | Chip tooltip (`advanceSummary`) | **Tutor mode only** (`isLearningModule`): the tutor names the advance after the learner has the story | 200 / 600 / 32 |
 | `aiTutorContext` | — | Conversational tutor only (not fast-eval) | 50k |

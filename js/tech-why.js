@@ -22,7 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  *
  * A Quest names a few suggested emTechs. This module turns those bare ids into
  * "For this place" cards with a one-line reason a newcomer can read, and picks
- * which of them to offer from a red crisis hex.
+ * which of them to offer from a red crisis card.
  */
 
 export const WHY_MAX = 120;
@@ -135,7 +135,7 @@ export function whyHere(tech, mission) {
 }
 
 /**
- * Techs to offer from a red crisis hex, with reasons.
+ * Techs to offer from a red crisis card, with reasons.
  * Prefers authored reasons that name this meter; then the rest of the shelf.
  * @param {object} mission
  * @param {object[]} techs — full catalog

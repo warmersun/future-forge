@@ -220,6 +220,14 @@ function bubbleContent(text, proposals) {
   return "";
 }
 
+/** Read placement from the pathway summary or an older voice client. */
+export function isPlacedVoiceConcern(row) {
+  if (row?.kind !== "concern") return false;
+  if (typeof row.onBoard === "boolean") return row.onBoard;
+  if (row.q == null || row.r == null || row.q === "" || row.r === "") return false;
+  return Number.isFinite(Number(row.q)) && Number.isFinite(Number(row.r));
+}
+
 /**
  * Stable across key order. Unchanged board → same string → no session.update.
  * @param {object|null|undefined} context
@@ -237,8 +245,8 @@ export function voiceContextFingerprint(context) {
     : "";
   let how = "";
   let pathwayIds = "";
-  if (c.hexInvent) {
-    const paths = Array.isArray(c.hexBoard?.pathways) ? c.hexBoard.pathways : [];
+  if (c.pathwayInvent) {
+    const paths = Array.isArray(c.pathwayBoard?.pathways) ? c.pathwayBoard.pathways : [];
     how = paths.map((p) => String(p?.howText || "").trim()).join("\n");
     pathwayIds = paths
       .map((p) =>
@@ -252,8 +260,8 @@ export function voiceContextFingerprint(context) {
     how = String(c.inventionHow || "").trim();
   }
   let convergences = "";
-  if (c.hexInvent) {
-    const rows = Array.isArray(c.hexBoard?.convergences) ? c.hexBoard.convergences : [];
+  if (c.pathwayInvent) {
+    const rows = Array.isArray(c.pathwayBoard?.convergences) ? c.pathwayBoard.convergences : [];
     convergences = rows
       .map((row) => {
         const ids = (Array.isArray(row?.tileIds) ? row.tileIds : [])
@@ -268,14 +276,10 @@ export function voiceContextFingerprint(context) {
       .join("|");
   }
   let concerns = "";
-  if (c.hexInvent) {
-    const givens = Array.isArray(c.hexBoard?.givens) ? c.hexBoard.givens : [];
+  if (c.pathwayInvent) {
+    const givens = Array.isArray(c.pathwayBoard?.givens) ? c.pathwayBoard.givens : [];
     concerns = givens
-      .filter((row) => {
-        if (String(row?.kind || "") !== "concern") return false;
-        if (row.q == null || row.r == null || row.q === "" || row.r === "") return false;
-        return Number.isFinite(Number(row.q)) && Number.isFinite(Number(row.r));
-      })
+      .filter(isPlacedVoiceConcern)
       .map((row) => {
         const id = String(row?.id || "").trim();
         const angle = String(row?.angle || "").trim();
@@ -288,7 +292,7 @@ export function voiceContextFingerprint(context) {
       .filter(Boolean)
       .join("|");
   }
-  const name = c.hexInvent ? "" : String(c.inventionName || "").trim();
+  const name = c.pathwayInvent ? "" : String(c.inventionName || "").trim();
   let pressure = "";
   if (Array.isArray(c.pressure)) {
     pressure = c.pressure
@@ -304,7 +308,7 @@ export function voiceContextFingerprint(context) {
       .map((k) => `${k}:${Number(c.pressure[k]) || 0}`)
       .join(",");
   }
-  const life = c.hexInvent ? "" : String(c.inventionImpact || "").trim();
+  const life = c.pathwayInvent ? "" : String(c.inventionImpact || "").trim();
   const title = String(c.challenge?.title || "").trim();
   const problem = String(c.challenge?.problem || "").trim();
   return [
@@ -315,7 +319,7 @@ export function voiceContextFingerprint(context) {
     c.year ?? "",
     c.turn ?? "",
     String(c.place || "").trim(),
-    c.hexInvent ? "1" : "0",
+    c.pathwayInvent ? "1" : "0",
     c.tutorMode ? "1" : "0",
     selected,
     available,

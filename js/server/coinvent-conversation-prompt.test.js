@@ -40,7 +40,7 @@ describe("conversational prompt composer", () => {
   });
 
   it("keeps grounding, learner-request, and tutor-exit rules", () => {
-    const tutor = composeConversationSystem({ mode: "chat", tutor: true, hexInvent: true });
+    const tutor = composeConversationSystem({ mode: "chat", tutor: true, pathwayInvent: true });
     assert.match(tutor, /explicit request/i);
     assert.match(tutor, /endTutoring/);
     assert.match(tutor, /authoritative source of truth/);

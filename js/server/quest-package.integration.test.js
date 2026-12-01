@@ -127,7 +127,7 @@ it("two local packages with identical bank ids keep separate worlds through the 
       assert.equal(selected.ok, true, selected.message);
       assert.equal(bankForRun({ runWorld: selected.world }).predictions[0].headline, `Synthetic calendar ${suffix}`);
       seen.push(selected.world.packageRef.revision);
-      for (const mode of [...Object.keys(FAST_EVAL_MODES), "chat", "sit", "scamper", "evaluate-neighbors", "draft-how", "draft-impact", "generate-scenarios"]) {
+      for (const mode of [...Object.keys(FAST_EVAL_MODES), "chat", "sit", "scamper", "draft-how", "draft-impact", "generate-scenarios"]) {
       const response = await fetch(`${origin}/api/co-invent`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode, context: {

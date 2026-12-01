@@ -26,7 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  HEX_INVENT_HINT,
+  PATHWAY_INVENT_HINT,
   TUTOR_HINT,
   isTutorMode,
   localCoInvent,
@@ -136,7 +136,7 @@ describe("co-invent local engine", () => {
     for (const rel of ["server.mjs", "portal/server.mjs"]) {
       const src = fs.readFileSync(path.join(root, rel), "utf8");
       assert.equal(src.includes("function localCoInvent"), false, rel);
-      assert.equal(src.includes("const HEX_INVENT_HINT"), false, rel);
+      assert.equal(src.includes("const PATHWAY_INVENT_HINT"), false, rel);
       assert.match(src, /co-invent-local\.mjs/, rel);
       assert.match(src, /sanitizeHowTechId/, rel);
     }
@@ -190,19 +190,19 @@ describe("co-invent local engine", () => {
     assert.equal(isTutorMode({ isLearningModule: true }), true);
   });
 
-  it("names convergences in the shared hex hint", () => {
-    assert.match(HEX_INVENT_HINT, /hexBoard\.convergences/);
-    assert.match(HEX_INVENT_HINT, /Do not claim a convergence that is not listed/);
+  it("names convergences in the shared pathway hint", () => {
+    assert.match(PATHWAY_INVENT_HINT, /pathwayBoard\.convergences/);
+    assert.match(PATHWAY_INVENT_HINT, /Do not claim a convergence that is not listed/);
   });
 
   it("draft-how names mint unless exactly one pathway is placed", () => {
-    assert.match(HEX_INVENT_HINT, /proposals\.howTarget/);
+    assert.match(PATHWAY_INVENT_HINT, /proposals\.howTarget/);
     const several = localCoInvent({
       mode: "draft-how",
       messages: [],
       context: {
-        hexInvent: true,
-        hexBoard: { pathways: [{}, {}] },
+        pathwayInvent: true,
+        pathwayBoard: { pathways: [{}, {}] },
         availableTechs: [{ id: "ai", name: "AI", summary: "Models." }],
         selectedTechIds: ["ai"],
       },
@@ -213,8 +213,8 @@ describe("co-invent local engine", () => {
       mode: "draft-how",
       messages: [],
       context: {
-        hexInvent: true,
-        hexBoard: { pathways: [{}] },
+        pathwayInvent: true,
+        pathwayBoard: { pathways: [{}] },
         availableTechs: [{ id: "ai", name: "AI", summary: "Models." }],
         selectedTechIds: ["ai"],
       },
@@ -223,13 +223,13 @@ describe("co-invent local engine", () => {
     assert.equal(one.proposals.howTechId, null);
   });
 
-  it("free-chat how drafts use the same hex howTarget rule", () => {
+  it("free-chat how drafts use the same pathway howTarget rule", () => {
     const several = localCoInvent({
       mode: "chat",
       messages: [{ role: "user", content: "how does this system work" }],
       context: {
-        hexInvent: true,
-        hexBoard: { pathways: [{}, {}] },
+        pathwayInvent: true,
+        pathwayBoard: { pathways: [{}, {}] },
         availableTechs: [{ id: "ai", name: "AI", summary: "Models." }],
         selectedTechIds: ["ai"],
       },
@@ -241,8 +241,8 @@ describe("co-invent local engine", () => {
       mode: "chat",
       messages: [{ role: "user", content: "how does this system work" }],
       context: {
-        hexInvent: true,
-        hexBoard: { pathways: [{}] },
+        pathwayInvent: true,
+        pathwayBoard: { pathways: [{}] },
         availableTechs: [{ id: "ai", name: "AI", summary: "Models." }],
         selectedTechIds: ["ai"],
       },

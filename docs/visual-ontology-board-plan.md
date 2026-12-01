@@ -1,12 +1,12 @@
 # Visual Ontology Board — Design and Implementation Plan
 
-> **Implementation handoff:** Implement phase-by-phase on the `experimental` branch after approval. Read each named module before modifying it. Write failing unit/integration tests (`node:test`) before changing behavior, register every new test file in `package.json`, and keep `npm test` green at the end of every phase. Do not commit, push, publish packages, run database migrations, or change billing/access policy without a separate request.
+> **Historical design plan.** The handbook documents the shipped controls and the full-screen Workbench. [Four-lane board and Innovation Workbench](future-forge.md#four-lane-board-and-innovation-workbench)
 
 > **Retired:** The quest-economy lab (`npm run economy:quest`, `js/sim/quest-economy.js`, `/tools/quest-economy`) is gone. Commands below that name it are historical. The live authoring check is `npm run validate:quest -- <file> --strict`.
 
-**Goal:** Make the entire causal thinking process underlying Future Forge visible, tactile, and playable on a unified Left-to-Right **4-Lane Ontology Board** (`1. Tech & Milestones → 2. Use Cases → 3. Pathway → 4. Problem`), lowering the barrier to try, eliminating working-memory overload ("brain melt"), and replacing frustrating hex-edge geometry while keeping player invention and the calibrated two-act economy intact.
+**Goal:** Make the entire causal thinking process underlying Future Forge visible, tactile, and playable on a unified Left-to-Right **4-Lane Ontology Board** (`1. Tech & Milestones → 2. Use Cases → 3. Pathway → 4. Problem`), lowering the barrier to try and keeping each connection visible from technology through local impact.
 
-**Architecture:** Replace the freeform SVG hex grid (`js/hex/*`) directly in place with a **4-Lane Board** (`js/ontology/*` + `js/board/*`) inside a clean **2-Zone Workshop** (~72% 4-Lane Board, ~28% Future Vision + AI Co-Inventor/Tutor/Log). Populate Lanes 1–2 instantaneously (`0ms`, zero model calls) from a curated 29-tech ontology baseline, authored capability trends, the active run's predictions bank, and an automatic Quest `grounding` Markdown parser (plus an optional structured `ontology` field in `quest-tile/v1`). Keep Lane 3 (`Pathway`) player-driven via zero-LLM-cost **Alchemy Fusion**, `Ask for ideas`, voice/text authoring, soft `Bits`/`Atoms` bridge checks, explicit `Pathway → Crisis` wire plugging, and **Wire Roadblock Challengers**.
+**Architecture:** The four-lane board uses `js/ontology/` and `js/board/`. The Workshop also includes Future Vision, the AI co-inventor, tutoring, and the Captain’s Log.
 
 **Tech stack:** Existing browser ES modules, HTML/CSS, SVG wire overlay, Chart.js (`js/trend-chart.js`), and Node's built-in test runner (`node:test`). No frontend framework, external state library, new model endpoint, or database schema change is required.
 
@@ -14,21 +14,20 @@
 
 ## 1. Product intent and locked decisions
 
-Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-forge.md)): learners connect progress in emerging technologies to concrete local instances of global problems. Previously, the authoring layer ([grounding-template.md](../skills/future-forge-quest/references/grounding-template.md)) modeled the full causal chain (`emTech → Capabilities → Trends & Predictions → Milestones → Use Cases → Applications`), while the UI only showed the ends (`emTech` tray and `Invention`/`Crisis` hexes), forcing players to hold the entire middle of the ontology in working memory.
+Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-forge.md)): learners connect progress in emerging technologies to concrete local instances of global problems. Previously, the authoring layer ([grounding-template.md](../skills/future-forge-quest/references/grounding-template.md)) modeled the full causal chain (`emTech → Capabilities → Trends & Predictions → Milestones → Use Cases → Applications`), while the UI only showed the ends (`emTech` tray and `Invention`/`Crisis` board cards), forcing players to hold the entire middle of the ontology in working memory.
 
 ### 1.1 Locked decisions
 
-1. **Direct replacement of the Hex Grid with a 4-Lane Left-to-Right Board:**
-   - Retire the honeycomb SVG hex grid (`js/hex/hex-tile-grid.js`, `js/hex/hex-label.js`, `js/hex/board-ui.js`, `js/hex/hex-workshop.js`) directly in Phase 1 on `experimental`.
+1. **Four-lane board:**
+
    - Render clean, readable rectangular cards with input/output snap-ports and an SVG Bezier wire layer across four columns:
      1. **`Tech & Milestones`**
      2. **`Use Cases`**
      3. **`Pathway`** (Inventions & Alchemy-Fused Pathways)
      4. **`Problem`** (Pinned Town Rules + Crisis Cards, with Challenger Wire Roadblocks on incoming wires)
-   - Subtle hexagonal accents remain for brand marks (`assets/brand/ff-mark-hex.png`) and status pips only.
 
 2. **Calm 2-Zone Workshop Layout:**
-   - Retire the permanent left `Emerging tech` sidebar and eliminate the stacked forms above (`#hex-tile-create`) and below (`#pathway-panel`) the board.
+   - Technology and pathway details open in full-screen dialogs.
    - **Left/Main Zone (~72% width):** Unified HUD/Calendar header + the 4-Lane Board. Clicking **`+ Add Tech`** at the top of Lane 1 opens a slide-over/popover picker leading with **`For this place`** (`mission.suggested` + `suggestedWhy`) and a collapsible **`All emerging tech`** catalog, closing once a tech is added.
    - **Right Zone (~28% width):** Preserves **Future Vision**, **AI Co-Inventor / Tutor / Voice**, **Captain's Log**, `AI inspect` (developer mode), short-screen tabbing, and [second-screen.js](../js/second-screen.js) pop-out support.
 
@@ -72,22 +71,22 @@ Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-
 
 10. **Diagnostics on Wires/Cards & Quiet Concept Coaching:**
     - Retire `#pathway-panel` (`Coverage / Bonds / Timing`). Put `🟢/🟡/🔴` lamps, signed deltas (`-2`, `-1`, `0`, `+1`), and 1-sentence local cause-and-effect reasons directly on the wires and Crisis cards.
-    - Disable automatic mid-play popups from [concept-cards.js](../js/concept-cards.js); keep Concept Cards and [glossary.js](../js/glossary.js) reachable anytime inside the `?` Help menu.
+    - Disable automatic mid-play popups from `concept-cards.js`; keep Concept Cards and [glossary.js](../js/glossary.js) reachable anytime inside the `?` Help menu.
 
 11. **Preserved Two-Act Economy, `Goodwill` Rename & Secondary Tools Drawer:**
-    - Keep all calibrated math in [quest-economy.js](../js/sim/quest-economy.js) (`AP`, `Budget $`, `+1$` per newly eased crisis role, `End turn +1y`, `Wait +2y`).
+    - Keep all calibrated math in `quest-economy.js` (`AP`, `Budget $`, `+1$` per newly eased crisis role, `End turn +1y`, `Wait +2y`).
     - Rename player wallet `Support` (`state.will`) to **`Goodwill`** in player-facing UI to eliminate collision with the `Support` crisis role.
     - Group `+1 Year (Refill AP)` and `+2 Years (Look Ahead)` into a single **Calendar Control** synchronized with Lane 1's `📅 NOW` bar.
     - Keep **`R&D`**, **`Lobby`**, and **`Arguments`** tucked inside a clean *"Research & Policy Tools"* drawer (`R&D` and `Arguments` attach as visible modifier chips onto a target Pathway in Lane 3; `Lobby` updates Town Rules pinned at the top of Lane 4).
 
 12. **90-Second "Quick-Try Mini-Quest" & Regular Quest Briefing:**
     - Add **`Try a 90-Second Quest →`** on `#screen-title` ([index.html](../index.html)), replacing the 25-step exact-typing [tutorial.js](../js/tutorial.js) with a 1-crisis interactive starter Quest with **zero forced typing** (`Tap 2026 Milestone → Deal Use Case → Create & Alchemy-Fuse 2 Inventions for ⚡ Convergence → Plug into Crisis → Clear 1 Roadblock Challenger → Vision Reveal`).
-    - Regular Quests keep the stepped [briefing-ui.js](../js/briefing-ui.js) walk (with 1-click skip) → fly Crisis cards into Lane 4 ([crisis-introduction.js](../js/crisis-introduction.js)) + pin Town `rules` visibly at the top of Lane 4.
+    - Regular Quests retain the stepped briefing and display crises and town rules in Lane 4.
 
 13. **Mobile Snap-Swipe, Keyboard Accessibility & Ecosystem Integration:**
     - Below `768px`, render the 4 lanes as **horizontal `scroll-snap` columns** with a sticky 4-step mini-circuit navigation bar at top, backed by **Tap-to-Connect / Fuse** menus on every card (also providing full keyboard playability without pointer drag).
     - **Collector Cards** ([collector-cards.js](../js/collector-cards.js)) drop a `🃏 Collected` Milestone (`card.capability`) into Lane 1 + deal `card.useCases` into Lane 2, granting `0$` Budget cost on the first Invention built from that card.
-    - Migrate legacy hex `Continue` snapshots ([continue.js](../js/cloud/continue.js)), sync `pathway-board/v2` across Hotseat & Online Friends Rooms, render the 4-Lane Circuit in [puzzle-share.js](../js/puzzle-share.js), and extend [skills/future-forge-quest](../skills/future-forge-quest) with optional `ontology` support.
+    - Continue restores the pathway board. Hotseat and Friends Rooms sync the same board model. Puzzle sharing exports the four-lane view.
 
 ### 1.2 Must preserve
 
@@ -111,15 +110,15 @@ Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-
 
 | Existing module / file | Current role | Planned change |
 |---|---|---|
-| `index.html` (`#screen-title`, `#screen-workshop`) | Title CTAs; 3-column workshop with `#solo-tech-library`, `#hex-tile-create`, `#hex-board-wrap`, `#pathway-panel`, `.vision-panel` | Add `Try a 90-Second Quest →` CTA; convert `#screen-workshop` to 2-Zone layout (`#ontology-board-wrap` 4 lanes + `.vision-panel`); rename HUD `Support` → `Goodwill`; unify Calendar bar; retire `#pathway-panel`. |
-| `css/styles.css` | Hex board, rail drawers, `data-workshop-stage` rules | Replace hex-grid styles with 4-lane grid, Timeline Spine cards, SVG Bezier wire states (solid, dashed-early, pulsing, roadblocked), Alchemy Fusion cards, and `<768px` `scroll-snap` layout. |
-| `js/hex/evaluate.js` & `js/hex/crisis-delta.js` | Pathway fingerprinting, heuristic/AI score blending, timing %, convergence factor, crisis delta clamping | Move pure evaluation math into `js/board/evaluate.js` and `js/board/crisis-delta.js`, keyed by `pathway.id` / content fingerprint and explicit `wires` instead of hex adjacency (`q, r`). |
-| `js/hex/board-state.js`, `js/hex/board-ui.js`, `js/hex/hex-workshop.js`, `js/hex/hex-tile-grid.js`, `js/hex/hex-label.js` | Hex coordinate state, SVG hex rendering, drag-to-hex orchestration | Remove in Phase 1; replace with `js/board/board-state.js`, `js/board/board-ui.js`, and `js/board/pathway-workshop.js`. |
+| `index.html` | Workshop shell | Hosts the board and side panel. |
+| `css/styles.css` | Workshop styles | Lanes, wires, and full-screen dialogs. |
+| `js/board/evaluate.js` and `js/board/crisis-delta.js` | Evaluation | Pathway scoring, timing, and crisis deltas. |
+| `js/board/pathway-model.js` and `js/board/pathway-workshop.js` | Board behavior | Pathways, wires, roadblocks, and the Innovation Workbench. |
 | `js/data.js`, `predictions/default.json`, `js/capability-trend.js`, `js/trend-chart.js` | `TECHS` (29 items), dated milestones/predictions, log-scale trend curves | Read via `js/ontology/catalog-ontology.js` to build instant Lane 1 Timeline Spines + Lane 2 general Use Cases; mount `trend-chart.js` inline/popover from Lane 1's `📈 Log chart` button. |
 | `js/capability-explorer.js` | Standalone top-of-column capability explorer | Fold its trend/source readout cleanly into Lane 1's `📈 Log chart` expansion so users don't see duplicate trend widgets. |
-| `js/collector-cards.js` | Collection dialog minting free single-tech hex tiles | Wire through `js/ontology/collector-ontology.js` to drop `🃏 Collected` Milestone + `useCases` into Lanes 1–2 with `0$` first-invention cost. |
-| `js/crisis-introduction.js` & `js/workshop-stage.js` | Post-briefing crisis card flight to SVG hexes; `crises → invent → active` staging | Retarget flight destination rectangles to Lane 4 Crisis slots; keep calm staging (`crises` hides Lanes 1–3 until Crisis cards land in Lane 4). |
-| `js/tutorial.js` | 1,595-line exact-typing Paddy Step Wells hex tutorial | Replace with concise 90-second zero-typing Quick-Try Mini-Quest controller on the 4-Lane Board. |
+| `js/collector-cards.js` | Collection dialog | Collect a capability and deal it into Lanes 1–2. |
+
+| `js/tutorial.js` | Quick Try | Guided walkthrough of the four lanes and Workbench. |
 | `js/guided-tour.js` & `js/concept-cards.js` | `?` next-step coach-mark; auto-popping Friend's-seven concept cards | Update `resolveTourStep` selectors to the 4 lanes; disable auto-open on `resolveConceptCard` while keeping all 7 Concept Cards browsable inside `?`. |
 | `js/multiplayer/hotseat-bridge.js`, `js/multiplayer/room-bridge.js`, `js/rooms/room-manager.mjs` | Per-seat board sync & action validation | Accept/sync `pathway-board/v2` snapshots (`preferIncomingBoard`, `mergeBoardArt`). |
 | `js/cloud/continue.js` & `js/puzzle-share.js` | Cloud/local run restore; PNG share export | Add `migrateToPathwayBoard()` on restore; render high-DPI 4-Lane Circuit + Future Vision in `puzzle-share.js`. |
@@ -274,21 +273,21 @@ Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-
 
 ## 4. Phased implementation plan
 
-### Phase 1: Ontology data layer, hex-grid removal, and core 4-Lane Board (`Solo` foundation)
+### Phase 1: Ontology data layer and core four-lane board
 
 **Files to create:**
 - `js/ontology/catalog-ontology.js` + `js/ontology/catalog-ontology.test.js`
 - `js/ontology/grounding-parser.js` + `js/ontology/grounding-parser.test.js`
 - `js/ontology/collector-ontology.js` + `js/ontology/collector-ontology.test.js`
 - `js/ontology/index.js`
-- `js/board/crisis-delta.js` + `js/board/crisis-delta.test.js` (ported from `js/hex/`)
+- `js/board/crisis-delta.js` and its tests
 - `js/board/board-state.js` + `js/board/board-state.test.js`
 - `js/board/evaluate.js` + `js/board/evaluate.test.js`
 - `js/board/board-ui.js` + `js/board/board-ui.test.js`
 - `js/board/pathway-workshop.js` + `js/board/pathway-workshop.test.js`
 
 **Files to modify / remove:**
-- Remove `js/hex/hex-tile-grid.js`, `js/hex/hex-label.js`, `js/hex/board-ui.js`, `js/hex/hex-workshop.js`, `js/hex/polarity.js`, `js/hex/lights.js`, `js/hex/board-state.js`, `js/hex/evaluate.js`, `js/hex/crisis-delta.js` and their superseded hex-geometry tests (updating all imports across `js/`, `portal/`, `scripts/`, and `test/`).
+
 - Update `index.html`, `css/styles.css`, and `js/game.js` to mount the **2-Zone Workspace** and 4-Lane Board (`Lane 1` Timeline Spine + `+ Add Tech` popover + inline `📈 Log chart` via `js/trend-chart.js`; `Lane 2` instant Use Case dealing + `+ Custom use case`; `Lane 4` Crisis slots).
 
 **Phase 1 verification:**
@@ -347,10 +346,10 @@ Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-
      5. Clear 1 **Stakeholder Wire Roadblock** (1-click or custom reply),
      6. Declare the Pathway holds → Future Vision transformation reveal!
 3. **Regular Quest Crisis Flight:**
-   - Update `js/crisis-introduction.js` and `js/workshop-stage.js` so post-briefing Crisis cards animate cleanly into Lane 4's Crisis slots while keeping Stage 0 (`crises`) calm until arrival.
+   - Show the crisis cards in Lane 4 after the briefing.
 
 **Phase 4 verification:**
-- Rewrite `js/tutorial.test.js` and `js/crisis-introduction.test.js` for the 6-beat Quick-Try flow and Lane 4 landing; verify keyboard-only and reduced-motion completion.
+- Verify the Quick Try flow with keyboard navigation and reduced motion.
 
 ---
 
@@ -364,7 +363,7 @@ Future Forge is an inventing practice ([what-is-future-forge.md](what-is-future-
    - Selecting a collected card injects its `🃏 Collected` Milestone + `useCases` into Lanes 1–2 and marks the first Lane 3 Invention derived from it as `0$` Budget cost.
 3. **Multiplayer, Cloud Continue & Share Puzzle:**
    - Update `js/multiplayer/hotseat-bridge.js`, `js/multiplayer/room-bridge.js`, and `js/rooms/room-manager.mjs` to validate and sync `pathway-board/v2` boards across seats and spectators.
-   - Add `migrateToPathwayBoard()` in `js/cloud/continue.js` (and local run restore) so legacy hex-board saves convert placed islands and crisis touches into Lane 3 Pathways and Lane 4 Wires without data loss.
+   - Restore older Continue snapshots through `migrateToPathwayBoard()` in `js/board/pathway-model.js`.
    - Update `js/puzzle-share.js` to render a crisp, self-contained PNG of the **4-Lane Circuit + Future Vision + Crisis meters**.
 
 **Phase 5 verification:**

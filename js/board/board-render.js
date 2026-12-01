@@ -1984,12 +1984,12 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
 function renderRoadblockModal(ch, isTutorial) {
   const meta = challengerMeta(ch.angle);
   return `<div class="ontology-modal-scrim" data-action="close-roadblock-scrim">
-    <div id="ontology-roadblock" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" data-dialog-screen="${escapeHtml(ch.id)}" aria-labelledby="hex-tile-popup-title">
+    <div id="ontology-roadblock" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" data-dialog-screen="${escapeHtml(ch.id)}" aria-labelledby="roadblock-dialog-title">
       <div class="ontology-roadblock-banner">
         <img class="ontology-roadblock-portrait" src="${escapeHtml(meta.visual)}" alt="" />
         <div>
           <span class="ontology-crisis-role">Wire Roadblock · ${escapeHtml(meta.subtitle)}</span>
-          <h3 id="hex-tile-popup-title">${escapeHtml(meta.label)} ${lampDot(ch.lamp, ch.answerPending)}</h3>
+          <h3 id="roadblock-dialog-title">${escapeHtml(meta.label)} ${lampDot(ch.lamp, ch.answerPending)}</h3>
           <p class="ontology-roadblock-speech">${escapeHtml(ch.speech || "")}</p>
         </div>
       </div>

@@ -201,11 +201,11 @@ describe("invent-phase", () => {
     assert.equal(pilotLocked.pilot, false);
   });
 
-  it("hex concerns stay inventable and do not open deploy", () => {
+  it("pathway roadblocks stay inventable and do not open deploy", () => {
     const summoned = {
       inventPhase: "invent",
       concernsSummoned: true,
-      hexBoard: { concernsSummoned: true, tiles: {} },
+      pathwayBoard: { concernsSummoned: true, tiles: {} },
       challengePassed: false,
       deployStage: "none",
     };

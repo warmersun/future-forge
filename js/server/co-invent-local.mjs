@@ -41,17 +41,18 @@ import {
 } from "../idea-cards.js";
 import { localWorkbenchLensDrafts } from "../board/workbench-methods.js";
 import { localScrutinyProposals } from "../scrutiny-shared.js";
-import { heuristicConverges, clampPathwayScore } from "../hex/evaluate.js";
-import { scopeCrisisScore } from "../hex/crisis-delta.js";
+import { heuristicConverges, clampPathwayScore } from "../board/evaluate.js";
+import { scopeCrisisScore } from "../board/crisis-delta.js";
 import { predictionsBankForContext, provisionalScenarioTiming, sanitizeSourceInquiry } from "../companion-context.js";
 
 /** Appended to invent/challenge modeHints when capability truth matters. */
 const GROUNDING_HINT =
   " If context.grounding is present, treat it as authoritative Quest source-of-truth along its chain (product category, capabilities, trends/predictions, milestones, unlocked use cases → applications, honest limits); prefer that grain over generic tech-id encyclopedia; do not invent contradicting facts. If context.sourceConstraint is set, it is a separate limit on the cited episode or post and is not capability truth: an idea, opinion, trend, or prediction is not current capability; a milestone is only as firm as its evidence status; disagreement is valid; do not say the game verified the source; do not require agreement or a product purchase.";
 
-/** Hex workshop: apply buttons focus emTech / fill mint-box or pathway how, not essay/stack. */
-const HEX_INVENT_HINT =
-  " Hex invent: the learner mints invention tiles on a hex board. There is no inventionName. hexBoard.pathways[] is each connected island of PLACED tiles as ONE invent (howText = that island's inventHow). Geometry says which pathway addresses which given — there is no board-wide how. proposals.addTechIds focus the emTech picker. When you draft how something works, put the full draft sentences in message AND the same text in proposals.inventionHow (the button applies that field; the player must be able to read it). Set proposals.howTarget to mint or pathway, and put the same draft in proposals.inventionHow. mint fills the How it works box for a new tile they still mint and place — the button is **Use as how it works**. Use mint when they want a new tile, the invent card, or to mint; when no island is placed; or when several islands are placed and they did not name one. pathway fills one placed pathway's how — the button is **Set as this pathway's how**. Use pathway when they are talking about an island already on the board. When more than one island is placed, put that emTech id in proposals.howTechId. One island, and they are not asking for a new tile, is pathway. A placed pathway does not by itself make this draft the pathway how. Leave inventionName and inventionImpact empty/null. hexBoard.convergences[] lists pairs already judged to converge (techNames, title, reason, factor). Explain one when it matters. Do not claim a convergence that is not listed.";
+/** Pathway Workshop: apply buttons focus emTech / fill mint-box or pathway how, not essay/stack. */
+const PATHWAY_INVENT_HINT =
+  "The learner builds ideas in the Innovation Workbench and commits them to pathways on the four-lane board. Explicit connections show which crises a pathway addresses. Use pathwayBoard.pathways[] for existing pathways and pathwayBoard.convergences[] for recorded synergies. Do not claim a convergence that is not listed. Suggest technologies with proposals.addTechIds to open their detail. Put the full mechanism in both message and proposals.inventionHow. Set proposals.howTarget to mint for a new Workbench draft or pathway to update an existing pathway. For a specific pathway among several, set howTechId to one of its technologies. When the intended existing pathway is unclear, use mint. Leave inventionName and inventionImpact empty.";
+
 
 /** Appended to invent modeHints when tutor mode is active. */
 const TUTOR_HINT =
@@ -678,16 +679,16 @@ function resolveStack(context, targetCount = 4) {
 }
 
 /**
- * Hex apply fields for a how-draft.
+ * Pathway apply fields for a how-draft.
  * One placed island → pathway. Zero or several → mint.
  * Several islands: name the focused emTech so apply stays on that card.
  */
-function hexHowProposal(context) {
-  if (!context?.hexInvent) {
+function pathwayHowProposal(context) {
+  if (!context?.pathwayInvent) {
     return { howTarget: null, howTechId: null };
   }
-  const pathwayCount = Array.isArray(context.hexBoard?.pathways)
-    ? context.hexBoard.pathways.length
+  const pathwayCount = Array.isArray(context.pathwayBoard?.pathways)
+    ? context.pathwayBoard.pathways.length
     : 0;
   const howTarget = pathwayCount === 1 ? "pathway" : "mint";
   const howTechId =
@@ -826,58 +827,6 @@ function localCoInvent({ mode, messages, context }) {
     return { source: "local", summary: "", proposals: base, teaching: [] };
   }
 
-  if (mode === "evaluate-neighbors") {
-    const givens = context.hexEval?.givens || [];
-    const lights = givens.map((g) => {
-      const n = Array.isArray(g.neighbors) ? g.neighbors : [];
-      const priorLv = String(g.prior?.level || "").toLowerCase();
-      const priorOk =
-        priorLv === "red" || priorLv === "yellow" || priorLv === "green";
-      if (!n.length) {
-        return {
-          id: g.id,
-          level: "red",
-          reason: g.prior?.note || "Still unanswered.",
-        };
-      }
-      if (g.kind === "concern") {
-        const hasAnswer = Boolean(String(g.playerAnswer || "").trim());
-        let level = hasAnswer ? (priorOk ? priorLv : "yellow") : "red";
-        if (level === "green") level = "yellow";
-        if (!hasAnswer) level = "red";
-        return {
-          id: g.id,
-          level,
-          reason:
-            g.prior?.note ||
-            (hasAnswer
-              ? "Written answer is on file — confirm the pathway honestly holds it."
-              : "Still unanswered — docking is not enough."),
-        };
-      }
-      let level = priorOk ? priorLv : "yellow";
-      const mature = n.some((x) => x.mature);
-      if (!priorOk) {
-        level = mature ? "green" : "yellow";
-      }
-      return {
-        id: g.id,
-        level,
-        reason:
-          g.prior?.note ||
-          (mature
-            ? "A mature idea is touching this light."
-            : "An idea touches but may not be enough yet."),
-      };
-    });
-    return {
-      source: "local",
-      message: "Board lights updated from pathway clusters.",
-      proposals: base,
-      teaching: [],
-      lights,
-    };
-  }
 
   if (mode === "score-pathway") {
     const invs = Array.isArray(context.pathway?.inventions)
@@ -1217,7 +1166,7 @@ function localCoInvent({ mode, messages, context }) {
           .join(" + ")}**. ` +
         `That combo gives you sensing, decision, and real-world action — the skeleton of most transformative systems.\n\n` +
         `Your move: what constraint matters most — cost, equity, speed, or beauty?` +
-        (context.hexInvent
+        (context.pathwayInvent
           ? ` Or hit **Invent with** on a suggested emTech, then Ask for ideas or write how it works.`
           : ` Or hit **Apply techs** and we'll build on them.`),
       proposals: { ...base, addTechIds: selected.length ? [] : toAdd.slice(0, 3) },
@@ -1237,7 +1186,7 @@ function localCoInvent({ mode, messages, context }) {
           })
           .join("\n") +
         `\n\nWhy this mix: coverage across domains beats a single shiny tool. ` +
-        (context.hexInvent
+        (context.pathwayInvent
           ? `Hit **Invent with** on a category, then Ask for ideas or mint a tile — friction is where invention lives.`
           : `Apply the techs, then tell me what feels wrong — friction is where invention lives.`),
       proposals: { ...base, addTechIds: toAdd },
@@ -1260,28 +1209,28 @@ function localCoInvent({ mode, messages, context }) {
         `2. **${alt1}**\n` +
         `3. **${alt2}**\n\n` +
         `Apply the top pick, or type your own twist in the name field.`,
-      proposals: { ...base, inventionName: context.hexInvent ? null : name },
+      proposals: { ...base, inventionName: context.pathwayInvent ? null : name },
       teaching: [],
     };
   }
 
   if (mode === "draft-how") {
     const how = draftHow(context, selected.length ? selected : stack, map);
-    const hexHow = hexHowProposal(context);
-    const hexClose =
-      hexHow.howTarget === "pathway"
+    const pathwayHow = pathwayHowProposal(context);
+    const applyHint =
+      pathwayHow.howTarget === "pathway"
         ? `\n\nHit **Set as this pathway's how** to save this as how the placed pathway works. What's the one step only a human should still own?`
-        : hexHow.howTarget === "mint"
-          ? `\n\nHit **Use as how it works** to drop this into How it works, then Mint tile if it feels like yours. What's the one step only a human should still own?`
+        : pathwayHow.howTarget === "mint"
+          ? `\n\nHit **Use as how it works** to open an editable idea in the Innovation Workbench. What's the one step only a human should still own?`
           : `\n\nEdit it until it sounds like *your* invention. What's the one step only a human should still own?`;
     return {
       source: "local",
-      message: `Here's a draft mechanism you can steal, remix, or fight with:\n\n` + how + hexClose,
+      message: `Here's a draft mechanism you can steal, remix, or fight with:\n\n` + how + applyHint,
       proposals: {
         ...base,
         addTechIds: selected.length ? [] : toAdd.slice(0, 4),
         inventionHow: how,
-        ...hexHow,
+        ...pathwayHow,
       },
       teaching: teachingFor(selected.length ? selected : stack, map, 3),
     };
@@ -1397,7 +1346,7 @@ function localCoInvent({ mode, messages, context }) {
         ...base,
         inventionHow: how,
         addTechIds: selected.length ? [] : toAdd.slice(0, 3),
-        ...hexHowProposal(context),
+        ...pathwayHowProposal(context),
       },
       teaching: teachingFor(stack, map, 2),
     };
@@ -1441,7 +1390,7 @@ function localCoInvent({ mode, messages, context }) {
 
 export {
   GROUNDING_HINT,
-  HEX_INVENT_HINT,
+  PATHWAY_INVENT_HINT,
   TUTOR_HINT,
   resolveGrounding,
   resolveSourceConstraint,

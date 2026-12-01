@@ -506,7 +506,7 @@ export const MISSIONS = [
  * emTech catalog — broad categories, always pickable.
  * readyYear = soft horizon hint only (when "near" use cases get more common), NOT a lock.
  */
-/** World polarity — bits | atoms | split (converter). See docs/workshop-hex-invent-surface.md */
+/** World polarity — bits | atoms | split (converter). Used for pathway bridge hints. */
 const TECH_WORLD = {
   computing: "bits",
   quantum: "bits",

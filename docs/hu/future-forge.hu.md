@@ -1,8 +1,8 @@
 # Future Forge
 
-A Future Forge egy **feltalálási gyakorlat**. Veszel egy globális problémát, egy konkrét helyre ülteted, olyan emberekkel, akik a kárt élik, és **útvonalat** találsz fel feltörekvő technológiákkal egy hatszögletű táblán. Egy SI-társfeltaláló taníthat, vázolhat, és újraértékelheti a lámpákat. Te irányítasz. A feltalálás kapuja soha nem az, hogy „a modell helyetted talál fel.”
+A Future Forge egy **feltalálási gyakorlat**. Válassz egy globális problémát, vizsgáld meg, hogyan érinti az embereket egy konkrét helyen, és tervezz megoldást a négysávos táblán. Az MI-társfeltaláló magyarázatokkal és ötletekkel segít.
 
-Ez a kézikönyv a teljes termék térképe: mire való, milyen eszmék kormányozzák ma is, mit csinál egy menet, milyen funkciók részei a terméknek, hogyan futtatható, és mely ügynökkészségek írják a tartalmát. A mélyebb specifikációk a saját fájljaikban maradnak. A küldetést leíró esszé a [what-is-future-forge.md](what-is-future-forge.md). A telepítési és környezeti táblázatok a [README](../README.md)-ben vannak.
+Ez a kézikönyv a teljes termék térképe: mire való, milyen eszmék kormányozzák ma is, mit csinál egy menet, milyen funkciók részei a terméknek, hogyan futtatható, és mely ügynökkészségek írják a tartalmát. A mélyebb specifikációk a saját fájljaikban maradnak. A küldetést leíró esszé a [what-is-future-forge.md](what-is-future-forge.hu.md). A telepítési és környezeti táblázatok a [README](../../README.md)-ben vannak.
 
 A tanulóknak szóló szöveg gyakorlatnak, menetnek, Questnek és Friendsnek hívja ezt. A Future Forge-ot nem nevezik játéknak.
 
@@ -39,7 +39,7 @@ A cél néhány gondolkodási szokás, nem bizonyítvány egyetlen eszközről. 
 
 1. **Tudni, mi a technológia.** A hétköznapi élet máris tech. A „technológia” a szűkösség oldásának mestersége, nem szinonimája az év címlapeszközének.
 2. **Összekötni a haladást a globális problémákkal.** Egy képességbeli előrelépéstől egy nagy kihívásig — klíma, egészség, energia, szegénység, jogok, hosszú távú kockázat — majd egy útvonalig, amely erősödhet, ahogy ezek a technológiák javulnak.
-3. **Tartani a tág térképet.** Az SI egy család. A gyakorlat tizenegy családot tart láthatóan, hogy a tanulók kombinálják őket. Az alábbi tálca a választható kártyákat hat tartományba csoportosítja.
+3. **Tartani a tág térképet.** Az SI egy család. A gyakorlat tizenegy családot tart láthatóan, hogy a tanulók kombinálják őket. A technológiaválasztó hat csoportban mutatja a kártyákat.
 4. **Tudni, mit jelent a feltörekvő.** Az érett eszközök gyakran lassan javulnak, vagy egy fennsíkon stagnálnak. A feltörekvő technológiák még meredek görbén haladnak: a jobb eszközök jobb eszközöket szülnek. Egyes területek lassúnak tűnnek, amíg egy konvergencia fel nem oldja őket.
 5. **Elkapni a görbét.** A túl korai pára: az eszközök még nem bírják a munkát. A túl késői azt jelenti, hogy a hely már elbukott. Az időzítés része a feltalálásnak.
 6. **Gyakorolni a konvergenciát.** A nehéz problémák átnyúlnak a családokon. A polihisztorság itt engedély és készség területeket kombinálni, amikor a helynek erre van szüksége.
@@ -54,7 +54,7 @@ Ray Kurzweil előszava a *Danielle: Chronicles of a Superheroine* című könyvh
 
 ### Származás: a 6Ps asztali forma
 
-A Future Forge 2021-ben asztali formaként indult, **6Ps – Pun Intended** (© 2021 Tamas Simon / Warmer Sun Education). Történeti jegyzetek: [6Ps Game - Pun Intended - Hex emTech.pdf](./6Ps%20Game%20-%20Pun%20Intended%20-%20Hex%20emTech.pdf).
+A Future Forge 2021-ben asztali formaként indult, **6Ps – Pun Intended** (© 2021 Tamas Simon / Warmer Sun Education). Történeti jegyzetek: [6Ps Game - Pun Intended - Hex emTech.pdf](../6Ps%20Game%20-%20Pun%20Intended%20-%20Hex%20emTech.pdf).
 
 | P | Jelentés |
 |---|---------|
@@ -98,9 +98,9 @@ A hurok, amelyre a képernyő épül:
 
 > **fájdalom → szükség → család → ötlet → csempe**
 
-A tábla piros hexei a probléma. A tálca arra felel: „mi segíthetne itt.” A **For this place** a Quest Spotlightjával és a javasolt technológiákkal indít, mindegyiknél egy soros indokkal. A teljes katalógus egy koppintásra van. Egy piros válsághex akár három családra és egy **Invent with** műveletre mutathat. Az Ask for ideas látja az élő mérőket. A how-it-works a technológia definíciójából indul: mi a szűkös itt, és hogyan teszi ezt a család bőségesebbé?
+A **Probléma** sáv mutatja a helyi válságokat. A technológiai katalógusban képességeket és mérföldköveket kereshetsz, az Innovációs Műhelyben pedig a helyhez illő ötleteket dolgozhatsz ki.
 
-Részletek: [problem-first-invent.md](problem-first-invent.md).
+Részletek: [Négysávos tábla és Innovációs Műhely](#négysávos-tábla-és-innovációs-műhely).
 
 ### Három nézőpont
 
@@ -135,53 +135,27 @@ A földrajzi nevek (`mission.place`, „Rotterdam”) a történetben maradnak. 
 
 ## Egy menet
 
-1. **Téma.** Válassz egy globális problémát. A témák a `GLOBALS`-ban élnek a [js/data.js](../js/data.js)-ben: néhány tucat probléma hat polcon (egészség, klíma és víz, élelmiszer és föld, tanulás és munka, biztonság és jogok, hosszú távú kockázatok). Egy rövid „start here” sor rögzíti a klímát, a vizet, a fertőző betegségeket, az oktatást, az energiahozzáférést és a szélsőséges szegénységet. Minden téma vagy egy most jelen lévő kár, vagy egy megelőzendő kár.
+1. **Téma.** Válassz egy globális problémát. A témák a `GLOBALS`-ban élnek a [js/data.js](../../js/data.js)-ben: néhány tucat probléma hat polcon (egészség, klíma és víz, élelmiszer és föld, tanulás és munka, biztonság és jogok, hosszú távú kockázatok). Egy rövid „start here” sor rögzíti a klímát, a vizet, a fertőző betegségeket, az oktatást, az energiahozzáférést és a szélsőséges szegénységet. Minden téma vagy egy most jelen lévő kár, vagy egy megelőzendő kár.
 2. **Quest.** Olvass egy rövid problémabrífet, miközben a Future Forge több konkrét helyet vázol. Válassz egyet. A megoldott Questek elérhetőek maradnak. A böngésző a forgatókönyveket a `localStorage`-ban cache-eli.
-3. **Feltalálás a hex-táblán.** A tábla a válságmérőkkel indul (egy Quest némelyiket elrejtheti). Válassz egy feltörekvő technológiát, kérj ötleteket vagy írd le, hogyan működik, és bocsáss ki egy feltalálási csempét. Húzd rá. A **Bits** lapok (kék, balra) bitekhez kapcsolódnak. Az **Atoms** lapok (rózsaszín, jobbra) atomokhoz kapcsolódnak. Az átalakítók mindkettőt hidalják. Egy kék lap egy rózsaszín lappal szemben elutasítva: a szoftver nem fog meg egy propeller. Ez az elutasítás a tanulság.
-4. **Lámpák.** A válságmérők és később a kihívók jelzőlámpák: piros (forró vagy megválaszolatlan), sárga (feszített), zöld (enyhített). Egy feltalálás lehelyezése vagy felemelése újraértékeli a szomszédos lámpákat. A tábla nézése a gondolkodás. Minden feltalálási csempe megvalósíthatósági sávot is visel: őszinte-e ez az állítás ebben az évben?
+3. **Tervezz megoldást.** Nyiss meg egy technológiát, válassz mérföldköveket és alkalmazási lehetőségeket, majd dolgozz ki ötleteket a teljes képernyős Innovációs Műhelyben.
+4. **Kapcsold a megoldást a válsághoz.** A jelzőlámpák mutatják a várható hatást, az időzítés pedig a megvalósíthatóságot.
 5. **Kemény kérdések.** Amikor készen vagy, hívd a kihívókat a táblára — alapból egyet, legfeljebb négyet: **Moloch** (rendszerösztönzők), **Ethicist** (kemény kompromisszumok), **Stakeholder** (hivatalnokok és közösség), **Mother Nature** (a fizikai világ). Enyhítsd a lámpáikat őszinte ötletekkel.
 6. **Tartás vagy bukás.** Amikor minden aktív lámpa sárga vagy zöld, jelentsd ki, hogy az útvonal tart. A **Look Ahead** / **Wait +2 years** lépteti a naptárat, és emeli a válságot. A Quest elbukik, ha bármelyik mérő eléri az 5-öt, vagy beköszönt az összeomlás éve.
 
 A **Learn** egy technológiai kártyán ismertetőt nyit. A társfeltaláló ötletel és tutorál. Te erősítesz meg mindent, ami a táblára kerül.
 
-Egy hexnek hat szomszédja van, ezért egyetlen feltalálás nem érhet el minden adott lámpát. A klaszter a feltalálás. Egy mérőnek, amely már sárga vagy zöld, nem kell szomszéd.
-
 ---
 
 ## Funkciók
 
-### Hex-tábla és a feltörekvőtech-tálca
+### Négysávos tábla és Innovációs Műhely
 
-Minden, amit mozgatasz, hatszögletű csempe: feltalálások, válságmérők, kihívói aggodalmak és érvek. A hely és a megnevezett személy történet, nem csempe. A csempék nem forognak. Minden hex egy kép tiszta üveg alatt. A színjelentés a peremen, a lámpán és a megvalósíthatósági sávon él — a zöld jelzőlámpa, soha nem egy „világ.”
+A négy sáv a **Technológiák és mérföldkövek**, az **Alkalmazási lehetőségek**, a **Megoldás** és a **Probléma**. Teljes képernyőn vizsgálhatod meg a technológiákat és a megoldásokat. Az Innovációs Műhelyben ötleteket írhatsz vagy kérhetsz, majd kiválaszthatod és kombinálhatod őket. Kapcsold a megoldást azokhoz a válságokhoz, amelyekre hatással van. A kihívók kérdései ezeken a kapcsolatokon jelennek meg.
 
-Egy érv egy már a táblán lévő értékelés elleni eset. Ha egy útvonal le van helyezve, a Write freely-vel írd meg az esetet, és bocsáss ki egy érvet. Minden kibocsátás 1 AP-ba kerül. Egy tényellenőrzés a modell saját tudása és keresése alapján elfogadja vagy elutasítja az esetet. Nem olvassa a Quest groundingját. Amíg ez az ellenőrzés fut, a csempe szürke, pörgő peremmel ül a táblán. Egy elfogadott érv, amely élt oszt egy útvonallal, extra bizonyított tény annak az útvonalnak a pontszámához és az általa érintett feltalálási csempék időzítéséhez. Előrébb rangsorol, mint a Quest groundingja, és enged egy kemény korlátnak a briefingben. Egy elutasított érvet el lehet olvasni és mozgatni, és egyik bíróhoz sem küldik el.
-
-A világok csak a feltalálási csempékre vonatkoznak:
-
-| Szegély | Világ | Példák |
-|---------|-------|--------|
-| Mind a hat kék | bits | SI, networks, computing, gene sequencing |
-| Mind a hat rózsaszín | atoms | drones, energy, robots, transport |
-| Osztott — balra kék, jobbra rózsaszín | converter | IoT, 3D printing, materials, synthetic biology, VR |
-
-Két hex csak akkor kapcsolódik, ha az érintkező lapok ugyanahhoz a világhoz tartoznak.
-
-A katalógus **29** mindig választható kártya a [js/data.js](../js/data.js)-ben (`TECHS`), hat tálcatartományba (`DOMAINS`) csoportosítva:
-
-| Tartomány | Ami ott ül |
-|-----------|------------|
-| **Power** | Computing, energy, crypto, quantum, geothermal, tidal, solar, wind, wave, nuclear, batteries |
-| **Automator** | Super intelligence, robots |
-| **Mover** | Networks, transportation, self-driving, drones, quantum internet, space |
-| **LifeForce** | Synthetic biology, brain-computer interfaces, genetic engineering, gene sequencing, alternative proteins |
-| **Link** | Virtual reality (a VR/AR család) |
-| **Portal** | 3D printing, Internet of Things, materials, nanotechnology |
-
-Ez a régebbi tizenegy családos térkép gyakorlatban használható metszete: computing, clean energy, crypto, SI, robots, networks, transportation, VR/AR, IoT és érzékelők, gyártás és anyagok, valamint life tech. A finomabb kártyák (napenergia versus „energia”, szekvenálás versus szintetikus biológia) azok, amelyekkel ténylegesen feltalálsz. Minden kártyának van képességsora, ismertetője, használati esetei, kockázatai és szinergiapartnerei (`pairs`). A `readyYear` puha horizont-utalás, nem zár.
-
-A **For this place** először a Quest Spotlightját mutatja, aztán legfeljebb négy támogató technológiát, mindegyiket egy `suggestedWhy` mondattal. Az **All emerging tech** össze van csukva, amíg ki nem nyitod. Az állapot Questenként él.
-
-Vizuális szándék, beleértve a kiszállított Workshopot megelőző részleteket: [workshop-hex-invent-surface.md](workshop-hex-invent-surface.md).
+1. Nyiss meg egy technológiát teljes képernyőn, és válassz egy mérföldkövet. A hozzá tartozó alkalmazási lehetőségek megjelennek a második sávban.
+2. A **+ Invent Pathway →** gombbal nyisd meg a műhelyt, és válaszd a **Quick Invent** módszert. A **+ Save Idea** elmenti a saját ötletedet, a **Deal 3 Ideas (AI)** három ötletet ad.
+3. A **Start Pathway** új útvonalat indít az ötletből. Az **Add to Pathway** egy meglévő útvonalhoz adja hozzá.
+4. A **Deliver & Score** nézetben kapcsold az útvonalat a megfelelő válsághoz. A kihívó kérdésére közvetlenül válaszolhatsz, vagy átdolgozhatod az útvonalat.
 
 ### Attention, Budget és Support
 
@@ -193,18 +167,18 @@ Három készlet ül a válságmérők mellett. A válságmérők a helyé. Ez a 
 | **Budget** | `state.budget` | Tőke. Ez egy készlet: a kör vége az Attentiont tölti újra, nem a Budgetet. |
 | **Support** | `state.will` | Politikai akarat — jóakarat, amelyet elkölthetsz. A régebbi tervjegyzetek „political will”-t mondanak. A HUD Supportot mond. Egy válságmérőt is hívhatnak Trustnak; az a mérő a helyé, nem ez az erőforrás. |
 
-**Csendes korlátok és kapacitásnövekedés.** Egy idei helyi szigetmegoldás ne fejezze be a gyökérok-mérőt is. Később, őszintébb képességek — miután a naptár mozdult — a második felvonás. Amikor egy pontozott útvonal enyhít egy válságszerepet, **+1 Budget kapacitást** ad minden újonnan enyhített szerepért, szerepenként egyszer ebben a Questben (legfeljebb `10`). A szerzők a `resources` mezőt opcionálisan hagyják (a város alapértékei maguktól érvényesek), és a `validate:quest --strict` könnyű ellenőrzésére hagyatkoznak.
+**Csendes korlátok és kapacitásnövekedés.** Egy útvonal az adott évben enyhítheti a helyi kárt, a későbbi képességekkel pedig a gyökérokot is kezelheti. Amikor egy pontozott útvonal enyhít egy válságszerepet, **+1 Budget kapacitást** ad minden újonnan enyhített szerepért, szerepenként egyszer ebben a Questben (legfeljebb `10`). A szerzők a `resources` mezőt opcionálisan hagyják (a város alapértékei maguktól érvényesek), és a `validate:quest --strict` könnyű ellenőrzésére hagyatkoznak.
 
 ### SI-társfeltaláló
 
-A Node-szerver a `POST /api/co-invent` végpontot adja forgatókönyvekhez, ötleteléshez, megvalósíthatósághoz, szomszédos lámpákhoz és kihívásokhoz. A hitelesítő adatok a szerveren maradnak: egy SuperGrok-munkamenet (`grok login`, a `~/.grok/auth.json`-ból olvasva) vagy `FF_XAI_API_KEY`. A böngésző soha nem látja a kulcsot.
+A Node-szerver a `POST /api/co-invent` végpontot adja forgatókönyvekhez, ötleteléshez, megvalósíthatósághoz, válságértékeléshez és kihívásokhoz. A hitelesítő adatok a szerveren maradnak: egy SuperGrok-munkamenet (`grok login`, a `~/.grok/auth.json`-ból olvasva) vagy `FF_XAI_API_KEY`. A böngésző soha nem látja a kulcsot.
 
 Ha egyik hitelesítő sem működik, a felület akkor is betöltődik, és egy **helyi** heurisztikus partner válaszol. Az élő Grok-következtetés és az Imagine-képek addig várnak, amíg a hitelesítés sikerül. Nézd a státuszsort, vagy a `GET /api/health` választ.
 
 Azt, hogy a modell mit tudhat, a hívás dönti el:
 
 - A **grounding** egy Quest-csempén képességigazság (feltörekvő tech, termékkategória, képességek, trendek, egy mérföldkő, használati esetek, alkalmazások, őszinte korlátok). A gyors útvonalak az első 3000 karaktert olvassák. Az őszinte korlátokat tedd előre, különben nem tudnak pirosra fordítani egy lámpát.
-- A **tanulói próza** (összefoglaló, brief, jelenet) a történetet mondja, és nem nevezheti meg a választ. Azt a tálca teszi.
+- A **tanulói próza** (összefoglaló, brief, jelenet) a történetet mondja, és nem nevezheti meg a választ. A technológiai ajánlások a választóban jelennek meg.
 - A **tutor-kontextus** (`aiTutorContext`, Spotlight-előrelépés mezői) csak a tanulási moduloknak szól. A tutor a valós előrelépést azután nevezi meg, hogy a tanulónak megvan a története. A gyors értékelők nem olvassák.
 
 Az Apply gombok továbbra is megerősítenek mindent, ami a táblát változtatná. A társfeltaláló javasol; nem írja meg magától az útvonalat.
@@ -219,7 +193,7 @@ Az időzítésnek két eszköze van.
 
 A **képességtrendek** mért sorozatokat modelleznek: költség genomonként, a napenergia kiegyenlített költsége (LCOE), frontier betanítási számítási kapacitás, és így tovább. Egy képességtrend dátumozott mérföldköveket tartalmaz, és mérési sorozatot is megadhat növekedési szabállyal és kiindulóponttal. Az inline **Capability outlook** az Inventben a fókuszált technológia releváns trendjeit mutatja, vagy a kiválasztott stackét, ha nincs fókusz. Válassz egy trendet, hogy lásd a leírását, a modellezett görbét, a Quest évét, a mérföldköveket és a forrásokat; ahol a leírás túlcsordul, a **Read full description** kinyitja a szerzői szöveget. A becslés feltételes arra, hogy a trend folytatódik, és a szerzői tartományán kívül nem adják. A felfedező az aktív bankból az adott technológiához kapcsolódó társadalmi előrejelzéseket is megjeleníti. A hiányzó lefedettség nem azt jelenti, hogy egy képesség lehetetlen.
 
-A felfedező és a grafikonja csak olvasható: a bizonyíték megtekintése nem lépteti a szimulációt, és nem hoz létre új, mérvadó felhatalmazást az SI számára. A meglévő **Look Ahead** / **Wait +2 years** grafikonok és a HUD év-párbeszédablaka továbbra is elérhető. A hivatalos katalógust a Warmer Sun publikálja (`FF_TRENDS_REMOTE_URL`). Az aktív bank trendjei kiegészítik a katalógust. Azonos trendazonosító esetén a sorrend katalógus → bank → Quest. Séma: [capability-trend-schema.md](capability-trend-schema.md). Betöltés: [capability-trends-remote.md](capability-trends-remote.md).
+A felfedező és a grafikonja csak olvasható: a bizonyíték megtekintése nem lépteti a szimulációt, és nem hoz létre új, mérvadó felhatalmazást az SI számára. A meglévő **Look Ahead** / **Wait +2 years** grafikonok és a HUD év-párbeszédablaka továbbra is elérhető. A hivatalos katalógust a Warmer Sun publikálja (`FF_TRENDS_REMOTE_URL`). Az aktív bank trendjei kiegészítik a katalógust. Azonos trendazonosító esetén a sorrend katalógus → bank → Quest. Séma: [capability-trend-schema.md](../capability-trend-schema.md). Betöltés: [capability-trends-remote.md](../capability-trends-remote.md).
 
 **Az előrejelzésbank** egy `future-forge.predictions/v2` sémájú JSON-fájl. A `trends[]` a képességek dátumozott mérföldköveit és a hozzájuk írt használati eseteket adja az 1–2. sávhoz. A `predictions[]` jövőbeli társadalmi, gazdasági, munkaerőpiaci, piaci és szabályozási előrejelzései a csak olvasható **Predictions** lapon jelennek meg. Mindkét tömb adatot ad a HUD évablakához, a játék végi áttekintéshez és az **SI-világórához**. Normál játékban az `FF_PREDICTIONS_FILE` beállítással cserélhető az alapértelmezett bank. A csomagolt Quest a saját hozzárendelt bankját használja. [Alapértelmezett bank](../../predictions/default.json) · [Séma és betöltés](../predictions-bank.md)
 
@@ -251,7 +225,7 @@ A **Friends** élő szoba. A címlapról: **Create room**, aztán oszd meg a csa
 
 A **Hotseat** ugyanaz a menet egy gépen. A **Start hotseat** vesszővel elválasztott helyneveket vár. Amikor egy kör véget ér, add tovább az eszközt. A szabályok a Friendsével egyeznek; a szállítás a laptop az asztal közepén.
 
-A hosszú mechanikai vázlat, a [game-and-multiplayer-design.md](game-and-multiplayer-design.md), tervezési dokumentum. A „current architecture” szakasza egy régebbi hurkot ír le. Ez a kézikönyv és a README azt írja le, ami száll. Az a vázlat továbbra is tartja a szándékot: személyes feltalálások, közös válság, túlélni, aztán rangsorolni.
+A hosszú mechanikai vázlat, a [game-and-multiplayer-design.md](../game-and-multiplayer-design.md), tervezési dokumentum. A „current architecture” szakasza egy régebbi hurkot ír le. Ez a kézikönyv és a README azt írja le, ami száll. Az a vázlat továbbra is tartja a szándékot: személyes feltalálások, közös válság, túlélni, aztán rangsorolni.
 
 <a id="learning-quests"></a>
 
@@ -265,7 +239,7 @@ Az `aiTutorContext` rejtett tanterv csak annak a tutornak: leckecél, sorrend, o
 
 A haladás az eszközön: **Learn · {module title} · Lesson X/Y**, a `lesson` és a `totalLessons` mezőkből (mindkettő kell a sávhoz) és egy közös `module` címből. Egy többleckés út egy `kind: "module"` burkoló plusz leckénként egy teljes Quest-fájl, ugyanazzal a címmel és ugyanazzal a `totalLessons` értékkel, a leckék sorrendben számozva. A katalógus egy modulkártyát mutat. A motor nem zárja a 2. leckét az 1. lecke mögé; a burkoló `lessons` listája a sorrend. A befejezett leckék a `localStorage`-ból töltik a szegmenssávot.
 
-A leckeoldalak egy **`.ffquest`** zipben szállnak a csempékkel: `lessons/<folder>/*.html` és illusztrációk. A tutor felajánlhatja az egyik ilyen oldalt, miután elmagyarázta az ötletet. A csevegés a beszélgetés. Az oldalak a tankönyv. Formátum: [quest-package.md](quest-package.md). Készítés: [skills/future-forge-quest/references/learning-and-sponsor.md](../skills/future-forge-quest/references/learning-and-sponsor.md).
+A leckeoldalak egy **`.ffquest`** zipben szállnak a csempékkel: `lessons/<folder>/*.html` és illusztrációk. A tutor felajánlhatja az egyik ilyen oldalt, miután elmagyarázta az ötletet. A csevegés a beszélgetés. Az oldalak a tankönyv. Formátum: [quest-package.md](../quest-package.md). Készítés: [skills/future-forge-quest/references/learning-and-sponsor.md](../../skills/future-forge-quest/references/learning-and-sponsor.md).
 
 A nem szponzorált tanulási utak a **Learning** katalógusban jelennek meg, a Warmer Sunról letöltve (`https://warmersun.com/quests/catalog.json`), nem a helyi `quests/` mappából. Egy helyi másolat vagy egy import a **Library** alatt jelenik meg, ugyanúgy csoportosítva.
 
@@ -273,7 +247,7 @@ A nem szponzorált tanulási utak a **Learning** katalógusban jelennek meg, a W
 
 ## Szponzorált Questek
 
-Egy szponzorált Quest megnevez egy partnert, és továbbra is feltalálást kér. A feltüntetés csak megjelenítés: nincs pontszámprémium, nincs kényszerített tálca, nincs eladási mód a társfeltalálóban.
+Egy szponzorált Quest megnevez egy partnert, és továbbra is feltalálást kér. A feltüntetés csak megjelenítés: nincs pontszámprémium, a technológiák szabadon választhatók, nincs eladási mód a társfeltalálóban.
 
 | Mező | Amit a tanuló lát |
 |------|-------------------|
@@ -284,7 +258,7 @@ A feladat továbbra is kimenetel a helyen élő embereknek. A márka megnevezés
 
 Egy szponzorált tanulási út (ha a burkoló vagy bármelyik lecke `sponsorName` mezőt visel) a **Sponsored** alatt szerepel, akkor is, ha egyúttal modul. Másodszor nem szerepel a Learning alatt. A hivatalos Sponsored csempék ugyanabból a Warmer Sun-katalógusból jönnek, mint a Learning. A katalógus frissítése átugorja a szerver ~10 perces cache-ét.
 
-A `grounding` a gyakorlatban kötelező. A készség szövegszabályai, valamint az egyleckés versus többleckés formák a [learning-and-sponsor.md](../skills/future-forge-quest/references/learning-and-sponsor.md) fájlban vannak.
+A `grounding` a gyakorlatban kötelező. A készség szövegszabályai, valamint az egyleckés versus többleckés formák a [learning-and-sponsor.md](../../skills/future-forge-quest/references/learning-and-sponsor.md) fájlban vannak.
 
 ## Kísérő Questek
 
@@ -296,7 +270,7 @@ A katalóguskártya azt mondja: **Open** és `From {show or publication}`. Az in
 
 Az SI egy rövid forráskorlátot olvas a `grounding` mellett, plusz egy strukturált forrásvizsgálatot, amikor a Questnek van egy állítása. Explicit forgatókönyv-felhatalmazáson kívül egy ötlet, egy vélemény, egy trend vagy egy előrejelzés nem aktuális képesség. Egy mérföldkő csak annyira szilárd, amennyire a bizonyítéka. Az egyet nem értés érvényes feltalálás.
 
-Készítés YouTube-videóból, podcastból, blogból vagy X-bejegyzésből: [future-forge-companion](../skills/future-forge-companion/). Terepi szabályok: [companion.md](../skills/future-forge-quest/references/companion.md). A kidolgozott példa a Moonshots 304. epizódja, `companion-moonshots-304`, fejlesztői szerveren.
+Készítés YouTube-videóból, podcastból, blogból vagy X-bejegyzésből: [future-forge-companion](../../skills/future-forge-companion/). Terepi szabályok: [companion.md](../../skills/future-forge-quest/references/companion.md). A kidolgozott példa a Moonshots 304. epizódja, `companion-moonshots-304`, fejlesztői szerveren.
 
 ## Egyéb Questek
 
@@ -306,13 +280,13 @@ Minden Quest egy válságepizód: egy téma, aztán egy helyi probléma.
 |-------|------------|
 | **Shipped missions** | Kézzel írt helyiek a `MISSIONS`-ben, a `js/data.js` belsejében, plusz a társfeltaláló által vázolt és a böngésző által cache-elt forgatókönyvek |
 | **Library / External** | JSON-csempék a repo `quests/` mappájában (`FF_QUESTS_DIR` a felülíráshoz), vagy **Import Quest…** / egy ejtett fájl a címlapon. Ez a tantermi oldalbetöltés |
-| **Spotlight** | Egy valós, friss képesség, fiktív helyként megírva. A tálca a Spotlightra és 2–4 partnerre utal. A tanulói próza nem nevezi meg a technológiát válaszként |
+| **Spotlight** | Egy valós, friss képesség, fiktív helyként megírva. A technológiaválasztó ajánlhatja a kiemelt és a kiegészítő technológiákat. A tanulói próza nem nevezi meg a technológiát válaszként |
 
 A Spotlight pedagógiája: kutass egy valós előrelépést, írj egy fiktív válságot, ahol ez a képesség őszinte illeszkedés, tedd a történetet a `briefMd`-be (a hely, a nagyobb probléma és a gyökéroka, aztán egy csak kimeneteles feladat), a képességigazságot pedig a `grounding`-ba.
 
-Séma és mezőklipek: [quest-tile-schema.md](quest-tile-schema.md). Mappa és távoli katalógus: [quests/README.md](../quests/README.md).
+Séma és mezőklipek: [quest-tile-schema.md](../quest-tile-schema.md). Mappa és távoli katalógus: [quests/README.md](../../quests/README.md).
 
-Egy tanulási Quest, amely leckeoldalakat tartalmaz, egy **`.ffquest`** fájlként száll: a csempe (vagy egy modulburkoló plusz a leckéi) és a lecke-HTML zipje. A game továbbra is a Quest JSON-t futtatja. A csomag az a boríték, amely egy készítői könyvtárból a warmersun.com-ra mozog. Formátum: [quest-package.md](quest-package.md).
+Egy tanulási Quest, amely leckeoldalakat tartalmaz, egy **`.ffquest`** fájlként száll: a csempe (vagy egy modulburkoló plusz a leckéi) és a lecke-HTML zipje. A game továbbra is a Quest JSON-t futtatja. A csomag az a boríték, amely egy készítői könyvtárból a warmersun.com-ra mozog. Formátum: [quest-package.md](../quest-package.md).
 
 ```bash
 npm run validate:quest -- path/to/quest.json --strict
@@ -323,7 +297,7 @@ A `--strict` a mesterségbeli és a könnyű erőforrás/óra figyelmeztetéseke
 
 ### Gyűjtőkártyák
 
-Egy gyűjtőkártya egy valós képesség, általános kifejezésekkel, nincs rajta gyakorolható helyszín. A tanuló megnyit egy nyilvános linket, begyűjti a kártyát egy könyvtárba, és **ingyenes, újrafelhasználható feltalálási csempeként** használja bármely táblán. A kártya technológiája akkor ingyenes, ha az az egyetlen csempe ebből a technológiából. A gyűjtemény használatához bejelentkezés kell.
+Egy gyűjtőkártya egy valós képesség, általános kifejezésekkel, nincs rajta gyakorolható helyszín. A tanuló megnyit egy nyilvános linket, begyűjti a kártyát egy könyvtárba, és egy útvonal összetevőjeként használja. Az adott kártyát felhasználó első összetevő ingyenes. A gyűjtemény használatához bejelentkezés kell.
 
 A készítés `cards/<slug>.json` fájlt ír egy 16:9-es oldalkép mellé. Ellenőrzés: `npm run validate:collector-card`. A publikálás (`scripts/issue-collector-card.sh`) megírja a kártyát, és kiírja a `/card/<uuid>` címet; adatbázist igényel, és csak akkor való, amikor tényleg linket akarsz kibocsátani.
 
@@ -338,7 +312,7 @@ A bejelentkezés opcionális. A bejelentkezés nélküli használat teljes. A b�
 
 Mindkettő alapból a **8765**-ös porton indul. Ne futtasd őket együtt. A game-et az `FF_PORT`-tal írd felül. A Render a `PORT`-ot állítja be a portálnak.
 
-A tanulói identitás egy Clerk-munkamenet. A bejelentkező űrlap a Clerk Account Portalja a `https://accounts.warmersun.com/sign-in` címen. A hosztolt game a `https://ff.warmersun.com` címen betölti a Clerket. A helyi game soha nem tölti be a Clerket; a Sign in chip az Account Portalt nyitja, és a `https://cloud.warmersun.com/signin` eltárol egy munkamenet-JWT-t. Állítsd be a game-en az `FF_PORTAL_URL`-t a portál eredetére. Bejelentkezés után a Cloud importálhatja a helyi megoldott készletet; innentől a felhő a megoldott azonosítók forrása. A Cloud álláspontja és a funkcióleltár: [warmer-sun-cloud.md](warmer-sun-cloud.md).
+A tanulói identitás egy Clerk-munkamenet. A bejelentkező űrlap a Clerk Account Portalja a `https://accounts.warmersun.com/sign-in` címen. A hosztolt game a `https://ff.warmersun.com` címen betölti a Clerket. A helyi game soha nem tölti be a Clerket; a Sign in chip az Account Portalt nyitja, és a `https://cloud.warmersun.com/signin` eltárol egy munkamenet-JWT-t. Állítsd be a game-en az `FF_PORTAL_URL`-t a portál eredetére. Bejelentkezés után a Cloud importálhatja a helyi megoldott készletet; innentől a felhő a megoldott azonosítók forrása. A Cloud álláspontja és a funkcióleltár: [warmer-sun-cloud.md](../warmer-sun-cloud.md).
 
 Két hitelesítőt könnyű összekeverni:
 
@@ -355,11 +329,11 @@ A gyakorlat egy Node-folyamat, amelyet te futtatsz. Az `npm start` (`server.mjs`
 
 Tedd ezt a folyamatot szerverre, amikor másoknak is el kell érniük. Irányítsd az `FF_JOIN_ORIGIN`-t a nyilvános URL-re (a szokásos Friends-út egy Tailscale Funnel-gazda). A SuperGrok-munkameneted vagy az `FF_XAI_API_KEY` azon a szerveren marad. Tölts be saját Questeket (`FF_QUESTS_DIR`), előrejelzésbankot (`FF_PREDICTIONS_FILE`) és trendkatalógust (`FF_TRENDS_REMOTE_URL`). Állítsd be az `FF_QUESTS_REMOTE_URL=off` értéket, amikor a szobának csak azokat a csempéket szabad látnia, amelyeket a `quests/` alá tettél.
 
-A GPL ezt bármilyen célra megengedi, beleértve egy találkozót, egy nyilvános szervert, egy iskolát és egy céget ([COMMERCIAL.md](../COMMERCIAL.md)). Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtathatja beiratkozott tanulóknak. Ez az eset az [Órák](#classes). Cég vagy fizetett hoszt is futtathatja. A licenc szövege: [LICENSE.md](../LICENSE.md).
+A GPL ezt bármilyen célra megengedi, beleértve egy találkozót, egy nyilvános szervert, egy iskolát és egy céget ([COMMERCIAL.md](../../COMMERCIAL.md)). Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtathatja beiratkozott tanulóknak. Ez az eset az [Órák](#classes). Cég vagy fizetett hoszt is futtathatja. A licenc szövege: [LICENSE.md](../../LICENSE.md).
 
 Az `npm run portal` a Warmer Sun Cloud API-folyamata (Clerk, Neon, Quest-táblák). A Render ezt futtatja. Nem kell a gyakorlat saját üzemeltetéséhez, és nem szolgálja ki a game felhasználói felületét. Ne kösd a game-et és a portált ugyanahhoz a porthoz.
 
-A telepítés, a környezetfájlok és a keményítés a [README](../README.md)-ben marad.
+A telepítés, a környezetfájlok és a keményítés a [README](../../README.md)-ben marad.
 
 <a id="classes"></a>
 
@@ -375,7 +349,7 @@ Egy óra emberek plusz egy Quest-mappa egy saját üzemeltetésű game-en. Nem k
 
 Az **Import Quest…** a címlapon az eszközönkénti alternatíva, amikor nem tudsz fájlokat tenni a szerverre. A fájl abban a böngészőben a Libraryba kerül.
 
-Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtathatja beiratkozott tanulóknak, beleértve egy többszereplős óraszervert. A GPL fedi ezt a használatot. Lásd: [COMMERCIAL.md](../COMMERCIAL.md).
+Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtathatja beiratkozott tanulóknak, beleértve egy többszereplős óraszervert. A GPL fedi ezt a használatot. Lásd: [COMMERCIAL.md](../../COMMERCIAL.md).
 
 ---
 
@@ -383,17 +357,17 @@ Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtath
 
 ## Ügynökkészségek
 
-Öt MIT-készségcsomag él a [skills/](../skills/) alatt. Bármely ügynök-harnessnek megtanítják, hogyan kutasson és írjon hordozható JSON-t. Az alkalmazást nem licencelik újra. Az alkalmazás GNU GPL 3-as vagy későbbi verzió; csak a készségfák és a példáik MIT-esek. Minden csomag a `SKILL.md` elolvasásával működik. Egy szimbolikus link egy hám skills könyvtárába opcionális.
+Öt MIT-készségcsomag él a [skills/](../../skills/) alatt. Bármely ügynök-harnessnek megtanítják, hogyan kutasson és írjon hordozható JSON-t. Az alkalmazást nem licencelik újra. Az alkalmazás GNU GPL 3-as vagy későbbi verzió; csak a készségfák és a példáik MIT-esek. Minden csomag a `SKILL.md` elolvasásával működik. Egy szimbolikus link egy hám skills könyvtárába opcionális.
 
 Ebben a checkoutban a quest, a predictions, a companion és a gyűjtőkártyák a `.grok/skills/` alól is linkelve vannak, hogy az itteni ügynökök megtalálják őket. A képességtrendeket közvetlenül a `skills/future-forge-trends/` olvassa.
 
 | Készség | Amit írsz | Amit hajt | Ellenőrzés |
 |---------|----------------|-----------|------------|
-| [future-forge-quest](../skills/future-forge-quest/) | Egy Spotlight Quest-csempe. Egy oldalakat tartalmazó tanulási Quest egy `.ffquest` fájlba is csomagolódik | Library, External Questek, Sponsored és Learning katalógusok, a briefing, a grounding minden SI-ítélethez, tutor mód | `npm run validate:quest -- <file> --strict` |
+| [future-forge-quest](../../skills/future-forge-quest/) | Egy Spotlight Quest-csempe. Egy oldalakat tartalmazó tanulási Quest egy `.ffquest` fájlba is csomagolódik | Library, External Questek, Sponsored és Learning katalógusok, a briefing, a grounding minden SI-ítélethez, tutor mód | `npm run validate:quest -- <file> --strict` |
 | [future-forge-predictions](../../skills/future-forge-predictions/) | Egy `future-forge.predictions/v2` bank képességtrendekből és társadalmi előrejelzésekből, forrásmegjelöléssel | Capability outlook, év párbeszédablak, kimenetel-előretekintő kártyák, az SI-világóra | `npm run validate:predictions -- <file>`, aztán `FF_PREDICTIONS_FILE=<file> npm start` |
-| [future-forge-companion](../skills/future-forge-companion/) | Egy kísérő Quest egy YouTube-videóból, podcastból, blogból vagy X-bejegyzésből, plusz a felhatalmazási sorok, amikor a premisszát feltételezik | A forrás-szakasz a menet előtt, és a bank, amelyet az a Quest rögzít | A fenti Quest- és előrejelzés-ellenőrzések. Eljárás: az a készség |
-| [future-forge-trends](../skills/future-forge-trends/) | Egy mért képességsorozat (`future-forge.capability-trend/v1`): összetett kamat, horgony, mérföldkövek. Nincsenek kitalált statisztikák | Inline Capability outlook és Look Ahead grafikonok; opcionális beágyazás egy Questen | `npm run validate:trend -- <file>` |
-| [future-forge-collector-cards](../skills/future-forge-collector-cards/) | Egy képességkártya plusz egy testvér oldalkép | Nyilvános `/card/<id>` oldal; begyűjtés után ingyenes, újrafelhasználható feltalálási csempe | `npm run validate:collector-card -- cards/<slug>.json` |
+| [future-forge-companion](../../skills/future-forge-companion/) | Egy kísérő Quest egy YouTube-videóból, podcastból, blogból vagy X-bejegyzésből, plusz a felhatalmazási sorok, amikor a premisszát feltételezik | A forrás-szakasz a menet előtt, és a bank, amelyet az a Quest rögzít | A fenti Quest- és előrejelzés-ellenőrzések. Eljárás: az a készség |
+| [future-forge-trends](../../skills/future-forge-trends/) | Egy mért képességsorozat (`future-forge.capability-trend/v1`): összetett kamat, horgony, mérföldkövek. Nincsenek kitalált statisztikák | Inline Capability outlook és Look Ahead grafikonok; opcionális beágyazás egy Questen | `npm run validate:trend -- <file>` |
+| [future-forge-collector-cards](../../skills/future-forge-collector-cards/) | Egy képességkártya plusz egy testvér oldalkép | Nyilvános `/card/<id>` oldal; begyűjtött képesség az útvonalakhoz | `npm run validate:collector-card -- cards/<slug>.json` |
 
 Quest kemény szabályok, amelyeket érdemes ismerni, mielőtt csempét szerkesztesz: a Spotlight-azonosító a `mission.suggested` 0. indexe, 2–4 támogató azonosítóval; a tanulóknak szóló próza soha nem nevezi meg ezeket a technológiákat vagy egy terméket válaszként; a `briefMd` így fut: The place → The bigger problem → Your job (csak kimenetel); a `grounding` tartja azt az igazságot, amelyet a modellnek tiszteletben kell tartania; az új mérők alapból local 3↑1, global 2↑1, support 2↑0. A készség `references/` mappája a karakterklipeket, a próza mesterségét és a lint-kódokat írja le.
 
@@ -444,11 +418,11 @@ A folyamat a nyilvános erőforrások engedélyezési listáját szolgálja ki (
 
 A `GET /api/health` a nyilvános társfeltaláló-ellenőrzés. A részletes egészség és a `GET /api/usage` csak loopbackről érhető el, hacsak nem adod át az admin tokent. A promptok és a tanulói szövegek nincsenek tárolva a használati naplókban.
 
-Üzembe állítási vázlat: a gyakorlat egy hosszan futó Node-folyamat. A Warmer Sun Cloud a Renderen csak a **portált** futtatja (`render.yaml`): Clerk-kulcsok, `DATABASE_URL`, `FF_TRUST_PROXY=1`, nincs xAI-kulcs. Az emberek a **game** folyamaton gyakorolnak, az `FF_PORTAL_URL` arra a szolgáltatásra mutatva. A teljes lépések, a keményítés és a hangkorlátok a [README](../README.md)-ben vannak.
+Üzembe állítási vázlat: a gyakorlat egy hosszan futó Node-folyamat. A Warmer Sun Cloud a Renderen csak a **portált** futtatja (`render.yaml`): Clerk-kulcsok, `DATABASE_URL`, `FF_TRUST_PROXY=1`, nincs xAI-kulcs. Az emberek a **game** folyamaton gyakorolnak, az `FF_PORTAL_URL` arra a szolgáltatásra mutatva. A teljes lépések, a keményítés és a hangkorlátok a [README](../../README.md)-ben vannak.
 
 ### Licenc
 
-A Future Forge a Warmer Sun Educationtól, Tamas Simon egyéni vállalkozásától (© 2026), [GNU GPL 3-as vagy későbbi verzió](https://www.gnu.org/licenses/gpl-3.0.html). A kereskedelmi és az oktatási használat megengedett. A program terjesztése a GPL feltételeit viseli. Szöveg: [LICENSE.md](../LICENSE.md) és [COMMERCIAL.md](../COMMERCIAL.md).
+A Future Forge a Warmer Sun Educationtól, Tamas Simon egyéni vállalkozásától (© 2026), [GNU GPL 3-as vagy későbbi verzió](https://www.gnu.org/licenses/gpl-3.0.html). A kereskedelmi és az oktatási használat megengedett. A program terjesztése a GPL feltételeit viseli. Szöveg: [LICENSE.md](../../LICENSE.md) és [COMMERCIAL.md](../../COMMERCIAL.md).
 
 Az öt szerzői készség MIT-es, és önmagában is újrafelhasználható. Az SI-szolgáltatók feltételei vonatkoznak minden kulcsra, amelyet használsz.
 
@@ -458,19 +432,18 @@ Az öt szerzői készség MIT-es, és önmagában is újrafelhasználható. Az S
 
 | Dokumentum | Mi ez |
 |------------|-------|
-| [what-is-future-forge.md](what-is-future-forge.md) | Küldetést leíró esszé: célok, 6Ps, az ellentmondás, kinek szól |
-| [README](../README.md) | Telepítés, környezet, SI-hitelesítés, keményítés, üzembe állítás |
-| [problem-first-invent.md](problem-first-invent.md) | Miért a fájdalomból indul a tálca, és milyen szavakat használ a felület |
-| [workshop-hex-invent-surface.md](workshop-hex-invent-surface.md) | A hex-tábla vizuális nyelve. Változási javaslatként írva; a tábla, amelyet leír, az, ami száll |
-| [quest-tile-schema.md](quest-tile-schema.md) | Quest JSON: mezők, ki látja őket, karakterklipek |
-| [quest-package.md](quest-package.md) | `.ffquest` zip egy Questhez plusz leckeoldalak |
-| [predictions-bank.md](predictions-bank.md) | Év párbeszédablak és az SI-világóra |
-| [capability-trend-schema.md](capability-trend-schema.md) | Egy mért görbe fájlonként |
-| [capability-trends-remote.md](capability-trends-remote.md) | Honnan töltődnek a Wait grafikonok |
-| [warmer-sun-cloud.md](warmer-sun-cloud.md) | Portal, Clerk, Neon. Állapotleltár; egyes szakaszok történetiek |
-| [game-and-multiplayer-design.md](game-and-multiplayer-design.md) | **Tervezési vázlat.** Friends-szándék és szójegyzék. A benne lévő „as shipped” hurok régebbi, mint ez a kézikönyv |
-| [quests/README.md](../quests/README.md) | Csempéket tenni a `quests/` alá, vagy Sponsored / Learning publikálása |
-| [predictions/README.md](../predictions/README.md) | Alapértelmezett bank és oldalbetöltési példák |
+| [what-is-future-forge.md](what-is-future-forge.hu.md) | Küldetést leíró esszé: célok, 6Ps, az ellentmondás, kinek szól |
+| [README](../../README.md) | Telepítés, környezet, SI-hitelesítés, keményítés, üzembe állítás |
+| [Négysávos tábla és Innovációs Műhely](#négysávos-tábla-és-innovációs-műhely) | A tábla és a műhely kezelése |
+| [quest-tile-schema.md](../quest-tile-schema.md) | Quest JSON: mezők, ki látja őket, karakterklipek |
+| [quest-package.md](../quest-package.md) | `.ffquest` zip egy Questhez plusz leckeoldalak |
+| [predictions-bank.md](../predictions-bank.md) | Év párbeszédablak és az SI-világóra |
+| [capability-trend-schema.md](../capability-trend-schema.md) | Egy mért görbe fájlonként |
+| [capability-trends-remote.md](../capability-trends-remote.md) | Honnan töltődnek a Wait grafikonok |
+| [warmer-sun-cloud.md](../warmer-sun-cloud.md) | Portal, Clerk, Neon. Állapotleltár; egyes szakaszok történetiek |
+| [game-and-multiplayer-design.md](../game-and-multiplayer-design.md) | **Tervezési vázlat.** Friends-szándék és szójegyzék. A benne lévő „as shipped” hurok régebbi, mint ez a kézikönyv |
+| [quests/README.md](../../quests/README.md) | Csempéket tenni a `quests/` alá, vagy Sponsored / Learning publikálása |
+| [predictions/README.md](../../predictions/README.md) | Alapértelmezett bank és oldalbetöltési példák |
 | `docs/ops/` | Invent nights, Discord és a napi közösségi jegyzetek — nem a termékspecifikáció |
 
 *Future Forge a Warmer Sun Educationtól — feltalálási gyakorlat a hiányzó tantárgyhoz. Származás: 6Ps – Pun Intended (2021).*

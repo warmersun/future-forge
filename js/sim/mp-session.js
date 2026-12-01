@@ -61,7 +61,7 @@ import {
   applyInventPhaseEvent,
   deriveInventPhase,
   isInventContentFrozen,
-  isHexBoardFrozen,
+  isPathwayBoardFrozen,
 } from "./invent-phase.js";
 import {
   seedLiveRules,
@@ -72,36 +72,81 @@ import {
 } from "./policy-rules.js";
 import {
   stackBillingDelta,
+  isBoardEntryPlaced,
   placedTechEconomy,
-  seedCrisisTiles,
+  seedCrisisBoard,
   createEmptyBoard,
   cloneBoard,
   boardForWire,
-} from "../hex/board-state.js?v=plain-1";
+} from "../board/board-state.js?v=plain-1";
+
+import { convergenceRows, isPathwayBoard, projectToTiles } from "../board/pathway-model.js";
 
 const MAX_PLAYERS = 6;
 const MIN_PLAYERS = 2;
 /** Same cap as select_tech / Workshop stackCap default. */
 const MP_STACK_CAP = 6;
 
-function hexCellTaken(board, q, r, exceptId) {
-  return Object.values(board?.tiles || {}).some(
-    (t) => t && t.id !== exceptId && t.q === q && t.r === r
-  );
-}
-
 /**
- * Helper board_commit often omits owner invention tiles (stale/local subset).
- * Restore those placed tiles instead of wiping the owner's stack.
+ * A helper may submit a stale board. Preserve ingredients paid for by other seats.
  * @returns {{ ok: true, board: object } | { ok: false, error: string }}
  */
 function restoreHelperPreservedInventions(prevBoard, incoming, prevStack, actorId) {
+  if (isPathwayBoard(prevBoard) && isPathwayBoard(incoming) &&
+      (Object.keys(prevBoard.pathways).length || Object.keys(incoming.pathways).length)) {
+    const ownerTech = new Set(prevStack.filter((entry) => entry.addedBy !== actorId).map((entry) => entry.techId));
+    const incomingIngredients = new Map(Object.values(incoming.pathways)
+      .flatMap((pathway) => pathway.ingredients.map((ingredient) => [ingredient.id, ingredient])));
+    let changed = false;
+    for (const previous of Object.values(prevBoard.pathways)) {
+      const missing = [];
+      for (const ingredient of previous.ingredients) {
+        if (!ownerTech.has(ingredient.techId)) continue;
+        const proposed = incomingIngredients.get(ingredient.id);
+        if (proposed && proposed.techId !== ingredient.techId) {
+          return { ok: false, error: "not_your_layer" };
+        }
+        if (!proposed) missing.push(ingredient);
+      }
+      if (!missing.length) continue;
+      const pathway = incoming.pathways[previous.id];
+      const ingredients = [...(pathway?.ingredients || []), ...missing];
+      incoming.pathways[previous.id] = {
+        ...(pathway || previous),
+        ingredients,
+        customHow: ingredients.length === previous.ingredients.length && !pathway
+          ? previous.customHow : "",
+        convergences: convergenceRows(ingredients),
+      };
+      for (const ingredient of missing) {
+        if (prevBoard.techTracks[ingredient.techId]) {
+          incoming.techTracks[ingredient.techId] ??= prevBoard.techTracks[ingredient.techId];
+        }
+        for (const id of ingredient.useCaseIds || []) {
+          if (prevBoard.useCases[id]) incoming.useCases[id] ??= prevBoard.useCases[id];
+        }
+      }
+      for (const id of incoming.pathways[previous.id].argumentIds || []) {
+        if (prevBoard.arguments[id]) incoming.arguments[id] ??= prevBoard.arguments[id];
+      }
+      for (const [id, wire] of Object.entries(prevBoard.wires)) {
+        if (wire.pathwayId === previous.id) incoming.wires[id] ??= wire;
+      }
+      changed = true;
+    }
+    if (changed) {
+      incoming.seq = Math.max(incoming.seq || 1, prevBoard.seq || 1);
+      incoming.rev = Math.max(incoming.rev || 0, prevBoard.rev || 0) + 1;
+    }
+    return { ok: true, board: projectToTiles(incoming) };
+  }
+  // Accept older board snapshots during hydration of an in-flight room.
   const tiles = { ...(incoming?.tiles || {}) };
   let changed = false;
   const placed = new Set(
     Object.values(tiles)
       .filter(
-        (t) => t?.kind === "invention" && t.techId && t.q != null && t.r != null
+        (t) => t?.kind === "invention" && t.techId && isBoardEntryPlaced(t)
       )
       .map((t) => t.techId)
   );
@@ -112,11 +157,10 @@ function restoreHelperPreservedInventions(prevBoard, incoming, prevStack, actorI
       (t) =>
         t?.kind === "invention" &&
         t.techId === entry.techId &&
-        t.q != null &&
-        t.r != null
+        isBoardEntryPlaced(t)
     );
     if (!src) continue;
-    if (hexCellTaken({ tiles }, src.q, src.r, src.id)) {
+    if (tiles[src.id] && tiles[src.id].techId !== src.techId) {
       return { ok: false, error: "not_your_layer" };
     }
     tiles[src.id] = { ...src };
@@ -224,7 +268,7 @@ export function publicMpState(session) {
         {
           ...f,
           stack: (f.stack || []).map((x) => ({ ...x })),
-          hexBoard: f.hexBoard ? boardForWire(f.hexBoard) : f.hexBoard,
+          pathwayBoard: f.pathwayBoard ? boardForWire(f.pathwayBoard) : f.pathwayBoard,
         },
       ])
     ),
@@ -353,9 +397,9 @@ function createInvent(seat, settings, mission = null) {
     inventionName: "",
     inventionHow: "",
     inventionImpact: "",
-    /** Hex invent board document (pathway source of truth) */
-    hexBoard: mission
-      ? seedScenarioMilestones(seedCrisisTiles(mission), mission, foresightBankForRun({ mission }), startYear)
+    /** Personal pathway board */
+    pathwayBoard: mission
+      ? seedScenarioMilestones(seedCrisisBoard(mission), mission, foresightBankForRun({ mission }), startYear)
       : createEmptyBoard(),
     concernsSummoned: false,
     pathwayHeld: false,
@@ -515,7 +559,7 @@ function concernReplyKey(board) {
     .join("|");
 }
 
-function hexHelpChallengeGate(prev, next) {
+function helperChallengeGate(prev, next) {
   if (Boolean(next?.concernsSummoned) !== Boolean(prev?.concernsSummoned)) {
     return { ok: false, error: "owner_only_challenge" };
   }
@@ -536,7 +580,7 @@ function cloneInvent(f) {
   return {
     ...f,
     stack: (f.stack || []).map((x) => ({ ...x })),
-    hexBoard: f.hexBoard ? boardForWire(f.hexBoard) : createEmptyBoard(),
+    pathwayBoard: f.pathwayBoard ? boardForWire(f.pathwayBoard) : createEmptyBoard(),
     pathwayEasePaid: clonePathwayEasePaid(f.pathwayEasePaid),
   };
 }
@@ -720,14 +764,14 @@ function passToNext(session, opts = {}) {
         next.questMeta?.mission?.pressureRise ||
         {};
       next.place.pressure = applyPressureRiseYears(next.place.pressure || {}, rise, 1);
-      // Keep each seat's hex pressureBase in lockstep so a later pathway
+      // Keep each seat's pressure baseline in lockstep so a later pathway
       // rescore cannot wipe the wrap rise (display = base + deltas).
       for (const id of next.seatOrder || Object.keys(next.invents || {})) {
         const f = next.invents[id];
-        if (!f?.hexBoard?.pressureBase) continue;
-        const board = cloneBoard(f.hexBoard);
+        if (!f?.pathwayBoard?.pressureBase) continue;
+        const board = cloneBoard(f.pathwayBoard);
         board.pressureBase = applyPressureRiseYears(board.pressureBase, rise, 1);
-        f.hexBoard = board;
+        f.pathwayBoard = board;
       }
       if (isMpPlaceCollapsed(next, { forgeYear: inventYear })) {
         next.place.status = "collapsed";
@@ -953,30 +997,30 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
     return { ok: true, session: s, events };
   }
 
-  // —— Hex board commit (drop / lift / mint) ——
+  // —— Pathway board commit ——
   if (type === "board_commit") {
     if (actor.abandoned) return { ok: false, error: "abandoned", session };
     const targetSeatId = payload.targetSeatId || activeId;
     const target = s.invents[targetSeatId];
     if (!target) return { ok: false, error: "no_target", session };
     if (target.abandoned) return { ok: false, error: "target_abandoned", session };
-    if (isHexBoardFrozen(target)) {
+    if (isPathwayBoardFrozen(target)) {
       return { ok: false, error: "invent_locked", session };
     }
     // Active seat may layer idea tiles on any unfrozen invent (old emTech help).
     // Only the invent owner may summon / change challenger tiles.
-    if (targetSeatId !== activeId && payload.hexBoard) {
-      const gate = hexHelpChallengeGate(target.hexBoard, payload.hexBoard);
+    if (targetSeatId !== activeId && payload.pathwayBoard) {
+      const gate = helperChallengeGate(target.pathwayBoard, payload.pathwayBoard);
       if (!gate.ok) return { ok: false, error: gate.error, session };
     }
-    if (payload.hexBoard && typeof payload.hexBoard === "object") {
-      let incomingBoard = boardForWire(payload.hexBoard);
+    if (payload.pathwayBoard && typeof payload.pathwayBoard === "object") {
+      let incomingBoard = boardForWire(payload.pathwayBoard);
       const prevStack = target.stack || [];
       const prevIds = prevStack.map((x) => x.techId);
       const prevById = new Map(prevStack.map((x) => [x.techId, x]));
       if (targetSeatId !== activeId) {
         const preserved = restoreHelperPreservedInventions(
-          target.hexBoard,
+          target.pathwayBoard,
           incomingBoard,
           prevStack,
           activeId
@@ -986,7 +1030,7 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
         }
         incomingBoard = preserved.board;
       }
-      const delta = stackBillingDelta(target.hexBoard, incomingBoard);
+      const delta = stackBillingDelta(target.pathwayBoard, incomingBoard);
       const placedIds = delta.placedIds;
       const removedIds = delta.removedIds;
 
@@ -1003,7 +1047,7 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
         }
       }
 
-      const prevEcon = placedTechEconomy(target.hexBoard);
+      const prevEcon = placedTechEconomy(target.pathwayBoard);
       const nextEcon = placedTechEconomy(incomingBoard);
       const freeSet = new Set(nextEcon.collectorOnly || []);
       const billIds = delta.newlyPaid.filter(
@@ -1109,9 +1153,9 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
         syncSeatCapacity(s, sid);
       }
 
-      target.hexBoard = incomingBoard;
-      target.concernsSummoned = Boolean(target.hexBoard.concernsSummoned);
-      const hasInventTile = Object.values(target.hexBoard.tiles || {}).some(
+      target.pathwayBoard = incomingBoard;
+      target.concernsSummoned = Boolean(target.pathwayBoard.concernsSummoned);
+      const hasInventTile = Object.values(target.pathwayBoard.tiles || {}).some(
         (t) => t && t.kind === "invention"
       );
       if (hasInventTile) {
@@ -1119,7 +1163,7 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
       }
       // Derive prose for consumers that still read inventionHow
       try {
-        const tiles = Object.values(target.hexBoard.tiles || {});
+        const tiles = Object.values(target.pathwayBoard.tiles || {});
         const inventions = tiles.filter((t) => t.kind === "invention");
         target.inventionName =
           inventions
@@ -1137,7 +1181,7 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
       }
       if (bwOn) {
         const grant = pathwayEaseGrantFromImpacts(
-          target.hexBoard.pathwayImpacts,
+          target.pathwayBoard.pathwayImpacts,
           target.pathwayEasePaid
         );
         target.pathwayEasePaid = grant.paid;

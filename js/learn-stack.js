@@ -19,7 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Learn modal stack order, card HTML, and dock-to-button math.
- * Pure helpers so hex invent can enable Learn for a focused emTech
+ * Pure helpers so the Pathway Workshop can enable Learn for a focused emTech
  * without dragging game.js into unit tests.
  */
 
@@ -32,11 +32,11 @@ export const LEARN_WHILE_IDEAS_LEAD =
 
 /**
  * Tech ids to show in Learn (and to enable the Learn button).
- * Hex invent: focused emTech first, then stacked techs in learnOrder.
+ * Pathway invent: focused emTech first, then stacked techs in learnOrder.
  * Otherwise: learnOrder ∩ selectedTechIds (stack only).
  *
  * @param {{
- *   hexInvent?: boolean,
+ *   pathwayInvent?: boolean,
  *   focusedTechId?: string|null,
  *   selectedTechIds?: string[],
  *   learnOrder?: string[],
@@ -44,7 +44,7 @@ export const LEARN_WHILE_IDEAS_LEAD =
  * @returns {string[]}
  */
 export function learnTechIds({
-  hexInvent = false,
+  pathwayInvent = false,
   focusedTechId = null,
   selectedTechIds = [],
   learnOrder = [],
@@ -55,7 +55,7 @@ export function learnTechIds({
   const order = Array.isArray(learnOrder) ? learnOrder.filter(Boolean) : [];
   const selectedSet = new Set(selected);
 
-  if (hexInvent) {
+  if (pathwayInvent) {
     const ids = [];
     const seen = new Set();
     const push = (id) => {
@@ -91,15 +91,15 @@ export function learnTechIds({
 /**
  * Button disabled/title/label from the Learn id list.
  * @param {string[]} ids
- * @param {{ hexInvent?: boolean }} [opts]
+ * @param {{ pathwayInvent?: boolean }} [opts]
  * @returns {{ disabled: boolean, title: string, text: string }}
  */
-export function learnButtonMeta(ids, { hexInvent = false } = {}) {
+export function learnButtonMeta(ids, { pathwayInvent = false } = {}) {
   const n = Array.isArray(ids) ? ids.length : 0;
   if (n === 0) {
     return {
       disabled: true,
-      title: hexInvent
+      title: pathwayInvent
         ? "Pick an emTech to learn about it"
         : "Select techs in your stack to learn about them",
       text: "Learn",
@@ -108,7 +108,7 @@ export function learnButtonMeta(ids, { hexInvent = false } = {}) {
   if (n === 1) {
     return {
       disabled: false,
-      title: hexInvent
+      title: pathwayInvent
         ? "Learn about this emTech"
         : "Learn about the selected tech",
       text: "Learn",

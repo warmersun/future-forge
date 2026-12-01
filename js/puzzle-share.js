@@ -1,7 +1,5 @@
-import { listInventionPathways, visionPathwaysFromBoard, reasonsForCrisisTile, pathwayContentFingerprint, pathwayScoreLabel, resolveIslandHow, hexPathwayPanel, boardPathwayReevaluating } from './hex/evaluate.js?v=calm-stage-1';
-import { isPathwayBoard, composePathwayHow, effectiveTiming, formatRdFactor } from './board/pathway-model.js';
-import { hexToPixel } from './hex/hex-tile-grid.js';
-import { createHexBoardUi, HEX_BOARD_VIEW } from './hex/board-ui.js?v=calm-stage-1';
+import { listInventionPathways, visionPathwaysFromBoard, reasonsForCrisisTile, pathwayContentFingerprint, pathwayScoreLabel, resolveIslandHow, boardPathwayPanel, boardPathwayReevaluating } from './board/evaluate.js?v=calm-stage-1';
+import { migrateToPathwayBoard, projectToTiles, composePathwayHow, effectiveTiming, formatRdFactor } from './board/pathway-model.js';
 import { plainTextFromMarkdown } from './md-lite.js';
 import { crisisMeterLevel } from './sim/collapse.js';
 
@@ -21,12 +19,9 @@ export function puzzleMeter(value, goal) {
 
 /** Actual pending work, not an unknown score on an empty or unscored board. */
 export function puzzleHasPendingEvaluation(board) {
-  if (isPathwayBoard(board)) {
-    if (Object.values(board.pathways || {}).some(pw => (pw?.ingredients || []).some(ing => ing?.timingPending))) return true;
-    if (Object.values(board.challengers || {}).some(ch => ch?.posePending || ch?.answerPending)) return true;
-    if (Object.values(board.arguments || {}).some(arg => arg?.pending)) return true;
-  }
-  if (Object.values(board?.tiles || {}).some(t => t.timingPending || t.lampPending || t.verdictPending || t.answerPending)) return true;
+  if (Object.values(board?.pathways || {}).some(pw => pw.ingredients.some(ing => ing.timingPending))) return true;
+  if (Object.values(board?.challengers || {}).some(ch => ch.posePending || ch.answerPending)) return true;
+  if (Object.values(board?.arguments || {}).some(arg => arg.pending)) return true;
   return listInventionPathways(board).some(island => {
     const impact = board?.pathwayImpacts?.[pathwayContentFingerprint(island, board)];
     return Boolean(impact?.pending || impact?.concernsPending);
@@ -54,7 +49,8 @@ export function puzzleBriefBlocks(markdown) {
 
 /** Copy only public game content. No account, chat, room code or session data. */
 export function puzzleSnapshot({ mission, board, pressure, year, turn, visionUrl, lastFeasibilityLightLevel, techById = () => null }) {
-  const panel = hexPathwayPanel(board);
+  board = projectToTiles(migrateToPathwayBoard(board));
+  const panel = boardPathwayPanel(board);
   const pending = boardPathwayReevaluating(board);
   const evaluation = {
     level: pending && ['red', 'yellow', 'green'].includes(lastFeasibilityLightLevel)
@@ -121,19 +117,6 @@ async function loadImage(url) {
   });
 }
 
-/** Tight occupied-hex bounds, with room for the app's glowing rims. */
-export function puzzleBoardBounds(tiles) {
-  const placed = tiles.filter(t => t.q != null && t.r != null);
-  if (!placed.length) return null;
-  const { size, origin } = HEX_BOARD_VIEW;
-  const points = placed.map(t => hexToPixel(t.q, t.r, size, origin));
-  const dx = Math.sqrt(3) * size / 2 + 24, dy = size + 24;
-  const x = Math.min(...points.map(p => p.x)) - dx;
-  const y = Math.min(...points.map(p => p.y)) - dy;
-  return { x, y, width: Math.max(...points.map(p => p.x)) + dx - x,
-    height: Math.max(...points.map(p => p.y)) + dy - y };
-}
-
 function roundRectPath(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
@@ -149,13 +132,13 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-/** Four-lane circuit for a pathway-board/v2 snapshot. Hex boards keep the SVG path. */
+/** Four-lane circuit for a pathway board snapshot. */
 async function renderPathwayPuzzle(board, snapshot = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = 1920;
   canvas.height = 1040;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return { boardImage: null, trayImage: null };
+  if (!ctx) return null;
 
   const qYear = Number(snapshot.year ?? board.questYear ?? 2026) || 2026;
   ctx.fillStyle = '#09131d';
@@ -489,63 +472,18 @@ async function renderPathwayPuzzle(board, snapshot = {}) {
     }
   }
 
-  const boardImage = await loadImage(canvas.toDataURL('image/png'));
-  return { boardImage, trayImage: null };
+  return loadImage(canvas.toDataURL('image/png'));
 }
 
-/** Reuse the live renderer on a detached snapshot; no changes to the playing board. */
 export async function renderPuzzleBoard(snapshot) {
-  const board = snapshot.renderBoard || { tiles: Object.fromEntries((snapshot.tiles || []).map(t => [t.id, t])) };
-  if (isPathwayBoard(board)) return renderPathwayPuzzle(board, snapshot);
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  const ui = createHexBoardUi({ svg, getBoard: () => board, getYear: () => snapshot.year, isInteractive: () => false });
-  ui.render();
-  const embedded = new Map();
-  async function rasterize(root, bounds) {
-    root.setAttribute('viewBox', `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`);
-    const scale = 2400 / Math.max(bounds.width, bounds.height);
-    root.setAttribute('width', String(Math.ceil(bounds.width * scale)));
-    root.setAttribute('height', String(Math.ceil(bounds.height * scale)));
-    // SVG loaded as an image cannot fetch its own artwork. Embed it first.
-    await Promise.all([...root.querySelectorAll('image')].map(async node => {
-      const url = node.getAttribute('href');
-      if (!embedded.has(url)) embedded.set(url, (async () => {
-        const img = await loadImage(url);
-        const art = document.createElement('canvas');
-        art.width = img.naturalWidth; art.height = img.naturalHeight;
-        art.getContext('2d').drawImage(img, 0, 0);
-        return art.toDataURL('image/png');
-      })());
-      node.setAttribute('href', await embedded.get(url));
-    }));
-    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)], { type: 'image/svg+xml' }));
-    try { return await loadImage(url); } finally { URL.revokeObjectURL(url); }
-  }
-  const bounds = puzzleBoardBounds(snapshot.tiles);
-  const boardImage = bounds ? await rasterize(svg, bounds) : null;
-  const tray = snapshot.tiles.filter(t => t.q == null || t.r == null);
-  let trayImage = null;
-  if (tray.length) {
-    const traySvg = document.createElementNS(ns, 'svg');
-    const cols = Math.min(6, tray.length);
-    tray.forEach((tile, i) => {
-      const mini = ui.createTrayTileElement(tile).querySelector('svg');
-      mini.setAttribute('x', String((i % cols) * 210));
-      mini.setAttribute('y', String(Math.floor(i / cols) * 240));
-      mini.setAttribute('width', '210'); mini.setAttribute('height', '240');
-      traySvg.append(mini);
-    });
-    trayImage = await rasterize(traySvg, { x: 0, y: 0, width: cols * 210, height: Math.ceil(tray.length / cols) * 240 });
-  }
-  return { boardImage, trayImage };
+  return renderPathwayPuzzle(migrateToPathwayBoard(snapshot.renderBoard), snapshot);
 }
 
 /** Deterministic canvas composition: real game data, never AI-redrawn text or tiles. */
 export async function renderPuzzle(snapshot, challenge = DEFAULT_CHALLENGE) {
   await document.fonts?.ready;
   const hero = await loadImage(snapshot.visionUrl);
-  const { boardImage, trayImage } = await renderPuzzleBoard(snapshot);
+  const boardImage = await renderPuzzleBoard(snapshot);
   const width = 3840, height = 2160, margin = 56, content = 1114;
   const fullWidth = width - 2 * margin;
   const canvas = document.createElement('canvas');
@@ -635,10 +573,6 @@ export async function renderPuzzle(snapshot, challenge = DEFAULT_CHALLENGE) {
   }
   if (boardImage) boardPicture(boardImage, 480);
   else text('The board is empty. Make the first move.', { color: MUTED });
-  if (trayImage) {
-    text('IN THE TRAY', { size: 28, color: MUTED, gap: 8 });
-    boardPicture(trayImage, 130);
-  }
   begin('crises');
   section('The crises to solve');
   text('Meters run from 0 to 5. Lower is better. Negative pathway scores ease pressure; positive scores add pressure.', { color: MUTED, size: 30 });

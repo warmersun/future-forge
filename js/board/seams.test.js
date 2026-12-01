@@ -19,26 +19,31 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { cloneBoard, boardHolds, preferIncomingHexBoard, createEmptyBoard } from "../hex/board-state.js";
-import { listInventionPathways, resolveIslandHow, concernsReachedFromPathway } from "../hex/evaluate.js";
+import { cloneBoard, boardHolds, preferIncomingPathwayBoard } from "../board/board-state.js";
+import {
+  boardPathwayPanel,
+  boardPathwayReevaluating,
+  boardWorstPathwayTiming,
+  listInventionPathways,
+  resolveIslandHow,
+  concernsReachedFromPathway,
+} from "./evaluate.js";
 import {
   createPathwayBoard,
   addTechTrack,
   dealMilestone,
   createPathway,
+  mintStagedDraftsToPathway,
   plugWire,
+  removePathway,
+  setPathwayHow,
   summonChallenger,
   setChallengerAnswer,
   resolveChallengerLamp,
 } from "./pathway-model.js";
 
 describe("pathway board seams", () => {
-  it("cloneBoard keeps a v2 overlay and leaves a hex board unchanged", () => {
-    const legacy = createEmptyBoard();
-    const clonedLegacy = cloneBoard(legacy);
-    assert.equal(clonedLegacy.schema, undefined);
-    assert.equal(clonedLegacy.pathways, undefined);
-
+  it("clones the canonical pathway board", () => {
     let board = createPathwayBoard();
     board = addTechTrack(board, "drones");
     board.questYear = 2026;
@@ -49,7 +54,7 @@ describe("pathway board seams", () => {
     assert.notEqual(cloned.techTracks, board.techTracks);
   });
 
-  it("groups pathways by ingredients instead of hex adjacency", () => {
+  it("groups pathways by their ingredients", () => {
     let board = createPathwayBoard();
     board = dealMilestone(board, "drones", {
       id: "ms-d",
@@ -63,6 +68,38 @@ describe("pathway board seams", () => {
     assert.equal(groups.length, 1);
     assert.equal(groups[0][0].techId, "drones");
     assert.match(resolveIslandHow(made.board, groups[0]).text, /Fly the map/);
+  });
+
+  it("only waits for pending scores on the current wired pathway", () => {
+    const made = createPathway(createPathwayBoard(), {
+      howText: "Test the canal pump.", timingLevel: "green", timingPct: 85,
+    });
+    made.board.crises.local = { id: "local", role: "local", lamp: "yellow" };
+    const { board } = plugWire(made.board, made.pathwayId, "local");
+    assert.equal(boardPathwayReevaluating(board), true);
+    assert.equal(boardPathwayPanel(board).timing.pending, true);
+
+    const edited = setPathwayHow(board, made.pathwayId, "Check the intake first.");
+    const removed = removePathway(board, made.pathwayId);
+    for (const current of [edited, removed]) {
+      assert.ok(Object.values(current.pathwayImpacts).some((impact) => impact.pending));
+      assert.equal(boardPathwayReevaluating(current), false);
+      assert.equal(boardPathwayPanel(current).timing.pending, false);
+    }
+  });
+
+  it("ranks a red forecast above a lower yellow percentage and breaks red ties by percentage", () => {
+    const made = mintStagedDraftsToPathway(createPathwayBoard(), [
+      { timingLevel: "yellow", timingPct: 44 },
+      { timingLevel: "yellow", timingPct: 44 },
+    ]);
+    assert.equal(boardWorstPathwayTiming(made.board).pct, 19);
+    const forecast = createPathway(made.board, { linkedMilestoneYear: 2030 });
+    assert.deepEqual(boardWorstPathwayTiming(forecast.board), {
+      level: "red", pct: 20, pending: false, count: 1, rdFactor: 1,
+    });
+    const beyond = createPathway(forecast.board, { beyondForecasts: true });
+    assert.equal(boardWorstPathwayTiming(beyond.board).pct, 18);
   });
 
   it("reads roadblocks from wires and prefers the higher rev", () => {
@@ -93,7 +130,7 @@ describe("pathway board seams", () => {
 
     const older = { ...answered, rev: 1 };
     const newer = { ...answered, rev: 4 };
-    assert.equal(preferIncomingHexBoard(older, newer), true);
-    assert.equal(preferIncomingHexBoard(newer, older), false);
+    assert.equal(preferIncomingPathwayBoard(older, newer), true);
+    assert.equal(preferIncomingPathwayBoard(newer, older), false);
   });
 });

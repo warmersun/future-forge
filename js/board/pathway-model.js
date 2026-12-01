@@ -20,12 +20,11 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 /**
  * Pathway board document (future-forge.pathway-board/v2).
  * DOM-free. Fusion, wires, and forecast timing do not call a model.
- * Legacy hex tiles are projected onto board.tiles so economy and cloud saves stay compatible.
+ * Committed pathways, wires and roadblocks are the source of truth.
  */
 
 import { TECHS } from "../data.js";
 import { semanticDigest } from "../semantic-digest.js";
-import { neighbor } from "../hex/hex-tile-grid.js";
 import { scenarioMilestones } from "../ontology/index.js";
 import { collectorInventionIsFree } from "../ontology/collector-ontology.js";
 import { crisisMeterLevel } from "../sim/collapse.js";
@@ -973,12 +972,12 @@ export function detachIngredientFromPathway(board, pathwayId, ingredientId) {
   };
 }
 
-export function setPathwayHow(board, pathwayId, text) {
+export function setPathwayHow(board, pathwayId, text, { preserveIngredients = false } = {}) {
   const next = clone(board);
   const pathway = next.pathways[pathwayId];
   if (!pathway) return next;
   const trimmed = String(text || "").slice(0, 4000);
-  if (pathway.ingredients.length === 1 && !pathway.customHow) {
+  if (!preserveIngredients && pathway.ingredients.length === 1 && !pathway.customHow) {
     pathway.ingredients[0].howText = trimmed;
   } else {
     pathway.customHow = trimmed;
@@ -1527,11 +1526,15 @@ export function setPinnedRules(board, rules) {
   return bump(next);
 }
 
-function tileAt(tiles, q, r) {
-  return Object.values(tiles).find((t) => t && t.q === q && t.r === r) || null;
+// Historical coordinates are read only while converting saved runs.
+const LEGACY_NEIGHBOR_OFFSETS = [[1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1]];
+
+function adjacentSavedTiles(tiles, { q, r }) {
+  if (q == null || r == null) return [];
+  return LEGACY_NEIGHBOR_OFFSETS.map(([dq, dr]) => tiles.get(`${q + dq},${r + dr}`)).filter(Boolean);
 }
 
-function inventionIslands(tiles) {
+function savedInventionGroups(tiles, occupied) {
   const placed = Object.values(tiles).filter(
     (t) => t && t.kind === "invention" && t.q != null && t.r != null
   );
@@ -1545,9 +1548,7 @@ function inventionIslands(tiles) {
     while (queue.length) {
       const cur = queue.shift();
       island.push(cur);
-      for (let d = 0; d < 6; d++) {
-        const n = neighbor(cur.q, cur.r, d);
-        const other = tileAt(tiles, n.q, n.r);
+      for (const other of adjacentSavedTiles(occupied, cur)) {
         if (!other || other.kind !== "invention" || seen.has(other.id)) continue;
         seen.add(other.id);
         queue.push(other);
@@ -1559,19 +1560,19 @@ function inventionIslands(tiles) {
 }
 
 /**
- * Convert a legacy hex snapshot into a pathway board without dropping tiles.
- * Placed islands become pathways. A crisis touch becomes a wire.
+ * Convert a pre-redesign save to pathways and wires.
  */
 export function migrateToPathwayBoard(legacy) {
   if (isPathwayBoard(legacy) && legacy.pathways) return clone(legacy);
   const next = createPathwayBoard();
   const tiles = legacy?.tiles || {};
-  next.tiles = structuredClone(tiles);
+  const occupied = new Map(Object.values(tiles)
+    .filter((tile) => tile?.q != null && tile.r != null)
+    .map((tile) => [`${tile.q},${tile.r}`, tile]));
   next.pressureBase = structuredClone(legacy?.pressureBase || {});
   next.concernTargetCount = legacy?.concernTargetCount ?? 1;
   next.concernRoster = Array.isArray(legacy?.concernRoster) ? [...legacy.concernRoster] : null;
   next.concernsSummoned = Boolean(legacy?.concernsSummoned);
-  next.pathwayImpacts = structuredClone(legacy?.pathwayImpacts || {});
   next.paidEaseRoles = structuredClone(legacy?.pathwayEaseAwards || {});
   for (const t of Object.values(tiles)) {
     if (t?.kind !== "crisis") continue;
@@ -1586,10 +1587,10 @@ export function migrateToPathwayBoard(legacy) {
       initialLamp: lamp,
     };
   }
-  const islands = inventionIslands(tiles);
-  islands.forEach((island, index) => {
+  const groups = savedInventionGroups(tiles, occupied);
+  groups.forEach((group, index) => {
     const id = `pw-migrated-${index + 1}`;
-    const ingredients = island.map((tile) => {
+    const ingredients = group.map((tile) => {
       if (tile.techId && !next.techTracks[tile.techId]) {
         next.techTracks[tile.techId] = {
           techId: tile.techId,
@@ -1621,15 +1622,13 @@ export function migrateToPathwayBoard(legacy) {
       id,
       createdOrder: index + 1,
       ingredients,
-      customHow: "",
+      customHow: String(legacy.islandHow?.[group.map((tile) => tile.id).sort().join("|")]?.text || ""),
       convergences: convergenceRows(ingredients),
       rdBoost: null,
       argumentIds: [],
     };
-    for (const tile of island) {
-      for (let d = 0; d < 6; d++) {
-        const n = neighbor(tile.q, tile.r, d);
-        const other = tileAt(tiles, n.q, n.r);
+    for (const tile of group) {
+      for (const other of adjacentSavedTiles(occupied, tile)) {
         if (other?.kind !== "crisis") continue;
         const wireId = `wire-${id}-${other.id}`;
         next.wires[wireId] = { id: wireId, pathwayId: id, crisisId: other.id };
@@ -1638,7 +1637,9 @@ export function migrateToPathwayBoard(legacy) {
   });
   for (const t of Object.values(tiles)) {
     if (t?.kind !== "concern") continue;
-    const wire = Object.values(next.wires)[0];
+    const adjacent = new Set(adjacentSavedTiles(occupied, t).map((tile) => tile.id));
+    const wires = Object.values(next.wires);
+    const wire = wires.find((row) => next.pathways[row.pathwayId].ingredients.some((ing) => adjacent.has(ing.id))) || wires[0];
     if (!wire) continue;
     next.challengers[t.id] = {
       id: t.id,
@@ -1678,7 +1679,7 @@ export function addDynamicConvergence(board, pathwayId, row = {}) {
 }
 
 /**
- * Project pathways onto legacy tiles so stack billing, Future Vision, and outcome summary stay synced.
+ * Project board entries for stack billing, Future Vision, and outcome summaries.
  */
 export function projectToTiles(board) {
   if (!isPathwayBoard(board)) return board;
@@ -1689,7 +1690,6 @@ export function projectToTiles(board) {
   }
   const qYear = Number(next.questYear) || 2026;
   const wiredPathways = new Set(Object.values(next.wires || {}).map((w) => w.pathwayId));
-  let slot = 0;
   for (const pathway of Object.values(next.pathways)) {
     const isApplied = wiredPathways.has(pathway.id);
     const pwTiming = effectiveTiming(pathway, next.useCases, qYear);
@@ -1697,9 +1697,6 @@ export function projectToTiles(board) {
       (Array.isArray(pathway.convergences) && pathway.convergences.length ? CONVERGENCE_FACTOR : 1) *
       (Number.isFinite(Number(pathway.rdBoost?.factor)) ? Number(pathway.rdBoost.factor) : 1);
     pathway.ingredients.forEach((ing, idx) => {
-      const col = slot % 6;
-      const row = 1 + Math.floor(slot / 6);
-      slot += 1;
       const free = Boolean(
         ing.collectorCardId && collectorInventionIsFree(next, ing.collectorCardId, ing.id)
       );
@@ -1709,8 +1706,7 @@ export function projectToTiles(board) {
       tiles[ing.id] = {
         id: ing.id,
         kind: "invention",
-        q: col,
-        r: row,
+        onBoard: true,
         techId: ing.techId,
         polarity: ing.world === "plain" ? "curve" : ing.world,
         name: ing.title,
@@ -1730,13 +1726,12 @@ export function projectToTiles(board) {
     });
   }
   for (const crisis of Object.values(next.crises)) {
-    const prev = tiles[crisis.id];
+    const { q, r, ...prev } = tiles[crisis.id] || {};
     tiles[crisis.id] = {
       ...(prev || {}),
       id: crisis.id,
       kind: "crisis",
-      q: prev?.q ?? 1,
-      r: prev?.r ?? 3,
+      onBoard: true,
       role: crisis.role,
       name: crisis.name,
       meterKey: crisis.meterKey,
@@ -1750,8 +1745,7 @@ export function projectToTiles(board) {
       id: ch.id,
       kind: "concern",
       angle: ch.angle,
-      q: 4,
-      r: 3,
+      onBoard: true,
       lamp: ch.lamp,
       speech: ch.speech,
       question: ch.question,
@@ -1786,8 +1780,7 @@ export function ingredientGroups(board) {
         feasibilityPct: ing.timingPct,
         artUrl: ing.artUrl,
         collectorCardId: ing.collectorCardId,
-        q: 0,
-        r: 0,
+        onBoard: true,
         pathwayId: pathway.id,
       }))
     );

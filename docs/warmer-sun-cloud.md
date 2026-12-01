@@ -21,7 +21,7 @@ Letter IDs that are **done** are in the repo. **Ready** means the next work is c
 
 **The product is for people.** Someone curious about emerging tech, a friend at Invent Night, a teenager who wants a practice, an adult who wants a daily invent. Direct to consumer. Warmer Sun Cloud is the **hosted account + catalog APIs** (portal); the playable SPA is **game**. Not a school platform.
 
-**The engine stays free software.** Self-host, unsigned play, friends in a room, hex invent — the GNU GPL allows any purpose, including commercial use and education. Cloud is what you **cannot keep in one browser**: a name that follows you, a history, a paid catalog, a public scoreboard, AI that we pay for.
+**The engine stays free software.** Self-host, unsigned play, friends in a room, Workshop play — the GNU GPL allows any purpose, including commercial use and education. Cloud is what you **cannot keep in one browser**: a name that follows you, a history, a paid catalog, a public scoreboard, AI that we pay for.
 
 **Do not build for classrooms.** No LMS, no roster, no assignments, no gradebook, no teacher dashboard, no “section 3B due Friday,” no Canvas/Google Classroom. A school may run the software under the GPL (see `COMMERCIAL.md`). That is not a product surface we design around.
 
@@ -81,7 +81,7 @@ Three buckets. **Done** is in the repo or provisioned. **Ready** means a buildin
 | [**E2**](#E2) Invent-day streak | hold/partial calendar days; `GET /api/me/achievements` includes `streak`; badges at 3, 7, 30 |
 | [**E8**](#E8) Display name / hide email | profile hideEmail; public page never includes email; `POST /api/report` |
 | Clerk → DB webhooks | `POST /api/webhooks/clerk` verifies Svix; user.deleted cascades Neon rows |
-| [**C3**](#C3) Continue the board | `PUT/GET /api/me/run-state` — hex, invent panel, chats; strips data-URL art; Continue on title |
+| [**C3**](#C3) Continue the board | `PUT/GET /api/me/run-state` — pathway board, play state, and chats; strips data-URL art; Continue on title |
 | Clerk app **Warmer Sun Cloud** (dev keys) | Dashboard + Function env |
 | Neon project (branch `proud-hill-53375382/main`) | Injected into the Function; no connection string in the repo |
 | Neon agent skills | `.agents/skills/neon`, `neon-postgres` |
@@ -127,7 +127,7 @@ The first stack was Clerk identity + Neon + portal on Neon Functions. That is **
 <a id="A1"></a>
 ### A1. “You need an account for lessons” — **done** (Node gate + Learning lock); CDN leak still [H](#H)
 
-**Idea.** On self-host, core invent (pick a theme, hex board, friends, surprise mission) stays open. On the hosted app, Sign in is required before any of that play. The **catalog that we curate** — learning modules, sponsored spotlights — asks you to sign in on every host. Reason: those are *our* drops, they cost us AI, and they only mean something if the same person can come back tomorrow.
+**Idea.** On self-host, core invent (pick a theme, four-lane board, friends, surprise mission) stays open. On the hosted app, Sign in is required before any of that play. The **catalog that we curate** — learning modules, sponsored spotlights — asks you to sign in on every host. Reason: those are *our* drops, they cost us AI, and they only mean something if the same person can come back tomorrow.
 
 #### Access wording (source of truth)
 
@@ -174,9 +174,9 @@ Lessons are quest tiles with a tutor (`isLearningModule`, `module`, `lesson`, `t
 - Self-host without Clerk: all local `quests/` tiles playable (operator’s catalog, operator’s AI bill). Paywall is **Warmer Sun Cloud’s** catalog, not the engine.
 
 <a id="B2"></a>
-### B2. Meter the expensive bit (AI), not the hexes — **done** (Stripe top-up budget)
+### B2. Meter AI usage — **done** (Stripe top-up budget)
 
-**Idea.** Hex invent is cheap. Co-inventor, Imagine, TTS, and voice are not, and they do not cost the same. Hosted AI starts at 0 points until the user buys a **$20 top-up** via Stripe's built-in Payment Link, which resets their available usage to **15,000 points** (no monthly expiry). Self-host (`FF_CLOUD_AI` unset) is the free path: the operator’s own key, no paywall.
+**Idea.** Workshop play is cheap. Co-inventor, Imagine, TTS, and voice are not, and they do not cost the same. Hosted AI starts at 0 points until the user buys a **$20 top-up** via Stripe's built-in Payment Link, which resets their available usage to **15,000 points** (no monthly expiry). Self-host (`FF_CLOUD_AI` unset) is the free path: the operator’s own key, no paywall.
 
 **How.** When `FF_CLOUD_AI=1`, game holds `FF_XAI_API_KEY` and asks portal to reserve before each live call. Portal checks the user's top-up ledger row in Neon (`ai_usage_period` at `1970-01-01T00:00:00.000Z`, `spent_points` + `held_points`). Paid catalog bodies are a separate check: the $8 USD/month or $80 USD/year Clerk **Content** plan (`contentEntitled`). Each $20 Stripe Payment Link purchase (`POST /api/webhooks/stripe`) resets `spent_points` to `0`, giving `FF_CLOUD_AI_BUDGET` (default 15,000 points). Text counts `FF_QUOTA_TEXT_IN_PER_KTOK` and `FF_QUOTA_TEXT_OUT_PER_KTOK` points per started 1,000 tokens (defaults 2 and 6). An image is `FF_QUOTA_IMAGE` points (default 20). TTS is `FF_QUOTA_TTS_PER_KCHAR` points per started 1,000 characters (default 15). Voice is `FF_QUOTA_VOICE_PER_MIN` points per started minute (default 80, $0.08). A text hold is the input blocks plus `FF_QUOTA_TEXT_MAX_OUT` (default 8192) plus `FF_QUOTA_TEXT_HOLD` reasoning headroom (default 20). Settle charges no more than that hold and no more than the remaining budget. A rate of 0 makes that modality free against the quota. TTS cache hits count as 0. Unsigned calls or accounts that have not topped up return **402**. A hold the remaining budget cannot cover returns **429**. Settle needs the reservation’s user id and settle token. Room reserves need a grant from `GET /api/me`, signed with a key that stays in Neon. Denied calls do not fall through to the local co-inventor. Top-up link (`FF_STRIPE_TOPUP_URL` with `?client_reference_id=<clerk_user_id>`) is surfaced in the game UI next to the AI usage meter; Content subscription lives at portal `GET /subscribe`.
 
@@ -204,12 +204,12 @@ Table `runs` (`id`, `clerk_user_id`, `quest_id`, `kind` theme|lesson|friends|imp
 Write on start and on outcome (the same moment we write `STORAGE_SOLVED` / run reports).  
 `GET /api/me/runs`. Profile screen: list + filters. Unsigned: keep localStorage only.
 
-A log row is enough for “what I took.” The live workshop (hex, invent panel, chats) is [C3](#C3).
+A log row is enough for “what I took.” The live workshop (pathway board, play state, chats) is [C3](#C3).
 
 <a id="C2"></a>
 ### C2. Achievements — **done**
 
-**Idea.** Consumer badges, not transcripts. *Held a pathway. Used a converter to dock bits to atoms. Summoned all four challengers. Invented on a sponsored spotlight. First Friends hold.* Flavor in the practice’s language.
+**Idea.** Consumer badges, not transcripts. *Held a pathway. Connected software and physical components in a pathway. Summoned all four challengers. Invented on a sponsored spotlight. First Friends hold.* Flavor in the practice’s language.
 
 **How.**  
 Table `achievements` (`clerk_user_id`, `code`, `unlocked_at`, `run_id`).  
@@ -221,7 +221,7 @@ Surface: Achievements on the title strip when signed in.
 
 **Idea.** Close the laptop mid-quest, open another device, board and crisis lights are still there.
 
-**How.** Snapshot the full workshop: hex board, invent panel (R&D, AI idea sparks, user-minted custom tiles), co-inventor + tutor chats. Table `run_state` (`board`, `play`, `chats` JSONB, mission id, year, tutor flag). Debounced `PUT` while playing; restore Continue on the title screen if signed in. Strip `data:` Imagine stills on the way in so the PUT does not 413. Cap blob size.
+**How.** A debounced update saves the four-lane board, play state, and co-inventor and tutor chats to `run_state`. Select **Continue** on the title screen when signed in. The snapshot includes committed pathways, crisis connections, and roadblocks. Saved Workbench ideas live in the current browser. The cloud snapshot strips inline artwork and caps its size.
 
 <a id="C4"></a>
 ### C4. Merge on first sign-in — **done** (solved-id union + last completed run; board continue is [C3](#C3))
@@ -390,7 +390,7 @@ Items 1–7 are **done**. Remaining wait on a **next building block** (Clerk Bil
 - LMS, LTI, grade pass-back, attendance, seating charts  
 - Teacher / pupil roles, “assign this quest to a class”  
 - Rubrics for a human marker (Moloch is already the hard question)  
-- Forcing Sign in on self-host or on the hex engine  
+- Forcing Sign in on self-host or for the game engine
 - Storing essays for an institution to inspect  
 - Selling “hours of professional development”
 

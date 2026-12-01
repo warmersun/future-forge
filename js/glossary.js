@@ -114,7 +114,7 @@ export const GLOSSARY = {
   },
   bonds: {
     term: "Bonds",
-    plain: "Are the crisis hexes touching your island of ideas? A light cannot read an idea it does not touch.",
+    plain: "Which crises does your pathway address? Plug a pathway into a crisis to evaluate its effect.",
   },
   timing: {
     term: "Timing",

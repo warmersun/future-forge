@@ -22,8 +22,8 @@ Write for the surface, not the file. These are the real clips (`js/game.js`, `js
 | `mission.briefMd` | Briefing walkthrough (one card per paragraph, merged to 8), then full brief | Conversational co-inventor `challenge.problem` as plain text | **first 2800 chars** |
 | `mission.scene` | Co-inventor opening line; Future Vision fallback | Imagine locale lock; fast-eval `mission.scene` | 600 (fast-eval) |
 | `grounding` | — | Every fast-eval call (score, assess, sparks, pose, judge, convergence) and the co-inventor | **first 3000 chars** in fast-eval; 50k in chat |
-| `pressure[role].description` | Crisis hex popup | Idea sparks (240), score-pathway (400) | meaning in the first sentence |
-| `mission.suggestedWhy[id]` | Under each **For this place** card; red-hex "What could help here?" (reasons containing the meter label rank first) | — | 120 |
+| `pressure[role].description` | Crisis detail | Idea sparks (240), score-pathway (400) | meaning in the first sentence |
+| `mission.suggestedWhy[id]` | Quest-fit hint in the technology picker | — | 120 |
 | `spotlight.encourageCopy` | Under the Spotlight chip; synthesized **Your job** card when the brief has none | — | 280 |
 | `spotlight.advanceTitle` / `advanceSummary` / `asOf` | Chip tooltip (`advanceSummary`); `whyHere` fallback | **Tutor mode only** (`isLearningModule`): the tutor names the advance after the learner has the story | 200 / 600 / 32 |
 | `aiTutorContext` | — | Conversational tutor only (never fast-eval) | 50k |
@@ -42,8 +42,8 @@ Write for the surface, not the file. These are the real clips (`js/game.js`, `js
 | `kind` | `"quest"` (playable) or `"module"` (learning-path wrapper; not playable). A multi-lesson path ships as one `.ffquest`: the wrapper plus the lesson quests it lists. The kind string `quest-pack` is invalid |
 | `globalId` | Valid theme id from game `GLOBALS` / theme list. Use `other` only when the place fits none of the named themes |
 | `spotlight.techId` | One valid tech id (`references/tech-ids.md` or `js/data.js` `TECHS`) |
-| `mission.suggested` | **Spotlight-first array, 1–5 valid unique tech ids**: `[spotlight.techId, …supporting]`. This is the **For this place** shelf. Supporting ids are convergence partners (one aimed at the global meter for act two). Errors: `suggested_spotlight_not_first`, `suggested_too_many` (>5), `suggested_bad_id:<id>`. Duplicates fold. Supporting techs stay offstage in player prose like the spotlight |
-| `mission.suggestedWhy` | `{ [techId]: string }` — **one entry per suggested id**, one everyday-words sentence (≤120 chars): what the family could do *here* and which crisis meter label it eases. Under each shelf card and in the crisis-hex "What could help here?" list — a reason ranks first for a hex only if it **contains that meter's label as a literal substring** (`js/tech-why.js`). Family name allowed; no product names. Unknown ids / non-strings dropped; a non-object is rejected (`suggestedWhy_not_object`). Lint: `suggestedWhy_missing:<id>`, `suggestedWhy_no_meter_label:<id>` |
+| `mission.suggested` | **Spotlight-first array, 1–5 valid unique tech ids**: `[spotlight.techId, …supporting]`. These are the technologies recommended in the picker. Supporting ids are convergence partners (one aimed at the global meter for act two). Errors: `suggested_spotlight_not_first`, `suggested_too_many` (>5), `suggested_bad_id:<id>`. Duplicates fold. Supporting techs stay offstage in player prose like the spotlight |
+| `mission.suggestedWhy` | `{ [techId]: string }` — **one entry per suggested id**, one everyday-words sentence (≤120 chars): what the family could do *here* and which crisis meter label it eases. The technology picker can show this as a Quest-fit hint. Include the meter label verbatim to pass the authoring lint. Family name allowed; no product names. Unknown ids / non-strings dropped; a non-object is rejected (`suggestedWhy_not_object`). Lint: `suggestedWhy_missing:<id>`, `suggestedWhy_no_meter_label:<id>` |
 | `mission.briefMd` | Non-empty Markdown (see `brief-template.md`); **The place** and **The bigger problem** required. **Your job** optional. The UI steps paragraphs (see `brief-beats.md`) |
 | `title`, `summary`, `spotlight.encourageCopy` | `summary` is the instance, as short as clarity allows (≤420 chars, shown **whole**). `title` is the situation or the place. `encourageCopy` is the outcome. Do **not** name the spotlight or a supporting tech or a sponsor product. See `scene-prose.md` |
 | `mission.title`, `mission.place`, `mission.scene` | Scene ≤500 chars; it is the co-inventor's opening line and the Imagine locale lock, so it must stand alone; craft in `scene-prose.md`; everyday words |
@@ -72,7 +72,7 @@ Each active entry:
 | Field | Notes |
 |-------|--------|
 | `label` | Short HUD name (plain English, 1–3 words, Title Case) |
-| `description` | Optional, recommended. 1–3 everyday sentences of what this meter means in this place. Shown in the crisis-hex popup; the AI sees the first 240 chars (idea sparks) / 400 (score-pathway), so the meaning goes in the first sentence. Lint: `pressure_missing_description:<role>` |
+| `description` | Optional, recommended. 1–3 everyday sentences of what this meter means in this place. Shown in the crisis detail; the AI sees the first 240 chars (idea sparks) / 400 (score-pathway), so the meaning goes in the first sentence. Lint: `pressure_missing_description:<role>` |
 | `pressure` | Starting level 0–5. **New tiles:** local **3**, global **2**, support **2**. |
 | `pressureRise` | Rise **per calendar year** 0–3. End turn ×1; Wait × `yearsPerTurn`. **New tiles:** local **1**, global **1**, support **0** (time does not grind trust). |
 | `winMax` | Hold at or under this after deploy 0–5 (typically **1**) |

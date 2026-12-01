@@ -205,25 +205,6 @@ function tutorialConvergence(extra) {
   };
 }
 
-/**
- * @param {object|null|undefined} step — materialized step (has place)
- * @param {object|null|undefined} tile
- * @param {number} q
- * @param {number} r
- * @returns {true|string}
- */
-export function tutorialOccupyDecision(step, tile, q, r) {
-  const place = step?.place;
-  if (!place) return "Not yet — follow the glowing step.";
-  if (place.techId && tile?.techId !== place.techId) {
-    return "Drag the tile this step named.";
-  }
-  if (Number(q) !== Number(place.q) || Number(r) !== Number(place.r)) {
-    return step.wrongPlaceHint || "Drop it on the glowing hex.";
-  }
-  return true;
-}
-
 function sel(selector) {
   return { kind: "selector", selector };
 }
@@ -232,25 +213,15 @@ function techTarget(id) {
   return { kind: "tech", id };
 }
 
-function hexTile(id) {
-  return { kind: "hex-tile", id };
-}
 
-function hexSlot(q, r) {
-  return { kind: "hex-slot", q, r };
-}
 
-function islandHowTarget(techIds) {
-  return { kind: "island-how", techIds };
-}
 
-function scarcePaste(selector, text) {
-  return { selector, text, label: PASTE_SCARCE };
-}
 
-function mechPaste(selector, text) {
-  return { selector, text, label: PASTE_MECH };
-}
+
+
+
+
+
 
 function fieldOf(snap, path) {
   const parts = String(path || "").split(".");
@@ -262,21 +233,11 @@ function fieldOf(snap, path) {
   return cur == null ? "" : cur;
 }
 
-function inventions(snap) {
-  return (Array.isArray(snap?.tiles) ? snap.tiles : []).filter(
-    (t) => t && t.kind === "invention"
-  );
-}
 
-function hasInvention(snap, techId) {
-  return inventions(snap).some((t) => t.techId === techId);
-}
 
-function tileAt(snap, techId, q, r) {
-  return inventions(snap).some(
-    (t) => t.techId === techId && Number(t.q) === q && Number(t.r) === r
-  );
-}
+
+
+
 
 function lastBriefBeat(snap) {
   const b = snap?.briefing || {};
@@ -294,7 +255,7 @@ const backToIdeasTarget = sel('#ontology-workbench-modal [data-action="wb-set-st
 const quickInventTarget = sel('#ontology-workbench-modal [data-action="wb-choose-flow"][data-flow="quick"]');
 
 /**
- * @typedef {{ kind: string, selector?: string, id?: string, q?: number, r?: number }} TutorialTarget
+ * @typedef {{ kind: string, selector?: string, id?: string }} TutorialTarget
  */
 
 /**
@@ -306,8 +267,6 @@ const quickInventTarget = sel('#ontology-workbench-modal [data-action="wb-choose
  *   targets?: TutorialTarget[] | ((snap: object) => TutorialTarget[]),
  *   spotlight?: TutorialTarget[] | ((snap: object) => TutorialTarget[]),
  *   type?: { field: string, selector: string, text: string } | null,
- *   place?: { techId: string, q: number, r: number } | null,
- *   wrongPlaceHint?: string,
  *   advanceWhen?: (snap: object) => boolean,
  *   skipIf?: (snap: object) => boolean,
  * }>}
@@ -433,7 +392,7 @@ export const TUTORIAL_STEPS = [
     body: "Click Answer the hard questions to summon the Stakeholder onto the wire, then tap Fill tutorial reply →.",
     targets: (s) =>
       s.challengerDrawOpen
-        ? [sel("#hex-challenger-draw")]
+        ? [sel("#workshop-challenger-draw")]
         : s.concernsOnBoard > 0
           ? [sel('[data-action="roadblock-suggest"]'), sel("#ontology-roadblock"), sel('[data-action="open-roadblock"]')]
           : [sel("#btn-to-challenge")],
@@ -604,37 +563,7 @@ export function queryTutorialTarget(target, root) {
   if (target.kind === "tech" && target.id) {
     return lookup(`.tech-card[data-id="${cssIdent(target.id)}"]`);
   }
-  if (target.kind === "hex-tile" && target.id) {
-    return (
-      lookup(`#hex-board-svg [data-id="${cssIdent(target.id)}"]`) ||
-      lookup(`#hex-board [data-id="${cssIdent(target.id)}"]`)
-    );
-  }
-  if (target.kind === "hex-slot") {
-    const q = cssIdent(target.q);
-    const r = cssIdent(target.r);
-    return lookup(`#hex-board-svg .hex-slot[data-q="${q}"][data-r="${r}"]`);
-  }
-  if (target.kind === "island-how" && Array.isArray(target.techIds)) {
-    const blocks = scope.querySelectorAll?.(".hex-island-how-block") || [];
-    for (const block of blocks) {
-      const label = (block.querySelector(".hex-island-how-label")?.textContent || "").toLowerCase();
-      if (target.techIds.every((id) => label.includes(String(id).toLowerCase()))) return block;
-    }
-    return null;
-  }
-  if (target.selector === "#btn-mint-custom") {
-    const el =
-      lookup("#screen-workshop.active #btn-mint-custom") ||
-      lookup("#btn-mint-custom");
-    if (!el || el.closest?.(".tech-card, .tech-library")) return null;
-    return el;
-  }
-  if (target.selector) {
-    const el = lookup(target.selector);
-    if (!el) return null;
-    return el.closest?.("label.hex-scaffold-field") || el;
-  }
+  if (target.selector) return lookup(target.selector);
   return null;
 }
 
@@ -1024,26 +953,10 @@ export function createTutorial(opts = {}) {
     if (card) placeCard(card, anchor, vw, vh, pin);
   }
 
-  function islandHowField(techIds) {
-    const ids = (techIds || []).map((id) => String(id).toLowerCase());
-    const blocks = document.querySelectorAll(".hex-island-how-block");
-    for (const block of blocks) {
-      const label = (block.querySelector(".hex-island-how-label")?.textContent || "").toLowerCase();
-      if (ids.every((id) => label.includes(id))) return block.querySelector("textarea");
-    }
-    return null;
-  }
-
   function applyPaste(step) {
     if (!Array.isArray(step?.paste)) return;
-    const scaffold = step.paste.some((row) =>
-      String(row?.selector || "").includes("hex-scaffold-")
-    );
-    if (scaffold) opts.useScaffold?.();
     for (const row of step.paste) {
-      const el = row.islandTechs
-        ? islandHowField(row.islandTechs)
-        : document.querySelector(row.selector);
+      const el = document.querySelector(row.selector);
       if (!el || el.value === row.text) continue;
       el.value = row.text;
       el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1101,14 +1014,10 @@ export function createTutorial(opts = {}) {
   function isAllowed(node) {
     const el = node?.nodeType === 1 ? node : node?.parentElement;
     if (!el?.closest) return false;
-    if (el.closest(".hex-idea-card-discard, #hex-tile-popup-discard, #hex-tile-popup-lift")) {
-      return false;
-    }
     if (el.closest(".tour-card.is-tutorial")) return true;
     if (el.closest("#btn-abandon")) return true;
-    if (el.closest("#hex-challenger-draw")) return true;
+    if (el.closest("#workshop-challenger-draw")) return true;
     if (current?.id === "clear-roadblock" && el.closest("#ontology-roadblock")) return true;
-    if (current?.id === "answer" && el.closest(".hex-tile-popup-card")) return true;
     if (current?.expandVision && el.closest(".vision-split-handle")) return true;
     if (current?.id === "deal-drones" && el.closest('#ontology-lane-tech [data-tech-id="drones"] button.ontology-ms')) {
       return true;
@@ -1132,11 +1041,6 @@ export function createTutorial(opts = {}) {
     return Boolean(field && (document.activeElement === field || field.contains(document.activeElement)));
   }
 
-  function allowOccupy(tile, q, r) {
-    if (!open) return true;
-    return tutorialOccupyDecision(current, tile, q, r);
-  }
-
   return {
     start,
     close,
@@ -1147,7 +1051,6 @@ export function createTutorial(opts = {}) {
     },
     isOpen,
     nudge,
-    allowOccupy,
     noteVisionSettled,
     currentStep: () => current,
   };

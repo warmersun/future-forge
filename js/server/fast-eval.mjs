@@ -27,7 +27,7 @@ import {
   sanitizeWorkbenchDrafts,
   localWorkbenchLensDrafts,
 } from "../board/workbench-methods.js";
-import { crisisRoleKeys, scopeCrisisScore } from "../hex/crisis-delta.js";
+import { crisisRoleKeys, scopeCrisisScore } from "../board/crisis-delta.js";
 import { FILL_QUEST_SUMMARY_SYSTEM, clipSummary } from "../quest-summary.js";
 import { worldClockForYear } from "../sim/world-foresight.js";
 import {

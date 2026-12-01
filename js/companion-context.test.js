@@ -23,8 +23,8 @@ import fs from "node:fs";
 import { validateQuestDocument } from "./quest-tile.js";
 import { validatePredictionsBank, worldClockForYear } from "./sim/world-foresight.js";
 import { leanCoInventContext } from "./lean-coinvent-context.js";
-import { cloneBoard, addTile, mintInventionTile } from "./hex/board-state.js";
-import { tileTimingCacheKey } from "./hex/evaluate.js";
+import { cloneBoard } from "./board/board-state.js";
+import { tileTimingCacheKey } from "./board/evaluate.js";
 import { SCENARIO_GRANT_RULE } from "./companion-context.js";
 import {
   buildSourceInquiry,
@@ -283,13 +283,13 @@ describe("sourceInquiryKey and timing provenance", () => {
     assert.match(largeKey, /^sha256:[a-f0-9]{64}$/);
     assert.equal(largeKey.length, smallKey.length);
     const board = (key) => {
-      let result = cloneBoard(null);
+      const result = cloneBoard(null);
       result.sourceInquiryKey = key;
       for (let i = 0; i < 5; i++) {
-        const tile = mintInventionTile({ id: `tile-${i}`, techId: "solar", howText: "Local repairable pumps", year: 2026 });
+        const tile = { id: `tile-${i}`, techId: "solar", howText: "Local repairable pumps", year: 2026 };
         tile.timingForKey = tileTimingCacheKey(tile, 2026, key);
         assert.equal(tile.timingForKey.length, 71);
-        result = addTile(result, tile);
+        result.tiles[tile.id] = tile;
       }
       return JSON.stringify(cloneBoard(result));
     };

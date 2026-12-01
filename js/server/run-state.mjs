@@ -18,11 +18,11 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * C3 continue: workshop snapshot (hex + invent panel + chats). No data-URL art.
+ * C3 continue: workshop snapshot (pathway board + play state + chats). No data-URL art.
  */
 
 import { sanitizeQuestId } from "./cloud-save.mjs";
-import { boardForWire } from "../hex/board-state.js";
+import { boardForWire } from "../board/board-state.js";
 import { parseCompanion } from "../companion.js";
 import { BANK_PIN_MAX_BYTES, isRefId } from "../companion-context.js";
 import { validatePredictionsBank } from "../sim/world-foresight.js";

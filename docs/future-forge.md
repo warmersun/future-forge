@@ -1,6 +1,6 @@
 # Future Forge
 
-Future Forge is an **inventing practice**. You take a global problem, land it in a concrete place with people who live the harm, and invent a **pathway** with emerging technologies on a hexagonal board. An AI co-inventor can teach, draft, and re-score the lights. You still lead. The invent gate is never “the model invents for you.”
+Future Forge is an **inventing practice**. Start with a global problem, see how it affects people in a specific place, and build a pathway with emerging technologies on the four-lane board. The AI co-inventor can explain capabilities, suggest ideas, and help test your reasoning.
 
 This handbook is the map of the whole product: what it is for, the ideas that still govern it, what a session does, the features that ship, how to run it, and the agent skills that author its content. Deeper specs stay in their own files. The mission essay is [what-is-future-forge.md](what-is-future-forge.md). Install and environment tables stay in the [README](../README.md).
 
@@ -39,7 +39,7 @@ The aim is a few habits of mind, not a certificate in one tool. The essay states
 
 1. **Know what technology is.** Ordinary life is already tech. “Technology” is the craft of loosening scarcity, not a synonym for the headline tool of the year.
 2. **Connect progress to global problems.** From a capability advance to a grand challenge — climate, health, energy, poverty, rights, long-term risk — and then to a pathway that can strengthen as those technologies improve.
-3. **Hold the broad map.** AI is one family. The practice keeps eleven families visible so learners combine them. The tray below groups the playable cards into six domains.
+3. **Hold the broad map.** AI is one of eleven emerging technology families. The technology catalog groups its playable cards into six domains.
 4. **Know what emerging means.** Mature tools often improve slowly or plateau. Emerging technologies still ride a steep curve: better tools make better tools. Some domains look slow until a convergence unlocks them.
 5. **Intercept the curve.** Too early is vapor: the tools cannot do the work yet. Too late and the place has already fallen. Timing is part of the invent.
 6. **Practice convergence.** Hard problems cross families. Polymathy here is permission and skill to combine domains when the place needs it.
@@ -96,11 +96,11 @@ The overwhelm for a newcomer is the long catalog, and not knowing how an idea re
 
 The loop the screen is built around:
 
-> **hurt → need → family → idea → tile**
+> **local harm → need → capability → idea → pathway**
 
-The board’s red hexes are the problem. The tray answers “what could help here.” **For this place** leads with the Quest’s spotlight and suggested technologies, each with a one-line reason. The full catalog stays one tap away. A red crisis hex can point at up to three families and an **Invent with** action. Ask for ideas sees the live meters. How-it-works starts from the definition of technology: what is scarce here, and how does this family make it more abundant?
+The Problem lane shows the local crises. Use the technology catalog to explore capabilities and milestones and the Innovation Workbench to develop ideas for the place.
 
-Detail: [problem-first-invent.md](problem-first-invent.md).
+See [four-lane board and Innovation Workbench](#four-lane-board-and-innovation-workbench) for the controls.
 
 ### Three perspectives
 
@@ -137,36 +137,36 @@ Geographic names (`mission.place`, “Rotterdam”) stay in the story. Internal 
 
 1. **Theme.** Choose a global problem. Themes live in `GLOBALS` in [js/data.js](../js/data.js): a few dozen problems on six shelves (health, climate and water, food and land, learning and work, safety and rights, long-term risks). A short “start here” row pins climate, water, infectious disease, education, energy access, and extreme poverty. Each theme is either a harm present now or a harm to prevent.
 2. **Quest.** Read a short problem brief while Future Forge drafts several concrete places. Pick one. Solved Quests stay available. The browser caches scenarios in `localStorage`.
-3. **Invent on the hex board.** The board starts with the crisis meters (a Quest may hide some). Pick an emerging technology, ask for ideas or write how it works, and mint an invention tile. Drag it on. **Bits** faces (blue, left) dock to bits. **Atoms** faces (pink, right) dock to atoms. Converters bridge both. A blue face against a pink face is refused: software does not grab a propeller. That refusal is the lesson.
-4. **Lights.** Crisis meters and, later, challengers are traffic lights: red (hot or unanswered), yellow (strained), green (eased). Placing or lifting an invention re-evaluates neighboring lights. Looking at the board is the thinking. Each invention tile also carries a feasibility bar: is this claim honest this year?
+3. **Build a pathway.** Open a technology to explore milestones and capabilities, select use cases, and draft or combine ideas in the full-screen Innovation Workbench.
+4. **Connect to a crisis.** Plug the pathway into a crisis. The crisis light reflects the pathway’s effect, and timing reflects whether its claims fit the current year.
 5. **Hard questions.** When ready, summon the challengers onto the board — one by default, up to four: **Moloch** (system incentives), **Ethicist** (hard tradeoffs), **Stakeholder** (officials and community), **Mother Nature** (the physical world). Ease their lights with honest ideas.
 6. **Hold or fall.** When every active light is yellow or green, declare the pathway holds. **Look Ahead** / **Wait +2 years** advances the calendar and raises crisis. The Quest fails if any meter hits 5 or the collapse year arrives.
 
 **Learn** on a technology card opens a primer. The co-inventor brainstorms and tutors. You confirm anything that lands on the board.
 
-A hex has six neighbors, so one invention cannot touch every given light. The cluster is the invent. A meter that is already yellow or green does not need a neighbor.
-
 ---
 
 ## Features
 
-### Hex board and the emerging-tech tray
+### Four-lane board and Innovation Workbench
 
-Everything you move is a hexagonal tile: inventions, crisis meters, challenger concerns, and arguments. The place and the named person are story, not tiles. Tiles do not rotate. Each hex is a picture under clear glass. Color meaning lives on the rim, the lamp, and the feasibility bar — green is a traffic light, never a “world.”
+1. **Tech & Milestones** lists selected technologies and their reached or forecast milestones.
+2. **Use Cases** shows what those milestones make possible.
+3. **Pathway** shows the local ideas and how they work together.
+4. **Problem** shows crises, their pressure, and roadblocks raised by challengers.
 
-An argument is a case against an assessment already on the board. Once a pathway is placed, Write freely, type the case, and mint an argument. Each mint costs 1 AP. A fact-check accepts or rejects the case from the model’s own knowledge and search. It does not read the quest grounding. While that check runs, the tile sits on the board with a grey spinning rim. An accepted argument that shares an edge with a pathway is extra demonstrated fact for that pathway’s score and for the timing of the invention tiles it touches. It outranks the quest grounding and yields to a hard limit in the briefing. A rejected argument can be read and moved, and is not sent to either judge.
+Use **Tech → Problem** to start with a capability or **Problem → Tech** to start with a local crisis. Open technology and pathway details in full screen, then choose **Done** to return to the four-lane view.
 
-Worlds apply only to invention tiles:
+1. Open a technology and pick a milestone to put its use cases on the board. Use cases tied to future milestones remain marked as early until the Quest year reaches the milestone year.
+2. Select **+ Invent Pathway →** and choose **Quick Invent**. The button reads **Invent from … selected Use Cases** when you have selected use cases. In **Develop Ideas**, write a local mechanism and select **+ Save Idea**, or select **Deal 3 Ideas (AI)**. **Full Double Diamond** starts with problem framing. **SIT** and **SCAMPER** provide structured ways to remix ideas.
+3. Select **Start Pathway** on an idea or **Add to Pathway** to combine it with an existing pathway. A mixed Bits and Atoms pathway can flag a missing bridge so you can explain the handoff between software and the physical world.
+4. In **Deliver & Score**, plug the pathway into each crisis it addresses. The wire shows the connection, and the crisis card shows the resulting pressure. Open a challenger roadblock to submit a defense or revise the pathway in the Workbench.
 
-| Border | World | Examples |
-|--------|-------|----------|
-| All six blue | bits | AI, networks, computing, gene sequencing |
-| All six pink | atoms | drones, energy, robots, transport |
-| Split — left blue, right pink | converter | IoT, 3D printing, materials, synthetic biology, VR |
+**Share puzzle** exports the four-lane board after pending evaluations finish.
 
-Two hexes connect only when the faces that touch are the same world.
+A fact-checked argument attaches to a pathway. An accepted argument becomes evidence for reassessing that pathway.
 
-The catalog is **29** always-pickable cards in [js/data.js](../js/data.js) (`TECHS`), grouped into six tray domains (`DOMAINS`):
+The catalog is **29** always-pickable cards in [js/data.js](../js/data.js) (`TECHS`), grouped into six domains (`DOMAINS`):
 
 | Domain | What sits there |
 |--------|-----------------|
@@ -179,9 +179,7 @@ The catalog is **29** always-pickable cards in [js/data.js](../js/data.js) (`TEC
 
 That is the playable cut of the older eleven-family map: computing, clean energy, crypto, AI, robots, networks, transportation, VR/AR, IoT and sensors, fabrication and materials, and life tech. Finer cards (solar versus “energy”, sequencing versus synthetic biology) are how you actually invent. Each card has a capability line, a primer, use cases, risks, and synergy partners (`pairs`). `readyYear` is a soft horizon hint, not a lock.
 
-**For this place** shows the Quest’s spotlight first, then up to four supporting technologies, each with a `suggestedWhy` sentence. **All emerging tech** is collapsed until you open it. State is per Quest.
-
-Visual intent, including details that predate the shipped Workshop: [workshop-hex-invent-surface.md](workshop-hex-invent-surface.md).
+Quest authors can suggest a spotlight technology and up to four supporting technologies. The catalog can show `suggestedWhy` hints that explain why a technology fits the place.
 
 ### Attention, Budget, and Support
 
@@ -193,18 +191,18 @@ Three stocks sit beside the crisis meters. Crisis meters are the place. These th
 | **Budget** | `state.budget` / `state.budgetCap` | 100% reversible town capacity (starts at `5`, max `10`). Removing a Pathway or R&D frees 100% of its Budget immediately. |
 | **Goodwill** | `state.will` / `state.willCap` | 100% reversible civic backing (starts at `3`, max `5`). Needed for frontier/AI tech; grows only upward via Lobby (`1 Move`, `0 Budget`) and cleared Roadblocks. A crisis meter may also be named Trust; that meter is the place, not Goodwill. |
 
-**Quiet guardrails & capacity growth.** A local island this year should not also finish the root-cause meter. Later, more honest capabilities — after the calendar moves — are act two. When a scored pathway eases a crisis role, it grows Budget capacity by **+1 per newly eased role**, once per role this Quest (max `10`). Authors keep `resources` optional (town defaults apply automatically) and rely on `validate:quest --strict` for lightweight sanity checks.
+**Capacity growth.** A pathway may address immediate harm this year and use later capabilities to address the root cause. When a scored pathway eases a crisis role, it grows Budget capacity by **+1 per newly eased role**, once per role this Quest (max `10`). Authors can omit `resources` to use the town defaults and run `validate:quest --strict` to check their Quest.
 
 ### AI co-inventor
 
-The Node server exposes `POST /api/co-invent` for scenarios, brainstorming, feasibility, neighbor lights, and challenges. Credentials stay on the server: a SuperGrok session (`grok login`, read from `~/.grok/auth.json`) or `FF_XAI_API_KEY`. The browser never sees the key.
+The Node server exposes `POST /api/co-invent` for scenarios, brainstorming, feasibility, pathway scoring, and challenges. Credentials stay on the server: a SuperGrok session (`grok login`, read from `~/.grok/auth.json`) or `FF_XAI_API_KEY`. The browser never sees the key.
 
 If neither credential works, the UI still loads and a **local** heuristic partner answers. Live Grok reasoning and Imagine images wait until auth succeeds. Check the status line, or `GET /api/health`.
 
 What the model is allowed to know depends on the call:
 
 - **Grounding** on a Quest tile is capability truth (emerging tech, product category, capabilities, trends, a milestone, use cases, applications, honest limits). Fast paths read the first 3000 characters. Put honest limits early or they cannot turn a light red.
-- **Player prose** (summary, brief, scene) tells the story and must not name the answer. The tray does that.
+- **Player prose** (summary, brief, scene) tells the story. Offer technology suggestions through the catalog.
 - **Tutor context** (`aiTutorContext`, spotlight advance fields) is for learning modules only. The tutor names the real advance after the learner has the story. Fast evaluators do not read it.
 
 Apply buttons still confirm anything that would change the board. The co-inventor proposes; it does not write the pathway by itself.
@@ -267,7 +265,7 @@ Unsponsored learning paths appear in the **Learning** catalog, downloaded from W
 
 ## Sponsored quests
 
-A sponsored Quest names a partner and still requires an invent. Attribution is display-only: no score bonus, no forced tray, no sell mode in the co-inventor.
+A sponsored Quest names a partner and still requires an invent. Attribution is display-only: standard scoring, technology choices, and co-inventor behavior.
 
 | Field | What the player sees |
 |-------|----------------------|
@@ -300,7 +298,7 @@ Every Quest is one crisis episode: a theme, then a local problem.
 |------|---------------------|
 | **Shipped missions** | Hand-authored locals in `MISSIONS` inside `js/data.js`, plus scenarios the co-inventor drafts and the browser caches |
 | **Library / External** | JSON tiles in the repo `quests/` folder (`FF_QUESTS_DIR` to override), or **Import Quest…** / a dropped file on the title screen. This is the classroom side-load |
-| **Spotlight** | A real recent capability, written as a fictive place. The tray hints the spotlight and 2–4 partners. Player prose does not name the technology as the answer |
+| **Spotlight** | A real recent capability, written as a fictive place. The technology picker can recommend the spotlight and supporting technologies. Player prose does not name the technology as the answer |
 
 Spotlight pedagogy: research a real advance, write a fictive crisis where that capability is an honest fit, put the story in `briefMd` (the place, the bigger problem and its root cause, then an outcome-only job), and put capability truth in `grounding`.
 
@@ -317,7 +315,7 @@ npm run pack:quest -- <srcdir> -o <id>.ffquest
 
 ### Collector cards
 
-A collector card is one real capability, in general terms, with no playable place on it. A learner opens a public link, collects the card into a library, and plays it as a **free reusable invention tile** on any board. The card’s technology is free when it is the only tile of that technology. Sign-in is required to use the collection.
+A collector card is one real capability, in general terms, with no playable place on it. A learner opens a public link, collects the card into a library, and uses its capability as an ingredient in a pathway. The first pathway ingredient that uses a given card is free. Sign-in is required to use the collection.
 
 Authoring produces `cards/<slug>.json` beside a 16:9 page image. Validate with `npm run validate:collector-card`. Publishing (`scripts/issue-collector-card.sh`) writes the card and prints `/card/<uuid>`; it needs the database and is only for when you mean to issue a link.
 
@@ -381,7 +379,7 @@ In this checkout, quest, predictions, companion, and collector cards are also li
 | [future-forge-predictions](../skills/future-forge-predictions/) | One `future-forge.predictions/v2` bank of capability tracks and societal forecasts, with attribution | Capability outlook, year dialog, outcome foresight cards, the AI world clock | `npm run validate:predictions -- <file>`, then `FF_PREDICTIONS_FILE=<file> npm start` |
 | [future-forge-companion](../skills/future-forge-companion/) | One companion quest from a YouTube video, podcast, blog, or X post, plus the grant rows when the premise is assumed | The source stage before play, and the bank that quest pins | The quest and predictions checks above. Procedure: that skill |
 | [future-forge-trends](../skills/future-forge-trends/) | One measured capability series (`future-forge.capability-trend/v1`): compounding, anchor, milestones. No invented statistics | Inline Capability outlook and Look Ahead charts; optional embed on a Quest | `npm run validate:trend -- <file>` |
-| [future-forge-collector-cards](../skills/future-forge-collector-cards/) | One capability card plus a sibling page image | Public `/card/<id>` page; a free reusable invention tile once collected | `npm run validate:collector-card -- cards/<slug>.json` |
+| [future-forge-collector-cards](../skills/future-forge-collector-cards/) | One capability card plus a sibling page image | Public `/card/<id>` page and a collected capability for use in pathways | `npm run validate:collector-card -- cards/<slug>.json` |
 
 Quest hard rules worth knowing before you edit a tile: the spotlight id is index 0 of `mission.suggested`, with 2–4 supporting ids; player-facing prose never names those technologies or a product as the answer; `briefMd` runs The place → The bigger problem → Your job (outcome only); `grounding` holds the truth the model must respect; new meters default to local 3↑1, global 2↑1, support 2↑0. The skill’s `references/` spell the character clips, the prose craft, and the lint codes.
 
@@ -448,8 +446,7 @@ The five authoring skills are MIT and may be reused on their own. AI providers�
 |-----|------------|
 | [what-is-future-forge.md](what-is-future-forge.md) | Mission essay: goals, 6Ps, the contradiction, who it is for |
 | [README](../README.md) | Install, environment, AI auth, hardening, deploy |
-| [problem-first-invent.md](problem-first-invent.md) | Why the tray starts from the hurt, and the words the UI uses |
-| [workshop-hex-invent-surface.md](workshop-hex-invent-surface.md) | Visual language of the hex board. Written as a change proposal; the board it describes is what ships |
+| [Four-lane board and Innovation Workbench](#four-lane-board-and-innovation-workbench) | Current Workshop controls and the pathway workflow |
 | [quest-tile-schema.md](quest-tile-schema.md) | Quest JSON: fields, who sees them, character clips |
 | [quest-package.md](quest-package.md) | `.ffquest` zip for a Quest plus lesson pages |
 | [predictions-bank.md](predictions-bank.md) | Year dialog and the AI world clock |

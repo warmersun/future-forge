@@ -1,5 +1,7 @@
 # Future Forge — Game Mechanics & Multiplayer Design
 
+> **Historical design draft.** The handbook covers the current four-lane Workshop. [Four-lane board and Innovation Workbench](future-forge.md#four-lane-board-and-innovation-workbench)
+
 | Field | Value |
 |-------|--------|
 | **Title** | Future Forge: Solo Turn Economy & Friends Multiplayer |

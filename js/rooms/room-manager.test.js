@@ -172,8 +172,8 @@ describe("RoomManager", () => {
     });
     const invent = room.mp.invents[host.id];
     const ap0 = invent.ap;
-    const hexBoard = JSON.parse(JSON.stringify(invent.hexBoard));
-    hexBoard.tiles["inv-placed"] = {
+    const pathwayBoard = JSON.parse(JSON.stringify(invent.pathwayBoard));
+    pathwayBoard.tiles["inv-placed"] = {
       id: "inv-placed",
       kind: "invention",
       techId: T0,
@@ -184,7 +184,7 @@ describe("RoomManager", () => {
     };
     const act = rm.applyPlayerAction(room, host, {
       type: "board_commit",
-      payload: { hexBoard },
+      payload: { pathwayBoard },
     });
     assert.equal(act.ok, true, act.error);
     assert.equal(room.mp.invents[host.id].ap, ap0 - 1);

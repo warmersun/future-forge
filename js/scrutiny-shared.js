@@ -19,7 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Four-angle pathway scrutiny — sanitize + offline fallback.
- * Shared by server co-invent and hex workshop (browser-safe .js).
+ * Shared by server co-invent and pathway workshop (browser-safe .js).
  */
 
 export const SCRUTINY_ANGLES = ["moloch", "ethicist", "stakeholder", "nature"];

@@ -37,7 +37,7 @@ export const INVENT_PHASES = [
   "scale_ready",
   "fielded",
   "abandoned",
-  // Hex invent aliases
+  // Pathway invent aliases
   "concerns",
   "resolved",
 ];
@@ -52,7 +52,7 @@ export function deriveInventPhase(f) {
   if (!f) return "invent";
   if (f.abandoned) return "abandoned";
 
-  // Hex pathway held → fielded/resolved
+  // Pathway held → fielded/resolved
   if (f.pathwayHeld || f.inventPhase === "resolved") return "fielded";
 
   const staged = f.deployStage || "none";
@@ -64,10 +64,10 @@ export function deriveInventPhase(f) {
     if (!f.challengePassed) return "challenge_locked";
   }
 
-  // Hex challengers stay on the invent board — never the legacy Pilot bay
+  // Pathway challengers stay on the invent board — never the legacy Pilot bay
   if (
     (f.inventPhase === "concerns" ||
-      f.hexBoard?.concernsSummoned ||
+      f.pathwayBoard?.concernsSummoned ||
       f.concernsSummoned) &&
     staged === "none"
   ) {
@@ -85,7 +85,7 @@ export function deriveInventPhase(f) {
 
 /**
  * Story + stack are frozen except in invent phase.
- * Hex board stays editable through concerns/deploy_ready until resolved.
+ * Pathway board stays editable through concerns/deploy_ready until resolved.
  * @param {object|null|undefined} f
  */
 export function isInventContentFrozen(f) {
@@ -94,10 +94,10 @@ export function isInventContentFrozen(f) {
 }
 
 /**
- * Hex board edits allowed while inventing or after concerns (until fielded).
+ * Pathway board edits allowed while inventing or after concerns (until fielded).
  * @param {object|null|undefined} f
  */
-export function isHexBoardFrozen(f) {
+export function isPathwayBoardFrozen(f) {
   const p = deriveInventPhase(f);
   return p === "fielded" || p === "abandoned";
 }
@@ -360,7 +360,7 @@ export function applyInventPhaseEvent(invent, event, payload = {}) {
           concernsSummoned: true,
           challengeLocked: false,
           turnPhase: "act",
-          ...(payload.hexBoard ? { hexBoard: payload.hexBoard } : {}),
+          ...(payload.pathwayBoard ? { pathwayBoard: payload.pathwayBoard } : {}),
         },
       };
     }
@@ -381,18 +381,18 @@ export function applyInventPhaseEvent(invent, event, payload = {}) {
           pathwayHeld: true,
           deployStage: "scaled",
           challengePassed: true,
-          ...(payload.hexBoard ? { hexBoard: payload.hexBoard } : {}),
+          ...(payload.pathwayBoard ? { pathwayBoard: payload.pathwayBoard } : {}),
         },
       };
     }
     case "board_commit": {
-      if (isHexBoardFrozen(f)) {
+      if (isPathwayBoardFrozen(f)) {
         return { ok: false, error: "frozen", inventPhase: phase };
       }
       return {
         ok: true,
         inventPhase: phase,
-        patch: payload.hexBoard ? { hexBoard: payload.hexBoard } : {},
+        patch: payload.pathwayBoard ? { pathwayBoard: payload.pathwayBoard } : {},
       };
     }
     default:

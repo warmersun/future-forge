@@ -275,7 +275,7 @@ describe("hotseat-bridge", () => {
     assert.equal(b.canEditStack(), true);
   });
 
-  it("replaces leftover solo hex tiles when forceHexBoard is set", () => {
+  it("replaces leftover solo board entries when forcePathwayBoard is set", () => {
     const b = createHotseatBridge();
     const r = b.startFromPick(["Alex", "Bea"], mission, "climate");
     assert.equal(r.ok, true);
@@ -294,14 +294,14 @@ describe("hotseat-bridge", () => {
     const state = {
       global: { id: "climate" },
       selectedTechIds: [],
-      hexBoard: leftover,
+      pathwayBoard: leftover,
     };
     b.hydrateSoloState(state, { global: state.global });
-    assert.ok(state.hexBoard.tiles.inv, "in-session prefer keeps leftover mint");
-    assert.ok(state.hexBoard.tiles["concern-moloch"]);
+    assert.ok(state.pathwayBoard.tiles.inv, "in-session prefer keeps leftover mint");
+    assert.ok(state.pathwayBoard.tiles["concern-moloch"]);
 
-    b.hydrateSoloState(state, { global: state.global, forceHexBoard: true });
-    assert.equal(state.hexBoard.tiles.inv, undefined);
-    assert.equal(state.hexBoard.tiles["concern-moloch"], undefined);
+    b.hydrateSoloState(state, { global: state.global, forcePathwayBoard: true });
+    assert.equal(state.pathwayBoard.tiles.inv, undefined);
+    assert.equal(state.pathwayBoard.tiles["concern-moloch"], undefined);
   });
 });

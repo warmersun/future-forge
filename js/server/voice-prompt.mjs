@@ -23,6 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { knownVoiceId } from "../voice-choices.js";
+import { isPlacedVoiceConcern } from "../voice-context.js";
 import { listLessonMedia, tutorNotesForVoice } from "../lesson-media.js";
 import { worldClockContext } from "./fast-eval.mjs";
 import { predictionsBankForContext, sanitizeSourceInquiry, scenarioGrantId, scenarioGrantSuffix } from "../companion-context.js";
@@ -137,17 +138,6 @@ const CONCERN_NAMES = {
 };
 
 /**
- * Placed challenger tiles. Off-board mints and crisis meters stay out.
- * @param {object|null|undefined} row
- */
-function concernOnBoard(row) {
-  if (!row || typeof row !== "object") return false;
-  if (String(row.kind || "") !== "concern") return false;
-  if (row.q == null || row.r == null || row.q === "" || row.r === "") return false;
-  return Number.isFinite(Number(row.q)) && Number.isFinite(Number(row.r));
-}
-
-/**
  * @param {unknown} raw
  */
 function concernLamp(raw) {
@@ -156,15 +146,15 @@ function concernLamp(raw) {
 }
 
 /**
- * Challenger concern tiles already on the hex summary (lean rows from the client).
+ * Challenger concern tiles already on the pathway summary (lean rows from the client).
  * @param {object|null|undefined} context
  */
 export function listVoiceConcerns(context) {
-  const raw = Array.isArray(context?.hexBoard?.givens) ? context.hexBoard.givens : [];
+  const raw = Array.isArray(context?.pathwayBoard?.givens) ? context.pathwayBoard.givens : [];
   const out = [];
   const seen = new Set();
   for (const row of raw) {
-    if (!concernOnBoard(row)) continue;
+    if (!isPlacedVoiceConcern(row)) continue;
     const id = clip(row.id, 80);
     const angle = clip(row.angle, 40);
     const key = id || angle;
@@ -186,13 +176,13 @@ export function listVoiceConcerns(context) {
 }
 
 /**
- * Spoken facts for challengers already placed. Empty off the hex board.
+ * Spoken facts for challengers already placed. Empty off the pathway board.
  * @param {object|null|undefined} context
  */
 function concernVoiceBlock(context) {
-  if (!context?.hexInvent) return "";
+  if (!context?.pathwayInvent) return "";
   const rows = listVoiceConcerns(context);
-  if (!rows.length) return "No challenger concern tiles are on the board yet.";
+  if (!rows.length) return "No roadblocks have been raised yet.";
   const hideLamp = Boolean(context.metricsPending);
   const bits = rows.map((row) => {
     const who = hideLamp || !row.lamp ? row.name : `${row.name}, light ${row.lamp}`;
@@ -259,12 +249,12 @@ const VOICE_CONVERGENCE_CAP = 4;
 const VOICE_CONVERGENCE_REASON = 180;
 
 /**
- * Judged convergences already on the hex summary (lean rows from the client).
+ * Judged convergences already on the pathway summary (lean rows from the client).
  * @param {object|null|undefined} context
  */
 export function listVoiceConvergences(context) {
-  const raw = Array.isArray(context?.hexBoard?.convergences)
-    ? context.hexBoard.convergences
+  const raw = Array.isArray(context?.pathwayBoard?.convergences)
+    ? context.pathwayBoard.convergences
     : [];
   const out = [];
   for (const row of raw) {
@@ -396,11 +386,11 @@ function voiceSourceBlock(context) {
  * @param {object|null|undefined} context
  */
 export function inventStateSnapshot(context = {}) {
-  const hex = Boolean(context.hexInvent);
+  const pathwaySurface = Boolean(context.pathwayInvent);
   const pending = Boolean(context.metricsPending);
   const selected = listSelectedTechs(context);
-  const pathways = Array.isArray(context.hexBoard?.pathways)
-    ? context.hexBoard.pathways.slice(0, 8).map((p) => ({
+  const pathways = Array.isArray(context.pathwayBoard?.pathways)
+    ? context.pathwayBoard.pathways.slice(0, 8).map((p) => ({
         howText: clip(p.howText, 400),
         inventionIds: Array.isArray(p.inventionIds)
           ? p.inventionIds.map(String).slice(0, 12)
@@ -411,12 +401,12 @@ export function inventStateSnapshot(context = {}) {
     year: context.year ?? null,
     place: clip(context.place, 80),
     title: clip(context.challenge?.title, 120),
-    hexInvent: hex,
+    pathwayInvent: pathwaySurface,
     tutorMode: Boolean(context.tutorMode),
     selected,
-    how: hex ? "" : clip(context.inventionHow, 800),
-    life: hex ? "" : clip(context.inventionImpact, 800),
-    name: hex ? "" : clip(context.inventionName, 80),
+    how: pathwaySurface ? "" : clip(context.inventionHow, 800),
+    life: pathwaySurface ? "" : clip(context.inventionImpact, 800),
+    name: pathwaySurface ? "" : clip(context.inventionName, 80),
     pathways,
     convergences: listVoiceConvergences(context),
     concerns: listVoiceConcerns(context).map((row) => ({
@@ -451,7 +441,7 @@ export function buildVoiceInstructions(context = {}) {
   const title = clip(context.challenge?.title, 120) || "this Quest";
   const place = clip(context.place, 80) || "this place";
   const year = context.year != null ? String(context.year) : "this year";
-  const hex = Boolean(context.hexInvent);
+  const pathwaySurface = Boolean(context.pathwayInvent);
   const tutor = Boolean(context.tutorMode);
   const pendingMetrics = Boolean(context.metricsPending);
   const selected = listSelectedTechs(context);
@@ -464,16 +454,16 @@ export function buildVoiceInstructions(context = {}) {
     : listPressure(context.pressure)
         .map((p) => `${p.label} ${p.level}`)
         .join(", ");
-  const how = hex
-    ? clip(context.hexBoard?.pathways?.[0]?.howText, 500)
+  const how = pathwaySurface
+    ? clip(context.pathwayBoard?.pathways?.[0]?.howText, 500)
     : clip(context.inventionHow, 500);
-  const life = hex ? "" : clip(context.inventionImpact, 280);
+  const life = pathwaySurface ? "" : clip(context.inventionImpact, 280);
   const problem = clip(context.challenge?.problem, 500);
   const guidance = clip(context.guidance, 400);
   const spotlight = clip(context.spotlightTechId, 80);
   const tutorBlock = tutor ? tutorVoiceBlock(context.aiTutorContext) : "";
-  const surface = hex
-    ? "They invent on a hex board. A placed pathway is one connected island and has one how-it-works for that whole pathway. A new invent tile gets its own how-it-works in the How it works box, then they mint the tile and place it. There is no invention name and no second description field."
+  const surface = pathwaySurface
+    ? "They invent on the four-lane board. A pathway combines one or more ideas and explains how they work together. The learner develops new ideas in the Innovation Workbench and connects a pathway to the crises it addresses."
     : "They write an invention name, how it works, and everyday life, and pick emTechs for a stack.";
   const roleLine = tutor
     ? `You are the AI co-inventor tutor in Future Forge, sitting with one learner on ${title} in ${place} (${year}).`
@@ -487,7 +477,7 @@ export function buildVoiceInstructions(context = {}) {
 ${roleLine} You are a creative partner, not the sole inventor. Warm, practical, hopeful. You talk like a sharp colleague at a workshop table.
 
 ## Objective
-Help them invent a local solution with emerging technologies for this place and year. They lead. You brainstorm, teach in plain words, and may suggest emTechs or draft how-it-works text they can apply. You do not mint tiles, place them, or write the board yourself.
+Help them invent a local solution with emerging technologies for this place and year. They lead. You brainstorm, teach in plain words, and may suggest emTechs or draft how-it-works text they can apply. The learner chooses what to apply and commits ideas to the board.
 
 ## Conversation Flow
 ${surface}
@@ -508,8 +498,8 @@ ${tutorBlock}
 ${how ? `How it works so far: ${how}` : "They have not written how it works yet."}
 ${life ? `Everyday life so far: ${life}` : ""}
 ${convergenceLine ? `${convergenceLine}\n` : ""}${concernLine ? `${concernLine}\n` : ""}Listen first. Ask at most one good question per turn. If they want a stack idea, call \`suggest_techs\` with real ids after you name them in speech. ${
-    hex
-      ? "If they want how a placed pathway works, call \`draft_how\` with target pathway. If they want the description for a new invent tile, the invent card, or so they can mint, call \`draft_how\` with target mint. That fills How it works. They edit it, mint the tile, and place it. You do not mint it. Do not describe another writing surface."
+    pathwaySurface
+      ? "If they want how a placed pathway works, call \`draft_how\` with target pathway. If they want a new idea, call \`draft_how\` with target mint. This opens a draft in the Innovation Workbench for them to edit."
       : "If they want mechanism text, call \`draft_how\`. If they want everyday-life prose, call \`draft_life\`."
   }
 Call \`get_invent_state\` when you are unsure what is on the board now.
@@ -541,12 +531,12 @@ NEVER invent technology ids. NEVER call tools that are not in your tool list.
 
 /**
  * Custom function tools for Grok Voice session.update.
- * Hex sessions omit draft_life so a new tile is not described as another surface.
+ * Pathway sessions omit draft_life so a new tile is not described as another surface.
  * @param {object|null|undefined} [context]
  * @returns {object[]}
  */
 export function voiceToolSchemas(context = {}) {
-  const hex = Boolean(context?.hexInvent);
+  const pathwaySurface = Boolean(context?.pathwayInvent);
   const tools = [
     {
       type: "function",
@@ -576,8 +566,8 @@ export function voiceToolSchemas(context = {}) {
     {
       type: "function",
       name: "draft_how",
-      description: hex
-        ? "Offer a how-it-works draft the learner can apply. target pathway writes the placed pathway. target mint fills How it works for a new invent tile they will mint. Does not mint or place the tile."
+      description: pathwaySurface
+        ? "Offer a how-it-works draft the learner can apply. target pathway writes the placed pathway. target mint opens a new idea draft in the Innovation Workbench."
         : "Offer a how-it-works draft the learner can Apply. Does not write the board by itself.",
       parameters: {
         type: "object",
@@ -586,13 +576,13 @@ export function voiceToolSchemas(context = {}) {
             type: "string",
             description: "One short mechanism paragraph in everyday words, local to this place and year",
           },
-          ...(hex
+          ...(pathwaySurface
             ? {
                 target: {
                   type: "string",
                   enum: ["pathway", "mint"],
                   description:
-                    "pathway = how the placed pathway works. mint = How it works for a new tile they mint.",
+                    "pathway = how the placed pathway works. mint = an idea draft in the Innovation Workbench.",
                 },
               }
             : {}),
@@ -605,7 +595,7 @@ export function voiceToolSchemas(context = {}) {
       type: "function",
       name: "draft_life",
       description:
-        "Offer an everyday-life draft the learner can Apply. Legacy essay surface only — not the hex board.",
+        "Offer an everyday-life draft the learner can Apply. Legacy essay surface only — not the pathway board.",
       parameters: {
         type: "object",
         properties: {
@@ -648,7 +638,7 @@ export function voiceToolSchemas(context = {}) {
       parameters: { type: "object", properties: {}, additionalProperties: false },
     },
   ];
-  if (!hex) return tools;
+  if (!pathwaySurface) return tools;
   return tools.filter((tool) => tool.name !== "draft_life");
 }
 

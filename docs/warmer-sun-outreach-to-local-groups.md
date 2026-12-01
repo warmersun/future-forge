@@ -243,7 +243,7 @@ This is not a “pick Discord vs Circle” problem. It is a federation: software
 ### What already exists on the site and in the license
 
 **Play is already the easiest door.**  
-`warmersun.com/forge` — no account, no install, no card. Future Forge is inventing practice: a named place, a hex board, an AI co-inventor that advises while you lead. Cloud is optional (save progress, Continue, lessons).
+`warmersun.com/forge` — no account, no install, no card. Future Forge is inventing practice: a named place, a four-lane board, an AI co-inventor that advises while you lead. Cloud is optional (save progress, Continue, lessons).
 
 **The ritual is already the unit.**  
 Vancouver Invent Night: eight seats, two hours, one new technology, a real problem, Vancouver Public Library Central, Level 6 North, room 690. Beginners welcome. Free. Be there in the first ten minutes or the library can give the room away. Next date currently posted on Discord.

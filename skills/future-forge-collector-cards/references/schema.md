@@ -7,8 +7,8 @@ The issue script (`scripts/issue-collector-card.mjs`) reads one JSON object and 
 | Key | Type | Rules |
 |-----|------|--------|
 | `techId` | string | Trimmed. Must be a `TECHS` id in `js/data.js`. `tech_id` is accepted as an alias and stored as `techId`. |
-| `title` | string | Trimmed, 1–80 characters. Tile name, page heading, picker label, link-preview title. |
-| `description` | string | Trimmed, 1–4000 characters. Page lede. Tile how-text (clipped at 4000 when minted). Picture prompt is the first 400. Link preview uses the first 300 after whitespace collapse. |
+| `title` | string | Trimmed, 1–80 characters. Ingredient title, page heading, picker label, link-preview title. |
+| `description` | string | Trimmed, 1–4000 characters. Page lede. Ingredient mechanism (up to 4000 characters). Picture prompt is the first 400. Link preview uses the first 300 after whitespace collapse. |
 
 ## Capability and use cases (required for daily cards)
 
@@ -83,16 +83,9 @@ Validator warnings (never failures; fix them or justify them in the hand-off):
 | `jargon: "<term>" in <field>` | `title`, `capability`, or `useCases` uses an engineering term a stranger would not know: bandgap, electronvolt / eV, Schottky, substrate, epitaxy, doping, p-type / n-type, diode, transistor, sapphire. Explain it in the same sentence or cut it (stranger-on-the-street test, SKILL.md rule 5). The check matches whole words and cannot tell whether the term is already explained. |
 | `link label(s) over 80 characters` | The label would be cut off on the card page. |
 
-## Played tile
+## Using a collected card
 
-Minted in the workshop from the library row, not from this file directly:
-
-- `name` ← `title`
-- `howText` ← `description`
-- `techId` ← `techId`
-- `origin` `"collector"`, `collectorCardId` ← the stored UUID
-- Picture prompt ← `description` or `title`, first 400 characters
-- Costs no Budget. Counts as a stack slot when that emTech is not already placed. A second tile of the same card is refused on that board.
+Open the collection to add a collected milestone and its use cases to the Tech & Milestones and Use Cases lanes. A pathway ingredient can use that capability. The board stores the card UUID as `collectorCardId` and treats the first ingredient that uses the card as free. A committed technology occupies a stack slot.
 
 
 ## Daily cards

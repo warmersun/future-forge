@@ -28,18 +28,14 @@ import {
 } from "./workshop-stage.js";
 
 describe("workshop-stage", () => {
-  it("moves from crises -> invent -> active on a fresh quest", () => {
+  it("moves from invent -> active on a fresh quest", () => {
     const emptyBoard = {
       tiles: {
         "crisis-local": { id: "crisis-local", kind: "crisis", q: 0, r: 0 },
       },
     };
     assert.equal(
-      resolveWorkshopStage({ crisisPending: 3, board: emptyBoard }),
-      WORKSHOP_STAGES.crises
-    );
-    assert.equal(
-      resolveWorkshopStage({ crisisPending: 0, board: emptyBoard }),
+      resolveWorkshopStage({ board: emptyBoard }),
       WORKSHOP_STAGES.invent
     );
 
@@ -56,7 +52,7 @@ describe("workshop-stage", () => {
       committed: 0,
     });
     assert.equal(
-      resolveWorkshopStage({ crisisPending: 0, board: withSparks }),
+      resolveWorkshopStage({ board: withSparks }),
       WORKSHOP_STAGES.invent
     );
 
@@ -68,7 +64,7 @@ describe("workshop-stage", () => {
       },
     };
     assert.equal(
-      resolveWorkshopStage({ crisisPending: 0, board: placedSpark }),
+      resolveWorkshopStage({ board: placedSpark }),
       WORKSHOP_STAGES.active
     );
 
@@ -79,18 +75,18 @@ describe("workshop-stage", () => {
       },
     };
     assert.equal(
-      resolveWorkshopStage({ crisisPending: 0, board: customTray }),
+      resolveWorkshopStage({ board: customTray }),
       WORKSHOP_STAGES.active
     );
   });
 
   it("bypasses staging for tutorial and restored runs", () => {
     assert.equal(
-      resolveWorkshopStage({ crisisPending: 3, tutorialOpen: true }),
+      resolveWorkshopStage({ tutorialOpen: true }),
       WORKSHOP_STAGES.active
     );
     assert.equal(
-      resolveWorkshopStage({ crisisPending: 0, restored: true }),
+      resolveWorkshopStage({ restored: true }),
       WORKSHOP_STAGES.active
     );
   });

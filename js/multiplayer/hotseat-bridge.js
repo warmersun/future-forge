@@ -35,12 +35,12 @@ import { emptyRunWorld } from "../sim/run-world.js";
 import { clonePressure } from "../sim/pressure.js";
 import { cloneRules } from "../sim/policy-rules.js";
 import { inventYear, inventWaits } from "../sim/mp-session.js?v=crisis-role-3";
-import { preferIncomingHexBoard } from "../hex/board-state.js?v=plain-1";
+import { preferIncomingPathwayBoard } from "../board/board-state.js?v=plain-1";
 import {
   deriveInventPhase,
   inventPhaseToUiPhase,
   isInventContentFrozen,
-  isHexBoardFrozen,
+  isPathwayBoardFrozen,
   allowedActions,
 } from "../sim/invent-phase.js";
 
@@ -281,23 +281,23 @@ export function createHotseatBridge() {
     state.inventionName = view.inventionName || "";
     state.inventionHow = view.inventionHow || "";
     state.inventionImpact = view.inventionImpact || "";
-    if (view.hexBoard && typeof view.hexBoard === "object") {
+    if (view.pathwayBoard && typeof view.pathwayBoard === "object") {
       const seatChanged = Boolean(
         prevViewSeatId && vId && prevViewSeatId !== vId
       );
-      const takeIncoming = preferIncomingHexBoard(
-        state.hexBoard,
-        view.hexBoard,
+      const takeIncoming = preferIncomingPathwayBoard(
+        state.pathwayBoard,
+        view.pathwayBoard,
         {
-          forceIncoming: Boolean(opts.forceHexBoard || seatChanged),
-          keepLocal: Boolean(opts.keepLocalHexBoard),
+          forceIncoming: Boolean(opts.forcePathwayBoard || seatChanged),
+          keepLocal: Boolean(opts.keepLocalPathwayBoard),
         }
       );
       if (takeIncoming) {
         try {
-          state.hexBoard = JSON.parse(JSON.stringify(view.hexBoard));
+          state.pathwayBoard = JSON.parse(JSON.stringify(view.pathwayBoard));
         } catch {
-          state.hexBoard = view.hexBoard;
+          state.pathwayBoard = view.pathwayBoard;
         }
       }
     }
@@ -387,13 +387,13 @@ export function createHotseatBridge() {
       view.inventionHow = state.inventionHow || "";
       view.inventionImpact = state.inventionImpact || "";
     }
-    // Hex board stays editable until pathway held / fielded
-    if (state.hexBoard && !isHexBoardFrozen(view)) {
+    // Pathway board stays editable until pathway held / fielded
+    if (state.pathwayBoard && !isPathwayBoardFrozen(view)) {
       try {
-        view.hexBoard = JSON.parse(JSON.stringify(state.hexBoard));
-        view.concernsSummoned = Boolean(state.hexBoard.concernsSummoned);
+        view.pathwayBoard = JSON.parse(JSON.stringify(state.pathwayBoard));
+        view.concernsSummoned = Boolean(state.pathwayBoard.concernsSummoned);
       } catch {
-        view.hexBoard = state.hexBoard;
+        view.pathwayBoard = state.pathwayBoard;
       }
     }
 

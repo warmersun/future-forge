@@ -22,6 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * DOM-free. Vision / co-inventor instances stay client-only.
  */
 
+import { createEmptyBoard } from "../board/board-state.js";
 import { GAME } from "../data.js";
 import { clonePressure } from "./pressure.js";
 import { cloneRules, seedLiveRules } from "./policy-rules.js";
@@ -79,12 +80,7 @@ export function createSimState(mission, global = null, opts = {}) {
     inventionHow: "",
     inventionImpact: "",
     storyFace: "how",
-    /** Hex invent board — source of truth for pathway (see js/hex/board-state.js) */
-    hexBoard: {
-      tiles: {},
-      concernsSummoned: false,
-      evalSeq: 0,
-    },
+    pathwayBoard: createEmptyBoard(),
     domainFilter: "all",
     ap: apMax,
     apMax,

@@ -140,7 +140,7 @@ Feature vs benefit vs proof vs feeling:
 
 | Layer | What it is |
 |-------|-----------|
-| Feature | Open table, a job in a place, hex board, Look Ahead, honesty bar, four hard questions, AI that advises, Friends rooms |
+| Feature | Open table, a job in a place, four-lane board, Look Ahead, honesty bar, four hard questions, AI that advises, Friends rooms |
 | Benefit | You actually used it on something real, and you know which parts are now |
 | Proof (today) | Core table runs free with no account. Remote tiles with unset `access` require free signup ([access wording](docs/warmer-sun-cloud.md#access-wording-source-of-truth)). Look Ahead plots real curves. Four Quest tiles exist in-repo; none carries a sponsor. **No completion, retention, or satisfaction numbers exist. The 2026-09-19 drop was not posted.** |
 | Feeling | “I figured something out.” These problems are hard. Yellow lights can hold; making everything green is rare. Pride is earned. Not “I am an inventor.” Not “I have a framework.” |
@@ -269,7 +269,7 @@ People like us: **we don’t only pass the article. We look at the curve, invent
 How they talk to each other (not only to us):
 
 - Group sessions: Friends rooms (already shipped). Same place, same clock.
-- Online: write-ups on the per-quest board (already shipped); shares of the revelation, not a recap of the hexes.
+- Online: write-ups on the per-quest board (already shipped); shares of the revelation, not a recap of the board cards.
 - Discord is not a surface in this plan. X is where a stranger might first see Sic sit.
 
 How it spreads (not “go viral”):

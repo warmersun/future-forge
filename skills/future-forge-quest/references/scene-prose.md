@@ -24,9 +24,9 @@ The author chooses the rest: voice, person, tense, how many sentences, whether a
 | `briefMd` → **Your job** | Optional. An outcome, or the emTech, capability, and use case that fit. |
 | `title` | The situation, or the place. |
 | `spotlight.encourageCopy` | The same optional ask, if the brief has no job. |
-| `mission.suggestedWhy` | Why this family here, under the tray card. The family name is fine. A product name is not. |
+| `mission.suggestedWhy` | Why this family here, in the technology picker. The family name is fine. A product name is not. |
 
-Lesson notes stay in `aiTutorContext`. The tray shows the technologies. The prose may name the one that fits.
+Lesson notes stay in `aiTutorContext`. The picker shows recommended technologies. The prose may name the one that fits.
 
 ## Cut
 

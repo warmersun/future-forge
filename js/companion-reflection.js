@@ -23,7 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Invention text for Back to the idea.
- * A placed hex pathway wins. The place-and-year header alone is not an invention.
+ * A placed pathway wins. The place-and-year header alone is not an invention.
  * Legacy story fields fill in when the board has no placed tiles.
  * @param {{
  *   pathwayText?: string,

@@ -142,7 +142,7 @@ import { predictionsBankForContext, sanitizeSourceInquiry, scenarioGrantSuffix }
 import { buildImageLlmInspect, buildLlmInspect } from "./js/server/llm-inspect.mjs";
 import {
   GROUNDING_HINT,
-  HEX_INVENT_HINT,
+  PATHWAY_INVENT_HINT,
   TUTOR_HINT,
   resolveGrounding,
   resolveSourceConstraint,
@@ -804,7 +804,6 @@ Role:
 - When mode is assess-feasibility: judge ONLY whether the mechanism is possible or already demonstrated in context.year. Return top-level timing: { "level": "red"|"yellow"|"green", "reason": "..." }. Do not judge quest fit, clinic job, or whether the idea matches grounding's example applications (hoppers vs heavy-lift). green = architecture+payload exists or is demonstrated by year (no pilot tax; smaller grounding examples do not cap payload). yellow = vague, or after checking year the claimed scale is not yet demonstrated. red = only if grounding EXPLICITLY forbids / says not yet, or sci-fi treated as routine (consumer flying cars, mind upload). Never red or yellow merely for "different category" or "not a small hopper". Categories in the stack never force red by themselves. Capability only advances with time: if claims and stack are unchanged, a later year must NOT rate worse than an earlier year. If context.priorTiming is set with the same claims, do not rate harsher than priorTiming.level when year >= priorTiming.year. If context.grounding is present, it is authoritative only on contradiction: an explicit limit, denial, or "not yet". Capabilities, unlocks, and applications are examples — not a closed inventory. Omission is not a contradiction.
 - When mode is generate-scenarios: invent MULTIPLE distinct local mission scenarios for context.globalTheme. Return top-level scenarios array (not just one). Concrete places, different angles, valid tech ids only.
 - When mode is idea-sparks: return exactly 3 application sparks for context.focusTechId in this place and year. Top-level ideas: [{id, title, blurb, insertText, howText, imagePrompt, year, eases}]. eases = the exact label of the context.crisisMeters entry this spark most helps (aim at least one spark at the hottest meter; use context.stakeholder as the person it serves). Leave proposals empty (no inventionHow / name / stack). Three different angles. Pilot-honest. title is a plain noun phrase a learner can say aloud (what the idea is, not a slogan; no coined slang). howText (or insertText) is one clear mechanism sentence in everyday words, using the named person/place when known. If context.refresh, do not repeat context.avoidTitles.
-- When mode is evaluate-neighbors: judge traffic lights for hex board givens in context.hexEval.givens. Each given is a crisis meter or challenger concern. Judge from that given's FULL reachable invention pathway (neighbors[] = pathway tiles with techId + howText + timing; direct:true = shares an edge with this given; also pathway: combined howText/techIds). Read the pathway as ONE invent — a downstream mechanism can make a docked tile honest. Crisis (kind=crisis): judge against role — local = here-and-now relief / local fit; global = root cause / lasting driver; support = public buy-in AND scale-beyond-pilot. Honor prior; green allowed when honestly eased. Concern (kind=concern): judge against stored challengeSpeech/challengeQuestion plus playerAnswer if present. Judge the combination of ALL inventions in that given's reachable pathway AND the written answer. Nothing docked stays red even with an answer. Docking/touching is NOT addressing — a docked concern with no written answer and no pathway mechanism that honestly answers THIS challenge stays red. yellow = partial honest address via written answer and/or pathway how-text. Green only if the pathway honestly holds the answer. red = unanswered/hot; green = honestly eased for this place and year. Do not require bits/atoms world-match. Do not rewrite howText or art. Honor grounding. Leave proposals empty.
 - When mode is score-pathway: score ONE invention pathway (context.pathway.inventions: techId + howText + timing — no names) as a combination. Return top-level crisisDelta with ONLY roles listed in context.crisisRoles, each { delta: integer -2..+1, reason: one everyday sentence }. Omit absent roles entirely, not zero-valued entries or reasons. Missing or empty crisisRoles means crisisDelta is {}. All role-specific rules below apply only to listed roles. Negative delta eases that crisis if this pathway docks onto that meter; positive worsens it. reason must match the signed delta and cite the how-text mechanism; delta 0 says what is missing. Always reason every listed role including 0. An invent change may score worse than the prior fingerprint. A how-text that only passes a law, ban, UBI bill, or treaty must score each listed crisis role delta 0 (or support +1 if listed) — ask what becomes abundant with which capability this year. On automation / livelihoods: robots, AI, or self-driving without a share/bridge/paid-skill/meaning mechanism must not ease global; they may ease local remaining work and may raise support (backlash). On rogue-si: an AI/computing stack without a reachable human override, eval, or audit must not ease global; a smarter score that still locks the last call can raise support. Also return concerns: { [angle]: { level: "red"|"yellow"|"green", reason } } for angles in context.concerns (judge ALL inventions in the pathway plus playerAnswer if present vs stored challengeSpeech/challengeQuestion). Docking/touching is NOT addressing. A listed concern stays red unless the pathway how-text and/or written answer honestly respond to that challenge. yellow = partial; green only if the pathway honestly holds the answer — a written answer cannot green an empty dock. Leave proposals empty. Do not rewrite inventions.
 - When mode is complete-picture: the player wrote ONLY one face (how OR everyday life). Fill the OTHER face only in proposals (inventionHow XOR inventionImpact). Stay local, match the stack, complementary not contradictory. If context.contributingToOther is true, the draft must ADD to their invent without gutting or contradicting what they already wrote.
 - When mode is judge-contribution: decide if afterText is an ADDITIVE contribution to beforeText on context.field (inventionHow|inventionImpact|inventionName). Additive = keeps original substance and layers detail/extension. Destructive = rewrites, clears, or removes core meaning. Return top-level additive: true|false and reason: one sentence. Be fair but protect the original author's voice.
@@ -929,7 +928,6 @@ const WORLD_CLOCK_SKIP_MODES = new Set([
   "coach-challenge",
   "draft-challenge",
   "evaluate-convergence",
-  "evaluate-neighbors",
   "generate-scenarios",
 ]);
 
@@ -974,14 +972,11 @@ function buildUserPayload({ messages, context, mode }) {
     "workbench-lens":
       "Return structured visual Draft Cards for the Innovation Workbench in top-level ideas[]. Honor context.method (seed | convergence | sit | scamper), context.lenses[], context.techIds[], context.scarcity, context.seedText, and optional context.challengerAngle / context.challengerQuestion. Each card: { id, lens, lensLabel, title (<=64 chars), howText (<=360 chars), techId, secondaryTechId, world (bits|atoms|split|plain), eases, imagePrompt }. Pilot-honest local mechanisms only. Leave proposals empty." +
       GROUNDING_HINT,
-    "evaluate-neighbors":
-      "Judge hex-board traffic lights for context.hexEval.givens from EACH given's FULL reachable invention pathway (neighbors[] + pathway howText/techIds; direct:true = edge contact) plus playerAnswer if present. Judge the combination as one invent. Crisis: role criteria — local = here-and-now / local fit; global = root cause / sustainable; support = public buy-in + scale beyond pilot; honor prior; green OK when honest. Concern: judge against stored challengeSpeech/challengeQuestion AND playerAnswer — hard question honestly answered by the pathway plus written answer? Docking/touching is NOT addressing. Docked with no answer and no pathway mechanism that answers THIS challenge stays red. yellow = partial honest address; green only if the pathway honestly holds the answer. Return lights: [{id, level:red|yellow|green, reason}]. Do not rewrite inventions. Leave proposals empty." +
-      GROUNDING_HINT,
     "score-pathway":
       "Score ONE invention pathway in context.pathway.inventions (techId + howText + timing; no names) as a combination. Return crisisDelta with ONLY roles listed in context.crisisRoles, each {delta: integer -2..+1, reason: one everyday sentence}. Omit absent roles entirely, not zero-valued entries or reasons. Missing or empty crisisRoles means crisisDelta is {}. All role-specific rules below apply only to listed roles. Negative delta eases pressure if pathway docks that meter; positive worsens it — a reactor can raise support pressure. reason must match the signed delta and cite the how-text; delta 0 says what is missing. Always reason every listed role including 0. An invent change may score worse than the prior fingerprint. A law/ban/UBI bill/treaty is not an invent (each listed role delta 0, or support +1 if listed). On automation, displacement techs without a share/bridge must not ease global and may raise support. On rogue-si, AI without a reachable override/eval must not ease global. Return concerns: {[angle]: {level:red|yellow|green, reason}} for context.concerns angles vs their challengeSpeech/challengeQuestion plus playerAnswer if present. Docking/touching is NOT addressing. Stay red if inventChanged is false and there is no playerAnswer. posedHowText is the invent when this critic was raised — improve yellow/green only if the new pathway honestly answers this critic better than that snapshot. yellow = partial; green only if the pathway honestly holds the answer. Leave proposals empty." +
       GROUNDING_HINT,
     scrutinize:
-      "Stress-test the pathway from FOUR angles: moloch, ethicist, stakeholder, nature. Read inventionHow and context.hexBoard (placed invention tiles) as the invent. Fill proposals.scrutiny with all four keys; each value is { analysis (2–4 sentences attacking THIS local invent), safeguard (one concrete move that would honestly address it), imagePrompt (≤400 chars, photoreal still of that concern in this place — no text/logos) }. Leave addTechIds/removeTechIds/inventionHow/name/impact empty/null. message: one short line that the hard questions are on the table." +
+      "Stress-test the pathway from FOUR angles: moloch, ethicist, stakeholder, nature. Read inventionHow and context.pathwayBoard (placed invention tiles) as the invent. Fill proposals.scrutiny with all four keys; each value is { analysis (2–4 sentences attacking THIS local invent), safeguard (one concrete move that would honestly address it), imagePrompt (≤400 chars, photoreal still of that concern in this place — no text/logos) }. Leave addTechIds/removeTechIds/inventionHow/name/impact empty/null. message: one short line that the hard questions are on the table." +
       GROUNDING_HINT,
     "suggest-stack":
       "Propose a coherent technology stack for this challenge. Explain why each piece matters. Put ids in proposals.addTechIds (and removeTechIds if swapping)." +
@@ -1057,9 +1052,9 @@ function buildUserPayload({ messages, context, mode }) {
       " CRITICAL — pressure is an object with up to three role keys: local, global, support. Omit a role to hide that crisis meter on the HUD. Each present role: { \"label\": \"plain English HUD name 1–3 words Title Case\", \"description\": \"1-3 everyday sentences of what this meter means in this place\", \"pressure\": 0-5, \"pressureRise\": 0-3, \"winMax\": 0-5 }. local = lived local harm; global = systemic/driver; support = trust/legitimacy/fear. description is place-specific strain, not the generic role lecture. NEVER camelCase jargon labels (bad: AlleyPM, BenzeneSpikes, CorridorPM). Default full Quest uses all three roles. message: one short line inviting the learner to pick a Quest. proposals empty. Also follow context.guidance when present.",
   };
 
-  if (context?.hexInvent) {
+  if (context?.pathwayInvent) {
     for (const key of ["chat", "spark", "suggest-stack", "draft-how", "draft-name"]) {
-      if (modeHints[key]) modeHints[key] += HEX_INVENT_HINT;
+      if (modeHints[key]) modeHints[key] += PATHWAY_INVENT_HINT;
     }
   }
 
@@ -1157,9 +1152,8 @@ function buildUserPayload({ messages, context, mode }) {
     // Learning quests only: the tutor names the real advance after the learner has the story.
     spotlightAdvance: tutorMode ? resolveSpotlightAdvance(context) : null,
     focusTechId: context?.focusTechId || null,
-    hexInvent: Boolean(context?.hexInvent),
-    hexEval: context?.hexEval || null,
-    hexBoard: context?.hexBoard || null,
+    pathwayInvent: Boolean(context?.pathwayInvent),
+    pathwayBoard: context?.pathwayBoard || null,
     pathway: context?.pathway || null,
     pressureBase: context?.pressureBase || null,
     winMax: context?.winMax || null,
@@ -1227,7 +1221,6 @@ function sanitizeResult(parsed, availableIds, source = "ai", mode = "chat", cont
     mode === "scamper" ||
     mode === "idea-sparks" ||
     mode === "workbench-lens" ||
-    mode === "evaluate-neighbors" ||
     mode === "score-pathway";
   const empty = {
     source,
@@ -1416,7 +1409,7 @@ function composeCoInventCall(body) {
     systemContent = composeConversationSystem({
       mode,
       tutor: isTutor,
-      hexInvent: Boolean(context.hexInvent),
+      pathwayInvent: Boolean(context.pathwayInvent),
       worldClockLine: isTutor
         ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.`
         : WORLD_CLOCK_CONTEXT_LINE,
@@ -1502,16 +1495,6 @@ function finalizeHostedCoInvent(call, parsed, rawText) {
   if (isFastEvalMode(mode)) return sanitizeFast(mode, parsed, "ai", context);
   if (mode === "generate-scenarios") return sanitizeScenariosResult(parsed, context, "ai");
   const out = sanitizeResult(parsed, availableIds, "ai", mode, context);
-  if (mode === "evaluate-neighbors") {
-    const raw = Array.isArray(parsed.lights) ? parsed.lights : [];
-    out.lights = raw
-      .filter((L) => L && L.id && ["red", "yellow", "green"].includes(String(L.level).toLowerCase()))
-      .map((L) => ({
-        id: String(L.id),
-        level: String(L.level).toLowerCase(),
-        reason: String(L.reason || "").slice(0, 280),
-      }));
-  }
   return stampDeveloperLlm(out, coInventLlm(call, { sent: true, rawOutput: String(rawText || "") }));
 }
 
@@ -1637,16 +1620,6 @@ async function aiCoInvent(body, client, meta = {}) {
     return echoed(sanitizeScenariosResult(parsed, context, "ai"));
   }
   const out = sanitizeResult(parsed, availableIds, "ai", mode, context);
-  if (mode === "evaluate-neighbors") {
-    const raw = Array.isArray(parsed.lights) ? parsed.lights : [];
-    out.lights = raw
-      .filter((L) => L && L.id && ["red", "yellow", "green"].includes(String(L.level).toLowerCase()))
-      .map((L) => ({
-        id: String(L.id),
-        level: String(L.level).toLowerCase(),
-        reason: String(L.reason || "").slice(0, 280),
-      }));
-  }
   return echoed(out);
 }
 

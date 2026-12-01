@@ -18,7 +18,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Hex co-inventor "how" apply: what the button says, and when the draft
+ * Pathway co-inventor "how" apply: what the button says, and when the draft
  * must be shown in the bubble because it lives only on proposals.inventionHow.
  * DOM-free so the chat renderer and tests share one decision.
  */
@@ -31,18 +31,18 @@ function squash(s) {
  * True when Apply should write a placed pathway.
  * A hinted emTech matches only an island that contains it.
  * With no hint, the single island on the board is that pathway.
- * Several islands and no hint, or a hint that is not placed, use the mint box.
+ * Several islands and no hint, or a hint that is not placed, use the Workbench.
  * @param {object|null|undefined} context co-inventor getContext()
  * @param {string|null|undefined} [techId]
  * @returns {boolean}
  */
 export function pathwayReadyForHow(context, techId) {
-  const paths = context?.hexBoard?.pathways;
+  const paths = context?.pathwayBoard?.pathways;
   if (!Array.isArray(paths) || paths.length === 0) return false;
   const id = String(techId || "").trim();
   if (!id) return paths.length === 1;
-  const inventions = Array.isArray(context?.hexBoard?.inventions)
-    ? context.hexBoard.inventions
+  const inventions = Array.isArray(context?.pathwayBoard?.inventions)
+    ? context.pathwayBoard.inventions
     : [];
   const tileIds = new Set(
     inventions
@@ -62,7 +62,7 @@ export function pathwayReadyForHow(context, techId) {
  * Placed tiles that should receive a how-draft.
  * `pathways` is the list from listInventionPathways (arrays of tiles).
  * A hinted emTech writes only an island that contains it.
- * With no hint, the only island is the target. Otherwise null (mint box).
+ * With no hint, the only island is the target. Otherwise null (Workbench).
  * @param {object[][]|null|undefined} pathways
  * @param {string|null|undefined} techId
  * @returns {object[]|null}
@@ -84,12 +84,12 @@ export function pathwayTilesForHow(pathways, techId) {
  */
 /**
  * Whether this how-draft writes a placed pathway.
- * An explicit mint target stays in the mint box even when a pathway is on the board.
+ * An explicit mint target stays in the Workbench even when a pathway is on the board.
  * An explicit pathway target names the pathway button. Otherwise the board decides.
  * @param {object|null|undefined} context
  * @param {{ howTarget?: string, howTechId?: string, addTechIds?: string[] }|null|undefined} [proposals]
  */
-export function hexHowTargetsPathway(context, proposals) {
+export function pathwayHowTargetsPathway(context, proposals) {
   const target = String(proposals?.howTarget || "").trim();
   if (target === "mint") return false;
   if (target === "pathway") return true;
@@ -97,23 +97,23 @@ export function hexHowTargetsPathway(context, proposals) {
   return pathwayReadyForHow(context, hint);
 }
 
-export function hexHowApplyCopy(hasPathway) {
+export function pathwayHowApplyCopy(hasPathway) {
   if (hasPathway) {
     return {
       label: "Set as this pathway's how",
       title:
-        "Saves this draft as how the placed pathway works as a whole. Each tile keeps its own how.",
+        "Saves this draft as how the placed pathway works as a whole. Each ingredient keeps its own explanation.",
     };
   }
   return {
     label: "Use as how it works",
     title:
-      "Puts this draft in How it works. Edit it, mint a tile, then place it on the board.",
+      "Opens this draft for editing in the Innovation Workbench.",
   };
 }
 
 /**
- * Label after a successful hex apply.
+ * Label after a successful pathway apply.
  * @param {"pathway"|"mint"|null|undefined} howTarget
  */
 export function howAppliedLabel(howTarget) {
@@ -140,8 +140,8 @@ export function draftQuoteForBubble(message, inventionHow) {
  * @param {object|null|undefined} context
  */
 export function captureHowProvenance(context) {
-  const pathways = Array.isArray(context?.hexBoard?.pathways) ? context.hexBoard.pathways : [];
-  const inventions = Array.isArray(context?.hexBoard?.inventions) ? context.hexBoard.inventions : [];
+  const pathways = Array.isArray(context?.pathwayBoard?.pathways) ? context.pathwayBoard.pathways : [];
+  const inventions = Array.isArray(context?.pathwayBoard?.inventions) ? context.pathwayBoard.inventions : [];
   const techByTile = new Map(
     inventions.map((tile) => [String(tile?.id || ""), String(tile?.techId || "")])
   );
@@ -176,13 +176,13 @@ export function howApplyDecision(captured, context, proposals, confirmed = false
   const current = captureHowProvenance(context);
   const focusChanged = (captured.focusTechId || null) !== (current.focusTechId || null);
   const membersChanged = pathwaySignature(captured) !== pathwaySignature(current);
-  const thenPathway = hexHowTargetsPathway(contextFromProvenance(captured), proposals);
-  const nowPathway = hexHowTargetsPathway(context, proposals);
+  const thenPathway = pathwayHowTargetsPathway(contextFromProvenance(captured), proposals);
+  const nowPathway = pathwayHowTargetsPathway(context, proposals);
   const drifted = focusChanged || membersChanged || thenPathway !== nowPathway;
   if (!drifted) return { allow: true, legacy: false, needsConfirm: false, label: "" };
   if (confirmed) return { allow: true, legacy: false, needsConfirm: false, label: "" };
-  const intended = thenPathway ? "the pathway from when you asked" : "the mint box from when you asked";
-  const now = nowPathway ? "the pathway in focus now" : "the mint box in focus now";
+  const intended = thenPathway ? "the pathway from when you asked" : "the Workbench from when you asked";
+  const now = nowPathway ? "the pathway in focus now" : "the Workbench in focus now";
   return {
     allow: false,
     legacy: false,
@@ -194,7 +194,7 @@ export function howApplyDecision(captured, context, proposals, confirmed = false
 function contextFromProvenance(provenance) {
   return {
     focusTechId: provenance?.focusTechId || null,
-    hexBoard: {
+    pathwayBoard: {
       pathways: (provenance?.pathways || []).map((path) => ({ inventionIds: path.inventionIds || [] })),
       inventions: (provenance?.pathways || []).flatMap((path) =>
         (path.inventionIds || []).map((id, index) => ({

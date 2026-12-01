@@ -85,7 +85,7 @@ In the Clerk dashboard for this instance:
 2. On the existing webhook `https://future-forge-0yil.onrender.com/api/webhooks/clerk`, subscribe to `subscription.created`, `subscription.updated`, `subscription.active`, `subscription.pastDue`, and the `subscriptionItem.*` events (`active`, `updated`, `canceled`, `ended`, `expired`, `pastDue`). Keep the user lifecycle events already on that endpoint.
 3. Confirm the signing secret matches `CLERK_WEBHOOK_SECRET`.
 
-Until that plan exists, hosted co-inventor calls return 402. Hex invent, quests, and boards still work.
+Until that plan exists, hosted co-inventor calls return 402. Workshop play, quests, and boards still work.
 
 ## 5. Optional custom domain
 

@@ -22,7 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * DOM-free ring buffer. Newest first. Cleared when a quest starts.
  */
 
-import { crisisRoleKeys, parseCrisisDeltaField, clipCrisisReason } from "./hex/crisis-delta.js?v=crisis-role-3";
+import { crisisRoleKeys, parseCrisisDeltaField, clipCrisisReason } from "./board/crisis-delta.js?v=crisis-role-3";
 
 const CAP = 200;
 const KINDS = new Set(["action", "assessment"]);

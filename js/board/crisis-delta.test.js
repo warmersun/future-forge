@@ -20,8 +20,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { CRISIS_REASON_MAX, clipCrisisReason, crisisRoleKeys, scopeCrisisScore } from "./crisis-delta.js";
-import { seedCrisisTiles, cloneBoard, boardForWire, addTile, mintInventionTile, placeTile } from "./board-state.js";
-import { normalizePathwayScore, blendPathwayScore, heuristicPathwayScore, applyPathwayPressure, pathwayContentFingerprint } from "./evaluate.js";
+import { normalizePathwayScore, blendPathwayScore, heuristicPathwayScore } from "./evaluate.js";
 import { clampPathwayScore } from "../sim/policy-honesty.js";
 import { formatPathwayScoreLog } from "../captain-log.js?v=crisis-role-3";
 import { sanitizeFast } from "../server/fast-eval.mjs";
@@ -118,28 +117,4 @@ describe("only authored crisis meters are assessed", () => {
     assert.doesNotMatch(formatPathwayScoreLog(score).detail, /Global|Support/);
     assertRoles(heuristicPathwayScore(inventions, 2026), []);
   });
-
-  for (const roles of subsets.filter((roles) => roles.length)) {
-    it(`cleans legacy cache during clone, wire round-trip and rule invalidation: ${roles.join("/")}`, () => {
-      const pressure = Object.fromEntries(roles.map((role) => [role === "local" ? "Uncertain Experiments" : role, 3]));
-      let board = seedCrisisTiles({ crisisRoles: roles, pressure });
-      board = addTile(board, mintInventionTile(inventions[0]));
-      const placed = placeTile(board, "a", -3, -3);
-      assert.equal(placed.ok, true);
-      board = placed.board;
-      const fp = pathwayContentFingerprint([board.tiles.a], board);
-      board.pathwayImpacts[fp] = { ...structuredClone(raw), inventionIds: ["a"], pending: false };
-      for (const copy of [cloneBoard(board), boardForWire(board), cloneBoard(JSON.parse(JSON.stringify(board)))]) {
-        assertRoles(copy.pathwayImpacts[fp], roles);
-      }
-      // A policy clamp must not recreate absent global/support assessments.
-      const applied = applyPathwayPressure(board, {
-        globalId: "automation",
-        rules: [{ id: "share", status: "active", effects: ["share-required"] }],
-      });
-      assertRoles(applied.board.pathwayImpacts[fp], roles);
-      assert.deepEqual(Object.keys(applied.displayPressure), Object.keys(pressure));
-      assert.deepEqual(Object.keys(board.pathwayImpacts[fp].crisisDelta), allRoles);
-    });
-  }
 });

@@ -40,14 +40,14 @@ import {
 const board = {
   year: 2032,
   place: "North Wharf",
-  hexInvent: true,
+  pathwayInvent: true,
   tutorMode: false,
   selectedTechIds: ["kelp"],
   availableTechs: [
     { id: "kelp", name: "Kelp" },
     { id: "iot", name: "IoT" },
   ],
-  hexBoard: { pathways: [{ howText: "Baffles cut the wake." }] },
+  pathwayBoard: { pathways: [{ howText: "Baffles cut the wake." }] },
   pressure: { flood: 2, heat: 1 },
 };
 
@@ -178,7 +178,7 @@ describe("voiceContextFingerprint", () => {
     });
     const how = voiceContextFingerprint({
       ...board,
-      hexBoard: { pathways: [{ howText: "Baffles and sensors." }] },
+      pathwayBoard: { pathways: [{ howText: "Baffles and sensors." }] },
     });
     assert.notEqual(base, stack);
     assert.notEqual(base, how);
@@ -187,7 +187,7 @@ describe("voiceContextFingerprint", () => {
   it("changes when tiles move between pathways, not when the same ids stay put", () => {
     const placed = {
       ...board,
-      hexBoard: {
+      pathwayBoard: {
         pathways: [
           { howText: "Baffles cut the wake.", inventionIds: ["a", "b"] },
           { howText: "", inventionIds: ["c"] },
@@ -197,7 +197,7 @@ describe("voiceContextFingerprint", () => {
     const base = voiceContextFingerprint(placed);
     const same = voiceContextFingerprint({
       ...placed,
-      hexBoard: {
+      pathwayBoard: {
         pathways: [
           { howText: "Baffles cut the wake.", inventionIds: ["a", "b"] },
           { howText: "", inventionIds: ["c"] },
@@ -206,7 +206,7 @@ describe("voiceContextFingerprint", () => {
     });
     const moved = voiceContextFingerprint({
       ...placed,
-      hexBoard: {
+      pathwayBoard: {
         pathways: [
           { howText: "Baffles cut the wake.", inventionIds: ["a"] },
           { howText: "", inventionIds: ["b", "c"] },
@@ -236,7 +236,7 @@ describe("voiceContextFingerprint", () => {
   });
 
   it("changes when the legacy invention name changes", () => {
-    const legacy = { ...board, hexInvent: false, inventionName: "Kelp wall", inventionHow: "Baffles." };
+    const legacy = { ...board, pathwayInvent: false, inventionName: "Kelp wall", inventionHow: "Baffles." };
     assert.notEqual(
       voiceContextFingerprint(legacy),
       voiceContextFingerprint({ ...legacy, inventionName: "Tide wall" })
@@ -252,34 +252,34 @@ describe("voiceContextFingerprint", () => {
     };
     const withConv = voiceContextFingerprint({
       ...board,
-      hexBoard: { ...board.hexBoard, convergences: [identified] },
+      pathwayBoard: { ...board.pathwayBoard, convergences: [identified] },
     });
     assert.notEqual(base, withConv);
     const same = voiceContextFingerprint({
       ...board,
-      hexBoard: {
-        ...board.hexBoard,
+      pathwayBoard: {
+        ...board.pathwayBoard,
         convergences: [{ ...identified, factor: 1.25 }],
       },
     });
     assert.equal(withConv, same);
     const retitled = voiceContextFingerprint({
       ...board,
-      hexBoard: {
-        ...board.hexBoard,
+      pathwayBoard: {
+        ...board.pathwayBoard,
         convergences: [{ ...identified, title: "A different loop" }],
       },
     });
     assert.notEqual(withConv, retitled);
   });
 
-  it("changes when a challenger concern tile is placed, not when a crisis meter is", () => {
+  it("tracks placed roadblocks and updates to their question, answer, and light", () => {
     const base = voiceContextFingerprint(board);
     const crisis = voiceContextFingerprint({
       ...board,
-      hexBoard: {
-        ...board.hexBoard,
-        givens: [{ id: "crisis-local", kind: "crisis", name: "Floods", lamp: "red", q: 0, r: 0 }],
+      pathwayBoard: {
+        ...board.pathwayBoard,
+        givens: [{ id: "crisis-local", kind: "crisis", name: "Floods", lamp: "red", onBoard: true }],
       },
     });
     assert.equal(base, crisis);
@@ -288,35 +288,41 @@ describe("voiceContextFingerprint", () => {
       kind: "concern",
       angle: "moloch",
       lamp: "red",
-      q: 0,
-      r: 4,
+      onBoard: true,
       challengeSpeech: "Freeriders eat the pilot.",
       challengeQuestion: "Who defects?",
       playerAnswer: "",
     };
     const withConcern = voiceContextFingerprint({
       ...board,
-      hexBoard: { ...board.hexBoard, givens: [placed] },
+      pathwayBoard: { ...board.pathwayBoard, givens: [placed] },
     });
     assert.notEqual(base, withConcern);
     const same = voiceContextFingerprint({
       ...board,
-      hexBoard: { ...board.hexBoard, givens: [{ ...placed, name: "Moloch" }] },
+      pathwayBoard: { ...board.pathwayBoard, givens: [{ ...placed, name: "Moloch" }] },
     });
     assert.equal(withConcern, same);
-    const answered = voiceContextFingerprint({
-      ...board,
-      hexBoard: {
-        ...board.hexBoard,
-        givens: [{ ...placed, playerAnswer: "A bonded escrow pays only after proof." }],
-      },
-    });
-    assert.notEqual(withConcern, answered);
+    for (const change of [
+      { playerAnswer: "A bonded escrow pays only after proof." },
+      { challengeQuestion: "How is the escrow funded?" },
+      { lamp: "yellow" },
+    ]) {
+      assert.notEqual(withConcern, voiceContextFingerprint({
+        ...board,
+        pathwayBoard: { ...board.pathwayBoard, givens: [{ ...placed, ...change }] },
+      }));
+    }
     const offBoard = voiceContextFingerprint({
       ...board,
-      hexBoard: { ...board.hexBoard, givens: [{ ...placed, q: null, r: null }] },
+      pathwayBoard: { ...board.pathwayBoard, givens: [{ ...placed, onBoard: false, q: 0, r: 4 }] },
     });
     assert.equal(base, offBoard);
+    const legacy = voiceContextFingerprint({
+      ...board,
+      pathwayBoard: { ...board.pathwayBoard, givens: [{ ...placed, onBoard: undefined, q: 0, r: 4 }] },
+    });
+    assert.equal(legacy, withConcern);
   });
 
   it("changes when only metricsPending flips", () => {

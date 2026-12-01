@@ -18,24 +18,16 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Integration: Continue round-trips hex board + ideas tray
+ * Integration: Continue round-trips board snapshots and restores older saves
  * (R&D, AI sparks, user mint) with data-URL art stripped — not rejected.
  */
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  addTile,
-  createEmptyBoard,
-  mintInventionTile,
-  mintRdTile,
-  unplacedInventionsForTech,
-  unplacedRdTiles,
-  TILE_KIND,
-} from "../hex/board-state.js";
 import { snapshotForWire } from "../cloud/continue.js";
 import {
   createPathwayBoard,
+  migrateToPathwayBoard,
   addTechTrack,
   dealMilestone,
   addCustomUseCase,
@@ -53,60 +45,19 @@ import {
 const DATA = "data:image/png;base64," + "A".repeat(800);
 
 function buildWorkshopBoard() {
-  let board = createEmptyBoard();
-  board = addTile(board, {
-    id: "crisis-local",
-    kind: TILE_KIND.crisis,
-    q: 0,
-    r: 0,
-    role: "local",
-    name: "Here and now",
-    lamp: "red",
-  });
-  board = addTile(board, mintRdTile({ id: "rd-tray", factor: 1.5, year: 2028 }));
-  board = addTile(
-    board,
-    mintInventionTile({
-      id: "inv-spark",
-      techId: "iot",
-      name: "Street dock",
-      howText: "A cooler on the curb for the night market.",
-      year: 2028,
-      artUrl: DATA,
-      artId: "art-spark",
-      origin: "sparks",
-    })
-  );
-  board = addTile(
-    board,
-    mintInventionTile({
-      id: "inv-custom",
-      techId: "iot",
-      name: "My mill fan",
-      howText: "A neighborhood fan that dumps heat into the canal.",
-      year: 2028,
-      artUrl: DATA,
-      artId: "art-custom",
-      origin: "custom",
-    })
-  );
-  board = addTile(
-    board,
-    mintInventionTile({
-      id: "inv-placed",
-      techId: "iot",
-      name: "Docked cooler",
-      howText: "On the field.",
-      year: 2028,
-      q: 1,
-      r: 0,
-      origin: "sparks",
-    })
-  );
-  return board;
+  return {
+    tiles: {
+      "crisis-local": { id: "crisis-local", kind: "crisis", q: 0, r: 0, role: "local", name: "Here and now", lamp: "red" },
+      "rd-tray": { id: "rd-tray", kind: "rd", factor: 1.5, year: 2028 },
+      "inv-spark": { id: "inv-spark", kind: "invention", techId: "iot", howText: "A cooler on the curb.", origin: "sparks", artUrl: DATA, artId: "art-spark" },
+      "inv-custom": { id: "inv-custom", kind: "invention", techId: "iot", howText: "A fan dumps heat into the canal.", origin: "custom", artUrl: DATA },
+      "inv-placed": { id: "inv-placed", kind: "invention", techId: "iot", howText: "On the field.", q: 1, r: 0 },
+    },
+    islandHow: { "inv-placed": { text: "The cooler is shared by night-market vendors.", source: "user" } },
+  };
 }
 
-describe("Continue hex + ideas tray round-trip", () => {
+describe("Continue workshop snapshots", () => {
   it("measures a realistic board, private reflection, and Unicode chat lanes in UTF-8 bytes", () => {
     const snapshot = (count, length) => snapshotForWire({
       questId: "unicode-workshop", year: 2028, board: buildWorkshopBoard(),
@@ -173,35 +124,19 @@ describe("Continue hex + ideas tray round-trip", () => {
       play: wire.play,
     });
     assert.equal(parsed.ok, true, parsed.error);
-    const hex = parsed.state.board;
-    assert.ok(hex.tiles["crisis-local"], "crisis stays on-field");
-    assert.equal(unplacedRdTiles(hex).some((t) => t.id === "rd-tray"), true);
-    const tray = unplacedInventionsForTech(hex, "iot");
-    const spark = tray.find((t) => t.id === "inv-spark");
-    const custom = tray.find((t) => t.id === "inv-custom");
-    assert.ok(spark, "AI idea stays in tray");
-    assert.equal(spark.origin, "sparks");
-    assert.ok(spark.howText.includes("curb"));
-    assert.ok(!String(spark.artUrl || "").startsWith("data:"));
-    assert.equal(spark.artId, "art-spark");
-    assert.ok(custom, "user mint stays in tray");
-    assert.equal(custom.origin, "custom");
-    assert.ok(custom.howText.includes("canal"));
-    const placed = hex.tiles["inv-placed"];
-    assert.equal(placed.q, 1);
-    assert.equal(placed.r, 0);
-    assert.equal(parsed.state.play.focusedTechId, "iot");
+    const saved = parsed.state.board;
+    assert.equal(saved.tiles["inv-spark"].artId, "art-spark");
+    assert.equal(saved.tiles["inv-spark"].artUrl, null);
+    assert.equal(saved.tiles["inv-custom"].howText, "A fan dumps heat into the canal.");
     assert.deepEqual(parsed.state.play.sparkBatches.iot.ids, ["inv-spark"]);
 
-    const restored = applyContinueSnapshot(
-      { cloudRunId: null, hexBoard: createEmptyBoard(), year: 2026, tutorSessionActive: false },
-      parsed.state
-    );
+    const restored = applyContinueSnapshot({ year: 2026 }, parsed.state);
     assert.equal(restored.skipSeed, true);
-    assert.equal(unplacedRdTiles(restored.hexBoard).some((t) => t.id === "rd-tray"), true);
-    const restoredTray = unplacedInventionsForTech(restored.hexBoard, "iot");
-    assert.ok(restoredTray.some((t) => t.origin === "sparks"));
-    assert.ok(restoredTray.some((t) => t.origin === "custom"));
+    const migrated = projectToTiles(migrateToPathwayBoard(restored.pathwayBoard));
+    assert.equal(migrated.tiles["inv-placed"].onBoard, true);
+    assert.equal("q" in migrated.tiles["inv-placed"], false);
+    assert.equal(Object.values(migrated.pathways)[0].customHow, "The cooler is shared by night-market vendors.");
+    assert.equal(Object.values(migrated.wires)[0].crisisId, "crisis-local");
   });
 
   it("snapshotForWire + parseRunStateBody preserves pathway-board/v2 use cases, wires, and artId", () => {

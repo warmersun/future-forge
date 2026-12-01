@@ -49,19 +49,19 @@ import { appendCaptainLog } from "../captain-log.js?v=crisis-role-3";
 import { techCost, formatHeavyTechCost } from "../sim/economy.js";
 import { applyPressureRiseYears } from "../sim/pressure.js";
 import {
-  seedCrisisTiles,
+  seedCrisisBoard,
   placedTechEconomy,
   remainingConcernAngles,
   ensureConcernRoster,
   boardHolds as boardHoldsNow,
-} from "../hex/board-state.js?v=plain-1";
+} from "../board/board-state.js?v=plain-1";
 import {
   heuristicPathwayScore,
   normalizePathwayScore,
   blendPathwayScore,
   clampPathwayScore,
   timingLevelToPct,
-} from "../hex/evaluate.js?v=calm-stage-1";
+} from "../board/evaluate.js?v=calm-stage-1";
 import { mountTrendChart, destroyTrendChart } from "../trend-chart.js?v=explorer-1";
 import {
   milestonesForCapability,
@@ -392,6 +392,7 @@ export function createPathwayWorkshop(api) {
   let wbRemixSeed = null;
   let wbDraftTitle = "";
   let wbDraftText = "";
+  let wbDraftTechId = null;
   const WORKBENCH_IDEA_CAP = 24;
   let wbDrafts = [];
   let wbStagedIds = [];
@@ -496,6 +497,7 @@ export function createPathwayWorkshop(api) {
     wbRemixSeed = null;
     wbDraftTitle = "";
     wbDraftText = "";
+    wbDraftTechId = null;
     wbDrafts = [];
     wbStagedIds = [];
     wbTargetPathwayId = null;
@@ -1618,8 +1620,7 @@ export function createPathwayWorkshop(api) {
         id: "pending",
         kind: "invention",
         techId,
-        q: null,
-        r: null,
+        onBoard: false,
         origin: free ? "collector" : "pathway",
         collectorCardId: free ? collectorCardId : null,
       }) || { ok: true }
@@ -1646,8 +1647,7 @@ export function createPathwayWorkshop(api) {
         id: "pending",
         kind: "invention",
         techId: p.techId,
-        q: null,
-        r: null,
+        onBoard: false,
         origin: free ? "collector" : "pathway",
         collectorCardId: free ? p.collectorCardId : null,
       });
@@ -1682,8 +1682,7 @@ export function createPathwayWorkshop(api) {
           id: "pending",
           kind: "invention",
           techId: id,
-          q: null,
-          r: null,
+          onBoard: false,
           origin: "pathway",
         });
         continue;
@@ -1693,8 +1692,7 @@ export function createPathwayWorkshop(api) {
           id: "pending",
           kind: "invention",
           techId: id,
-          q: null,
-          r: null,
+          onBoard: false,
           origin: "collector",
           collectorCardId: "batch",
         });
@@ -1731,7 +1729,7 @@ export function createPathwayWorkshop(api) {
     draftHow = "";
     resetWorkbenchMemory(true);
 
-    let next = migrateToPathwayBoard(seedCrisisTiles(mission));
+    let next = seedCrisisBoard(mission);
     next = setPinnedRules(next, api.getRules?.() || mission?.rules || []);
     const starterIds = api.isTutorial?.()
       ? ["drones"]
@@ -1793,6 +1791,22 @@ export function createPathwayWorkshop(api) {
     writeOpen = false;
     draftHow = "";
     restoreLocalWorkbench();
+    const knownIds = new Set(wbDrafts.map((idea) => idea.id));
+    const savedIdeas = (opts.savedIdeas || []).map((row) => {
+      const id = `idea-restored-${row.id}`;
+      const idea = ingredientToWorkbenchIdea({
+        ...row,
+        title: row.name,
+        world: row.polarity === "curve" ? "plain" : row.polarity,
+        timingPct: row.feasibilityPct,
+      }, { id });
+      if (idea && row.origin === "sparks") idea.author = "ai";
+      return idea;
+    }).filter((idea) => idea && !knownIds.has(idea.id));
+    if (savedIdeas.length) {
+      wbDrafts = [...wbDrafts, ...savedIdeas].slice(0, WORKBENCH_IDEA_CAP);
+      persistLocalWorkbench();
+    }
 
     const current = isPathwayBoard(incomingBoard) ? incomingBoard : board();
     const trackIds = Object.keys(current?.techTracks || {});
@@ -2505,17 +2519,19 @@ export function createPathwayWorkshop(api) {
     return ok;
   }
 
-  async function savePathwayHow(pathwayId) {
+  async function savePathwayHow(pathwayId, proposedText) {
     const root = rootEl();
     const ta = root?.querySelector?.(`[data-role="pathway-how-input"][data-pathway-id="${pathwayId}"]`);
-    const text = String(ta ? ta.value : editHowBuffer || "").trim();
+    const text = String(proposedText ?? (ta ? ta.value : editHowBuffer || "")).trim();
     if (text.length < 8) {
       api.flashToast?.("Keep at least one plain sentence describing how the pathway works.");
       return;
     }
     editingPathwayId = null;
     editHowBuffer = "";
-    let next = setPathwayHow(board(), pathwayId, text);
+    let next = setPathwayHow(board(), pathwayId, text, {
+      preserveIngredients: proposedText !== undefined,
+    });
     const pw = next.pathways?.[pathwayId];
     if (pw?.ingredients?.length === 1 && !pw.customHow) {
       next = setIngredientTiming(next, pathwayId, pw.ingredients[0].id, {
@@ -3212,7 +3228,7 @@ export function createPathwayWorkshop(api) {
             inventionHow: baseHow,
             year: year(),
             place: api.getPlace?.() || "",
-            hexInvent: true,
+            pathwayInvent: true,
           });
           const proposed = String(
             data?.proposals?.inventionHow || data?.howText || data?.text || ""
@@ -4218,7 +4234,9 @@ export function createPathwayWorkshop(api) {
     const firstUc = current?.useCases?.[ids[0]];
     const isProblemFirst = boardFlow === "problem-first";
     const canvasTechIds = isProblemFirst ? wbConvPair : [];
-    let techId = opts.techId !== undefined ? opts.techId : null;
+    const draftTechId = opts.techId === undefined ? wbDraftTechId : null;
+    const preferredTechId = draftTechId ?? opts.techId;
+    let techId = preferredTechId ?? null;
     let secondaryTechId = opts.secondaryTechId !== undefined ? opts.secondaryTechId : null;
     let world = opts.world || null;
     let lens = wbMethod;
@@ -4227,7 +4245,7 @@ export function createPathwayWorkshop(api) {
     let collectorCardId = null;
 
     let techStatus = null;
-    if ((wbMethod === "sit" || wbMethod === "scamper") && opts.techId === undefined) {
+    if ((wbMethod === "sit" || wbMethod === "scamper") && preferredTechId === undefined) {
       const seed = resolveEffectiveRemixSeed(
         current, Object.values(current?.useCases || {}), Object.values(current?.pathways || {}),
         focusedTechId
@@ -4238,7 +4256,7 @@ export function createPathwayWorkshop(api) {
       lens = wbMethod === "sit" ? wbSitLens : wbScamperLetters[0] || "S";
       lensLabel = `${formatLensBadge(wbMethod, lens)} · Yours`;
       techStatus = techId ? "committed" : unbound ? "unbound" : "plain";
-    } else if (opts.techId === undefined) {
+    } else if (preferredTechId === undefined) {
       if (canvasTechIds.length) {
         techId = canvasTechIds[0];
         secondaryTechId = canvasTechIds[1] || null;
@@ -4262,6 +4280,12 @@ export function createPathwayWorkshop(api) {
       lens = "seed";
       lensLabel = techStatus === "unbound" ? "🧭 Problem Idea · Yours" : "💡 Seed · Yours";
     } else {
+      if (draftTechId) {
+        useCaseIds = ids.filter((id) => current?.useCases?.[id]?.techId === draftTechId);
+        const linkedUseCase = current?.useCases?.[useCaseIds[0]];
+        world = linkedUseCase?.world || world;
+        collectorCardId = linkedUseCase?.collectorCardId || null;
+      }
       techStatus =
         opts.techStatus ||
         (techId ? "committed" : opts.world === "plain" ? "plain" : "unbound");
@@ -4300,6 +4324,7 @@ export function createPathwayWorkshop(api) {
     wbDrafts = [idea, ...wbDrafts].slice(0, WORKBENCH_IDEA_CAP);
     wbDraftTitle = "";
     wbDraftText = "";
+    wbDraftTechId = null;
     wbDiamond = "solution";
     persistLocalWorkbench();
     paint();
@@ -6112,7 +6137,6 @@ export function createPathwayWorkshop(api) {
     afterWaitPressureRise: (rise) => afterYearPressureRise(rise, 2),
     boardHolds: () => boardHoldsNow(board()),
     getFocusedTechId: () => focusedTechId,
-    revealTile: () => paint(),
     hideTile: () => {
       if (openChallengerId) {
         openChallengerId = null;
@@ -6127,19 +6151,31 @@ export function createPathwayWorkshop(api) {
       writeOpen = false;
       paint();
     },
-    resumeArgumentWrite: () => {},
-    useScaffold: () => {},
     hasSparkBatch: (techId) =>
       Boolean(sparkBatches.get(techId || focusedTechId)?.ids?.length),
     isSummonBusy: () => summonBusy,
     isCreateBusy: () => createBusy,
     createBusyKind: () => (createBusy ? "ideas" : ""),
-    fillMintHow: (text) => {
+    setPathwayIdeaDraft: (text) => {
       draftHow = String(text || "").trim();
       if (!draftHow) return false;
       writeOpen = true;
       paint();
       return true;
+    },
+    applyPathwayHow: (pathwayId, text) => {
+      if (api.canEditBoard?.() === false || !board()?.pathways?.[pathwayId] || text.trim().length < 8) return false;
+      void savePathwayHow(pathwayId, text).catch((error) => console.warn(error));
+      return true;
+    },
+    openWorkbenchDraft: (text, techId) => {
+      const target = techById(techId);
+      if (api.canEditBoard?.() === false || !text.trim() || !target) return false;
+      techModalOpen = false;
+      wbMethod = "seed";
+      wbDraftText = text.trim().slice(0, 1200);
+      wbDraftTechId = target.id;
+      return openWorkbench({ step: "ideate", flow: "quick" });
     },
     listPathways: () => Object.values(board()?.pathways || {}),
     syncPathwayScores: async () => {

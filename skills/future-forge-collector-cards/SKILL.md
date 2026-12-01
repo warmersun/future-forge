@@ -4,8 +4,8 @@ license: MIT
 description: >
   Research a real emerging-technology capability and author a Future Forge
   collector card JSON file (also called a collection card). Players open a
-  public link, collect the card, and play it as a free reusable invention
-  tile. Portable multi-harness skill — not tied to a single agent product.
+  public link, collect the card, and use its capability in a pathway
+  on the four-lane board. Portable multi-harness skill.
   Knows the issue-script shape: id, techId, title, description, capability,
   useCases, body, links, source, and the sibling page image. Daily cards live in
   cards/daily/YYYY-MM-DD-<slug>.json and publish on merge through GitHub
@@ -38,25 +38,25 @@ One JSON file next to its page image:
 
 | Doc | Purpose |
 |-----|---------|
-| **`references/schema.md`** | Field caps, what is stored, what the player and the tile see |
+| **`references/schema.md`** | Field caps, what is stored, what the player and the Workshop see |
 | **`references/output-contract.md`** | Skeleton and omit rules |
 | **`cards/examples/*.json`** | Two shipped cards — imitate their prose |
 
 ## What each field reaches
 
-| Field | Public page | Played tile | Stored |
+| Field | Public page | In the Workshop | Stored |
 |-------|-------------|-------------|--------|
 | `source` | — | — | **no** (operator note only) |
-| `techId` | emTech name | the tile's emTech; free if it is the only tile of that tech | yes |
-| `title` | heading, picker, link preview | tile name | yes, 1–80 |
+| `techId` | emTech name | technology for the collected milestone | yes |
+| `title` | heading, picker, link preview | ingredient title | yes, 1–80 |
 | `description` | lede; link preview uses the first 300 | **how-text**; the first **400** characters are the picture prompt | yes, 1–4000 |
 | `capability` | **Capability** panel right under the lede | — | yes, folded into the body (≤ 400) |
 | `useCases` | **Use cases** list inside that panel | — | yes, folded into the body (1–3 × ≤ 200) |
 | `body` | extra paragraphs under "The details" | — | yes, ≤ 8000 including the two sections above |
 | `links` | list under the prose | — | yes, ≤ 8 |
-| image file | 16:9 cover and link-preview image | — (tile art is generated from `description`) | yes |
+| image file | 16:9 cover and link-preview image | — (idea artwork can use `description`) | yes |
 
-A collected card can be played again. One card mints at most one tile on a board. Playing it does not spend Budget. It still occupies a stack slot when its emTech is not already on the field.
+A collected card supplies a milestone and use cases. The first pathway ingredient that uses a given card is free. The technology still occupies a stack slot when committed.
 
 ## Hard rules
 

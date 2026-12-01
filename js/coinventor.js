@@ -51,8 +51,8 @@ import { VOICE_CHOICES, knownVoiceId } from "./voice-choices.js?v=voice-19";
 import {
   captureHowProvenance,
   draftQuoteForBubble,
-  hexHowApplyCopy,
-  hexHowTargetsPathway,
+  pathwayHowApplyCopy,
+  pathwayHowTargetsPathway,
   howApplyDecision,
   howAppliedLabel,
 } from "./coinventor-how-apply.js?v=stream-1";
@@ -130,7 +130,7 @@ const QUICK_ACTIONS = [
 const HOW_IT_WORKS_MIN = 20;
 const HOW_GATED_MODES = new Set(["sit", "scamper"]);
 const HOW_GATED_DISABLED_TITLE = "Write how it works first (a short paragraph)";
-const HOW_GATED_DISABLED_TITLE_HEX = "Mint at least one idea tile first";
+const HOW_GATED_DISABLED_TITLE_PATHWAY = "Commit at least one idea to a pathway first";
 
 export class CoInventor {
   /**
@@ -143,7 +143,7 @@ export class CoInventor {
    * @param {(body: object) => Promise<object>} [opts.transport] — replace fetch /api/co-invent (e.g. room WS)
    * @param {(info: object) => void} [opts.onTrace] — developer inspect: sent/received payload
    * @param {boolean} [opts.showQuickActions=true] — invent chips (spark, stack, …); off on Challenge
-   * @param {"hex"|"legacy"} [opts.surface="legacy"] — hex workshop vs essay/stack apply
+   * @param {"pathway"|"legacy"} [opts.surface="legacy"] — pathway workshop vs essay/stack apply
    * @param {string} [opts.placeholder] — compose box placeholder
    * @param {string} [opts.subtitle] — header subtitle default before health check
    * @param {boolean} [opts.tutorMode=false] — active tutor session (0 Moves + badge)
@@ -161,7 +161,7 @@ export class CoInventor {
     this.transport = opts.transport || null;
     this.onTrace = opts.onTrace || null;
     this.showQuickActions = opts.showQuickActions !== false;
-    this.surface = opts.surface === "hex" ? "hex" : "legacy";
+    this.surface = opts.surface === "pathway" ? "pathway" : "legacy";
     this.placeholder =
       opts.placeholder ||
       "Brainstorm with your co-inventor… e.g. “What if we grew the seawalls instead of building them?”";
@@ -376,7 +376,7 @@ export class CoInventor {
     if (this.showQuickActions && actions) {
       actions.hidden = false;
       const chips = QUICK_ACTIONS.filter(
-        (a) => !(this.surface === "hex" && a.mode === "draft-name")
+        (a) => !(this.surface === "pathway" && a.mode === "draft-name")
       );
       const primaryChips = chips.filter((a) => !a.advanced);
       const moreChips = chips.filter((a) => a.advanced);
@@ -985,8 +985,8 @@ export class CoInventor {
         return {};
       }
     })();
-    const howOk = ctx.hexInvent
-      ? (ctx.hexBoard?.pathways || []).some(
+    const howOk = ctx.pathwayInvent
+      ? (ctx.pathwayBoard?.pathways || []).some(
           (p) => String(p.howText || "").trim().length >= HOW_IT_WORKS_MIN
         )
       : String(ctx.inventionHow || "").trim().length >= HOW_IT_WORKS_MIN;
@@ -1009,8 +1009,8 @@ export class CoInventor {
         chip.disabled = !howOk;
         chip.title = howOk
           ? action?.hint || mode
-          : this.surface === "hex"
-            ? HOW_GATED_DISABLED_TITLE_HEX
+          : this.surface === "pathway"
+            ? HOW_GATED_DISABLED_TITLE_PATHWAY
             : HOW_GATED_DISABLED_TITLE;
         return;
       }
@@ -1105,12 +1105,12 @@ export class CoInventor {
     const ctx = this.getContext();
     const title = ctx.challenge?.title || "this mission";
     const year = ctx.year ? ` (${ctx.year})` : "";
-    const hex = this.surface === "hex";
+    const pathwaySurface = this.surface === "pathway";
     this.pushAssistant(
       {
-        message: hex
+        message: pathwaySurface
           ? `I'm your co-inventor for **${title}**${year}. ` +
-            `Pick emTechs and mint invention tiles on the **hex board** — categories are never locked by year. ` +
+            `Pick emTechs and build invention ideas in the **Innovation Workbench** — categories are never locked by year. ` +
             `Feasibility judges whether a tile's *how it works* over-claims. ` +
             `Use **Art of the possible** for milestones and current capabilities. You lead; I brainstorm, teach, and draft mint-box text with you.`
           : `I'm your co-inventor for **${title}**${year}. ` +
@@ -1779,9 +1779,9 @@ export class CoInventor {
       ...inventDraftFieldsForContext(ctx),
       storyFace: ctx.storyFace,
       writeBoth: ctx.writeBoth,
-      hexInvent: Boolean(ctx.hexInvent),
+      pathwayInvent: Boolean(ctx.pathwayInvent),
       focusTechId: ctx.focusTechId || null,
-      hexBoard: ctx.hexBoard || null,
+      pathwayBoard: ctx.pathwayBoard || null,
       year: ctx.year,
       turn: ctx.turn,
       place: ctx.place,
@@ -1864,7 +1864,7 @@ export class CoInventor {
         const kind = btn.dataset.apply;
         const msg = this.messages[idx];
         if (!msg?.proposals) return;
-        // Per-tech: hex workshop focuses the picker; legacy pays stack costs
+        // Per-tech: pathway workshop focuses the picker; legacy pays stack costs
         if (kind === "tech") {
           const techId = btn.dataset.techId;
           if (!techId) return;
@@ -1874,7 +1874,7 @@ export class CoInventor {
           if (!focused && !added) return; // unaffordable / locked — leave button active
           btn.classList.add("applied");
           btn.disabled = true;
-          if (this.surface === "hex") {
+          if (this.surface === "pathway") {
             btn.textContent = btn.textContent.replace(/^Invent with /, "Inventing with ");
           } else {
             btn.textContent = btn.textContent.replace(/^Add /, "Added ");
@@ -1895,10 +1895,10 @@ export class CoInventor {
           }
         }
         const result = this.applyPartial(msg.proposals, kind);
-        if (kind === "how" && this.surface === "hex" && !result?.filledHow) return;
+        if (kind === "how" && this.surface === "pathway" && !result?.filledHow) return;
         btn.classList.add("applied");
         btn.disabled = true;
-        if (kind === "how" && this.surface === "hex") {
+        if (kind === "how" && this.surface === "pathway") {
           btn.textContent = howAppliedLabel(result?.howTarget);
         } else {
           btn.textContent = btn.textContent.replace(/^Apply/, "Applied");
@@ -1956,8 +1956,8 @@ export class CoInventor {
     const teaching = m.teaching || [];
 
     let actions = "";
-    const hideApplies = this.surface !== "hex" && !this.showQuickActions;
-    const hex = this.surface === "hex";
+    const hideApplies = this.surface !== "pathway" && !this.showQuickActions;
+    const pathwaySurface = this.surface === "pathway";
     if (hasProps && !m.local && !hideApplies) {
       const bits = [];
       // One button per suggested emTech
@@ -1965,7 +1965,7 @@ export class CoInventor {
         const t = this.techById(id);
         if (!t) continue;
         const label = `${t.icon ? `${t.icon} ` : ""}${t.name || id}`;
-        if (hex) {
+        if (pathwaySurface) {
           bits.push(
             `<button type="button" class="co-apply co-apply-tech" data-msg="${idx}" data-apply="tech" data-tech-id="${escapeHtml(id)}" title="Focus this emTech so you can Ask for ideas or mint a tile">Invent with ${escapeHtml(label)}</button>`
           );
@@ -1975,20 +1975,20 @@ export class CoInventor {
           );
         }
       }
-      if (!hex && p.inventionName) {
+      if (!pathwaySurface && p.inventionName) {
         bits.push(
           `<button type="button" class="co-apply" data-msg="${idx}" data-apply="name">Apply name</button>`
         );
       }
       if (p.inventionHow) {
-        if (hex) {
+        if (pathwaySurface) {
           let hasPathway = false;
           try {
-            hasPathway = hexHowTargetsPathway(this.getContext?.(), p);
+            hasPathway = pathwayHowTargetsPathway(this.getContext?.(), p);
           } catch {
             hasPathway = false;
           }
-          const copy = hexHowApplyCopy(hasPathway);
+          const copy = pathwayHowApplyCopy(hasPathway);
           bits.push(
             `<button type="button" class="co-apply" data-msg="${idx}" data-apply="how" title="${escapeHtml(copy.title)}">${escapeHtml(copy.label)}</button>`
           );
@@ -1998,18 +1998,18 @@ export class CoInventor {
           );
         }
       }
-      if (!hex && p.inventionImpact) {
+      if (!pathwaySurface && p.inventionImpact) {
         bits.push(
           `<button type="button" class="co-apply" data-msg="${idx}" data-apply="impact">Apply everyday life</button>`
         );
       }
-      if (!hex && p.scrutiny) {
+      if (!pathwaySurface && p.scrutiny) {
         bits.push(
           `<button type="button" class="co-apply" data-msg="${idx}" data-apply="scrutiny">Apply scrutiny</button>`
         );
       }
       // "Apply all" only on legacy when there are non-tech proposals too.
-      const nonTechCount = hex
+      const nonTechCount = pathwaySurface
         ? 0
         : (p.inventionName ? 1 : 0) +
           (p.inventionHow ? 1 : 0) +
@@ -2073,7 +2073,7 @@ export class CoInventor {
       if (proposals.howTarget === "mint" || proposals.howTarget === "pathway") {
         partial.howTarget = proposals.howTarget;
       }
-      if (this.surface === "hex" && proposals.addTechIds?.[0]) {
+      if (this.surface === "pathway" && proposals.addTechIds?.[0]) {
         partial.howTechId = proposals.addTechIds[0];
       }
     } else if (kind === "impact") {

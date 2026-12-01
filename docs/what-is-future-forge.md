@@ -37,7 +37,7 @@ News cycles, pulpits, and feeds talk about breakthroughs. The open question is:
 
 AI is one family. It is loud. It is not the whole map.
 
-There are **eleven categories of emerging technology** (emTech). Future Forge’s tech tray and the **emTech Convergence Canvas** are built so that map is easy to **see, remember, and combine** — bits on one side, atoms on the other, bridges in between. Stacks reward fit to the problem, not “mix everything.”
+There are **eleven categories of emerging technology** (emTech). Future Forge’s technology catalog and the **emTech Convergence Canvas** are built so that map is easy to **see, remember, and combine** — bits on one side, atoms on the other, bridges in between. Stacks reward fit to the problem, not “mix everything.”
 
 **Goal:** Learners can name the landscape, not only the headline tool of the year.
 
@@ -116,9 +116,9 @@ A **Quest** usually takes a **global problem** and **instantiates** it: makes it
 
 ### Building a pathway
 
-You **invent** on a **hexagonal board**: mint emTech idea tiles (Ask for ideas, or write how it works), place them so **bits** and **atoms** faces dock honestly, and watch crisis meters and challenger concerns as traffic lights. An **AI co-inventor** can teach, draft tile ideas, and re-evaluate neighboring lights — **you lead**. The invent gate is never “AI invents for you.”
+You invent on a **four-lane board**. Explore emerging technologies and their use cases, develop ideas in the **Innovation Workbench**, and connect pathways to local crises. The **AI co-inventor** can teach and suggest ideas while you lead.
 
-Claims face a feasibility bar on each idea tile and cluster coverage on the pathway panel. When ready, you summon all four hard questions onto the board (Moloch, Ethicist, Stakeholder, Mother Nature). Hold the pathway when every active light is yellow or green — while the crisis can still win if you wait too long.
+Timing shows whether a pathway is feasible in the current Quest year. When you connect it to a crisis, the Problem lane shows its effect. A Quest can summon up to four challengers: Moloch, Ethicist, Stakeholder, and Mother Nature. Their roadblocks appear on crisis connections. Revise the pathway or answer directly, then hold the pathway before the place reaches its limits.
 
 ### Three perspectives on the invent (unless the Quest narrows them)
 
@@ -144,9 +144,9 @@ Beside that shared table: **learning quests** (a tutor, one idea at a time, less
 
 The Convergence Canvas and Future Forge’s emTech categorization share the same intent: **eleven families** you can hold in your head — not an infinite news feed.
 
-Historically (6Ps hex tiles) and in spirit today: **computing, clean energy, crypto, AI, robots, networks, transportation, VR/AR, IoT/sensors, 3D printing / fabrication / materials, synthetic biology / life tech** — with finer subtypes when you drill in. **Bits** (information side), **atoms** (physical world), **bridges** that span both.
+The emerging technology families include **computing, clean energy, crypto, AI, robots, networks, transportation, VR/AR, IoT/sensors, 3D printing / fabrication / materials, synthetic biology / life tech** — with finer subtypes when you drill in. **Bits** (information side), **atoms** (physical world), **bridges** that span both.
 
-AI is one seat at the table. Polymathy is pulling the right neighbors into a pathway.
+AI is one seat at the table. Polymathy means combining capabilities from different fields in one pathway.
 
 ---
 
@@ -247,7 +247,7 @@ Five MIT packages under `skills/` teach any agent how to author content for the 
 | [`skills/future-forge-predictions/`](../skills/future-forge-predictions/) | The predictions bank the year dialog and the timing judge read |
 | [`skills/future-forge-companion/`](../skills/future-forge-companion/) | A companion quest from a YouTube video, podcast, blog, or X post, joined to that bank when the premise is assumed |
 | [`skills/future-forge-trends/`](../skills/future-forge-trends/) | One measured capability curve for Look Ahead charts |
-| [`skills/future-forge-collector-cards/`](../skills/future-forge-collector-cards/) | A collector card: a real capability, collected by link, played as a free invention tile |
+| [`skills/future-forge-collector-cards/`](../skills/future-forge-collector-cards/) | A collector card: a real capability, collected by link, used as an ingredient in a pathway |
 
 Handbook: [Agent skills](./future-forge.md#agent-skills).
 
@@ -257,6 +257,7 @@ Handbook: [Agent skills](./future-forge.md#agent-skills).
 
 | Resource | Why |
 |----------|-----|
+| [Workshop guide](future-forge.md#four-lane-board-and-innovation-workbench) | Four lanes, full-screen details, and the Innovation Workbench |
 | [`future-forge.md`](./future-forge.md) | Handbook: self-hosting, classes, learning and sponsored quests, multi-user sessions, agent skills |
 | [warmersun.com](https://warmersun.com) | The missing subject and mission |
 | [Future Forge on Warmer Sun](https://warmersun.com/future-forge/) | Invent · Challenge · Field |

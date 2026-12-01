@@ -22,9 +22,9 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Crisis and concern tiles use "curve" (no world language).
  */
 
-import { BITS, ATOMS, CURVE } from "./hex-tile-grid.js";
-
-export { BITS, ATOMS, CURVE };
+const BITS = "bits";
+const ATOMS = "atoms";
+const CURVE = "curve";
 export const SPLIT = "split";
 
 /** @type {Record<string, "bits"|"atoms"|"split">} */

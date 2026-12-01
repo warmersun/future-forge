@@ -116,9 +116,9 @@ Egy **Quest** általában egy **globális problémát** vesz, és **konkretizál
 
 ### Egy útvonal építése
 
-Egy **hatszögletű táblán** **találsz fel**: bocsáss ki emTech-ötletcsempéket (Ask for ideas, vagy írd le, hogyan működik), helyezd őket úgy, hogy a **Bits** és **Atoms** lapok őszintén kapcsolódjanak, és figyeld a válságmérőket és a kihívók aggodalmait mint jelzőlámpákat. Egy **SI-társfeltaláló** taníthat, csempeötleteket vázolhat, és újraértékelheti a szomszédos lámpákat — **te irányítasz**. A feltalálás kapuja soha nem az, hogy „az SI helyetted talál fel.”
+A **négysávos táblán** technológiákat és alkalmazási lehetőségeket vizsgálhatsz, az **Innovációs Műhelyben** pedig ötleteket dolgozhatsz ki. Kapcsold a megoldásokat a helyi válságokhoz. Az MI-társfeltaláló magyarázatokkal és javaslatokkal segít.
 
-Az állítások megvalósíthatósági küszöböt kapnak minden ötletcsempén, és klaszterlefedettséget az útvonalpanelen. Amikor készen vagy, hívd a táblára mind a négy kemény kérdést (Moloch, Ethicist, Stakeholder, Mother Nature). Tartsd az útvonalat, amikor minden aktív lámpa sárga vagy zöld — miközben a válság még mindig nyerhet, ha túl sokáig vársz.
+Az időzítés megmutatja, hogy az útvonal megvalósítható-e a küldetés aktuális évében. Ha egy válsághoz kapcsolod, a Probléma sáv mutatja a várható hatását. Egy küldetésben legfeljebb négy kihívó jelenhet meg (Moloch, Ethicist, Stakeholder, Mother Nature). A kérdésükre válaszolhatsz, vagy átdolgozhatod az útvonalat.
 
 ### Három nézőpont a feltalálásra (hacsak a Quest nem szűkíti őket)
 
@@ -136,7 +136,7 @@ A helyi enyhítés mélyebb emelő nélkül hiányos. Egy okos gyökérok-tört�
 
 Egy **többszereplős menet** vagy egy **Friends** szoba (mindenki a saját gépén, csatlakozás szobakóddal), vagy **hotseat** (egy gép, add tovább az eszközt). A tanulók versenyezhetnek a személyes feltalálásokkal — és mégis **egy** helyet és **egy** válságot osztanak. Ha a kihívást nem oldják meg időben, **mindenki veszít**. A gyakorlat tehát nemcsak verseny: az is tanulás, hogy vannak közös tétek, és az **együttműködés** része annak, hogy nyomás alatt jól találjunk fel.
 
-A közös asztal mellett: **tanulási Questek** (egy tutor, egyszerre egy ötlet, leckeoldalak), **szponzorált Questek** (egy megnevezett partner; a feltalálás továbbra is kell), és egy **óra**, amely saját üzemeltetésben egy mappányi ilyen csempét futtat. Részletek: [Hogyan működtetik](#how-it-is-run).
+A közös asztal mellett: **tanulási Questek** (egy tutor, egyszerre egy ötlet, leckeoldalak), **szponzorált Questek** (egy megnevezett partner; a feltalálás továbbra is kell), és egy **óra**, amely saját üzemeltetésben egy mappányi ilyen csempét futtat. Részletek: [Hogyan működtetik](#hogyan-működtetik).
 
 ---
 
@@ -144,9 +144,9 @@ A közös asztal mellett: **tanulási Questek** (egy tutor, egyszerre egy ötlet
 
 A Convergence Canvas és a Future Forge emTech-kategorizálása ugyanazt akarja: **tizenegy család**, amelyet a fejedben tarthatsz — nem egy végtelen hírfolyamot.
 
-Történelmileg (6Ps hatszögcsempék) és ma is szellemében: **computing, clean energy, crypto, SI, robots, networks, transportation, VR/AR, IoT/sensors, 3D printing / fabrication / materials, synthetic biology / life tech** — finomabb altípusokkal, amikor beleásol. **Bits** (az információs oldal), **Atoms** (a fizikai világ), **hidak**, amelyek mindkettőt átfogják.
+A feltörekvő technológiák családjai közé tartoznak: **computing, clean energy, crypto, SI, robots, networks, transportation, VR/AR, IoT/sensors, 3D printing / fabrication / materials, synthetic biology / life tech** — finomabb altípusokkal, amikor beleásol. **Bits** (az információs oldal), **Atoms** (a fizikai világ), **hidak**, amelyek mindkettőt átfogják.
 
-Az SI egy hely az asztalnál. A polihisztorság az, amikor a megfelelő szomszédokat húzod be egy útvonalba.
+Az SI egy hely az asztalnál. A polihisztorság azt jelenti, hogy különböző területek képességeit kapcsolod össze egy útvonalban.
 
 ---
 
@@ -154,7 +154,7 @@ Az SI egy hely az asztalnál. A polihisztorság az, amikor a megfelelő szomszé
 
 ### Az asztali forma (2021)
 
-A Future Forge nem szoftverként indult. **2021**-ben a Warmer Sun egy **asztali** feltalálási gyakorlatot próbált építeni: tábla, kockák, kártyák és hatszögletű **emTech**-csempék — **6Ps – Pun Intended** (© 2021 Tamas Simon / Warmer Sun Education). Történeti tervjegyzetek: [`6Ps Game - Pun Intended - Hex emTech.pdf`](./6Ps%20Game%20-%20Pun%20Intended%20-%20Hex%20emTech.pdf).
+A Future Forge nem szoftverként indult. **2021**-ben a Warmer Sun egy **asztali** feltalálási gyakorlatot próbált építeni: tábla, kockák, kártyák és hatszögletű **emTech**-csempék — **6Ps – Pun Intended** (© 2021 Tamas Simon / Warmer Sun Education). Történeti tervjegyzetek: [`6Ps Game - Pun Intended - Hex emTech.pdf`](../6Ps%20Game%20-%20Pun%20Intended%20-%20Hex%20emTech.pdf).
 
 A **6Ps** volt a feltalálás szerkezete:
 
@@ -208,8 +208,8 @@ A Future Forge ez az újragondolás kézzelfoghatóvá téve: a hiányzó tantá
 
 Bárkinek, aki gyakorolni akarja a technológia és az emberi problémák összekötését — különösen érettségizőktől a pályakezdőkig, és kíváncsi generalistáknak, nemcsak azoknak a specialistáknak, akik már mélyen benne vannak a techben.
 
-- A program licence (GNU GPL 3-as vagy későbbi verzió, beleértve a kereskedelmi és az oktatási használatot): [`LICENSE.md`](../LICENSE.md)
-- Amit ez lehetővé tesz: [`COMMERCIAL.md`](../COMMERCIAL.md)
+- A program licence (GNU GPL 3-as vagy későbbi verzió, beleértve a kereskedelmi és az oktatási használatot): [`LICENSE.md`](../../LICENSE.md)
+- Amit ez lehetővé tesz: [`COMMERCIAL.md`](../../COMMERCIAL.md)
 
 ---
 
@@ -217,27 +217,27 @@ Bárkinek, aki gyakorolni akarja a technológia és az emberi problémák össze
 
 ## Hogyan működtetik
 
-A működési térkép, parancsokkal és terepi listákkal, a kézikönyv: [`future-forge.md`](./future-forge.md). Ez annak a rövid változata, amiről az az esszé nem szól külön.
+A működési térkép, parancsokkal és terepi listákkal, a kézikönyv: [`future-forge.md`](future-forge.hu.md). Ez annak a rövid változata, amiről az az esszé nem szól külön.
 
 ### Saját üzemeltetés
 
-Az `npm start` a teljes gyakorlat egy általad ellenőrzött gépen: a tábla, a társfeltaláló, a látvány és a többszereplős szobák. A Warmer Sun Cloud opcionális. A bejelentkezés nélküli használat a böngészőben teljes. Ezt a folyamatot nyilvános szerverként is futtathatod, iskolának vagy cégnek is. Lásd: [`COMMERCIAL.md`](../COMMERCIAL.md). Telepítési lépések: [`README.md`](../README.md). Kézikönyv: [Saját üzemeltetés](./future-forge.md#self-hosting).
+Az `npm start` a teljes gyakorlat egy általad ellenőrzött gépen: a tábla, a társfeltaláló, a látvány és a többszereplős szobák. A Warmer Sun Cloud opcionális. A bejelentkezés nélküli használat a böngészőben teljes. Ezt a folyamatot nyilvános szerverként is futtathatod, iskolának vagy cégnek is. Lásd: [`COMMERCIAL.md`](../../COMMERCIAL.md). Telepítési lépések: [`README.md`](../../README.md). Kézikönyv: [Saját üzemeltetés](future-forge.hu.md#self-hosting).
 
 ### Órák
 
-Egy óra egy saját üzemeltetésű game folyamat plusz egy mappa Quest-fájlokkal (`quests/`, vagy `FF_QUESTS_DIR`). A tanulók ezeket a csempéket látják először, External jelöléssel, egy Friends szobában is. Iskola, egyetem, bootcamp vagy képző szervezet futtathatja ezt az óraszervert a beiratkozott tanulóknak. A GPL fedi ezt a használatot. Az alkalmazásnak nincs névsora vagy osztályzatai. Az óra az emberek, a mappa és a menet. Kézikönyv: [Órák](./future-forge.md#classes).
+Egy óra egy saját üzemeltetésű game folyamat plusz egy mappa Quest-fájlokkal (`quests/`, vagy `FF_QUESTS_DIR`). A tanulók ezeket a csempéket látják először, External jelöléssel, egy Friends szobában is. Iskola, egyetem, bootcamp vagy képző szervezet futtathatja ezt az óraszervert a beiratkozott tanulóknak. A GPL fedi ezt a használatot. Az alkalmazásnak nincs névsora vagy osztályzatai. Az óra az emberek, a mappa és a menet. Kézikönyv: [Órák](future-forge.hu.md#classes).
 
 ### Tanulási Questek
 
-Egy tanulási Quest egy Spotlight egy valós, friss előrelépésről, egy SI-tutorral, amely egyszerre egy ötletet tanít, és csak azután nevezi meg ezt az előrelépést, hogy a tanulónak megvan a története. Egy modul több leckecsempe plusz oldalak, egy `.ffquest` fájlba csomagolva. A haladás így olvasható: Lesson X/Y. A tutor szólóban fut. Többszereplős menetben ugyanaz a Quest továbbra is a feltalálás. A hivatalos csempék a **Learning** katalógusba töltődnek le. Kézikönyv: [Tanulási Questek](./future-forge.md#learning-quests).
+Egy tanulási Quest egy Spotlight egy valós, friss előrelépésről, egy SI-tutorral, amely egyszerre egy ötletet tanít, és csak azután nevezi meg ezt az előrelépést, hogy a tanulónak megvan a története. Egy modul több leckecsempe plusz oldalak, egy `.ffquest` fájlba csomagolva. A haladás így olvasható: Lesson X/Y. A tutor szólóban fut. Többszereplős menetben ugyanaz a Quest továbbra is a feltalálás. A hivatalos csempék a **Learning** katalógusba töltődnek le. Kézikönyv: [Tanulási Questek](future-forge.hu.md#learning-quests).
 
 ### Szponzorált Questek
 
-Egy szponzorált Quest **Sponsored by {name}** feliratot mutat és egy sima szöveges tagline-t. Ez feltüntetés. Nem pontozza az útvonalat, és nem kényszerít terméket. A feltalálás továbbra is kimenetel a helyen élő embereknek. Egy szponzorált leckeút a **Sponsored** alatt szerepel. Kézikönyv: [Szponzorált Questek](./future-forge.md#sponsored-quests).
+Egy szponzorált Quest **Sponsored by {name}** feliratot mutat és egy sima szöveges tagline-t. Ez feltüntetés. Nem pontozza az útvonalat, és nem kényszerít terméket. A feltalálás továbbra is kimenetel a helyen élő embereknek. Egy szponzorált leckeút a **Sponsored** alatt szerepel. Kézikönyv: [Szponzorált Questek](future-forge.hu.md#sponsored-quests).
 
 ### Többszereplős menetek
 
-**Friends:** hozz létre egy szobát, oszd meg a csatlakozási címet és a kódot, mindenki a saját böngészőjén. **Hotseat:** egy számítógép, elnevezett helyek, add tovább az eszközt. Mindkettőben a feltalálások személyesek, a válság közös. Ha a hely elbukik, mindenki veszít. Kézikönyv: [Többszereplős menetek](./future-forge.md#multi-user-sessions).
+**Friends:** hozz létre egy szobát, oszd meg a csatlakozási címet és a kódot, mindenki a saját böngészőjén. **Hotseat:** egy számítógép, elnevezett helyek, add tovább az eszközt. Mindkettőben a feltalálások személyesek, a válság közös. Ha a hely elbukik, mindenki veszít. Kézikönyv: [Többszereplős menetek](future-forge.hu.md#multi-user-sessions).
 
 ### Ügynökkészségek
 
@@ -245,13 +245,13 @@ Egy szponzorált Quest **Sponsored by {name}** feliratot mutat és egy sima szö
 
 | Készség | Amit ír |
 |---------|---------|
-| [`skills/future-forge-quest/`](../skills/future-forge-quest/) | Spotlight, tanulási és szponzorált Quest-csempék, és a `.ffquest` csomag |
-| [`skills/future-forge-predictions/`](../skills/future-forge-predictions/) | Az az előrejelzésbank, amelyet az év párbeszédablak és az időzítési bíró olvas |
-| [`skills/future-forge-companion/`](../skills/future-forge-companion/) | Egy kísérő Quest egy YouTube-videóból, podcastból, blogból vagy X-bejegyzésből, ehhez a bankhoz csatolva, amikor a premisszát feltételezik |
-| [`skills/future-forge-trends/`](../skills/future-forge-trends/) | Egy mért képességgörbe a Look Ahead grafikonokhoz |
-| [`skills/future-forge-collector-cards/`](../skills/future-forge-collector-cards/) | Egy gyűjtőkártya: egy valós képesség, linken gyűjtve, ingyenes feltalálási csempeként használva |
+| [`skills/future-forge-quest/`](../../skills/future-forge-quest/) | Spotlight, tanulási és szponzorált Quest-csempék, és a `.ffquest` csomag |
+| [`skills/future-forge-predictions/`](../../skills/future-forge-predictions/) | Az az előrejelzésbank, amelyet az év párbeszédablak és az időzítési bíró olvas |
+| [`skills/future-forge-companion/`](../../skills/future-forge-companion/) | Egy kísérő Quest egy YouTube-videóból, podcastból, blogból vagy X-bejegyzésből, ehhez a bankhoz csatolva, amikor a premisszát feltételezik |
+| [`skills/future-forge-trends/`](../../skills/future-forge-trends/) | Egy mért képességgörbe a Look Ahead grafikonokhoz |
+| [`skills/future-forge-collector-cards/`](../../skills/future-forge-collector-cards/) | Egy gyűjtőkártya: egy valós képesség, linken gyűjtve, egy útvonal összetevőjeként használva |
 
-Kézikönyv: [Ügynökkészségek](./future-forge.md#agent-skills).
+Kézikönyv: [Ügynökkészségek](future-forge.hu.md#ügynökkészségek).
 
 ---
 
@@ -259,13 +259,14 @@ Kézikönyv: [Ügynökkészségek](./future-forge.md#agent-skills).
 
 | Forrás | Miért |
 |--------|-------|
-| [`future-forge.md`](./future-forge.md) | Kézikönyv: saját üzemeltetés, órák, tanulási és szponzorált Questek, többszereplős menetek, ügynökkészségek |
+| [Négysávos tábla és Innovációs Műhely](future-forge.hu.md#négysávos-tábla-és-innovációs-műhely) | A tábla és a műhely kezelése |
+| [`future-forge.hu.md`](future-forge.hu.md) | Kézikönyv: saját üzemeltetés, órák, tanulási és szponzorált Questek, többszereplős menetek, ügynökkészségek |
 | [warmersun.com](https://warmersun.com) | A hiányzó tantárgy és a küldetés |
 | [Future Forge on Warmer Sun](https://warmersun.com/future-forge/) | Invent · Challenge · Field |
 | [Progress and Predictions](https://101.warmersun.com) | Bevezető kurzus |
-| [`6Ps … Hex emTech.pdf`](./6Ps%20Game%20-%20Pun%20Intended%20-%20Hex%20emTech.pdf) | 2021-es asztali terv |
-| [`README.md`](../README.md) | Telepítés és futtatás |
-| [`quest-tile-schema.md`](./quest-tile-schema.md) | Spotlight / tanulási Quest-csempék |
+| [`6Ps … Hex emTech.pdf`](../6Ps%20Game%20-%20Pun%20Intended%20-%20Hex%20emTech.pdf) | 2021-es asztali terv |
+| [`README.md`](../../README.md) | Telepítés és futtatás |
+| [`quest-tile-schema.md`](../quest-tile-schema.md) | Spotlight / tanulási Quest-csempék |
 
 ---
 

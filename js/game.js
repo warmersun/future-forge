@@ -172,7 +172,6 @@ import {
   rotateLocalIdeaSparks,
 } from "./idea-cards.js";
 import { localPose } from "./challenge-pose.js";
-import { createHexWorkshop } from "./hex/hex-workshop.js?v=calm-stage-2";
 import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-9";
 import {
   isPathwayBoard,
@@ -183,16 +182,14 @@ import {
   isImpactRolePending,
   pathwayContentFingerprint,
 } from "./board/pathway-model.js";
-import { createCrisisIntroduction } from "./crisis-introduction.js?v=calm-stage-1";
 import {
   boardHolds,
-  deriveBoardProse,
+  isBoardEntryPlaced,
   techIdsFromBoard,
   placedTechEconomy,
   stackPlacementPlan,
   stackBatchPlacementGate,
   creditedTechIdsFromBoard,
-  techIdsWithUnplacedInventions,
   cloneBoard,
   createEmptyBoard,
   boardForWire,
@@ -200,21 +197,19 @@ import {
   concernAnglesOnBoard,
   formatFactor,
   convergencesForAi,
-} from "./hex/board-state.js?v=plain-1";
+} from "./board/board-state.js?v=plain-1";
 import {
   boardWorstPathwayTiming,
   boardPathwayReevaluating,
-  hexPathwayPanel,
+  boardPathwayPanel,
   listInventionPathways,
   resolveIslandHow,
-  islandHowForAi,
   summarizePathwayForBoard,
-  setIslandHow,
   visionPathwaysFromBoard,
   visionGivensFromBoard,
   visionPeopleMood,
   crisisMeterTooltipBits,
-} from "./hex/evaluate.js?v=calm-stage-1";
+} from "./board/evaluate.js?v=calm-stage-1";
 import {
   clonePressure as simClonePressure,
   previewPressureAfterWait,
@@ -349,7 +344,6 @@ import {
   replayQuestBriefing,
 } from "./briefing-ui.js?v=calm-stage-2";
 import {
-  WORKSHOP_STAGES,
   assessmentTabBadgeLevel,
   resolveWorkshopStage,
   shouldHighlightLookAhead,
@@ -613,13 +607,9 @@ const state = {
   inventionName: "",
   inventionHow: "",
   inventionImpact: "",
-  storyFace: "how", // legacy focus (hex board is source of truth)
-  /** @type {object} Hex invent board document */
-  hexBoard: {
-    tiles: {},
-    concernsSummoned: false,
-    evalSeq: 0,
-  },
+  storyFace: "how",
+  /** @type {object} Pathway invent board document */
+  pathwayBoard: createEmptyBoard(),
   challengePassed: false,
   challengeAngle: null,
   challengeText: "",
@@ -653,8 +643,8 @@ const state = {
   outcome: null,
   runReport: null,
   aiBusy: false,
-  /** True while hex workshop summons challenger tiles (scrutinize + art). */
-  hexSummonPending: false,
+  /** True while Workshop summons challenger tiles (scrutinize + art). */
+  challengerSummonPending: false,
   /** @type {{ level: string, reason: string, forKey: string } | null} */
   aiTiming: null,
   /** Timing snapshot at deploy click for scoring */
@@ -1228,9 +1218,9 @@ function flashUnaffordableTech(id, error) {
   }
 }
 
-/** Solo Workshop hex invent surface is active. */
-function isHexInventUi() {
-  return Boolean(document.querySelector(".invent-form-hex #hex-tile-create"));
+/** Solo Workshop workshop invent surface is active. */
+function isPathwayInventUi() {
+  return Boolean(document.querySelector("#ontology-board"));
 }
 
 /**
@@ -1240,7 +1230,7 @@ function isHexInventUi() {
  * @returns {{ ok: boolean, error?: string }}
  */
 function canPlaceInventionOnStack(tile) {
-  const plan = stackPlacementPlan(tile, state.hexBoard, state.selectedTechIds);
+  const plan = stackPlacementPlan(tile, state.pathwayBoard, state.selectedTechIds);
   if (!plan.charge && !plan.newSlot) return { ok: true };
   if (plan.newSlot && (state.selectedTechIds || []).length >= stackCapLimit()) {
     return { ok: false, error: "stack full" };
@@ -1254,7 +1244,7 @@ function canPlaceInventionOnStack(tile) {
 function canPlaceInventionsOnStack(tiles) {
   return stackBatchPlacementGate(tiles, {
     selectedTechIds: state.selectedTechIds,
-    board: state.hexBoard,
+    board: state.pathwayBoard,
     stackCap: stackCapLimit(),
     apEnabled: apEnabled(),
     budgetWillEnabled: budgetWillEnabled(),
@@ -1289,7 +1279,7 @@ function reconcileStackFromBoard(nextIds, prevEcon) {
   const wanted = [...new Set((nextIds || []).filter(Boolean))];
   const wantedSet = new Set(wanted);
   const prev = [...(state.selectedTechIds || [])];
-  const nextEcon = placedTechEconomy(state.hexBoard);
+  const nextEcon = placedTechEconomy(state.pathwayBoard);
   const prevPaid = new Set(prevEcon?.paid || []);
   const prevCollector = new Set(prevEcon?.collectorOnly || []);
   const chargeIds = nextEcon.paid.filter((id) => {
@@ -1391,7 +1381,7 @@ function reconcileStackFromBoard(nextIds, prevEcon) {
         hotseatBridge.setSession(sessionSnap);
         hotseatBridge.hydrateSoloState(state, {
           global: state.global,
-          keepLocalHexBoard: true,
+          keepLocalPathwayBoard: true,
         });
         state.learnOrder = learnSnap;
         paintAfterStackReconcile();
@@ -1436,7 +1426,7 @@ function reconcileStackFromBoard(nextIds, prevEcon) {
     }
     hotseatBridge.hydrateSoloState(state, {
       global: state.global,
-      keepLocalHexBoard: true,
+      keepLocalPathwayBoard: true,
     });
     state.selectedTechIds = wanted;
     paintAfterStackReconcile();
@@ -1642,7 +1632,7 @@ function puzzleShareWaiting() {
     isAiTimingAssessPending() || isChallengePosePending() || challengeCombatBusy ||
     state.coInventor?.busy || state.coInventor?.turnOwner || state.coInventor?._voicePending ||
     vision?.busy || vision?.queue || vision?.timer || vision?._queueFlush || vision?._followRetry ||
-    puzzleHasPendingEvaluation(state.hexBoard)
+    puzzleHasPendingEvaluation(state.pathwayBoard)
   );
 }
 
@@ -1707,7 +1697,7 @@ function mpHydrateAndRender(opts = {}) {
     prepareStoryHydration(b);
     b.hydrateSoloState(state, {
       global: state.global,
-      keepLocalHexBoard: Boolean(hexWorkshop?.isCreateBusy?.()),
+      keepLocalPathwayBoard: Boolean(pathwayWorkshop?.isCreateBusy?.()),
     });
     reapplyFocusedInventDrafts(drafts);
     // Personal invent calendar / seat switch — re-run feasibility timing for this invent year
@@ -1803,8 +1793,8 @@ let ideaDeckTechId = null;
 /** Focused catalog tech (highlight only — not necessarily on the stack). */
 /** @type {string|null} */
 let focusedTechId = null;
-/** @type {ReturnType<typeof createHexWorkshop>|null} */
-let hexWorkshop = null;
+/** @type {ReturnType<typeof createPathwayWorkshop>|null} */
+let pathwayWorkshop = null;
 
 // The controller owns presentation only; snapshots always come from the currently
 // hydrated invention, never from a captured asynchronous request.
@@ -1920,16 +1910,13 @@ function foresightOptions(extra = {}) {
   };
 }
 
-function ensureHexWorkshop() {
-  if (hexWorkshop) return hexWorkshop;
-  const ontology = typeof document !== "undefined" && document.querySelector("#ontology-board");
-  const factory = ontology ? createPathwayWorkshop : createHexWorkshop;
-  hexWorkshop = factory({
+function ensurePathwayWorkshop() {
+  if (pathwayWorkshop) return pathwayWorkshop;
+  pathwayWorkshop = createPathwayWorkshop({
     $: (sel) => $(sel),
-    isIntroductionHidden: (id) => crisisIntroduction.isHidden(id),
-    getBoard: () => state.hexBoard || createEmptyBoard(),
+    getBoard: () => state.pathwayBoard || createEmptyBoard(),
     setBoard: (b) => {
-      state.hexBoard = b;
+      state.pathwayBoard = b;
       scheduleCloudRunState();
     },
     getYear: () => state.year,
@@ -1963,7 +1950,7 @@ function ensureHexWorkshop() {
     getRunId: () => state.cloudRunId || state.runWorld,
     getRequestIdentity: () => !roomBridge.isRoom() && hotseatBridge.isHotseat()
       ? hotseatBridge.getRequestIdentity() : null,
-    /** "What could help here?" — suggested emTechs with plain reasons for a crisis hex */
+    /** "What could help here?" — suggested emTechs with plain reasons for a crisis */
     techsForCrisis: (where) => pickTechsForCrisis(state.mission, TECHS, where || {}, 3),
     focusTechFromBoard: (id) => focusTech(id),
     getRules: () => liveRules(),
@@ -1996,25 +1983,6 @@ function ensureHexWorkshop() {
     isSignedIn: () => isClerkSignedIn(),
     onSignedIn: (fn) => onClerkSession(fn),
     listCollectorCards: () => listCollectorCards(),
-    canOccupy: (tile, q, r) => {
-      if (!state.tutorialRun || !tutorialCtl?.isOpen?.()) return true;
-      return tutorialCtl.allowOccupy(tile, q, r);
-    },
-    canLift: () =>
-      state.tutorialRun ? "Leave it on the board — follow the glowing step." : true,
-    canDiscard: () =>
-      state.tutorialRun ? "Keep this tile — the tutorial needs it." : true,
-    allowTileInspect: (id) => {
-      if (!state.tutorialRun || !tutorialCtl?.isOpen?.()) return true;
-      const step = tutorialCtl.currentStep?.();
-      if (!step) return false;
-      if (step.showTile) return id === step.showTile;
-      if (step.id === "hover-crisis") return id === "crisis-local";
-      if (step.id === "open-stakeholder" || step.id === "answer") {
-        return id === "concern-stakeholder" || String(id || "").includes("stakeholder");
-      }
-      return false;
-    },
     reconcileStackFromBoard: (ids, prevEcon) => reconcileStackFromBoard(ids, prevEcon),
     flashUnaffordableTech: (id, error) => flashUnaffordableTech(id, error),
     coInvent: (mode, content, extra) => {
@@ -2043,8 +2011,8 @@ function ensureHexWorkshop() {
     },
     setAiBusy: (on, opts = {}) => {
       state.aiBusy = Boolean(on);
-      if (!on) state.hexSummonPending = false;
-      else if (opts.summon) state.hexSummonPending = true;
+      if (!on) state.challengerSummonPending = false;
+      else if (opts.summon) state.challengerSummonPending = true;
       syncInventActionButtons();
       applyEndTurnChrome?.();
     },
@@ -2080,7 +2048,7 @@ function ensureHexWorkshop() {
       return pay;
     },
     flashToast: (msg, opts) => flashToast(msg, opts),
-    canEditBoard: () => mpHexEditsAllowed(),
+    canEditBoard: () => mpPathwayEditsAllowed(),
     canSummonChallengers: () => {
       const b = mpBridge();
       if (!b) return true;
@@ -2096,11 +2064,11 @@ function ensureHexWorkshop() {
       scheduleCloudRunState();
       try {
         if (roomBridge.isRoom() && roomBridge.isMyTurn?.()) {
-          if (!mpHexEditsAllowed()) return;
+          if (!mpPathwayEditsAllowed()) return;
           roomBridge.send({
             type: "board_commit",
             payload: {
-              hexBoard: boardForWire(b),
+              pathwayBoard: boardForWire(b),
               targetSeatId: roomBridge.getViewId?.() || roomBridge.myId?.(),
             },
           });
@@ -2112,12 +2080,12 @@ function ensureHexWorkshop() {
             updateEndTurnButton();
           }
         } else if (hotseatBridge.isHotseat()) {
-          if (!mpHexEditsAllowed()) return;
-          // Hotseat syncs via hydrate push on next action; keep invent hexBoard live
+          if (!mpPathwayEditsAllowed()) return;
+          // Hotseat syncs via hydrate push on next action; keep invent pathwayBoard live
           const sess = hotseatBridge.getSession?.();
           const view = sess?.invents?.[hotseatBridge.getViewId?.()];
           if (view) {
-            view.hexBoard = b;
+            view.pathwayBoard = b;
             view.concernsSummoned = Boolean(b?.concernsSummoned);
             try {
               const placedIds = techIdsFromBoard(b);
@@ -2158,18 +2126,18 @@ function ensureHexWorkshop() {
     openLearnWhileIdeas: (techId) => openLearnWhileIdeas(techId),
     finishLearnWhileIdeas: (opts) => finishLearnWhileIdeas(opts),
   });
-  hotseatBridge.onRequestIdentityChange(() => hexWorkshop?.cancelSummon());
-  return hexWorkshop;
+  hotseatBridge.onRequestIdentityChange(() => pathwayWorkshop?.cancelSummon());
+  return pathwayWorkshop;
 }
 
-/** Friends/hotseat invents created before hex seed — plant crisis meters if missing. */
-function ensureHexBoardSeededFromMission() {
-  const tiles = Object.values(state.hexBoard?.tiles || {});
+/** Friends/hotseat invents created before workshop seed — plant crisis meters if missing. */
+function ensurePathwayBoardSeededFromMission() {
+  const tiles = Object.values(state.pathwayBoard?.tiles || {});
   if (tiles.some((t) => t.kind === "crisis") || !state.mission) return;
   try {
-    ensureHexWorkshop().seedFromMission(state.mission);
+    ensurePathwayWorkshop().seedFromMission(state.mission);
   } catch (e) {
-    console.warn("[hex board seed]", e);
+    console.warn("[pathway board seed]", e);
   }
 }
 
@@ -2345,7 +2313,7 @@ function inventActionBusyReason() {
       ? "AI is evaluating your defense — wait for the result."
       : "Challenger is still speaking — wait for the attack.";
   }
-  if (state.hexSummonPending) {
+  if (state.challengerSummonPending) {
     return "Challengers are still reading your pathway — wait.";
   }
   if (state.aiBusy) {
@@ -3059,28 +3027,28 @@ function renderMpChrome() {
 }
 
 /**
- * Friends wrap already rose place.pressure. Rise the viewed hex pressureBase
+ * Friends wrap already rose place.pressure. Rise the viewed workshop pressureBase
  * if it is still behind, then re-apply pathway deltas.
  */
-function applyWrapYearPressureToHex() {
-  if (!isHexInventUi()) return;
+function applyWrapYearPressureToBoard() {
+  if (!isPathwayInventUi()) return;
   try {
     const rise = state.mission?.pressureRise || {};
-    const base = state.hexBoard?.pressureBase;
+    const base = state.pathwayBoard?.pressureBase;
     const placeP = state.pressure;
     if (base && placeP) {
       const behind = Object.keys(rise).some(
         (k) => (Number(rise[k]) || 0) > 0 && (base[k] ?? 0) < (placeP[k] ?? 0)
       );
       if (!behind) {
-        ensureHexWorkshop().refreshAfterYearChange?.();
+        ensurePathwayWorkshop().refreshAfterYearChange?.();
         return;
       }
     }
-    ensureHexWorkshop().afterYearPressureRise?.(rise, 1);
-    ensureHexWorkshop().refreshAfterYearChange?.();
+    ensurePathwayWorkshop().afterYearPressureRise?.(rise, 1);
+    ensurePathwayWorkshop().refreshAfterYearChange?.();
   } catch (e) {
-    console.warn("[hex wrap pressure]", e);
+    console.warn("[workshop wrap pressure]", e);
   }
 }
 
@@ -3119,7 +3087,7 @@ function mpPassDevice() {
   }
 
   mpHydrateAndRender();
-  if (yearEv) applyWrapYearPressureToHex();
+  if (yearEv) applyWrapYearPressureToBoard();
   const nextName = r.seat?.displayName || hotseatBridge.activeSeat()?.displayName || "next";
   if (nextId) {
     state.mpLastActiveSeatId = nextId;
@@ -3147,12 +3115,12 @@ function enterHotseatPlay(names, mission, global) {
   state.tutorSessionActive = false;
   resetPendingSpend();
   // Drop leftover solo/prior-quest tiles so preferIncoming cannot keep them.
-  state.hexBoard = createEmptyBoard();
+  state.pathwayBoard = createEmptyBoard();
   hotseatBridge.hydrateSoloState(state, {
     global: state.global,
-    forceHexBoard: true,
+    forcePathwayBoard: true,
   });
-  ensureHexBoardSeededFromMission();
+  ensurePathwayBoardSeededFromMission();
   // Ensure feature flags match solo workshop
   state.mpLastActiveSeatId = null;
   state.mpTurnNoticePrimed = false;
@@ -3332,7 +3300,7 @@ function handleRoomPlayEvent(client, evt) {
       e?.type === "seat_turn_start" ||
       e?.type === "wait" // Wait ends the seat-turn and advances the active player
   );
-  // Arm before hydrate/paint so hex cannot be dragged before “Let's go”
+  // Arm before hydrate/paint so workshop cannot be dragged before “Let's go”
   if (seatTurnChanged && roomBridge.isMyTurn()) {
     setMpTurnGate(true);
   }
@@ -3367,13 +3335,13 @@ function handleRoomPlayEvent(client, evt) {
     // and sidestep isn't blocked by a stale "AP 1" chip while state.ap is already 0.
     syncRoomResourcesFromSnapshot();
   }
-  if (yearEv) applyWrapYearPressureToHex();
+  if (yearEv) applyWrapYearPressureToBoard();
   const lobbyEv = events.find((e) => e?.type === "lobby");
   if (lobbyEv || evt?.type === "lobby") {
     try {
-      ensureHexWorkshop().afterRulesChange?.();
+      ensurePathwayWorkshop().afterRulesChange?.();
     } catch (e) {
-      console.warn("[hex rules]", e);
+      console.warn("[workshop rules]", e);
     }
   }
   if (lobbyEv) {
@@ -3520,9 +3488,9 @@ function handleRoomPlayEvent(client, evt) {
       seatTurnChanged
     ) {
       try {
-        ensureHexWorkshop().paint();
+        ensurePathwayWorkshop().paint();
       } catch (e) {
-        console.warn("[room] hex paint", e);
+        console.warn("[room] workshop paint", e);
       }
     }
   } catch (e) {
@@ -3701,12 +3669,12 @@ function enterRoomPlay(client, opts = {}) {
           ].includes(err);
           roomBridge.hydrateSoloState(state, {
             global: state.global,
-            forceHexBoard: spendErr || rulesErr,
+            forcePathwayBoard: spendErr || rulesErr,
           });
           try {
-            ensureHexWorkshop().afterRulesChange?.();
+            ensurePathwayWorkshop().afterRulesChange?.();
           } catch (e) {
-            console.warn("[hex rules]", e);
+            console.warn("[workshop rules]", e);
           }
           if (state.screen === "workshop") {
             paintPolicyWeather();
@@ -3780,19 +3748,19 @@ function enterRoomPlay(client, opts = {}) {
     state.tutorSessionActive = false;
     resetPendingSpend();
     // Drop leftover solo/prior-quest tiles so preferIncoming cannot keep them.
-    state.hexBoard = createEmptyBoard();
+    state.pathwayBoard = createEmptyBoard();
 
     roomBridge.hydrateSoloState(state, {
       global: state.global,
-      forceHexBoard: true,
+      forcePathwayBoard: true,
     });
     const me = roomBridge.myId();
     if (me) roomBridge.setViewSeat(me);
     roomBridge.hydrateSoloState(state, {
       global: state.global,
-      forceHexBoard: true,
+      forcePathwayBoard: true,
     });
-    ensureHexBoardSeededFromMission();
+    ensurePathwayBoardSeededFromMission();
 
     state.mpLastActiveSeatId = null;
     state.mpTurnNoticePrimed = false;
@@ -4088,8 +4056,8 @@ function persistSolvedMissions() {
 
 function techIdsForCloudRun(outcome) {
   const pride = outcome === "hold" || outcome === "partial" || outcome === "win";
-  if (pride && state.hexBoard) {
-    const credited = creditedTechIdsFromBoard(state.hexBoard);
+  if (pride && state.pathwayBoard) {
+    const credited = creditedTechIdsFromBoard(state.pathwayBoard);
     if (credited.length) return credited;
   }
   return Array.isArray(state.selectedTechIds) ? [...state.selectedTechIds] : [];
@@ -4326,7 +4294,7 @@ function cloudRunStatePayload() {
     year: state.year,
     tutor: Boolean(state.tutorSessionActive),
     runId: state.cloudRunId,
-    board: state.hexBoard,
+    board: state.pathwayBoard,
     play: {
       inventionName: state.inventionName,
       inventionHow: state.inventionHow,
@@ -4356,11 +4324,11 @@ function cloudRunStatePayload() {
       ...(String(state.companionReflection || "").trim()
         ? { reflection: String(state.companionReflection).slice(0, 2000) }
         : {}),
-      focusedTechId: focusedTechId || hexWorkshop?.getFocusedTechId?.() || null,
+      focusedTechId: focusedTechId || pathwayWorkshop?.getFocusedTechId?.() || null,
       ideas: ideaSparkCache.size
         ? Object.fromEntries(ideaSparkCache.entries())
         : null,
-      sparkBatches: hexWorkshop?.exportSparkBatches?.() || null,
+      sparkBatches: pathwayWorkshop?.exportSparkBatches?.() || null,
     },
     chats: state.coInventor?.exportHistories?.() || null,
   });
@@ -4426,8 +4394,8 @@ function readLocalPathwayBoardMirror(questId, runId, cloudBoard) {
 
 function scheduleCloudRunState() {
   if (!state.mission?.id) return;
-  if (isPathwayBoard(state.hexBoard) && !state.tutorialRun) {
-    saveLocalPathwayBoardMirror(state.mission.id, state.cloudRunId, state.hexBoard);
+  if (isPathwayBoard(state.pathwayBoard) && !state.tutorialRun) {
+    saveLocalPathwayBoardMirror(state.mission.id, state.cloudRunId, state.pathwayBoard);
   }
   if (!isClerkSignedIn()) return;
   const mission = state.mission;
@@ -4796,14 +4764,14 @@ function newsForYear(year) {
 }
 
 /** Compact board snapshot for co-inventor / vision AI context. */
-function summarizeHexBoardForAi(board) {
+function summarizePathwayBoardForAi(board) {
   if (!board?.tiles) return null;
   const tiles = Object.values(board.tiles);
   const pathways = listInventionPathways(board).map((invs) => {
     const resolved = resolveIslandHow(board, invs);
     return {
       inventionIds: invs.map((t) => t.id),
-      howText: islandHowForAi(board, invs),
+      howText: resolved.text,
       howSource: resolved.source,
     };
   });
@@ -4817,9 +4785,7 @@ function summarizeHexBoardForAi(board) {
         polarity: t.polarity,
         year: t.year,
         howText: String(t.howText || "").slice(0, 400),
-        onBoard: t.q != null && t.r != null,
-        q: t.q,
-        r: t.r,
+        onBoard: isBoardEntryPlaced(t),
         feasibilityPct: t.feasibilityPct,
       })),
     givens: tiles
@@ -4832,12 +4798,11 @@ function summarizeHexBoardForAi(board) {
           role: t.role || null,
           angle: t.angle || null,
           lamp: t.lamp,
-          q: t.q,
-          r: t.r,
+          onBoard: isBoardEntryPlaced(t),
         };
         if (t.kind !== "concern") return row;
-        const speech = String(t.challengeSpeech || t.analysis || "").trim().slice(0, 500);
-        const question = String(t.challengeQuestion || "").trim().slice(0, 300);
+        const speech = String(t.speech || t.challengeSpeech || t.analysis || "").trim().slice(0, 500);
+        const question = String(t.question || t.challengeQuestion || "").trim().slice(0, 300);
         const answer = String(t.playerAnswer || "").trim().slice(0, 400);
         return {
           ...row,
@@ -4870,8 +4835,6 @@ function hangupVoiceOnScreenChange(prevScreenId, nextScreenId) {
 let keepTutorialOnTitle = false;
 /** True while startMission seeds the initial board before paintQuestBriefing owns #vision-root. */
 let seedingMissionBoard = false;
-/** Previous progressive-disclosure workshop stage for one-shot stage transition cues. */
-let prevWorkshopStage = "";
 
 function resetWorkshopScroll() {
   const center = $("#screen-workshop .invent-center");
@@ -4905,19 +4868,13 @@ function currentWorkshopStage() {
     state.tutorialRun || document.body?.classList?.contains?.("tutorial-open")
   );
   return resolveWorkshopStage({
-    crisisPending: crisisIntroduction.count(),
-    board: state.hexBoard,
+    board: state.pathwayBoard,
     tutorialOpen,
     restored: Boolean(state.restoredRun),
   });
 }
 
 function focusPostBriefingTarget() {
-  const firstCrisis = crisisIntroduction.firstCardButton?.();
-  if (firstCrisis) {
-    firstCrisis.focus?.({ preventScroll: true });
-    return;
-  }
   const techBtn = $("#tech-list .tech-card-main");
   if (techBtn && techBtn.offsetParent !== null) {
     techBtn.focus?.({ preventScroll: true });
@@ -4933,52 +4890,23 @@ function focusPostBriefingTarget() {
 function syncWorkshopStage() {
   const screen = $("#screen-workshop");
   const stage = currentWorkshopStage();
-  const prev = prevWorkshopStage;
-  prevWorkshopStage = stage;
   if (screen) screen.dataset.workshopStage = stage;
   if (typeof document !== "undefined" && document.body) {
     document.body.dataset.workshopStage = stage;
   }
-  if (prev === WORKSHOP_STAGES.crises && stage !== WORKSHOP_STAGES.crises) {
-    if (isLearningTutorSessionActive()) {
-      if (isCoInventorTabMode()) setSideTab("coinventor");
-      else setCoInventorCollapsed(false);
-    }
-    const active = document.activeElement;
-    if (!active || active === document.body) {
-      const target =
-        $("#tech-list .tech-card-main") ||
-        $("#btn-open-compose") ||
-        $("#ws-mission-title");
-      target?.focus?.({ preventScroll: true });
-    }
-  }
   return stage;
 }
-
-const crisisIntroduction = createCrisisIntroduction({
-  document,
-  getBoard: () => state.hexBoard,
-  repaint: () => hexWorkshop?.paint?.(),
-  onChange: () => {
-    syncWorkshopStage();
-    renderFeasibility();
-    try { tutorialCtl?.refresh?.(); } catch {}
-  },
-  reducedMotion: () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false,
-});
 
 function showScreen(id) {
   stopReadAloud();
   const prevScreen = state.screen;
   state.screen = id;
   if (id === "challenge-step" || id === "deploy") {
-    // Challenge / Deploy screens removed — hex board is the play
+    // Challenge / Deploy screens removed — the pathway board is the active surface
     id = "workshop";
     state.screen = "workshop";
   }
   if (id !== "workshop") suspendCapabilityExplorer();
-  if (prevScreen === "workshop" && id !== "workshop") crisisIntroduction.reset();
   hangupVoiceOnScreenChange(prevScreen, id);
   if (prevScreen === "workshop" && id !== "workshop") {
     resetTutorVisionDock($("#screen-workshop .workshop-layout"));
@@ -5010,14 +4938,13 @@ function showScreen(id) {
     if (prevScreen !== "workshop") resetWorkshopScroll();
     renderWorkshop();
     ensureCoInventor();
-    const stage = syncWorkshopStage();
+    syncWorkshopStage();
     // Future vision leads out of the briefing on every screen size. Never auto-switch
     // away from Future vision onto Assessment on short screens.
     const tab = state.sideTab || "vision";
     setSideTab(tab);
     if (prevScreen !== "workshop") {
-      const openTutorNow =
-        isLearningTutorSessionActive() && stage !== WORKSHOP_STAGES.crises;
+      const openTutorNow = isLearningTutorSessionActive();
       setCoInventorCollapsed(!openTutorNow);
     }
     requestAnimationFrame(() => {
@@ -5227,7 +5154,7 @@ function paintCloudPortfolio(portfolio) {
   for (const cat of data.categories || []) {
     const li = document.createElement("li");
     const on = Number(cat.uses) > 0;
-    li.className = `cloud-portfolio-hex${on ? " is-used" : ""}`;
+    li.className = `cloud-portfolio-workshop${on ? " is-used" : ""}`;
     li.style.setProperty("--chip", cat.color || "#94a3b8");
     li.setAttribute(
       "title",
@@ -5236,7 +5163,7 @@ function paintCloudPortfolio(portfolio) {
         : `${cat.name} · not yet forged`
     );
     const face = document.createElement("span");
-    face.className = "cloud-portfolio-hex-face";
+    face.className = "cloud-portfolio-chip-face";
     const icon = document.createElement("span");
     icon.className = "cloud-portfolio-icon";
     icon.setAttribute("aria-hidden", "true");
@@ -5844,7 +5771,7 @@ function renderQuestLog() {
 }
 
 function currentPathwaySummary() {
-  return summarizePathwayForBoard(state.hexBoard, {
+  return summarizePathwayForBoard(state.pathwayBoard, {
     place: state.mission?.place || "",
     year: state.outcome?.year ?? state.year,
     techTitle: (id) => techById(id)?.name || id,
@@ -6140,7 +6067,7 @@ async function refreshHostedTrends(opts = {}) {
     return [];
   } finally {
     syncCapabilityExplorer();
-    if (state.screen === "workshop") hexWorkshop?.paint?.();
+    if (state.screen === "workshop") pathwayWorkshop?.paint?.();
   }
 }
 
@@ -9041,8 +8968,6 @@ function startMission(mission, opts = {}) {
     return false;
   }
   resetCapabilityExplorerRun();
-  crisisIntroduction.reset();
-  prevWorkshopStage = "";
   state.restoredRun = Boolean(opts.restore);
   state.domainFilter = "all";
   state.trayShowAll = false;
@@ -9063,7 +8988,7 @@ function startMission(mission, opts = {}) {
   const restored = applyContinueSnapshot(
     {
       cloudRunId: null,
-      hexBoard: null,
+      pathwayBoard: null,
       year: merged.startYear,
       tutorSessionActive: Boolean(merged.isLearningModule),
     },
@@ -9091,13 +9016,13 @@ function startMission(mission, opts = {}) {
   focusedTechId = null;
   state.trayShowAll = false;
   state.conceptSeen = [];
-  hexWorkshop?.resetCreateMode?.();
+  pathwayWorkshop?.resetCreateMode?.();
   closeIdeaDeck();
   state.inventionName = "";
   state.inventionHow = "";
   state.inventionImpact = "";
   state.storyFace = "how";
-  state.hexBoard = createEmptyBoard();
+  state.pathwayBoard = createEmptyBoard();
   state.challengePassed = false;
   state.challengeAngle = null;
   state.challengeText = "";
@@ -9162,7 +9087,7 @@ function startMission(mission, opts = {}) {
     state.mission?.rules || merged.rules,
     state.mission?.startYear ?? GAME.startYear ?? 2026
   );
-  applyRestoredPlay(restored.play, restored.hexBoard);
+  applyRestoredPlay(restored.play, restored.pathwayBoard);
   state.lastWriteSnapshot = {
     name: state.inventionName || "",
     how: state.inventionHow || "",
@@ -9179,74 +9104,40 @@ function startMission(mission, opts = {}) {
   }
   resetDeployBayState();
   if (state.vision) state.vision.newSession();
-  // Seed hex invent board before the first workshop paint — skip when Continue restored a board
+  // Seed the pathway board before the first Workshop paint — skip when Continue restored a board
   try {
-    const hex = ensureHexWorkshop();
-    if (restored.skipSeed && restored.hexBoard) {
-      let incoming = restored.hexBoard;
-      const isOntologyUi =
-        typeof document !== "undefined" && Boolean(document.querySelector("#ontology-board"));
-      if (isOntologyUi) {
-        const mirrored = readLocalPathwayBoardMirror(
-          state.mission?.id,
-          state.cloudRunId,
-          incoming
-        );
-        if (mirrored) incoming = mirrored;
-        incoming = projectToTiles(migrateToPathwayBoard(incoming));
-        if (incoming && typeof incoming === "object") incoming.questYear = state.year;
-      }
-      state.hexBoard = incoming;
-      const trayTiles = Object.values(incoming.tiles || {});
-      const sparkTech = trayTiles.find(
-        (t) =>
-          t &&
-          t.kind === "invention" &&
-          t.origin === "sparks" &&
-          t.techId &&
-          (t.q == null || t.r == null)
-      )?.techId;
-      const focus =
-        focusedTechId || restored.play?.focusedTechId || sparkTech || null;
+    const workshop = ensurePathwayWorkshop();
+    if (restored.skipSeed && restored.pathwayBoard) {
+      const saved = restored.pathwayBoard;
+      const mirrored = readLocalPathwayBoardMirror(state.mission?.id, state.cloudRunId, saved);
+      const incoming = migrateToPathwayBoard(mirrored || saved);
+      incoming.questYear = state.year;
+      state.pathwayBoard = projectToTiles(incoming);
+      const savedIdeas = Object.values(saved.tiles || {}).filter(
+        (row) => row?.kind === "invention" && !isBoardEntryPlaced(row)
+      );
+      const focus = focusedTechId || restored.play?.focusedTechId || savedIdeas[0]?.techId || null;
       if (focus) focusedTechId = focus;
-      if (hex.restoreFromBoard) {
-        hex.restoreFromBoard(incoming, { focusedTechId: focus });
-        hex.importSparkBatches?.(restored.play?.sparkBatches);
-        hex.syncPathwayScores?.();
-        if (restored.year != null) hex.refreshAfterYearChange?.();
-      } else {
-        hex.paint();
-        hex.syncPathwayScores?.();
-        if (restored.year != null) hex.refreshAfterYearChange?.();
-        hex.importSparkBatches?.(restored.play?.sparkBatches);
-        // resetCreateMode ran before this board existed and put the two blanks back.
-        hex.resumeArgumentWrite?.();
-        if (focus) {
-          hex.focusTech(focus);
-        } else {
-          hex.paint();
-        }
-      }
+      workshop.restoreFromBoard(state.pathwayBoard, { focusedTechId: focus, savedIdeas });
+      workshop.importSparkBatches(restored.play?.sparkBatches);
+      workshop.syncPathwayScores();
+      if (restored.year != null) workshop.refreshAfterYearChange();
     } else {
       clearLocalPathwayBoardMirror(state.mission?.id);
       seedingMissionBoard = true;
       try {
-        hex.seedFromMission(state.mission);
+        workshop.seedFromMission(state.mission);
       } finally {
         seedingMissionBoard = false;
       }
-      if (state.tutorialRun && state.hexBoard) {
-        state.hexBoard.concernRoster = ["stakeholder"];
-        state.hexBoard.concernTargetCount = 1;
+      if (state.tutorialRun && state.pathwayBoard) {
+        state.pathwayBoard.concernRoster = ["stakeholder"];
+        state.pathwayBoard.concernTargetCount = 1;
       }
     }
   } catch (e) {
-    console.warn("[hex board seed]", e);
+    console.warn("[pathway board seed]", e);
   }
-  crisisIntroduction.prepare(
-    state.hexBoard,
-    !opts.restore && !state.tutorialRun && !isPathwayBoard(state.hexBoard)
-  );
   resetWorkshopScroll();
   showScreen("workshop");
   setSideTab(state.sideTab || "vision");
@@ -9508,7 +9399,6 @@ function renderWorkshop() {
         }
         if (snap?.mode !== "off") return;
         resetWorkshopScroll();
-        crisisIntroduction.show();
         syncWorkshopStage();
         syncBannerBriefingActions();
         renderFeasibility();
@@ -9531,7 +9421,6 @@ function renderWorkshop() {
       },
     });
     if (!briefing.active) {
-      crisisIntroduction.show();
       syncWorkshopStage();
     } else {
       const panel = $("#crisis-briefing");
@@ -9605,9 +9494,9 @@ function renderWorkshop() {
   // syncHiddenStoryFields also skips overwriting focused textareas
   syncHiddenStoryFields();
   try {
-    ensureHexWorkshop().paint();
+    ensurePathwayWorkshop().paint();
   } catch (e) {
-    console.warn("[hex paint]", e);
+    console.warn("[pathway board paint]", e);
   }
   renderFeasibility();
   updateLearnButton();
@@ -10110,8 +9999,8 @@ function assessFeasibility() {
 
 /** Both story faces long enough for Challenge / Deploy (matches Deploy min length). */
 function bothStoryFacesReady() {
-  // Hex invent: at least one invention tile with howText, or derived prose
-  const tiles = Object.values(state.hexBoard?.tiles || {}).filter(
+  // Pathway invent: at least one invention tile with howText, or derived prose
+  const tiles = Object.values(state.pathwayBoard?.tiles || {}).filter(
     (t) => t.kind === "invention"
   );
   if (tiles.some((t) => String(t.howText || "").trim().length >= 12)) return true;
@@ -10121,22 +10010,22 @@ function bothStoryFacesReady() {
 }
 
 function inventReadyForChallenge() {
-  const inventions = Object.values(state.hexBoard?.tiles || {}).filter(
+  const inventions = Object.values(state.pathwayBoard?.tiles || {}).filter(
     (t) => t.kind === "invention"
   );
   if (!inventions.length) return false;
   if (collapsed()) return false;
   if (!pathwayTimingAllowsAct()) return false;
-  const panel = hexPathwayPanel(state.hexBoard);
+  const panel = boardPathwayPanel(state.pathwayBoard);
   return panel.overall !== "red";
 }
 
 function pathwayHoldsReady() {
-  return boardHolds(state.hexBoard) && pathwayTimingAllowsAct();
+  return boardHolds(state.pathwayBoard) && pathwayTimingAllowsAct();
 }
 
 function pathwayTimingBlockReason() {
-  const t = boardWorstPathwayTiming(state.hexBoard);
+  const t = boardWorstPathwayTiming(state.pathwayBoard);
   if (t.pending) return "Wait for timing to finish re-checking.";
   if (t.level === "red") {
     const n = t.pct != null ? `${Math.round(t.pct)}%` : "too low";
@@ -10153,11 +10042,11 @@ function renderFeasibility() {
   syncPuzzleShareButton();
   const box = $("#feasibility");
   if (!box) return;
-  const board = state.hexBoard;
+  const board = state.pathwayBoard;
   const inventions = Object.values(board?.tiles || {}).filter((t) => t.kind === "invention");
-  const panel = hexPathwayPanel(board);
+  const panel = boardPathwayPanel(board);
   const { reds, yellows, greens, coverage, bonds } = panel;
-  const onBoard = inventions.filter((t) => t.q != null && t.r != null).length;
+  const onBoard = inventions.filter((t) => isBoardEntryPlaced(t)).length;
   const overall = panel.overall;
 
   const light = $("#feasibility-light");
@@ -10560,20 +10449,20 @@ function renderTechList() {
       }
       // Green ✓ = on stack (placed). Accent outline = focused invent tech.
       const focused = focusedTechId === t.id;
-      const hex = isHexInventUi();
+      const workshop = isPathwayInventUi();
       const cardClass = `tech-card ${sel ? "selected" : ""} ${
         sug ? "recommended" : ""
       } ${isSpot ? "spotlight-tech" : ""} ${unaffordable ? "unaffordable" : ""}${
         focused ? " is-focused" : ""
       }`;
-      const toggleLabel = hex
+      const toggleLabel = workshop
         ? focused
           ? `Focused ${t.name}`
           : `Focus ${t.name}`
         : sel
           ? `Remove ${t.name} from stack`
           : `Add ${t.name} to stack`;
-      const toggleMark = hex
+      const toggleMark = workshop
         ? focused
           ? "●"
           : "+"
@@ -10654,7 +10543,7 @@ function renderTechList() {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      if (isHexInventUi()) {
+      if (isPathwayInventUi()) {
         focusTech(btn.dataset.techToggle);
         return;
       }
@@ -10699,7 +10588,7 @@ function syncLearnOrderWithSelection() {
 function currentLearnTechIds() {
   syncLearnOrderWithSelection();
   return learnTechIds({
-    hexInvent: isHexInventUi(),
+    pathwayInvent: isPathwayInventUi(),
     focusedTechId,
     selectedTechIds: state.selectedTechIds,
     learnOrder: state.learnOrder,
@@ -10709,17 +10598,17 @@ function currentLearnTechIds() {
 function updateLearnButton() {
   const btn = $("#btn-learn-tech");
   if (!btn) return;
-  const hexInvent = isHexInventUi();
+  const pathwayInvent = isPathwayInventUi();
   const ids = currentLearnTechIds();
-  const meta = learnButtonMeta(ids, { hexInvent });
+  const meta = learnButtonMeta(ids, { pathwayInvent });
   btn.disabled = meta.disabled;
   btn.title = meta.title;
   btn.textContent = meta.text;
 }
 
 function onTechClick(id) {
-  // Hex invent: catalog only focuses; stack comes from placing tiles on the board.
-  if (isHexInventUi()) {
+  // Pathway invent: catalog only focuses; stack comes from placing tiles on the board.
+  if (isPathwayInventUi()) {
     focusTech(id);
     return;
   }
@@ -10871,7 +10760,7 @@ function onTechClick(id) {
   scheduleAiTimingAssess();
   focusedTechId = id;
   try {
-    ensureHexWorkshop().focusTech(id);
+    ensurePathwayWorkshop().focusTech(id);
   } catch {
     /* ignore */
   }
@@ -10939,14 +10828,14 @@ function focusTech(techId) {
     flashToast("Ideas still generating.");
     return;
   }
-  if (isHexInventUi() && techId !== focusedTechId) {
+  if (isPathwayInventUi() && techId !== focusedTechId) {
     try {
-      const hex = ensureHexWorkshop();
-      if (hex.isCreateBusy?.()) {
-        const kind = hex.createBusyKind?.();
+      const workshop = ensurePathwayWorkshop();
+      if (workshop.isCreateBusy?.()) {
+        const kind = workshop.createBusyKind?.();
         flashToast(
           kind === "mint"
-            ? "Tile still minting."
+            ? "Still creating the idea."
             : kind === "summon"
               ? "Wait — still working."
               : "Ideas still generating."
@@ -10963,7 +10852,7 @@ function focusTech(techId) {
     closeIdeaDeck();
   }
   try {
-    ensureHexWorkshop().focusTech(techId);
+    ensurePathwayWorkshop().focusTech(techId);
   } catch {
     /* ignore */
   }
@@ -11296,67 +11185,7 @@ function applyIdeaSpark(idea) {
 }
 
 function renderSelectedChips() {
-  const box = $("#selected-techs");
-  const techs = selectedTechs();
-  const layout = workshopLayoutFor(box);
-  updateTechDrawerCount(layout, techs.length);
-  const hex = Boolean(box?.closest("#hex-tile-create"));
-  const stackedIds = new Set(state.selectedTechIds || []);
-  /** @type {string[]} */
-  const consideringIds = [];
-  const consideringSeen = new Set();
-  if (hex) {
-    for (const id of techIdsWithUnplacedInventions(state.hexBoard)) {
-      if (stackedIds.has(id) || consideringSeen.has(id)) continue;
-      consideringSeen.add(id);
-      consideringIds.push(id);
-    }
-    if (focusedTechId && !stackedIds.has(focusedTechId) && !consideringSeen.has(focusedTechId)) {
-      consideringIds.push(focusedTechId);
-    }
-  }
-
-  if (!techs.length && !consideringIds.length) {
-    box.innerHTML = hex
-      ? `<span class="empty-hint">Pick an emTech to invent.</span>`
-      : `<span class="empty-hint">Use <button type="button" class="linkish" data-tech-drawer-open-hint>+ Add tech</button> (or the left catalog on wide screens) to build your stack.</span>`;
-    renderIdeaFocusBar();
-    return;
-  }
-
-  /** @type {string[]} */
-  const parts = [];
-  for (const t of techs) {
-    const focused = focusedTechId === t.id;
-    if (hex) {
-      parts.push(
-        `<span class="tech-chip${focused ? " is-focused" : ""}" data-tech-focus="${t.id}" title="In stack — focus to invent · lift tiles off the board to remove">${t.icon} ${escapeHtml(t.name)}</span>`
-      );
-    } else {
-      parts.push(
-        `<span class="tech-chip${focused ? " is-focused" : ""}" data-tech-focus="${t.id}">${t.icon} ${escapeHtml(t.name)}<button type="button" data-remove="${t.id}" aria-label="Remove ${escapeHtml(t.name)}">×</button></span>`
-      );
-    }
-  }
-  for (const id of consideringIds) {
-    const t = techById(id);
-    if (!t) continue;
-    const focused = focusedTechId === t.id;
-    parts.push(
-      `<span class="tech-chip${focused ? " is-focused" : ""} is-considering" data-tech-focus="${t.id}" title="Considering — not on the stack until you place an idea">${t.icon} ${escapeHtml(t.name)} <span class="tech-chip-status is-considering">Considering</span></span>`
-    );
-  }
-  box.innerHTML = parts.join("");
-  box.querySelectorAll("[data-remove]").forEach((b) =>
-    b.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      onTechClick(b.dataset.remove);
-    })
-  );
-  box.querySelectorAll("[data-tech-focus]").forEach((el) =>
-    el.addEventListener("click", () => focusTech(el.dataset.techFocus))
-  );
+  updateTechDrawerCount(workshopLayoutFor(null), state.selectedTechIds.length);
   renderIdeaFocusBar();
 }
 
@@ -11434,19 +11263,19 @@ function renderTiming() {
 }
 
 function challengeBlockReason() {
-  const inventions = Object.values(state.hexBoard?.tiles || {}).filter(
+  const inventions = Object.values(state.pathwayBoard?.tiles || {}).filter(
     (t) => t.kind === "invention"
   );
   if (!inventions.length) return "Mint at least one invention tile (Ask for ideas or write how it works).";
   if (collapsed()) return "Too late — mission collapsed.";
   const timingBlock = pathwayTimingBlockReason();
   if (timingBlock) return timingBlock;
-  const panel = hexPathwayPanel(state.hexBoard);
+  const panel = boardPathwayPanel(state.pathwayBoard);
   if (panel.overall !== "red") return "";
   if (panel.bonds.level === "red") {
     const connectCopy = document?.body?.classList?.contains?.("ontology-board")
       ? "Plug a pathway into every crisis before summoning the hard questions."
-      : "Connect an idea to every crisis hex before the hard questions.";
+      : "Plug a pathway into each crisis before the hard questions.";
     return `${panel.bonds.note}. ${connectCopy}`;
   }
   if (panel.coverage.level === "red") return panel.coverage.note;
@@ -11460,15 +11289,15 @@ function updateChallengeButton() {
   const spectatorReason =
     "Not your turn — you can browse and use Learn, but only the active seat acts.";
   const hint = $("#challenge-ready-hint");
-  const onBoard = concernAnglesOnBoard(state.hexBoard).length;
-  const remaining = remainingConcernAngles(state.hexBoard);
+  const onBoard = concernAnglesOnBoard(state.pathwayBoard).length;
+  const remaining = remainingConcernAngles(state.pathwayBoard);
   const left = remaining.length;
   const midSummon = onBoard > 0 && left > 0;
 
   if (spectator) {
     btn.disabled = true;
     btn.title = spectatorReason;
-    btn.textContent = state.hexBoard?.concernsSummoned
+    btn.textContent = state.pathwayBoard?.concernsSummoned
       ? "The pathway holds →"
       : midSummon
         ? `Summon next challenger (${left} left) →`
@@ -11486,7 +11315,7 @@ function updateChallengeButton() {
       mp.invent?.(mp.getViewId?.())?.displayName || "the owner";
     btn.disabled = true;
     btn.title = `Only ${ownerName} can summon challengers on this invent`;
-    btn.textContent = state.hexBoard?.concernsSummoned
+    btn.textContent = state.pathwayBoard?.concernsSummoned
       ? "The pathway holds →"
       : midSummon
         ? `Summon next challenger (${left} left) →`
@@ -11498,7 +11327,7 @@ function updateChallengeButton() {
     return;
   }
 
-  if (state.hexBoard?.concernsSummoned) {
+  if (state.pathwayBoard?.concernsSummoned) {
     const timingBlock = pathwayTimingBlockReason();
     const ready = pathwayHoldsReady() && !collapsed();
     btn.disabled = !ready || isInventActionBusy();
@@ -12319,8 +12148,8 @@ function endTurn() {
     onInventYearChangedForTiming();
     try {
       const rise = state.mission?.pressureRise || {};
-      ensureHexWorkshop().afterYearPressureRise?.(rise, 1);
-      ensureHexWorkshop().refreshAfterYearChange();
+      ensurePathwayWorkshop().afterYearPressureRise?.(rise, 1);
+      ensurePathwayWorkshop().refreshAfterYearChange();
     } catch {
       /* ignore */
     }
@@ -12597,9 +12426,9 @@ function commitLobby(payload = {}) {
 function finishLobbyCommit(payload) {
   closeLobbyDialog();
   try {
-    ensureHexWorkshop().afterRulesChange?.();
+    ensurePathwayWorkshop().afterRulesChange?.();
   } catch (e) {
-    console.warn("[hex rules]", e);
+    console.warn("[workshop rules]", e);
   }
   renderWorkshop();
 }
@@ -12761,7 +12590,7 @@ function waitTurn(opts = {}) {
     showScreen("workshop");
     mpHydrateAndRender({ skipTurnNotice: true });
     try {
-      ensureHexWorkshop().refreshAfterYearChange();
+      ensurePathwayWorkshop().refreshAfterYearChange();
     } catch {
       /* ignore */
     }
@@ -12806,13 +12635,13 @@ function waitTurn(opts = {}) {
   state.lastNews = `→ ${state.year}. ${horizon}. Crisis tightened. ${news}`.trim();
   onInventYearChangedForTiming(); // re-evaluate claims in new year (monotonic vs last settle)
 
-  // Keep hex pressureBase in sync with years jumped, then re-apply pathway deltas
+  // Keep workshop pressureBase in sync with years jumped, then re-apply pathway deltas
   const years = m.yearsPerTurn || GAME.yearsPerTurn || 2;
   try {
     const rise = m.pressureRise || {};
-    ensureHexWorkshop().afterYearPressureRise?.(rise, years);
+    ensurePathwayWorkshop().afterYearPressureRise?.(rise, years);
   } catch (e) {
-    console.warn("[hex wait pressure]", e);
+    console.warn("[workshop wait pressure]", e);
   }
 
   appendCaptainLog({
@@ -12834,7 +12663,7 @@ function waitTurn(opts = {}) {
 
   flashToast(`Clock → ${state.year} · crisis rose · Moves refilled`);
   try {
-    ensureHexWorkshop().refreshAfterYearChange();
+    ensurePathwayWorkshop().refreshAfterYearChange();
   } catch {
     /* ignore */
   }
@@ -13031,18 +12860,18 @@ function playChallengerDrawAnimation(finalAngle, opts = {}) {
     opts.lockReveal != null ? Boolean(opts.lockReveal) : finishBanner;
   const draw =
     opts.draw ||
-    (opts.mount === "hex" || mode === "roster"
-      ? $("#hex-challenger-draw")
+    (opts.mount === "pathway" || mode === "roster"
+      ? $("#workshop-challenger-draw")
       : $("#challenger-draw"));
   const track =
     opts.track ||
-    (opts.mount === "hex" || mode === "roster"
-      ? $("#hex-challenger-draw-reel")
+    (opts.mount === "pathway" || mode === "roster"
+      ? $("#workshop-challenger-draw-reel")
       : $("#challenger-draw-reel"));
   const status =
     opts.status ||
-    (opts.mount === "hex" || mode === "roster"
-      ? $("#hex-challenger-draw-status")
+    (opts.mount === "pathway" || mode === "roster"
+      ? $("#workshop-challenger-draw-status")
       : $("#challenger-draw-status"));
 
   if (!draw || !track || (mode === "pick" && !finalAngle)) {
@@ -13256,7 +13085,7 @@ function playChallengerDrawAnimation(finalAngle, opts = {}) {
 }
 
 /**
- * Workshop summon reel on the hex mount.
+ * Workshop summon reel on the workshop mount.
  * - roster mode: spin all four until until settles (legacy batch)
  * - pick mode: land on finalAngle; visual roster defaults to all four CHALLENGE_ANGLES
  *
@@ -13274,10 +13103,10 @@ function playChallengerReel(opts = {}) {
   return playChallengerDrawAnimation(finalAngle, {
     ...opts,
     mode,
-    mount: "hex",
-    draw: $("#hex-challenger-draw"),
-    track: $("#hex-challenger-draw-reel"),
-    status: $("#hex-challenger-draw-status"),
+    mount: "pathway",
+    draw: $("#workshop-challenger-draw"),
+    track: $("#workshop-challenger-draw-reel"),
+    status: $("#workshop-challenger-draw-status"),
     finishBanner: false,
     lockReveal: false,
     maxHp: 0,
@@ -14227,8 +14056,8 @@ function remapMeterKeyedObject(obj) {
  */
 function pendingCrisisMeterKeys() {
   const keys = new Set();
-  for (const t of Object.values(state.hexBoard?.tiles || {})) {
-    if (t?.kind !== "crisis" || t.q == null || !t.lampPending) continue;
+  for (const t of Object.values(state.pathwayBoard?.tiles || {})) {
+    if (t?.kind !== "crisis" || !isBoardEntryPlaced(t) || !t.lampPending) continue;
     keys.add(String(t.meterKey || t.name));
   }
   return keys;
@@ -14250,7 +14079,7 @@ function paintHudPressureMeters(box) {
       const pending = pendingKeys.has(k);
       const whyBit = pending
         ? " Re-judging under the local rules on the books."
-        : crisisMeterTooltipBits(state.hexBoard, k);
+        : crisisMeterTooltipBits(state.pathwayBoard, k);
       const whySuffix = whyBit ? ` ${whyBit}` : "";
       return `<span class="meter ${level}${pending ? " is-pending" : ""}"${
         pending ? ' aria-busy="true"' : ""
@@ -18290,7 +18119,7 @@ function renderOutcomeResultBanner(o, m) {
         sub.textContent = metersHeld
           ? "Every shared crisis meter is at or below its hold line for this Quest (meters run 0–5). The Quest is over — players are ranked by score below."
           : "The pathway holds. Crisis meters below run 0–5; “need N or less” is this Quest’s hold line. Players are ranked by score below.";
-      } else if (o.meta?.hexPathway && !metersHeld) {
+      } else if (o.meta?.boardPathway && !metersHeld) {
         sub.textContent =
           "The pathway on the board holds. Crisis meters below run 0–5; “need N or less” is this Quest’s hold line.";
       } else {
@@ -18569,7 +18398,7 @@ function paintOutcomeVision(m, o) {
 }
 
 
-/** Hex play no longer names the invent — leftover titles are placeholders. */
+/** Pathway play no longer names the invent — leftover titles are placeholders. */
 function isPlayerInventionName(name) {
   const n = String(name || "").trim();
   if (!n) return false;
@@ -18596,7 +18425,7 @@ function uniqueTechDisplayNames(techs) {
 }
 
 /**
- * Outcome heading + story noun. Hex invents have no name — heading is the
+ * Outcome heading + story noun. Pathway invents have no name — heading is the
  * emTech stack; story says “your pathway”.
  */
 function outcomePathwayLabel(o, mp) {
@@ -18897,11 +18726,11 @@ function renderOutcome() {
       `Tech cards, Lobby, and R&D spend capital. A docked pathway that eases a crisis pays some back.`;
     lessons.push({
       type: "grow",
-      text: "0$ cannot buy more techs. Dock an honest island so a scored pathway can refill the till.",
+      text: "0$ cannot buy more techs. Connect a viable pathway to a crisis to earn Budget.",
     });
     lessons.push({
       type: "grow",
-      text: "Lean stacks and same-turn half-refunds keep enough cash to invent the next island.",
+      text: "Lean stacks and same-turn half-refunds keep enough cash to build the next pathway.",
     });
   } else if (o.kind === "collapse" && mp?.multiparty) {
     headline = "Quest collapsed — no champion";
@@ -19049,7 +18878,7 @@ function visionContentKey() {
     roomBridge.isRoom() && viewId
       ? roomBridge.invent?.(viewId)?.visionRev || state.mpVisionRev || 0
       : 0;
-  const pathBit = visionPathwaysFromBoard(state.hexBoard, techById)
+  const pathBit = visionPathwaysFromBoard(state.pathwayBoard, techById)
     .map((p) => {
       const ids = (p.techs || []).map((t) => t.id).sort().join(",");
       const how = String(p.howText || "").replace(/\s+/g, " ").trim().slice(0, 400);
@@ -19064,7 +18893,7 @@ function visionContentKey() {
     state.deployStage || "",
     techs,
     pathBit,
-    visionPeopleMood(state.hexBoard),
+    visionPeopleMood(state.pathwayBoard),
     beatBit,
     `rev:${vRev}`,
   ].join("¦");
@@ -19444,8 +19273,8 @@ function updateVision(opts = {}) {
   if (!state.vision) return;
   if (!briefingOwnsRoot($("#vision-root"))) seedLearningVisionStill();
 
-  const pathways = visionPathwaysFromBoard(state.hexBoard, techById);
-  const givens = visionGivensFromBoard(state.hexBoard, pathways);
+  const pathways = visionPathwaysFromBoard(state.pathwayBoard, techById);
+  const givens = visionGivensFromBoard(state.pathwayBoard, pathways);
   const techsFromPathways = [];
   const seenTech = new Set();
   for (const p of pathways) {
@@ -19541,7 +19370,7 @@ function updateVision(opts = {}) {
     techs,
     pathways,
     givens,
-    peopleMood: visionPeopleMood(state.hexBoard),
+    peopleMood: visionPeopleMood(state.pathwayBoard),
     year: state.year,
     place: state.mission.place,
     pressure: state.pressure,
@@ -19928,8 +19757,8 @@ function onWorkshopTutorCallChange(active) {
   applyInventSidePanes();
 }
 
-function hexInventSurface() {
-  return state.screen === "workshop" && isHexInventUi() ? "hex" : "legacy";
+function pathwayInventSurface() {
+  return state.screen === "workshop" && isPathwayInventUi() ? "pathway" : "legacy";
 }
 
 function maybeSeedCoInventorWelcome() {
@@ -19956,7 +19785,7 @@ function maybeSeedCoInventorWelcome() {
   );
 }
 
-/** Room hex co-inventor must hit requestAi so the server season-tax is paid. */
+/** Room workshop co-inventor must hit requestAi so the server season-tax is paid. */
 function roomCoInventTransport() {
   if (!roomBridge.isRoom()) return null;
   const client = roomBridge.client?.();
@@ -19982,7 +19811,7 @@ function ensureCoInventor() {
   }
   // Remount when switching Invent ↔ Challenge ↔ Deploy so the panel lives on the active screen
   if (state.coInventor && state.coInventor.root === root) {
-    state.coInventor.surface = hexInventSurface();
+    state.coInventor.surface = pathwayInventSurface();
     state.coInventor.transport = roomTransport;
     syncCoInventorTutorUi();
     maybeSeedCoInventorWelcome();
@@ -19995,7 +19824,7 @@ function ensureCoInventor() {
   const learning = coInventorLearningQuest();
   const tutorOn = isLearningTutorSessionActive();
   state.coInventor = new CoInventor({
-    surface: hexInventSurface(),
+    surface: pathwayInventSurface(),
     histories: prevHistories
       ? { tutor: prevHistories.tutor, coinventor: prevHistories.coinventor }
       : undefined,
@@ -20021,19 +19850,19 @@ function ensureCoInventor() {
           : null,
         selectedTechIds: [...state.selectedTechIds],
         ...inventDraftFieldsForContext({
-          hexInvent: state.screen === "workshop" && isHexInventUi(),
+          pathwayInvent: state.screen === "workshop" && isPathwayInventUi(),
           inventionName: state.inventionName,
           inventionHow: state.inventionHow,
           inventionImpact: state.inventionImpact,
         }),
         storyFace: state.storyFace,
-        hexInvent: state.screen === "workshop" && isHexInventUi(),
+        pathwayInvent: state.screen === "workshop" && isPathwayInventUi(),
         focusTechId: focusedTechId,
-        hexBoard: summarizeHexBoardForAi(state.hexBoard),
+        pathwayBoard: summarizePathwayBoardForAi(state.pathwayBoard),
         year: state.year,
         turn: state.turn,
         pressure: state.pressure,
-        metricsPending: boardPathwayReevaluating(state.hexBoard),
+        metricsPending: boardPathwayReevaluating(state.pathwayBoard),
         place: state.mission?.place,
         availableTechs: TECHS.map((t) => techForAi(t, state.year)),
         challengeAngle: state.challengeAngle,
@@ -20160,18 +19989,18 @@ function ensureCoInventor() {
   return state.coInventor;
 }
 
-function isHexWorkshopApply() {
-  return state.screen === "workshop" && isHexInventUi();
+function isPathwayWorkshopApply() {
+  return state.screen === "workshop" && isPathwayInventUi();
 }
 
 /**
- * Hex invent: focus emTech. A how-draft writes the placed pathway's how, or
+ * Pathway invent: focus emTech. A how-draft writes the placed pathway's how, or
  * the mint How it works box when nothing is placed yet. Do not add to stack
  * or write the hidden essay fields (those are derived from placed tiles).
  * @param {object} proposals
  * @returns {{ changed: boolean, addedTechIds: string[], focusedTechIds: string[], filledHow: boolean, howTarget: "pathway"|"mint"|null }}
  */
-function applyHexCoInventorProposals(proposals) {
+function applyPathwayCoInventorProposals(proposals) {
   let changed = false;
   const focusedTechIds = [];
   let filledHow = false;
@@ -20188,26 +20017,22 @@ function applyHexCoInventorProposals(proposals) {
 
   const howDraft = String(proposals.inventionHow || "").trim();
   if (howDraft) {
-    const ws = ensureHexWorkshop();
-    const pathways = listInventionPathways(state.hexBoard);
+    const ws = ensurePathwayWorkshop();
+    const pathways = listInventionPathways(state.pathwayBoard);
     const hintId = proposals.howTechId || (proposals.addTechIds || [])[0] || null;
     const techId = hintId || focusedTechId;
     const forced = String(proposals.howTarget || "").trim();
     const invs = forced === "mint" ? null : pathwayTilesForHow(pathways, hintId);
     if (forced === "pathway" && !invs?.length) {
-      flashToast("Place a pathway first — then this draft can be its how.");
+      flashToast("Commit an idea to a pathway before updating its explanation.");
     } else if (invs?.length) {
-      ws.setIslandHowText?.(invs, howDraft, "ai");
-      filledHow = true;
-      howTarget = "pathway";
-      changed = true;
-      document
-        .querySelector("#hex-island-how")
-        ?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+      filledHow = ws.applyPathwayHow(invs[0].pathwayId, howDraft);
+      if (filledHow) howTarget = "pathway";
+      changed ||= filledHow;
     } else {
       const mintTech = techId;
       if (!mintTech || !techById(mintTech)) {
-        flashToast("Pick an emTech first — then this draft can go in How it works.");
+        flashToast("Choose a technology to develop this idea in the Workbench.");
       } else {
         if (focusedTechId !== mintTech) focusTech(mintTech);
         if (focusedTechId !== mintTech) {
@@ -20216,17 +20041,17 @@ function applyHexCoInventorProposals(proposals) {
           const kind = ws.createBusyKind?.();
           flashToast(
             kind === "mint"
-              ? "Tile still minting."
+              ? "Still creating the idea."
               : kind === "ideas"
                 ? "Ideas still generating."
                 : "Wait — still working."
           );
-        } else if (ws.fillMintHow?.(howDraft)) {
+        } else if (ws.openWorkbenchDraft(howDraft, mintTech)) {
           filledHow = true;
           howTarget = "mint";
           changed = true;
         } else {
-          flashToast("Pick an emTech first — then this draft can go in How it works.");
+          flashToast("Choose a technology to develop this idea in the Workbench.");
         }
       }
     }
@@ -20236,7 +20061,7 @@ function applyHexCoInventorProposals(proposals) {
     if (howTarget === "pathway") {
       flashToast("Saved as this pathway's how — the whole, not the parts.");
     } else if (howTarget === "mint") {
-      flashToast("Dropped into How it works. Edit it, then mint a tile and place it.");
+      flashToast("Draft opened in the Innovation Workbench.");
     } else if (focusedTechIds.length === 1) {
       const name = techById(focusedTechIds[0])?.name || "this emTech";
       flashToast(`Invent with ${name} — Ask for ideas or write how it works.`);
@@ -20251,7 +20076,7 @@ function applyHexCoInventorProposals(proposals) {
  * Apply co-inventor proposals.
  * Techs go through onTechClick (same AP / Budget / Will as a manual library pick).
  * Never free bulk-add a whole suggested stack.
- * Hex workshop: focus / mint-box instead of stack add and essay writes.
+ * Pathway Workshop: focus / mint-box instead of stack add and essay writes.
  * @param {object} proposals
  * @returns {{ changed: boolean, addedTechIds: string[], focusedTechIds?: string[], filledHow?: boolean, howTarget?: "pathway"|"mint"|null }}
  */
@@ -20265,8 +20090,8 @@ function applyCoInventorProposals(proposals) {
       howTarget: null,
     };
   }
-  if (isHexWorkshopApply()) {
-    return applyHexCoInventorProposals(proposals);
+  if (isPathwayWorkshopApply()) {
+    return applyPathwayCoInventorProposals(proposals);
   }
   let changed = false;
   const addedTechIds = [];
@@ -20749,7 +20574,7 @@ function syncRdCountFromBoard(count) {
     if (r?.ok) {
       hotseatBridge.hydrateSoloState(state, {
         global: state.global,
-        keepLocalHexBoard: true,
+        keepLocalPathwayBoard: true,
       });
       renderHud();
     }
@@ -21369,7 +21194,7 @@ function learnCardHtml(t, { newest = false } = {}) {
 }
 
 /**
- * Learn reads inside the Emerging tech panel on the hex workshop.
+ * Learn reads inside the Emerging tech panel on the Workshop.
  * @param {{ titleHtml: string, lead?: string, bodyHtml: string }} opts
  * @returns {boolean}
  */
@@ -21468,7 +21293,7 @@ function openTechModal(id, { lead: leadText } = {}) {
     leadText ||
     "A deeper look at this emerging-tech family — what is real now, what is still stretch, and how to invent with it locally.";
   const card = learnCardHtml(t, { newest: true });
-  if (isHexInventUi() && paintLearnPanel({ titleHtml: `${t.icon} ${escapeHtml(t.name)}`, lead, bodyHtml: card })) {
+  if (isPathwayInventUi() && paintLearnPanel({ titleHtml: `${t.icon} ${escapeHtml(t.name)}`, lead, bodyHtml: card })) {
     return;
   }
   const title = $("#modal-title");
@@ -21491,14 +21316,14 @@ function openTechModal(id, { lead: leadText } = {}) {
 
 /**
  * Learn from the selection stack — newest selection first, older ones underneath.
- * Hex invent also includes the focused catalog emTech (even with an empty stack).
+ * Pathway invent also includes the focused catalog emTech (even with an empty stack).
  */
 function openLearnStack() {
-  const hexInvent = isHexInventUi();
+  const pathwayInvent = isPathwayInventUi();
   const ids = currentLearnTechIds();
   if (!ids.length) {
     flashToast(
-      hexInvent ? "Pick an emTech to learn about." : "Select at least one tech to learn about."
+      pathwayInvent ? "Pick an emTech to learn about." : "Select at least one tech to learn about."
     );
     updateLearnButton();
     return;
@@ -21510,7 +21335,7 @@ function openLearnStack() {
       ? "What this family can do, where the curve is going, and how to invent with it in this place."
       : "Most recently selected on top. Scroll for earlier picks — same depth for each.";
   const card = ids.map((id, i) => learnCardHtml(techById(id), { newest: i === 0 })).join("");
-  if (hexInvent && paintLearnPanel({ titleHtml: escapeHtml(titleText), lead: leadText, bodyHtml: card })) {
+  if (pathwayInvent && paintLearnPanel({ titleHtml: escapeHtml(titleText), lead: leadText, bodyHtml: card })) {
     return;
   }
   const title = $("#modal-title");
@@ -21792,14 +21617,14 @@ let yearFlashReleaseT = null;
  * behind year flash — so Challenge cannot be clicked early.
  */
 let mpTurnGateActive = false;
-/** Seat whose “Let's go” we already acked this seat-turn (hex edits stay locked until then). */
+/** Seat whose “Let's go” we already acked this seat-turn (workshop edits stay locked until then). */
 let mpTurnAckedSeatId = null;
 
 /**
- * Hex board / tray edits: must be able to edit the stack AND have acked this seat-turn.
+ * Pathway board / tray edits: must be able to edit the stack AND have acked this seat-turn.
  * Solo (no mp bridge) is always allowed.
  */
-function mpHexEditsAllowed() {
+function mpPathwayEditsAllowed() {
   const b = mpBridge();
   if (!b) return true;
   if (!b.canEditStack?.()) return false;
@@ -21827,7 +21652,7 @@ function setMpTurnGate(on) {
     updateEndTurnButton();
     if (state.screen === "challenge-step") renderChallengeHud();
     if (state.screen === "deploy") renderDeployHud();
-    hexWorkshop?.paint();
+    pathwayWorkshop?.paint();
   } catch {
     /* ignore chrome refresh */
   }
@@ -22508,7 +22333,7 @@ function maybeNotifyMpTurnStart() {
       el.style.display = "none";
     }
     try {
-      hexWorkshop?.paint();
+      pathwayWorkshop?.paint();
     } catch {
       /* ignore */
     }
@@ -22587,7 +22412,7 @@ function tourWorkshopLayout() {
 }
 
 function tourSnapshot() {
-  const board = state.hexBoard || {};
+  const board = state.pathwayBoard || {};
   const brief = lastBriefingPaint() || {};
   const mission = state.mission || {};
   const spotlightId = mission.spotlight?.techId || null;
@@ -22595,21 +22420,21 @@ function tourSnapshot() {
   const suggestedIds = Array.isArray(mission.suggested)
     ? mission.suggested.filter(Boolean)
     : [];
-  let hex = null;
+  let workshop = null;
   try {
-    hex = hexWorkshop || ensureHexWorkshop();
+    workshop = pathwayWorkshop || ensurePathwayWorkshop();
   } catch {
-    hex = hexWorkshop;
+    workshop = pathwayWorkshop;
   }
-  const uiState = hex?.getTourUiState?.() || {};
-  const wbState = uiState.workbench || hex?.getWorkbenchState?.() || {};
+  const uiState = workshop?.getTourUiState?.() || {};
+  const wbState = uiState.workbench || workshop?.getWorkbenchState?.() || {};
 
   const techTracks = board.techTracks || {};
   const trackIds = Object.keys(techTracks);
   const focusId =
     uiState.focusedTechId ||
     focusedTechId ||
-    hex?.getFocusedTechId?.() ||
+    workshop?.getFocusedTechId?.() ||
     trackIds[0] ||
     null;
   const focusTech = focusId ? techById(focusId) : null;
@@ -22703,10 +22528,8 @@ function tourSnapshot() {
   const concernsOnBoardCount =
     challengers.length || concernAnglesOnBoard(board).length;
 
-  const popup = $("#hex-tile-popup");
   const ontPopup = $("#ontology-roadblock");
-  const conv = $("#hex-convergence-dialog");
-  const draw = $("#hex-challenger-draw");
+  const draw = $("#workshop-challenger-draw");
   const waitBd = $("#wait-confirm-backdrop");
   const mpEndBtn = $("#btn-mp-workshop-end-turn");
   const mp = mpBridge();
@@ -22745,15 +22568,14 @@ function tourSnapshot() {
       openChallengerId: uiState.openChallengerId || null,
       argumentModalOpen: Boolean(uiState.argumentModalOpen),
       argumentBusy: Boolean(uiState.argumentBusy),
-      createBusy: Boolean(uiState.createBusy ?? hex?.isCreateBusy?.()),
-      summonBusy: Boolean(uiState.summonBusy ?? hex?.isSummonBusy?.()),
+      createBusy: Boolean(uiState.createBusy ?? workshop?.isCreateBusy?.()),
+      summonBusy: Boolean(uiState.summonBusy ?? workshop?.isSummonBusy?.()),
       challengerDrawOpen: Boolean(draw && !draw.hidden),
       scoringPending,
       timingPending,
       tilePopupOpen: Boolean(
-        (popup && !popup.hidden) || ontPopup || uiState.openChallengerId
+        ontPopup || uiState.openChallengerId
       ),
-      convergenceOpen: Boolean(conv && !conv.hidden),
     },
     wb: {
       open: Boolean(wbState.open),
@@ -22804,33 +22626,20 @@ function tourSnapshot() {
 
 function tutorialSnapshot() {
   const base = tourSnapshot();
-  const board = state.hexBoard || {};
-  const tiles = Object.values(board.tiles || {}).filter(Boolean);
-  const concern = tiles.find((t) => t.kind === "concern") || null;
+  const board = state.pathwayBoard || {};
+  const concern = Object.values(board.challengers || {})[0] || null;
   const challengeBtn = $("#btn-to-challenge");
-  let hex = null;
+  let workshop = null;
   try {
-    hex = hexWorkshop || ensureHexWorkshop();
+    workshop = pathwayWorkshop || ensurePathwayWorkshop();
   } catch {
-    hex = hexWorkshop;
+    workshop = pathwayWorkshop;
   }
   return {
     ...base,
     globalId: state.global?.id || state.mission?.globalId || "",
     missionTitle: state.mission?.title || "",
     paddyId: tutorialPaddyMission()?.id || "",
-    scaffold: {
-      scarce: String($("#hex-scaffold-scarce")?.value || ""),
-      mech: String($("#hex-scaffold-mech")?.value || ""),
-    },
-    concernAnswer: String($("#hex-concern-answer")?.value || ""),
-    tiles: tiles.map((t) => ({
-      id: t.id,
-      kind: t.kind,
-      techId: t.techId || null,
-      q: t.q == null ? null : t.q,
-      r: t.r == null ? null : t.r,
-    })),
     concern: {
       id: concern?.id || null,
       answered: Boolean(String(concern?.playerAnswer || "").trim()),
@@ -22840,21 +22649,12 @@ function tutorialSnapshot() {
     },
     turn: Number(state.turn) || 0,
     year: Number(state.year) || 0,
-    summonBusy: Boolean(hex?.isSummonBusy?.()),
+    summonBusy: Boolean(workshop?.isSummonBusy?.()),
     timingPending: Boolean(base.pathway?.timingPending),
     challengeDisabled: Boolean(challengeBtn?.disabled),
     concernsOnBoard: base.concernsOnBoard,
     tilePopupOpen: Boolean(base.ui?.tilePopupOpen),
-    convergenceOpen: Boolean(base.ui?.convergenceOpen),
     challengerDrawOpen: Boolean(base.ui?.challengerDrawOpen),
-    hasBatteryConvergence: Object.keys(board.convergences || {}).some((key) => {
-      const [a, b] = String(key).split("|");
-      const ids = [board.tiles?.[a]?.techId, board.tiles?.[b]?.techId];
-      return ids.includes("drones") && ids.includes("battery");
-    }),
-    islandHowTexts: Object.values(board.islandHow || {}).map((row) =>
-      String(row?.text || "")
-    ),
     visionUrl: String(
       document.querySelector("#vision-root .vision-image")?.getAttribute("src") || ""
     ),
@@ -22913,93 +22713,10 @@ async function ensureTutorialTargetsVisible(step) {
     }
   }
   try {
-    const hex = ensureHexWorkshop();
-    if (step?.showTile) hex.revealTile?.(step.showTile);
-    else if (!step?.pinPopup) hex.hideTile?.();
+    const workshop = ensurePathwayWorkshop();
+    if (!step?.pinPopup) workshop.hideTile?.();
   } catch {
     /* workshop not ready */
-  }
-  const mintTech =
-    step?.id === "mint-iot"
-      ? "iot"
-      : step?.id === "mint-drones"
-        ? "drones"
-        : step?.id === "mint-battery"
-          ? "battery"
-          : "";
-  if (mintTech) {
-    try {
-      focusTech(mintTech);
-    } catch {
-      /* workshop not ready */
-    }
-    tuckSoloTechRail();
-    await new Promise((r) => {
-      requestAnimationFrame(() => requestAnimationFrame(r));
-    });
-    try {
-      document
-        .querySelector("#screen-workshop.active #btn-mint-custom")
-        ?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-    } catch {
-      /* ignore */
-    }
-    return;
-  }
-  const all = [...(step?.targets || []), ...(step?.spotlight || [])];
-  const tech = all.find((t) => t?.kind === "tech");
-  if (tech) {
-    if (tech.id === "battery") {
-      const soloBefore = document.querySelector("#screen-workshop.active .workshop-layout");
-      const detailsBefore = document.querySelector("#tech-group-all");
-      const needsList = !state.trayShowAll || !detailsBefore?.open;
-      const needsRail =
-        soloBefore &&
-        (isTechDrawerMode()
-          ? !isTechDrawerOpen(soloBefore)
-          : soloBefore.classList.contains("is-tech-collapsed"));
-      if (needsList || needsRail) {
-        state.domainFilter = "all";
-        state.trayShowAll = true;
-        if (needsList) {
-          try {
-            renderTechList();
-          } catch {
-            /* list not mounted yet */
-          }
-        }
-        if (soloBefore) {
-          if (isTechDrawerMode()) setTechDrawerOpen(soloBefore, true, { focus: false });
-          else setTechRailCollapsed(soloBefore, false, { persist: false, focus: false });
-        }
-        try {
-          document
-            .querySelector('#screen-workshop.active .tech-card[data-id="battery"]')
-            ?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-        } catch {
-          /* ignore */
-        }
-      }
-    } else if (state.domainFilter !== "all") {
-      state.domainFilter = "all";
-      try {
-        renderTechList();
-      } catch {
-        /* list not mounted yet */
-      }
-    }
-    await ensureTourTargetVisible({ id: "E1", target: tech });
-    if (tech.id === "battery") {
-      try {
-        document
-          .querySelector('#screen-workshop.active .tech-card[data-id="battery"]')
-          ?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-      } catch {
-        /* ignore */
-      }
-    }
-  } else {
-    tuckSoloTechRail();
   }
   const spots = step?.spotlight?.length ? step.spotlight : step?.targets || [];
   for (const t of spots) {
@@ -23068,7 +22785,7 @@ function quitTutorial() {
     /* ignore */
   }
   if (state.screen !== "title") {
-    state.hexBoard = createEmptyBoard();
+    state.pathwayBoard = createEmptyBoard();
     try {
       resetQuestBriefing({ clearDismissed: true });
     } catch {
@@ -23110,11 +22827,11 @@ async function ensureTourTargetVisible(step) {
   }
   if (step?.expandCard?.kind && step?.expandCard?.id) {
     try {
-      const hex = hexWorkshop || ensureHexWorkshop();
+      const workshop = pathwayWorkshop || ensurePathwayWorkshop();
       const { kind, id } = step.expandCard;
-      const expanded = hex?.expandCard?.(kind, id);
-      if (!expanded && hex?.isCardCollapsed?.(kind, id)) {
-        hex.toggleCardCollapse?.(`${kind}:${id}`);
+      const expanded = workshop?.expandCard?.(kind, id);
+      if (!expanded && workshop?.isCardCollapsed?.(kind, id)) {
+        workshop.toggleCardCollapse?.(`${kind}:${id}`);
       }
     } catch {
       /* ignore */
@@ -23154,13 +22871,6 @@ const guidedTour = createGuidedTour({
 const tutorialCtl = createTutorial({
   snapshot: () => tutorialSnapshot(),
   ensureTargetVisible: ensureTutorialTargetsVisible,
-  useScaffold: () => {
-    try {
-      ensureHexWorkshop().useScaffold?.();
-    } catch {
-      /* workshop not ready */
-    }
-  },
   onQuit: () => quitTutorial(),
   onFinish: () => finishTutorial(),
 });
@@ -23433,7 +23143,7 @@ function bind() {
       return;
     }
     if (confirm("Leave this Quest? You can pick another Quest.")) {
-      state.hexBoard = createEmptyBoard();
+      state.pathwayBoard = createEmptyBoard();
       resetQuestBriefing({ clearDismissed: true });
       openQuestHub();
     }
@@ -23644,7 +23354,7 @@ function bind() {
       return;
     }
     // Pathway holds → outcome (required challengers summoned)
-    if (state.hexBoard?.concernsSummoned) {
+    if (state.pathwayBoard?.concernsSummoned) {
       if (!pathwayHoldsReady()) {
         flashToast(
           pathwayTimingBlockReason() || "Ease remaining red lights first."
@@ -23656,13 +23366,13 @@ function bind() {
         return;
       }
       finishOutcome(wonMission() || pathwayHoldsReady() ? "win" : "partial", {
-        hexPathway: true,
+        boardPathway: true,
       });
       return;
     }
 
-    const isFirstDraw = concernAnglesOnBoard(state.hexBoard).length === 0;
-    const remaining = remainingConcernAngles(state.hexBoard);
+    const isFirstDraw = concernAnglesOnBoard(state.pathwayBoard).length === 0;
+    const remaining = remainingConcernAngles(state.pathwayBoard);
 
     if (isFirstDraw && !inventReadyForChallenge()) {
       flashToast(challengeBlockReason() || "Mint an invention tile first.");
@@ -23678,10 +23388,10 @@ function bind() {
       return;
     }
 
-    const onBoardBefore = concernAnglesOnBoard(state.hexBoard).length;
+    const onBoardBefore = concernAnglesOnBoard(state.pathwayBoard).length;
     try {
-      await ensureHexWorkshop().summonNextChallenger();
-      if (concernAnglesOnBoard(state.hexBoard).length > onBoardBefore) {
+      await ensurePathwayWorkshop().summonNextChallenger();
+      if (concernAnglesOnBoard(state.pathwayBoard).length > onBoardBefore) {
         state.challengePassed = true;
         state.turnPhase = "act";
       }
@@ -24156,7 +23866,7 @@ async function loadPredictionsFromServer() {
     /* offline / static — no bank; bulletins read as a quiet year */
   } finally {
     syncCapabilityExplorer();
-    if (state.screen === "workshop") hexWorkshop?.paint?.();
+    if (state.screen === "workshop") pathwayWorkshop?.paint?.();
   }
 }
 
@@ -24166,7 +23876,7 @@ export function init() {
       if (!state.mission) return flashToast('Start a Quest to share a puzzle.');
       if (syncPuzzleShareButton()) return flashToast('Wait for AI work and evaluations to finish before sharing.');
       openPuzzleShare(puzzleSnapshot({
-        mission: state.mission, board: state.hexBoard, pressure: state.pressure,
+        mission: state.mission, board: state.pathwayBoard, pressure: state.pressure,
         year: state.year, turn: state.turn, techById, lastFeasibilityLightLevel,
         visionUrl: state.vision?.currentUrl || state.vision?.img?.getAttribute('src') || '',
       }));
@@ -24240,9 +23950,9 @@ export function init() {
     }
   });
   try {
-    ensureHexWorkshop().wireDom();
+    ensurePathwayWorkshop().wireDom();
   } catch (e) {
-    console.warn("[hex wire]", e);
+    console.warn("[workshop wire]", e);
   }
   showScreen("title");
   void refreshDeveloperModeFromHealth();

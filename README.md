@@ -1,18 +1,14 @@
 # Future Forge
 
-**Invent local pathways with emerging technologies — place them on a hex board as the future arrives with an AI co-inventor.**
+**Invent local pathways with emerging technologies and an AI co-inventor.**
 
-Future Forge is an inventing practice. You pick a global problem, land in a concrete place, invent with emerging tech on a hexagonal pathway board, summon the hard questions onto that board, and hold the pathway before the local crisis collapses.
+Future Forge is an inventing practice. Pick a global problem, land in a concrete place, and build a pathway on the four-lane board. Answer the hard questions before the local crisis collapses.
 
 **Handbook:** [docs/future-forge.md](docs/future-forge.md) — goals, ideas, the session, features, operations, and the agent skills.
 
 **About & learning goals:** Future Forge is an [inventing practice](docs/what-is-future-forge.md) — origin (6Ps tabletop), design contradiction, Progress and Predictions, and what learners practice today.
 
-**Hex invent surface:** [docs/workshop-hex-invent-surface.md](docs/workshop-hex-invent-surface.md)
-
-![Future Forge workshop — invent with emerging tech, feasibility light, and AI co-inventor](docs/future-forge-workshop.jpg)
-
-*Invent screen: emTech tray, hex pathway board, crisis/concern traffic lights, future vision, and AI co-inventor.*
+[Workshop guide for the four-lane board and Innovation Workbench](docs/future-forge.md#four-lane-board-and-innovation-workbench)
 
 ---
 
@@ -20,12 +16,12 @@ Future Forge is an inventing practice. You pick a global problem, land in a conc
 
 1. **Theme** — Choose a global problem (climate, infectious disease, energy access, …).
 2. **Local scenarios** — Read a short problem brief while Future Forge drafts several concrete places. Pick one Quest (cached for next time; solved ones stay available).
-3. **Invent on the hex board** — Pick emTechs from domains like Power, Automator, Mover, LifeForce, Link, and Portal. **Ask for ideas** (or write how it works) to mint invention tiles with AI art. Drag them onto the board. **Bits** (blue) and **atoms** (pink) faces must match to dock by default; converters (crypto, IoT, print, …) bridge both worlds. `FF_ENFORCE_BITS_VS_ATOMS_WORLDS` defaults to `1`. Set it to `0` in `.env` and restart the game server to let any invention dock with any other while keeping border colors.
-4. **Traffic lights** — Crisis meters start on the board. Neighboring inventions re-evaluate lamps (red / yellow / green). Looking at the board *is* the thinking.
-5. **Hard questions** — When ready, summon the challengers onto the board (one by default, up to four): **Moloch**, **Ethicist**, **Stakeholder**, **Mother Nature**. Ease their lights with honest ideas.
+3. **Build a pathway.** Open a technology to explore it in full screen. Pick a milestone to add its use cases to the board. Open the full-screen Innovation Workbench with **+ Invent Pathway →**. With use cases selected, the button reads **Invent from … selected Use Cases**. Use **Quick Invent** to write or generate ideas.
+4. **Connect to a crisis.** Use **Start Pathway** on an idea, then plug the pathway into a crisis in **Deliver & Score**. Crisis lights show the result, and timing shows whether the pathway is feasible in the current year.
+5. **Answer the hard questions.** Challengers raise roadblocks on pathway connections. Address their concerns before declaring that the pathway holds.
 6. **Hold the pathway** — When every active light is yellow or green, declare the pathway holds. **Wait** advances the calendar and raises crisis. Fail if any meter hits 5 or the collapse year arrives.
 
-**Learn** (tech tray) opens primers. The **AI co-inventor** brainstorms and tutors — you lead; it proposes.
+Open a technology’s full-screen detail to explore its capabilities, predictions, and primer. The AI co-inventor brainstorms and tutors.
 
 ---
 

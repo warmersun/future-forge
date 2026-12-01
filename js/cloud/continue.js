@@ -22,10 +22,10 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Browser-safe. Server parse/strip lives in js/server/run-state.mjs.
  *
  * Callers must skip seedFromMission when skipSeed is true, skip POST /api/me/runs/start
- * when skipNewRun is true, then paint the hex workshop from live.hexBoard and overlay play/chats.
+ * when skipNewRun is true, then paint the pathway workshop from live.pathwayBoard and overlay play/chats.
  */
 
-import { boardForWire } from "../hex/board-state.js?v=plain-1";
+import { boardForWire } from "../board/board-state.js?v=plain-1";
 import { normalizeMission } from "../mission-normalize.js";
 import { prepareRunWorld } from "../sim/run-world.js";
 import { parseCompanion } from "../companion.js";
@@ -183,13 +183,13 @@ export function snapshotForWire(raw) {
 }
 
 /**
- * @param {{ cloudRunId?: string|null, hexBoard?: object|null, year?: number, tutorSessionActive?: boolean }} live
+ * @param {{ cloudRunId?: string|null, pathwayBoard?: object|null, year?: number, tutorSessionActive?: boolean }} live
  * @param {{ runId?: string|null, board?: object|null, year?: number|null, tutor?: boolean, play?: object|null, chats?: object|null }} snapshot
  */
 export function applyContinueSnapshot(live, snapshot) {
   const next = {
     cloudRunId: live?.cloudRunId ?? null,
-    hexBoard: live?.hexBoard ?? null,
+    pathwayBoard: live?.pathwayBoard ?? null,
     year: live?.year ?? null,
     tutorSessionActive: Boolean(live?.tutorSessionActive),
     skipSeed: false,
@@ -203,7 +203,7 @@ export function applyContinueSnapshot(live, snapshot) {
   next.skipNewRun = true;
   if (snapshot.runId) next.cloudRunId = String(snapshot.runId);
   if (snapshot.board && typeof snapshot.board === "object") {
-    next.hexBoard = snapshot.board;
+    next.pathwayBoard = snapshot.board;
     next.skipSeed = true;
   }
   const y = Number(snapshot.year);

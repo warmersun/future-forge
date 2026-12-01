@@ -93,7 +93,7 @@ Recommended: always include **`grounding`** (fast-eval reads its first 3000 char
 
 `suggested`: spotlight first, then 0–4 supporting emTechs (convergence partners; one aimed at the global meter for act two). Max 5.
 
-`suggestedWhy`: one entry per suggested id. ≤120 chars, everyday words, **contains the crisis meter label** it eases (the red-hex list ranks on that substring). The tray shows it under each card as **why here**; the family name is fine there, product names are not. Omit an entry rather than pad — the engine falls back to the tech's capability line + hottest meter (lint `suggestedWhy_missing:<id>`).
+`suggestedWhy`: one everyday-words reason of up to 120 characters per suggested technology. Name the crisis meter it could ease using the meter’s exact label. The technology picker can show the reason as a Quest-fit hint and falls back to the technology summary when the reason is absent. Use the family name and omit product names. The authoring lint reports missing reasons as `suggestedWhy_missing:<id>`.
 
 ---
 

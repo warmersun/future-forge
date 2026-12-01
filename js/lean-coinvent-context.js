@@ -24,11 +24,11 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Draft invent fields for conversational co-invent context.
- * Hex workshop has no invention name/how/impact — those live on tiles / islands.
- * @param {{ hexInvent?: boolean, inventionName?: *, inventionHow?: *, inventionImpact?: * }} ctx
+ * Pathway Workshop has no invention name/how/impact — those live on tiles / islands.
+ * @param {{ pathwayInvent?: boolean, inventionName?: *, inventionHow?: *, inventionImpact?: * }} ctx
  */
 export function inventDraftFieldsForContext(ctx = {}) {
-  if (ctx.hexInvent) return {};
+  if (ctx.pathwayInvent) return {};
   return {
     inventionName: ctx.inventionName,
     inventionHow: ctx.inventionHow,

@@ -22,7 +22,7 @@ import assert from "node:assert/strict";
 import { handleVoiceTool, parseToolArguments } from "./voice-tools.mjs";
 
 const ctx = {
-  hexInvent: false,
+  pathwayInvent: false,
   tutorMode: false,
   availableTechs: [
     { id: "synbio", name: "Synthetic Biology" },
@@ -60,11 +60,11 @@ describe("handleVoiceTool", () => {
     assert.equal(r.proposals.inventionHow, "Kelp baffles cut the wake.");
   });
 
-  it("draft_how on hex keeps a mint target for a new tile", () => {
+  it("draft_how keeps the Workbench draft target", () => {
     const r = handleVoiceTool(
       "draft_how",
       { text: "The card predicts the coating before the ribbon is cut.", target: "mint" },
-      { ...ctx, hexInvent: true }
+      { ...ctx, pathwayInvent: true }
     );
     assert.equal(r.output.ok, true);
     assert.equal(r.proposals.howTarget, "mint");
@@ -72,7 +72,7 @@ describe("handleVoiceTool", () => {
     const path = handleVoiceTool(
       "draft_how",
       { text: "The pathway shares one how.", target: "PATHWAY" },
-      { ...ctx, hexInvent: true }
+      { ...ctx, pathwayInvent: true }
     );
     assert.equal(path.proposals.howTarget, "pathway");
     const essay = handleVoiceTool(
@@ -83,11 +83,11 @@ describe("handleVoiceTool", () => {
     assert.equal(essay.proposals.howTarget, null);
   });
 
-  it("hex rejects draft_life", () => {
+  it("the Workbench omits draft_life", () => {
     const r = handleVoiceTool(
       "draft_life",
       { text: "People walk the quay at dusk." },
-      { ...ctx, hexInvent: true }
+      { ...ctx, pathwayInvent: true }
     );
     assert.equal(r.output.ok, false);
     assert.equal(r.output.error, "not_on_this_surface");

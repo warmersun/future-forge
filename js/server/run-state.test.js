@@ -239,7 +239,7 @@ describe("parseRunStateBody", () => {
 describe("applyContinueSnapshot", () => {
   const live = {
     cloudRunId: null,
-    hexBoard: { tiles: { fresh: { id: "fresh", kind: "crisis" } } },
+    pathwayBoard: { tiles: { fresh: { id: "fresh", kind: "crisis" } } },
     year: 2026,
     tutorSessionActive: false,
   };
@@ -253,8 +253,8 @@ describe("applyContinueSnapshot", () => {
     };
     const next = applyContinueSnapshot(live, saved);
     assert.equal(next.cloudRunId, saved.runId);
-    assert.equal(next.hexBoard.tiles.saved.kind, "invention");
-    assert.equal(next.hexBoard.tiles.fresh, undefined);
+    assert.equal(next.pathwayBoard.tiles.saved.kind, "invention");
+    assert.equal(next.pathwayBoard.tiles.fresh, undefined);
     assert.equal(next.year, 2034);
     assert.equal(next.tutorSessionActive, true);
     assert.equal(next.skipSeed, true);
@@ -266,7 +266,7 @@ describe("applyContinueSnapshot", () => {
     assert.equal(next.cloudRunId, "run_1");
     assert.equal(next.skipSeed, false);
     assert.equal(next.skipNewRun, true);
-    assert.equal(next.hexBoard.tiles.fresh.kind, "crisis");
+    assert.equal(next.pathwayBoard.tiles.fresh.kind, "crisis");
   });
 
   it("passes play and chats through", () => {

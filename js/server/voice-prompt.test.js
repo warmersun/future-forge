@@ -41,8 +41,8 @@ const techs = [
   { id: "iot", name: "IoT", domain: "portal" },
 ];
 
-const hexCtx = {
-  hexInvent: true,
+const pathwayCtx = {
+  pathwayInvent: true,
   tutorMode: false,
   year: 2028,
   place: "Rotterdam",
@@ -50,13 +50,13 @@ const hexCtx = {
   selectedTechIds: ["synbio"],
   availableTechs: techs,
   pressure: { Floods: 4, Trust: 2 },
-  hexBoard: {
+  pathwayBoard: {
     pathways: [{ howText: "Living kelp baffles cut the wake.", inventionIds: ["t1"] }],
   },
 };
 
 const legacyCtx = {
-  hexInvent: false,
+  pathwayInvent: false,
   tutorMode: true,
   year: 2027,
   place: "Accra",
@@ -71,12 +71,12 @@ const legacyCtx = {
 
 describe("buildVoiceInstructions", () => {
   it("uses the documented H2 order", () => {
-    const text = buildVoiceInstructions(hexCtx);
+    const text = buildVoiceInstructions(pathwayCtx);
     assert.deepEqual(instructionSectionHeadings(text), PROMPT_SECTIONS);
   });
 
-  it("bakes hex facts and forbids draft_life", () => {
-    const text = buildVoiceInstructions(hexCtx);
+  it("includes pathway facts and forbids draft_life", () => {
+    const text = buildVoiceInstructions(pathwayCtx);
     assert.match(text, /Rotterdam/);
     assert.match(text, /2028/);
     assert.match(text, /Hold the seawall/);
@@ -86,21 +86,21 @@ describe("buildVoiceInstructions", () => {
     assert.doesNotMatch(text, /draft_life/);
     assert.doesNotMatch(text, /daily life/i);
     assert.doesNotMatch(text, /essay/);
-    assert.match(text, /hex board/i);
+    assert.match(text, /four-lane board/i);
     assert.doesNotMatch(text, /Shade pump/);
   });
 
   it("names a judged convergence and stays quiet when the board has none", () => {
-    const plain = buildVoiceInstructions(hexCtx);
+    const plain = buildVoiceInstructions(pathwayCtx);
     assert.doesNotMatch(plain, /Convergences already/);
     assert.doesNotMatch(plain, /daily life/i);
     assert.doesNotMatch(plain, /essay/);
-    assert.deepEqual(inventStateSnapshot(hexCtx).convergences, []);
+    assert.deepEqual(inventStateSnapshot(pathwayCtx).convergences, []);
 
     const ctx = {
-      ...hexCtx,
-      hexBoard: {
-        ...hexCtx.hexBoard,
+      ...pathwayCtx,
+      pathwayBoard: {
+        ...pathwayCtx.pathwayBoard,
         convergences: [
           {
             tileIds: ["a", "b"],
@@ -133,16 +133,16 @@ describe("buildVoiceInstructions", () => {
   });
 
   it("names placed challenger concern tiles and stays quiet about ones not on the board", () => {
-    const plain = buildVoiceInstructions(hexCtx);
-    assert.match(plain, /No challenger concern tiles are on the board yet/);
+    const plain = buildVoiceInstructions(pathwayCtx);
+    assert.match(plain, /No roadblocks have been raised yet/);
     assert.doesNotMatch(plain, /Moloch/);
-    assert.deepEqual(inventStateSnapshot(hexCtx).concerns, []);
-    assert.deepEqual(listVoiceConcerns(hexCtx), []);
+    assert.deepEqual(inventStateSnapshot(pathwayCtx).concerns, []);
+    assert.deepEqual(listVoiceConcerns(pathwayCtx), []);
 
     const ctx = {
-      ...hexCtx,
-      hexBoard: {
-        ...hexCtx.hexBoard,
+      ...pathwayCtx,
+      pathwayBoard: {
+        ...pathwayCtx.pathwayBoard,
         givens: [
           {
             id: "crisis-local",
@@ -205,11 +205,11 @@ describe("buildVoiceInstructions", () => {
   });
 
   it("omits crisis-meter levels while metrics are being re-checked", () => {
-    const text = buildVoiceInstructions({ ...hexCtx, metricsPending: true });
+    const text = buildVoiceInstructions({ ...pathwayCtx, metricsPending: true });
     assert.match(text, /being re-checked/);
     assert.doesNotMatch(text, /Floods 4/);
     assert.doesNotMatch(text, /Trust 2/);
-    const settled = buildVoiceInstructions(hexCtx);
+    const settled = buildVoiceInstructions(pathwayCtx);
     assert.match(settled, /Floods 4/);
   });
 
@@ -241,9 +241,9 @@ describe("buildVoiceInstructions", () => {
 describe("buildVoiceKeyterms", () => {
   it("includes place, crises, challengers, and tech names with caps", () => {
     const terms = buildVoiceKeyterms({
-      ...hexCtx,
-      hexBoard: {
-        ...hexCtx.hexBoard,
+      ...pathwayCtx,
+      pathwayBoard: {
+        ...pathwayCtx.pathwayBoard,
         givens: [
           {
             id: "concern-moloch",
@@ -282,12 +282,12 @@ describe("buildVoiceKeyterms", () => {
 });
 
 describe("inventStateSnapshot / session.update", () => {
-  it("omits legacy how on hex and lists available techs", () => {
+  it("omits essay how in the Workshop and lists available techs", () => {
     const snap = inventStateSnapshot({
-      ...hexCtx,
+      ...pathwayCtx,
       inventionHow: "should not appear",
     });
-    assert.equal(snap.hexInvent, true);
+    assert.equal(snap.pathwayInvent, true);
     assert.equal(snap.how, "");
     assert.equal(snap.pathways[0].howText.includes("kelp"), true);
     assert.equal(snap.availableTechs.length, 3);
@@ -296,7 +296,7 @@ describe("inventStateSnapshot / session.update", () => {
   });
 
   it("omits meter levels from the snapshot while metricsPending", () => {
-    const snap = inventStateSnapshot({ ...hexCtx, metricsPending: true });
+    const snap = inventStateSnapshot({ ...pathwayCtx, metricsPending: true });
     assert.equal(snap.metricsPending, true);
     assert.deepEqual(snap.pressure, []);
   });
@@ -306,13 +306,13 @@ describe("inventStateSnapshot / session.update", () => {
       id: `t${i}`,
       name: `Tech ${i}`,
     }));
-    const snap = inventStateSnapshot({ ...hexCtx, availableTechs: many });
+    const snap = inventStateSnapshot({ ...pathwayCtx, availableTechs: many });
     assert.equal(snap.availableTechs.length, SNAPSHOT_TECH_MAX);
   });
 
   it("includes a spotlight note when the quest has one", () => {
     const text = buildVoiceInstructions({
-      ...hexCtx,
+      ...pathwayCtx,
       spotlightTechId: "synbio",
       guidance: "Pilot the kelp baffles first.",
     });
@@ -321,8 +321,8 @@ describe("inventStateSnapshot / session.update", () => {
   });
 
   it("speaks the world clock and adds it to the snapshot once a bank is loaded", () => {
-    assert.equal(worldClockVoiceBlock(hexCtx), "");
-    assert.deepEqual(inventStateSnapshot(hexCtx).worldClock, []);
+    assert.equal(worldClockVoiceBlock(pathwayCtx), "");
+    assert.deepEqual(inventStateSnapshot(pathwayCtx).worldClock, []);
     setWorldForesightBank({
       schema: "future-forge.predictions/v2",
       id: "voice-test",
@@ -347,11 +347,11 @@ describe("inventStateSnapshot / session.update", () => {
         },
       ],
     });
-    const text = buildVoiceInstructions(hexCtx);
+    const text = buildVoiceInstructions(pathwayCtx);
     assert.match(text, /Due in this Quest: Engineered kelp farms in trials\./);
     assert.match(text, /Still ahead, forecasts only: Robots out-operate surgeons \(Elon Musk\) in 2029\./);
     assert.equal(text.includes("http"), false);
-    const snap = inventStateSnapshot(hexCtx);
+    const snap = inventStateSnapshot(pathwayCtx);
     assert.deepEqual(
       snap.worldClock.map((r) => [r.id, r.status]),
       [
@@ -362,11 +362,11 @@ describe("inventStateSnapshot / session.update", () => {
   });
 
   it("session.update pins voice, VAD, tools, and transcribe", () => {
-    const msg = buildSessionUpdate(hexCtx, { voice: "eve" });
+    const msg = buildSessionUpdate(pathwayCtx, { voice: "eve" });
     assert.equal(msg.type, "session.update");
     assert.equal(msg.session.voice, "eve");
-    assert.equal(buildSessionUpdate(hexCtx, { voice: "ARA" }).session.voice, "ara");
-    assert.equal(buildSessionUpdate(hexCtx, { voice: "nope" }).session.voice, "eve");
+    assert.equal(buildSessionUpdate(pathwayCtx, { voice: "ARA" }).session.voice, "ara");
+    assert.equal(buildSessionUpdate(pathwayCtx, { voice: "nope" }).session.voice, "eve");
     assert.equal(msg.session.reasoning.effort, "none");
     assert.equal(msg.session.turn_detection.type, "server_vad");
     assert.equal(msg.session.resumption, undefined);
@@ -379,7 +379,7 @@ describe("inventStateSnapshot / session.update", () => {
       "show_lesson_media",
       "end_tutoring",
     ]);
-    assert.equal(voiceToolSchemas(hexCtx).length, 5);
+    assert.equal(voiceToolSchemas(pathwayCtx).length, 5);
     assert.equal(
       voiceToolSchemas(legacyCtx).some((tool) => tool.name === "draft_life"),
       true

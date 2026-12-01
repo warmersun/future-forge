@@ -52,8 +52,8 @@ Write for these surfaces, not for the JSON. Numbers are character clips in the e
 | `mission.scene` | Co-inventor's opening line; vision fallback | Imagine locale lock; fast-eval | 500 (600 in AI) |
 | `grounding` | — | **Every** AI judgement: score, timing, sparks, challenge, judge | **first 3000** (fast-eval) |
 | `ontology` | Lanes 1–2 when present | — | optional; omit rather than `[]` |
-| `pressure[role].description` | Crisis hex popup | Sparks (240), scoring (400) | first sentence carries it |
-| `mission.suggestedWhy[id]` | Under each **For this place** card; red-hex "What could help here?" | — | 120; must contain the meter label to rank first |
+| `pressure[role].description` | Crisis detail | Sparks (240), scoring (400) | first sentence carries it |
+| `mission.suggestedWhy[id]` | Quest-fit hint in the technology picker | — | 120 |
 | `spotlight.encourageCopy` | Under the Spotlight chip; the **Your job** card if the brief has none | — | 280 |
 | `spotlight.advance*` | Chip tooltip | **Tutor mode only**: the tutor names the advance after the story | 200 / 600 |
 | `aiTutorContext` | — | Conversational tutor only (never fast-eval) | 50k |
