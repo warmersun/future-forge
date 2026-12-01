@@ -20431,8 +20431,106 @@ body.ontology-board .ontology-rules-chips {
   gap: 0.3rem;
 }
 
-body.ontology-board .ontology-art-strip.is-birdseye {
-  height: 52px;
+/* Pathway lane cards: the photo is the panel. Copy sits on frosted plates
+   so the picture can run to the card edge without turning into a thin strip. */
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) {
+  padding: 0;
+  gap: 0;
+  aspect-ratio: 3 / 2;
+  justify-content: flex-start;
+  background: #070b14;
+  isolation: isolate;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye .ontology-art-strip.is-birdseye,
+body.ontology-board .ontology-pathway.is-birdseye .ontology-art-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 11px;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye .ontology-art-shimmer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye .ontology-art-shimmer span {
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(7, 12, 22, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > :not(.ontology-art-strip):not(.ontology-art-shimmer):not(.ontology-port) {
+  position: relative;
+  z-index: 1;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-card-head,
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-badges,
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-pathway-foot {
+  background: rgba(7, 12, 22, 0.48);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-card-head {
+  padding: 0.58rem 0.68rem 0.48rem;
+  border-radius: 11px 11px 0 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-badges {
+  margin-top: auto;
+  padding: 0.42rem 0.68rem 0.16rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-pathway-foot {
+  padding: 0.28rem 0.58rem 0.55rem;
+  border-radius: 0 0 11px 11px;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-busy-banner,
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) > .ontology-proposed-tech {
+  margin: 0.4rem 0.55rem 0;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)).is-drop-hover::after {
+  position: relative;
+  z-index: 1;
+  margin: 0.35rem 0.55rem 0.5rem;
+}
+
+body.ontology-board .ontology-pw-title-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+}
+
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) .ontology-pw-title-btn h3,
+body.ontology-board .ontology-pathway.is-birdseye:is(:has(.ontology-art-strip), :has(.ontology-art-shimmer)) .ontology-pw-count-pill {
+  color: #f8fafc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+body.ontology-board .ontology-pw-count-pill {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 body.ontology-board .ontology-pw-birdseye {
@@ -20668,15 +20766,35 @@ body.ontology-board .ff-ideas-grid {
   padding-right: 0;
 }
 
+body.ontology-board .ff-ideas-grid > .wb-idea-card {
+  container-type: inline-size;
+}
+
 body.ontology-board .ff-ideas-grid .wb-idea-main {
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.45rem;
 }
 
+/* Keep a real 16:9 frame. A wide card must not stretch the photo into a short strip. */
 body.ontology-board .ff-ideas-grid .wb-idea-thumb {
-  width: 100%;
-  height: 152px;
+  width: min(100%, 22rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
   border-radius: 9px;
+}
+
+@container (min-width: 28rem) {
+  body.ontology-board .ff-ideas-grid .wb-idea-main {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  body.ontology-board .ff-ideas-grid .wb-idea-thumb {
+    width: min(42%, 18rem);
+  }
 }
 
 body.ontology-board .ff-ideas-grid .wb-idea-thumb-fallback svg {
