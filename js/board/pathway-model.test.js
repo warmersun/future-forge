@@ -41,6 +41,10 @@ import {
   pathwayContentFingerprint,
   boardHolds,
   effectiveTiming,
+  effectiveIngredientTiming,
+  setPathwayTiming,
+  attachIngredientRd,
+  countRdPathways,
   forecastWireState,
   applyBackcastLink,
   commitProposedIngredientTech,
@@ -289,12 +293,22 @@ describe("pathway board", () => {
     const fused = fusePathways(b.board, a.pathwayId, b.pathwayId);
     assert.equal(fused.board.pathways[a.pathwayId].convergences.length, 1);
 
-    // (70 * 70 / 100) = 49% * 1.25 convergence = 61% (yellow); then 1.5x R&D = 92% (green)
-    const convTiming = effectiveTiming(fused.board.pathways[a.pathwayId], fused.board.useCases, 2026);
+    const awaiting = effectiveTiming(fused.board.pathways[a.pathwayId], fused.board.useCases, 2026);
+    assert.equal(awaiting.pending, true);
+    assert.equal(awaiting.isWholePathway, true);
+
+    // Pathway verdict 49% × 1.25 convergence = 61% (yellow); then 1.5× legacy R&D = 92% (green).
+    const withVerdict = setPathwayTiming(fused.board, a.pathwayId, {
+      level: "yellow",
+      pct: 49,
+      reason: "Combined scout and pack.",
+      pending: false,
+    });
+    const convTiming = effectiveTiming(withVerdict.pathways[a.pathwayId], withVerdict.useCases, 2026);
     assert.equal(convTiming.timingPct, 61);
     assert.equal(convTiming.timingLevel, "yellow");
 
-    const boosted = attachRd(fused.board, a.pathwayId, { factor: 1.5 });
+    const boosted = attachRd(withVerdict, a.pathwayId, { factor: 1.5 });
     const rdTiming = effectiveTiming(boosted.pathways[a.pathwayId], boosted.useCases, 2026);
     assert.equal(rdTiming.timingPct, 92);
     assert.equal(rdTiming.timingLevel, "green");
@@ -559,7 +573,7 @@ describe("pathway board", () => {
     assert.doesNotMatch(keptHow, /Woven/);
   });
 
-  it("prioritizes the worst-severity ingredient rationale in effectiveTiming", () => {
+  it("waits for a whole-pathway verdict instead of folding ingredient colors", () => {
     const start = addTechTrack(createPathwayBoard(), "drones");
     const minted = mintStagedDraftsToPathway(start, [
       {
@@ -582,8 +596,9 @@ describe("pathway board", () => {
       },
     ]);
     const timing = effectiveTiming(minted.board.pathways[minted.pathwayId], minted.board.useCases, 2026);
-    assert.equal(timing.timingLevel, "red");
-    assert.equal(timing.timingReason, "Pocket fusion cells are not demonstrated in 2026.");
+    assert.equal(timing.pending, true);
+    assert.equal(timing.isWholePathway, true);
+    assert.equal(timing.timingReason, "");
   });
 
   it("applies proposed backcast links at 0 cost, blocks boardHolds until committed, and flags beyondForecasts", () => {
@@ -657,5 +672,60 @@ describe("pathway board", () => {
     assert.equal(t.timingLevel, "red");
     assert.equal(t.beyondForecasts, true);
     assert.equal(boardHolds(gap.board, 2026), false);
+  });
+
+  it("applies per-ingredient R&D boosts and whole-pathway timing verdicts with convergence", () => {
+    const start = addTechTrack(createPathwayBoard(), "drones");
+    const minted = mintStagedDraftsToPathway(start, [
+      {
+        techId: "drones",
+        title: "Ridge mapper",
+        howText: "Fixed-wing drone maps sluices.",
+        timingLevel: "yellow",
+        timingPct: 50,
+        timingReason: "Range is a stretch.",
+        world: "atoms",
+      },
+      {
+        techId: "battery",
+        title: "Swap packs",
+        howText: "Rapid battery swaps keep drones flying.",
+        timingLevel: "green",
+        timingPct: 82,
+        timingReason: "Ready today.",
+        world: "atoms",
+      },
+    ]);
+    const pwId = minted.pathwayId;
+    const ing1Id = minted.ingredientIds[0];
+
+    // Per-ingredient R&D lifts only that ingredient and counts toward total R&D
+    let b = attachIngredientRd(minted.board, pwId, ing1Id, { factor: 1.5 });
+    assert.equal(countRdPathways(b), 1);
+    const eff1 = effectiveIngredientTiming(b.pathways[pwId].ingredients[0], b.useCases, 2026);
+    assert.equal(eff1.timingPct, 75);
+    assert.equal(eff1.timingLevel, "green");
+
+    // Beyond-forecasts (18%) stays red even on 2x R&D (36% < 40%)
+    const beyondEff = effectiveIngredientTiming(
+      { beyondForecasts: true, gapReason: "Sci-fi", rdBoost: { factor: 2 } },
+      {},
+      2026
+    );
+    assert.equal(beyondEff.timingPct, 36);
+    assert.equal(beyondEff.timingLevel, "red");
+
+    // Whole-pathway timing uses pathwayTiming as base and applies Convergence (x1.25) on top
+    b = setPathwayTiming(b, pwId, {
+      level: "yellow",
+      pct: 60,
+      reason: "Combined operation needs clear battery swap logistics.",
+      pending: false,
+    });
+    const pwTiming = effectiveTiming(b.pathways[pwId], b.useCases, 2026);
+    assert.equal(pwTiming.isWholePathway, true);
+    assert.equal(pwTiming.timingPct, 75); // 60 * 1.25 convergence
+    assert.equal(pwTiming.timingLevel, "green");
+    assert.equal(pwTiming.timingReason, "Combined operation needs clear battery swap logistics.");
   });
 });

@@ -213,7 +213,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     };
   }
 
-  if (mode === "assess-feasibility") {
+  if (mode === "assess-feasibility" || mode === "assess-pathway-feasibility") {
     const ids = rest.selectedTechIds || [...(snap.selectedTechIds || [])];
     const techs =
       typeof snap.techsForIds === "function" ? snap.techsForIds(ids) : [];
@@ -235,6 +235,9 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
       availableTechs: techs,
       priorTiming: rest.priorTiming || null,
     };
+    if (rest.pathway && typeof rest.pathway === "object") {
+      out.pathway = rest.pathway;
+    }
     const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();
     if (briefMd) out.briefMd = briefMd.slice(0, 1500);
     if (Array.isArray(rest.rules) && rest.rules.length) out.rules = rest.rules;

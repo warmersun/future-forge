@@ -81,6 +81,8 @@ function harness(opts = {}) {
   };
 }
 
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+
 describe("pathway workshop", () => {
   it("applies a co-inventor explanation at pathway level and scores it alongside the original ingredient", async () => {
     const scores = [];
@@ -95,12 +97,14 @@ describe("pathway workshop", () => {
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
     const original = "Drones map the sluice after heavy rain.";
     const idea = h.ws.addPlayerWorkbenchIdea({ techId: "drones", howText: original });
+    await flush();
     assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
     const [pathwayId] = Object.keys(h.board.pathways);
     await h.ws.plug(pathwayId, "crisis-local");
     const draft = "A co-op reviews each map and dispatches workers to repair leaking gates.";
     assert.equal(h.ws.applyPathwayHow(pathwayId, draft), true);
-    await new Promise((resolve) => setImmediate(resolve));
+    await flush();
+    await flush();
 
     const pathway = h.board.pathways[pathwayId];
     assert.equal(pathway.customHow, draft);
@@ -290,7 +294,8 @@ describe("pathway workshop", () => {
       const written = h.ws.addPlayerWorkbenchIdea({ howText: "Teams move the verification step ahead of each repair handoff." });
       assert.equal(written.techStatus, "unbound");
       const generated = await h.ws.dealWorkbenchAiIdeas();
-      assert.deepEqual(requests.at(-1).techIds, []);
+      const lensReqs = requests.filter((context) => Array.isArray(context.techIds));
+      assert.deepEqual(lensReqs.at(-1).techIds, []);
       assert.ok(generated.length);
       assert.ok(generated.every((draft) => draft.techId === null && draft.techStatus === "unbound"));
     }
@@ -323,16 +328,20 @@ describe("pathway workshop", () => {
     assert.equal(h.ws.startPathwayFromIdea(generated.id), true);
     const [pathway] = Object.values(h.board.pathways);
     assert.deepEqual(pathway.ingredients.map((ing) => ing.techId), ["drones", "solar"]);
-    await new Promise((resolve) => setImmediate(resolve));
-    assert.deepEqual(requests.filter((context) => context.inventionHow).map((context) => context.selectedTechIds), [["drones"], ["solar"]]);
+    await flush();
+    // Each generated idea is assessed on its own, then the two-idea pathway is assessed as a whole.
+    const wholeCalls = requests.filter((context) => context.pathway?.ingredients);
+    assert.equal(wholeCalls.length, 1);
+    assert.deepEqual(wholeCalls[0].selectedTechIds, ["drones", "solar"]);
 
     h.ws.setBoardFlow("tech-first");
     const written = h.ws.addPlayerWorkbenchIdea({ howText: "The well crew meters extra power during each maintenance shift." });
     assert.equal(written.techId, "battery");
     assert.equal(written.secondaryTechId, null);
     await h.ws.dealWorkbenchAiIdeas();
-    assert.deepEqual(requests.at(-1).techIds, ["battery"]);
-    assert.equal(requests.at(-1).convergenceTechIds, undefined);
+    const lensReqs = requests.filter((context) => Array.isArray(context.techIds));
+    assert.deepEqual(lensReqs.at(-1).techIds, ["battery"]);
+    assert.equal(lensReqs.at(-1).convergenceTechIds, undefined);
   });
 
   it("backcasts to a hosted milestone off-stack and plots its threshold only on its own curve", async (t) => {
@@ -420,6 +429,7 @@ describe("pathway workshop", () => {
     assert.ok((h.board.pathways[target].ingredients || []).length >= 2);
     assert.equal(Object.values(h.board.pathwayImpacts || {}).length, 0);
     assert.equal(h.calls.includes("score-pathway"), false);
+    await flush();
     const crisisId = Object.keys(h.board.crises)[0];
     await h.ws.plug(target, crisisId);
     assert.equal(h.calls.includes("score-pathway"), true);
@@ -441,14 +451,14 @@ describe("pathway workshop", () => {
     const pathwayId = Object.keys(h.board.pathways)[0];
     const crisisId = Object.keys(h.board.crises)[0];
     h.calls.length = 0;
-    await h.ws.plug(pathwayId, crisisId);
+    // Early (red) pathway is blocked from plugging into crises until the forecast year arrives.
+    assert.equal(await h.ws.plug(pathwayId, crisisId), false);
     assert.equal(h.calls.includes("score-pathway"), false);
-    assert.match(h.root.innerHTML, /Too early/);
-    assert.match(h.root.innerHTML, /data-wire-state="early"/);
     assert.ok(Object.values(h.board.useCases).every((uc) => uc.milestoneStatus === "predicted"));
     h.year = predicted.year;
     await h.ws.refreshAfterYearChange();
     assert.ok(Object.values(h.board.useCases).every((uc) => uc.milestoneStatus === "predicted"));
+    assert.equal(await h.ws.plug(pathwayId, crisisId), true);
     assert.match(h.root.innerHTML, /data-wire-state="solid"/);
     assert.equal(h.calls.includes("score-pathway"), true);
   });
@@ -487,6 +497,7 @@ describe("pathway workshop", () => {
 
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
     const pwId = Object.keys(h.board.pathways)[0];
     const crisisIds = Object.keys(h.board.crises);
     assert.ok(crisisIds.length >= 2);
@@ -564,7 +575,7 @@ describe("pathway workshop", () => {
     assert.match(html, /ontology-spinner/);
   });
 
-  it("removes deleted and cleared idea cards inside the Workbench ideate tray", () => {
+  it("removes deleted and cleared idea cards inside the Workbench ideate tray", async () => {
     const h = harness();
     h.ws.seedFromMission({ place: "Coldharrow", pressure: { "Empty Shelf": 3 }, spotlight: { techId: "drones" } });
     h.ws.chooseWorkbenchFlow("quick");
@@ -581,6 +592,7 @@ describe("pathway workshop", () => {
       world: "atoms",
     });
     assert.ok(a && b);
+    await flush();
     assert.match(h.root.innerHTML, new RegExp(`data-action="wb-delete-draft" data-draft-id="${a.id}"`));
     assert.match(h.root.innerHTML, /data-action="wb-clear-drafts"/);
 
@@ -966,6 +978,7 @@ describe("pathway workshop", () => {
     // place spark-2 as an unplugged pathway, and leave spark-3 unplaced.
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
     const wiredPwId = Object.keys(h.board.pathways)[0];
     const crisisId = Object.keys(h.board.crises)[0];
     await h.ws.plug(wiredPwId, crisisId);
@@ -1005,6 +1018,7 @@ describe("pathway workshop", () => {
     h.ws.dealMilestone("solar", solarMs.id);
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
     const wiredPwId = Object.keys(h.board.pathways)[0];
     await h.ws.plug(wiredPwId, Object.keys(h.board.crises)[0]);
     h.ws.placeSpark("spark-2");
@@ -1062,6 +1076,7 @@ describe("pathway workshop", () => {
     h.ws.focusTech("drones");
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
     const pathwayId = Object.keys(h.board.pathways)[0];
     const crisisId = Object.keys(h.board.crises)[0];
 
@@ -1117,6 +1132,7 @@ describe("pathway workshop", () => {
     h.ws.focusTech("drones");
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
     const pathwayId = Object.keys(h.board.pathways)[0];
     const pending = h.ws.plug(pathwayId, Object.keys(h.board.crises)[0]);
     assert.equal(typeof release, "function");
@@ -1282,7 +1298,8 @@ describe("pathway workshop", () => {
     // Let initial feasibility checks settle
     await new Promise((r) => setTimeout(r, 15));
     const feasibilityAfterFirstBuild = feasibilityCalls;
-    assert.equal(feasibilityAfterFirstBuild, 2);
+    // Each idea, player-written or AI-dealt, is assessed on its own.
+    assert.equal(feasibilityAfterFirstBuild, 3);
 
     // 5. Detach a single Idea (`returnIngredientToIdeas`) -> returns card to Ideas and refunds unused Battery tech!
     const batteryIngId = h.board.pathways[pwId].ingredients.find((i) => i.techId === "battery").id;
@@ -1328,7 +1345,7 @@ describe("pathway workshop", () => {
     assert.equal(h.ws.getWorkbenchState().open, false);
   });
 
-  it("refuses to return ideas that would not fit and keeps every card when they do", () => {
+  it("refuses to return ideas that would not fit and keeps every card when they do", async () => {
     const toasts = [];
     const h = harness({
       api: { flashToast: (msg) => toasts.push(String(msg)) },
@@ -1350,6 +1367,7 @@ describe("pathway workshop", () => {
       techId: null,
       world: "plain",
     });
+    await flush();
     assert.equal(h.ws.startPathwayFromIdea(first.id), true);
     const pwId = Object.keys(h.board.pathways)[0];
     assert.equal(h.ws.addIdeaToPathway(second.id, pwId), true);
@@ -1395,7 +1413,7 @@ describe("pathway workshop", () => {
     assert.ok(h.ws.getWorkbenchState().ideas.some((d) => d.title === "Sluice scout"));
   });
 
-  it("drops a woven pathway mechanism when an idea is added or returned", () => {
+  it("drops a woven pathway mechanism when an idea is added or returned", async () => {
     const h = harness();
     h.ws.seedFromMission({
       place: "Sablewick",
@@ -1414,6 +1432,7 @@ describe("pathway workshop", () => {
       techId: null,
       world: "plain",
     });
+    await flush();
     assert.equal(h.ws.startPathwayFromIdea(a.id), true);
     const pwId = Object.keys(h.board.pathways)[0];
     h.ws.openPathwayDetail(pwId);
@@ -1441,7 +1460,7 @@ describe("pathway workshop", () => {
     );
   });
 
-  it("refuses a two-tech mint when the combined bill does not fit and leaves the board unbilled", () => {
+  it("refuses a two-tech mint when the combined bill does not fit and leaves the board unbilled", async () => {
     const bills = [];
     const flashes = [];
     const h = harness({
@@ -1472,6 +1491,7 @@ describe("pathway workshop", () => {
       secondaryTechId: "battery",
     });
     assert.ok(idea);
+    await flush();
     assert.equal(h.ws.mintWorkbenchIdea(idea.id), false);
     assert.equal(bills.length, billsBefore);
     assert.equal(Object.keys(h.board.pathways).length, before);
@@ -1734,6 +1754,7 @@ describe("pathway workshop", () => {
     h.ws.dealMilestone("drones", reached.id);
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
 
     const pwId = Object.keys(h.board.pathways)[0];
     const [crisis1Id, crisis2Id] = Object.keys(h.board.crises);
@@ -1833,6 +1854,7 @@ describe("pathway workshop", () => {
     h.ws.dealMilestone("drones", reached.id);
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
+    await flush();
 
     const pwId = Object.keys(h.board.pathways)[0];
     const crisisId = Object.keys(h.board.crises)[0];
@@ -1902,25 +1924,23 @@ describe("pathway workshop", () => {
       techId: null,
       world: "plain",
     });
-    h.ws.startPathwayFromIdea(i1.id);
     await new Promise((r) => setTimeout(r, 15));
-    const pwId = Object.keys(h.board.pathways)[0];
-    assert.equal(h.board.pathways[pwId].ingredients[0].timingLevel, "red");
-    assert.match(
-      h.board.pathways[pwId].ingredients[0].timingReason,
-      /Consumer flying cars are not deployed/
-    );
+    const draft1 = h.ws.getWorkbenchState().ideas.find((d) => d.id === i1.id);
+    assert.equal(draft1.timingLevel, "red");
+    assert.match(draft1.timingReason, /Consumer flying cars are not deployed/);
+    // Red ideas are blocked from entering a Pathway
+    assert.equal(h.ws.startPathwayFromIdea(i1.id), false);
 
-    h.ws.startPathwayFromIdea(i2.id);
+    assert.equal(h.ws.startPathwayFromIdea(i2.id), true);
     await new Promise((r) => setTimeout(r, 15));
-    const pw2Id = Object.keys(h.board.pathways).find((id) => id !== pwId);
+    const pw2Id = Object.keys(h.board.pathways)[0];
     assert.doesNotMatch(
       h.board.pathways[pw2Id].ingredients[0].timingReason || "",
       /Previous requests are still finishing/
     );
   });
 
-  it("renders direct add buttons for every existing Pathway (#1, #2, etc.) on each Idea card", () => {
+  it("renders direct add buttons for every existing Pathway (#1, #2, etc.) on each Idea card", async () => {
     const h = harness();
     h.ws.seedFromMission({
       place: "Sablewick",
@@ -1947,6 +1967,7 @@ describe("pathway workshop", () => {
       techId: null,
       world: "plain",
     });
+    await flush();
 
     assert.equal(h.ws.startPathwayFromIdea(a.id), true);
     assert.equal(h.ws.startPathwayFromIdea(b.id), true);
@@ -2075,7 +2096,7 @@ describe("pathway workshop", () => {
     assert.match(h.root.innerHTML, /data-action="wb-remove-hmw"/);
   });
 
-  it("always shows the full Pathway mechanism description on Workbench Pathway cards without requiring Edit mechanism", () => {
+  it("always shows the full Pathway mechanism description on Workbench Pathway cards without requiring Edit mechanism", async () => {
     const h = harness();
     h.ws.seedFromMission({
       place: "Sablewick",
@@ -2098,6 +2119,7 @@ describe("pathway workshop", () => {
       techId: null,
       world: "plain",
     });
+    await flush();
 
     assert.equal(h.ws.startPathwayFromIdea(a.id), true);
     const pwId = Object.keys(h.board.pathways)[0];
@@ -2151,6 +2173,7 @@ describe("pathway workshop", () => {
       techId: "drones",
       world: "atoms",
     });
+    await flush();
     assert.equal(h.ws.startPathwayFromIdea(idea1.id), true);
     const pwId = Object.keys(h.board.pathways)[0];
     const crisisId = Object.keys(h.board.crises)[0];
@@ -2238,26 +2261,30 @@ describe("pathway workshop", () => {
 
     assert.equal(h.ws.placeSpark("spark-1"), true);
     const pw1 = Object.keys(h.board.pathways)[0];
-    h.ws.openPathwayDetail(pw1);
-    assert.match(h.root.innerHTML, /Checking year honesty…/);
     await new Promise((r) => setTimeout(r, 15));
-
+    h.ws.openPathwayDetail(pw1);
     assert.equal(assessCalls.length, 1);
     assert.equal(assessCalls[0], "assess-feasibility");
-    assert.match(h.root.innerHTML, /<span class="ontology-timing-label">Honest for this year \(85%\)<\/span>/);
+    assert.match(
+      h.root.innerHTML,
+      /Partner hospital sequencing and DNA synthesis for targeted phage pilots are already demonstrated in 2026/
+    );
+
+    // Player-written ideas are assessed on their own and display their rationale in Develop & Deliver
+    const written = h.ws.addPlayerWorkbenchIdea({
+      title: "Ward phage pilot",
+      howText: "Hospital team runs a local pilot assay on ward samples before prescribing.",
+      techId: "drones",
+    });
+    await new Promise((r) => setTimeout(r, 15));
+    assert.equal(assessCalls.length, 2);
+    assert.equal(assessCalls[1], "assess-feasibility");
+    assert.equal(h.ws.startPathwayFromIdea(written.id), true);
+    const pw2Id = Object.keys(h.board.pathways)[1];
+    h.ws.openPathwayDetail(pw2Id);
     assert.match(
       h.root.innerHTML,
       /<p class="ontology-timing-reason">Partner hospital sequencing and DNA synthesis for targeted phage pilots are already demonstrated in 2026\.<\/p>/
-    );
-
-    // Even if the model omits a reason or errors out, a non-empty rationale still renders
-    nextResponse = { source: "ai", timing: { level: "green", reason: "" } };
-    assert.equal(h.ws.placeSpark("spark-2"), true);
-    await new Promise((r) => setTimeout(r, 15));
-    const pw2Id = Object.keys(h.board.pathways)[1];
-    assert.ok(
-      String(h.board.pathways[pw2Id].ingredients[0].timingReason || "").trim().length > 10,
-      "empty AI reason falls back to a visible rationale"
     );
 
     // Restoring a legacy board with an unexplained 84% spark backfills its rationale
@@ -2285,7 +2312,7 @@ describe("pathway workshop", () => {
     );
   });
 
-  it("promotes Custom Use Case & Town Rules CTAs and auto-tucks unused Use Cases when a Pathway exists", () => {
+  it("promotes Custom Use Case & Town Rules CTAs and auto-tucks unused Use Cases when a Pathway exists", async () => {
     const h = harness();
     h.ws.seedFromMission({
       place: "Paddy Step Wells",
@@ -2313,6 +2340,7 @@ describe("pathway workshop", () => {
       world: "atoms",
       useCaseIds: [ucIds[0]],
     });
+    await flush();
     assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
     h.ws.closeWorkbench();
     assert.match(h.root.innerHTML, /<details class="ontology-uc-more">/);
@@ -2360,7 +2388,7 @@ describe("pathway workshop", () => {
     assert.match(ddHtml, /data-step="deliver"/);
   });
 
-  it("shows a live In Your Pathways strip and confirmation banner on Develop so added ideas never feel lost", () => {
+  it("shows a live In Your Pathways strip and confirmation banner on Develop so added ideas never feel lost", async () => {
     const h = harness();
     h.ws.seedFromMission({
       place: "Midtown Home-Care Corridor",
@@ -2382,6 +2410,7 @@ describe("pathway workshop", () => {
       techId: null,
       world: "plain",
     });
+    await flush();
 
     assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
     const pwId = Object.keys(h.board.pathways)[0];
@@ -2400,7 +2429,7 @@ describe("pathway workshop", () => {
     assert.match(h.root.innerHTML, /Buddy team route swap/);
   });
 
-  it("uses the displayed Deliver Pathway for R&D and the Argument default after restore", () => {
+  it("uses the displayed Deliver Pathway for per-idea R&D and the Argument default after restore", async () => {
     let spends = 0;
     const h = harness({ api: { spendRdMint: () => { spends++; return { ok: true }; } } });
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
@@ -2409,24 +2438,33 @@ describe("pathway workshop", () => {
         title, techId: null, world: "plain",
         howText: "Local stewards verify every log before opening the district irrigation gates.",
       });
+      await flush();
       assert.ok(h.ws.startPathwayFromIdea(idea.id));
     }
     const [first, second] = Object.keys(h.board.pathways);
+    const secondIngId = h.board.pathways[second].ingredients[0].id;
     h.ws.restoreFromBoard(h.board);
     h.ws.openWorkbench();
     h.ws.setWorkbenchStep("deliver");
-    for (const action of ["tool-rd", "tool-argument"]) {
-      assert.ok(h.root.innerHTML.includes(`data-action="${action}" data-pathway-id="${second}"`));
-    }
-    h.click("tool-rd", { "data-pathway-id": second });
+    assert.ok(
+      h.root.innerHTML.includes(
+        `data-action="tool-rd-ingredient" data-pathway-id="${second}" data-ingredient-id="${secondIngId}"`
+      )
+    );
+    assert.ok(h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${second}"`));
+    h.click("tool-rd-ingredient", {
+      "data-pathway-id": second,
+      "data-ingredient-id": secondIngId,
+    });
+    await flush();
     assert.equal(spends, 1);
-    assert.equal(Boolean(h.board.pathways[first].rdBoost), false);
-    assert.ok(h.board.pathways[second].rdBoost);
+    assert.equal(Boolean(h.board.pathways[first].ingredients[0].rdBoost), false);
+    assert.ok(h.board.pathways[second].ingredients[0].rdBoost);
     h.click("tool-argument", { "data-pathway-id": second });
     assert.ok(h.root.innerHTML.includes(`<option value="${second}" selected>Second Pathway</option>`));
   });
 
-  it("clears selections on undeal and can restore missing siblings on a linked milestone", () => {
+  it("clears selections on undeal and can restore missing siblings on a linked milestone", async () => {
     const h = harness();
     h.ws.seedFromMission({ spotlight: { techId: "drones" } });
     const milestone = resolveTechTrack("drones").milestones.find((m) => m.useCases.length >= 2);
@@ -2445,6 +2483,7 @@ describe("pathway workshop", () => {
       title: "Canal Survey",
       howText: "Drones fly along the main aqueduct and map the damaged sections.",
     });
+    await flush();
     assert.ok(h.ws.startPathwayFromIdea(idea.id));
     h.ws.openTechDetail("drones");
     assert.match(h.root.innerHTML, /Used by a Pathway/);
@@ -2874,13 +2913,14 @@ describe("pathway workshop", () => {
     assert.match(customRoot.innerHTML, /wb-conv-chip[^"]*is-rec/);
     h.ws.toggleTechHints();
 
-    // Write a completely tech-free idea -> starts Pathway at 0$ (no Moves/Budget spent yet)
+    // Write a completely tech-free idea -> assesses right away in Develop Ideas, then starts Pathway at 0$
     const freeIdea = h.ws.addPlayerWorkbenchIdea({
       title: "Shift Swab Reader",
       howText: "Clinic nurses sequence nasal swabs on a rugged bedside reader in under four hours.",
     });
     assert.equal(freeIdea.techId, null);
     assert.equal(freeIdea.techStatus, "unbound");
+    await new Promise((r) => setTimeout(r, 20));
     assert.equal(h.ws.startPathwayFromIdea(freeIdea.id), true);
     assert.deepEqual(billedTechs, [], "starting a tech-free pathway must not spend Moves/Budget");
 
@@ -3165,5 +3205,153 @@ describe("co-inventor workshop actions", () => {
     assert.equal(pw.ingredients[0].techId, "iot");
     assert.equal(pw.ingredients[0].techStatus, "committed");
     assert.ok(h.board.techTracks.iot);
+  });
+
+  it("never docks AI Co-Inventor inside the Workbench, assesses player ideas immediately, blocks red ideas & red pathways, and passes per-idea R&D into whole-pathway assessment", async () => {
+    let rdSpends = 0;
+    const syncedRdCounts = [];
+    const pathwayEvalPayloads = [];
+    let nextPathwayVerdict = {
+      level: "red",
+      pct: 28,
+      reason: "The two ideas do not share a concrete operational handoff yet.",
+    };
+    const h = harness({
+      api: {
+        spendRdMint: () => {
+          rdSpends += 1;
+          return { ok: true };
+        },
+        syncRdCount: (count) => syncedRdCounts.push(count),
+        coInvent: async (mode, _msg, ctx) => {
+          h.calls.push(mode);
+          if (mode === "workbench-lens") {
+            return {
+              ideas: [
+                {
+                  id: "ai-idea-1",
+                  title: "Operator Checklist Tablet",
+                  howText: "Shift crew reviews furnace alerts on a rugged local tablet before opening valves.",
+                  techId: "iot",
+                  world: "split",
+                },
+              ],
+            };
+          }
+          if (mode === "assess-feasibility") {
+            if (/solves everything/i.test(ctx.inventionHow || "")) {
+              return {
+                timing: {
+                  level: "red",
+                  pct: 25,
+                  reason: "General superintelligence solving everything is not demonstrated in 2026.",
+                },
+              };
+            }
+            return {
+              timing: {
+                level: "yellow",
+                pct: 52,
+                reason: "Workstation rig works locally but needs clear cooling and power limits.",
+              },
+            };
+          }
+          if (mode === "assess-pathway-feasibility") {
+            pathwayEvalPayloads.push(ctx.pathway);
+            return { timing: { ...nextPathwayVerdict } };
+          }
+          return {};
+        },
+      },
+    });
+
+    h.ws.seedFromMission({
+      place: "Port Talbot, Wales",
+      pressure: { "Furnace Stability": 3 },
+      spotlight: { techId: "iot" },
+    });
+    h.ws.chooseWorkbenchFlow("quick");
+
+    // 1. Workbench NEVER renders top-docked AI Co-Inventor container
+    assert.doesNotMatch(h.root.innerHTML, /data-workbench-chat/);
+
+    // 2. AI-generated ideas are assessed on their own before they can enter a pathway
+    const [aiIdea] = await h.ws.dealWorkbenchAiIdeas("focused");
+    assert.equal(aiIdea.timingLevel, "yellow");
+    assert.equal(aiIdea.timingPending, false);
+    assert.equal(h.calls.includes("assess-feasibility"), true);
+
+    // 3. Player-written ideas are assessed immediately in Develop Ideas; red ideas are blocked
+    const redIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "AI solves everything",
+      howText: "AI solves everything across the furnace automatically.",
+      techId: "ai",
+    });
+    const yellowIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Strong local workstation",
+      howText: "A rugged control-room PC runs local thermal models on site.",
+      techId: "computing",
+    });
+    await flush();
+    await flush();
+
+    assert.match(h.root.innerHTML, /General superintelligence solving everything is not demonstrated/);
+    assert.match(h.root.innerHTML, /Blocked \(Red\)/);
+    assert.equal(h.ws.startPathwayFromIdea(redIdea.id), false, "red idea blocked from entering pathway");
+
+    // 4. Rolling per-idea R&D on a draft charges budget and discarding it frees budget
+    const origRandom = Math.random;
+    Math.random = () => 0.99; // rolls 2x factor
+    try {
+      assert.equal(h.ws.rollRdOnDraft(redIdea.id), true);
+      assert.equal(rdSpends, 1);
+      assert.equal(syncedRdCounts.at(-1), 1);
+      // 25% * 2 = 50% (yellow) -> unblocked!
+      assert.equal(h.ws.deleteWorkbenchIdea(redIdea.id), true);
+      assert.equal(syncedRdCounts.at(-1), 0, "discarding R&D draft frees reversible budget");
+    } finally {
+      Math.random = origRandom;
+    }
+
+    // 5. Promote yellowIdea + aiIdea into one Pathway -> triggers whole-pathway feasibility
+    assert.equal(h.ws.startPathwayFromIdea(yellowIdea.id), true);
+    const [pwId] = Object.keys(h.board.pathways);
+    assert.equal(h.ws.addIdeaToPathway(aiIdea.id, pwId), true);
+    await flush();
+    await flush();
+
+    assert.equal(pathwayEvalPayloads.length, 1);
+    assert.equal(pathwayEvalPayloads[0].ingredients.length, 2);
+
+    // Deliver & Score shows each idea's own assessment AND whole-pathway feasibility, with NO pathway-level R&D button
+    h.ws.openPathwayDetail(pwId);
+    assert.match(h.root.innerHTML, /Pathway Feasibility/);
+    assert.match(h.root.innerHTML, /The two ideas do not share a concrete operational handoff yet/);
+    assert.match(h.root.innerHTML, /Workstation rig works locally/);
+    assert.match(h.root.innerHTML, /needs clear cooling and power limits/);
+    assert.doesNotMatch(h.root.innerHTML, /data-action="tool-rd"/);
+    assert.match(h.root.innerHTML, /data-action="tool-rd-ingredient"/);
+
+    // 6. Red whole-pathway feasibility blocks plugging into Target Crises
+    const crisisId = Object.keys(h.board.crises)[0];
+    assert.equal(await h.ws.plug(pwId, crisisId), false, "red pathway cannot plug into crises");
+    assert.match(h.root.innerHTML, /ff-deliver-plug-blocked/);
+
+    // 7. Rolling R&D on the yellow ingredient re-assesses whole pathway with rdBoost context & unblocks crisis plugging
+    nextPathwayVerdict = {
+      level: "green",
+      pct: 84,
+      reason: "R&D-hardened workstation feeds verified alerts to the shift tablet cleanly.",
+    };
+    const yellowIngId = h.board.pathways[pwId].ingredients[0].id;
+    Math.random = () => 0.99; // 2x
+    try {
+      assert.equal(await h.ws.rollRdOnIngredient(pwId, yellowIngId), true);
+    } finally {
+      Math.random = origRandom;
+    }
+    assert.equal(pathwayEvalPayloads.length, 2);
+    assert.equal(pathwayEvalPayloads[1].ingredients[0].rdBoost.factor, 2);
+    assert.equal(await h.ws.plug(pwId, crisisId), true, "green whole-pathway unlocks crisis plugging");
   });
 });

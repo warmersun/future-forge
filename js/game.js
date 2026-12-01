@@ -1915,7 +1915,6 @@ function ensurePathwayWorkshop() {
   pathwayWorkshop = createPathwayWorkshop({
     $: (sel) => $(sel),
     getBoard: () => state.pathwayBoard || createEmptyBoard(),
-    getWorkshopCoInventorRoot: () => workshopToolsActive() ? $("#co-inventor-root") : null,
     onWorkshopToolContextChange: () => {
       if (workshopToolsActive()) state.coInventor?.noteVoiceContext?.();
     },

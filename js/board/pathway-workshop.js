@@ -90,6 +90,7 @@ import {
   unfuseIngredient,
   detachIngredientFromPathway,
   setPathwayHow,
+  setPathwayTiming,
   setIngredientTiming,
   setIngredientArt,
   applyBackcastLink,
@@ -102,6 +103,7 @@ import {
   unplugWire,
   setPinnedRules,
   attachRd,
+  attachIngredientRd,
   countRdPathways,
   rollRdFactor,
   formatRdFactor,
@@ -117,6 +119,8 @@ import {
   seedScenarioMilestones,
   projectToTiles,
   effectiveTiming,
+  effectiveIngredientTiming,
+  needsWholePathwayAssessment,
   pathwayContentFingerprint,
   composePathwayHow,
   needsBridgeWarning,
@@ -830,6 +834,8 @@ export function createPathwayWorkshop(api) {
         budgetWillEnabled: budgetEnabled,
         enforceWorlds: enforce,
       });
+      const eff = effectiveIngredientTiming(d, current?.useCases, y);
+      const promo = draftPromotionStatus(d, current, y);
       return {
         ...d,
         staged: stagedSet.has(d.id),
@@ -837,6 +843,13 @@ export function createPathwayWorkshop(api) {
         mintCost: check.cost,
         hasSynergy: (check.convergences || []).length > 0,
         earlyForecast: check.horizon.early ? check.horizon.year : null,
+        effTimingLevel: eff.timingLevel,
+        effTimingPct: eff.timingPct,
+        effTimingReason: eff.timingReason,
+        effTimingPending: eff.pending,
+        promoteBlocked: promo.blocked,
+        promotePending: promo.pending,
+        promoteBlockedReason: promo.reason,
       };
     });
 
@@ -1113,7 +1126,18 @@ export function createPathwayWorkshop(api) {
       .sort((a, b) => (a.createdOrder || 0) - (b.createdOrder || 0))
       .map((pw) => {
         const timing = effectiveTiming(pw, current.useCases, y);
+        const plugCheck = pathwayPlugStatus(pw, current, y);
         const enrichedIngredients = (pw.ingredients || []).map((ing) => {
+          const eff = effectiveIngredientTiming(ing, current.useCases, y);
+          const base = {
+            ...ing,
+            effTimingLevel: eff.timingLevel,
+            effTimingPct: eff.timingPct,
+            effTimingReason: eff.timingReason,
+            effTimingPending: eff.pending,
+            effEarly: eff.early,
+            effBeyondForecasts: eff.beyondForecasts,
+          };
           if (ing.techStatus === "proposed" && ing.proposedTechId) {
             const pt = techById(ing.proposedTechId);
             const costStr =
@@ -1121,12 +1145,12 @@ export function createPathwayWorkshop(api) {
                 ? formatHeavyTechCost(techCost(pt))
                 : "";
             return {
-              ...ing,
+              ...base,
               proposedTechName: pt?.name || ing.proposedTechId,
               proposedCostLabel: costStr ? `1 Move · ${costStr}` : "1 Move",
             };
           }
-          return ing;
+          return base;
         });
         return {
           id: pw.id,
@@ -1143,6 +1167,10 @@ export function createPathwayWorkshop(api) {
           timingPct: timing.timingPct,
           timingReason: timing.timingReason,
           timingPending: timing.pending,
+          isWholePathwayTiming: Boolean(timing.isWholePathway),
+          plugBlocked: plugCheck.blocked,
+          plugPending: plugCheck.pending,
+          plugBlockedReason: plugCheck.reason,
           scoring: isScoringPathway(pw.id),
           polishing: polishingPathwayIds.has(pw.id),
           bridge: needsBridgeWarning(pw, enforceWorlds()),
@@ -1421,25 +1449,7 @@ export function createPathwayWorkshop(api) {
     }
   }
 
-  let coInventorHome = null;
   let workshopToolHighlight = null;
-
-  function dockCoInventor(root, host) {
-    const panel = api.getWorkshopCoInventorRoot?.();
-    if (panel && panel.parentElement !== host && !root.contains(panel)) {
-      if (!host || panel.ownerDocument !== root.ownerDocument) return;
-      coInventorHome = { panel, parent: panel.parentElement, next: panel.nextSibling };
-      host.append(panel);
-    }
-  }
-
-  function undockCoInventor(root) {
-    if (!coInventorHome) return;
-    const { panel, parent, next } = coInventorHome;
-    if (!root.contains(panel)) return;
-    parent.insertBefore(panel, next?.parentNode === parent ? next : null);
-    coInventorHome = null;
-  }
 
   function paint() {
     const root = rootEl();
@@ -1466,17 +1476,10 @@ export function createPathwayWorkshop(api) {
     if (traceSelection && !lastHighlight) {
       traceSelection = null;
     }
-    const chatFocus = previousFocus?.closest?.("[data-workbench-chat]");
-    undockCoInventor(root);
     root.innerHTML = renderOntologyBoard(view);
-    dockCoInventor(root, root.querySelector?.("[data-workbench-chat]"));
     if (workshopToolHighlight && !paintToolHighlight(root)) workshopToolHighlight = null;
 
     restoreDialogFocus(root, previousDialog, previousFocus, findFocusedControl);
-    if (chatFocus && root.querySelector("[data-workbench-chat]")?.contains(previousFocus)
-        && activeBoardDialog(root)?.id === "ontology-workbench-modal" && !previousFocus.disabled) {
-      previousFocus.focus({ preventScroll: true });
-    }
     for (const dialog of root.querySelectorAll(".ff-fullscreen-modal")) {
       const scrollTop = scrollByScreen.get(`${dialog.id}:${dialog.dataset.dialogScreen || ""}`);
       if (scrollTop) dialog.querySelector(".ff-fullscreen-body").scrollTop = scrollTop;
@@ -1589,6 +1592,104 @@ export function createPathwayWorkshop(api) {
     return api.getMission?.()?.winMax || {};
   }
 
+  let lastSyncedRdCount = null;
+
+  function draftRdCount() {
+    return wbDrafts.filter((d) => d && d.rdBoost).length;
+  }
+
+  function syncTotalRdCount(projectedBoard = board()) {
+    const total = countRdPathways(projectedBoard) + draftRdCount();
+    if (lastSyncedRdCount !== total) {
+      lastSyncedRdCount = total;
+      api.syncRdCount?.(total);
+    }
+  }
+
+  function unsettledInventionTiming() {
+    return {
+      timingLevel: null,
+      timingPct: null,
+      timingReason: "",
+      timingPending: true,
+      needsTimingAssess: false,
+    };
+  }
+
+  function draftPromotionStatus(idea, current, y) {
+    if (!idea) return { ok: false, blocked: true, pending: false, reason: "Idea not found." };
+    const eff = effectiveIngredientTiming(idea, current?.useCases, y);
+    if (eff.pending) {
+      return {
+        ok: false,
+        blocked: true,
+        pending: true,
+        reason: "Checking idea feasibility…",
+      };
+    }
+    if (eff.timingLevel === "red") {
+      return {
+        ok: false,
+        blocked: true,
+        pending: false,
+        reason:
+          eff.timingReason ||
+          "Red idea cannot enter a Pathway — discard & rewrite, Remix, Roll R&D, or Look Ahead.",
+      };
+    }
+    return { ok: true, blocked: false, pending: false, reason: "" };
+  }
+
+  function pathwayPlugStatus(pathway, current, y) {
+    if (!pathway) {
+      return { ok: false, blocked: true, pending: false, reason: "Pathway not found." };
+    }
+    const timing = effectiveTiming(pathway, current?.useCases, y);
+    if (timing.pending) {
+      return {
+        ok: false,
+        blocked: true,
+        pending: true,
+        reason: "Checking whole-pathway feasibility before plugging into a Crisis…",
+      };
+    }
+    if (timing.timingLevel === "red" || timing.early || timing.beyondForecasts) {
+      return {
+        ok: false,
+        blocked: true,
+        pending: false,
+        reason:
+          "Whole-pathway feasibility is red — edit or weave the mechanism, adjust ideas, roll R&D on a weak idea, or file a fact-checked argument first.",
+      };
+    }
+    return { ok: true, blocked: false, pending: false, reason: "" };
+  }
+
+  function fallbackWholePathwayTiming(pw, y) {
+    const howText = composePathwayHow(pw);
+    const bridge = needsBridgeWarning(pw, enforceWorlds());
+    const techIds = new Set((pw?.ingredients || []).map((ing) => ing.techId).filter(Boolean));
+    const techs = TECHS.filter((row) => techIds.has(row.id));
+    const stretch = detectClaimStretch(howText, techs, y);
+    let level =
+      stretch?.level === "red" || stretch?.level === "yellow" ? stretch.level : "green";
+    const hasRdLift = (pw?.ingredients || []).some((ing) => Number(ing?.rdBoost?.factor) > 1);
+    if (bridge && level !== "red") level = "yellow";
+    else if (hasRdLift && level === "yellow") level = "green";
+    const pct = level === "green" ? 80 : level === "yellow" ? 56 : 24;
+    const reason =
+      level === "red"
+        ? String(stretch?.reason || "").trim() ||
+          "The combined mechanism is not realistic for this year."
+        : bridge && level !== "green"
+          ? "Bits and Atoms ideas are combined without a clear human or physical handoff step."
+          : hasRdLift && level === "green" && stretch?.level === "yellow"
+            ? "Extra R&D on a part lets the combined mechanism hold for this year."
+            : String(stretch?.reason || "").trim() ||
+              "The combined pathway is judged from its mechanism as a whole.";
+    return { level, pct, reason };
+  }
+
   function commit(next, opts = {}) {
     if (!isPathwayBoard(next)) return false;
     const follow = scoreFollowup.get(next);
@@ -1597,7 +1698,7 @@ export function createPathwayWorkshop(api) {
     next.questYear = year();
     const prev = board();
     const prevEcon = placedTechEconomy(prev);
-    const prevRdCount = countRdPathways(prev);
+    const prevRdCount = countRdPathways(prev) + draftRdCount();
     const projected = projectToTiles(next);
     projected.questYear = year();
     if (opts.bill) {
@@ -1619,9 +1720,10 @@ export function createPathwayWorkshop(api) {
         return false;
       }
     }
-    const nextRdCount = countRdPathways(projected);
+    const nextRdCount = countRdPathways(projected) + draftRdCount();
     selectedUseCaseIds = selectedUseCaseIds.filter((id) => projected.useCases[id]);
-    if (nextRdCount !== prevRdCount) {
+    if (nextRdCount !== prevRdCount || lastSyncedRdCount !== nextRdCount) {
+      lastSyncedRdCount = nextRdCount;
       api.syncRdCount?.(nextRdCount);
     }
     const display = refreshed.displayPressure || {};
@@ -2115,7 +2217,8 @@ export function createPathwayWorkshop(api) {
     const fallbackTechId = assessmentTechId || backcastCandidates?.tracks[0]?.techId || null;
 
     if (api.coInvent) {
-      const cases = acceptedArgumentsForPathway(current, pw);
+      const soloInvention = !needsWholePathwayAssessment(pw);
+      const cases = soloInvention ? acceptedArgumentsForPathway(current, pw) : [];
       try {
         const data = await api.coInvent(
           isPlainHuman ? "assess-plain" : "assess-feasibility",
@@ -2188,6 +2291,16 @@ export function createPathwayWorkshop(api) {
     }
     const isWired = Object.values(updated.wires || {}).some((w) => w.pathwayId === livePathwayId);
     if (!commit(updated, { bill: false })) return;
+    const livePwNow = board()?.pathways?.[livePathwayId];
+    if (
+      !opts.skipPathwayAssess &&
+      livePwNow &&
+      needsWholePathwayAssessment(livePwNow) &&
+      !(livePwNow.ingredients || []).some((r) => r.timingPending)
+    ) {
+      await assessPathwayFeasibility(livePathwayId, { skipScore: opts.skipScore });
+      return;
+    }
     if (
       isWired &&
       !opts.skipScore &&
@@ -2195,6 +2308,307 @@ export function createPathwayWorkshop(api) {
     ) {
       commit(await scoreWired(board()), { bill: false });
     }
+  }
+
+  async function assessWorkbenchDraft(draftId, opts = {}) {
+    const current = board();
+    const draft = wbDrafts.find((d) => d.id === draftId);
+    if (!draft) return null;
+    const assessedHow = String(draft.howText || "");
+    const y = year();
+    const selectedUcs = selectedIngredientUseCaseIds(draft, current?.useCases);
+    const earlyUc = selectedUcs.some((id) => isUseCaseEarly(current?.useCases?.[id], y));
+    if (earlyUc) {
+      draft.timingLevel = "red";
+      draft.timingPct = 20;
+      draft.timingReason = "Relies on a forecast milestone still ahead of this quest year.";
+      draft.timingPending = false;
+      draft.needsTimingAssess = true;
+      persistLocalWorkbench();
+      paint();
+      return draft;
+    }
+
+    const status = ingredientTechStatus(draft);
+    const isPlainHuman = !draft.techId && status === "plain";
+    const wantBackcast =
+      !opts.skipBackcast &&
+      !opts.keepBackcastLink &&
+      !isPlainHuman &&
+      (ingredientHasUncommittedTech(draft) ||
+        (!selectedUcs.length &&
+          (boardFlow === "problem-first" || draft.backcastUseCaseId !== undefined || draft.linkedMilestoneId)));
+    const assessmentTechId = draft.techId || (opts.keepBackcastLink ? draft.proposedTechId : null);
+    const backcastContext =
+      wantBackcast || opts.keepBackcastLink
+        ? {
+            howText: assessedHow,
+            title: draft.title,
+            techId: assessmentTechId,
+            milestoneId: opts.keepBackcastLink ? draft.linkedMilestoneId : null,
+            world: draft.world,
+            quest: api.getMission?.() || null,
+            bankAttribution: api.getPredictionsBank?.()?.attribution,
+            trends: backcastTrends(assessmentTechId),
+            collectorCards: collectionCards || [],
+            year: y,
+          }
+        : null;
+    const backcastCandidates = backcastContext ? buildBackcastCandidates(backcastContext) : null;
+    const fallbackTechId = assessmentTechId || backcastCandidates?.tracks[0]?.techId || null;
+
+    if (!api.coInvent) {
+      const result = parseFeasibilityResult(null, assessedHow, fallbackTechId, y);
+      draft.timingLevel = result.timingLevel;
+      draft.timingPct = result.timingPct;
+      draft.timingReason = result.timingReason;
+      draft.timingPending = false;
+      draft.needsTimingAssess = false;
+      if (wantBackcast) {
+        const matched = matchIdeaToOntology({
+          ...backcastContext,
+          timingLevel: result.timingLevel,
+          timingReason: result.timingReason,
+          aiBackcast: null,
+        });
+        draft.backcastMatch = matched;
+        if (!draft.techId && matched.techId) {
+          draft.proposedTechId = matched.techId;
+          draft.techStatus = "proposed";
+        }
+        if (matched.milestone) {
+          draft.linkedMilestoneId = matched.milestone.id || null;
+          draft.linkedMilestoneYear = matched.milestone.year ?? null;
+          draft.linkedMilestoneStatus = matched.milestone.status || null;
+          draft.linkedMilestoneLabel = matched.milestone.label || "";
+        }
+        draft.beyondForecasts = Boolean(matched.beyondForecasts);
+        draft.gapReason = matched.gapReason || "";
+      }
+      persistLocalWorkbench();
+      paint();
+      return draft;
+    }
+
+    const priorTiming =
+      opts.priorTiming ||
+      (draft.timingLevel && !draft.timingPending
+        ? { level: draft.timingLevel, year: draft.assessedYear || y }
+        : null);
+    draft.timingPending = true;
+    persistLocalWorkbench();
+    paint();
+
+    let result = null;
+    let aiBackcast = null;
+    try {
+      const data = await api.coInvent(
+        isPlainHuman ? "assess-plain" : "assess-feasibility",
+        isPlainHuman ? "[Filter nonsense]" : "[Assess idea feasibility]",
+        isPlainHuman
+          ? {
+              inventionHow: assessedHow,
+              year: y,
+              place: api.getPlace?.() || "",
+            }
+          : {
+              inventionHow: assessedHow,
+              selectedTechIds: assessmentTechId ? [assessmentTechId] : [],
+              year: y,
+              place: api.getPlace?.() || "",
+              grounding: api.getGrounding?.() || null,
+              ...(priorTiming ? { priorTiming } : {}),
+              ...(backcastCandidates ? { backcastCandidates } : {}),
+            }
+      );
+      aiBackcast = data?.backcast || null;
+      result = parseFeasibilityResult(
+        data,
+        assessedHow,
+        assessmentTechId || aiBackcast?.techId || fallbackTechId,
+        y
+      );
+    } catch {
+      result = parseFeasibilityResult(null, assessedHow, fallbackTechId, y);
+    }
+
+    if (year() !== y) return null;
+    const liveDraft = wbDrafts.find((d) => d.id === draftId);
+    if (!liveDraft || String(liveDraft.howText || "") !== assessedHow) return null;
+    liveDraft.timingLevel = result.timingLevel;
+    liveDraft.timingPct = result.timingPct;
+    liveDraft.timingReason = result.timingReason;
+    liveDraft.timingPending = false;
+    liveDraft.needsTimingAssess = false;
+    liveDraft.assessedYear = y;
+    if (wantBackcast) {
+      const matched = matchIdeaToOntology({
+        ...backcastContext,
+        timingLevel: result.timingLevel,
+        timingReason: result.timingReason,
+        aiBackcast,
+      });
+      liveDraft.backcastMatch = matched;
+      if (!liveDraft.techId && matched.techId) {
+        liveDraft.proposedTechId = matched.techId;
+        liveDraft.techStatus = "proposed";
+      }
+      if (matched.milestone) {
+        liveDraft.linkedMilestoneId = matched.milestone.id || null;
+        liveDraft.linkedMilestoneYear = matched.milestone.year ?? null;
+        liveDraft.linkedMilestoneStatus = matched.milestone.status || null;
+        liveDraft.linkedMilestoneLabel = matched.milestone.label || "";
+      }
+      liveDraft.beyondForecasts = Boolean(matched.beyondForecasts);
+      liveDraft.gapReason = matched.gapReason || "";
+    }
+    persistLocalWorkbench();
+    paint();
+    return liveDraft;
+  }
+
+  async function assessPathwayFeasibility(pathwayId, opts = {}) {
+    const current = board();
+    const pw = current?.pathways?.[pathwayId];
+    if (!isPathwayBoard(current) || !pw) return null;
+    if (!needsWholePathwayAssessment(pw)) {
+      if (pw.pathwayTiming) {
+        commit(setPathwayTiming(current, pathwayId, null), { bill: false });
+      }
+      return null;
+    }
+    if ((pw.ingredients || []).some((ing) => ing.timingPending)) {
+      return null;
+    }
+    const y = year();
+    const fp = pathwayContentFingerprint(pw, current);
+    const fallback = fallbackWholePathwayTiming(pw, y);
+
+    if (!api.coInvent) {
+      const settled = setPathwayTiming(current, pathwayId, {
+        level: fallback.level,
+        pct: fallback.pct,
+        reason: fallback.reason,
+        pending: false,
+        fingerprint: fp,
+      });
+      if (!commit(settled, { bill: false })) return null;
+      const isWired = Object.values(settled.wires || {}).some((w) => w.pathwayId === pathwayId);
+      if (isWired && !opts.skipScore) {
+        commit(await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) }), {
+          bill: false,
+        });
+      }
+      return fallback;
+    }
+
+    const prior =
+      opts.priorTiming ||
+      (pw.pathwayTiming && !pw.pathwayTiming.pending && pw.pathwayTiming.level
+        ? { level: pw.pathwayTiming.level, year: pw.pathwayTiming.assessedYear || y }
+        : null);
+
+    if (!opts.skipPending) {
+      if (
+        !commit(
+          setPathwayTiming(current, pathwayId, {
+            pending: true,
+            fingerprint: fp,
+          }),
+          { bill: false }
+        )
+      ) {
+        return null;
+      }
+    } else if (!commit(
+      setPathwayTiming(current, pathwayId, {
+        level: fallback.level,
+        pct: fallback.pct,
+        reason: fallback.reason,
+        pending: false,
+        fingerprint: fp,
+      }),
+      { bill: false }
+    )) {
+      return null;
+    }
+
+    const ingList = (pw.ingredients || []).map((ing) => {
+      const eff = effectiveIngredientTiming(ing, current.useCases, y);
+      return {
+        id: ing.id,
+        title: ing.title,
+        techId: ing.techId || ing.proposedTechId || null,
+        world: ing.world,
+        howText: ing.howText || "",
+        timingLevel: eff.timingLevel,
+        timingPct: eff.timingPct,
+        timingReason: eff.timingReason || "",
+        ...(ing.rdBoost ? { rdBoost: ing.rdBoost } : {}),
+      };
+    });
+    const selectedTechIds = Array.from(
+      new Set(ingList.map((i) => i.techId).filter(Boolean))
+    );
+    const cases = acceptedArgumentsForPathway(current, pw);
+    const howText = composePathwayHow(pw);
+
+    let result = null;
+    try {
+      const data = await api.coInvent(
+        "assess-pathway-feasibility",
+        "[Assess whole-pathway feasibility]",
+        {
+          pathway: {
+            howText,
+            hasCustomHow: Boolean(String(pw.customHow || "").trim()),
+            needsBridge: needsBridgeWarning(pw, enforceWorlds()),
+            ingredients: ingList,
+            convergences: pw.convergences || [],
+          },
+          selectedTechIds,
+          year: y,
+          place: api.getPlace?.() || "",
+          grounding: api.getGrounding?.() || null,
+          ...(cases.length ? { acceptedArguments: cases } : {}),
+          ...(prior ? { priorTiming: prior } : {}),
+        }
+      );
+      if (data && typeof data === "object" && (data.timing || data.level || data.timingLevel)) {
+        const parsed = parseFeasibilityResult(data, howText, selectedTechIds[0] || null, y);
+        result = {
+          level: parsed.timingLevel,
+          pct: parsed.timingPct,
+          reason: parsed.timingReason,
+        };
+      } else {
+        result = fallback;
+      }
+    } catch {
+      result = fallback;
+    }
+
+    const latest = board();
+    if (!isPathwayBoard(latest) || year() !== y) return null;
+    const livePw = latest.pathways?.[pathwayId];
+    if (!livePw || !needsWholePathwayAssessment(livePw)) return null;
+    if (livePw.pathwayTiming?.fingerprint && livePw.pathwayTiming.fingerprint !== fp) return null;
+
+    const updated = setPathwayTiming(latest, pathwayId, {
+      level: result.level,
+      pct: result.pct,
+      reason: result.reason,
+      pending: false,
+      fingerprint: fp,
+    });
+    const isWired = Object.values(updated.wires || {}).some((w) => w.pathwayId === pathwayId);
+    if (!commit(updated, { bill: false })) return null;
+    if (isWired && !opts.skipScore) {
+      commit(await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) }), {
+        bill: false,
+      });
+    }
+    return result;
   }
 
   async function askForIdeas(opts = {}) {
@@ -2351,9 +2765,6 @@ export function createPathwayWorkshop(api) {
     const place = api.getPlace?.() || "";
     const howText = idea.howText || idea.insertText || idea.blurb || "";
     const early = useCaseIds.some((id) => isUseCaseEarly(current.useCases?.[id], y));
-    const provisional = early
-      ? { timingLevel: "red", timingPct: 20, timingReason: "" }
-      : parseFeasibilityResult(null, howText, activeTech, y);
     const artId = idea.artId || ideaImageId({ techId: activeTech, ideaId: idea.id, place, year: y });
     const imagePrompt = idea.imagePrompt || idea.title;
     const needArt = Boolean(api.fetchIdeaImage && !idea.artUrl);
@@ -2368,10 +2779,12 @@ export function createPathwayWorkshop(api) {
       artId,
       imagePrompt,
       artPending: needArt,
-      timingLevel: provisional.timingLevel,
-      timingPct: provisional.timingPct,
+      timingLevel: early ? "red" : "yellow",
+      timingPct: early ? 20 : 72,
       timingPending: !early,
-      timingReason: provisional.timingReason,
+      timingReason: early
+        ? "Relies on a forecast milestone still ahead of this quest year."
+        : "",
     });
     if (early) {
       const ing = created.board.pathways[created.pathwayId]?.ingredients?.[0];
@@ -2573,7 +2986,7 @@ export function createPathwayWorkshop(api) {
     return ok;
   }
 
-  async function savePathwayHow(pathwayId, proposedText) {
+  async function savePathwayHow(pathwayId, proposedText, opts = {}) {
     const root = rootEl();
     const ta = root?.querySelector?.(`[data-role="pathway-how-input"][data-pathway-id="${pathwayId}"]`);
     const text = String(proposedText ?? (ta ? ta.value : editHowBuffer || "")).trim();
@@ -2595,13 +3008,15 @@ export function createPathwayWorkshop(api) {
       await assessIngredientFeasibility(pathwayId, pw.ingredients[0].id);
       return;
     }
-    const isWired = Object.values(next.wires || {}).some((w) => w.pathwayId === pathwayId);
+    if (!commit(next, { bill: false })) return;
+    if (needsWholePathwayAssessment(board()?.pathways?.[pathwayId])) {
+      await assessPathwayFeasibility(pathwayId, { skipPending: Boolean(opts.skipPending) });
+      return;
+    }
+    const isWired = Object.values(board()?.wires || {}).some((w) => w.pathwayId === pathwayId);
     if (isWired) {
-      commit(next, { bill: false });
       const scored = await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) });
       commit(scored, { bill: false });
-    } else {
-      commit(next, { bill: false });
     }
   }
 
@@ -2656,7 +3071,11 @@ export function createPathwayWorkshop(api) {
       if (pw && !(pw.convergences || []).length) {
         void checkAiConvergence(result.pathwayId);
       }
-      if (isWired) {
+      if (pw && needsWholePathwayAssessment(pw)) {
+        void assessPathwayFeasibility(result.pathwayId).catch((e) =>
+          console.warn("[assess-pathway-feasibility]", e)
+        );
+      } else if (isWired) {
         scoreWired(board(), { forcePathwayIds: new Set([result.pathwayId]) })
           .then((scored) => commit(scored, { bill: false }))
           .catch((e) => console.warn(e));
@@ -2670,13 +3089,20 @@ export function createPathwayWorkshop(api) {
     if (!result.ok) return false;
     const ok = commit(result.board, { bill: false });
     if (ok && result.board.pathways?.[pathwayId]) {
-      const stillWired = Object.values(result.board.wires || {}).some(
-        (w) => w.pathwayId === pathwayId
-      );
-      if (stillWired) {
-        scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) })
-          .then((scored) => commit(scored, { bill: false }))
-          .catch((e) => console.warn(e));
+      const remPw = result.board.pathways[pathwayId];
+      if (needsWholePathwayAssessment(remPw)) {
+        void assessPathwayFeasibility(pathwayId).catch((e) =>
+          console.warn("[assess-pathway-feasibility]", e)
+        );
+      } else {
+        const stillWired = Object.values(result.board.wires || {}).some(
+          (w) => w.pathwayId === pathwayId
+        );
+        if (stillWired) {
+          scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) })
+            .then((scored) => commit(scored, { bill: false }))
+            .catch((e) => console.warn(e));
+        }
       }
     }
     return ok;
@@ -2998,7 +3424,15 @@ export function createPathwayWorkshop(api) {
   }
 
   async function plug(pathwayId, crisisId) {
-    const result = plugWire(board(), pathwayId, crisisId);
+    const current = board();
+    const pw = current?.pathways?.[pathwayId];
+    if (!pw || !current?.crises?.[crisisId]) return false;
+    const plugCheck = pathwayPlugStatus(pw, current, year());
+    if (plugCheck.blocked) {
+      api.flashToast?.(plugCheck.reason);
+      return false;
+    }
+    const result = plugWire(current, pathwayId, crisisId);
     if (!result.ok) return false;
     focusedPathwayId = pathwayId;
     expandCard("crisis", crisisId);
@@ -3310,8 +3744,12 @@ export function createPathwayWorkshop(api) {
       await assessIngredientFeasibility(pathwayId, pw.ingredients[0].id);
       return;
     }
-    const isWired = Object.values(next.wires || {}).some((w) => w.pathwayId === pathwayId);
     if (!commit(next, { bill: false })) return;
+    if (needsWholePathwayAssessment(board()?.pathways?.[pathwayId])) {
+      await assessPathwayFeasibility(pathwayId);
+      return;
+    }
+    const isWired = Object.values(board()?.wires || {}).some((w) => w.pathwayId === pathwayId);
     if (isWired) {
       commit(await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) }), {
         bill: false,
@@ -3319,37 +3757,93 @@ export function createPathwayWorkshop(api) {
     }
   }
 
-  async function rollRdOnPathway(explicitPathwayId) {
-    const current = board();
-    const pathwayId = explicitPathwayId || focusedPathwayId || Object.keys(current?.pathways || {})[0];
-    if (!pathwayId || !current?.pathways?.[pathwayId]) {
-      api.flashToast?.("Create an invention or pathway in Lane 3 first.");
-      return;
+  function rollRdOnDraft(draftId) {
+    const id = String(draftId || "");
+    const draft = wbDrafts.find((d) => d.id === id);
+    if (!draft) return false;
+    if (draft.rdBoost) {
+      api.flashToast?.("R&D boost is already active on this idea.");
+      return false;
     }
-    if (current.pathways[pathwayId].rdBoost) {
-      api.flashToast?.("R&D boost is already active on this pathway.");
-      return;
+    if (draft.timingPending) {
+      api.flashToast?.("Wait for this idea’s feasibility check to finish first.");
+      return false;
     }
     const pay = api.spendRdMint?.();
     if (pay && pay.ok === false) {
       api.flashToast?.(pay.reason || "Not enough Budget or Moves for R&D.");
-      return;
+      return false;
     }
     const factor = rollRdFactor();
-    const next = attachRd(current, pathwayId, { factor, label: "R&D" });
-    api.flashToast?.(`🧪 R&D rolled ${formatRdFactor(factor)} feasibility multiplier!`);
+    draft.rdBoost = {
+      id: `rd-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+      factor,
+      label: "R&D",
+    };
+    syncTotalRdCount(board());
+    api.flashToast?.(`🧪 R&D rolled ${formatRdFactor(factor)} on "${draft.title}"!`);
     appendCaptainLog({
       kind: "action",
       title: `Rolled R&D ${formatRdFactor(factor)}`,
-      detail: `Applied to ${next.pathways[pathwayId]?.ingredients?.[0]?.title || "pathway"}.`,
+      detail: `Applied to idea "${draft.title}".`,
     });
-    const isWired = Object.values(next.wires || {}).some((w) => w.pathwayId === pathwayId);
-    if (!commit(next, { bill: false })) return;
+    persistLocalWorkbench();
+    paint();
+    return true;
+  }
+
+  async function rollRdOnIngredient(explicitPathwayId, explicitIngredientId) {
+    const current = board();
+    const pathwayId =
+      explicitPathwayId || focusedPathwayId || Object.keys(current?.pathways || {})[0];
+    const pw = pathwayId ? current?.pathways?.[pathwayId] : null;
+    if (!pw) {
+      api.flashToast?.("Create an invention or pathway in Lane 3 first.");
+      return false;
+    }
+    const ing =
+      (explicitIngredientId && pw.ingredients.find((r) => r.id === explicitIngredientId)) ||
+      pw.ingredients.find((r) => !r.rdBoost) ||
+      pw.ingredients[0];
+    if (!ing) return false;
+    if (ing.rdBoost) {
+      api.flashToast?.("R&D boost is already active on this idea.");
+      return false;
+    }
+    if (ing.timingPending) {
+      api.flashToast?.("Wait for this idea’s feasibility check to finish first.");
+      return false;
+    }
+    const pay = api.spendRdMint?.();
+    if (pay && pay.ok === false) {
+      api.flashToast?.(pay.reason || "Not enough Budget or Moves for R&D.");
+      return false;
+    }
+    const factor = rollRdFactor();
+    const next = attachIngredientRd(current, pathwayId, ing.id, { factor, label: "R&D" });
+    api.flashToast?.(`🧪 R&D rolled ${formatRdFactor(factor)} on "${ing.title}"!`);
+    appendCaptainLog({
+      kind: "action",
+      title: `Rolled R&D ${formatRdFactor(factor)}`,
+      detail: `Applied to "${ing.title}".`,
+    });
+    if (!commit(next, { bill: false })) return false;
+    const livePw = board()?.pathways?.[pathwayId];
+    if (livePw && needsWholePathwayAssessment(livePw)) {
+      await assessPathwayFeasibility(pathwayId);
+      return true;
+    }
+    const isWired = Object.values(board()?.wires || {}).some((w) => w.pathwayId === pathwayId);
     if (isWired) {
       commit(await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) }), {
         bill: false,
       });
     }
+    return true;
+  }
+
+  async function rollRdOnPathway(explicitPathwayId) {
+    return rollRdOnIngredient(explicitPathwayId, null);
   }
 
   async function submitArgument(pathwayId, rawClaim) {
@@ -3422,9 +3916,16 @@ export function createPathwayWorkshop(api) {
       if (!commit(settled, { bill: false })) return null;
       if (verdict === "accept") {
         const pwNow = board()?.pathways?.[targetPathwayId];
-        for (const ing of pwNow?.ingredients || []) {
-          if (ing.timingLevel && ing.timingLevel !== "green") {
-            await assessIngredientFeasibility(targetPathwayId, ing.id, { skipScore: true });
+        if (pwNow && needsWholePathwayAssessment(pwNow)) {
+          await assessPathwayFeasibility(targetPathwayId, { skipScore: true });
+        } else {
+          for (const ing of pwNow?.ingredients || []) {
+            if (ing.timingLevel && ing.timingLevel !== "green") {
+              await assessIngredientFeasibility(targetPathwayId, ing.id, {
+                skipScore: true,
+                skipPathwayAssess: true,
+              });
+            }
           }
         }
         const isWired = Object.values(board()?.wires || {}).some(
@@ -4367,12 +4868,25 @@ export function createPathwayWorkshop(api) {
 
     const ideaId = `idea-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
     const needArt = Boolean(api.fetchIdeaImage);
+    const author = opts.author === "ai" ? "ai" : "player";
+    const localTiming = author === "ai"
+      ? parseFeasibilityResult(null, text, techId || null, year())
+      : null;
+    const initialTiming = author === "ai"
+      ? {
+          timingLevel: localTiming.timingLevel,
+          timingPct: localTiming.timingPct,
+          timingReason: localTiming.timingReason,
+          timingPending: false,
+          needsTimingAssess: Boolean(api.coInvent),
+        }
+      : unsettledInventionTiming();
     const idea = {
       id: ideaId,
       method: opts.method || wbMethod,
       lens,
       lensLabel: opts.lensLabel || lensLabel,
-      author: "player",
+      author,
       title,
       howText: text.slice(0, 1200),
       techId,
@@ -4385,6 +4899,8 @@ export function createPathwayWorkshop(api) {
       artUrl: null,
       artId: null,
       artPending: needArt,
+      ...initialTiming,
+      rdBoost: null,
       collectorCardId,
       seedLabel: wbRemixSeed?.title ? `From ${wbRemixSeed.title}` : "",
     };
@@ -4396,6 +4912,9 @@ export function createPathwayWorkshop(api) {
     wbDiamond = "solution";
     persistLocalWorkbench();
     paint();
+    if (author !== "ai") {
+      void assessWorkbenchDraft(idea.id).catch((e) => console.warn("[assess-idea]", e));
+    }
     if (needArt) {
       void fetchArtForWorkbenchIdeas([idea]);
     }
@@ -4479,12 +4998,6 @@ export function createPathwayWorkshop(api) {
     const ok = commit(fused.board, { bill: false });
     if (!ok) return false;
     runPostMintPipelines(pathwayId, fused.ingredientIds, fused.board, y, { skipFeasibility: true });
-    const isWired = Object.values(fused.board.wires || {}).some((w) => w.pathwayId === pathwayId);
-    if (isWired) {
-      scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) })
-        .then((scored) => commit(scored, { bill: false }))
-        .catch((e) => console.warn(e));
-    }
     api.flashToast?.("Added a 0$ Non-emTech Bridge step to pathway.");
     return true;
   }
@@ -4607,10 +5120,16 @@ export function createPathwayWorkshop(api) {
         artUrl: d.artUrl || null,
         artId: d.artId || null,
         artPending: needArt && !d.artUrl,
+        ...unsettledInventionTiming(),
+        rdBoost: null,
       }));
       wbDrafts = [...stamped, ...wbDrafts].slice(0, WORKBENCH_IDEA_CAP);
       wbDiamond = "solution";
       persistLocalWorkbench();
+      for (const row of stamped) {
+        const keepUnbound = row.techStatus === "unbound" && !row.techId;
+        await assessWorkbenchDraft(row.id, keepUnbound ? { skipBackcast: true } : {});
+      }
       if (needArt) {
         void fetchArtForWorkbenchIdeas(stamped);
       }
@@ -4655,6 +5174,7 @@ export function createPathwayWorkshop(api) {
     wbStagedIds = wbStagedIds.filter((x) => x !== id);
     clearCardCollapse("wb-idea", id);
     if (wbDrafts.length === before) return false;
+    syncTotalRdCount(board());
     persistLocalWorkbench();
     paint();
     return true;
@@ -4665,6 +5185,7 @@ export function createPathwayWorkshop(api) {
     for (const d of wbDrafts) clearCardCollapse("wb-idea", d.id);
     wbDrafts = [];
     wbStagedIds = [];
+    syncTotalRdCount(board());
     persistLocalWorkbench();
     paint();
     return true;
@@ -4688,8 +5209,7 @@ export function createPathwayWorkshop(api) {
       );
       const alreadySettled =
         !early &&
-        (p.timingLevel === "green" || p.timingLevel === "yellow" || p.timingLevel === "red") &&
-        Boolean(String(p.timingReason || "").trim());
+        (p.timingLevel === "green" || p.timingLevel === "yellow" || p.timingLevel === "red");
       return {
         ...p,
         artPending: Boolean(api.fetchIdeaImage && !p.artUrl),
@@ -4700,6 +5220,32 @@ export function createPathwayWorkshop(api) {
         needsTimingAssess: early || p.needsTimingAssess,
       };
     });
+  }
+
+  function applyDraftBackcastMatches(mintedBoard, pathwayId, ingredientIds, drafts, y) {
+    let next = mintedBoard;
+    const ingIds = Array.isArray(ingredientIds) ? ingredientIds : [];
+    let cursor = 0;
+    for (const draft of drafts || []) {
+      const count = draft?.techId && draft?.secondaryTechId && draft.secondaryTechId !== draft.techId ? 2 : 1;
+      const ingId = ingIds[cursor];
+      cursor += count;
+      const matched = draft?.backcastMatch;
+      if (!ingId || !matched) continue;
+      const linked = applyBackcastLink(next, {
+        pathwayId,
+        ingredientId: ingId,
+        techId: matched.techId,
+        milestone: matched.milestone,
+        useCase: matched.useCase,
+        beyondForecasts: matched.beyondForecasts,
+        gapReason: matched.gapReason,
+        year: y,
+      });
+      next = linked.board;
+      if (matched.techId && !focusedTechId) focusedTechId = matched.techId;
+    }
+    return next;
   }
 
   function runPostMintPipelines(pathwayId, ingredientIds, mintedBoard, y, opts = {}) {
@@ -4714,7 +5260,7 @@ export function createPathwayWorkshop(api) {
       const early = (ing.useCaseIds || []).some((ucId) =>
         isUseCaseEarly(mintedBoard.useCases?.[ucId], y)
       );
-      if (!early && !opts.skipFeasibility && ing.timingPending !== false) {
+      if (!early && !opts.skipFeasibility && (ing.timingPending !== false || ing.needsTimingAssess)) {
         toAssess.push(ing.id);
       }
       if (api.fetchIdeaImage && !ing.artUrl) {
@@ -4752,12 +5298,24 @@ export function createPathwayWorkshop(api) {
       void (async () => {
         for (const ingId of toAssess) {
           try {
-            await assessIngredientFeasibility(pathwayId, ingId);
+            await assessIngredientFeasibility(pathwayId, ingId, { skipPathwayAssess: true });
           } catch (e) {
             console.warn("[assess-feasibility]", e);
           }
         }
+        const livePw = board()?.pathways?.[pathwayId];
+        if (livePw && needsWholePathwayAssessment(livePw)) {
+          try {
+            await assessPathwayFeasibility(pathwayId);
+          } catch (e) {
+            console.warn("[assess-pathway-feasibility]", e);
+          }
+        }
       })();
+    } else if (needsWholePathwayAssessment(pw)) {
+      void assessPathwayFeasibility(pathwayId).catch((e) =>
+        console.warn("[assess-pathway-feasibility]", e)
+      );
     }
   }
 
@@ -4772,6 +5330,12 @@ export function createPathwayWorkshop(api) {
     if (!idea) return false;
 
     const y = year();
+    const promo = draftPromotionStatus(idea, current, y);
+    if (promo.blocked) {
+      api.flashToast?.(promo.reason);
+      return false;
+    }
+
     const partials = preparePartialsFromIdea(idea, current, y);
 
     const gate = gateNewTechs(current, partials);
@@ -4782,6 +5346,13 @@ export function createPathwayWorkshop(api) {
 
     const minted = mintStagedDraftsToPathway(current, partials);
     if (!minted.ok) return false;
+    const mintedBoard = applyDraftBackcastMatches(
+      minted.board,
+      minted.pathwayId,
+      minted.ingredientIds,
+      [idea],
+      y
+    );
 
     const prevDrafts = [...wbDrafts];
     const prevStaged = [...wbStagedIds];
@@ -4793,7 +5364,7 @@ export function createPathwayWorkshop(api) {
     wbLastAdded = { pathwayId: minted.pathwayId, title: idea.title || "Idea" };
     traceSelection = { type: "pathway", id: minted.pathwayId };
 
-    const ok = commit(minted.board, { bill: true });
+    const ok = commit(mintedBoard, { bill: true });
     if (!ok) {
       wbDrafts = prevDrafts;
       wbStagedIds = prevStaged;
@@ -4803,8 +5374,8 @@ export function createPathwayWorkshop(api) {
     }
 
     persistLocalWorkbench();
-    runPostMintPipelines(minted.pathwayId, minted.ingredientIds, minted.board, y);
-    const pw = minted.board.pathways?.[minted.pathwayId];
+    runPostMintPipelines(minted.pathwayId, minted.ingredientIds, mintedBoard, y);
+    const pw = mintedBoard.pathways?.[minted.pathwayId];
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
       void checkAiConvergence(minted.pathwayId);
     }
@@ -4901,6 +5472,7 @@ export function createPathwayWorkshop(api) {
     const needArt = Boolean(api.fetchIdeaImage && !restored.artUrl);
     if (needArt) restored.artPending = true;
     wbDrafts = [restored, ...wbDrafts];
+    syncTotalRdCount(board());
     if (!det.pathwayRemoved) notePathwayIngredientsChanged(pathwayId);
     persistLocalWorkbench();
     paint();
@@ -4908,13 +5480,20 @@ export function createPathwayWorkshop(api) {
       void fetchArtForWorkbenchIdeas([restored]);
     }
     if (!det.pathwayRemoved) {
-      const stillWired = Object.values(det.board.wires || {}).some(
-        (w) => w.pathwayId === pathwayId
-      );
-      if (stillWired) {
-        scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) })
-          .then((scored) => commit(scored, { bill: false }))
-          .catch((e) => console.warn(e));
+      const remPw = board()?.pathways?.[pathwayId];
+      if (remPw && needsWholePathwayAssessment(remPw)) {
+        void assessPathwayFeasibility(pathwayId).catch((e) =>
+          console.warn("[assess-pathway-feasibility]", e)
+        );
+      } else {
+        const stillWired = Object.values(det.board.wires || {}).some(
+          (w) => w.pathwayId === pathwayId
+        );
+        if (stillWired) {
+          scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) })
+            .then((scored) => commit(scored, { bill: false }))
+            .catch((e) => console.warn(e));
+        }
       }
     }
     return true;
@@ -5010,6 +5589,7 @@ export function createPathwayWorkshop(api) {
       timingPct: ing.timingPct ?? null,
       timingReason: ing.timingReason || "",
       timingPending: Boolean(ing.timingPending),
+      needsTimingAssess: Boolean(ing.needsTimingAssess),
       collectorCardId: ing.collectorCardId || null,
     };
 
@@ -5037,11 +5617,18 @@ export function createPathwayWorkshop(api) {
       void checkAiConvergence(destRes.pathwayId);
     }
 
+    const yMove = year();
+    runPostMintPipelines(destRes.pathwayId, [ing.id], board(), yMove);
+    if (board()?.pathways?.[fromPathwayId]) {
+      runPostMintPipelines(fromPathwayId, [], board(), yMove);
+    }
+
     const forceSet = new Set();
-    for (const w of Object.values(destRes.board.wires || {})) {
-      if (w.pathwayId === fromPathwayId || w.pathwayId === destRes.pathwayId) {
-        forceSet.add(w.pathwayId);
-      }
+    for (const w of Object.values(board()?.wires || {})) {
+      if (w.pathwayId !== fromPathwayId && w.pathwayId !== destRes.pathwayId) continue;
+      const pw = board()?.pathways?.[w.pathwayId];
+      if (pw && needsWholePathwayAssessment(pw)) continue;
+      forceSet.add(w.pathwayId);
     }
     if (forceSet.size) {
       scoreWired(board(), { forcePathwayIds: forceSet })
@@ -5068,6 +5655,13 @@ export function createPathwayWorkshop(api) {
     }
 
     const y = year();
+    for (const d of staged) {
+      const promo = draftPromotionStatus(d, current, y);
+      if (promo.blocked) {
+        api.flashToast?.(promo.reason);
+        return false;
+      }
+    }
     const partials = staged.flatMap((d) => preparePartialsFromIdea(d, current, y));
 
     const gate = gateNewTechs(current, partials);
@@ -5078,6 +5672,13 @@ export function createPathwayWorkshop(api) {
 
     const minted = mintStagedDraftsToPathway(current, partials);
     if (!minted.ok) return false;
+    const mintedBoard = applyDraftBackcastMatches(
+      minted.board,
+      minted.pathwayId,
+      minted.ingredientIds,
+      staged,
+      y
+    );
 
     const consumedSet = new Set(wbStagedIds);
     const prevDrafts = [...wbDrafts];
@@ -5088,7 +5689,7 @@ export function createPathwayWorkshop(api) {
     wbTargetPathwayId = minted.pathwayId;
     traceSelection = { type: "pathway", id: minted.pathwayId };
 
-    const ok = commit(minted.board, { bill: true });
+    const ok = commit(mintedBoard, { bill: true });
     if (!ok) {
       wbDrafts = prevDrafts;
       wbStagedIds = prevStaged;
@@ -5097,8 +5698,8 @@ export function createPathwayWorkshop(api) {
     }
 
     persistLocalWorkbench();
-    runPostMintPipelines(minted.pathwayId, minted.ingredientIds, minted.board, y);
-    const pw = minted.board.pathways?.[minted.pathwayId];
+    runPostMintPipelines(minted.pathwayId, minted.ingredientIds, mintedBoard, y);
+    const pw = mintedBoard.pathways?.[minted.pathwayId];
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
       void checkAiConvergence(minted.pathwayId);
     }
@@ -5115,6 +5716,13 @@ export function createPathwayWorkshop(api) {
     if (!drafts.length) return false;
 
     const y = year();
+    for (const d of drafts) {
+      const promo = draftPromotionStatus(d, current, y);
+      if (promo.blocked) {
+        api.flashToast?.(promo.reason);
+        return false;
+      }
+    }
     const partials = drafts.flatMap((d) => preparePartialsFromIdea(d, current, y));
 
     const gate = gateNewTechs(current, partials);
@@ -5125,6 +5733,13 @@ export function createPathwayWorkshop(api) {
 
     const fused = fuseDraftIntoPathway(current, pathwayId, partials);
     if (!fused.ok) return false;
+    const fusedBoard = applyDraftBackcastMatches(
+      fused.board,
+      pathwayId,
+      fused.ingredientIds,
+      drafts,
+      y
+    );
 
     const consumedSet = new Set(toFuseIds);
     const prevDrafts = [...wbDrafts];
@@ -5141,7 +5756,7 @@ export function createPathwayWorkshop(api) {
     };
     expandCard("wb-pathway", pathwayId);
     traceSelection = { type: "pathway", id: pathwayId };
-    const ok = commit(fused.board, { bill: true });
+    const ok = commit(fusedBoard, { bill: true });
     if (!ok) {
       wbDrafts = prevDrafts;
       wbStagedIds = prevStaged;
@@ -5152,16 +5767,10 @@ export function createPathwayWorkshop(api) {
 
     notePathwayIngredientsChanged(pathwayId);
     persistLocalWorkbench();
-    runPostMintPipelines(pathwayId, fused.ingredientIds, fused.board, y);
-    const pw = fused.board.pathways?.[pathwayId];
+    runPostMintPipelines(pathwayId, fused.ingredientIds, fusedBoard, y);
+    const pw = fusedBoard.pathways?.[pathwayId];
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
       void checkAiConvergence(pathwayId);
-    }
-    const isWired = Object.values(fused.board.wires || {}).some((w) => w.pathwayId === pathwayId);
-    if (isWired) {
-      scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) })
-        .then((scored) => commit(scored, { bill: false }))
-        .catch((e) => console.warn(e));
     }
     return true;
   }
@@ -5399,7 +6008,9 @@ export function createPathwayWorkshop(api) {
     } else if (action === "toggle-write") {
       writeOpen = !writeOpen;
     } else if (action === "ask-co-inventor") {
-      if (workbenchOpen && !rootEl()?.querySelector("[data-workbench-chat] #co-inventor-root")) closeWorkbench();
+      if (workbenchOpen && typeof window !== "undefined" && window.innerWidth < 1025) {
+        closeWorkbench();
+      }
       api.openCoInventor?.();
       return;
     } else if (action === "ask-ideas") {
@@ -5502,7 +6113,19 @@ export function createPathwayWorkshop(api) {
       return;
     } else if (action === "tool-rd") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
-      rollRdOnPathway(btn.getAttribute("data-pathway-id")).catch((e) => console.warn(e));
+      rollRdOnIngredient(
+        btn.getAttribute("data-pathway-id"),
+        btn.getAttribute("data-ingredient-id")
+      ).catch((e) => console.warn(e));
+      return;
+    } else if (action === "tool-rd-draft") {
+      rollRdOnDraft(btn.getAttribute("data-draft-id"));
+      return;
+    } else if (action === "tool-rd-ingredient") {
+      rollRdOnIngredient(
+        btn.getAttribute("data-pathway-id"),
+        btn.getAttribute("data-ingredient-id")
+      ).catch((e) => console.warn(e));
       return;
     } else if (action === "tool-argument") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
@@ -6493,6 +7116,7 @@ export function createPathwayWorkshop(api) {
       world,
       lensLabel,
       method: "seed",
+      author: "ai",
     });
     if (!idea) return toolError("action_unavailable");
 
@@ -6531,7 +7155,7 @@ export function createPathwayWorkshop(api) {
     if (text.length < 8) return toolError("invalid_arguments");
     focusedPathwayId = pathwayId;
     batch.lastPathwayId = pathwayId;
-    void savePathwayHow(pathwayId, text);
+    void savePathwayHow(pathwayId, text, { skipPending: true });
     highlightToolTarget("article[data-pathway-id]", (el) => el.getAttribute("data-pathway-id") === pathwayId);
     recordActivity(`Co-inventor updated description for ${pathwayId}`);
     api.flashToast?.("Updated pathway description.");
@@ -6933,7 +7557,7 @@ export function createPathwayWorkshop(api) {
       lastWireId: "",
     };
     let mutatedInBatch = false;
-    return actions.map((action) => {
+    const results = actions.map((action) => {
       if (!initialSnapshot || api.canEditBoard?.() === false) return toolError("workshop_unavailable");
       if (!action?.args || typeof action.args !== "object") return toolError("invalid_arguments");
       if (
@@ -6981,6 +7605,12 @@ export function createPathwayWorkshop(api) {
       if (res?.ok) mutatedInBatch = true;
       return res;
     });
+    for (const draft of wbDrafts) {
+      if (draft?.author === "ai" && draft.needsTimingAssess && !draft.timingPending) {
+        void assessWorkbenchDraft(draft.id).catch((e) => console.warn("[assess-idea]", e));
+      }
+    }
+    return results;
   }
 
   wireDom();
@@ -7032,7 +7662,11 @@ export function createPathwayWorkshop(api) {
       const y = year();
       const next = structuredClone(current);
       const readyAssess = [];
+      const wholePathwayIds = [];
       for (const pw of Object.values(next.pathways || {})) {
+        if (needsWholePathwayAssessment(pw)) {
+          wholePathwayIds.push(pw.id);
+        }
         for (const ing of pw.ingredients || []) {
           const hasBackcastForecast = ing.linkedMilestoneYear != null;
           const legacyForecast = hasBackcastForecast && ing.needsTimingAssess === undefined;
@@ -7048,8 +7682,42 @@ export function createPathwayWorkshop(api) {
         }
       }
       if (!commit(next, { bill: false })) return;
+
+      // Re-assess saved player ideas in Develop Ideas for the new year (e.g. unblocking red/early ideas).
+      const draftIdsToAssess = [];
+      for (const d of wbDrafts) {
+        if (!d) continue;
+        const eff = effectiveIngredientTiming(d, board()?.useCases, y);
+        const hasBackcastForecast = d.linkedMilestoneYear != null;
+        const stillEarly =
+          (d.useCaseIds || []).some((id) => isUseCaseEarly(board()?.useCases?.[id], y)) ||
+          (hasBackcastForecast && Number(d.linkedMilestoneYear) > y);
+        if (!stillEarly && (eff.timingLevel !== "green" || d.needsTimingAssess || d.timingPending)) {
+          draftIdsToAssess.push([d.id, hasBackcastForecast && Boolean(d.needsTimingAssess)]);
+        }
+      }
+      if (draftIdsToAssess.length) {
+        persistLocalWorkbench();
+        paint();
+        for (const [dId, keepLink] of draftIdsToAssess) {
+          if (year() !== y) break;
+          await assessWorkbenchDraft(dId, { keepBackcastLink: keepLink });
+        }
+      }
+
       for (const [pwId, ingId, keepBackcastLink] of readyAssess) {
-        await assessIngredientFeasibility(pwId, ingId, { keepBackcastLink, skipScore: true });
+        await assessIngredientFeasibility(pwId, ingId, {
+          keepBackcastLink,
+          skipScore: true,
+          skipPathwayAssess: true,
+        });
+      }
+      for (const pwId of wholePathwayIds) {
+        if (year() !== y) break;
+        const livePw = board()?.pathways?.[pwId];
+        if (livePw && needsWholePathwayAssessment(livePw)) {
+          await assessPathwayFeasibility(pwId, { skipScore: true });
+        }
       }
       if (year() === y) commit(await scoreWired(board()), { bill: false });
     },
@@ -7197,6 +7865,10 @@ export function createPathwayWorkshop(api) {
     clearWorkbenchIdeas: clearWorkbenchDrafts,
     mintStagedDrafts,
     fuseStagedIntoPathway,
+    rollRdOnDraft,
+    rollRdOnIngredient,
+    assessWorkbenchDraft,
+    assessPathwayFeasibility,
     getWorkbenchState: () => ({
       open: workbenchOpen,
       flow: wbFlow,
