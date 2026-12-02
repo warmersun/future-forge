@@ -182,6 +182,43 @@ export async function evaluateWithJev(body = {}, opts = {}) {
   const model = opts.model || resolveTypeSafeModel(opts.env);
   const started = Date.now();
   let response;
+  const jsonChars = (value) => {
+    try {
+      return JSON.stringify(value ?? null).length;
+    } catch {
+      return -1;
+    }
+  };
+  const bucket = built.state?.availableNow;
+  const near = built.state?.nearHorizonStretch;
+  const far = built.state?.farFutureNotReady;
+  const sizeSnap = {
+    mode,
+    model,
+    stateChars: jsonChars(built.state),
+    questionsChars: jsonChars(built.questions),
+    questionCount: Object.keys(built.questions || {}).length,
+    groundingChars: jsonChars(built.state?.questGrounding),
+    briefingChars: jsonChars(built.state?.questBriefing),
+    rulesChars: jsonChars(built.state?.questRules),
+    availableNowChars: jsonChars(bucket),
+    availableMilestoneCount: Array.isArray(bucket?.milestones) ? bucket.milestones.length : 0,
+    nearChars: jsonChars(near),
+    nearMilestoneCount: Array.isArray(near?.milestones) ? near.milestones.length : 0,
+    farChars: jsonChars(far),
+    farMilestoneCount: Array.isArray(far?.milestones) ? far.milestones.length : 0,
+    backcastChars: jsonChars(built.state?.backcastOptions),
+    acceptedFactsChars: jsonChars(built.state?.acceptedFacts),
+    remoteTrendCount: Array.isArray(payload?.remoteTrends) ? payload.remoteTrends.length : 0,
+    questTrendCount: Array.isArray(payload?.questTrends) ? payload.questTrends.length : 0,
+    bankTrendCount: Array.isArray(payload?.predictionsBank?.trends)
+      ? payload.predictionsBank.trends.length
+      : 0,
+    howChars: String(built.state?.invention?.howText || "").length,
+  };
+  // #region agent log
+  fetch('http://127.0.0.1:7253/ingest/8efc81da-0202-467c-bc72-ac686e5a23d2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'47e552'},body:JSON.stringify({sessionId:'47e552',runId:'pre-fix',hypothesisId:'A-E',location:'jev-evaluator.mjs:evaluateWithJev',message:'typesafe request size',data:sizeSnap,timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
   try {
     response = await client.systemOne(
       {
@@ -192,6 +229,9 @@ export async function evaluateWithJev(body = {}, opts = {}) {
       opts.signal ? { signal: opts.signal } : undefined
     );
   } catch (e) {
+    // #region agent log
+    fetch('http://127.0.0.1:7253/ingest/8efc81da-0202-467c-bc72-ac686e5a23d2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'47e552'},body:JSON.stringify({sessionId:'47e552',runId:'pre-fix',hypothesisId:'A-E',location:'jev-evaluator.mjs:evaluateWithJev:catch',message:'typesafe request failed',data:{...sizeSnap,status:e?.status||null,error:String(e?.message||'').slice(0,300)},timestamp:Date.now()})}).catch(()=>{});
+    // #endregion
     const err = decisionsApiError(
       "decisions_api_unavailable",
       `Assessment unavailable: ${e?.message || "TypeSafe request failed"}`,

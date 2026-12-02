@@ -531,6 +531,11 @@ function selectMilestoneShortlist(milestones, selectedTechIds, text, cap = MILES
   return scored.slice(0, cap).map((s) => s.m);
 }
 
+function bucketWithShortlist(bucket, shortlist) {
+  if (!bucket || typeof bucket !== "object") return bucket;
+  return { ...bucket, milestones: shortlist };
+}
+
 function buildMilestoneChoiceCriteria(shortlist) {
   const criteria = {};
   for (const m of shortlist) {
@@ -650,9 +655,9 @@ export function buildAssessFeasibilityRequest(payload = {}) {
       ...(payload.inventionImpact ? { impact: clip(payload.inventionImpact, 600) } : {}),
     },
     ...(technologies.length ? { selectedTechnologies: technologies } : {}),
-    availableNow: buckets.availableNow,
-    nearHorizonStretch: buckets.nearHorizonStretch,
-    farFutureNotReady: buckets.farFutureNotReady,
+    availableNow: bucketWithShortlist(buckets.availableNow, availShortlist),
+    nearHorizonStretch: bucketWithShortlist(buckets.nearHorizonStretch, nearShortlist),
+    farFutureNotReady: bucketWithShortlist(buckets.farFutureNotReady, farShortlist),
     ...(briefing ? { questBriefing: briefing } : {}),
     ...(rules ? { questRules: rules } : {}),
     ...(grounding ? { questGrounding: grounding } : {}),
@@ -1210,6 +1215,11 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
     selectedTechIds,
     combinedMechanism
   );
+  const availShortlist = selectMilestoneShortlist(
+    buckets.availableNow.milestones,
+    selectedTechIds,
+    combinedMechanism
+  );
 
   const state = {
     questYear: year,
@@ -1222,9 +1232,9 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
       ...(synergies.length ? { synergies } : {}),
     },
     ...(technologies.length ? { selectedTechnologies: technologies } : {}),
-    availableNow: buckets.availableNow,
-    nearHorizonStretch: buckets.nearHorizonStretch,
-    farFutureNotReady: buckets.farFutureNotReady,
+    availableNow: bucketWithShortlist(buckets.availableNow, availShortlist),
+    nearHorizonStretch: bucketWithShortlist(buckets.nearHorizonStretch, nearShortlist),
+    farFutureNotReady: bucketWithShortlist(buckets.farFutureNotReady, farShortlist),
     ...(briefing ? { questBriefing: briefing } : {}),
     ...(rules ? { questRules: rules } : {}),
     ...(grounding ? { questGrounding: grounding } : {}),
