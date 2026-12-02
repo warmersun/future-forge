@@ -162,12 +162,15 @@ export function buildTrendChartConfig(trend, opts = {}) {
   const playableReached = [];
   const playableForecast = [];
   for (const pm of playable) {
+    if (pm?.selectable === false) continue;
     const py = Number(pm.year);
     if (!Number.isFinite(py)) continue;
     const val = Number.isFinite(Number(pm.value)) && Number(pm.value) > 0
       ? Number(pm.value)
       : valueAtYear(trend, py);
     if (!Number.isFinite(val) || val <= 0) continue;
+    const ownUseCount = Array.isArray(pm.useCases) ? pm.useCases.length : 0;
+    const useCount = pm.cumulativeUseCount != null ? Number(pm.cumulativeUseCount) : ownUseCount;
     const pt = {
       x: py,
       y: val,
@@ -177,7 +180,8 @@ export function buildTrendChartConfig(trend, opts = {}) {
       milestoneId: pm.id,
       dealt: Boolean(pm.dealt),
       early: Number.isFinite(yearNow) && py > yearNow,
-      useCount: Array.isArray(pm.useCases) ? pm.useCases.length : 0,
+      useCount,
+      ownUseCount,
     };
     if (pt.status === "reached") playableReached.push(pt);
     else playableForecast.push(pt);
@@ -377,7 +381,10 @@ export function buildTrendChartConfig(trend, opts = {}) {
                   : raw.status === "predicted"
                     ? `Forecast · In play (~${raw.x})`
                     : `Reached (${raw.x})`;
-                return `${state} · Click to ${raw.dealt ? "re-deal" : "deal"} ${raw.useCount || 2} use cases`;
+                const count = raw.useCount || 2;
+                const noun = count === 1 ? "use case" : "use cases";
+                const cumNote = raw.ownUseCount != null && count > raw.ownUseCount ? " (cumulative)" : "";
+                return `${state} · Click to ${raw.dealt ? "update" : "deal"} ${count} ${noun}${cumNote}`;
               }
               const bits = [
                 formatTrendValue(raw.y ?? item.parsed?.y, unit),

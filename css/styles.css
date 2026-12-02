@@ -20004,6 +20004,16 @@ body.ontology-board .ff-ms-row.is-open.is-picked {
   border-left-color: #22c55e;
 }
 
+body.ontology-board .ff-ms-row.is-informative {
+  opacity: 0.72;
+}
+
+body.ontology-board .ff-ms-row.is-informative:hover,
+body.ontology-board .ff-ms-row.is-informative.is-open,
+body.ontology-board .ff-ms-row.is-informative.is-picked {
+  opacity: 1;
+}
+
 body.ontology-board .ff-ms-row-head {
   display: flex;
   align-items: center;
@@ -20308,6 +20318,31 @@ body.ontology-board .ff-ms-toggle-pill.is-on {
   background: rgba(34, 197, 94, 0.22);
 }
 
+body.ontology-board .ff-ms-toggle-pill.is-covered {
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+body.ontology-board .ff-ms-info-tag {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 0.1rem 0.44rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+body.ontology-board .ff-ms-info-tag.is-included {
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+}
+
 body.ontology-board .ff-ms-card-title {
   font-size: 0.8rem;
 }
@@ -20322,6 +20357,11 @@ body.ontology-board .ff-ms-card-detail {
 body.ontology-board .ff-ms-uc-preview {
   font-size: 0.68rem;
   color: #bae6fd;
+}
+
+body.ontology-board .ff-ms-uc-preview.is-inherited {
+  color: #94a3b8;
+  margin-top: 0.15rem;
 }
 
 body.ontology-board .ff-ms-card.is-bank {

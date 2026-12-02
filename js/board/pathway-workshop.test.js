@@ -470,7 +470,11 @@ describe("pathway workshop", () => {
     h.ws.focusTech("drones");
     h.ws.dealMilestone("drones", predicted.id);
     const placed = Object.values(h.board.useCases);
-    assert.ok(placed.every((uc) => uc.milestoneStatus === "predicted"));
+    const forecastUcs = placed.filter((uc) => uc.milestoneId === predicted.id);
+    assert.ok(forecastUcs.length >= 1);
+    assert.ok(forecastUcs.every((uc) => uc.milestoneStatus === "predicted"));
+    assert.ok(placed.some((uc) => uc.milestoneStatus === "reached"), "cumulative catalog deal includes reached use cases");
+    h.click("toggle-use", { "data-id": forecastUcs[0].id });
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
     const pathwayId = Object.keys(h.board.pathways)[0];
@@ -479,10 +483,18 @@ describe("pathway workshop", () => {
     // Early (red) pathway is blocked from plugging into crises until the forecast year arrives.
     assert.equal(await h.ws.plug(pathwayId, crisisId), false);
     assert.equal(h.calls.includes("score-pathway"), false);
-    assert.ok(Object.values(h.board.useCases).every((uc) => uc.milestoneStatus === "predicted"));
+    assert.ok(
+      Object.values(h.board.useCases)
+        .filter((uc) => uc.milestoneId === predicted.id)
+        .every((uc) => uc.milestoneStatus === "predicted")
+    );
     h.year = predicted.year;
     await h.ws.refreshAfterYearChange();
-    assert.ok(Object.values(h.board.useCases).every((uc) => uc.milestoneStatus === "predicted"));
+    assert.ok(
+      Object.values(h.board.useCases)
+        .filter((uc) => uc.milestoneId === predicted.id)
+        .every((uc) => uc.milestoneStatus === "predicted")
+    );
     assert.equal(await h.ws.plug(pathwayId, crisisId), true);
     assert.match(h.root.innerHTML, /data-wire-state="solid"/);
     assert.equal(h.calls.includes("score-pathway"), true);
@@ -2868,7 +2880,9 @@ describe("pathway workshop", () => {
   it("clears selections on undeal and can restore missing siblings on a linked milestone", async () => {
     const h = harness();
     h.ws.seedFromMission({ spotlight: { techId: "drones" } });
-    const milestone = resolveTechTrack("drones").milestones.find((m) => m.useCases.length >= 2);
+    const milestone = resolveTechTrack("drones").milestones.find(
+      (m) => !m.isHistoryAnchor && m.useCases.length >= 2
+    );
     const [first, second] = milestone.useCases;
     h.ws.toggleMilestone("drones", milestone.id);
     h.click("toggle-use", { "data-id": second.id });
@@ -3777,5 +3791,182 @@ describe("co-inventor workshop actions", () => {
     assert.equal(pathwayEvalPayloads.length, 2);
     assert.equal(pathwayEvalPayloads[1].ingredients[0].rdBoost.factor, 2);
     assert.equal(await h.ws.plug(pwId, crisisId), true, "green whole-pathway unlocks crisis plugging");
+  });
+
+  it("deals cumulative use cases along a trend, treats earlier in-play milestones as informative, and supports frontier pull-back", async () => {
+    const bank = {
+      id: "future-forge-default",
+      title: "Default foresight",
+      trends: [
+        {
+          id: "ai-flops",
+          techId: "ai",
+          name: "Frontier training compute",
+          capability: "Scale of frontier model training",
+          trendSummary: "Compounds rapidly.",
+          milestones: [
+            {
+              id: "m-2020",
+              date: "2020",
+              label: "GPT-3 scale",
+              status: "reached",
+              useCases: [{ title: "General text drafting", blurb: "Draft summaries and emails.", world: "bits" }],
+            },
+            {
+              id: "m-2024",
+              date: "2024",
+              label: "Mid-2020s frontier",
+              status: "reached",
+              useCases: [{ title: "Multimodal copilots", blurb: "Work across docs and images.", world: "bits" }],
+            },
+            {
+              id: "m-2028",
+              date: "2028",
+              label: "Next-order training",
+              status: "predicted",
+              useCases: [{ title: "Scientific sim partners", blurb: "Verify long plans.", world: "bits" }],
+            },
+          ],
+        },
+        {
+          id: "ai-other",
+          techId: "ai",
+          name: "Clinical AI validation",
+          capability: "Hospital diagnostics",
+          trendSummary: "Clinical checks.",
+          milestones: [
+            {
+              id: "c-2025",
+              date: "2025",
+              label: "Triage pilots",
+              status: "reached",
+              useCases: [{ title: "Radiology triage", blurb: "Flag urgent scans.", world: "bits" }],
+            },
+          ],
+        },
+      ],
+    };
+
+    const h = harness({ api: { getPredictionsBank: () => bank } });
+    h.ws.seedFromMission({ place: "Riverport", pressure: { "Clean Water": 3 } });
+    h.ws.openTechDetail("ai", "capabilities");
+
+    const m2020 = "ms-ai-trend-ai-flops-m-2020";
+    const m2024 = "ms-ai-trend-ai-flops-m-2024";
+    const m2028 = "ms-ai-trend-ai-flops-m-2028";
+    const c2025 = "ms-ai-trend-ai-other-c-2025";
+
+    // Earlier in-play milestone (2020) is informative (no toggle button); 2024 and 2028 are selectable
+    assert.doesNotMatch(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2020}"`));
+    assert.match(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2024}"`));
+    assert.match(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2028}"`));
+    assert.match(h.root.innerHTML, /In 2024/);
+
+    // Expanding m2028 previews both its own unlock and cumulative earlier use cases
+    h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": m2028 });
+    assert.match(h.root.innerHTML, /Unlocks: <span>Scientific sim partners<\/span>/);
+    assert.match(h.root.innerHTML, /Also includes earlier:.*General text drafting \(2020\).*Multimodal copilots \(2024\)/);
+
+    // Picking m2028 cumulatively deals m2020, m2024, and m2028 (and NOT the unrelated ai-other trend or catalog)
+    assert.equal(h.ws.toggleMilestone("ai", m2028), true);
+    assert.deepEqual(
+      [...h.board.techTracks.ai.activeMilestoneIds].sort(),
+      [m2020, m2024, m2028].sort()
+    );
+    const ucs = Object.values(h.board.useCases);
+    assert.equal(ucs.length, 3);
+    assert.equal(ucs.find((u) => u.title === "General text drafting").milestoneYear, 2020);
+    assert.equal(ucs.find((u) => u.title === "General text drafting").milestoneStatus, "reached");
+    assert.equal(ucs.find((u) => u.title === "Multimodal copilots").milestoneYear, 2024);
+    assert.equal(ucs.find((u) => u.title === "Scientific sim partners").milestoneYear, 2028);
+    assert.equal(ucs.find((u) => u.title === "Scientific sim partners").milestoneStatus, "predicted");
+    assert.equal(ucs.some((u) => u.milestoneId === c2025), false);
+
+    // Modal shows ✓ Included on m2020 & m2024 and ✓ On board on frontier m2028
+    assert.match(h.root.innerHTML, /ff-ms-info-tag is-included[^>]*>✓ Included<\/span>/);
+    assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-covered[^>]*data-milestone-id="${m2024}"[^>]*>✓ Included<\/button>`));
+    assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-on[^>]*data-milestone-id="${m2028}"[^>]*>✓ On board<\/button>`));
+
+    // Chain highlight from m2028 illuminates the entire cumulative chain on Lane 1 & Lane 2
+    const hl = resolveChainHighlight({
+      tracks: [
+        {
+          techId: "ai",
+          name: "AI",
+          milestones: [
+            { id: m2020, year: 2020, label: "GPT-3", capabilityId: "ai-flops", dealt: true, useCases: [{ id: ucs[0].id }] },
+            { id: m2024, year: 2024, label: "Mid-2020s", capabilityId: "ai-flops", dealt: true, useCases: [{ id: ucs[1].id }] },
+            { id: m2028, year: 2028, label: "Next-order", capabilityId: "ai-flops", dealt: true, useCases: [{ id: ucs[2].id }] },
+          ],
+        },
+      ],
+      useCases: ucs,
+      pathways: [],
+      crises: [],
+      wires: [],
+      trace: { type: "milestone", id: m2028 },
+    });
+    assert.ok(hl.milestoneIds.has(m2020));
+    assert.ok(hl.milestoneIds.has(m2024));
+    assert.ok(hl.milestoneIds.has(m2028));
+    assert.equal(hl.useCaseIds.size, 3);
+
+    // Clicking m2024 pulls the frontier back to 2024 (removes m2028, keeps m2020 + m2024)
+    assert.equal(h.ws.toggleMilestone("ai", m2024), true);
+    assert.deepEqual(
+      [...h.board.techTracks.ai.activeMilestoneIds].sort(),
+      [m2020, m2024].sort()
+    );
+    assert.equal(Object.keys(h.board.useCases).length, 2);
+
+    // Clicking m2024 again (now the frontier) clears the entire trend cleanly
+    assert.equal(h.ws.toggleMilestone("ai", m2024), true);
+    assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, []);
+    assert.deepEqual(h.board.useCases, {});
+  });
+
+  it("accumulates baseline catalog milestones without duplicating history anchors and respects linked pathways on un-pick", async () => {
+    const h = harness();
+    h.ws.seedFromMission({ place: "Windward", pressure: { "Clean Water": 3 } });
+    const windTrack = resolveTechTrack("wind");
+    const past = windTrack.milestones.find((m) => m.isHistoryAnchor);
+    const reached = windTrack.milestones.find((m) => !m.isHistoryAnchor && m.status === "reached");
+    const predicted = windTrack.milestones.find((m) => m.status === "predicted");
+    assert.ok(past && reached && predicted);
+
+    h.ws.openTechDetail("wind", "capabilities");
+    // History anchor has no toggle button
+    assert.doesNotMatch(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${past.id}"`));
+    assert.match(h.root.innerHTML, /History/);
+
+    // Picking predicted deals reached + predicted, NOT past
+    assert.equal(h.ws.toggleMilestone("wind", predicted.id), true);
+    assert.deepEqual(
+      [...h.board.techTracks.wind.activeMilestoneIds].sort(),
+      [reached.id, predicted.id].sort()
+    );
+    assert.equal(h.board.techTracks.wind.activeMilestoneIds.includes(past.id), false);
+
+    // Link a reached use case to a Pathway, then click frontier predicted to un-pick:
+    // predicted is cleanly removed while reached is preserved because it supplies a Pathway
+    const reachedUc = Object.values(h.board.useCases).find((u) => u.milestoneId === reached.id);
+    assert.ok(reachedUc);
+    h.click("toggle-use", { "data-id": reachedUc.id });
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      title: "Ridge wind pump",
+      howText: "Community wind turbine powers water storage pumps overnight.",
+    });
+    await flush();
+    assert.ok(h.ws.startPathwayFromIdea(idea.id));
+
+    assert.equal(h.ws.toggleMilestone("wind", predicted.id), true);
+    assert.deepEqual(h.board.techTracks.wind.activeMilestoneIds, [reached.id]);
+    assert.equal(
+      Object.values(h.board.useCases).some((u) => u.milestoneId === predicted.id),
+      false
+    );
+    // Now reached is the frontier and is linked to a Pathway, so un-picking it is blocked
+    assert.equal(h.ws.toggleMilestone("wind", reached.id), false);
+    assert.deepEqual(h.board.techTracks.wind.activeMilestoneIds, [reached.id]);
   });
 });
