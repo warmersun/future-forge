@@ -342,3 +342,39 @@ describe("bindVisionSplit shared ratio", () => {
     assert.ok(Math.abs(readSplitRatio(storage) - (DEFAULT_RATIO + KEY_STEP * 2)) < 1e-9);
   });
 });
+
+describe("workshop right-hand side panel CSS", () => {
+  const css = readFileSync(new URL("../css/styles.css", import.meta.url), "utf8");
+
+  it("keeps desktop ontology-board workshop-layout as a 2-column grid when pinned", () => {
+    assert.match(
+      css,
+      /body\.ontology-board:not\(\.is-quest-briefing\)\s+\.workshop-layout,\s*body\.ontology-board:not\(\.is-quest-briefing\)\s+\.workshop-layout\.is-tech-collapsed\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*74fr\)\s+minmax\(240px,\s*26fr\);[^}]*grid-template-areas:\s*"invent vision";[^}]*\}/
+    );
+  });
+
+  it("defines --vision-dock-width and single-column grid when the right-hand panel is collapsed", () => {
+    assert.match(
+      css,
+      /body\.ontology-board:not\(\.is-quest-briefing\)\s+\.workshop-layout\.is-vision-collapsed,\s*body\.ontology-board:not\(\.is-quest-briefing\)\s+\.workshop-layout\.is-tech-collapsed\.is-vision-collapsed\s*\{[^}]*--vision-dock-width:\s*min\(max\(36vw,\s*28rem\),\s*calc\(100%\s*-\s*2\.5rem\)\);[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*grid-template-areas:\s*"invent";[^}]*overflow-x:\s*clip;[^}]*\}/
+    );
+  });
+
+  it("keeps the <=1024px stacked workshop-layout grid rule intact", () => {
+    assert.match(
+      css,
+      /@media\s*\(max-width:\s*1024px\)\s*\{[\s\S]*?body\.ontology-board:not\(\.is-quest-briefing\)\s+\.workshop-layout\.is-tech-collapsed\.is-vision-collapsed\s*\{[^}]*grid-template-areas:\s*"invent"\s+"vision";[^}]*\}/
+    );
+  });
+
+  it("has no dangling selector commas before blank lines in styles.css", () => {
+    const dangling = [];
+    const lines = css.split(/\r?\n/);
+    for (let i = 0; i < lines.length - 1; i++) {
+      if (lines[i].trimEnd().endsWith(",") && lines[i + 1].trim() === "") {
+        dangling.push(`${i + 1}: ${lines[i].trim()}`);
+      }
+    }
+    assert.deepEqual(dangling, []);
+  });
+});
