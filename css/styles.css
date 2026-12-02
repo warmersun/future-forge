@@ -16759,8 +16759,38 @@ body.ontology-board .ontology-picker-item {
   gap: 0.28rem;
 }
 
-body.ontology-board .ontology-picker-item.is-on-board {
-  opacity: 0.65;
+body.ontology-board .ontology-picker-item.is-on-board .tech-card {
+  opacity: 0.72;
+}
+
+body.ontology-board .ontology-picker-add-btn {
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.58rem;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.08);
+  color: #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.ontology-board .ontology-picker-add-btn:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--text);
+}
+
+body.ontology-board .ontology-picker-add-btn.is-on {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.12);
+  color: #a7f3d0;
 }
 
 body.ontology-board .ontology-picker-item .tech-card {
@@ -17586,6 +17616,33 @@ body.ontology-board .wb-seed-uc-chip {
   background: rgba(56, 189, 248, 0.14);
   border: 1px solid rgba(56, 189, 248, 0.35);
   font-size: 0.71rem;
+  color: #e0f2fe;
+}
+
+body.ontology-board .wb-seed-tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.22rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+body.ontology-board .wb-seed-tech-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+body.ontology-board .wb-seed-tech-chip.is-on {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.58);
   color: #e0f2fe;
 }
 
@@ -20368,6 +20425,49 @@ body.ontology-board .ff-ms-grid {
 /* Bird's-eye 4-Lane Simplification Cards & Dashed CTAs */
 body.ontology-board .ontology-card.is-birdseye {
   gap: 0.42rem;
+}
+
+body.ontology-board .ontology-tech-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  flex-wrap: wrap;
+}
+
+body.ontology-board .ontology-tech-card-actions.is-empty .ontology-tech-explore-cta {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+body.ontology-board .ontology-tech-invent-cta {
+  flex: 0 0 auto;
+  padding: 0.32rem 0.56rem;
+  border-radius: 8px;
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  background: rgba(52, 211, 153, 0.1);
+  color: #a7f3d0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.ontology-board .ontology-tech-invent-cta:hover {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: rgba(52, 211, 153, 0.78);
+  color: #ecfdf5;
+}
+
+body.ontology-board .ontology-optional-pill {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.06rem 0.36rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: var(--text-dim);
+  margin-left: 0.2rem;
+  vertical-align: middle;
 }
 
 body.ontology-board .ontology-tech-explore-cta {

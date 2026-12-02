@@ -225,7 +225,7 @@ export function resolveTourStep(raw) {
         return step(
           "M4",
           "Pick a Use Case",
-          "Explore this emTech's capabilities, then click + Pick on any Use Case to add it to Lane 2.",
+          "Explore this emTech's capabilities, then click + Pick on any Use Case for Lane 2 — or click Invent with this tech → to jump straight to ideas.",
           sel('#ontology-tech-detail [data-action="toggle-modal-usecase"]', "#ontology-tech-detail"),
           { skipDimmer: true }
         );
@@ -446,7 +446,7 @@ export function resolveTourStep(raw) {
     return step(
       "L2",
       "2 · Explore capabilities & pick a milestone",
-      `Click ${techName(s)} in Lane 1 to open its full-screen capabilities and pick a milestone to deal Use Cases onto Lane 2.`,
+      `Click ${techName(s)} in Lane 1 to explore its capabilities and pick a milestone for Lane 2 — or click Invent → to skip straight to an idea in Lane 3.`,
       sel(
         '#ontology-lane-tech [data-action="open-tech-detail"]',
         "#ontology-lane-tech"
