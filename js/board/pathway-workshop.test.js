@@ -4000,4 +4000,84 @@ describe("co-inventor workshop actions", () => {
     assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, [m2020]);
     assert.equal(h.board.useCases[uc2028Id], undefined);
   });
+
+  it("auto-prefills Develop Ideas from selected Use Cases (concatenating multiple) and gates SIT/SCAMPER to concrete Ideas or Pathways", () => {
+    const toasts = [];
+    const h = harness({
+      api: { flashToast: (msg) => toasts.push(String(msg)) },
+    });
+    h.ws.seedFromMission({
+      place: "North Stack Night School",
+      pressure: { Learning: 3 },
+      spotlight: { techId: "ai" },
+    });
+
+    // Deal reached Use Cases on AI and Energy
+    const aiMs = resolveTechTrack("ai").milestones.find((m) => m.status === "reached" && m.useCases.length);
+    const enMs = resolveTechTrack("energy").milestones.find((m) => m.status === "reached" && m.useCases.length);
+    assert.ok(aiMs && enMs);
+    h.ws.dealMilestone("ai", aiMs.id);
+    h.ws.dealMilestone("energy", enMs.id);
+    const allUcs = Object.values(h.board.useCases);
+    const ucA = allUcs.find((u) => u.techId === "ai");
+    const ucB = allUcs.find((u) => u.techId === "energy");
+    assert.ok(ucA && ucB);
+
+    // 1. With 0 concrete Ideas/Pathways, Method Picker disables SIT & SCAMPER and blocks direct selection
+    h.ws.openWorkbenchPicker();
+    assert.equal(h.ws.getWorkbenchState().canRemix, false);
+    assert.match(h.root.innerHTML, /data-flow="sit"[^>]*disabled/);
+    assert.match(h.root.innerHTML, /data-flow="scamper"[^>]*disabled/);
+    assert.match(h.root.innerHTML, /Create a concrete Idea first to remix/);
+    assert.equal(h.ws.chooseWorkbenchFlow("sit"), false);
+    assert.equal(h.ws.chooseWorkbenchFlow("scamper"), false);
+    assert.ok(toasts.some((m) => /Create a concrete Idea first/i.test(m)));
+
+    // 2. Selecting 1 Use Case and opening Quick Invent auto-prefills title + text with HOW guidance
+    h.click("toggle-use", { "data-id": ucA.id });
+    assert.equal(h.ws.chooseWorkbenchFlow("quick"), true);
+    const wb1 = h.ws.getWorkbenchState();
+    assert.equal(wb1.draftTitle, ucA.title);
+    assert.ok(wb1.draftText.includes(ucA.blurb.replace(/\.$/, "")));
+    assert.match(h.root.innerHTML, /Explain the HOW/);
+
+    // 3. Selecting a second Use Case concatenates both into the pre-filled starter draft
+    h.click("toggle-use", { "data-id": ucB.id });
+    const wb2 = h.ws.getWorkbenchState();
+    assert.equal(wb2.draftTitle, `${ucA.title} + ${ucB.title}`);
+    assert.ok(wb2.draftText.includes(ucA.blurb.replace(/\.$/, "")));
+    assert.ok(wb2.draftText.includes(ucB.blurb.replace(/\.$/, "")));
+
+    // 4. Saving the concrete Idea clears the box and unlocks SIT & SCAMPER (excluding raw Use Cases from seeds)
+    const saved = h.ws.addPlayerWorkbenchIdea({
+      title: "USB Study Sticks",
+      howText: "Pre-loaded study USB sticks run offline on secondhand laptops during evening class.",
+    });
+    assert.ok(saved);
+    assert.equal(h.ws.getWorkbenchState().draftText, "");
+    assert.equal(h.ws.getWorkbenchState().canRemix, true);
+    assert.ok(
+      h.ws.getWorkbenchState().seedChoices.every((c) => c.kind !== "usecase"),
+      "raw Use Cases must not appear in SIT/SCAMPER remix seeds"
+    );
+
+    // 5. Opening SIT shows the seed's full text preview AND auto-prefills the compose box with it
+    assert.equal(h.ws.chooseWorkbenchFlow("sit"), true);
+    const wbSit = h.ws.getWorkbenchState();
+    assert.equal(wbSit.method, "sit");
+    assert.equal(wbSit.draftTitle, "USB Study Sticks");
+    assert.equal(
+      wbSit.draftText,
+      "Pre-loaded study USB sticks run offline on secondhand laptops during evening class."
+    );
+    assert.match(
+      h.root.innerHTML,
+      /<p class="wb-seed-preview">Pre-loaded study USB sticks run offline on secondhand laptops during evening class\.<\/p>/
+    );
+
+    // 6. Deleting the last concrete Idea while in SIT cleanly falls back to Quick Invent (seed)
+    assert.equal(h.ws.deleteWorkbenchIdea(saved.id), true);
+    assert.equal(h.ws.getWorkbenchState().canRemix, false);
+    assert.equal(h.ws.getWorkbenchState().method, "seed");
+  });
 });

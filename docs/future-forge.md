@@ -151,14 +151,14 @@ Geographic names (`mission.place`, “Rotterdam”) stay in the story. Internal 
 ### Four-lane board and Innovation Workbench
 
 1. **Tech & Milestones** lists selected technologies and their reached or forecast milestones.
-2. **Use Cases** shows what those milestones make possible.
-3. **Pathway** shows the local ideas and how they work together.
+2. **Use Cases** shows the general application categories those milestones make possible (what can now be done).
+3. **Pathway** shows concrete local ideas (specific instances explaining *how* it works here) and how they combine across technologies.
 4. **Problem** shows crises, their pressure, and roadblocks raised by challengers.
 
 Use **Tech → Problem** to start with a capability or **Problem → Tech** to start with a local crisis. Open technology and pathway details in full screen, then choose **Done** to return to the four-lane view.
 
 1. Open a technology and pick a milestone to put its use cases on the board. Use cases tied to future milestones remain marked as early until the Quest year reaches the milestone year.
-2. Select **+ Invent Pathway →** and choose **Quick Invent**. The button reads **Invent from … selected Use Cases** when you have selected use cases. In **Develop Ideas**, write a local mechanism and select **+ Save Idea**, or select **Deal 3 Ideas (AI)**. **Full Double Diamond** starts with problem framing. **SIT** and **SCAMPER** provide structured ways to remix ideas.
+2. Select **+ Invent Pathway →** and choose **Quick Invent**. The button reads **Invent from … selected Use Cases** when you have selected use cases. In **Develop Ideas**, selected use cases auto-prefill a starter draft (concatenated when multiple are selected) so you can focus on explaining **how** a more concrete, specific instance works and select **+ Save Idea**, or select **Deal 3 Ideas (AI)**. **Full Double Diamond** starts with problem framing. Once you have at least one concrete idea or pathway, **SIT** and **SCAMPER** unlock to remix existing ideas, pathways, and roadblocks.
 3. Select **Start Pathway** on an idea or **Add to Pathway** to combine it with an existing pathway. A mixed Bits and Atoms pathway can flag a missing bridge so you can explain the handoff between software and the physical world.
 4. In **Deliver & Score**, plug the pathway into each crisis it addresses. The wire shows the connection, and the crisis card shows the resulting pressure. Open a challenger roadblock to submit a defense or revise the pathway in the Workbench.
 

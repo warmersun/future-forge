@@ -70,7 +70,7 @@ export const WORKBENCH_FLOWS = Object.freeze([
     label: "SIT · Closed World",
     badge: "4 Lenses",
     subtitle: "SIT Lenses → Deliver",
-    description: "Subtract, divide, multiply, or unify using only components already present on site.",
+    description: "Subtract, divide, multiply, or unify an existing idea using only components already present on site.",
     method: "sit",
     steps: [
       { id: "ideate", label: "SIT Lenses" },
@@ -83,7 +83,7 @@ export const WORKBENCH_FLOWS = Object.freeze([
     label: "SCAMPER · Open Remix",
     badge: "7 Lenses",
     subtitle: "SCAMPER Lenses → Deliver",
-    description: "Substitute, combine, adapt, modify, repurpose, eliminate, or reverse an idea.",
+    description: "Substitute, combine, adapt, modify, repurpose, eliminate, or reverse an existing idea.",
     method: "scamper",
     steps: [
       { id: "ideate", label: "SCAMPER Lenses" },
@@ -859,6 +859,56 @@ export function recommendedScamperForSeed(opts = {}) {
 }
 
 /**
+ * Build a plain starter draft from selected Lane 2 Use Cases (concatenated when
+ * multiple Use Cases are selected) so the user never starts from an empty box
+ * and can focus on explaining HOW a more concrete, specific instance works.
+ *
+ * @param {object[]} useCases
+ * @returns {{ title: string, text: string }}
+ */
+export function buildStarterDraftFromUseCases(useCases = []) {
+  const list = (Array.isArray(useCases) ? useCases : []).filter(
+    (u) => u && typeof u === "object"
+  );
+  if (!list.length) return { title: "", text: "" };
+
+  const titles = list
+    .map((u) => String(u.title || "").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  const title = clip(titles.join(" + "), 72);
+
+  const sentences = list
+    .map((u) => {
+      const blurb = String(u.blurb || "").replace(/\s+/g, " ").trim();
+      const t = String(u.title || "").replace(/\s+/g, " ").trim();
+      const raw = blurb || t;
+      if (!raw) return "";
+      return /[.!?]$/.test(raw) ? raw : `${raw}.`;
+    })
+    .filter(Boolean);
+
+  const text = sentences.join(" ").slice(0, 1200).trim();
+  return { title, text };
+}
+
+/**
+ * Build a starter remix draft from an existing concrete Idea or Pathway seed
+ * for SIT / SCAMPER editing.
+ *
+ * @param {object|null|undefined} seed
+ * @returns {{ title: string, text: string }}
+ */
+export function buildStarterDraftFromSeed(seed) {
+  if (!seed || typeof seed !== "object") return { title: "", text: "" };
+  const title = clip(String(seed.title || "").replace(/\s+/g, " ").trim(), 72);
+  const raw = String(seed.howText || seed.title || "").replace(/\s+/g, " ").trim();
+  return {
+    title,
+    text: raw.slice(0, 1200),
+  };
+}
+
+/**
  * Build the tailored Player-Prompt-First guiding question for the active Develop method
  * (`seed`, `sit`, or `scamper`), anchored to the player's Defined HMW brief when present.
  *
@@ -874,6 +924,8 @@ export function buildLensPrompt(method, opts = {}) {
   const seedText = String(opts.seedText || "").trim();
   const seedRef = seedTitle || (seedText ? clip(seedText, 48) : "your active idea");
 
+  const noAiDeal = Boolean(opts.decisionsApiOnly);
+
   if (method === "sit") {
     const lens = SIT_LENSES.find((l) => l.id === opts.sitLens) || SIT_LENSES[0];
     const qByLens = {
@@ -882,10 +934,13 @@ export function buildLensPrompt(method, opts = {}) {
       multiplication: `Copy one part already inside "${seedRef}" and tweak the copy for a second threshold or condition.`,
       addition: `Give a second job to a person, ledger, vehicle, or hardware loop already present in ${place} alongside "${seedRef}".`,
     };
+    const dealSuffix = noAiDeal ? "." : " — or deal AI ideas.";
     return {
       heading: `SIT · ${lens.symbol} ${lens.label}`,
       question: qByLens[lens.id] || lens.hint,
-      hint: hmwBrief ? `Keep aiming at: ${clip(hmwBrief, 120)}` : lens.hint,
+      hint: hmwBrief
+        ? `Tweak the draft below to explain the new HOW (aiming at: ${clip(hmwBrief, 100)})${dealSuffix}`
+        : `${lens.hint} Tweak the draft below to explain the new HOW${dealSuffix}`,
     };
   }
 
@@ -904,10 +959,11 @@ export function buildLensPrompt(method, opts = {}) {
         : scarcity
           ? ` to ease "${scarcity}"`
           : "";
+    const dealSuffix = noAiDeal ? "." : " — or deal AI ideas.";
     return {
       heading: `SCAMPER · ${labels}`,
       question: `Remix "${seedRef}" using ${labels} in ${place}${challengeBit}.`,
-      hint: angleNote || chosen[0].hint,
+      hint: angleNote || `${chosen[0].hint} Tweak the draft below to explain the new HOW${dealSuffix}`,
     };
   }
 
@@ -918,32 +974,38 @@ export function buildLensPrompt(method, opts = {}) {
   const capability = ucTitles.length
     ? ucTitles.slice(0, 2).join(" + ")
     : techName || "your chosen emerging tech";
+  const ucHint = noAiDeal
+    ? "Focus on explaining the HOW — turn the pre-filled general category into a more concrete, specific example (or save it as-is)."
+    : "Focus on explaining the HOW — turn the pre-filled general category into a more concrete, specific example (or save it as-is / deal 3 AI ideas).";
+  const plainHint = noAiDeal
+    ? "Focus on explaining the HOW — come up with a concrete, specific instance or example."
+    : "Focus on explaining the HOW — come up with a concrete, specific instance or example (or deal 3 AI ideas).";
   if (hmwBrief) {
     if (opts.problemFirst && !hasExplicitTech) {
       return {
         heading: "Seed Ideas for Your Brief",
-        question: `What concrete local mechanism answers your "How Might We…" brief in ${place} (${year})?`,
-        hint: "Pick 1–2 emTechs on the Convergence Canvas above if helpful — or write freely and let feasibility assessment link the Use Cases & capability level.",
+        question: `How would a concrete local idea answer your "How Might We…" brief in ${place} (${year})?`,
+        hint: "Focus on explaining the HOW — describe one specific, concrete instance or example. Pick 1–2 emTechs above if helpful, or write freely.",
       };
     }
     return {
       heading: "Seed Ideas for Your Brief",
-      question: `Using ${capability} in ${place} (${year}), what concrete mechanism answers your "How Might We…" brief?`,
-      hint: "Name who operates it, on what hardware, and how the local handoff works — or deal 3 AI ideas.",
+      question: `How can a specific instance of ${capability} answer your "How Might We…" brief in ${place} (${year})?`,
+      hint: ucTitles.length ? ucHint : plainHint,
     };
   }
   const target = scarcity ? `"${scarcity}"` : "the core problem";
   if (opts.problemFirst && !hasExplicitTech) {
     return {
       heading: "Seed Ideas",
-      question: `What local mechanism could relieve ${target} in ${place} (${year})?`,
-      hint: "Ideate freely (or pick tech on the Convergence Canvas above) — assessing your Pathway will trace what emTech & capability level it needs.",
+      question: `How could a concrete local idea relieve ${target} in ${place} (${year})?`,
+      hint: "Focus on explaining the HOW — describe one specific instance or example. Assessing your Pathway will trace what emTech & capability level it needs.",
     };
   }
   return {
     heading: "Seed Ideas",
-    question: `How can ${capability} address ${target} in ${place} (${year})?`,
-    hint: "Write one concrete mechanism sentence (who operates it, on what hardware, with what local handoff) — or deal 3 AI ideas.",
+    question: `How can a specific instance of ${capability} address ${target} in ${place} (${year})?`,
+    hint: ucTitles.length ? ucHint : plainHint,
   };
 }
 

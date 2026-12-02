@@ -151,6 +151,8 @@ import {
   extractDiscoveryClues,
   synthesizeHmwCandidates,
   recommendedScamperForSeed,
+  buildStarterDraftFromUseCases,
+  buildStarterDraftFromSeed,
   buildLensPrompt,
   ingredientToWorkbenchIdea,
   draftToIngredientPartials,
@@ -415,6 +417,9 @@ export function createPathwayWorkshop(api) {
   let wbDraftTitle = "";
   let wbDraftText = "";
   let wbDraftTechId = null;
+  let wbDraftAutoKey = null;
+  let wbDraftDismissedKey = null;
+  let wbDraftUserEdited = false;
   const WORKBENCH_IDEA_CAP = 24;
   let wbDrafts = [];
   let wbStagedIds = [];
@@ -520,6 +525,9 @@ export function createPathwayWorkshop(api) {
     wbDraftTitle = "";
     wbDraftText = "";
     wbDraftTechId = null;
+    wbDraftAutoKey = null;
+    wbDraftDismissedKey = null;
+    wbDraftUserEdited = false;
     wbDrafts = [];
     wbStagedIds = [];
     wbTargetPathwayId = null;
@@ -655,9 +663,29 @@ export function createPathwayWorkshop(api) {
     };
   }
 
+  function hasConcreteRemixTarget(current) {
+    return (
+      wbDrafts.length > 0 ||
+      Object.keys(current?.pathways || {}).length > 0
+    );
+  }
+
   function resolveEffectiveRemixSeed(current, useCases, pathways, activeFocus) {
-    if (wbRemixSeed && wbRemixSeed.howText) return wbRemixSeed;
     const fallbackTechId = boardFlow === "problem-first" ? null : activeFocus;
+    if (wbRemixSeed && wbRemixSeed.howText) {
+      const k = wbRemixSeed.kind;
+      if (k === "draft" && wbDrafts.some((d) => d.id === wbRemixSeed.id)) {
+        return wbRemixSeed;
+      }
+      if (k === "pathway" && pathways.some((p) => p.id === wbRemixSeed.id)) {
+        return wbRemixSeed;
+      }
+      if (k === "roadblock") {
+        const pwAlive = !wbRemixSeed.pathwayId || pathways.some((p) => p.id === wbRemixSeed.pathwayId);
+        if (pwAlive) return wbRemixSeed;
+      }
+      wbRemixSeed = null;
+    }
     if (wbDrafts.length) {
       const top = wbDrafts[0];
       return {
@@ -684,30 +712,6 @@ export function createPathwayWorkshop(api) {
         world: ing?.world || "bits",
       };
     }
-    const selUc = selectedIds()
-      .map((id) => current?.useCases?.[id])
-      .filter(Boolean)[0] || useCases[0] || null;
-    if (selUc) {
-      return {
-        kind: "usecase",
-        id: selUc.id,
-        title: selUc.title,
-        howText: selUc.blurb || selUc.title,
-        techId: selUc.techId || activeFocus || null,
-        world: selUc.world || "bits",
-      };
-    }
-    const tech = fallbackTechId ? techById(fallbackTechId) : null;
-    if (tech) {
-      return {
-        kind: "tech",
-        id: tech.id,
-        title: tech.name,
-        howText: tech.summary || tech.name,
-        techId: tech.id,
-        world: tech.polarity || "bits",
-      };
-    }
     return null;
   }
 
@@ -719,10 +723,67 @@ export function createPathwayWorkshop(api) {
     for (const pw of pathways) {
       out.push({ key: `pathway:${pw.id}`, kind: "pathway", id: pw.id, label: `Pathway · ${pw.title}` });
     }
-    for (const uc of useCases) {
-      out.push({ key: `usecase:${uc.id}`, kind: "usecase", id: uc.id, label: `Use case · ${uc.title}` });
-    }
     return out;
+  }
+
+  function syncWorkbenchDraftPrefill(opts = {}) {
+    const force = Boolean(opts.force);
+    if (!force && wbDraftUserEdited) return false;
+    const current = board();
+    if (!isPathwayBoard(current)) return false;
+
+    if (wbMethod === "sit" || wbMethod === "scamper") {
+      const pathwaysList = Object.values(current.pathways || {}).map((pw) => ({
+        ...pw,
+        title: pw.ingredients.map((i) => i.title).slice(0, 2).join(" + ") || "Pathway",
+        howText: composePathwayHow(pw),
+      }));
+      const seed = resolveEffectiveRemixSeed(
+        current,
+        Object.values(current.useCases || {}),
+        pathwaysList,
+        focusedTechId
+      );
+      if (!seed || !seed.howText) {
+        if (wbDraftAutoKey && wbDraftAutoKey.startsWith("seed:")) {
+          wbDraftTitle = "";
+          wbDraftText = "";
+          wbDraftAutoKey = null;
+        }
+        return false;
+      }
+      const key = `seed:${seed.kind}:${seed.id}`;
+      if (!force && (key === wbDraftAutoKey || key === wbDraftDismissedKey)) return false;
+      const starter = buildStarterDraftFromSeed(seed);
+      wbDraftTitle = starter.title;
+      wbDraftText = starter.text;
+      wbDraftAutoKey = key;
+      wbDraftDismissedKey = null;
+      wbDraftUserEdited = false;
+      return true;
+    }
+
+    // Default: "seed" (Quick Invent / Double Diamond -> Develop)
+    const selectedUcs = selectedIds()
+      .map((id) => current.useCases?.[id])
+      .filter(Boolean);
+    if (!selectedUcs.length) {
+      if (wbDraftAutoKey && wbDraftAutoKey.startsWith("usecases:")) {
+        wbDraftTitle = "";
+        wbDraftText = "";
+        wbDraftAutoKey = null;
+      }
+      return false;
+    }
+    const key = `usecases:${selectedUcs.map((u) => u.id).join(",")}`;
+    if (!force && (key === wbDraftAutoKey || key === wbDraftDismissedKey)) return false;
+    const starter = buildStarterDraftFromUseCases(selectedUcs);
+    wbDraftTitle = starter.title;
+    wbDraftText = starter.text;
+    wbDraftAutoKey = key;
+    wbDraftDismissedKey = null;
+    wbDraftUserEdited = false;
+    return true;
   }
 
   function resolveDiscoveryContext(current, mission, crises) {
@@ -794,6 +855,12 @@ export function createPathwayWorkshop(api) {
       .map((id) => wbDrafts.find((d) => d.id === id))
       .filter(Boolean);
 
+    const canRemix = hasConcreteRemixTarget(current);
+    if ((wbMethod === "sit" || wbMethod === "scamper") && !canRemix) {
+      wbMethod = "seed";
+      wbFlow = "quick";
+      wbRemixSeed = null;
+    }
     const effectiveSeed = resolveEffectiveRemixSeed(current, useCases, pathways, activeFocus);
     const selectedUcs = selectedIds()
       .map((id) => current?.useCases?.[id])
@@ -835,6 +902,7 @@ export function createPathwayWorkshop(api) {
       seedText: effectiveSeed?.howText || "",
       challengerAngle: effectiveSeed?.challengerAngle || null,
       challengerQuestion: effectiveSeed?.challengerQuestion || "",
+      decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
     });
     const budgetEnabled = api.budgetWillEnabled?.() !== false;
     const enforce = enforceWorlds();
@@ -903,6 +971,7 @@ export function createPathwayWorkshop(api) {
       sitLens: wbSitLens,
       scamperLenses: SCAMPER_LENSES,
       scamperLetters: [...wbScamperLetters],
+      canRemix,
       remixSeed: effectiveSeed,
       seedChoices: buildSeedChoices(useCases, pathways),
       prompt,
@@ -2280,6 +2349,10 @@ export function createPathwayWorkshop(api) {
       : selectedUseCaseIds.filter((value) => value !== id);
     const traced = selected ? id : selectedUseCaseIds.at(-1);
     traceSelection = traced ? { type: "usecase", id: traced } : null;
+    wbDraftDismissedKey = null;
+    if (workbenchOpen && wbStep === "ideate" && wbMethod === "seed") {
+      syncWorkbenchDraftPrefill();
+    }
     return true;
   }
 
@@ -4864,6 +4937,7 @@ export function createPathwayWorkshop(api) {
   }
 
   function openWorkbench(opts = {}) {
+    const canRemix = hasConcreteRemixTarget(board());
     workbenchOpen = true;
     wbConvOpen = false;
     if (
@@ -4872,7 +4946,13 @@ export function createPathwayWorkshop(api) {
     ) {
       wbStep = opts.step;
       if (opts.flow && ["quick", "double-diamond", "sit", "scamper"].includes(opts.flow)) {
-        wbFlow = opts.flow;
+        if ((opts.flow === "sit" || opts.flow === "scamper") && !canRemix) {
+          wbFlow = "quick";
+          wbMethod = "seed";
+        } else {
+          wbFlow = opts.flow;
+          if (opts.flow === "sit" || opts.flow === "scamper") wbMethod = opts.flow;
+        }
       }
       wbDiamond =
         wbStep === "discover" || wbStep === "define" ? "problem" : "solution";
@@ -4882,11 +4962,15 @@ export function createPathwayWorkshop(api) {
       wbDiamond = "problem";
       wbStep = wbHmwLocked ? "define" : "discover";
     } else if (opts.method && ["seed", "sit", "scamper"].includes(opts.method)) {
-      wbMethod = opts.method;
+      const targetMethod =
+        (opts.method === "sit" || opts.method === "scamper") && !canRemix
+          ? "seed"
+          : opts.method;
+      wbMethod = targetMethod;
       wbFlow =
-        opts.method === "sit"
+        targetMethod === "sit"
           ? "sit"
-          : opts.method === "scamper"
+          : targetMethod === "scamper"
             ? "scamper"
             : wbFlow === "double-diamond"
               ? "double-diamond"
@@ -4899,6 +4983,13 @@ export function createPathwayWorkshop(api) {
     } else {
       wbStep = "picker";
       wbDiamond = "problem";
+    }
+    if ((wbMethod === "sit" || wbMethod === "scamper") && !canRemix) {
+      wbMethod = "seed";
+      wbFlow = "quick";
+    }
+    if (wbStep === "ideate") {
+      syncWorkbenchDraftPrefill();
     }
     persistLocalWorkbench();
     paint();
@@ -4931,12 +5022,21 @@ export function createPathwayWorkshop(api) {
   function chooseWorkbenchFlow(flowId) {
     const id = String(flowId || "");
     if (!["quick", "double-diamond", "sit", "scamper"].includes(id)) return false;
+    if ((id === "sit" || id === "scamper") && !hasConcreteRemixTarget(board())) {
+      api.flashToast?.(
+        `Create a concrete Idea first to remix with ${id === "sit" ? "SIT" : "SCAMPER"}.`
+      );
+      return false;
+    }
     workbenchOpen = true;
     wbFlow = id;
     wbMethod = id === "sit" ? "sit" : id === "scamper" ? "scamper" : "seed";
     wbStep = id === "double-diamond" ? "discover" : "ideate";
     wbDiamond = wbStep === "discover" ? "problem" : "solution";
     wbConvOpen = false;
+    if (wbStep === "ideate") {
+      syncWorkbenchDraftPrefill({ force: id === "sit" || id === "scamper" });
+    }
     persistLocalWorkbench();
     paint();
     return true;
@@ -4953,6 +5053,13 @@ export function createPathwayWorkshop(api) {
     wbStep = id;
     wbDiamond = id === "discover" || id === "define" ? "problem" : "solution";
     wbConvOpen = false;
+    if (wbStep === "ideate") {
+      if ((wbMethod === "sit" || wbMethod === "scamper") && !hasConcreteRemixTarget(board())) {
+        wbMethod = "seed";
+        wbFlow = "quick";
+      }
+      syncWorkbenchDraftPrefill();
+    }
     persistLocalWorkbench();
     paint();
     return true;
@@ -4990,6 +5097,7 @@ export function createPathwayWorkshop(api) {
       wbStep = wbStep === "define" ? "define" : "discover";
     } else if (wbStep === "picker" || wbStep === "discover" || wbStep === "define") {
       wbStep = "ideate";
+      syncWorkbenchDraftPrefill();
     }
     persistLocalWorkbench();
     paint();
@@ -4998,6 +5106,12 @@ export function createPathwayWorkshop(api) {
 
   function setWorkbenchMethod(method) {
     if (!["seed", "sit", "scamper"].includes(method)) return false;
+    if ((method === "sit" || method === "scamper") && !hasConcreteRemixTarget(board())) {
+      api.flashToast?.(
+        `Create a concrete Idea first to remix with ${method === "sit" ? "SIT" : "SCAMPER"}.`
+      );
+      return false;
+    }
     wbMethod = method;
     wbFlow =
       method === "sit"
@@ -5009,6 +5123,7 @@ export function createPathwayWorkshop(api) {
             : "quick";
     wbDiamond = "solution";
     wbStep = "ideate";
+    syncWorkbenchDraftPrefill({ force: method === "sit" || method === "scamper" });
     persistLocalWorkbench();
     paint();
     return true;
@@ -5285,6 +5400,7 @@ export function createPathwayWorkshop(api) {
     wbHmwLocked = true;
     wbDiamond = "solution";
     wbStep = "ideate";
+    syncWorkbenchDraftPrefill();
     persistLocalWorkbench();
     paint();
     return true;
@@ -5382,19 +5498,11 @@ export function createPathwayWorkshop(api) {
         techStatus: ingredientTechStatus(ing),
         world: ing?.world || "bits",
       };
-    } else if (kind === "usecase") {
-      const uc = current?.useCases?.[targetId];
-      if (!uc) return false;
-      wbRemixSeed = {
-        kind: "usecase",
-        id: uc.id,
-        title: uc.title,
-        howText: uc.blurb || uc.title,
-        techId: uc.techId || focusedTechId || null,
-        world: uc.world || "bits",
-      };
     } else {
       return false;
+    }
+    if (wbMethod === "sit" || wbMethod === "scamper") {
+      syncWorkbenchDraftPrefill({ force: true });
     }
     paint();
     return true;
@@ -5412,6 +5520,7 @@ export function createPathwayWorkshop(api) {
     if (method === "scamper") {
       wbScamperLetters = recommendedScamperForSeed({ seedText: wbRemixSeed?.howText || "" });
     }
+    syncWorkbenchDraftPrefill({ force: true });
     persistLocalWorkbench();
     paint();
     return true;
@@ -5447,6 +5556,7 @@ export function createPathwayWorkshop(api) {
     wbConvOpen = false;
     openChallengerId = null;
     workbenchOpen = true;
+    syncWorkbenchDraftPrefill({ force: true });
     persistLocalWorkbench();
     paint();
     return true;
@@ -5580,9 +5690,12 @@ export function createPathwayWorkshop(api) {
     };
 
     wbDrafts = [idea, ...wbDrafts].slice(0, WORKBENCH_IDEA_CAP);
+    wbDraftDismissedKey = wbDraftAutoKey;
     wbDraftTitle = "";
     wbDraftText = "";
     wbDraftTechId = null;
+    wbDraftAutoKey = null;
+    wbDraftUserEdited = false;
     wbDiamond = "solution";
     persistLocalWorkbench();
     paint();
@@ -5712,6 +5825,12 @@ export function createPathwayWorkshop(api) {
     const selectedUcs = selectedIds()
       .map((id) => current.useCases?.[id])
       .filter(Boolean);
+    const canRemix = hasConcreteRemixTarget(current);
+    if ((wbMethod === "sit" || wbMethod === "scamper") && !canRemix) {
+      wbMethod = "seed";
+      wbFlow = "quick";
+      wbRemixSeed = null;
+    }
     const effectiveSeed = resolveEffectiveRemixSeed(current, useCases, pathways, activeFocus);
 
     let lenses = [];
@@ -5848,6 +5967,16 @@ export function createPathwayWorkshop(api) {
     wbStagedIds = wbStagedIds.filter((x) => x !== id);
     clearCardCollapse("wb-idea", id);
     if (wbDrafts.length === before) return false;
+    if (wbRemixSeed?.kind === "draft" && wbRemixSeed.id === id) {
+      wbRemixSeed = null;
+    }
+    if ((wbMethod === "sit" || wbMethod === "scamper") && !hasConcreteRemixTarget(board())) {
+      wbMethod = "seed";
+      wbFlow = "quick";
+      if (wbStep === "ideate") syncWorkbenchDraftPrefill();
+    } else if ((wbMethod === "sit" || wbMethod === "scamper") && wbStep === "ideate") {
+      syncWorkbenchDraftPrefill();
+    }
     syncTotalRdCount(board());
     persistLocalWorkbench();
     paint();
@@ -5859,6 +5988,14 @@ export function createPathwayWorkshop(api) {
     for (const d of wbDrafts) clearCardCollapse("wb-idea", d.id);
     wbDrafts = [];
     wbStagedIds = [];
+    if (wbRemixSeed?.kind === "draft") wbRemixSeed = null;
+    if ((wbMethod === "sit" || wbMethod === "scamper") && !hasConcreteRemixTarget(board())) {
+      wbMethod = "seed";
+      wbFlow = "quick";
+      if (wbStep === "ideate") syncWorkbenchDraftPrefill();
+    } else if ((wbMethod === "sit" || wbMethod === "scamper") && wbStep === "ideate") {
+      syncWorkbenchDraftPrefill();
+    }
     syncTotalRdCount(board());
     persistLocalWorkbench();
     paint();
@@ -7120,8 +7257,10 @@ export function createPathwayWorkshop(api) {
       persistLocalWorkbench();
     } else if (role === "wb-draft-title") {
       wbDraftTitle = el.value.slice(0, 72);
+      wbDraftUserEdited = true;
     } else if (role === "wb-draft-text") {
       wbDraftText = el.value.slice(0, 1200);
+      wbDraftUserEdited = true;
     } else if (el?.matches?.('#ontology-argument textarea[name="claim"]')) {
       argumentClaim = el.value;
     }
@@ -7629,8 +7768,15 @@ export function createPathwayWorkshop(api) {
     else if (field === "hmw") {
       wbHmwBrief = value;
       persistLocalWorkbench();
-    } else if (field === "idea_title") wbDraftTitle = value;
-    else if (field === "idea") wbDraftText = value;
+    } else if (field === "idea_title") {
+      wbDraftTitle = value;
+      wbDraftUserEdited = true;
+      wbDraftAutoKey = null;
+    } else if (field === "idea") {
+      wbDraftText = value;
+      wbDraftUserEdited = true;
+      wbDraftAutoKey = null;
+    }
     paint();
     const root = rootEl();
     const dialog = root && activeBoardDialog(root);
@@ -8642,27 +8788,39 @@ export function createPathwayWorkshop(api) {
     rollRdOnIngredient,
     assessWorkbenchDraft,
     assessPathwayFeasibility,
-    getWorkbenchState: () => ({
-      open: workbenchOpen,
-      flow: wbFlow,
-      step: wbStep,
-      convOpen: wbConvOpen,
-      convFamilyId: wbConvFamilyId,
-      diamond: wbDiamond,
-      busy: wbLensBusy,
-      busyKind: wbBusyKind,
-      hmwBrief: wbHmwBrief,
-      hmwLocked: wbHmwLocked,
-      method: wbMethod,
-      scarcityFocus: wbScarcityFocus,
-      sitLens: wbSitLens,
-      scamperLetters: [...wbScamperLetters],
-      targetPathwayId: wbTargetPathwayId,
-      ideas: wbDrafts.map((d) => ({ ...d })),
-      drafts: wbDrafts.map((d) => ({ ...d })),
-      stagedIds: [...wbStagedIds],
-      remixSeed: wbRemixSeed ? { ...wbRemixSeed } : null,
-    }),
+    getWorkbenchState: () => {
+      const current = board();
+      const pathwaysList = Object.values(current?.pathways || {}).map((pw) => ({
+        ...pw,
+        title: pw.ingredients.map((i) => i.title).slice(0, 2).join(" + ") || "Pathway",
+        howText: composePathwayHow(pw),
+      }));
+      return {
+        open: workbenchOpen,
+        flow: wbFlow,
+        step: wbStep,
+        convOpen: wbConvOpen,
+        convFamilyId: wbConvFamilyId,
+        diamond: wbDiamond,
+        busy: wbLensBusy,
+        busyKind: wbBusyKind,
+        hmwBrief: wbHmwBrief,
+        hmwLocked: wbHmwLocked,
+        method: wbMethod,
+        scarcityFocus: wbScarcityFocus,
+        sitLens: wbSitLens,
+        scamperLetters: [...wbScamperLetters],
+        targetPathwayId: wbTargetPathwayId,
+        draftTitle: wbDraftTitle,
+        draftText: wbDraftText,
+        canRemix: hasConcreteRemixTarget(current),
+        seedChoices: buildSeedChoices(Object.values(current?.useCases || {}), pathwaysList),
+        ideas: wbDrafts.map((d) => ({ ...d })),
+        drafts: wbDrafts.map((d) => ({ ...d })),
+        stagedIds: [...wbStagedIds],
+        remixSeed: wbRemixSeed ? { ...wbRemixSeed } : null,
+      };
+    },
     getTourUiState: () => {
       const current = board();
       const activeFocus =

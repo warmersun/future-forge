@@ -2265,9 +2265,21 @@ function renderArgumentModal(view, pathways) {
 
 function renderSeedSelector(wb) {
   const choices = wb.seedChoices || [];
-  const activeKey = wb.remixSeed ? `${wb.remixSeed.kind}:${wb.remixSeed.id}` : "";
+  const seed = wb.remixSeed || null;
+  const activeKey = seed
+    ? seed.kind === "roadblock" && seed.pathwayId
+      ? `pathway:${seed.pathwayId}`
+      : `${seed.kind}:${seed.id}`
+    : "";
+  const previewText = String(seed?.howText || "").trim();
+  const previewHtml = previewText
+    ? `<p class="wb-seed-preview">${escapeHtml(previewText)}</p>`
+    : "";
   if (!choices.length) {
-    return `<div class="wb-seed-bar"><span class="wb-seed-bar-label">Seed:</span> <strong>${escapeHtml(wb.remixSeed?.title || "Active Tech")}</strong></div>`;
+    return `<div class="wb-seed-bar">
+      <div class="wb-seed-bar-row"><span class="wb-seed-bar-label">Remixing:</span> <strong>${escapeHtml(seed?.title || "Concrete Idea")}</strong></div>
+      ${previewHtml}
+    </div>`;
   }
   return `<div class="wb-seed-bar">
     <label class="wb-seed-select-wrap">
@@ -2281,6 +2293,7 @@ function renderSeedSelector(wb) {
           .join("")}
       </select>
     </label>
+    ${previewHtml}
   </div>`;
 }
 
@@ -2483,8 +2496,14 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], decisionsApiOnly = fal
 }
 
 function renderWorkbenchPickerStep(wb, pathways) {
-  const cards = WORKBENCH_FLOWS.map(
-    (flow) => `<button type="button" class="ff-method-card${wb.flow === flow.id ? " is-active" : ""}" data-action="wb-choose-flow" data-flow="${escapeHtml(flow.id)}">
+  const canRemix =
+    wb.canRemix !== undefined
+      ? Boolean(wb.canRemix)
+      : (wb.ideas || wb.drafts || []).length > 0 || (pathways || []).length > 0;
+  const cards = WORKBENCH_FLOWS.map((flow) => {
+    const isRemixFlow = flow.id === "sit" || flow.id === "scamper";
+    const locked = isRemixFlow && !canRemix;
+    return `<button type="button" class="ff-method-card${wb.flow === flow.id && !locked ? " is-active" : ""}${locked ? " is-disabled" : ""}" data-action="wb-choose-flow" data-flow="${escapeHtml(flow.id)}"${locked ? ' disabled aria-disabled="true" title="Create a concrete Idea first to remix"' : ""}>
       <div class="ff-method-card-top">
         <span class="ff-method-icon" aria-hidden="true">${flow.icon}</span>
         <span class="ff-method-badge">${escapeHtml(flow.badge)}</span>
@@ -2492,8 +2511,9 @@ function renderWorkbenchPickerStep(wb, pathways) {
       <h3 class="ff-method-title">${escapeHtml(flow.label)}</h3>
       <span class="ff-method-sub">${escapeHtml(flow.subtitle)}</span>
       <p class="ff-method-desc">${escapeHtml(flow.description)}</p>
-    </button>`
-  ).join("");
+      ${locked ? `<span class="ff-method-lock">🔒 Create a concrete Idea first to remix</span>` : ""}
+    </button>`;
+  }).join("");
 
   const existingJump = pathways.length
     ? `<div class="ff-method-footer">
@@ -2805,8 +2825,12 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
     <div class="wb-prompt-box">
       <p class="wb-prompt-q">${escapeHtml(wb.prompt?.question || "")}</p>
       ${wb.prompt?.hint ? `<p class="wb-prompt-hint">${escapeHtml(wb.prompt.hint)}</p>` : ""}
-      <input type="text" class="wb-draft-title-input" data-role="wb-draft-title" maxlength="72" value="${escapeHtml(wb.draftTitle || "")}" placeholder="Short idea title (optional)" />
-      <textarea class="ontology-textarea wb-draft-textarea" data-role="wb-draft-text" rows="2" maxlength="1200" placeholder="Write your own idea in 1–2 concrete sentences…">${escapeHtml(wb.draftText || "")}</textarea>
+      <input type="text" class="wb-draft-title-input" data-role="wb-draft-title" maxlength="72" value="${escapeHtml(wb.draftTitle || "")}" placeholder="Specific idea name (optional)" />
+      <textarea class="ontology-textarea wb-draft-textarea" data-role="wb-draft-text" rows="3" maxlength="1200" placeholder="${
+        wb.method === "sit" || wb.method === "scamper"
+          ? "Edit the remixed draft to explain the new HOW under this lens…"
+          : "Explain the HOW — turn the general use case into a concrete, specific example…"
+      }">${escapeHtml(wb.draftText || "")}</textarea>
       <div class="wb-prompt-actions">
         <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-player-draft">+ Save Idea</button>
         <button type="button" class="btn btn-ghost btn-sm" data-action="wb-add-nonemtech-draft" title="Save what you wrote as an ordinary invention that needs no emerging tech (e.g. build more farms to feed people)">+ Non-emTech Invention</button>
