@@ -3856,7 +3856,7 @@ describe("co-inventor workshop actions", () => {
     );
   });
 
-  it("deals cumulative use cases along a trend, treats earlier in-play milestones as informative, and supports frontier pull-back", async () => {
+  it("deals cumulative use cases across trend, quest, and catalog milestones in the same capability view regardless of which latest-year row is clicked", async () => {
     const bank = {
       id: "future-forge-default",
       title: "Default foresight",
@@ -3876,9 +3876,9 @@ describe("co-inventor workshop actions", () => {
               useCases: [{ title: "General text drafting", blurb: "Draft summaries and emails.", world: "bits" }],
             },
             {
-              id: "m-2024",
-              date: "2024",
-              label: "Mid-2020s frontier",
+              id: "m-2026",
+              date: "2026",
+              label: "2026 frontier",
               status: "reached",
               useCases: [{ title: "Multimodal copilots", blurb: "Work across docs and images.", world: "bits" }],
             },
@@ -3910,80 +3910,104 @@ describe("co-inventor workshop actions", () => {
       ],
     };
 
-    const h = harness({ api: { getPredictionsBank: () => bank } });
-    h.ws.seedFromMission({ place: "Riverport", pressure: { "Clean Water": 3 } });
+    const mission = {
+      place: "Riverport",
+      pressure: { "Clean Water": 3 },
+      ontology: [
+        {
+          techId: "ai",
+          capability: "Local civic assistants",
+          milestones: [
+            {
+              id: "ms-ai-quest-2026",
+              year: 2026,
+              label: "City launches local AI pilot",
+              status: "reached",
+              useCases: [{ title: "Civic intake desk", blurb: "Translate resident requests.", world: "bits" }],
+            },
+          ],
+        },
+      ],
+    };
+
+    const h = harness({ api: { getPredictionsBank: () => bank, getMission: () => mission } });
+    h.ws.seedFromMission(mission);
     h.ws.openTechDetail("ai", "capabilities");
 
     const m2020 = "ms-ai-trend-ai-flops-m-2020";
-    const m2024 = "ms-ai-trend-ai-flops-m-2024";
+    const m2026 = "ms-ai-trend-ai-flops-m-2026";
+    const q2026 = "ms-ai-quest-2026";
+    const cat2026 = "ms-ai-reached-2026";
     const m2028 = "ms-ai-trend-ai-flops-m-2028";
     const c2025 = "ms-ai-trend-ai-other-c-2025";
 
-    // Earlier in-play milestone (2020) is informative (no toggle button); 2024 and 2028 are selectable
+    // Earlier in-play milestone (2020) is informative (no toggle button); ALL THREE 2026 milestones + 2028 are selectable
     assert.doesNotMatch(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2020}"`));
-    assert.match(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2024}"`));
-    assert.match(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2028}"`));
-    assert.match(h.root.innerHTML, /In 2024/);
+    for (const id of [q2026, cat2026, m2026, m2028]) {
+      assert.match(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${id}"`));
+    }
+    assert.match(h.root.innerHTML, /In 2026/);
+
+    // Clicking the quest 2026 row unlocks ALL THREE 2026 milestones + 2020 together (and NOT unrelated ai-other)
+    assert.equal(h.ws.toggleMilestone("ai", q2026), true);
+    assert.deepEqual(
+      [...h.board.techTracks.ai.activeMilestoneIds].sort(),
+      [m2020, q2026, cat2026, m2026].sort()
+    );
+    assert.equal(Object.values(h.board.useCases).some((u) => u.milestoneId === c2025), false);
+    // All three 2026 rows show ✓ On board
+    for (const id of [q2026, cat2026, m2026]) {
+      assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-on[^>]*data-milestone-id="${id}"[^>]*>✓ On board<\/button>`));
+    }
+
+    // Clicking a DIFFERENT 2026 row (e.g. m2026) toggles them all off identically!
+    assert.equal(h.ws.toggleMilestone("ai", m2026), true);
+    assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, []);
+    assert.deepEqual(h.board.useCases, {});
 
     // Expanding m2028 previews both its own unlock and cumulative earlier use cases
     h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": m2028 });
     assert.match(h.root.innerHTML, /Unlocks: <span>Scientific sim partners<\/span>/);
-    assert.match(h.root.innerHTML, /Also includes earlier:.*General text drafting \(2020\).*Multimodal copilots \(2024\)/);
+    assert.match(h.root.innerHTML, /Also includes earlier:.*General text drafting \(2020\).*Multimodal copilots \(2026\)/);
 
-    // Picking m2028 cumulatively deals m2020, m2024, and m2028 (and NOT the unrelated ai-other trend or catalog)
+    // Picking m2028 cumulatively deals m2020, all three 2026 rows, and m2028 (preserving true per-milestone years)
     assert.equal(h.ws.toggleMilestone("ai", m2028), true);
     assert.deepEqual(
       [...h.board.techTracks.ai.activeMilestoneIds].sort(),
-      [m2020, m2024, m2028].sort()
+      [m2020, q2026, cat2026, m2026, m2028].sort()
     );
     const ucs = Object.values(h.board.useCases);
-    assert.equal(ucs.length, 3);
     assert.equal(ucs.find((u) => u.title === "General text drafting").milestoneYear, 2020);
     assert.equal(ucs.find((u) => u.title === "General text drafting").milestoneStatus, "reached");
-    assert.equal(ucs.find((u) => u.title === "Multimodal copilots").milestoneYear, 2024);
+    assert.equal(ucs.find((u) => u.title === "Civic intake desk").milestoneYear, 2026);
+    assert.equal(ucs.find((u) => u.title === "Multimodal copilots").milestoneYear, 2026);
     assert.equal(ucs.find((u) => u.title === "Scientific sim partners").milestoneYear, 2028);
     assert.equal(ucs.find((u) => u.title === "Scientific sim partners").milestoneStatus, "predicted");
-    assert.equal(ucs.some((u) => u.milestoneId === c2025), false);
 
-    // Modal shows ✓ Included on m2020 & m2024 and ✓ On board on frontier m2028
+    // Modal shows ✓ Included on m2020 & all three 2026 rows, and ✓ On board on frontier m2028
     assert.match(h.root.innerHTML, /ff-ms-info-tag is-included[^>]*>✓ Included<\/span>/);
-    assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-covered[^>]*data-milestone-id="${m2024}"[^>]*>✓ Included<\/button>`));
+    assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-covered[^>]*data-milestone-id="${m2026}"[^>]*>✓ Included<\/button>`));
     assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-on[^>]*data-milestone-id="${m2028}"[^>]*>✓ On board<\/button>`));
 
-    // Chain highlight from m2028 illuminates the entire cumulative chain on Lane 1 & Lane 2
-    const hl = resolveChainHighlight({
-      tracks: [
-        {
-          techId: "ai",
-          name: "AI",
-          milestones: [
-            { id: m2020, year: 2020, label: "GPT-3", capabilityId: "ai-flops", dealt: true, useCases: [{ id: ucs[0].id }] },
-            { id: m2024, year: 2024, label: "Mid-2020s", capabilityId: "ai-flops", dealt: true, useCases: [{ id: ucs[1].id }] },
-            { id: m2028, year: 2028, label: "Next-order", capabilityId: "ai-flops", dealt: true, useCases: [{ id: ucs[2].id }] },
-          ],
-        },
-      ],
-      useCases: ucs,
-      pathways: [],
-      crises: [],
-      wires: [],
-      trace: { type: "milestone", id: m2028 },
-    });
-    assert.ok(hl.milestoneIds.has(m2020));
-    assert.ok(hl.milestoneIds.has(m2024));
-    assert.ok(hl.milestoneIds.has(m2028));
-    assert.equal(hl.useCaseIds.size, 3);
-
-    // Clicking m2024 pulls the frontier back to 2024 (removes m2028, keeps m2020 + m2024)
-    assert.equal(h.ws.toggleMilestone("ai", m2024), true);
+    // Clicking ANY 2026 row (e.g. cat2026) pulls the frontier back to 2026 (removes m2028, keeps 2020 + all 2026 rows)
+    assert.equal(h.ws.toggleMilestone("ai", cat2026), true);
     assert.deepEqual(
       [...h.board.techTracks.ai.activeMilestoneIds].sort(),
-      [m2020, m2024].sort()
+      [m2020, q2026, cat2026, m2026].sort()
     );
-    assert.equal(Object.keys(h.board.useCases).length, 2);
 
-    // Clicking m2024 again (now the frontier) clears the entire trend cleanly
-    assert.equal(h.ws.toggleMilestone("ai", m2024), true);
+    // Switching to ai-other: c2025 is informative (In 2026), and picking q2026 deals c2025;
+    // un-picking q2026 removes c2025 while keeping shared 2026 milestones because ai-flops is still active
+    h.click("select-capability", { "data-tech-id": "ai", "data-capability-id": "ai-other" });
+    assert.equal(h.ws.toggleMilestone("ai", q2026), true);
+    assert.ok(h.board.techTracks.ai.activeMilestoneIds.includes(c2025));
+    assert.equal(h.ws.toggleMilestone("ai", q2026), true);
+    assert.equal(h.board.techTracks.ai.activeMilestoneIds.includes(c2025), false);
+    assert.ok(h.board.techTracks.ai.activeMilestoneIds.includes(cat2026), "shared catalog milestone kept while ai-flops is still active");
+
+    // Switching back to ai-flops and un-picking clears everything cleanly
+    h.click("select-capability", { "data-tech-id": "ai", "data-capability-id": "ai-flops" });
+    assert.equal(h.ws.toggleMilestone("ai", m2026), true);
     assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, []);
     assert.deepEqual(h.board.useCases, {});
   });

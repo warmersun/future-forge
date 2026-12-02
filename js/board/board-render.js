@@ -273,9 +273,9 @@ export function resolveChainHighlight(view) {
     const track = tId ? trackById.get(tId) : null;
     label = `${ms.year ? `${ms.year} · ` : ""}${ms.label || ms.id}`;
     const covered = track
-      ? cumulativeMilestonesFor(track.milestones || [], ms).filter(
-          (m) => m.id === ms.id || m.dealt
-        )
+      ? cumulativeMilestonesFor(track.milestones || [], ms, {
+          activeCapabilityId: track.activeTrend?.id || ms.capabilityId || null,
+        }).filter((m) => m.id === ms.id || m.dealt)
       : [ms];
     const coveredIds = new Set(covered.map((m) => m.id));
     for (const id of coveredIds) milestoneIds.add(id);
@@ -1900,7 +1900,8 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
       const isFrontier = m.isFrontier != null ? Boolean(m.isFrontier) : Boolean(m.dealt);
       const isCoveredByLater = Boolean(m.isCoveredByLater);
       const isActive = isFrontier || isCoveredByLater;
-      const infoIncluded = Boolean(m.dealt || isCoveredByLater);
+      const isPickedRow = m.seriesKey ? isActive : Boolean(m.dealt);
+      const infoIncluded = m.seriesKey ? isCoveredByLater : Boolean(m.dealt);
       const infoLabel = infoIncluded
         ? "✓ Included"
         : m.isHistoryAnchor
@@ -1945,7 +1946,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
         ? `<span class="ff-ms-info-tag${infoIncluded ? " is-included" : ""}" title="${escapeHtml(infoTitle)}">${escapeHtml(infoLabel)}</span>`
         : `<button type="button" class="ff-ms-toggle-pill${isFrontier ? " is-on" : isCoveredByLater ? " is-covered" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" title="${escapeHtml(pickTitle)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(isActive)}"`}${pillDisabled ? ' aria-disabled="true"' : ""}>${pickLabel}</button>`;
       const bodyId = `ff-ms-body-${String(m.id).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-      return `<article class="ff-ms-row${m.dealt || isCoveredByLater ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}${isOpen ? " is-open" : ""}${msSideLoaded ? " is-side-loaded" : ""}${isInformative ? " is-informative" : ""}" data-ms-row="${escapeHtml(m.id)}">
+      return `<article class="ff-ms-row${isPickedRow ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}${isOpen ? " is-open" : ""}${msSideLoaded ? " is-side-loaded" : ""}${isInformative ? " is-informative" : ""}" data-ms-row="${escapeHtml(m.id)}">
         <div class="ff-ms-row-head">
           <button type="button" class="ff-ms-row-toggle" data-action="expand-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(bodyId)}">
             <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>

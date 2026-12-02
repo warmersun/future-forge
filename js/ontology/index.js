@@ -360,35 +360,53 @@ export function isForecastEarly(milestone, questYear) {
 }
 
 /**
- * Identify the cumulative progression series a milestone belongs to.
- * - Trend milestones share `trend:<capabilityId>`.
- * - Baseline catalog milestones share `catalog`.
- * - Quest-authored milestones share `quest`.
+ * Standalone milestones (collector cards and supplemental bank grants without a
+ * capabilityId) never accumulate into or from other milestones.
+ *
+ * @param {object|null|undefined} milestone
+ * @returns {boolean}
+ */
+export function isStandaloneMilestone(milestone) {
+  if (!milestone) return true;
+  if (milestone.origin === "collector") return true;
+  if (milestone.origin === "trend" && !milestone.capabilityId) return true;
+  return false;
+}
+
+/**
+ * Identify the cumulative progression series a milestone belongs to within a
+ * capability view.
+ * - Trend milestones belong to `trend:<capabilityId>`.
+ * - Unassigned catalog/quest milestones join `trend:<activeCapabilityId>` when
+ *   viewed/picked inside a capability trend, or `"baseline"` when no trend is active.
  * - Collector cards and standalone supplemental grants return `null`.
  *
  * @param {object|null|undefined} milestone
+ * @param {string|null} [activeCapabilityId]
  * @returns {string|null}
  */
-export function milestoneSeriesKey(milestone) {
-  if (!milestone) return null;
+export function milestoneSeriesKey(milestone, activeCapabilityId = null) {
+  if (!milestone || isStandaloneMilestone(milestone)) return null;
   if (milestone.capabilityId) return `trend:${milestone.capabilityId}`;
-  if (milestone.origin === "catalog") return "catalog";
-  if (milestone.origin === "quest") return "quest";
-  return null;
+  if (activeCapabilityId) return `trend:${activeCapabilityId}`;
+  return "baseline";
 }
 
 /**
  * Return the chronologically ordered milestones unlocked up through `targetMilestone`
- * on the same cumulative series (including same-year siblings, skipping history anchors
- * and empty earlier milestones with no authored use cases).
+ * in the active capability timeline (including all same-year milestones across trend,
+ * catalog, and quest origins, while skipping history anchors, unrelated trends,
+ * collector cards, and empty earlier curve dots).
  *
  * @param {object[]} milestones
  * @param {object|null|undefined} targetMilestone
+ * @param {{ activeCapabilityId?: string|null }} [opts]
  * @returns {object[]}
  */
-export function cumulativeMilestonesFor(milestones, targetMilestone) {
+export function cumulativeMilestonesFor(milestones, targetMilestone, opts = {}) {
   if (!targetMilestone) return [];
-  const key = milestoneSeriesKey(targetMilestone);
+  const capId = targetMilestone.capabilityId || opts?.activeCapabilityId || null;
+  const key = milestoneSeriesKey(targetMilestone, capId);
   if (!key || targetMilestone.isHistoryAnchor) return [targetMilestone];
   const targetYear = Number(targetMilestone.year);
   const list = Array.isArray(milestones) ? milestones : [];
@@ -397,7 +415,7 @@ export function cumulativeMilestonesFor(milestones, targetMilestone) {
   for (const m of list) {
     if (!m || !m.id || seen.has(m.id)) continue;
     if (m.isHistoryAnchor) continue;
-    if (milestoneSeriesKey(m) !== key) continue;
+    if (milestoneSeriesKey(m, capId) !== key) continue;
     if (Number(m.year) > targetYear) continue;
     const hasUses = Array.isArray(m.useCases) && m.useCases.length > 0;
     if (m.id !== targetMilestone.id && !hasUses) continue;
@@ -411,16 +429,17 @@ export function cumulativeMilestonesFor(milestones, targetMilestone) {
 }
 
 /**
- * Return own, inherited (earlier on the same series), and combined cumulative use cases
- * unlocked when reaching `targetMilestone`.
+ * Return own, inherited (earlier/sibling in the same capability timeline), and
+ * combined cumulative use cases unlocked when reaching `targetMilestone`.
  *
  * @param {object[]} milestones
  * @param {object|null|undefined} targetMilestone
+ * @param {{ activeCapabilityId?: string|null }} [opts]
  * @returns {{ own: object[], inherited: object[], all: object[] }}
  */
-export function cumulativeUseCasesFor(milestones, targetMilestone) {
+export function cumulativeUseCasesFor(milestones, targetMilestone, opts = {}) {
   if (!targetMilestone) return { own: [], inherited: [], all: [] };
-  const batch = cumulativeMilestonesFor(milestones, targetMilestone);
+  const batch = cumulativeMilestonesFor(milestones, targetMilestone, opts);
   const own = [];
   const ownKeys = new Set();
   for (const u of targetMilestone.useCases || []) {
@@ -451,22 +470,54 @@ export function cumulativeUseCasesFor(milestones, targetMilestone) {
 }
 
 /**
+ * Compute the active frontier year for a series, ensuring that switching to an
+ * unpicked trend on a multi-trend tech is not falsely treated as picked merely
+ * because shared unassigned catalog/quest milestones were dealt by another trend.
+ *
+ * @param {object[]} milestones
+ * @param {string} seriesKey
+ * @param {Set<string>} activeSet
+ * @param {string|null} [activeCapabilityId]
+ * @returns {{ frontierYear: number|null, dealtInSeries: object[], hasTrendSpecific: boolean, hasDealtTrendSpecific: boolean }}
+ */
+export function seriesFrontierInfo(milestones, seriesKey, activeSet, activeCapabilityId = null) {
+  const inSeries = (Array.isArray(milestones) ? milestones : []).filter(
+    (m) => m && !m.isHistoryAnchor && milestoneSeriesKey(m, activeCapabilityId) === seriesKey
+  );
+  const hasTrendSpecific = inSeries.some((m) => Boolean(m.capabilityId));
+  const dealtInSeries = inSeries.filter((m) => activeSet.has(m.id));
+  const hasDealtTrendSpecific = dealtInSeries.some((m) => Boolean(m.capabilityId));
+  if (hasTrendSpecific && !hasDealtTrendSpecific) {
+    return { frontierYear: null, dealtInSeries, hasTrendSpecific, hasDealtTrendSpecific };
+  }
+  const frontierYear = dealtInSeries.length
+    ? Math.max(...dealtInSeries.map((m) => Number(m.year)))
+    : null;
+  return { frontierYear, dealtInSeries, hasTrendSpecific, hasDealtTrendSpecific };
+}
+
+/**
  * Classify milestones for the emTech details modal & charts:
- * - Only the latest in-play milestone (<= questYear) and future forecast milestones (> questYear)
- *   are selectable per series (plus any standalone milestone or prior-year active frontier).
- * - Earlier in-play milestones and history anchors are informative context.
+ * - All milestones in the latest in-play year (<= questYear) and all future
+ *   forecast milestones (> questYear) are selectable per unified capability
+ *   timeline (plus standalone milestones and any prior-year active frontier).
+ * - Earlier in-play milestones (< latestInPlayYear) and history anchors are
+ *   informative context.
  *
  * @param {object[]} milestones
  * @param {number} [questYear]
  * @param {string[]|Set<string>} [activeMilestoneIds]
+ * @param {{ activeCapabilityId?: string|null }} [opts]
  * @returns {object[]}
  */
 export function classifyMilestonesForModal(
   milestones,
   questYear = 2026,
-  activeMilestoneIds = []
+  activeMilestoneIds = [],
+  opts = {}
 ) {
   const y = Number(questYear);
+  const activeCapId = opts?.activeCapabilityId || null;
   const activeSet =
     activeMilestoneIds instanceof Set
       ? activeMilestoneIds
@@ -475,38 +526,35 @@ export function classifyMilestonesForModal(
     (a, b) => Number(a.year) - Number(b.year) || String(a.id).localeCompare(String(b.id))
   );
 
-  const seriesInfo = new Map();
+  const seriesKeys = new Set();
   for (const m of sorted) {
-    const key = milestoneSeriesKey(m);
-    if (!key || m.isHistoryAnchor) continue;
-    if (!seriesInfo.has(key)) {
-      seriesInfo.set(key, {
-        latestInPlay: null,
-        frontierYear: null,
-        latestDealtInFrontierYear: null,
-      });
-    }
-    const info = seriesInfo.get(key);
-    const mYear = Number(m.year);
-    if (mYear <= y) {
-      info.latestInPlay = m;
-    }
-    if (activeSet.has(m.id)) {
-      if (info.frontierYear == null || mYear > info.frontierYear) {
-        info.frontierYear = mYear;
-        info.latestDealtInFrontierYear = m;
-      } else if (mYear === info.frontierYear) {
-        info.latestDealtInFrontierYear = m;
-      }
-    }
+    const key = milestoneSeriesKey(m, activeCapId);
+    if (key && !m.isHistoryAnchor) seriesKeys.add(key);
+  }
+
+  const seriesInfo = new Map();
+  for (const key of seriesKeys) {
+    const inSeries = sorted.filter(
+      (m) => !m.isHistoryAnchor && milestoneSeriesKey(m, activeCapId) === key
+    );
+    const inPlayYears = inSeries
+      .map((m) => Number(m.year))
+      .filter((yr) => Number.isFinite(yr) && yr <= y);
+    const latestInPlayYear = inPlayYears.length ? Math.max(...inPlayYears) : null;
+    const frontier = seriesFrontierInfo(sorted, key, activeSet, activeCapId);
+    seriesInfo.set(key, {
+      latestInPlayYear,
+      ...frontier,
+    });
   }
 
   return sorted.map((m) => {
-    const key = milestoneSeriesKey(m);
+    const key = milestoneSeriesKey(m, activeCapId);
     const dealt = activeSet.has(m.id);
     const mYear = Number(m.year);
-    const cumBatch = cumulativeMilestonesFor(sorted, m);
-    const cumUcs = cumulativeUseCasesFor(sorted, m);
+    const cumOpts = { activeCapabilityId: m.capabilityId || activeCapId };
+    const cumBatch = cumulativeMilestonesFor(sorted, m, cumOpts);
+    const cumUcs = cumulativeUseCasesFor(sorted, m, cumOpts);
     const cumulativeMilestoneIds = cumBatch.map((item) => item.id);
 
     if (!key) {
@@ -546,24 +594,23 @@ export function classifyMilestonesForModal(
     }
 
     const info = seriesInfo.get(key);
-    const isLatestInPlay = Boolean(info?.latestInPlay && info.latestInPlay.id === m.id);
+    const isLatestInPlay = Boolean(
+      info?.latestInPlayYear != null && mYear === info.latestInPlayYear
+    );
     const frontierYear = info?.frontierYear ?? null;
     const isFuture = mYear > y;
-    const isPriorFrontierAnchor = Boolean(
-      !isFuture &&
-        frontierYear != null &&
-        frontierYear <= y &&
-        info?.latestDealtInFrontierYear?.id === m.id
+    const isPriorFrontier = Boolean(
+      !isFuture && frontierYear != null && frontierYear <= y && mYear === frontierYear
     );
-    const selectable = isFuture || isLatestInPlay || isPriorFrontierAnchor;
+    const selectable = isFuture || isLatestInPlay || isPriorFrontier;
     const isFrontier = Boolean(
-      selectable && dealt && frontierYear != null && mYear === frontierYear
+      selectable && frontierYear != null && mYear === frontierYear
     );
     const isCoveredByLater = Boolean(
       !isFrontier && frontierYear != null && mYear <= frontierYear
     );
     const includedAtYear =
-      !selectable && info?.latestInPlay ? Number(info.latestInPlay.year) : null;
+      !selectable && info?.latestInPlayYear != null ? info.latestInPlayYear : null;
 
     return {
       ...m,
