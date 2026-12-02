@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { puzzleSnapshot, wrapText, puzzleBriefBlocks, puzzleDeltaColor, puzzleMeter, puzzleHasPendingEvaluation } from './puzzle-share.js';
+import { puzzleSnapshot, wrapText, puzzleBriefBlocks, puzzleDeltaColor, puzzleMeter, puzzleHasPendingEvaluation, renderPuzzleBoard } from './puzzle-share.js';
 import { seedCrisisBoard } from './board/board-state.js';
-import { createPathway, pathwayContentFingerprint, plugWire } from './board/pathway-model.js';
+import { createPathway, addTechTrack, pathwayContentFingerprint, plugWire } from './board/pathway-model.js';
 
 function fixture() {
   const mission = { title: 'The next move', briefMd: '## Your job\n\nKeep the town dry.', pressure: { Floods: 3 }, pressureDesc: { Floods: 'Water enters homes.' }, winMax: { Floods: 1 } };
@@ -151,4 +151,61 @@ test('share gating waits for live scores and tile work, but not empty boards or 
   assert.equal(puzzleHasPendingEvaluation(source.board), false);
   source.idea.timingPending = true;
   assert.equal(puzzleHasPendingEvaluation(source.board), true);
+});
+
+test('renderPuzzleBoard draws direct Lane 1 Tech -> Lane 3 Pathway wire when Lane 2 is bypassed', async (t) => {
+  const prevDoc = globalThis.document;
+  const prevImage = globalThis.Image;
+  const moves = [];
+  const curves = [];
+  t.after(() => {
+    globalThis.document = prevDoc;
+    globalThis.Image = prevImage;
+  });
+  globalThis.Image = class {
+    set src(_v) { queueMicrotask(() => this.onload?.()); }
+  };
+  globalThis.document = {
+    createElement: () => ({
+      width: 0,
+      height: 0,
+      toDataURL: () => 'data:image/png;base64,AA==',
+      getContext: () => ({
+        font: '',
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 1,
+        textBaseline: 'top',
+        measureText: (txt) => ({ width: String(txt || '').length * 8 }),
+        fillRect() {},
+        fillText() {},
+        beginPath() {},
+        moveTo(x, y) { moves.push([x, y]); },
+        lineTo() {},
+        quadraticCurveTo() {},
+        bezierCurveTo(c1x, c1y, c2x, c2y, x2, y2) {
+          curves.push({ from: moves.at(-1), to: [x2, y2] });
+        },
+        arc() {},
+        closePath() {},
+        fill() {},
+        stroke() {},
+        save() {},
+        restore() {},
+        setLineDash() {},
+      }),
+    }),
+  };
+
+  const source = fixture();
+  source.board = addTechTrack(source.board, 'ai');
+  const snap = puzzleSnapshot(source);
+  assert.deepEqual(snap.renderBoard.useCases, {});
+  await renderPuzzleBoard(snap);
+
+  // Lane 1 right edge = 28 + 16 + (426 - 32) = 438; Lane 3 left edge = 28 + 2*(426+52) + 16 = 1000
+  assert.ok(
+    curves.some((c) => c.from?.[0] === 438 && c.to?.[0] === 1000),
+    `expected direct Lane 1 -> Lane 3 curve, got ${JSON.stringify(curves)}`
+  );
 });

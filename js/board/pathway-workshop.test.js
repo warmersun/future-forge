@@ -22,6 +22,7 @@ import assert from "node:assert/strict";
 import { resolveWorkshopTool } from "../workshop-tools.js";
 import { voiceWireContext } from "../voice-context.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
+import { findUnusedItems } from "./pathway-model.js";
 import { clearCaptainLog, listCaptainLog } from "../captain-log.js?v=crisis-role-3";
 import { resolveTechTrack } from "../ontology/index.js";
 import { localCoInvent } from "../server/co-invent-local.mjs";
@@ -4016,5 +4017,100 @@ describe("co-inventor workshop actions", () => {
     assert.equal(h.ws.deleteWorkbenchIdea(saved.id), true);
     assert.equal(h.ws.getWorkbenchState().canRemix, false);
     assert.equal(h.ws.getWorkbenchState().method, "seed");
+  });
+
+  it("allows bypassing Lane 2 Use Cases via Tech Catalog + Add, Tech Detail Invent CTA, Lane 1 Invent CTA, and Ideate emTech chips", async () => {
+    const assessCalls = [];
+    const h = harness({
+      api: {
+        coInvent: async (mode, _msg, ctx) => {
+          h.calls.push(mode);
+          if (mode === "assess-feasibility") {
+            assessCalls.push(ctx);
+            return { timing: { level: "green", reason: "Solar microgrids deploy directly in 2026." } };
+          }
+          return localCoInvent({ mode, context: ctx });
+        },
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Sunridge",
+      pressure: { "Power Outages": 3 },
+      spotlight: { techId: "drones" },
+    });
+
+    // 1. Tech Catalog renders + Add button alongside pick-tech; clicking + Add adds to Lane 1 without leaving catalog
+    h.ws.openTechCatalog();
+    h.click("expand-tech-family", { "data-family-id": "energy" });
+    assert.match(h.root.innerHTML, /data-action="quick-add-tech" data-tech-id="solar"/);
+    assert.equal(h.ws.quickAddTech("solar"), true);
+    assert.ok(h.board.techTracks.solar, "solar added straight to Lane 1");
+    assert.match(h.root.innerHTML, /id="ontology-tech-picker"/, "stays in catalog after + Add");
+    assert.match(h.root.innerHTML, /data-action="quick-add-tech" data-tech-id="solar"[^>]*>✓ On board</);
+    // Clicking again removes unused tech cleanly
+    assert.equal(h.ws.quickAddTech("solar"), true);
+    assert.equal(h.board.techTracks.solar, undefined);
+
+    // 2. Tech Detail modal offers "Invent with <Tech> →" which opens Workbench Method Picker with that tech focused
+    h.ws.openTechDetail("solar", "capabilities");
+    assert.match(h.root.innerHTML, /data-action="invent-with-tech" data-tech-id="solar"/);
+    assert.match(h.root.innerHTML, /Invent with Solar Power →/);
+    h.click("invent-with-tech", { "data-tech-id": "solar" });
+    assert.equal(h.ws.getWorkbenchState().open, true);
+    assert.equal(h.ws.getWorkbenchState().step, "picker");
+    assert.equal(h.root.innerHTML.includes('id="ontology-tech-detail"'), false);
+
+    // 3. Closing Workbench shows Lane 1 Invent -> CTA, optional Lane 2 copy, and Lane 3 "Invent with Solar Power ->" CTA
+    h.ws.closeWorkbench();
+    assert.match(h.root.innerHTML, /data-action="invent-with-tech" data-tech-id="solar"/);
+    assert.match(h.root.innerHTML, /Unlock building blocks <span class="ontology-optional-pill">Optional<\/span>/);
+    assert.match(h.root.innerHTML, /✨ Invent with Solar Power →/);
+
+    // 4. Inside Ideate (with 0 Use Cases), Lane 1 emTech chips and Pair from all techs are shown
+    assert.equal(h.ws.quickAddTech("battery"), true);
+    assert.ok(h.board.techTracks.battery);
+    h.ws.openWorkbenchForTech("solar");
+    assert.equal(h.ws.chooseWorkbenchFlow("quick"), true);
+    assert.match(h.root.innerHTML, /Using emTech:/);
+    assert.match(h.root.innerHTML, /data-action="wb-toggle-ideate-tech" data-tech-id="solar"/);
+    assert.match(h.root.innerHTML, /data-action="wb-toggle-ideate-tech" data-tech-id="battery"/);
+    assert.match(h.root.innerHTML, /data-action="wb-toggle-tech-pair"/);
+    assert.doesNotMatch(h.root.innerHTML, /data-action="wb-toggle-conv"/);
+
+    // Clicking a 2nd Lane 1 chip pairs both for direct Convergence; clicking Battery back off leaves Solar
+    h.click("wb-toggle-ideate-tech", { "data-tech-id": "battery" });
+    const pairedIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Solar battery microgrid",
+      howText: "Solar panels charge clinic battery banks across Sunridge ridges.",
+    });
+    assert.equal(pairedIdea.techId, "solar");
+    assert.equal(pairedIdea.secondaryTechId, "battery");
+
+    // Toggle Battery off so only Solar is selected, write a single-tech idea, and start a Pathway bypassing Lane 2
+    h.click("wb-toggle-ideate-tech", { "data-tech-id": "battery" });
+    const directIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Clinic Solar Bank",
+      howText: "Rooftop solar panels feed clinic vaccine fridges directly during grid blackouts.",
+    });
+    assert.equal(directIdea.techId, "solar");
+    assert.equal(directIdea.secondaryTechId, null);
+    assert.deepEqual(directIdea.useCaseIds, []);
+    await flush();
+
+    // Assessed against Solar directly without backcast auto-populating Lane 2
+    assert.equal(assessCalls.at(-1).backcastCandidates, undefined);
+    assert.deepEqual(assessCalls.at(-1).selectedTechIds, ["solar"]);
+    assert.equal(h.ws.startPathwayFromIdea(directIdea.id), true);
+    await flush();
+
+    assert.deepEqual(h.board.useCases, {}, "Lane 2 remains empty when bypassed");
+    assert.deepEqual(h.board.techTracks.solar.activeMilestoneIds, [], "no milestone auto-dealt");
+    h.ws.closeWorkbench();
+
+    // Direct Lane 1 -> Lane 3 port wiring and unused-item retention
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.match(h.root.innerHTML, new RegExp(`data-port-pw-in="${pwId}"[^>]*data-from-techs="solar"`));
+    assert.match(h.root.innerHTML, /is-tech-port is-lit[^"]*" data-port-tech="solar"/);
+    assert.equal(findUnusedItems(h.board, { focusedTechId: "solar" }).techIds.includes("solar"), false);
   });
 });

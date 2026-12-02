@@ -737,8 +737,8 @@ export function renderOntologyBoard(view) {
           <p class="ontology-empty">Assessing a Pathway populates the functional use cases it relies on here — or define your own below.</p>
         </div>`
       : `<div class="ontology-empty-card">
-          <p class="ontology-empty-title">Unlock building blocks</p>
-          <p class="ontology-empty">Pick a milestone in Lane 1 to deal use cases here, or define your own.</p>
+          <p class="ontology-empty-title">Unlock building blocks <span class="ontology-optional-pill">Optional</span></p>
+          <p class="ontology-empty">Pick a milestone in Lane 1 to deal use cases here, define your own — or invent straight from an emTech in Lane 1.</p>
         </div>`;
 
   const customTechField =
@@ -789,13 +789,17 @@ export function renderOntologyBoard(view) {
   const inventCtaLabel =
     selected.size > 0
       ? `✨ Invent from ${selected.size} selected Use Case${selected.size === 1 ? "" : "s"} →`
-      : "+ Invent Pathway →";
+      : !isProblemFirst && focusedTechName
+        ? `✨ Invent with ${escapeHtml(focusedTechName)} →`
+        : "+ Invent Pathway →";
   const inventCtaSub =
     selected.size > 0
       ? "Choose Quick Develop, Double Diamond, SIT, or SCAMPER"
       : isProblemFirst
         ? "Frame tensions, choose a method, and assemble a Pathway"
-        : "Generate or write ideas, combine them, and score";
+        : focusedTechName
+          ? `Use ${focusedTechName} directly (Lane 2 optional), or choose a method`
+          : "Generate or write ideas, combine them, and score";
   const inventCtaCard = `<button type="button" class="ontology-dashed-cta is-invent-pathway${selected.size > 0 ? " has-selection" : ""}" id="btn-open-workbench" data-action="open-workbench-picker">
       <span class="ontology-dashed-cta-title">${inventCtaLabel}</span>
       <span class="ontology-dashed-cta-sub">${escapeHtml(inventCtaSub)}</span>
@@ -1208,8 +1212,14 @@ function renderTrack(
     ${
       pickedMilestones.length
         ? `<div class="ontology-spine is-birdseye">${pickedMilestones.map(renderPickedMilestoneRow).join("")}</div>
-           <button type="button" class="ontology-tech-explore-link" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}">+ Pick milestones / Explore →</button>`
-        : `<button type="button" class="ontology-tech-explore-cta" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}">Explore capabilities &amp; pick a milestone →</button>`
+           <div class="ontology-tech-card-actions">
+             <button type="button" class="ontology-tech-explore-link" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}">+ Pick milestones / Explore →</button>
+             <button type="button" class="ontology-tech-invent-cta" data-action="invent-with-tech" data-tech-id="${escapeHtml(track.techId)}" title="Skip Lane 2 Use Cases and invent directly with ${escapeHtml(track.name || track.techId)}">✨ Invent →</button>
+           </div>`
+        : `<div class="ontology-tech-card-actions is-empty">
+             <button type="button" class="ontology-tech-explore-cta" data-action="open-tech-detail" data-tech-id="${escapeHtml(track.techId)}">Explore capabilities &amp; pick a milestone →</button>
+             <button type="button" class="ontology-tech-invent-cta" data-action="invent-with-tech" data-tech-id="${escapeHtml(track.techId)}" title="Skip Lane 2 Use Cases and invent directly with ${escapeHtml(track.name || track.techId)}">✨ Invent →</button>
+           </div>`
     }
     ${
       Array.isArray(track.capabilityGaps) && track.capabilityGaps.length
@@ -1991,6 +2001,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
             <button type="button" class="ff-modal-tab${tab === "learn" ? " is-active" : ""}" data-action="tech-modal-tab" data-tab="learn" role="tab" aria-selected="${tab === "learn"}">📖 About</button>
           </div>
           <div class="ff-fullscreen-head-right">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="invent-with-tech" data-tech-id="${escapeHtml(track.techId)}" title="Skip Lane 2 Use Cases and invent directly with ${escapeHtml(track.name || track.techId)}">✨ Invent with ${escapeHtml(track.name || track.techId)} →</button>
             <button type="button" class="btn btn-primary btn-sm" data-action="close-tech-modal">Done → Back to 4-Lane View</button>
           </div>
         </header>
@@ -2015,6 +2026,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
         </span>
         <span class="ontology-picker-why">${escapeHtml(showHints ? tech.why || "" : tech.genericSummary || tech.why || "")}</span>
       </button>
+      <button type="button" class="ontology-picker-add-btn${tech.onBoard ? " is-on" : ""}" data-action="quick-add-tech" data-tech-id="${escapeHtml(tech.id)}" aria-pressed="${tech.onBoard ? "true" : "false"}" title="${tech.onBoard ? "Already in Lane 1 (click to remove if unused)" : "Add straight to Lane 1 without opening details"}">${tech.onBoard ? "✓ On board" : "+ Add"}</button>
     </div>`;
   };
 
@@ -2332,7 +2344,7 @@ function renderConvergencePopover(wb) {
       </div>
       <div class="wb-conv-panel-actions">
         ${hintBtn}
-        <button type="button" class="ontology-link-btn" data-action="wb-toggle-conv">Done ×</button>
+        <button type="button" class="ontology-link-btn" data-action="${isProblemFirst ? "wb-toggle-conv" : "wb-toggle-tech-pair"}">Done ×</button>
       </div>
     </header>
     <div class="wb-conv-chips is-families">${famButtons}</div>
@@ -2596,7 +2608,9 @@ function renderWorkbenchDefineStep(wb) {
 function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
   const ideasBusy = Boolean(wb.busy && (!wb.busyKind || wb.busyKind === "ideas"));
   const activeFlow = wb.flow === "sit" || wb.flow === "scamper" ? wb.flow : wb.flow === "double-diamond" ? "double-diamond" : "quick";
-  const canPairTechs = view.boardFlow === "problem-first" && wb.method === "seed";
+  const pickedUcs = wb.method === "seed" ? useCases.filter((u) => selected.has(u.id)) : [];
+  const canPairTechs =
+    wb.method === "seed" && (view.boardFlow === "problem-first" || pickedUcs.length === 0);
 
   let methodControlsHtml = "";
   let aiDealBtns = "";
@@ -2663,11 +2677,33 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
       ${ideasBusy ? `<span class="ontology-spinner" aria-hidden="true"></span> Dealing…` : `✨ Deal ${n} SCAMPER ${n === 1 ? "Idea" : "Ideas"} (AI)`}
     </button>`;
   } else {
-    const pickedUcs = useCases.filter((u) => selected.has(u.id));
     const pair = wb?.convergence?.pairAnalysis;
-    const convPairLabel = pair?.techA
-      ? `⚡ ${pair.techA.name}${pair.techB ? ` × ${pair.techB.name}` : ""}`
-      : "⚡ Pair Techs (Convergence)";
+    const isProblemFirst = view.boardFlow === "problem-first";
+    const convPairLabel =
+      isProblemFirst
+        ? pair?.techA
+          ? `⚡ ${pair.techA.name}${pair.techB ? ` × ${pair.techB.name}` : ""}`
+          : "⚡ Pair Techs (Convergence)"
+        : pair?.techA && pair?.techB
+          ? `⚡ ${pair.techA.name} × ${pair.techB.name}`
+          : "⚡ Pair from all techs";
+    const tracks = Array.isArray(view?.tracks) ? view.tracks : [];
+    const selectedTechIds = Array.isArray(wb?.selectedTechIds) ? wb.selectedTechIds : [];
+    const selectedTechSet = new Set(selectedTechIds);
+    const trackMap = new Map(tracks.map((t) => [t.techId, t]));
+    const ideateTechChips =
+      !isProblemFirst && pickedUcs.length === 0
+        ? [
+            ...tracks.map((t) => ({ id: t.techId, name: t.name || t.techId, icon: t.icon || "" })),
+            ...selectedTechIds
+              .filter((id) => !trackMap.has(id))
+              .map((id) => {
+                const meta = TECHS.find((t) => t.id === id);
+                return meta ? { id: meta.id, name: meta.name, icon: meta.icon || "" } : null;
+              })
+              .filter(Boolean),
+          ]
+        : [];
     const ucStrip = pickedUcs.length
       ? `<div class="wb-seed-ucs"><span class="wb-seed-ucs-label">Use case${pickedUcs.length === 1 ? "" : "s"}:</span>${pickedUcs
           .map(
@@ -2675,11 +2711,20 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
               `<span class="wb-seed-uc-chip" title="${escapeHtml(u.techName || u.techId || "Use case")}"><span class="wb-seed-uc-icon" aria-hidden="true">${escapeHtml(useCaseTechEmoji(u))}</span> ${escapeHtml(u.title)} <button type="button" class="ontology-chip-x" data-action="toggle-use" data-id="${escapeHtml(u.id)}" aria-label="Unselect ${escapeHtml(u.title)}">×</button></span>`
           )
           .join("")}</div>`
-      : "";
+      : ideateTechChips.length
+        ? `<div class="wb-seed-ucs wb-seed-techs"><span class="wb-seed-ucs-label">Using emTech:</span>${ideateTechChips
+            .map(
+              (t) =>
+                `<button type="button" class="wb-seed-tech-chip${selectedTechSet.has(t.id) ? " is-on" : ""}" data-action="wb-toggle-ideate-tech" data-tech-id="${escapeHtml(t.id)}" aria-pressed="${selectedTechSet.has(t.id) ? "true" : "false"}" title="Click to invent with ${escapeHtml(t.name)} (or select 2 for Convergence)">${t.icon ? `<span class="wb-seed-uc-icon" aria-hidden="true">${escapeHtml(t.icon)}</span>` : ""}${escapeHtml(t.name)}</button>`
+            )
+            .join("")}${selectedTechIds.length >= 2 ? `<span class="ontology-badge is-conv" title="Direct 2-tech Convergence pair">⚡ Pair</span>` : ""}</div>`
+        : "";
+    const pairAction = isProblemFirst ? "wb-toggle-conv" : "wb-toggle-tech-pair";
+    const pairOpen = isProblemFirst ? wb.convOpen : wb.techPairOpen;
     methodControlsHtml = ucStrip || canPairTechs ? `<div class="wb-method-panel is-seed ff-seed-bar">
       ${ucStrip}
       ${canPairTechs ? `<div class="ff-seed-helpers">
-        <button type="button" class="btn btn-ghost btn-sm${wb.convOpen ? " is-on" : ""}" data-action="wb-toggle-conv">${escapeHtml(convPairLabel)}</button>
+        <button type="button" class="btn btn-ghost btn-sm${pairOpen ? " is-on" : ""}" data-action="${pairAction}">${escapeHtml(convPairLabel)}</button>
       </div>` : ""}
     </div>` : "";
     aiDealBtns = `<button type="button" class="btn btn-secondary btn-sm${ideasBusy ? " is-busy" : ""}" data-action="wb-deal-ai" data-scope="focused" ${wb.busy ? "disabled" : ""}>
@@ -2687,7 +2732,10 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
     </button>`;
   }
 
-  const convPopover = canPairTechs && wb.convOpen ? renderConvergencePopover(wb) : "";
+  const convPopover =
+    canPairTechs && (view.boardFlow === "problem-first" ? wb.convOpen : wb.techPairOpen)
+      ? renderConvergencePopover(wb)
+      : "";
 
   const hasBrief = Boolean(String(wb.hmwBrief || "").trim());
   const hmwBanner =
@@ -2779,7 +2827,11 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
       <textarea class="ontology-textarea wb-draft-textarea" data-role="wb-draft-text" rows="3" maxlength="1200" placeholder="${
         wb.method === "sit" || wb.method === "scamper"
           ? "Edit the remixed draft to explain the new HOW under this lens…"
-          : "Explain the HOW — turn the general use case into a concrete, specific example…"
+          : pickedUcs.length > 0
+            ? "Explain the HOW — turn the general use case into a concrete, specific example…"
+            : (wb.selectedTechIds || []).length > 0
+              ? "Explain the HOW — describe a concrete way to apply this emTech here…"
+              : "Explain the HOW — describe a concrete local idea…"
       }">${escapeHtml(wb.draftText || "")}</textarea>
       <div class="wb-prompt-actions">
         <button type="button" class="btn btn-primary btn-sm" data-action="wb-add-player-draft">+ Save Idea</button>

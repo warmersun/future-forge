@@ -435,9 +435,20 @@ async function renderPathwayPuzzle(board, snapshot = {}) {
     const pIn = pathIn.get(pw.id);
     if (!pIn) continue;
     const ucIds = new Set((pw.ingredients || []).flatMap(i => i.useCaseIds || []));
+    const coveredTechIds = new Set();
     for (const ucId of ucIds) {
       const uOut = useOut.get(ucId);
+      if (uOut?.techId) coveredTechIds.add(uOut.techId);
       drawCurve(uOut, pIn, uOut?.early ? '#e11d48' : 'rgba(56, 189, 248, 0.65)', Boolean(uOut?.early), 2.8);
+    }
+    const directTechIds = new Set(
+      (pw.ingredients || [])
+        .map(i => i.techId || i.proposedTechId)
+        .filter(tid => Boolean(tid) && !coveredTechIds.has(tid))
+    );
+    for (const tid of directTechIds) {
+      const tOut = techOut.get(tid);
+      drawCurve(tOut, pIn, 'rgba(56, 189, 248, 0.65)', false, 2.8);
     }
   }
 

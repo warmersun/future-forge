@@ -352,6 +352,7 @@ describe("resolveTourStep", () => {
       })
     );
     assert.equal(l2.id, "L2");
+    assert.match(l2.body, /Invent/);
     assert.equal(
       l2.target.selector,
       '#ontology-lane-tech [data-action="open-tech-detail"]'
