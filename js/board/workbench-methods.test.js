@@ -40,6 +40,8 @@ import {
   extractDiscoveryClues,
   synthesizeHmwCandidates,
   recommendedScamperForSeed,
+  buildStarterDraftFromUseCases,
+  buildStarterDraftFromSeed,
   buildLensPrompt,
   ingredientToWorkbenchIdea,
   draftToIngredientPartials,
@@ -378,5 +380,62 @@ describe("workbench-methods", () => {
     const energy = canvas.families.find((f) => f.id === "energy");
     assert.equal(energy.isMulti, true);
     assert.equal(energy.hasSelectedMember, true);
+  });
+
+  it("builds starter drafts from single or concatenated Use Cases and from remix seeds, and frames HOW wording", () => {
+    assert.deepEqual(buildStarterDraftFromUseCases([]), { title: "", text: "" });
+
+    const single = buildStarterDraftFromUseCases([
+      {
+        id: "uc-1",
+        title: "Room server box",
+        blurb: "Store records, lessons, and maps inside a building when internet fails",
+      },
+    ]);
+    assert.equal(single.title, "Room server box");
+    assert.equal(
+      single.text,
+      "Store records, lessons, and maps inside a building when internet fails."
+    );
+
+    const multi = buildStarterDraftFromUseCases([
+      {
+        id: "uc-1",
+        title: "Room server box",
+        blurb: "Store records and lessons locally offline.",
+      },
+      {
+        id: "uc-2",
+        title: "Critical-load islanding",
+        blurb: "Keep clinic fridges and lights running when the main grid drops",
+      },
+    ]);
+    assert.equal(multi.title, "Room server box + Critical-load islanding");
+    assert.equal(
+      multi.text,
+      "Store records and lessons locally offline. Keep clinic fridges and lights running when the main grid drops."
+    );
+
+    const seedDraft = buildStarterDraftFromSeed({
+      kind: "draft",
+      id: "idea-1",
+      title: "USB Study Kit",
+      howText: "Pre-loaded study sticks plug into secondhand laptops during night school.",
+    });
+    assert.equal(seedDraft.title, "USB Study Kit");
+    assert.equal(
+      seedDraft.text,
+      "Pre-loaded study sticks plug into secondhand laptops during night school."
+    );
+
+    const p = buildLensPrompt("seed", {
+      place: "North Stack",
+      year: 2026,
+      scarcity: "Learning",
+      useCaseTitles: ["Room server box"],
+    });
+    assert.match(p.question, /specific instance/i);
+    assert.match(p.hint, /HOW/i);
+    assert.match(p.hint, /concrete, specific example/i);
   });
 });

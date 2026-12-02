@@ -17868,9 +17868,16 @@ body.ontology-board .wb-pair-badge.is-warn {
 /* SIT 2×2 & SCAMPER 7-Pill Bar */
 body.ontology-board .wb-seed-bar {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 0.35rem;
   font-size: 0.72rem;
+}
+
+body.ontology-board .wb-seed-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
 }
 
 body.ontology-board .wb-seed-select-wrap {
@@ -17878,6 +17885,17 @@ body.ontology-board .wb-seed-select-wrap {
   align-items: center;
   gap: 0.38rem;
   width: 100%;
+}
+
+body.ontology-board .wb-seed-preview {
+  margin: 0;
+  padding: 0.42rem 0.58rem;
+  border-radius: 8px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-dim);
+  font-size: 0.74rem;
+  line-height: 1.42;
 }
 
 body.ontology-board .wb-seed-bar-label {
@@ -20710,11 +20728,25 @@ body.ontology-board .ff-method-card {
   transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
 }
 
-body.ontology-board .ff-method-card:hover,
+body.ontology-board .ff-method-card:hover:not(:disabled),
 body.ontology-board .ff-method-card.is-active {
   border-color: var(--accent);
   background: rgba(56, 189, 248, 0.11);
   transform: translateY(-2px);
+}
+
+body.ontology-board .ff-method-card.is-disabled,
+body.ontology-board .ff-method-card:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+body.ontology-board .ff-method-lock {
+  margin-top: 0.2rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #fcd34d;
 }
 
 body.ontology-board .ff-method-card-top {
