@@ -967,6 +967,36 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
 
   const isUnbound =
     !ing.techId && (ing.techStatus === "unbound" || ing.techStatus === "proposed");
+  const boardArgs = opts.boardArguments && typeof opts.boardArguments === "object"
+    ? opts.boardArguments
+    : null;
+  const resolvedArgs = [];
+  const seenArgIds = new Set();
+  for (const argId of Array.isArray(ing.argumentIds) ? ing.argumentIds : []) {
+    const row = boardArgs?.[argId];
+    if (!row || seenArgIds.has(row.id || argId)) continue;
+    seenArgIds.add(row.id || argId);
+    resolvedArgs.push({
+      id: String(row.id || argId),
+      claim: String(row.claim || "").slice(0, 400),
+      verdict: row.verdict === "accept" ? "accept" : row.verdict === "pending" ? "pending" : "reject",
+      reason: String(row.reason || "").slice(0, 280),
+      pending: Boolean(row.pending || row.verdict === "pending"),
+    });
+  }
+  for (const row of Array.isArray(ing.arguments) ? ing.arguments : []) {
+    if (!row || !row.claim) continue;
+    const aid = String(row.id || "");
+    if (aid && seenArgIds.has(aid)) continue;
+    if (aid) seenArgIds.add(aid);
+    resolvedArgs.push({
+      id: aid || `arg-${Math.random().toString(36).slice(2, 8)}`,
+      claim: String(row.claim || "").slice(0, 400),
+      verdict: row.verdict === "accept" ? "accept" : row.verdict === "pending" ? "pending" : "reject",
+      reason: String(row.reason || "").slice(0, 280),
+      pending: Boolean(row.pending || row.verdict === "pending"),
+    });
+  }
   return {
     id:
       opts.id ||
@@ -999,6 +1029,7 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
     timingReason: settledTiming ? String(ing.timingReason || "").slice(0, 400) : "",
     timingPending: false,
     rdBoost: ing.rdBoost ? { ...ing.rdBoost } : null,
+    arguments: resolvedArgs,
     linkedMilestoneId: ing.linkedMilestoneId || null,
     linkedMilestoneYear: ing.linkedMilestoneYear ?? null,
     linkedMilestoneStatus: ing.linkedMilestoneStatus || null,
@@ -1033,6 +1064,10 @@ export function draftToIngredientPartials(draft) {
       draft.timingLevel === "yellow" ||
       draft.timingLevel === "red");
 
+  const draftArgs = Array.isArray(draft.arguments)
+    ? draft.arguments.map((a) => ({ ...a }))
+    : [];
+
   if (techA && techB) {
     return [
       {
@@ -1048,6 +1083,7 @@ export function draftToIngredientPartials(draft) {
         timingPct: settledTiming ? draft.timingPct : null,
         timingReason: settledTiming ? draft.timingReason || "" : "",
         rdBoost: draft.rdBoost ? { ...draft.rdBoost } : null,
+        arguments: draftArgs,
         collectorCardId: draft.collectorCardId || null,
       },
       {
@@ -1063,6 +1099,11 @@ export function draftToIngredientPartials(draft) {
         timingPct: null,
         timingReason: "",
         rdBoost: null,
+        arguments: draftArgs.map((a) => {
+          const copy = { ...a };
+          delete copy.id;
+          return copy;
+        }),
         collectorCardId: null,
       },
     ];
@@ -1093,6 +1134,7 @@ export function draftToIngredientPartials(draft) {
       timingPct: settledTiming ? draft.timingPct : null,
       timingReason: settledTiming ? draft.timingReason || "" : "",
       rdBoost: draft.rdBoost ? { ...draft.rdBoost } : null,
+      arguments: draftArgs,
       linkedMilestoneId: draft.linkedMilestoneId || null,
       linkedMilestoneYear: draft.linkedMilestoneYear ?? null,
       linkedMilestoneStatus: draft.linkedMilestoneStatus || null,

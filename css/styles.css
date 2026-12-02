@@ -15750,6 +15750,14 @@ body.ontology-board .ontology-timing-block.is-red .ontology-timing-reason {
   border-left-color: rgba(244, 63, 94, 0.7);
 }
 
+body.ontology-board .ontology-timing-block.is-failed .ontology-timing-reason {
+  border-left-color: rgba(148, 163, 184, 0.7);
+}
+
+body.ontology-board .ontology-timing-bar.is-failed .ontology-timing-fill {
+  background: rgba(148, 163, 184, 0.28);
+}
+
 body.ontology-board .ontology-timing-fill {
   height: 100%;
   border-radius: 999px;
@@ -16153,6 +16161,11 @@ body.ontology-board .ontology-lamp.is-pending {
   background: #38bdf8;
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
   animation: ontology-lamp-pulse 1.15s ease-in-out infinite;
+}
+
+body.ontology-board .ontology-lamp.is-failed {
+  background: #94a3b8;
+  box-shadow: none;
 }
 
 body.ontology-board .ontology-unplugged-hint {
@@ -20890,9 +20903,14 @@ body.ontology-board .wb-idea-assess-pill.is-red {
   color: #fca5a5;
 }
 
+body.ontology-board .wb-idea-assess-pill.is-failed {
+  color: #cbd5e1;
+}
+
 body.ontology-board .wb-idea-assess-tools {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.3rem;
 }
 
@@ -20912,6 +20930,85 @@ body.ontology-board .wb-idea-rd-btn:hover {
   border-color: #38bdf8;
   background: rgba(56, 189, 248, 0.24);
   color: #ffffff;
+}
+
+body.ontology-board .wb-idea-arg-btn {
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.44);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fde68a;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.ontology-board .wb-idea-arg-btn:hover {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.24);
+  color: #ffffff;
+}
+
+body.ontology-board .wb-idea-args {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin-top: 0.12rem;
+}
+
+body.ontology-board .ontology-arg-context {
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.55);
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+body.ontology-board .ontology-arg-context.is-yellow {
+  border-color: rgba(250, 204, 21, 0.35);
+  background: rgba(234, 179, 8, 0.08);
+}
+
+body.ontology-board .ontology-arg-context.is-red {
+  border-color: rgba(248, 113, 113, 0.42);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+body.ontology-board .ontology-arg-context-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+body.ontology-board .ontology-arg-context-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+body.ontology-board .ontology-arg-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin-left: auto;
+}
+
+body.ontology-board .ontology-arg-context-reason {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-dim);
 }
 
 body.ontology-board .wb-idea-assess-reason {

@@ -154,6 +154,32 @@ describe("workbench-methods", () => {
     assert.equal(partials[0].collectorCardId, "card-7");
   });
 
+  it("copies accepted Develop arguments onto both partials of a two-tech idea", () => {
+    const claim = "Clinic drones already fly scheduled medical routes.";
+    const partials = draftToIngredientPartials({
+      techId: "ai",
+      secondaryTechId: "drones",
+      title: "Watchful courier",
+      howText: "AI routes drone drops between ridge clinics.",
+      world: "bits",
+      arguments: [
+        {
+          id: "arg-1",
+          claim,
+          verdict: "accept",
+          reason: "Verified.",
+          pending: false,
+        },
+      ],
+    });
+    assert.equal(partials.length, 2);
+    assert.equal(partials[0].arguments[0].id, "arg-1");
+    assert.equal(partials[0].arguments[0].claim, claim);
+    assert.equal(partials[1].arguments[0].claim, claim);
+    assert.equal(partials[1].arguments[0].verdict, "accept");
+    assert.equal(partials[1].arguments[0].id, undefined);
+  });
+
   it("recommends 3 focused SCAMPER letters per challenger angle", () => {
     assert.deepEqual(recommendedScamperForSeed({ challengerAngle: "moloch" }), ["R", "C", "E"]);
     assert.deepEqual(recommendedScamperForSeed({ challengerAngle: "nature" }), ["S", "E", "M"]);

@@ -1014,6 +1014,25 @@ describe("fact-check-argument", () => {
     assert.match(timing.briefing, /Land clusters are banned/);
     assert.equal(timing.rules[0].label, "Land ban");
     assert.equal(timing.priorTiming.level, "yellow");
+
+    // Plain string claims (as returned by acceptedArgumentsForPathway) are preserved too
+    const stringTiming = buildFastPayload("assess-feasibility", {
+      inventionHow: "Sensors on the quay.",
+      selectedTechIds: ["ai"],
+      year: 2026,
+      acceptedArguments: ["Night crews already walk that quay."],
+    });
+    assert.deepEqual(stringTiming.acceptedArguments, [
+      { id: null, claim: "Night crews already walk that quay." },
+    ]);
+    const plainTiming = buildFastPayload("assess-plain", {
+      inventionHow: "Stewards log canal levels.",
+      year: 2026,
+      acceptedArguments: ["Water boards already publish daily canal gauges."],
+    });
+    assert.deepEqual(plainTiming.acceptedArguments, [
+      { id: null, claim: "Water boards already publish daily canal gauges." },
+    ]);
   });
 
   it("maps anything other than accept to reject", () => {

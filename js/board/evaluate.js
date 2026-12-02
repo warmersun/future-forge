@@ -672,7 +672,11 @@ export function tileTimingCacheKey(tile, year, sourceKey = "", board = null) {
   ];
   if (board && tile?.id) {
     const pathway = Object.values(board.pathways || {}).find((pw) => pw.ingredients.some((ing) => ing.id === tile.id));
-    parts.push((pathway?.argumentIds || []).map((id) => [id, board.arguments?.[id]?.claim || ""]));
+    const ing = pathway?.ingredients?.find((row) => row.id === tile.id);
+    const argIds = [
+      ...new Set([...(pathway?.argumentIds || []), ...(ing?.argumentIds || tile?.argumentIds || [])]),
+    ];
+    parts.push(argIds.map((id) => [id, board.arguments?.[id]?.claim || ""]));
   }
   const source = String(sourceKey || "");
   if (source) parts.push(source);

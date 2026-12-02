@@ -87,8 +87,15 @@ function lampDot(level, pending = false) {
   if (pending) {
     return `<span class="ontology-lamp is-pending" title="Evaluating…"></span>`;
   }
+  if (level === "failed") {
+    return `<span class="ontology-lamp is-failed" title="Check failed"></span>`;
+  }
   const lamp = level === "green" || level === "yellow" || level === "red" ? level : "red";
   return `<span class="ontology-lamp is-${lamp}" title="${lamp}"></span>`;
+}
+
+function timingLampLevel(item) {
+  return item?.timingFailed ? "failed" : item?.timingLevel;
 }
 
 function signed(n) {
@@ -852,7 +859,7 @@ export function renderOntologyBoard(view) {
     : "";
 
   const argumentModal = view?.argumentModalOpen
-    ? renderArgumentModal(pathways, view?.argumentTargetPathwayId, view?.argumentClaim, Boolean(view?.argumentBusy))
+    ? renderArgumentModal(view, pathways, wb)
     : "";
 
   const wireRoadblockTokens = renderWireRoadblockTokens(wires, highlight);
@@ -1012,6 +1019,16 @@ function renderQualitativeTimeline(track, milestones, year) {
 }
 
 function renderTimingAssessment(pw) {
+  if (pw?.timingFailed) {
+    const reason = String(pw.timingReason || "").trim();
+    return `<div class="ontology-timing-block is-failed">
+      <div class="ontology-timing-bar is-failed">
+        <div class="ontology-timing-fill" style="width:0%"></div>
+        <span class="ontology-timing-label">Feasibility check failed</span>
+      </div>
+      ${reason ? `<p class="ontology-timing-reason">${escapeHtml(reason)}</p>` : ""}
+    </div>`;
+  }
   const pct =
     pw.timingPct != null
       ? Math.max(5, Math.min(99, Math.round(pw.timingPct)))
@@ -1044,7 +1061,8 @@ function renderTimingAssessment(pw) {
 
 function renderIdeaFeasibility(item, opts = {}) {
   const pending = Boolean(item?.effTimingPending ?? item?.timingPending);
-  const level = item?.effTimingLevel || item?.timingLevel || "yellow";
+  const failed = item?.effTimingFailed != null ? Boolean(item.effTimingFailed) : Boolean(item?.timingFailed);
+  const level = failed ? "failed" : item?.effTimingLevel || item?.timingLevel || "yellow";
   const rawPct = item?.effTimingPct ?? item?.timingPct;
   const pct =
     rawPct != null && Number.isFinite(Number(rawPct))
@@ -1059,30 +1077,53 @@ function renderIdeaFeasibility(item, opts = {}) {
     : "";
   const label = pending
     ? "⏳ Checking feasibility…"
-    : level === "green"
-      ? `Feasible (${pct}%)`
-      : level === "yellow"
-        ? `Stretch (${pct}%)`
-        : `Not feasible (${pct}%)`;
+    : failed
+      ? "Feasibility check failed"
+      : level === "green"
+        ? `Feasible (${pct}%)`
+        : level === "yellow"
+          ? `Stretch (${pct}%)`
+          : `Not feasible (${pct}%)`;
   const hasRd = Boolean(item?.rdBoost);
   const rdBadge = hasRd
     ? `<span class="ontology-badge is-rd wb-idea-rd-badge" title="Extra R&amp;D boost applied to this idea">🧪 R&amp;D ${escapeHtml(item.rdBoost.factor)}×</span>`
     : "";
   let rdBtn = "";
-  if (!hasRd && !pending && opts.kind === "draft") {
+  if (!hasRd && !pending && !failed && opts.kind === "draft") {
     rdBtn = `<button type="button" class="wb-idea-rd-btn" data-action="tool-rd-draft" data-draft-id="${escapeHtml(item.id)}" title="Spend 1 Move + 1 Budget to roll an R&amp;D boost on this idea">🧪 Roll R&amp;D</button>`;
-  } else if (!hasRd && !pending && opts.kind === "ingredient" && opts.pathwayId) {
+  } else if (!hasRd && !pending && !failed && opts.kind === "ingredient" && opts.pathwayId) {
     rdBtn = `<button type="button" class="wb-idea-rd-btn" data-action="tool-rd-ingredient" data-pathway-id="${escapeHtml(opts.pathwayId)}" data-ingredient-id="${escapeHtml(item.id)}" title="Spend 1 Move + 1 Budget to roll an R&amp;D boost on this idea">🧪 Roll R&amp;D</button>`;
   }
+  const canArgue =
+    !pending &&
+    !failed &&
+    (level === "yellow" || level === "red") &&
+    !item?.earlyMilestoneLocked;
+  let argBtn = "";
+  if (canArgue && opts.kind === "draft") {
+    argBtn = `<button type="button" class="wb-idea-arg-btn" data-action="tool-argument-draft" data-draft-id="${escapeHtml(item.id)}" title="File a fact-checked argument against this assessment (1 Move)">⚖️ File argument</button>`;
+  } else if (canArgue && opts.kind === "ingredient" && opts.pathwayId) {
+    argBtn = `<button type="button" class="wb-idea-arg-btn" data-action="tool-argument-ingredient" data-pathway-id="${escapeHtml(opts.pathwayId)}" data-ingredient-id="${escapeHtml(item.id)}" title="File a fact-checked argument against this assessment (1 Move)">⚖️ File argument</button>`;
+  }
+  const itemArgs = Array.isArray(item?.arguments) ? item.arguments : [];
+  const argBadges = itemArgs
+    .map((a) => {
+      const tone = a.pending ? "is-pending" : a.verdict === "accept" ? "is-accept" : "is-reject";
+      const icon = a.pending ? "⏳" : a.verdict === "accept" ? "⚖️✓" : "⚖️✗";
+      const claim = String(a.claim || "");
+      return `<span class="ontology-badge is-arg ${tone}" title="${escapeHtml(a.reason || claim)}">${icon} ${escapeHtml(claim.slice(0, 44))}${claim.length > 44 ? "…" : ""}</span>`;
+    })
+    .join("");
   return `<div class="wb-idea-assess is-${escapeHtml(pending ? "pending" : level)}">
     <div class="wb-idea-assess-head">
       <span class="wb-idea-assess-pill is-${escapeHtml(pending ? "pending" : level)}">
         ${lampDot(level, pending)}
         <span>${escapeHtml(label)}</span>
       </span>
-      <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}</div>
+      <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}${argBtn}</div>
     </div>
     ${reason ? `<p class="wb-idea-assess-reason">${escapeHtml(reason)}</p>` : ""}
+    ${argBadges ? `<div class="wb-idea-args">${argBadges}</div>` : ""}
   </div>`;
 }
 
@@ -1428,7 +1469,7 @@ function renderPathwayCard(pw, crises, wires, opts) {
       <button type="button" class="ontology-pw-title-btn" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(pw.id)}" title="Open Deliver &amp; Scoring details">
         <h3>${escapeHtml(pw.title)}</h3>
       </button>
-      ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
+      ${lampDot(timingLampLevel(pw), pw.timingPending || pw.scoring)}
       <button type="button" class="ontology-icon-btn is-remove" data-action="remove-pathway" data-pathway-id="${escapeHtml(pw.id)}" aria-label="Remove ${escapeHtml(pw.title)}" title="Remove pathway">×</button>
     </header>
     ${artBanner}
@@ -2064,28 +2105,101 @@ function renderRoadblockModal(ch, isTutorial) {
   </div>`;
 }
 
-function renderArgumentModal(pathways, pathwayId, claim, busy) {
-  const targetId = pathways.some((p) => p.id === pathwayId) ? pathwayId : pathways[0]?.id;
+function renderArgumentModal(view, pathways, wb) {
+  const kind = String(view?.argumentTargetKind || "pathway");
+  const claim = view?.argumentClaim || "";
+  const busy = Boolean(view?.argumentBusy);
+  const ideas = Array.isArray(wb?.ideas) ? wb.ideas : Array.isArray(wb?.drafts) ? wb.drafts : [];
+
+  let intro =
+    "Disagree with a timing or capability assessment? State a real-world demonstrated fact. An independent fact-check verifies the claim and attaches it to your Pathway.";
+  let hiddenFields = "";
+  let targetBlock = "";
+
+  if (kind === "draft") {
+    const draft = ideas.find((d) => d.id === view?.argumentTargetDraftId) || ideas[0] || null;
+    const lvl = draft?.effTimingLevel || draft?.timingLevel || "yellow";
+    const lvlLabel = lvl === "red" ? "Not feasible" : lvl === "green" ? "Feasible" : "Stretch";
+    const reason = String(draft?.effTimingReason ?? draft?.timingReason ?? "").trim();
+    intro =
+      "Disagree with this feasibility assessment? State a real-world demonstrated fact. An independent fact-check verifies the claim and attaches it to this idea (and any Pathway it joins).";
+    hiddenFields = `<input type="hidden" name="targetKind" value="draft" />
+      <input type="hidden" name="draftId" value="${escapeHtml(draft?.id || "")}" />`;
+    targetBlock = `<div class="ontology-arg-context is-${escapeHtml(lvl)}">
+      <div class="ontology-arg-context-head">
+        <span class="ontology-arg-context-label">Idea</span>
+        <strong>${escapeHtml(draft?.title || "Selected idea")}</strong>
+        <span class="ontology-arg-context-pill">${lampDot(lvl, false)} ${escapeHtml(lvlLabel)}</span>
+      </div>
+      ${reason ? `<p class="ontology-arg-context-reason">${escapeHtml(reason)}</p>` : ""}
+    </div>`;
+  } else if (kind === "ingredient") {
+    const pw =
+      pathways.find((p) => p.id === view?.argumentTargetPathwayId) || pathways[0] || null;
+    const ing =
+      (pw?.ingredients || []).find((r) => r.id === view?.argumentTargetIngredientId) ||
+      pw?.ingredients?.[0] ||
+      null;
+    const lvl = ing?.effTimingLevel || ing?.timingLevel || "yellow";
+    const lvlLabel = lvl === "red" ? "Not feasible" : lvl === "green" ? "Feasible" : "Stretch";
+    const reason = String(ing?.effTimingReason ?? ing?.timingReason ?? "").trim();
+    intro =
+      "Disagree with this idea’s feasibility assessment? State a real-world demonstrated fact. An independent fact-check verifies the claim and attaches it to this idea and its Pathway.";
+    hiddenFields = `<input type="hidden" name="targetKind" value="ingredient" />
+      <input type="hidden" name="pathwayId" value="${escapeHtml(pw?.id || "")}" />
+      <input type="hidden" name="ingredientId" value="${escapeHtml(ing?.id || "")}" />`;
+    targetBlock = `<div class="ontology-arg-context is-${escapeHtml(lvl)}">
+      <div class="ontology-arg-context-head">
+        <span class="ontology-arg-context-label">Idea</span>
+        <strong>${escapeHtml(ing?.title || pw?.title || "Selected idea")}</strong>
+        <span class="ontology-arg-context-pill">${lampDot(lvl, false)} ${escapeHtml(lvlLabel)}</span>
+      </div>
+      ${reason ? `<p class="ontology-arg-context-reason">${escapeHtml(reason)}</p>` : ""}
+    </div>`;
+  } else {
+    const explicitPw = pathways.find((p) => p.id === view?.argumentTargetPathwayId) || null;
+    const targetPw = explicitPw || pathways[0] || null;
+    const targetId = targetPw?.id || "";
+    intro =
+      "Disagree with a whole-pathway feasibility or crisis score? State a real-world demonstrated fact. An independent fact-check verifies the claim and attaches it to your Pathway.";
+    hiddenFields = `<input type="hidden" name="targetKind" value="pathway" />`;
+    if (explicitPw || pathways.length <= 1) {
+      const lvl = targetPw?.timingLevel || "yellow";
+      const reason = String(targetPw?.timingReason || "").trim();
+      hiddenFields += `<input type="hidden" name="pathwayId" value="${escapeHtml(targetId)}" />`;
+      targetBlock = `<div class="ontology-arg-context is-${escapeHtml(lvl)}">
+        <div class="ontology-arg-context-head">
+          <span class="ontology-arg-context-label">Pathway</span>
+          <strong>${escapeHtml(targetPw?.title || "Pathway")}</strong>
+        </div>
+        ${reason ? `<p class="ontology-arg-context-reason">${escapeHtml(reason)}</p>` : ""}
+      </div>`;
+    } else {
+      targetBlock = `<label class="ontology-how-label">
+        <span>Attach to Pathway</span>
+        <select name="pathwayId" class="ontology-select">
+          ${pathways.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === targetId ? "selected" : ""}>${escapeHtml(p.title)}</option>`).join("")}
+        </select>
+      </label>`;
+    }
+  }
+
   return `<div class="ontology-modal-scrim" data-action="close-argument-scrim">
     <div id="ontology-argument" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" aria-label="File a fact-checked argument">
       <header class="ontology-modal-head">
         <h3>⚖️ File a fact-checked argument</h3>
         <button type="button" class="btn btn-ghost btn-sm" data-action="close-argument">Close</button>
       </header>
-      <p class="ontology-meta">Disagree with a timing or capability assessment? State a real-world demonstrated fact. An independent fact-check verifies the claim and attaches it to your Pathway.</p>
+      <p class="ontology-meta">${escapeHtml(intro)}</p>
       <form data-action="submit-argument">
-        <label class="ontology-how-label">
-          <span>Attach to Pathway</span>
-          <select name="pathwayId" class="ontology-select">
-            ${pathways.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === targetId ? "selected" : ""}>${escapeHtml(p.title)}</option>`).join("")}
-          </select>
-        </label>
+        ${hiddenFields}
+        ${targetBlock}
         <label class="ontology-how-label">
           <span>Demonstrated real-world fact</span>
-          <textarea name="claim" class="ontology-textarea" rows="3" maxlength="400" placeholder="e.g. Quantized 14B open-weight models already run at >15 tokens/sec on 16GB consumer laptops offline.">${escapeHtml(claim || "")}</textarea>
+          <textarea name="claim" class="ontology-textarea" rows="3" maxlength="400" placeholder="e.g. Quantized 14B open-weight models already run at >15 tokens/sec on 16GB consumer laptops offline.">${escapeHtml(claim)}</textarea>
         </label>
         <div class="ontology-inline-actions">
-          <button type="submit" class="btn btn-primary btn-sm" ${busy ? "disabled" : ""}>${busy ? "Fact-checking…" : "Fact-check & attach"}</button>
+          <button type="submit" class="btn btn-primary btn-sm" ${busy ? "disabled" : ""}>${busy ? "Fact-checking…" : "Fact-check & attach (1 Move)"}</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="close-argument">Cancel</button>
         </div>
       </form>
@@ -2241,7 +2355,8 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = []) {
   if (promoPending) {
     actionButtons = `<button type="button" class="wb-mint-idea-btn is-blocked" disabled title="Checking idea feasibility…">⏳ Checking…</button>`;
   } else if (promoBlocked) {
-    actionButtons = `<button type="button" class="wb-mint-idea-btn is-blocked" disabled title="${promoTitle}">🚫 Blocked (Red)</button>`;
+    const blockedLabel = idea.promoteFailed ? "🚫 Check failed" : "🚫 Blocked (Red)";
+    actionButtons = `<button type="button" class="wb-mint-idea-btn is-blocked" disabled title="${promoTitle}">${blockedLabel}</button>`;
   } else if (pwList.length === 0) {
     actionButtons = `<button type="button" class="wb-mint-idea-btn" data-action="wb-start-pathway" data-idea-id="${escapeHtml(idea.id)}" title="Start a Pathway in Deliver with this idea">
       → Start Pathway
@@ -2607,7 +2722,7 @@ function renderWorkbenchIdeateStep(view, wb, useCases, pathways, selected) {
                   : "";
               return `<div class="ff-ideate-pw-row${isHighlighted ? " is-highlight" : ""}" data-drop="wb-fuse-pathway" data-pathway-id="${escapeHtml(pw.id)}">
                 <div class="ff-ideate-pw-meta">
-                  ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
+                  ${lampDot(timingLampLevel(pw), pw.timingPending || pw.scoring)}
                   <button type="button" class="ff-ideate-pw-jump" data-action="open-pathway-detail" data-pathway-id="${escapeHtml(pw.id)}">Pathway #${idx + 1}</button>
                   <span class="wb-pw-part-count">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>
                   ${convBadge}
@@ -2658,7 +2773,7 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     .map((pw, idx) => {
       const isActive = pw.id === wb.targetPathwayId || (!wb.targetPathwayId && idx === 0);
       return `<button type="button" class="ff-pw-tab${isActive ? " is-active" : ""}" data-action="wb-select-pathway" data-pathway-id="${escapeHtml(pw.id)}">
-        ${lampDot(pw.timingLevel, pw.timingPending || pw.scoring)}
+        ${lampDot(timingLampLevel(pw), pw.timingPending || pw.scoring)}
         <span>Pathway #${idx + 1}: ${escapeHtml(pw.title)}</span>
       </button>`;
     })
@@ -2867,6 +2982,16 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     })
     .join("");
 
+  const hasWholePathwayIssue =
+    Boolean(activePw.isWholePathwayTiming) &&
+    !activePw.timingPending &&
+    !activePw.timingFailed &&
+    activePw.timingLevel !== "green";
+  const hasSettledCrisisScore = wires.some(
+    (w) => w.pathwayId === activePw.id && !w.pending
+  );
+  const showPathwayArgBtn = hasWholePathwayIssue || hasSettledCrisisScore;
+
   const feasibilityNote = activePw.isWholePathwayTiming
     ? "Whole-pathway assessment of how these ideas work together as one system."
     : "Mirrors this idea’s feasibility until combined with another idea or edited.";
@@ -2882,7 +3007,7 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     <div class="ff-deliver-card" data-pathway-id="${escapeHtml(activePw.id)}">
       <div class="wb-visual-pw-head">
         <div class="wb-pw-head-left">
-          ${lampDot(activePw.timingLevel, activePw.timingPending || activePw.scoring)}
+          ${lampDot(timingLampLevel(activePw), activePw.timingPending || activePw.scoring)}
           <strong>Pathway #${pwNum}: ${escapeHtml(activePw.title)}</strong>
           <span class="wb-pw-part-count">${ings.length} ${ings.length === 1 ? "idea" : "ideas"}</span>
         </div>
@@ -2907,9 +3032,9 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
         ${timingBar}
         ${scoringBanner}
         ${convBadges || rdBadge || argBadges ? `<div class="ontology-badges">${convBadges}${rdBadge}${argBadges}</div>` : ""}
-        <div class="ff-deliver-boost-actions">
+        ${showPathwayArgBtn ? `<div class="ff-deliver-boost-actions">
           <button type="button" class="btn btn-secondary btn-sm" data-action="tool-argument" data-pathway-id="${escapeHtml(activePw.id)}">⚖️ File fact-checked argument</button>
-        </div>
+        </div>` : ""}
       </section>
 
       <section class="ff-deliver-panel" aria-label="Target crises and scoring">

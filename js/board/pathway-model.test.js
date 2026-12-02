@@ -45,6 +45,9 @@ import {
   setPathwayTiming,
   attachIngredientRd,
   countRdPathways,
+  removeArgument,
+  acceptedArgumentsForIngredient,
+  argumentsForPathway,
   forecastWireState,
   applyBackcastLink,
   commitProposedIngredientTech,
@@ -727,5 +730,119 @@ describe("pathway board", () => {
     assert.equal(pwTiming.timingPct, 75); // 60 * 1.25 convergence
     assert.equal(pwTiming.timingLevel, "green");
     assert.equal(pwTiming.timingReason, "Combined operation needs clear battery swap logistics.");
+  });
+
+  it("scopes idea arguments to ingredients, inherits them into Pathways, and preserves them across fuse/unfuse", () => {
+    const minted = mintStagedDraftsToPathway(createPathwayBoard({ year: 2026 }), [
+      {
+        techId: "drones",
+        title: "Cold-chain courier",
+        howText: "Drones deliver vaccine vials across valleys.",
+        timingLevel: "yellow",
+        timingPct: 55,
+        world: "atoms",
+        arguments: [
+          {
+            id: "arg-draft-1",
+            claim: "Commercial medical drones already fly 50 km routes daily in Rwanda.",
+            verdict: "accept",
+            reason: "Verified.",
+            pending: false,
+          },
+        ],
+      },
+    ]);
+    let b = minted.board;
+    const pw1Id = minted.pathwayId;
+    const ing1Id = minted.ingredientIds[0];
+
+    // Draft argument materialized onto board.arguments and ingredient.argumentIds
+    assert.deepEqual(b.pathways[pw1Id].ingredients[0].argumentIds, ["arg-draft-1"]);
+    assert.equal(b.arguments["arg-draft-1"].pathwayId, pw1Id);
+    assert.equal(b.arguments["arg-draft-1"].ingredientId, ing1Id);
+    assert.deepEqual(acceptedArgumentsForIngredient(b, b.pathways[pw1Id].ingredients[0]), [
+      "Commercial medical drones already fly 50 km routes daily in Rwanda.",
+    ]);
+    assert.deepEqual(acceptedArgumentsForPathway(b, b.pathways[pw1Id]), [
+      "Commercial medical drones already fly 50 km routes daily in Rwanda.",
+    ]);
+
+    // Attach a second pathway-level argument and verify union
+    b = attachArgument(b, pw1Id, {
+      id: "arg-pw-1",
+      claim: "Regional clinics already run cold-chain storage freezers.",
+      verdict: "accept",
+      reason: "Verified.",
+    });
+    assert.equal(argumentsForPathway(b, b.pathways[pw1Id]).length, 2);
+    assert.equal(acceptedArgumentsForPathway(b, b.pathways[pw1Id]).length, 2);
+
+    // Attach an ingredient-scoped argument directly via attachArgument(..., { ingredientId })
+    b = attachArgument(
+      b,
+      pw1Id,
+      {
+        id: "arg-ing-2",
+        claim: "Payload pods stay below 4C for 6 hours without active cooling.",
+        verdict: "accept",
+        reason: "Verified.",
+      },
+      { ingredientId: ing1Id }
+    );
+    assert.equal(b.pathways[pw1Id].ingredients[0].argumentIds.includes("arg-ing-2"), true);
+    assert.equal(b.pathways[pw1Id].argumentIds.includes("arg-ing-2"), false);
+
+    // Fuse into another pathway and unfuse back out — ingredient arguments follow the ingredient
+    const second = createPathway(b, {
+      techId: "battery",
+      title: "Swap packs",
+      howText: "Rapid battery swaps.",
+      world: "atoms",
+    });
+    const fused = fusePathways(second.board, second.pathwayId, pw1Id);
+    assert.equal(fused.ok, true);
+    assert.equal(fused.board.arguments["arg-draft-1"].pathwayId, second.pathwayId);
+    assert.equal(fused.board.arguments["arg-ing-2"].pathwayId, second.pathwayId);
+
+    const unfused = unfuseIngredient(fused.board, second.pathwayId, ing1Id);
+    assert.equal(unfused.ok, true);
+    assert.equal(unfused.board.arguments["arg-draft-1"].pathwayId, unfused.pathwayId);
+    assert.deepEqual(acceptedArgumentsForPathway(unfused.board, unfused.board.pathways[unfused.pathwayId]), [
+      "Commercial medical drones already fly 50 km routes daily in Rwanda.",
+      "Payload pods stay below 4C for 6 hours without active cooling.",
+    ]);
+
+    // removeArgument removes from ingredient.argumentIds too
+    const afterRemove = removeArgument(unfused.board, "arg-ing-2");
+    assert.equal(afterRemove.arguments["arg-ing-2"], undefined);
+    assert.deepEqual(afterRemove.pathways[unfused.pathwayId].ingredients[0].argumentIds, [
+      "arg-draft-1",
+    ]);
+  });
+
+  it("fuses pathway arguments when the target is missing argumentIds", () => {
+    const target = createPathway(createPathwayBoard(), {
+      techId: "drones",
+      title: "Courier",
+      howText: "Drones fly vaccine packs.",
+      world: "atoms",
+    });
+    const source = createPathway(target.board, {
+      techId: "battery",
+      title: "Swap packs",
+      howText: "Clinics swap battery packs.",
+      world: "atoms",
+    });
+    const withArg = attachArgument(source.board, source.pathwayId, {
+      id: "arg-src",
+      claim: "Swap packs are already used at regional clinics.",
+      verdict: "accept",
+      reason: "Verified.",
+    });
+    delete withArg.pathways[target.pathwayId].argumentIds;
+    const fused = fusePathways(withArg, target.pathwayId, source.pathwayId);
+    assert.equal(fused.ok, true);
+    assert.ok(fused.board.pathways[target.pathwayId].argumentIds.includes("arg-src"));
+    assert.equal(fused.board.arguments["arg-src"].pathwayId, target.pathwayId);
   });
 });

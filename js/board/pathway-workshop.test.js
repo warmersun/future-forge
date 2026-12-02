@@ -1931,13 +1931,11 @@ describe("pathway workshop", () => {
     // Red ideas are blocked from entering a Pathway
     assert.equal(h.ws.startPathwayFromIdea(i1.id), false);
 
-    assert.equal(h.ws.startPathwayFromIdea(i2.id), true);
-    await new Promise((r) => setTimeout(r, 15));
-    const pw2Id = Object.keys(h.board.pathways)[0];
-    assert.doesNotMatch(
-      h.board.pathways[pw2Id].ingredients[0].timingReason || "",
-      /Previous requests are still finishing/
-    );
+    const draft2 = h.ws.getWorkbenchState().ideas.find((d) => d.id === i2.id);
+    assert.equal(draft2.timingFailed, true);
+    assert.equal(draft2.timingLevel, null);
+    assert.doesNotMatch(draft2.timingReason || "", /Previous requests are still finishing/);
+    assert.equal(h.ws.startPathwayFromIdea(i2.id), false);
   });
 
   it("renders direct add buttons for every existing Pathway (#1, #2, etc.) on each Idea card", async () => {
@@ -2443,6 +2441,10 @@ describe("pathway workshop", () => {
     }
     const [first, second] = Object.keys(h.board.pathways);
     const secondIngId = h.board.pathways[second].ingredients[0].id;
+    const crisisId = Object.keys(h.board.crises)[0];
+    // Plug the second pathway into a crisis so it has a settled crisis score in Deliver
+    await h.ws.plug(second, crisisId);
+    await flush();
     h.ws.restoreFromBoard(h.board);
     h.ws.openWorkbench();
     h.ws.setWorkbenchStep("deliver");
@@ -2461,7 +2463,381 @@ describe("pathway workshop", () => {
     assert.equal(Boolean(h.board.pathways[first].ingredients[0].rdBoost), false);
     assert.ok(h.board.pathways[second].ingredients[0].rdBoost);
     h.click("tool-argument", { "data-pathway-id": second });
-    assert.ok(h.root.innerHTML.includes(`<option value="${second}" selected>Second Pathway</option>`));
+    assert.ok(h.root.innerHTML.includes(`name="pathwayId" value="${second}"`));
+    assert.match(h.root.innerHTML, /Second Pathway/);
+  });
+
+  it("shows File argument on Yellow/Red ideas in Develop, inherits into Pathways, and gates Deliver pathway-level button", async () => {
+    let argumentSpends = 0;
+    const assessContexts = [];
+    let factCheckVerdict = "accept";
+    const h = harness({
+      api: {
+        spendArgumentAp: () => {
+          argumentSpends += 1;
+          return { ok: true };
+        },
+        coInvent: async (mode, _msg, ctx) => {
+          if (mode === "assess-feasibility") {
+            assessContexts.push(ctx);
+            const hasCase = Array.isArray(ctx?.acceptedArguments) && ctx.acceptedArguments.length > 0;
+            return {
+              timing: hasCase
+                ? { level: "green", pct: 84, reason: "Confirmed by verified real-world deployment." }
+                : { level: "yellow", pct: 52, reason: "Heavy-lift range looks stretched in 2026." },
+            };
+          }
+          if (mode === "assess-pathway-feasibility") {
+            return {
+              timing: { level: "yellow", pct: 55, reason: "Handoff between units is thin." },
+            };
+          }
+          if (mode === "fact-check-argument") {
+            assert.ok(ctx?.assessments?.timings?.length >= 1, "expected idea timing assessment");
+            return {
+              verdict: factCheckVerdict,
+              reason: "Verified commercial heavy-lift deliveries operate in 2026.",
+            };
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Ridge Clinic",
+      pressure: { "Cold Chain": 3 },
+      spotlight: { techId: "drones" },
+    });
+    h.ws.openWorkbench();
+    h.ws.chooseWorkbenchFlow("quick");
+
+    // 1) Yellow idea in Develop shows compact "⚖️ File argument" button
+    const yellowIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Heavy-lift vaccine drone",
+      howText: "Drones haul 25kg insulated vaccine coolers over mountain passes.",
+      techId: "drones",
+      world: "atoms",
+    });
+    await flush();
+    assert.ok(
+      h.root.innerHTML.includes(`data-action="tool-argument-draft" data-draft-id="${yellowIdea.id}"`),
+      "expected File argument button on Yellow Develop idea"
+    );
+    assert.match(h.root.innerHTML, /⚖️ File argument/);
+
+    // 2) Green idea does NOT show File argument button
+    const greenIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Clinic logbook",
+      howText: "Nurses record daily fridge temperatures on a clipboard.",
+      techId: null,
+      world: "plain",
+    });
+    await flush();
+    assert.equal(
+      h.root.innerHTML.includes(`data-action="tool-argument-draft" data-draft-id="${greenIdea.id}"`),
+      false,
+      "Green idea should not show File argument button"
+    );
+
+    // 3) Future-year milestone locked Red idea does NOT show File argument button
+    const forecast = resolveTechTrack("drones").milestones.find(
+      (m) => m.year > h.year && m.useCases?.length
+    );
+    assert.ok(forecast);
+    h.ws.toggleMilestone("drones", forecast.id);
+    const earlyUcId = Object.keys(h.board.useCases).find(
+      (id) => h.board.useCases[id].milestoneId === forecast.id
+    );
+    h.click("toggle-use", { "data-id": earlyUcId });
+    const earlyIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Future swarm drop",
+      howText: "Autonomous fleet delivers cargo automatically.",
+    });
+    h.click("toggle-use", { "data-id": earlyUcId });
+    await flush();
+    assert.equal(
+      h.root.innerHTML.includes(`data-action="tool-argument-draft" data-draft-id="${earlyIdea.id}"`),
+      false,
+      "Future-year milestone locked Red idea should not show File argument button"
+    );
+
+    // 4) Clicking File argument on the Yellow idea opens locked idea modal (no pathway dropdown)
+    h.click("tool-argument-draft", { "data-draft-id": yellowIdea.id });
+    assert.match(h.root.innerHTML, /id="ontology-argument"/);
+    assert.match(h.root.innerHTML, /name="targetKind" value="draft"/);
+    assert.match(h.root.innerHTML, /Heavy-lift vaccine drone/);
+    assert.match(h.root.innerHTML, /Heavy-lift range looks stretched in 2026\./);
+    assert.doesNotMatch(h.root.innerHTML, /<select name="pathwayId"/);
+
+    // 5) Filing an accepted argument spends 1 Move, attaches to draft, and re-assesses it to Green
+    const res = await h.ws.submitArgument({
+      kind: "draft",
+      draftId: yellowIdea.id,
+      claim: "Commercial cargo drones already carry 30kg payloads over mountain routes in 2026.",
+    });
+    assert.equal(res?.verdict, "accept");
+    assert.equal(argumentSpends, 1);
+    assert.ok(
+      assessContexts.some(
+        (c) =>
+          Array.isArray(c?.acceptedArguments) &&
+          c.acceptedArguments.includes(
+            "Commercial cargo drones already carry 30kg payloads over mountain routes in 2026."
+          )
+      ),
+      "expected acceptedArguments passed on draft re-assessment"
+    );
+    const updatedDraft = h.ws.getWorkbenchState().ideas.find((d) => d.id === yellowIdea.id);
+    assert.equal(updatedDraft.timingLevel, "green");
+    assert.equal(updatedDraft.arguments.length, 1);
+
+    // 6) Promoting idea to a Pathway inherits its argument; Deliver hides pathway button when green & unwired
+    assert.equal(h.ws.startPathwayFromIdea(yellowIdea.id), true);
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.equal(h.board.pathways[pwId].ingredients[0].argumentIds.length, 1);
+    h.ws.setWorkbenchStep("deliver");
+    assert.match(h.root.innerHTML, /⚖️✓ Commercial cargo drones/);
+    assert.equal(
+      h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${pwId}"`),
+      false,
+      "Green unwired 1-idea Pathway should not show Deliver pathway-level File argument button"
+    );
+
+    // 7) Adding a second idea triggers Yellow whole-pathway feasibility -> shows Deliver pathway-level button
+    assert.equal(h.ws.addIdeaToPathway(greenIdea.id, pwId), true);
+    await flush();
+    h.ws.setWorkbenchStep("deliver");
+    assert.ok(
+      h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${pwId}"`),
+      "Yellow whole-pathway feasibility should show Deliver pathway-level File fact-checked argument button"
+    );
+
+    // 8) Returning the argued idea back to Develop preserves its argument on the draft
+    const ingId = h.board.pathways[pwId].ingredients[0].id;
+    assert.equal(h.ws.returnIngredientToIdeas(pwId, ingId), true);
+    const returned = h.ws.getWorkbenchState().ideas.find((d) => d.title === "Heavy-lift vaccine drone");
+    assert.ok(returned);
+    assert.equal(returned.arguments.length, 1);
+    assert.equal(returned.arguments[0].verdict, "accept");
+  });
+
+  it("shows a failed feasibility check instead of a local green or yellow verdict", async () => {
+    const h = harness({
+      api: {
+        coInvent: async (mode) => {
+          if (mode === "assess-feasibility" || mode === "assess-plain" || mode === "assess-pathway-feasibility") {
+            return {
+              error: "token_limit",
+              source: "error",
+              message: "The co-inventor hit a snag. Try again in a moment.",
+            };
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Ridge Clinic",
+      pressure: { "Cold Chain": 3 },
+      spotlight: { techId: "drones" },
+    });
+    h.ws.openWorkbench();
+    h.ws.chooseWorkbenchFlow("quick");
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      title: "Heavy-lift vaccine drone",
+      howText: "Drones haul insulated vaccine coolers over mountain passes.",
+      techId: "drones",
+      world: "atoms",
+    });
+    await flush();
+    const draft = h.ws.getWorkbenchState().ideas.find((d) => d.id === idea.id);
+    assert.equal(draft.timingFailed, true);
+    assert.equal(draft.timingLevel, null);
+    assert.match(h.root.innerHTML, /Feasibility check failed/);
+    assert.doesNotMatch(draft.timingReason || "", /token_limit/);
+    assert.equal(
+      h.root.innerHTML.includes(`data-action="tool-argument-draft" data-draft-id="${idea.id}"`),
+      false
+    );
+    assert.match(h.root.innerHTML, /Check failed/);
+  });
+
+  it("keeps a thrown feasibility check from becoming a local stretch verdict", async () => {
+    const h = harness({
+      api: {
+        coInvent: async () => {
+          throw new Error("network down");
+        },
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Ridge Clinic",
+      pressure: { "Cold Chain": 3 },
+      spotlight: { techId: "drones" },
+    });
+    h.ws.openWorkbench();
+    h.ws.chooseWorkbenchFlow("quick");
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      title: "Heavy-lift vaccine drone",
+      howText: "Drones haul insulated vaccine coolers over mountain passes.",
+      techId: "drones",
+      world: "atoms",
+    });
+    await flush();
+    const draft = h.ws.getWorkbenchState().ideas.find((d) => d.id === idea.id);
+    assert.equal(draft.timingFailed, true);
+    assert.equal(draft.timingLevel, null);
+    assert.notEqual(draft.timingLevel, "green");
+    assert.notEqual(draft.timingLevel, "yellow");
+  });
+
+  it("sends pathway-level accepted arguments into per-idea reassessment", async () => {
+    const assessContexts = [];
+    const h = harness({
+      api: {
+        spendArgumentAp: () => ({ ok: true, amount: 1 }),
+        coInvent: async (mode, _msg, ctx) => {
+          if (mode === "assess-feasibility" || mode === "assess-plain") {
+            assessContexts.push(ctx?.acceptedArguments || []);
+            return { timing: { level: "yellow", pct: 52, reason: "Range looks stretched." } };
+          }
+          if (mode === "assess-pathway-feasibility") {
+            return { timing: { level: "yellow", pct: 50, reason: "Handoff is thin." } };
+          }
+          if (mode === "fact-check-argument") {
+            return { verdict: "accept", reason: "Verified." };
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Ridge Clinic",
+      pressure: { "Cold Chain": 3 },
+      spotlight: { techId: "drones" },
+    });
+    h.ws.openWorkbench();
+    h.ws.chooseWorkbenchFlow("quick");
+    const first = h.ws.addPlayerWorkbenchIdea({
+      title: "Heavy-lift vaccine drone",
+      howText: "Drones haul insulated vaccine coolers over mountain passes.",
+      techId: "drones",
+      world: "atoms",
+    });
+    const second = h.ws.addPlayerWorkbenchIdea({
+      title: "Clinic logbook",
+      howText: "Nurses record fridge temperatures on a clipboard.",
+      techId: null,
+      world: "plain",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(first.id), true);
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.equal(h.ws.addIdeaToPathway(second.id, pwId), true);
+    await flush();
+    const pathwayClaim = "Regional clinics already run cold-chain storage freezers.";
+    h.board.arguments["arg-pw"] = {
+      id: "arg-pw",
+      pathwayId: pwId,
+      claim: pathwayClaim,
+      verdict: "accept",
+      reason: "Verified.",
+      pending: false,
+    };
+    h.board.pathways[pwId].argumentIds.push("arg-pw");
+    const ingId = h.board.pathways[pwId].ingredients[0].id;
+    assessContexts.length = 0;
+    const res = await h.ws.submitArgument({
+      kind: "ingredient",
+      pathwayId: pwId,
+      ingredientId: ingId,
+      claim: "Commercial cargo drones already carry 30kg payloads on mountain routes.",
+    });
+    assert.equal(res?.verdict, "accept");
+    assert.ok(
+      assessContexts.some((cases) => cases.includes(pathwayClaim)),
+      "expected pathway-level accepted argument on ingredient reassessment"
+    );
+  });
+
+  it("waits for whole-pathway feasibility before a pathway argument and refunds a failed fact-check", async () => {
+    let spends = 0;
+    let refunds = 0;
+    let factChecks = 0;
+    const h = harness({
+      api: {
+        spendArgumentAp: () => {
+          spends += 1;
+          return { ok: true, amount: 1 };
+        },
+        refundArgumentAp: () => {
+          refunds += 1;
+        },
+        coInvent: async (mode) => {
+          if (mode === "assess-feasibility" || mode === "assess-plain") {
+            return { timing: { level: "yellow", pct: 52, reason: "Range looks stretched." } };
+          }
+          if (mode === "assess-pathway-feasibility") {
+            return { timing: { level: "yellow", pct: 50, reason: "Handoff is thin." } };
+          }
+          if (mode === "fact-check-argument") {
+            factChecks += 1;
+            throw new Error("fact-check down");
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({
+      place: "Ridge Clinic",
+      pressure: { "Cold Chain": 3 },
+      spotlight: { techId: "drones" },
+    });
+    h.ws.openWorkbench();
+    h.ws.chooseWorkbenchFlow("quick");
+    const first = h.ws.addPlayerWorkbenchIdea({
+      title: "Heavy-lift vaccine drone",
+      howText: "Drones haul insulated vaccine coolers over mountain passes.",
+      techId: "drones",
+      world: "atoms",
+    });
+    const second = h.ws.addPlayerWorkbenchIdea({
+      title: "Clinic handoff",
+      howText: "A nurse meets each drone and moves the cooler into the fridge.",
+      techId: null,
+      world: "plain",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(first.id), true);
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.equal(h.ws.addIdeaToPathway(second.id, pwId), true);
+    await flush();
+    h.board.pathways[pwId].pathwayTiming = {
+      ...(h.board.pathways[pwId].pathwayTiming || {}),
+      level: "yellow",
+      pct: 50,
+      reason: "Handoff is thin.",
+      pending: true,
+      failed: false,
+    };
+    const blocked = await h.ws.submitArgument(
+      pwId,
+      "Regional clinics already run staffed drone handoffs every morning."
+    );
+    assert.equal(blocked, null);
+    assert.equal(spends, 0);
+    assert.equal(factChecks, 0);
+
+    h.board.pathways[pwId].pathwayTiming.pending = false;
+    const failed = await h.ws.submitArgument(
+      pwId,
+      "Regional clinics already run staffed drone handoffs every morning."
+    );
+    assert.equal(failed, null);
+    assert.equal(spends, 1);
+    assert.equal(refunds, 1);
+    assert.equal(factChecks, 1);
+    assert.equal(h.board.pathways[pwId].argumentIds.length, 0);
   });
 
   it("clears selections on undeal and can restore missing siblings on a linked milestone", async () => {

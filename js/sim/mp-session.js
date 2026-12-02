@@ -125,6 +125,9 @@ function restoreHelperPreservedInventions(prevBoard, incoming, prevStack, actorI
         for (const id of ingredient.useCaseIds || []) {
           if (prevBoard.useCases[id]) incoming.useCases[id] ??= prevBoard.useCases[id];
         }
+        for (const id of ingredient.argumentIds || []) {
+          if (prevBoard.arguments[id]) incoming.arguments[id] ??= prevBoard.arguments[id];
+        }
       }
       for (const id of incoming.pathways[previous.id].argumentIds || []) {
         if (prevBoard.arguments[id]) incoming.arguments[id] ??= prevBoard.arguments[id];

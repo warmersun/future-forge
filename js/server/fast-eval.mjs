@@ -185,10 +185,13 @@ function acceptedArgumentsOf(context) {
     : [];
   const out = [];
   for (const row of raw) {
-    const claim = clip(row?.claim || row?.howText, 400);
+    const claim =
+      typeof row === "string"
+        ? clip(row, 400)
+        : clip(row?.claim || row?.howText, 400);
     if (!claim) continue;
     out.push({
-      id: row?.id ? String(row.id).slice(0, 80) : null,
+      id: typeof row === "object" && row?.id ? String(row.id).slice(0, 80) : null,
       claim,
     });
     if (out.length >= 8) break;
@@ -307,6 +310,7 @@ There is no predictions calendar and no exponential-progress check. Do not redde
 green = a coherent ordinary action someone could try.
 yellow = too short or too vague to tell what the work is.
 red = nonsense only: gibberish, magic, or physics-breaking (teleport the harvest, wish the drought away).
+acceptedArguments (if present) are verified real-world facts the player filed; revise timing only where a case shows an earlier assessment was too harsh.
 Return JSON only:
 {"timing":{"level":"green","reason":"one sentence"}}`;
 
@@ -583,6 +587,9 @@ function buildAssessPlainPayload(context) {
     year: context?.year || null,
     place: context?.place || null,
     inventionHow: clip(context?.inventionHow, 1200),
+    ...(acceptedArgumentsOf(context)
+      ? { acceptedArguments: acceptedArgumentsOf(context) }
+      : {}),
   };
 }
 
