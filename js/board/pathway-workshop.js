@@ -6986,9 +6986,6 @@ export function createPathwayWorkshop(api) {
     root.addEventListener("change", onChange);
     root.addEventListener("input", onInput);
     root.addEventListener("submit", onSubmit);
-    root.addEventListener("toggle", (event) => {
-      if (event.target.matches(".ontology-use-description")) scheduleWireSync();
-    }, true);
     root.addEventListener("keydown", (event) => {
       if (event.key !== "Tab") return;
       const dialog = activeBoardDialog(root);

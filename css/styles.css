@@ -15260,16 +15260,7 @@ body.ontology-board .ontology-use-select {
 }
 
 body.ontology-board .ontology-use-description {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-}
-
-body.ontology-board .ontology-use-description summary {
-  cursor: pointer;
-}
-
-body.ontology-board .ontology-use-description p {
-  margin: 0.2rem 0 0;
+  margin: 0;
   font-size: 0.75rem;
   line-height: 1.35;
   color: var(--text-dim);
