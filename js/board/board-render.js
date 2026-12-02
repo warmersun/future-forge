@@ -24,6 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { CHALLENGE_ANGLES, DOMAINS, TECHS } from "../data.js";
 import { techLearnCardHtml } from "../learn-stack.js";
+import { cumulativeMilestonesFor } from "../ontology/index.js";
 import { buildFamilyCatalog, familyForTechId } from "../ontology/tech-families.js";
 import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
 
@@ -269,12 +270,19 @@ export function resolveChainHighlight(view) {
     const ms = msById.get(trace.id);
     if (!ms) return null;
     const tId = msToTrack.get(ms.id);
+    const track = tId ? trackById.get(tId) : null;
     label = `${ms.year ? `${ms.year} · ` : ""}${ms.label || ms.id}`;
-    milestoneIds.add(ms.id);
+    const covered = track
+      ? cumulativeMilestonesFor(track.milestones || [], ms).filter(
+          (m) => m.id === ms.id || m.dealt
+        )
+      : [ms];
+    const coveredIds = new Set(covered.map((m) => m.id));
+    for (const id of coveredIds) milestoneIds.add(id);
     if (tId) techIds.add(tId);
     for (const uc of useCases) {
-      if (uc.milestoneId === ms.id) {
-        tier1Edges.add(`${ms.id}->${uc.id}`);
+      if (coveredIds.has(uc.milestoneId)) {
+        tier1Edges.add(`${uc.milestoneId}->${uc.id}`);
         addDownstreamFromUseCase(uc.id);
       }
     }
@@ -985,14 +993,21 @@ function renderQualitativeTimeline(track, milestones, year) {
       const cx = sx(yr);
       const isForecast = m.status !== "reached";
       const early = yr > year;
+      const isInformative = m.selectable === false || Boolean(m.informative);
       const stroke = early ? "#fb7185" : isForecast ? "#fbbf24" : "#34d399";
       const fill = isForecast ? "#0c1220" : "#34d399";
       const yrLabel = isForecast ? `~${yr}` : String(yr);
-      return `<g class="ontology-qual-dot${m.dealt ? " is-dealt" : ""}${m.needed ? " is-needed" : ""}" data-action="deal-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" role="button" tabindex="0">
-        <title>${escapeHtml(yrLabel)}: ${escapeHtml(m.label)}${m.needed ? " (🎯 Needed by your Pathway)" : ""} — click to deal</title>
+      const useCount = m.cumulativeUseCount ?? (Array.isArray(m.useCases) ? m.useCases.length : 0);
+      const dotAction = isInformative ? "expand-milestone" : "toggle-milestone";
+      const dotTitle = isInformative
+        ? `${yrLabel}: ${m.label}${m.dealt || m.isCoveredByLater ? " (included)" : m.includedAtYear ? ` (included at ${m.includedAtYear})` : " (historical)"}`
+        : `${yrLabel}: ${m.label}${m.needed ? " (🎯 Needed by your Pathway)" : ""} — click to ${m.isFrontier ? "remove" : m.isCoveredByLater ? "pull back here" : `pick (${useCount} use ${useCount === 1 ? "case" : "cases"})`}`;
+      const r = isInformative ? "4.2" : "5.5";
+      return `<g class="ontology-qual-dot${m.dealt ? " is-dealt" : ""}${m.needed ? " is-needed" : ""}${isInformative ? " is-informative" : ""}" data-action="${dotAction}" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" role="button" tabindex="0">
+        <title>${escapeHtml(dotTitle)}</title>
         ${m.needed ? `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="13.5" fill="none" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="3 2"></circle>` : ""}
-        ${m.dealt ? `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="10.5" fill="${stroke}" opacity="0.24"></circle>` : ""}
-        <circle cx="${cx.toFixed(1)}" cy="${cy}" r="5.5" fill="${fill}" stroke="${stroke}" stroke-width="2.4"></circle>
+        ${m.dealt ? `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${isInformative ? "8" : "10.5"}" fill="${stroke}" opacity="0.24"></circle>` : ""}
+        <circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${isInformative ? "1.8" : "2.4"}"${isInformative ? ' opacity="0.72"' : ""}></circle>
         <text x="${cx.toFixed(1)}" y="${cy + 18}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">${escapeHtml(yrLabel)}</text>
       </g>`;
     })
@@ -1875,26 +1890,62 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
                 ? "● History"
                 : "● Reached";
       const ucTitles = (m.useCases || []).map((u) => u.title).filter(Boolean);
+      const inheritedUcs = Array.isArray(m.inheritedUseCases) ? m.inheritedUseCases : [];
+      const cumCount = m.cumulativeUseCount ?? ucTitles.length;
       const msSideLoaded = Boolean(m.capabilityId && sideLoadedCapIds.has(m.capabilityId));
       const sourceText =
         [m.attribution, m.sourceNote].filter(Boolean).join(" · ") ||
         (msSideLoaded ? bankFullTitle || bankShortName : "");
+      const isInformative = m.selectable === false || Boolean(m.informative);
+      const isFrontier = m.isFrontier != null ? Boolean(m.isFrontier) : Boolean(m.dealt);
+      const isCoveredByLater = Boolean(m.isCoveredByLater);
+      const isActive = isFrontier || isCoveredByLater;
+      const infoIncluded = Boolean(m.dealt || isCoveredByLater);
+      const infoLabel = infoIncluded
+        ? "✓ Included"
+        : m.isHistoryAnchor
+          ? "History"
+          : m.includedAtYear
+            ? `In ${m.includedAtYear}`
+            : "Earlier";
+      const infoTitle = infoIncluded
+        ? "Included via your picked milestone on this trend"
+        : m.isHistoryAnchor
+          ? "Historical context"
+          : m.includedAtYear
+            ? `Included automatically when you pick ${m.includedAtYear} or later`
+            : "Earlier reached milestone (informative)";
       const pickLabel = m.missingUseCases
         ? "↩ Restore"
-        : m.linkedUseCases
+        : isFrontier && m.linkedUseCases
           ? "✓ In a Pathway"
-          : m.dealt
+          : isFrontier
             ? "✓ On board"
-            : "+ Pick";
+            : isCoveredByLater
+              ? "✓ Included"
+              : "+ Pick";
       const pickTitle = m.missingUseCases
         ? "Restore missing Use Cases"
-        : m.linkedUseCases
+        : isFrontier && m.linkedUseCases
           ? "On board · Used by a Pathway"
-          : m.dealt
+          : isFrontier
             ? "On board — click to remove"
-            : "Pick milestone — deals its Use Cases onto Lane 2";
+            : isCoveredByLater && m.laterLinkedUseCases
+              ? "Included · A later milestone on this trend is used by a Pathway"
+              : isCoveredByLater
+                ? `Included via ${m.frontierYear > year ? "~" : ""}${m.frontierYear} — click to pull back to ${m.year}`
+                : cumCount > ucTitles.length
+                  ? `Pick up through ${m.year} — deals ${cumCount} cumulative Use Cases onto Lane 2`
+                  : "Pick milestone — deals its Use Cases onto Lane 2";
+      const pillDisabled = Boolean(
+        (isFrontier && m.linkedUseCases && !m.missingUseCases) ||
+          (isCoveredByLater && m.laterLinkedUseCases)
+      );
+      const actionHtml = isInformative
+        ? `<span class="ff-ms-info-tag${infoIncluded ? " is-included" : ""}" title="${escapeHtml(infoTitle)}">${escapeHtml(infoLabel)}</span>`
+        : `<button type="button" class="ff-ms-toggle-pill${isFrontier ? " is-on" : isCoveredByLater ? " is-covered" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" title="${escapeHtml(pickTitle)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(isActive)}"`}${pillDisabled ? ' aria-disabled="true"' : ""}>${pickLabel}</button>`;
       const bodyId = `ff-ms-body-${String(m.id).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-      return `<article class="ff-ms-row${m.dealt ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}${isOpen ? " is-open" : ""}${msSideLoaded ? " is-side-loaded" : ""}" data-ms-row="${escapeHtml(m.id)}">
+      return `<article class="ff-ms-row${m.dealt || isCoveredByLater ? " is-picked" : ""}${early ? " is-early" : ""}${m.needed ? " is-needed" : ""}${isOpen ? " is-open" : ""}${msSideLoaded ? " is-side-loaded" : ""}${isInformative ? " is-informative" : ""}" data-ms-row="${escapeHtml(m.id)}">
         <div class="ff-ms-row-head">
           <button type="button" class="ff-ms-row-toggle" data-action="expand-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(bodyId)}">
             <span class="ontology-ms-year">${icon} ${escapeHtml(yearText)}</span>
@@ -1902,7 +1953,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
             ${m.needed ? `<span class="ff-ms-flag is-needed" title="Needed by your Pathway" aria-label="Needed by your Pathway">🎯</span>` : ""}
             ${msSideLoaded ? `<span class="ff-ms-flag is-side-loaded" title="From ${escapeHtml(bankFullTitle || bankShortName)}" aria-label="From ${escapeHtml(bankShortName)}">🔮</span>` : ""}
           </button>
-          <button type="button" class="ff-ms-toggle-pill${m.dealt ? " is-on" : ""}" data-action="toggle-milestone" data-tech-id="${escapeHtml(track.techId)}" data-milestone-id="${escapeHtml(m.id)}" title="${escapeHtml(pickTitle)}" ${m.missingUseCases ? "" : `aria-pressed="${Boolean(m.dealt)}"`}${m.linkedUseCases && !m.missingUseCases ? ' aria-disabled="true"' : ""}>${pickLabel}</button>
+          ${actionHtml}
         </div>
         ${
           isOpen
@@ -1912,6 +1963,11 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
                 ${
                   ucTitles.length
                     ? `<div class="ff-ms-uc-preview">Unlocks: ${ucTitles.map((t) => `<span>${escapeHtml(t)}</span>`).join(" · ")}</div>`
+                    : ""
+                }
+                ${
+                  inheritedUcs.length
+                    ? `<div class="ff-ms-uc-preview is-inherited">Also includes earlier: ${inheritedUcs.map((u) => `<span>${escapeHtml(u.title)}${u.sourceMilestoneYear ? ` (${escapeHtml(String(u.sourceMilestoneYear))})` : ""}</span>`).join(" · ")}</div>`
                     : ""
                 }
                 ${sourceText ? `<span class="ontology-ms-attr">Source: ${escapeHtml(sourceText)}</span>` : ""}
@@ -2000,7 +2056,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
               <section class="ff-tech-milestones-pane" aria-label="Milestones of interest">
                 <div class="ff-section-head">
                   <h4>Milestones of interest</h4>
-                  <span class="ontology-meta">Pick milestones to deal their Use Cases onto Lane 2.</span>
+                  <span class="ontology-meta">Pick the latest reached milestone or a future forecast — Use Cases unlock cumulatively along each trend.</span>
                 </div>
                 <div class="ff-ms-scroll" data-scroll-key="ms:${escapeHtml(activeCap.id)}">
                   ${inPlay.length ? `<div class="ff-ms-list">${inPlay.map(renderMilestoneDetailRow).join("")}</div>` : ""}
