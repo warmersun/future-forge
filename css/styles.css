@@ -21683,6 +21683,7 @@ html[data-decisions-api-only="1"] #outcome-vision-root,
 html[data-decisions-api-only="1"] #challenge-vision-root,
 html[data-decisions-api-only="1"] #deploy-vision-root,
 html[data-decisions-api-only="1"] #btn-ask-ideas,
+html[data-decisions-api-only="1"] #btn-mp-ai,
 html[data-decisions-api-only="1"] #btn-regen-scenarios,
 html[data-decisions-api-only="1"] #btn-regen-vision,
 html[data-decisions-api-only="1"] #hs-co-inventor-root,
@@ -21842,4 +21843,150 @@ html[data-decisions-api-only="1"] #side-assessment:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+/* ===== Unified AI Tier (Premium Grok vs Free Jev) ===== */
+
+.ai-tier-card {
+  margin: 0.9rem auto 0;
+  padding: 0.65rem 0.8rem;
+  max-width: 24rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: initial;
+}
+
+.ai-tier-card[hidden] {
+  display: none !important;
+}
+
+.ai-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+}
+
+.ai-tier-badge,
+.ws-ai-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text, #eef2ff);
+  white-space: nowrap;
+}
+
+.ai-tier-badge.is-grok,
+.ws-ai-tier-badge.is-grok {
+  border-color: rgba(255, 210, 138, 0.48);
+  background: rgba(255, 179, 71, 0.16);
+  color: #ffe29a;
+}
+
+.ai-tier-badge.is-jev,
+.ws-ai-tier-badge.is-jev {
+  border-color: rgba(74, 222, 128, 0.42);
+  background: rgba(34, 197, 94, 0.14);
+  color: #86efac;
+}
+
+.ai-tier-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.55);
+  gap: 2px;
+}
+
+.ai-tier-toggle[hidden] {
+  display: none !important;
+}
+
+.ai-tier-opt {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-mute, #cbd5e1);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ai-tier-opt:hover,
+.ai-tier-opt:focus-visible {
+  color: #ffffff;
+}
+
+.ai-tier-opt.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.ai-tier-opt[data-ai-tier-choice="grok"].is-active {
+  background: rgba(255, 179, 71, 0.24);
+  color: #ffe29a;
+}
+
+.ai-tier-opt[data-ai-tier-choice="jev"].is-active {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+}
+
+.ai-tier-desc {
+  margin: 0.42rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-mute, #cbd5e1);
+}
+
+.ws-ai-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ws-ai-tier[hidden],
+.ws-ai-tier-btn[hidden],
+.ws-ai-tier-upgrade[hidden] {
+  display: none !important;
+}
+
+.ws-ai-tier-upgrade {
+  color: #ffd28a;
+  border-color: rgba(255, 210, 138, 0.35);
+}
+
+.ai-depleted-modal {
+  max-width: 28rem;
+}
+
+.ai-depleted-body {
+  margin: 0.55rem 0 1.1rem;
+  line-height: 1.5;
+  color: var(--text-main, #f1f5f9);
+}
+
+.ai-depleted-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+.ai-depleted-actions [hidden] {
+  display: none !important;
 }

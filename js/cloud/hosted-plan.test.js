@@ -33,8 +33,8 @@ describe("hostedSessionAllowed", () => {
     assert.equal(hostedSessionAllowed({ cloudAi: true, signedIn: false, entitled: false, lesson: true }), false);
   });
 
-  it("sends a signed-in player without a plan to subscribe", () => {
-    assert.equal(hostedSessionAllowed({ cloudAi: true, signedIn: true, entitled: false }), false);
+  it("allows a signed-in player with 0 AI credits to play free with Jev on non-paid quests", () => {
+    assert.equal(hostedSessionAllowed({ cloudAi: true, signedIn: true, entitled: false }), true);
   });
 
   it("treats a catalog lesson as the only unpaid exception", () => {

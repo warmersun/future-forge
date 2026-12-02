@@ -177,15 +177,16 @@ const signin = (deviceFlow) => `<section class="signin${deviceFlow ? " device" :
     <p class="links"><button id="sign-out" class="button" type="button">Sign out</button></p>
   </div></section>`;
 const subscribe = `<div class="split" data-route="/subscribe"><section class="promise">
-  <p class="eyebrow">Future Forge Content</p><h1>Paid Quests &amp; Lessons.</h1>
-  <p class="lead">Today all content only needs an account. Premium content is coming with a 3-day free trial ($8 USD/month or $80 USD/year).</p>
-  <dl><dt>What is coming</dt><dd>Access to premium catalog quests and lessons for one person ($8 USD/month or $80 USD/year, with a 3-day free trial).
-    Hosted AI usage is sold separately in the game as $20 USD top-ups for 15,000 points (1 point = $0.001 USD, sold at API price rounded up to cover hosting). There is no free trial of the hosted app.</dd>
+  <p class="eyebrow">Future Forge Cloud</p><h1>Free with Jev. Top up for Grok.</h1>
+  <p class="lead">Sign in to invent for free with TypeSafe Jev evaluations, or top up AI credits in the game for the full Grok experience (co-inventor chat, voice mode, images, and Read out loud). Paid catalog content is coming with a 3-day free trial ($8 USD/month or $80 USD/year).</p>
+  <dl><dt>Free &amp; Premium AI</dt><dd>Every signed-in account can play all open and account quests for free using TypeSafe Jev (feasibility, crisis impact, and pathway evaluations).
+    Premium Grok AI (co-inventor, voice mode, Vision and idea artwork, Read out loud TTS, and challengers) is sold separately in the game as $20 USD top-ups for 15,000 points (1 point = $0.001 USD, sold at API price rounded up to cover hosting). Topped-up accounts can switch between Premium (Grok) and Free (Jev) anytime.</dd>
+    <dt>Paid Content</dt><dd>Access to <code>access: "paid"</code> catalog quests and lessons for one person ($8 USD/month or $80 USD/year, with a 3-day free trial).</dd>
     <dt>The promise</dt><dd>You lead. The computer stays with you while you try a real place and see what holds.
     The computer does not do it for you.</dd></dl>
   <p class="aside">The software is free under the GNU General Public License, version 3 or later.
     Commercial use and education use are allowed when you run it yourself.
-    This page is a paid content subscription for one person. Lessons on the hosted service need a sign-in.</p>
+    This page is a paid content subscription for one person. Hosted play needs a sign-in.</p>
   <p class="links"><a href="https://warmersun.com/future-forge/get-started/">Run your own copy</a></p></section>
   <section class="checkout" aria-label="Subscribe"><p id="status" role="status">Loading the plan…</p>
   <div id="clerk-mount"></div></section></div>`;

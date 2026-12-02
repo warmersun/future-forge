@@ -21,7 +21,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Friends room UI — lobby + shared invent + room AI (PR9–11) + hotseat entry (PR12).
  */
 
-import { techById, GLOBALS } from "../data.js";
+import { GAME, techById, GLOBALS } from "../data.js";
 import { briefForGlobal } from "../problem-briefs.js";
 import { ensureQuestSummary } from "../quest-summary.js";
 import { apiFetch } from "../auth.js";
@@ -517,7 +517,14 @@ export function initFriendsUi(api) {
         }
       },
       // AP reserved server-side via transport — no client payAp
-      transport: (body, opts) => client.requestAiAsync(body, opts),
+      transport: (body, opts) =>
+        client.requestAiAsync(
+          {
+            ...body,
+            ...(body?.aiEngine ? {} : { aiEngine: GAME.decisionsApiOnly ? "jev" : "grok" }),
+          },
+          opts
+        ),
     });
     roomSide.mount(
       $("#mp-vision-root"),
@@ -1499,6 +1506,10 @@ export function initFriendsUi(api) {
   });
 
   $("#btn-mp-ai")?.addEventListener("click", () => {
+    if (GAME.decisionsApiOnly) {
+      flashToast("Co-inventor chat requires Premium (Grok) mode.");
+      return;
+    }
     const snap = client.snapshot;
     const invent = snap?.you?.invent;
     const place = snap?.place || snap?.mp?.place;
@@ -1507,6 +1518,7 @@ export function initFriendsUi(api) {
       setAiPending(true, "Asking co-inventor…");
       client.requestAi({
         mode: "chat",
+        aiEngine: "grok",
         userLabel:
           `My invention "${invent.inventionName || "untitled"}" in ${place?.mission?.place || "this place"}. ` +
           `How: ${String(invent.inventionHow || "").slice(0, 400)}. ` +

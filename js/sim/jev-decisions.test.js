@@ -27,19 +27,27 @@ import {
 } from "./jev-decisions.js";
 import {
   resolveDecisionsApiOnly,
+  normalizeAiEngine,
   DECISIONS_API_ALLOWED_MODES,
   decisionsModeSkipsCloudQuota,
 } from "../data.js";
 
 describe("FF_DECISIONS_API_ONLY config", () => {
-  it("defaults to true and turns off only for explicit falsy values", () => {
-    assert.equal(resolveDecisionsApiOnly({}), true);
-    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "" }), true);
-    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "1" }), true);
+  it("defaults to false (opt-in) and turns on only for explicit truthy values", () => {
+    assert.equal(resolveDecisionsApiOnly({}), false);
+    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "" }), false);
     assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "0" }), false);
     assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "false" }), false);
     assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "off" }), false);
     assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "no" }), false);
+    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "1" }), true);
+    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "true" }), true);
+    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "on" }), true);
+    assert.equal(resolveDecisionsApiOnly({ FF_DECISIONS_API_ONLY: "yes" }), true);
+    assert.equal(normalizeAiEngine("jev"), "jev");
+    assert.equal(normalizeAiEngine("GROK"), "grok");
+    assert.equal(normalizeAiEngine(""), null);
+    assert.equal(normalizeAiEngine("other"), null);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("assess-feasibility"), true);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("assess-pathway-feasibility"), true);
     assert.equal(DECISIONS_API_ALLOWED_MODES.has("score-pathway"), true);

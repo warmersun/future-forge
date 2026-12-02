@@ -196,8 +196,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
-describe("server.mjs FF_DECISIONS_API_ONLY default HTTP gating", () => {
-  it("defaults ON, blocks disabled routes/modes with 403, and fails closed without a TypeSafe key", async () => {
+describe("server.mjs FF_DECISIONS_API_ONLY=1 HTTP gating", () => {
+  it("when enabled, blocks disabled routes/modes with 403, and fails closed without a TypeSafe key", async () => {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), "ff-decisions-only-"));
     const reservation = createServer();
     reservation.listen(0, "127.0.0.1");
@@ -212,6 +212,7 @@ describe("server.mjs FF_DECISIONS_API_ONLY default HTTP gating", () => {
         HOME: work,
         TMPDIR: os.tmpdir(),
         FF_SKIP_GAME_ENV_FILE: "1",
+        FF_DECISIONS_API_ONLY: "1",
         FF_PORT: String(port),
         FF_HOST: "127.0.0.1",
         FF_QUESTS_DIR: path.join(work, "quests"),

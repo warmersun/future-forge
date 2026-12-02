@@ -42,9 +42,11 @@ import {
   configureDecisionsApiOnly,
   DECISIONS_API_ALLOWED_MODES,
   decisionsModeSkipsCloudQuota,
+  normalizeAiEngine,
 } from "./js/data.js";
 import { hasTypeSafeApiKey, resolveTypeSafeModel } from "./js/server/typesafe-client.mjs";
 import { evaluateWithJev } from "./js/server/jev-evaluator.mjs";
+import { createHostedAccountCache } from "./js/server/hosted-account-cache.mjs";
 import {
   buildWorldCard,
   resolveShot,
@@ -368,6 +370,11 @@ const voiceSessions = createVoiceSessionStore({
   },
 });
 const CLOUD_AI = cloudAiEnabled();
+const hostedAccountCache = createHostedAccountCache();
+
+function requestUsesJev(body) {
+  return DECISIONS_API_ONLY || normalizeAiEngine(body?.aiEngine) === "jev";
+}
 
 /**
  * Developer UI (quest / trend inspect). Off by default.
@@ -505,10 +512,34 @@ async function applyOfficialTutor(req, body) {
 async function hostedAi(req, route, body, call, measure, turnLatency = null) {
   const gate = gateExpensive(req, route, body);
   if (!gate.ok) return { ok: false, gate };
-  if (decisionsModeSkipsCloudQuota(DECISIONS_API_ONLY, body?.mode)) {
+  const useJev = route === "co-invent" && requestUsesJev(body);
+  if (decisionsModeSkipsCloudQuota(useJev, body?.mode)) {
     turnLatency?.mark("quota_reserve_start");
+    let verifiedUserId = null;
+    if (CLOUD_AI) {
+      const account = await hostedAccountCache.verify(req.headers.authorization || "");
+      if (!account?.userId) {
+        turnLatency?.mark("quota_reserve_done");
+        return {
+          ok: false,
+          gate: {
+            ok: false,
+            status: 401,
+            error: "sign_in_required",
+            message: "Sign in to play Future Forge.",
+          },
+        };
+      }
+      verifiedUserId = account.userId;
+    }
     turnLatency?.mark("quota_reserve_done");
-    const result = await call({ ok: true, skipped: true, reservationId: null });
+    const result = await call({
+      ok: true,
+      skipped: true,
+      reservationId: null,
+      userId: verifiedUserId,
+      engine: "jev",
+    });
     return { ok: true, result, ip: gate.ip, reserved: { ok: true, skipped: true } };
   }
   const kind = quotaKindForRoute(route);
@@ -1680,7 +1711,8 @@ async function handleCoInvent(body, opts = {}) {
   const sessionId = clientSessionFromBody(body);
   if (sessionId) usage.touchSession(sessionId);
 
-  if (DECISIONS_API_ONLY) {
+  const useJev = opts.engine === "jev" || requestUsesJev(body);
+  if (useJev) {
     const t0 = Date.now();
     try {
       const out = await evaluateWithJev(body, {
@@ -1698,6 +1730,7 @@ async function handleCoInvent(body, opts = {}) {
       });
       delete out._typesafeUsage;
       delete out._typesafeModel;
+      out.engine = "jev";
       return out;
     } catch (e) {
       recordAiText({
@@ -1743,7 +1776,9 @@ async function handleCoInvent(body, opts = {}) {
     signal: opts.signal,
   };
   try {
-    return await aiCoInvent(body, client, callMeta);
+    const out = await aiCoInvent(body, client, callMeta);
+    if (out && typeof out === "object") out.engine = "grok";
+    return out;
   } catch (e) {
     const msg = String(e?.message || e);
     console.error("[co-invent ai]", msg.slice(0, 200));
@@ -1758,7 +1793,11 @@ async function handleCoInvent(body, opts = {}) {
     ) {
       try {
         client = await getClient({ forceRefresh: true });
-        if (client) return await aiCoInvent(body, client, callMeta);
+        if (client) {
+          const retried = await aiCoInvent(body, client, callMeta);
+          if (retried && typeof retried === "object") retried.engine = "grok";
+          return retried;
+        }
       } catch (e2) {
         console.error("[co-invent retry]", String(e2?.message || e2).slice(0, 200));
         e = e2;
@@ -2454,17 +2493,17 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "GET" && req.url?.startsWith("/api/health")) {
     // Probe auth without blocking on refresh unless needed
-    let ai = false;
-    if (DECISIONS_API_ONLY) {
-      ai = hasTypeSafeApiKey();
-    } else {
+    const jevAvailable = hasTypeSafeApiKey();
+    let grokAvailable = false;
+    if (!DECISIONS_API_ONLY) {
       try {
         const token = await resolveAccessToken();
-        ai = Boolean(token);
+        grokAvailable = Boolean(token);
       } catch {
-        ai = false;
+        grokAvailable = false;
       }
     }
+    const ai = DECISIONS_API_ONLY ? jevAvailable : (grokAvailable || jevAvailable);
     /** Public health — no LAN IPs / paths / room counts (Funnel-safe). */
     const portalOrigin = String(process.env.FF_PORTAL_URL || "")
       .trim()
@@ -2475,15 +2514,21 @@ const server = http.createServer(async (req, res) => {
     const publicHealth = {
       ok: true,
       coInventor: !DECISIONS_API_ONLY,
-      vision: DECISIONS_API_ONLY ? false : ai,
+      vision: DECISIONS_API_ONLY ? false : grokAvailable,
       ai,
+      engines: {
+        grok: DECISIONS_API_ONLY ? false : grokAvailable,
+        jev: jevAvailable,
+      },
       auth: DECISIONS_API_ONLY
-        ? ai
+        ? jevAvailable
           ? "typesafe"
           : null
         : authInfo.source
           ? "configured"
-          : null,
+          : jevAvailable
+            ? "typesafe"
+            : null,
       rooms: ROOMS_ENABLED,
       config: {
         FF_ENFORCE_BITS_VS_ATOMS_WORLDS: GAME.enforceWorldDocking,
@@ -2494,9 +2539,9 @@ const server = http.createServer(async (req, res) => {
         budgetWill: Boolean(GAME.features?.budgetWill),
         rooms: ROOMS_ENABLED,
         decisionsApiOnly: DECISIONS_API_ONLY,
-        tts: DECISIONS_API_ONLY ? false : ai,
+        tts: DECISIONS_API_ONLY ? false : grokAvailable,
         ttsVoice: TTS_VOICE,
-        voice: DECISIONS_API_ONLY ? false : ai,
+        voice: DECISIONS_API_ONLY ? false : grokAvailable,
         ...(DECISIONS_API_ONLY ? { coInventStream: false } : coInventStreamHealth()),
       },
       usageEnabled: usage.enabled,
@@ -2815,6 +2860,8 @@ const server = http.createServer(async (req, res) => {
           error: gate.error || "rate_limited",
           message: quotaDenyMessage(gate, "", ""),
           subscribeUrl: gate.subscribeUrl,
+          ...(gate.topUpUrl ? { topUpUrl: gate.topUpUrl } : {}),
+          jevAvailable: hasTypeSafeApiKey(),
         });
       }
       return sendJson(res, 200, outcome.result);
@@ -2853,6 +2900,8 @@ const server = http.createServer(async (req, res) => {
           error: gate.error || "rate_limited",
           message: quotaDenyMessage(gate, "", ""),
           subscribeUrl: gate.subscribeUrl,
+          ...(gate.topUpUrl ? { topUpUrl: gate.topUpUrl } : {}),
+          jevAvailable: hasTypeSafeApiKey(),
         });
       }
       return sendJson(res, 200, outcome.result);
@@ -2890,6 +2939,8 @@ const server = http.createServer(async (req, res) => {
           error: gate.error || "rate_limited",
           message: quotaDenyMessage(gate, "", ""),
           subscribeUrl: gate.subscribeUrl,
+          ...(gate.topUpUrl ? { topUpUrl: gate.topUpUrl } : {}),
+          jevAvailable: hasTypeSafeApiKey(),
         });
       }
       const result = outcome.result;
@@ -2973,6 +3024,8 @@ const server = http.createServer(async (req, res) => {
           error: reserved.error || "subscription_required",
           message: reserved.message,
           subscribeUrl: reserved.subscribeUrl,
+          ...(reserved.topUpUrl ? { topUpUrl: reserved.topUpUrl } : {}),
+          jevAvailable: hasTypeSafeApiKey(),
         });
       }
       const releaseVoice = () =>
@@ -3046,11 +3099,12 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const tutorOn = Boolean(body?.tutor || body?.context?.tutorMode);
       const mode = body?.mode || "chat";
-      if (DECISIONS_API_ONLY && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
+      const useJev = requestUsesJev(body);
+      if (useJev && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
         return sendJson(res, 403, {
           error: "decisions_api_mode_disabled",
           source: "error",
-          message: `Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`,
+          message: `Mode "${mode}" is disabled in Jev (free) mode.`,
           proposals: {
             addTechIds: [],
             removeTechIds: [],
@@ -3064,11 +3118,11 @@ const server = http.createServer(async (req, res) => {
       turnLatency = createTurnLatency({
         requestId: body?.requestId,
         mode,
-        tutor: DECISIONS_API_ONLY ? false : tutorOn,
+        tutor: useJev ? false : tutorOn,
         transport: "json",
-        model: DECISIONS_API_ONLY ? resolveTypeSafeModel() : MODEL,
-        effort: DECISIONS_API_ONLY ? null : (reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null),
-        promptVariant: DECISIONS_API_ONLY ? "typesafe-jev" : conversationPromptVariant(mode),
+        model: useJev ? resolveTypeSafeModel() : MODEL,
+        effort: useJev ? null : (reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null),
+        promptVariant: useJev ? "typesafe-jev" : conversationPromptVariant(mode),
       });
       turnLatency.mark("authority_start");
       const emptyProposals = {
@@ -3096,7 +3150,7 @@ const server = http.createServer(async (req, res) => {
           teaching: [],
         });
       }
-      const wantStream = DECISIONS_API_ONLY ? false : coInventStreamRequested(req, mode);
+      const wantStream = useJev ? false : coInventStreamRequested(req, mode);
       if (wantStream && isConversationalStreamMode(mode)) turnLatency.trace.transport = "sse";
       const outcome = await hostedAi(
         req,
@@ -3145,6 +3199,7 @@ const server = http.createServer(async (req, res) => {
             try {
               result = await handleCoInvent(body, {
                 allowLocal: !CLOUD_AI,
+                engine: useJev ? "jev" : "grok",
                 maxOutputTokens: reserved?.maxOutputTokens,
                 delivery,
                 signal,
@@ -3182,6 +3237,8 @@ const server = http.createServer(async (req, res) => {
             "Too many co-inventor requests — wait a moment and try again."
           ),
           subscribeUrl: gate.subscribeUrl,
+          ...(gate.topUpUrl ? { topUpUrl: gate.topUpUrl } : {}),
+          jevAvailable: hasTypeSafeApiKey(),
           proposals: emptyProposals,
           teaching: [],
         };
@@ -3268,9 +3325,10 @@ if (roomManager) {
       delete body.quotaGrant;
     }
     const mode = body?.mode || "chat";
-    if (DECISIONS_API_ONLY && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
+    const useJev = requestUsesJev(body);
+    if (useJev && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
       throw Object.assign(
-        new Error(`Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`),
+        new Error(`Mode "${mode}" is disabled in Jev (free) mode.`),
         { status: 403, code: "decisions_api_mode_disabled", decisionsApi: true }
       );
     }
@@ -3278,11 +3336,11 @@ if (roomManager) {
     const turnLatency = createTurnLatency({
       requestId: body?.requestId,
       mode,
-      tutor: DECISIONS_API_ONLY ? false : tutorOn,
+      tutor: useJev ? false : tutorOn,
       transport: "room",
-      model: DECISIONS_API_ONLY ? resolveTypeSafeModel() : MODEL,
-      effort: DECISIONS_API_ONLY ? null : (reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null),
-      promptVariant: DECISIONS_API_ONLY ? "typesafe-jev" : conversationPromptVariant(mode),
+      model: useJev ? resolveTypeSafeModel() : MODEL,
+      effort: useJev ? null : (reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null),
+      promptVariant: useJev ? "typesafe-jev" : conversationPromptVariant(mode),
     });
     const finishLatency = (status) => recordTurnLatency(turnLatency, status);
     try {
@@ -3307,7 +3365,14 @@ if (roomManager) {
     authorizedQuestBodies.add(body);
     const kind = body?.mode === "vision" ? "image" : "text";
     const inputTokens = kind === "text" ? estimateInputTokens(body) : 0;
-    const skipQuota = decisionsModeSkipsCloudQuota(DECISIONS_API_ONLY, mode);
+    const skipQuota = decisionsModeSkipsCloudQuota(useJev, mode);
+    if (skipQuota && CLOUD_AI && !userId && !player?.clerkUserId) {
+      finishLatency("denied");
+      throw Object.assign(new Error("Sign in to play Future Forge."), {
+        status: 401,
+        code: "sign_in_required",
+      });
+    }
     turnLatency.mark("quota_reserve_start");
     const reserved = skipQuota
       ? { ok: true, skipped: true, reservationId: null }
@@ -3364,7 +3429,7 @@ if (roomManager) {
     }
     try {
       const streamOn =
-        !DECISIONS_API_ONLY &&
+        !useJev &&
         coInventStreamEnabled() &&
         isConversationalStreamMode(mode) &&
         typeof ctx.onDelta === "function";
@@ -3379,6 +3444,7 @@ if (roomManager) {
       turnLatency.startProvider();
       const result = await handleCoInvent(body, {
         allowLocal: !CLOUD_AI,
+        engine: useJev ? "jev" : "grok",
         maxOutputTokens: kind === "text" ? reserved.maxOutputTokens || 0 : 0,
         delivery,
       });
@@ -3769,16 +3835,19 @@ async function afterListen() {
       const token = await resolveAccessToken();
       if (token && authInfo.source === "supergrok") {
         console.log(
-          `Co-inventor: SuperGrok session${authInfo.email ? ` (${authInfo.email})` : ""} · model ${MODEL}`
+          `Co-inventor (Grok): SuperGrok session${authInfo.email ? ` (${authInfo.email})` : ""} · model ${MODEL}`
         );
       } else if (token) {
-        console.log(`Co-inventor: API key auth · model ${MODEL}`);
+        console.log(`Co-inventor (Grok): API key auth · model ${MODEL}`);
       } else {
-        console.log("Co-inventor: local only — run `grok login` for SuperGrok");
+        console.log("Co-inventor (Grok): local only — run `grok login` or set FF_XAI_API_KEY");
       }
     } catch (e) {
-      console.log("Co-inventor: local only —", e.message);
+      console.log("Co-inventor (Grok): local only —", e.message);
     }
+    console.log(
+      `Free tier (Jev): TypeSafe ${resolveTypeSafeModel()} · key ${hasTypeSafeApiKey() ? "configured" : "not set"}`
+    );
   }
 }
 

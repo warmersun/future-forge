@@ -18,7 +18,7 @@ You should have received a copy of the GNU General Public License
 along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 -->
 
-<html lang="en" data-decisions-api-only="1">
+<html lang="en" data-decisions-api-only="0">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -101,6 +101,16 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           <button type="button" class="btn btn-primary" id="btn-start" hidden aria-hidden="true">
             Start a Quest →
           </button>
+        </div>
+        <div class="ai-tier-card" id="title-ai-tier" hidden>
+          <div class="ai-tier-head">
+            <span class="ai-tier-badge" id="title-ai-tier-badge">Free · Jev</span>
+            <div class="ai-tier-toggle" id="title-ai-tier-toggle" role="group" aria-label="AI mode" hidden>
+              <button type="button" class="ai-tier-opt" data-ai-tier-choice="grok" aria-pressed="false">Premium (Grok)</button>
+              <button type="button" class="ai-tier-opt" data-ai-tier-choice="jev" aria-pressed="false">Free (Jev)</button>
+            </div>
+          </div>
+          <p class="ai-tier-desc" id="title-ai-tier-desc"></p>
         </div>
         <div class="ai-usage" data-ai-usage hidden>
           <div class="ai-usage-row">
@@ -1109,6 +1119,11 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           <div class="hud-pressure" id="hud-pressure"></div>
         </div>
         <div class="hud-actions">
+          <div class="ws-ai-tier" id="ws-ai-tier" hidden>
+            <span class="ws-ai-tier-badge" id="ws-ai-tier-badge">Free · Jev</span>
+            <button type="button" class="btn btn-ghost btn-sm ws-ai-tier-btn" id="ws-ai-tier-switch" hidden>Use Free (Jev)</button>
+            <a class="btn btn-ghost btn-sm ws-ai-tier-upgrade" id="ws-ai-tier-upgrade" href="" target="_blank" rel="noopener noreferrer" hidden>Top up · Grok</a>
+          </div>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-abandon">Abandon</button>
           <button
             type="button"

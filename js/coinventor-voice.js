@@ -25,6 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { getClientSessionId } from "./client-session.js";
 import { apiFetch, isClerkReady, openCloudSignIn } from "./auth.js";
+import { notifyQuotaDepleted } from "./ai-usage.js";
 import { stopReadAloud } from "./read-aloud.js";
 import {
   resampleFloat32,
@@ -43,6 +44,9 @@ import { knownVoiceId } from "./voice-choices.js?v=voice-19";
 function cloudQuotaText(data) {
   const base = data?.message || data?.error || "Voice session failed";
   const url = String(data?.topUpUrl || data?.subscribeUrl || "").trim();
+  if (data?.error === "subscription_required" || data?.error === "quota_spent") {
+    notifyQuotaDepleted(data);
+  }
   if (!url) return base;
   if (data.error !== "subscription_required" && data.error !== "quota_spent") return base;
   return `${base} ${url}`;

@@ -25,6 +25,7 @@ import {
   GAME,
   configureWorldDocking,
   configureDecisionsApiOnly,
+  resolveDecisionsApiOnly,
   DECISIONS_API_ALLOWED_MODES,
   GLOBALS,
   THEME_SHELVES,
@@ -125,7 +126,14 @@ import {
   refreshQuestRatingHosts,
   setQuestRatingNotifier,
 } from "./quest-ratings.js";
-import { hasTopUpPending, paintAiUsageMeters, refreshAiUsage } from "./ai-usage.js";
+import {
+  hasTopUpPending,
+  markTopUpPending,
+  notifyQuotaDepleted,
+  paintAiUsageMeters,
+  refreshAiUsage,
+  usageMeterState,
+} from "./ai-usage.js";
 import {
   parseDeepLink,
   hrefWithoutDeepLink,
@@ -164,6 +172,12 @@ import {
   catalogTileRequiresContentPlan,
   hostedSessionAllowed,
 } from "./cloud/hosted-plan.js?v=portal-86";
+import {
+  AI_TIERS,
+  readAiTierPref,
+  resolveAiTier,
+  writeAiTierPref,
+} from "./cloud/ai-tier.js";
 import {
   IdeaDeck,
   ideaCacheKey,
@@ -893,6 +907,10 @@ function workshopTutorCallActive() {
   return Boolean($("#screen-workshop [data-tutor-call]"));
 }
 
+function currentAiEngine() {
+  return GAME.decisionsApiOnly ? AI_TIERS.JEV : AI_TIERS.GROK;
+}
+
 function syncDecisionsApiMode() {
   const on = Boolean(GAME.decisionsApiOnly);
   if (typeof document !== "undefined" && document.documentElement) {
@@ -900,15 +918,264 @@ function syncDecisionsApiMode() {
   }
   refreshAllReadAloud();
   const foot = $("#invent-foot");
-  if (foot && on) {
-    foot.textContent = "Invent on the board · plug into crises · hold the pathway before the crisis wins.";
+  if (foot) {
+    foot.textContent = on
+      ? "Invent on the board · plug into crises · hold the pathway before the crisis wins."
+      : "Pick emTechs & use cases · invent your pathway · wire it to crises · hold before the crisis wins.";
   }
   if (on && (state.sideTab === "vision" || state.sideTab === "coinventor" || !state.sideTab)) {
     setSideTab("assessment");
+  } else if (!on && state.sideTab === "assessment") {
+    setSideTab("coinventor");
   } else {
     applyInventSidePanes();
   }
   if (on) renderDecisionsAssessmentOverview();
+}
+
+function applyAiTierMode(nextTier, opts = {}) {
+  const wantJev = nextTier === AI_TIERS.JEV;
+  const wasJev = Boolean(GAME.decisionsApiOnly);
+  if (opts.persistPref) {
+    writeAiTierPref(wantJev ? AI_TIERS.JEV : AI_TIERS.GROK);
+  }
+  GAME.decisionsApiOnly = wantJev;
+  if (!wasJev && wantJev) {
+    try {
+      hangupVoice();
+    } catch {
+      /* ignore */
+    }
+    try {
+      stopReadAloud();
+    } catch {
+      /* ignore */
+    }
+  }
+  syncDecisionsApiMode();
+  if (wasJev !== wantJev && state.screen === "workshop") {
+    try {
+      pathwayWorkshop?.paint?.();
+    } catch {
+      /* ignore */
+    }
+  }
+  renderAiTierControls();
+}
+
+function syncHostedAiTier(plan = hostedPlanState) {
+  const resolved = resolveAiTier({
+    cloudAi: plan.cloudAi,
+    signedIn: isClerkSignedIn(),
+    entitled: plan.entitled,
+    serverDecisionsApiOnly: Boolean(plan.serverDecisionsApiOnly),
+    grokAvailable: plan.grokAvailable !== false,
+    jevAvailable: Boolean(plan.jevAvailable),
+    userPref: readAiTierPref(),
+  });
+  plan.tier = resolved.tier;
+  plan.canToggle = resolved.canToggle;
+  plan.tierReason = resolved.reason;
+  applyAiTierMode(resolved.tier);
+}
+
+function renderAiTierControls() {
+  const isJev = Boolean(GAME.decisionsApiOnly);
+  const hosted = hostedPlanState.cloudAi === true;
+  const signedIn = isClerkSignedIn();
+  const canToggle = Boolean(hostedPlanState.canToggle);
+  const showCard =
+    (hosted && signedIn) ||
+    (hostedPlanState.cloudAi === false &&
+      (canToggle || hostedPlanState.serverDecisionsApiOnly || isJev));
+
+  const titleCard = $("#title-ai-tier");
+  if (titleCard) {
+    titleCard.hidden = !showCard;
+    const badge = $("#title-ai-tier-badge");
+    const desc = $("#title-ai-tier-desc");
+    const toggle = $("#title-ai-tier-toggle");
+    if (badge) {
+      badge.textContent = isJev ? "Free · Jev" : "Premium · Grok";
+      badge.classList.toggle("is-jev", isJev);
+      badge.classList.toggle("is-grok", !isJev);
+    }
+    if (desc) {
+      if (hostedPlanState.serverDecisionsApiOnly) {
+        desc.textContent = "Server locked to Jev decisions-only mode.";
+      } else if (hosted) {
+        if (!isJev) {
+          desc.textContent = "Full AI co-inventor, voice mode, images & Read out loud.";
+        } else if (hostedPlanState.entitled) {
+          desc.textContent = "Saving credits with free Jev assessments. Switch back to Grok anytime.";
+        } else {
+          desc.textContent =
+            "Free inventing with Jev assessments. Top up below ($20 for 15,000 points) to unlock Grok AI co-inventor, voice mode & images.";
+        }
+      } else {
+        desc.textContent = isJev
+          ? "Self-host · Jev decisions mode."
+          : "Self-host · Full Grok AI mode.";
+      }
+    }
+    if (toggle) {
+      toggle.hidden = !canToggle;
+      toggle.querySelectorAll("[data-ai-tier-choice]").forEach((btn) => {
+        const choice = btn.getAttribute("data-ai-tier-choice");
+        const active = (choice === "jev") === isJev;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+      });
+    }
+  }
+
+  const wsTier = $("#ws-ai-tier");
+  if (wsTier) {
+    wsTier.hidden = !showCard;
+    const wsBadge = $("#ws-ai-tier-badge");
+    const wsSwitch = $("#ws-ai-tier-switch");
+    const wsUpgrade = $("#ws-ai-tier-upgrade");
+    if (wsBadge) {
+      wsBadge.textContent = isJev ? "Free · Jev" : "Grok";
+      wsBadge.classList.toggle("is-jev", isJev);
+      wsBadge.classList.toggle("is-grok", !isJev);
+      wsBadge.title = isJev
+        ? "Using TypeSafe Jev (free assessments)"
+        : "Using xAI Grok (full AI, voice mode & images)";
+    }
+    if (wsSwitch) {
+      wsSwitch.hidden = !canToggle;
+      wsSwitch.textContent = isJev ? "Switch to Grok" : "Use Free (Jev)";
+      wsSwitch.title = isJev
+        ? "Switch back to Premium Grok (uses AI credits)"
+        : "Switch to Free Jev assessments to save credits";
+    }
+    if (wsUpgrade) {
+      const topUpUrl = String(hostedPlanState.topUpUrl || "").trim();
+      const showUpgrade = hosted && signedIn && !hostedPlanState.entitled && Boolean(topUpUrl);
+      wsUpgrade.hidden = !showUpgrade;
+      if (showUpgrade) wsUpgrade.setAttribute("href", topUpUrl);
+    }
+  }
+}
+
+function closeCreditsDepletedModal() {
+  const el = document.querySelector("[data-ai-depleted-modal]");
+  if (!el) return;
+  el.classList.remove("open");
+  el.hidden = true;
+}
+
+function showCreditsDepletedModal(detail = {}) {
+  if (GAME.decisionsApiOnly) return;
+  if (typeof document === "undefined" || !document.body) return;
+  const topUpUrl = String(
+    detail?.topUpUrl || hostedPlanState.topUpUrl || hostedPlanState.subscribeUrl || ""
+  ).trim();
+  const canUseJev = detail?.jevAvailable !== false && hostedPlanState.jevAvailable !== false;
+
+  let backdrop = document.querySelector("[data-ai-depleted-modal]");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop ai-depleted-backdrop";
+    backdrop.setAttribute("data-ai-depleted-modal", "");
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", "ai-depleted-title");
+    backdrop.innerHTML = `<div class="modal ai-depleted-modal">
+  <h3 id="ai-depleted-title">Out of AI credits</h3>
+  <p class="ai-depleted-body" data-ai-depleted-body></p>
+  <div class="modal-actions ai-depleted-actions">
+    <a class="btn btn-primary" data-ai-depleted-topup href="" target="_blank" rel="noopener noreferrer">Top up · $20 for 15,000 points</a>
+    <button type="button" class="btn btn-secondary" data-ai-depleted-jev>Continue free with Jev</button>
+    <button type="button" class="btn btn-ghost" data-ai-depleted-close>Close</button>
+  </div>
+</div>`;
+    backdrop.querySelector("[data-ai-depleted-topup]")?.addEventListener("click", () => {
+      const currentUrl = backdrop.querySelector("[data-ai-depleted-topup]")?.getAttribute("href") || "";
+      markTopUpPending(
+        usageMeterState({ budget: 15000, spent: 15000, held: 0, remaining: 0, topUpUrl: currentUrl }) || {
+          remaining: 0,
+          budget: 15000,
+          spent: 15000,
+          resetAt: "",
+          topUpUrl: currentUrl,
+        }
+      );
+    });
+    backdrop.querySelector("[data-ai-depleted-jev]")?.addEventListener("click", () => {
+      hostedPlanState.entitled = false;
+      hostedPlanState.canToggle = false;
+      closeCreditsDepletedModal();
+      applyAiTierMode(AI_TIERS.JEV);
+      flashToast("Switched to Free (Jev) mode — your board and progress are intact.");
+    });
+    backdrop.querySelector("[data-ai-depleted-close]")?.addEventListener("click", closeCreditsDepletedModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeCreditsDepletedModal();
+    });
+    document.body.appendChild(backdrop);
+  }
+
+  const body = backdrop.querySelector("[data-ai-depleted-body]");
+  if (body) {
+    body.textContent = canUseJev
+      ? "Your Grok AI credits are spent. Top up ($20 for 15,000 points) to keep using the AI co-inventor, voice mode, and images — or continue this quest for free with Jev."
+      : "Your Grok AI credits are spent. Top up ($20 for 15,000 points) to keep using hosted AI.";
+  }
+  const topupLink = backdrop.querySelector("[data-ai-depleted-topup]");
+  if (topupLink) {
+    topupLink.hidden = !topUpUrl;
+    if (topUpUrl) topupLink.setAttribute("href", topUpUrl);
+  }
+  const jevBtn = backdrop.querySelector("[data-ai-depleted-jev]");
+  if (jevBtn) jevBtn.hidden = !canUseJev;
+
+  backdrop.hidden = false;
+  backdrop.classList.add("open");
+}
+
+function bindAiTierControls() {
+  $("#title-ai-tier-toggle")?.addEventListener("click", (ev) => {
+    const btn = ev.target instanceof Element ? ev.target.closest("[data-ai-tier-choice]") : null;
+    if (!btn || !hostedPlanState.canToggle) return;
+    const choice = btn.getAttribute("data-ai-tier-choice");
+    if (choice !== AI_TIERS.GROK && choice !== AI_TIERS.JEV) return;
+    applyAiTierMode(choice, { persistPref: true });
+    flashToast(
+      choice === AI_TIERS.JEV
+        ? "Switched to Free (Jev) mode — saving your AI credits."
+        : "Switched to Premium (Grok) mode."
+    );
+  });
+  $("#ws-ai-tier-switch")?.addEventListener("click", () => {
+    if (!hostedPlanState.canToggle) return;
+    const next = GAME.decisionsApiOnly ? AI_TIERS.GROK : AI_TIERS.JEV;
+    applyAiTierMode(next, { persistPref: true });
+    flashToast(
+      next === AI_TIERS.JEV
+        ? "Switched to Free (Jev) mode — saving your AI credits."
+        : "Switched to Premium (Grok) mode."
+    );
+  });
+  $("#ws-ai-tier-upgrade")?.addEventListener("click", () => {
+    const url = String(hostedPlanState.topUpUrl || "").trim();
+    if (url) {
+      markTopUpPending({ remaining: 0, budget: 15000, spent: 0, resetAt: "", topUpUrl: url });
+    }
+  });
+  if (typeof window !== "undefined") {
+    window.addEventListener("ff-ai-quota-depleted", (ev) => {
+      refreshAiUsage(apiFetch).catch(() => {});
+      showCreditsDepletedModal(ev?.detail || {});
+    });
+    window.addEventListener("ff-ai-topup-credited", () => {
+      closeCreditsDepletedModal();
+      writeAiTierPref("auto");
+      hostedPlanState.entitled = true;
+      syncHostedAiTier();
+    });
+  }
 }
 
 function renderDecisionsAssessmentOverview() {
@@ -8877,6 +9144,13 @@ let hostedPlanState = {
   cloudAi: null,
   entitled: false,
   content: false,
+  grokAvailable: true,
+  jevAvailable: false,
+  serverDecisionsApiOnly: false,
+  tier: "grok",
+  canToggle: false,
+  tierReason: "self_host",
+  topUpUrl: "",
   contentSubscribeUrl: HOSTED_SUBSCRIBE_URL,
   subscribeUrl: HOSTED_SUBSCRIBE_URL,
 };
@@ -8911,9 +9185,9 @@ function hostedPlanBlocksMission(mission) {
     redirectHostedSubscribe(hostedPlanState.contentSubscribeUrl);
     return true;
   }
-  if (hostedPlanState.entitled || catalogLessonSkipsPlan(mission)) return false;
-  redirectHostedSubscribe();
-  return true;
+  // Signed-in accounts can always play open/account quests:
+  // with credits -> Grok (premium), at 0 credits -> Jev (free).
+  return false;
 }
 
 function redirectHostedSubscribe(urlOverride) {
@@ -8949,26 +9223,55 @@ async function enforceHostedPlan({ mission, boot } = {}) {
       if (!res.ok) return hostedPlanUnavailable();
       const data = await res.json();
       if (typeof data?.cloudAi !== "boolean") return hostedPlanUnavailable();
+      const serverLocked = Boolean(
+        data?.config?.FF_DECISIONS_API_ONLY ?? data?.features?.decisionsApiOnly ?? false
+      );
+      const grokAvailable =
+        typeof data?.engines?.grok === "boolean"
+          ? data.engines.grok
+          : !serverLocked;
+      const jevAvailable =
+        typeof data?.engines?.jev === "boolean"
+          ? data.engines.jev
+          : serverLocked;
       if (!data.cloudAi) {
         hostedPlanState = {
           cloudAi: false,
           entitled: true,
           content: true,
+          grokAvailable,
+          jevAvailable,
+          serverDecisionsApiOnly: serverLocked,
+          tier: serverLocked ? "jev" : "grok",
+          canToggle: !serverLocked && grokAvailable && jevAvailable,
+          tierReason: serverLocked ? "server_locked" : "self_host",
+          topUpUrl: "",
           contentSubscribeUrl: HOSTED_SUBSCRIBE_URL,
           subscribeUrl: HOSTED_SUBSCRIBE_URL,
         };
         hostedLaunchSettled = true;
         paintAiUsageMeters(null);
+        if (typeof syncHostedAiTier === "function") syncHostedAiTier(hostedPlanState);
         return false;
       }
       hostedPlanState = {
         cloudAi: true,
         entitled: false,
         content: false,
+        grokAvailable,
+        jevAvailable,
+        serverDecisionsApiOnly: serverLocked,
+        tier: "jev",
+        canToggle: false,
+        tierReason: "free_tier",
+        topUpUrl: "",
         contentSubscribeUrl: HOSTED_SUBSCRIBE_URL,
         subscribeUrl: HOSTED_SUBSCRIBE_URL,
       };
-      if (!isClerkSignedIn()) return true;
+      if (!isClerkSignedIn()) {
+        if (typeof renderAiTierControls === "function") renderAiTierControls();
+        return true;
+      }
       const me = await apiFetch("/api/me", { signal: AbortSignal.timeout(10000) });
       if (me.status === 401) return hostedPlanUnavailable(true);
       const account = await me.json();
@@ -8986,19 +9289,24 @@ async function enforceHostedPlan({ mission, boot } = {}) {
             ? sub.planSlug === "content" && sub.entitled
             : sub.entitled;
       const contentSubscribeUrl = String(sub.subscribeUrl || HOSTED_SUBSCRIBE_URL);
+      const topUpUrl = String(account.usage?.topUpUrl || sub.topUpUrl || "");
       hostedPlanState = {
         cloudAi: true,
         entitled: sub.entitled,
         content: Boolean(contentEntitled),
+        grokAvailable,
+        jevAvailable,
+        serverDecisionsApiOnly: serverLocked,
+        tier: sub.entitled && !serverLocked ? "grok" : "jev",
+        canToggle: Boolean(sub.entitled && !serverLocked && grokAvailable && jevAvailable),
+        tierReason: serverLocked ? "server_locked" : sub.entitled ? "premium" : "free_tier",
+        topUpUrl,
         contentSubscribeUrl,
-        subscribeUrl: String(
-          account.usage?.topUpUrl ||
-          sub.topUpUrl ||
-          contentSubscribeUrl
-        ),
+        subscribeUrl: String(topUpUrl || contentSubscribeUrl),
       };
       hostedLaunchSettled = true;
       paintAiUsageMeters(account.usage ?? null);
+      if (typeof syncHostedAiTier === "function") syncHostedAiTier(hostedPlanState);
       return false;
     })().catch(() => hostedPlanUnavailable()).finally(() => {
       hostedPlanCheck = null;
@@ -11265,12 +11573,16 @@ async function fetchIdeaSparks(techId, opts = {}) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "idea-sparks",
+          aiEngine: currentAiEngine(),
           clientSessionId: getClientSessionId(),
           messages: [{ role: "user", content: `Ideas for ${tech?.name || techId}` }],
           context: ctx,
         }),
       });
       const data = await res.json();
+      if (!res.ok && (res.status === 402 || data?.error === "subscription_required" || data?.error === "quota_spent")) {
+        notifyQuotaDepleted(data, res.status);
+      }
       const ideas = ideasOrFallback(data.ideas, tech, ctx);
       if (ideas.length) {
         writeIfCurrent(ideas);
@@ -11332,6 +11644,9 @@ async function fetchIdeaImageRequest(idea) {
       body: JSON.stringify(sent),
     });
     const data = await res.json();
+    if (!res.ok && (res.status === 402 || data?.error === "subscription_required" || data?.error === "quota_spent")) {
+      notifyQuotaDepleted(data, res.status);
+    }
     const ok = Boolean(data?.ok && data.imageUrl);
     recordAiTrace({
       kind: "image",
@@ -13566,12 +13881,13 @@ async function apiCoInventRequest(mode, userContent, extra = {}) {
     }
   const sent = {
     mode,
+    aiEngine: currentAiEngine(),
     clientSessionId: getClientSessionId(),
     messages: [{ role: "user", content: userContent }],
     context,
   };
   if (GAME.decisionsApiOnly && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
-    const message = `Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`;
+    const message = `Mode "${mode}" is disabled in Jev (free) mode.`;
     recordAiTrace({
       mode,
       sent,
@@ -13597,6 +13913,9 @@ async function apiCoInventRequest(mode, userContent, extra = {}) {
       signal,
     });
     const data = await res.json();
+    if (!res.ok && (res.status === 402 || data?.error === "subscription_required" || data?.error === "quota_spent")) {
+      notifyQuotaDepleted(data, res.status);
+    }
     recordAiTrace({
       mode,
       sent,
@@ -20548,6 +20867,7 @@ async function judgeContributionAdditive({ field, before, after, baseline }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         mode: "judge-contribution",
+        aiEngine: currentAiEngine(),
         clientSessionId: getClientSessionId(),
         messages: [
           {
@@ -24082,6 +24402,10 @@ function bind() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    if (document.querySelector("[data-ai-depleted-modal].open")) {
+      closeCreditsDepletedModal();
+      return;
+    }
     if ($("#help-backdrop")?.classList.contains("open")) {
       closeHelp();
       return;
@@ -24113,8 +24437,17 @@ async function refreshDeveloperModeFromHealth() {
     state.healthShareOrigin =
       typeof data?.shareOrigin === "string" ? data.shareOrigin : "";
     configureWorldDocking(data?.config);
-    configureDecisionsApiOnly(data?.config);
-    syncDecisionsApiMode();
+    hostedPlanState.serverDecisionsApiOnly = resolveDecisionsApiOnly(data?.config);
+    if (typeof data?.engines?.grok === "boolean") {
+      hostedPlanState.grokAvailable = data.engines.grok;
+    }
+    if (typeof data?.engines?.jev === "boolean") {
+      hostedPlanState.jevAvailable = data.engines.jev;
+    }
+    if (hostedPlanState.cloudAi === null && typeof data?.cloudAi === "boolean") {
+      hostedPlanState.cloudAi = data.cloudAi;
+    }
+    syncHostedAiTier(hostedPlanState);
     const next = Boolean(data?.developer);
     if (next === state.developer) return;
     state.developer = next;
@@ -24176,6 +24509,7 @@ export function init() {
   initWorkshopDocks(document);
   initSecondScreen(document);
   bindCoInventorTabMode();
+  bindAiTierControls();
   syncDecisionsApiMode();
   document.addEventListener("ff-pane-home", () => applyInventSidePanes());
   document.addEventListener("ff-select-side-tab", (ev) => {

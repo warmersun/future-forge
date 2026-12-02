@@ -41,12 +41,13 @@ export const GAME = {
   /** From FF_ENFORCE_BITS_VS_ATOMS_WORLDS. Colors always remain. */
   enforceWorldDocking: true,
   /**
-   * From FF_DECISIONS_API_ONLY (default ON on this branch; set 0/false/off/no to disable).
-   * When true, only TypeSafe Jev decision-model evaluations run; all generative AI
+   * Active Jev-only UI/eval flag. Driven dynamically by the user's active AI tier
+   * (Free Jev vs Premium Grok) or forced server-wide when FF_DECISIONS_API_ONLY=1.
+   * When true, only TypeSafe Jev decision-model evaluations run; generative AI
    * (image gen, co-inventor, tutor, voice, cloud TTS, challengers, AI sparks/lens/scenarios)
-   * is hidden in the UI and blocked on the server.
+   * is hidden in the UI.
    */
-  decisionsApiOnly: true,
+  decisionsApiOnly: false,
   features: {
     runReport: true,
     actionPoints: true,
@@ -70,17 +71,31 @@ export function configureWorldDocking(config = {}) {
 }
 
 /**
- * Resolve FF_DECISIONS_API_ONLY from env/config (default true on this branch).
- * Set FF_DECISIONS_API_ONLY=0|false|off|no to restore legacy generative AI modes.
+ * Resolve FF_DECISIONS_API_ONLY from env/config (default false — explicit operator override).
+ * Set FF_DECISIONS_API_ONLY=1|true|on|yes to lock the entire server to TypeSafe Jev only.
  * @param {Record<string, unknown>} [config]
  * @returns {boolean}
  */
 export function resolveDecisionsApiOnly(config = {}) {
   const raw = config?.FF_DECISIONS_API_ONLY;
-  if (raw === undefined || raw === null || String(raw).trim() === "") return true;
+  if (raw === undefined || raw === null || String(raw).trim() === "") return false;
   if (typeof raw === "boolean") return raw;
   const value = String(raw).trim().toLowerCase();
-  return !["0", "false", "off", "no"].includes(value);
+  return ["1", "true", "on", "yes"].includes(value);
+}
+
+/**
+ * Normalize a per-request AI engine selector ("jev" | "grok" | null).
+ * @param {unknown} raw
+ * @returns {"jev"|"grok"|null}
+ */
+export function normalizeAiEngine(raw) {
+  const value = String(raw || "")
+    .trim()
+    .toLowerCase();
+  if (value === "jev") return "jev";
+  if (value === "grok") return "grok";
+  return null;
 }
 
 /** Apply FF_DECISIONS_API_ONLY on the server and in the browser. */

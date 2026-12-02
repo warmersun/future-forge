@@ -63,8 +63,9 @@ export function catalogLessonSkipsPlan(tile) {
 /**
  * Hosted app (ff.warmersun.com): play needs a signed-in session.
  * A paid catalog quest (`paid: true`) requires the `content` plan (`content: true`).
- * A catalog lesson (`lesson: true`, account access) may continue with sign-in alone.
- * Self-host stays open.
+ * Any other quest (themes, open/account quests, lessons, friends) is playable with
+ * sign-in alone: topped-up accounts get Grok (premium), accounts at 0 points play
+ * for free with Jev. Self-host stays open.
  *
  * @param {{ cloudAi?: boolean, signedIn?: boolean, entitled?: boolean, content?: boolean, paid?: boolean, lesson?: boolean }} input
  * @returns {boolean} true when this session may stay in the app
@@ -75,6 +76,5 @@ export function hostedSessionAllowed(input = {}) {
   if (input.paid) {
     return typeof input.content === "boolean" ? input.content : Boolean(input.entitled);
   }
-  if (input.entitled) return true;
-  return Boolean(input.lesson);
+  return true;
 }

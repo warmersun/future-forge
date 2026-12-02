@@ -1166,6 +1166,7 @@ export class RoomManager {
         clerkUserId: player.clerkUserId || null,
         quotaGrant: player.quotaGrant || null,
         requestId: clientActionId,
+        ...(payload.aiEngine ? { aiEngine: payload.aiEngine } : {}),
       };
       const result = await this.coInventHandler(body, {
         room,

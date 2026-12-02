@@ -307,8 +307,41 @@ function checkAndNotifyTopUpReset(state, root, opts = {}) {
   }
   if (triggered) {
     showTopUpThankYouModal(state, root);
+    if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
+      window.dispatchEvent(new CustomEvent("ff-ai-topup-credited", { detail: state }));
+    }
   }
   return triggered;
+}
+
+/**
+ * Notify the active app shell when a hosted Grok call fails due to exhausted
+ * or missing credits (HTTP 402 subscription_required / HTTP 429 quota_spent).
+ * @param {object|null|undefined} data
+ * @param {number} [status]
+ */
+export function notifyQuotaDepleted(data, status = 0) {
+  const err = String(data?.error || "").trim();
+  const isQuota =
+    err === "subscription_required" ||
+    err === "quota_spent" ||
+    status === 402;
+  if (!isQuota) return false;
+  if (typeof window === "undefined" || typeof window.dispatchEvent !== "function" || typeof CustomEvent !== "function") {
+    return true;
+  }
+  window.dispatchEvent(
+    new CustomEvent("ff-ai-quota-depleted", {
+      detail: {
+        status: status || (err === "quota_spent" ? 429 : 402),
+        error: err || (status === 402 ? "subscription_required" : "quota_spent"),
+        message: String(data?.message || "").trim(),
+        topUpUrl: safeTopUpUrl(data?.topUpUrl || data?.subscribeUrl || ""),
+        jevAvailable: data?.jevAvailable !== false,
+      },
+    })
+  );
+  return true;
 }
 
 export function showTopUpThankYouModal(state, root = globalThis.document) {

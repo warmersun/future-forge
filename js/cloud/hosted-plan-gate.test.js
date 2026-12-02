@@ -294,26 +294,32 @@ describe("actual hosted browser gate", () => {
     assert.equal(b.calls.signIn, 0);
   });
 
-  it("redirects a known unpaid regular mission to subscribe or topUpUrl, while boot settles the title screen", async () => {
-    const b = browser({ me: () => response({ subscription: { entitled: false, subscribeUrl: "https://warmersun.com/portal/subscribe?test" } }) });
-    assert.equal(await b.enforceHostedPlan({ boot: true }), false);
-    assert.deepEqual(b.calls.redirects, []);
-    assert.equal(await b.enforceHostedPlan(), true);
-    assert.deepEqual(b.calls.redirects, ["https://warmersun.com/portal/subscribe?test"]);
-    assert.equal(b.startMission(b.mission), false);
-    assert.deepEqual(b.calls.launches, []);
-    assert.equal(b.calls.signIn, 0);
-    const topup = browser({
+  it("allows a signed-in 0-credit user on non-paid launches (Jev free tier) while still blocking access=paid quests", async () => {
+    const b = browser({
       me: () => response({
-        subscription: { entitled: false, topUpUrl: "https://buy.stripe.com/test_20?client_reference_id=user_1" },
+        subscription: {
+          entitled: false,
+          content: false,
+          subscribeUrl: "https://warmersun.com/portal/subscribe?test",
+          topUpUrl: "https://buy.stripe.com/test_20?client_reference_id=user_1",
+        },
         usage: { budget: 15000, spent: 0, held: 0, remaining: 0, topUpUrl: "https://buy.stripe.com/test_20?client_reference_id=user_1" },
       }),
     });
-    assert.equal(await topup.enforceHostedPlan(), true);
-    assert.deepEqual(topup.calls.redirects, ["https://buy.stripe.com/test_20?client_reference_id=user_1"]);
+    assert.equal(await b.enforceHostedPlan({ boot: true }), false);
+    assert.deepEqual(b.calls.redirects, []);
+    // Regular title launch is allowed on Jev free tier (no Stripe redirect).
+    assert.equal(await b.enforceHostedPlan(), false);
+    assert.deepEqual(b.calls.redirects, []);
+    assert.equal(b.plan().topUpUrl, "https://buy.stripe.com/test_20?client_reference_id=user_1");
+    // access: "paid" mission still requires Content plan and redirects to subscribeUrl.
+    assert.equal(b.startMission(b.mission), false);
+    assert.deepEqual(b.calls.launches, []);
+    assert.deepEqual(b.calls.redirects, ["https://warmersun.com/portal/subscribe?test"]);
+    assert.equal(b.calls.signIn, 0);
   });
 
-  it("allows a verified unpaid account-only lesson, but not regular title launches", async () => {
+  it("allows a verified 0-credit account-only lesson and regular title launches on Jev free tier", async () => {
     const b = browser({ mission: { access: "account", source: "remote" }, me: () => response({ subscription: { entitled: false } }) });
     assert.equal(await b.enforceHostedPlan({ mission: b.mission }), false);
     assert.equal(b.startMission(b.mission), true);
@@ -321,8 +327,8 @@ describe("actual hosted browser gate", () => {
     assert.equal(b.calls.launches.length, 2);
     assert.deepEqual(b.calls.redirects, []);
     b.buttons["btn-start"].click();
-    assert.deepEqual(b.calls.titles, []);
-    assert.equal(b.calls.redirects.length, 1);
+    assert.deepEqual(b.calls.titles, ["btn-start"]);
+    assert.deepEqual(b.calls.redirects, []);
   });
 
   it("allows account-only Continue from a pending title check", async () => {
@@ -334,8 +340,8 @@ describe("actual hosted browser gate", () => {
     assert.deepEqual(b.calls.redirects, []);
   });
 
-  it("preserves the account-lesson URL exception without lending it to another mission", async () => {
-    const b = browser({ href: "https://ff.warmersun.com/?q=lesson-a", me: () => response({ subscription: { entitled: false } }) });
+  it("still blocks an access=paid mission without the content plan even after an account-lesson URL boot", async () => {
+    const b = browser({ href: "https://ff.warmersun.com/?q=lesson-a", me: () => response({ subscription: { entitled: false, content: false } }) });
     assert.equal(await b.enforceHostedPlan(), false);
     assert.deepEqual(b.calls.redirects, []);
     assert.equal(b.startMission(b.mission), false);

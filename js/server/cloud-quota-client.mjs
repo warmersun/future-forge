@@ -70,14 +70,18 @@ function subscribeUrl(env) {
  * @param {number} status
  * @param {string} error
  * @param {string} [message]
+ * @param {{ subscribeUrl?: string, topUpUrl?: string }} [urls]
  */
-function denied(env, status, error, message) {
+function denied(env, status, error, message, urls = {}) {
+  const subUrl = String(urls.subscribeUrl || "").trim() || subscribeUrl(env);
+  const topUrl = String(urls.topUpUrl || "").trim() || null;
   return {
     ok: false,
     status,
     error,
     message: message || (status === 402 ? SUBSCRIPTION_REQUIRED_MESSAGE : QUOTA_SPENT_MESSAGE),
-    subscribeUrl: subscribeUrl(env),
+    subscribeUrl: topUrl || subUrl,
+    ...(topUrl ? { topUpUrl: topUrl } : {}),
   };
 }
 
@@ -130,7 +134,8 @@ async function postPortal(opts) {
       env,
       res.status || 503,
       data.error || "quota_unavailable",
-      data.message || QUOTA_UNAVAILABLE_MESSAGE
+      data.message || QUOTA_UNAVAILABLE_MESSAGE,
+      { subscribeUrl: data.subscribeUrl, topUpUrl: data.topUpUrl }
     );
   }
   return {

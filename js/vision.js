@@ -25,11 +25,11 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { getClientSessionId } from "./client-session.js";
 import { apiFetch } from "./auth.js";
-import { refreshAiUsage } from "./ai-usage.js";
+import { notifyQuotaDepleted, refreshAiUsage } from "./ai-usage.js";
 
 const VISION_QUOTA_TEXT = {
-  quota_spent: "This period’s co-inventor budget is spent. It comes back when the subscription renews.",
-  subscription_required: "The hosted co-inventor is a monthly subscription. Self-host if you want it free.",
+  quota_spent: "Your AI credit budget is spent. Top up ($20 for 15,000 points) for Grok images, or continue free with Jev.",
+  subscription_required: "Grok images require a $20 AI credit top-up (15,000 points). You can invent for free with Jev, or self-host.",
 };
 
 /** Prefer the human quota sentence over the raw error code. */
@@ -585,6 +585,9 @@ export class VisionRenderer {
       data = await res.json();
       if (this.sessionId !== reqSession) return;
       if (!res.ok || !data.ok) {
+        if (res.status === 402 || data?.error === "subscription_required" || data?.error === "quota_spent") {
+          notifyQuotaDepleted(data, res.status);
+        }
         throw new Error(visionFailureText(data, res.status));
       }
 

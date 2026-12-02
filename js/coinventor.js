@@ -25,7 +25,7 @@ import { workshopFailureText } from "./workshop-tools.js";
 import { getClientSessionId } from "./client-session.js";
 import { inventDraftFieldsForContext } from "./lean-coinvent-context.js";
 import { apiFetch, isClerkReady, openCloudSignIn } from "./auth.js";
-import { refreshAiUsage } from "./ai-usage.js";
+import { notifyQuotaDepleted, refreshAiUsage } from "./ai-usage.js";
 import { isSafeHttpUrl, renderChatMarkdown } from "./md-lite.js?v=voice-18";
 import { bindPackageMediaUrls, resolvePackageMediaUrl } from "./lesson-media.js?v=voice-18";
 import {
@@ -82,6 +82,9 @@ function noteAiUsage() {
 function cloudQuotaText(data) {
   const base = data?.message || data?.error || "Co-inventor unavailable";
   const url = String(data?.topUpUrl || data?.subscribeUrl || "").trim();
+  if (data?.error === "subscription_required" || data?.error === "quota_spent") {
+    notifyQuotaDepleted(data);
+  }
   if (!url) return base;
   if (data.error !== "subscription_required" && data.error !== "quota_spent") return base;
   return `${base}\n\n[Reset usage ($20)](${url})`;
