@@ -447,7 +447,7 @@ export function refreshReadAloud(contentEl) {
 
   const text = normalizeSpeakText(rec.getText());
   const hostHidden = Boolean(rec.contentEl.hidden);
-  const show = !hostHidden && text.length >= rec.minChars;
+  const show = !GAME.decisionsApiOnly && !hostHidden && text.length >= rec.minChars;
   rec.bar.hidden = !show;
 
   const prev = rec.lastText;
@@ -467,6 +467,16 @@ export function refreshReadAloud(contentEl) {
 
   if (changed && activeContent === contentEl) {
     stopReadAloud();
+  }
+}
+
+/**
+ * Re-evaluate visibility for every attached host (e.g. when FF_DECISIONS_API_ONLY changes).
+ */
+export function refreshAllReadAloud() {
+  if (GAME.decisionsApiOnly) releaseReadAloudFollow();
+  for (const contentEl of hosts.keys()) {
+    refreshReadAloud(contentEl);
   }
 }
 
@@ -550,6 +560,13 @@ async function onHostClick(contentEl) {
   const rec = hosts.get(contentEl);
   if (!rec) return;
 
+  if (GAME.decisionsApiOnly) {
+    rec.following = false;
+    stopReadAloud();
+    refreshReadAloud(contentEl);
+    return;
+  }
+
   if (activeContent === contentEl) {
     rec.following = false;
     stopReadAloud();
@@ -568,6 +585,11 @@ async function onHostClick(contentEl) {
 async function startSpeaking(contentEl) {
   const rec = hosts.get(contentEl);
   if (!rec) return;
+  if (GAME.decisionsApiOnly) {
+    rec.following = false;
+    refreshReadAloud(contentEl);
+    return;
+  }
 
   const text = clampTtsText(rec.getText());
   if (text.length < rec.minChars) {

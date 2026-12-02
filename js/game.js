@@ -368,6 +368,7 @@ import {
 import {
   attachReadAloud,
   formatHeadingForSpeech,
+  refreshAllReadAloud,
   refreshReadAloud,
   stopReadAloud,
   setReadAloudToast,
@@ -897,6 +898,7 @@ function syncDecisionsApiMode() {
   if (typeof document !== "undefined" && document.documentElement) {
     document.documentElement.dataset.decisionsApiOnly = on ? "1" : "0";
   }
+  refreshAllReadAloud();
   const foot = $("#invent-foot");
   if (foot && on) {
     foot.textContent = "Invent on the board · plug into crises · hold the pathway before the crisis wins.";
