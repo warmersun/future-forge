@@ -1288,10 +1288,7 @@ function renderUseCase(uc, year, isSelected, highlight = null) {
     <button type="button" class="ontology-use-select" data-action="toggle-use" data-id="${escapeHtml(uc.id)}">
       <strong>${escapeHtml(uc.title)}</strong>
     </button>
-    ${blurb ? `<details class="ontology-use-description">
-      <summary aria-label="Description of ${escapeHtml(uc.title)}">Description</summary>
-      <p>${escapeHtml(blurb)}</p>
-    </details>` : ""}
+    ${blurb ? `<p class="ontology-use-description">${escapeHtml(blurb)}</p>` : ""}
     <footer class="ontology-use-foot">
       ${worldBadge(uc.world)}
       ${early ? `<span class="ontology-early-pill">Too early (~${uc.milestoneYear})</span>` : ""}

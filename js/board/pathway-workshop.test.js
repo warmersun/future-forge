@@ -2491,7 +2491,8 @@ describe("pathway workshop", () => {
     h.ws.toggleMilestone("drones", milestone.id);
     h.click("toggle-use", { "data-id": second.id });
     assert.match(h.root.innerHTML, /Invent from 1 selected Use Case/);
-    assert.match(h.root.innerHTML, /<details class="ontology-use-description">/);
+    assert.match(h.root.innerHTML, /<p class="ontology-use-description">/);
+    assert.doesNotMatch(h.root.innerHTML, /<details class="ontology-use-description">/);
     h.ws.toggleMilestone("drones", milestone.id);
     assert.doesNotMatch(h.root.innerHTML, /Invent from 1 selected Use Case/);
     assert.equal(h.board.useCases[second.id], undefined);
