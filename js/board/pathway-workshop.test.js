@@ -20,6 +20,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { resolveWorkshopTool } from "../workshop-tools.js";
+import { voiceWireContext } from "../voice-context.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
 import { resolveTechTrack } from "../ontology/index.js";
 import { localCoInvent } from "../server/co-invent-local.mjs";
@@ -3456,6 +3457,28 @@ describe("co-inventor workshop actions", () => {
     const context = { pathwayInvent: true, workshop: h.ws.getWorkshopToolSnapshot() };
     return resolveWorkshopTool(name, args, context, id).action;
   }
+
+  it("pages inspect_workshop from the live board when the voice snapshot is compact", () => {
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const full = h.ws.getWorkshopToolSnapshot();
+    const wire = voiceWireContext({ pathwayInvent: true, workshop: full });
+    assert.equal(wire.workshop.sections, undefined);
+    const action = resolveWorkshopTool(
+      "inspect_workshop",
+      { section: "milestones", target: "drones" },
+      { pathwayInvent: true, workshop: wire.workshop },
+      "inspect-live"
+    ).action;
+    const [result] = h.ws.runWorkshopToolActions([action]);
+    assert.equal(result.ok, true);
+    assert.equal(result.status, "inspected");
+    assert.ok(result.rows.length > 0);
+    assert.ok(result.rows.length <= 12);
+    assert.ok(result.rows.every((row) => row.techId === "drones"));
+    assert.ok(result.rows.every((row) => !row.detail || row.detail.length <= 420));
+    if (result.total > 12) assert.equal(result.nextCursor, 12);
+  });
 
   it("exposes early milestone provenance and selects dealt use cases without changing the board", () => {
     const h = harness();

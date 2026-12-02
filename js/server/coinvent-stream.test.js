@@ -33,8 +33,10 @@ import {
   resolveWorkshopTool,
   WORKSHOP_TOOL_SCHEMAS,
   WORKSHOP_TOOL_VERSION,
+  boundInspectPayload,
   buildCompactWorkshopSummary,
   buildVoiceWorkshopSummary,
+  WORKSHOP_TOOL_INSTRUCTIONS,
 } from "../workshop-tools.js";
 import { voiceToolSchemas } from "./voice-prompt.mjs";
 
@@ -341,6 +343,90 @@ describe("workshop tools in co-inventor turns", () => {
     assert.equal(compact.boardTechs[0].id, "drones");
     assert.equal(compact.recentActivity[0].summary, "Opened Drones (capabilities)");
     assert.match(buildVoiceWorkshopSummary(workshop), /Opened Drones \(capabilities\)/);
+  });
+
+  it("asks the client to page inspect when the voice snapshot has no catalog", () => {
+    const slim = {
+      pathwayInvent: true,
+      workshop: {
+        version: WORKSHOP_TOOL_VERSION,
+        runId: workshop.runId,
+        revision: workshop.revision,
+        compact: buildCompactWorkshopSummary(workshop),
+      },
+    };
+    const queued = resolveWorkshopTool(
+      "inspect_workshop",
+      { section: "milestones", target: "drones" },
+      slim,
+      "voice-inspect"
+    );
+    assert.equal(queued.output.status, "queued");
+    assert.equal(queued.action.name, "inspect_workshop");
+    assert.equal(queued.action.args.target, "drones");
+    assert.equal(queued.action.runId, "solo-run");
+    const drafted = resolveWorkshopTool(
+      "prefill_workbench_draft",
+      { field: "idea", text: "Map the runoff." },
+      slim,
+      "voice-draft"
+    );
+    assert.equal(drafted.action.expected, "Player's current draft");
+    const bounded = boundInspectPayload({
+      rows: [{ id: "m1", detail: "D".repeat(900), useCases: [{ title: "T".repeat(500) }] }],
+      total: 40,
+      nextCursor: 12,
+    });
+    assert.equal(bounded.rows.length, 1);
+    assert.equal(bounded.rows[0].detail.length, 420);
+    assert.equal(bounded.rows[0].useCases[0].title.length, 420);
+    assert.equal(bounded.total, 40);
+    assert.equal(bounded.nextCursor, 12);
+  });
+
+  it("speaks Public support as crisis pressure out of 5, not a score", () => {
+    const summary = buildVoiceWorkshopSummary({
+      version: WORKSHOP_TOOL_VERSION,
+      runId: "solo-run",
+      revision: "4",
+      sections: {
+        overview: { year: 2026, boardFlow: "tech-first", evaluationPending: false },
+        tech: [],
+        crises: [{
+          id: "c-support",
+          name: "Blood Bank Doubt",
+          role: "support",
+          pressure: 3,
+          goal: 1,
+          lamp: "red",
+          pending: false,
+        }],
+      },
+    });
+    assert.match(summary, /Higher is worse, even when the label sounds good \(Public support\)/);
+    assert.match(summary, /Public support — Blood Bank Doubt \[c-support\]: 3\/5, need 1 or less, light red/);
+    assert.doesNotMatch(summary, /pressure 3\/1/);
+    const checking = buildVoiceWorkshopSummary({
+      version: WORKSHOP_TOOL_VERSION,
+      runId: "solo-run",
+      revision: "4",
+      sections: {
+        overview: { year: 2026, boardFlow: "tech-first", evaluationPending: true },
+        tech: [],
+        crises: [{
+          id: "c-support",
+          name: "Blood Bank Doubt",
+          role: "support",
+          pressure: 3,
+          goal: 1,
+          lamp: "red",
+        }],
+      },
+    });
+    assert.match(checking, /Public support — Blood Bank Doubt \[c-support\] \(re-checking\)/);
+    assert.doesNotMatch(checking, /3\/5/);
+    assert.match(WORKSHOP_TOOL_INSTRUCTIONS, /Higher is worse, even when the label sounds good \(Public support\)/);
+    assert.match(WORKSHOP_TOOL_INSTRUCTIONS, /pressure is that severity out of 5 and goal is the hold line/);
   });
 
   it("feeds one inspection round back to the provider and returns only validated actions", async () => {

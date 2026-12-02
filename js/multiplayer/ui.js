@@ -27,7 +27,7 @@ import { ensureQuestSummary } from "../quest-summary.js";
 import { apiFetch } from "../auth.js";
 import { getClientSessionId } from "../client-session.js";
 import { techCost } from "../sim/economy.js";
-import { RoomClient } from "./client.js?v=hud-voice-1";
+import { RoomClient } from "./client.js?v=hud-voice-2";
 import { missionForFriendsPlay } from "../sim/state.js";
 import {
   createHotseatSession,
@@ -39,7 +39,7 @@ import {
   hotseatApplyAction,
 } from "./hotseat.js?v=crisis-role-3";
 import { paintFieldLockElements } from "./locks-ui.js";
-import { MpSidePanel } from "./mp-side.js?v=hud-voice-1";
+import { MpSidePanel } from "./mp-side.js?v=hud-voice-2";
 import { paintScenarioBrief } from "./mission-picker.js";
 import {
   paintTechFilters,

@@ -25,6 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { WebSocketServer, WebSocket } from "ws";
 import { VOICE_MODEL, VOICE_SAMPLE_RATE, buildSessionUpdate } from "./voice-prompt.mjs";
 import {
+  boundInspectPayload,
   isWorkshopTool,
   resolveWorkshopTool,
   workshopSnapshot,
@@ -688,7 +689,10 @@ export function attachVoiceSockets(httpServer, opts) {
           const status = String(msg.status || "").slice(0, 40);
           const error = String(msg.error || "").slice(0, 40);
           const detail = sanitizeActionDetail(msg.detail);
-          waiter.finish(msg.ok === true ? { ok: true, status, ...detail } : { ok: false, error });
+          const inspect = msg.ok === true ? boundInspectPayload(msg.inspect) : {};
+          waiter.finish(
+            msg.ok === true ? { ok: true, status, ...detail, ...inspect } : { ok: false, error }
+          );
         }
         return;
       }

@@ -51,10 +51,10 @@ import {
   bringAssessmentHome,
   bringCoInventorHome,
   initSecondScreen,
-} from "./second-screen.js?v=hud-voice-1";
+} from "./second-screen.js?v=hud-voice-2";
 import { claimOverlay } from "./overlay-queue.js";
-import { CoInventor, hangupVoice } from "./coinventor.js?v=hud-voice-1";
-import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=voice-19";
+import { CoInventor, hangupVoice } from "./coinventor.js?v=hud-voice-2";
+import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=voice-20";
 import { pathwayTilesForHow } from "./coinventor-how-apply.js?v=stream-1";
 import {
   leanCoInventContext as buildLeanCoInventContext,
@@ -370,7 +370,7 @@ import {
   stopReadAloud,
   setReadAloudToast,
 } from "./read-aloud.js";
-import { initFriendsUi } from "./multiplayer/ui.js?v=hud-voice-1";
+import { initFriendsUi } from "./multiplayer/ui.js?v=hud-voice-2";
 import { createHotseatBridge } from "./multiplayer/hotseat-bridge.js?v=hotseat-summon-2";
 import { createRoomBridge } from "./multiplayer/room-bridge.js?v=crisis-role-3";
 import {
@@ -2145,6 +2145,7 @@ function ensurePathwayWorkshop() {
       if (!seedingMissionBoard) updateVision({ debounceMs: 800 });
       refreshCoachMarks();
       state.coInventor?.noteVoiceContext?.();
+      state.coInventor?.placeVoiceDock?.();
     },
     openLearnWhileIdeas: (techId) => openLearnWhileIdeas(techId),
     finishLearnWhileIdeas: (opts) => finishLearnWhileIdeas(opts),

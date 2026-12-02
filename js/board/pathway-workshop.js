@@ -26,7 +26,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { buildWorkshopToolSnapshot } from "./workshop-tool-snapshot.js";
-import { WORKSHOP_DRAFT_FIELDS, WORKSHOP_SYMBOLIC_REFS } from "../workshop-tools.js";
+import { pageWorkshopSection, WORKSHOP_DRAFT_FIELDS, WORKSHOP_SYMBOLIC_REFS } from "../workshop-tools.js";
 import { layerCapabilityTrends, valueAtYear } from "../capability-trend.js";
 import { TECHS, GAME, detectClaimStretch } from "../data.js";
 import {
@@ -7931,6 +7931,13 @@ export function createPathwayWorkshop(api) {
     return { ok: true, status: "shown" };
   }
 
+  function inspectWorkshopByTool(args) {
+    const snap = getWorkshopToolSnapshot();
+    if (!snap?.sections) return toolError("workshop_unavailable");
+    const paged = pageWorkshopSection(snap.sections[args.section], args);
+    return { ok: true, status: "inspected", ...paged.output };
+  }
+
   function runWorkshopToolActions(actions, { confirmed = false } = {}) {
     const initialSnapshot = getWorkshopToolSnapshot();
     const batch = {
@@ -7983,10 +7990,13 @@ export function createPathwayWorkshop(api) {
         case "show_workshop_target":
           res = showByTool(action.args, batch);
           break;
+        case "inspect_workshop":
+          res = inspectWorkshopByTool(action.args);
+          break;
         default:
           res = toolError("invalid_arguments");
       }
-      if (res?.ok) mutatedInBatch = true;
+      if (res?.ok && action.name !== "inspect_workshop") mutatedInBatch = true;
       return res;
     });
     for (const draft of wbDrafts) {

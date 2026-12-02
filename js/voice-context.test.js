@@ -19,8 +19,10 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { WORKSHOP_TOOL_VERSION, buildVoiceWorkshopSummary } from "./workshop-tools.js";
 import {
   voiceContextFingerprint,
+  voiceWireContext,
   reduceVoiceTranscript,
   beginAssistantSpeech,
   capVoiceHistory,
@@ -761,5 +763,103 @@ describe("capVoiceHistory", () => {
     assert.equal(capped.length, 25);
     assert.equal(capped[1].content, "v6");
     assert.equal(capped.at(-1).content, "v29");
+  });
+});
+
+describe("voiceWireContext", () => {
+  const detail = "D".repeat(4000);
+  function fatWorkshop(overview) {
+    return {
+      version: WORKSHOP_TOOL_VERSION,
+      runId: "run-voice",
+      revision: "3",
+      sections: {
+        overview,
+        tech: [
+          {
+            id: "drones",
+            name: "Drones",
+            world: "atoms",
+            onBoard: true,
+            recommended: true,
+            dealtMilestones: [],
+          },
+        ],
+        milestones: Array.from({ length: 80 }, (_, index) => ({
+          id: `m${index}`,
+          techId: "drones",
+          detail,
+          attribution: "A".repeat(2000),
+        })),
+        use_cases: [],
+        pathways: [],
+        ingredients: [],
+        crises: [],
+        connections: [],
+        roadblocks: [],
+        rules: [],
+        ideas: [],
+        workbench: {
+          open: overview.activeDialog === "workbench",
+          flow: "quick",
+          step: "ideate",
+          method: "seed",
+          fields: {},
+        },
+        activity: [],
+      },
+    };
+  }
+
+  function fatContext(overview) {
+    return {
+      pathwayInvent: true,
+      year: 2026,
+      availableTechs: Array.from({ length: 30 }, (_, index) => ({
+        id: `tech-${index}`,
+        name: `Tech ${index}`,
+        milestones: [{ detail }],
+        useCasesNow: ["patrol the quay"],
+      })),
+      workshop: fatWorkshop(overview),
+    };
+  }
+
+  it("drops the catalog from the voice frame and stays under 64KB", () => {
+    const wire = voiceWireContext(
+      fatContext({ year: 2026, activeDialog: null, boardFlow: "tech-first" })
+    );
+    const bytes = Buffer.byteLength(JSON.stringify(wire));
+    assert.ok(bytes < 64 * 1024, `voice frame was ${bytes} bytes`);
+    assert.equal(wire.availableTechs[0].milestones, undefined);
+    assert.equal(wire.availableTechs[0].useCasesNow, undefined);
+    assert.equal(wire.availableTechs[0].id, "tech-0");
+    assert.equal(wire.workshop.sections, undefined);
+    assert.equal(wire.workshop.version, WORKSHOP_TOOL_VERSION);
+    assert.equal(wire.workshop.runId, "run-voice");
+    assert.equal(wire.workshop.revision, "3");
+    assert.equal(JSON.stringify(wire).includes(detail), false);
+  });
+
+  it("still changes when the emTech detail or workbench opens", () => {
+    const boardView = voiceWireContext(
+      fatContext({ year: 2026, activeDialog: null, boardFlow: "tech-first" })
+    );
+    const techView = voiceWireContext(
+      fatContext({
+        year: 2026,
+        activeDialog: "tech-detail",
+        boardFlow: "tech-first",
+        openTechDetail: { techId: "drones", tab: "milestones" },
+      })
+    );
+    const workbenchView = voiceWireContext(
+      fatContext({ year: 2026, activeDialog: "workbench", boardFlow: "tech-first" })
+    );
+    const boardFp = voiceContextFingerprint(boardView);
+    assert.notEqual(voiceContextFingerprint(techView), boardFp);
+    assert.notEqual(voiceContextFingerprint(workbenchView), boardFp);
+    assert.match(buildVoiceWorkshopSummary(techView.workshop), /Inspecting emTech drones \(milestones tab\)/);
+    assert.match(buildVoiceWorkshopSummary(workbenchView.workshop), /Innovation Workbench/);
   });
 });

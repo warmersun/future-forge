@@ -34,9 +34,10 @@ import {
 import { isRecoverableVoiceError } from "./voice-errors.js";
 import {
   voiceContextFingerprint,
+  voiceWireContext,
   userTranscriptIsFinal,
   planVoiceContextFlush,
-} from "./voice-context.js?v=voice-19";
+} from "./voice-context.js?v=voice-20";
 import { knownVoiceId } from "./voice-choices.js?v=voice-19";
 
 function cloudQuotaText(data) {
@@ -458,7 +459,7 @@ export function createVoiceCall(opts) {
     }
     if (type === "workshop_action") {
       const result = emit({ type, action: event.action }) || { ok: false, error: "workshop_unavailable" };
-      const context = opts.getContext?.() || {};
+      const context = voiceWireContext(opts.getContext?.() || {});
       const fingerprint = voiceContextFingerprint(context);
       if (fingerprint !== sentFp && sendJson({ type: "context", context })) {
         sentFp = fingerprint;
@@ -487,6 +488,17 @@ export function createVoiceCall(opts) {
           field: result.field,
           title: result.title,
         },
+        ...(result?.status === "inspected"
+          ? {
+              inspect: result.rows
+                ? {
+                    rows: result.rows,
+                    total: result.total,
+                    nextCursor: result.nextCursor ?? null,
+                  }
+                : { data: result.data ?? null },
+            }
+          : {}),
       });
       return;
     }
@@ -599,7 +611,7 @@ export function createVoiceCall(opts) {
     }
     reserved = true;
     stopReadAloud();
-    const ctx = opts.getContext?.() || {};
+    const ctx = voiceWireContext(opts.getContext?.() || {});
     sentFp = voiceContextFingerprint(ctx);
     sentMetricsPending = Boolean(ctx.metricsPending);
     pendingFp = "";
@@ -749,7 +761,8 @@ export function createVoiceCall(opts) {
   const scheduleContextFlush = () => flushContext(CONTEXT_DEBOUNCE_MS);
 
   const pushContext = (context) => {
-    const fp = voiceContextFingerprint(context);
+    const wire = voiceWireContext(context);
+    const fp = voiceContextFingerprint(wire);
     const plan = planVoiceContextFlush({
       sentFp,
       pendingFp,
@@ -767,7 +780,7 @@ export function createVoiceCall(opts) {
       pendingContext = null;
       return;
     }
-    pendingContext = context;
+    pendingContext = wire;
     pendingFp = fp;
     flushContext(plan === "now" ? 0 : CONTEXT_DEBOUNCE_MS);
   };

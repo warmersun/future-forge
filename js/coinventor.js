@@ -38,7 +38,7 @@ import {
   sharedVoiceCallFor,
   hangupVoice,
   isVoiceLive,
-} from "./coinventor-voice.js?v=hud-voice-1";
+} from "./coinventor-voice.js?v=hud-voice-2";
 import {
   beginAssistantSpeech,
   capVoiceHistory,
@@ -47,7 +47,7 @@ import {
   settleVoiceTurn,
   tutorToggleLocked,
   voiceBlocksModeSwitch,
-} from "./voice-context.js?v=voice-19";
+} from "./voice-context.js?v=voice-20";
 import { VOICE_CHOICES, knownVoiceId } from "./voice-choices.js?v=voice-19";
 import {
   captureHowProvenance,
@@ -334,7 +334,8 @@ export class CoInventor {
   mount(root, { voiceHeader, onTutorCallChange } = {}) {
     this.unmountVoiceHeader();
     this.root = root;
-    this.voiceHeader = voiceHeader;
+    this.voiceHeader = voiceHeader || null;
+    this._voiceHeaderHome = voiceHeader?.parentElement || null;
     this.onTutorCallChange = onTutorCallChange;
     root.innerHTML = `
       <div class="co-header">
@@ -543,11 +544,13 @@ export class CoInventor {
   }
 
   unmountVoiceHeader() {
+    this.restoreVoiceHeaderHome();
     if (this.voiceHeader) {
       this.voiceHeader.replaceChildren();
       this.voiceHeader.hidden = true;
       this.voiceHeader = null;
     }
+    this._voiceHeaderHome = null;
   }
 
   ensureVoice() {
@@ -848,7 +851,41 @@ export class CoInventor {
       this.paintVoiceControls(this.voiceHeader, this.voiceHeader.id + "-", st, live);
     }
     this.root?.classList.toggle("co-voice-live", live);
+    this.placeVoiceDock();
     this.syncTutorVoiceGate();
+  }
+
+  /**
+   * The top bar sits under fullscreen workshop dialogs. While a call is live
+   * and one of those dialogs is open, park the header dock on document.body
+   * so mute and hang-up stay above the scrim. Closing the dialog puts it back.
+   */
+  placeVoiceDock() {
+    const header = this.voiceHeader;
+    const home = this._voiceHeaderHome;
+    if (!header || !home) return;
+    const live =
+      this._voice?.state === "connecting" ||
+      this._voice?.state === "listening" ||
+      this._voice?.state === "speaking";
+    const doc = header.ownerDocument;
+    const open = Boolean(doc?.querySelector?.(".ff-fullscreen-scrim"));
+    if (live && open && doc?.body) {
+      if (header.parentElement !== doc.body) doc.body.appendChild(header);
+      header.classList.add("is-voice-overlay");
+      header.hidden = false;
+      return;
+    }
+    header.classList.remove("is-voice-overlay");
+    if (header.parentElement !== home) home.appendChild(header);
+  }
+
+  restoreVoiceHeaderHome() {
+    const header = this.voiceHeader;
+    const home = this._voiceHeaderHome;
+    if (!header) return;
+    header.classList.remove("is-voice-overlay");
+    if (home && header.parentElement !== home) home.appendChild(header);
   }
 
   paintVoiceControls(dock, prefix, st, live) {

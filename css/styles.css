@@ -10601,6 +10601,29 @@ body.is-quest-briefing .workshop-layout > .vision-panel:has(.vision-canvas-wrap.
   max-width: 100%;
 }
 
+/* Fullscreen emTech / workbench scrims cover the top bar. A live call lifts
+   this dock onto the dialog so mute and hang-up stay in reach. */
+#workshop-ai-voice.is-voice-overlay {
+  position: fixed;
+  z-index: 1100;
+  top: 0.85rem;
+  right: 0.85rem;
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 25, 0.94);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+@media (min-width: 1025px) {
+  body.ontology-board:not(.is-quest-briefing):has(.workshop-layout:not(.is-vision-collapsed))
+    #workshop-ai-voice.is-voice-overlay {
+    right: calc(max(240px, 26vw) + 0.85rem);
+  }
+}
+
 .hud-ai-voice .co-voice-dock {
   justify-content: flex-end;
 }

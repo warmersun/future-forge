@@ -22,7 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Fingerprint fields are the ones the spoken prompt actually reads.
  */
 
-import { workshopSummaryFingerprint } from "./workshop-tools.js";
+import { buildCompactWorkshopSummary, workshopSummaryFingerprint } from "./workshop-tools.js";
 
 export const VOICE_HISTORY_CAP = 24;
 
@@ -228,6 +228,40 @@ export function isPlacedVoiceConcern(row) {
   if (typeof row.onBoard === "boolean") return row.onBoard;
   if (row.q == null || row.r == null || row.q === "" || row.r === "") return false;
   return Number.isFinite(Number(row.q)) && Number.isFinite(Number(row.r));
+}
+
+/**
+ * Context frame for the voice socket. The spoken prompt reads the compact
+ * workshop summary, and inspect_workshop pages the live catalog on the client.
+ * Milestone prose and use-case lists stay off this frame.
+ * @param {object|null|undefined} context
+ */
+export function voiceWireContext(context) {
+  const src = context && typeof context === "object" ? context : {};
+  const next = { ...src };
+  if (Array.isArray(src.availableTechs)) {
+    next.availableTechs = src.availableTechs.map((tech) => {
+      if (!tech || typeof tech !== "object") return tech;
+      if (!Object.hasOwn(tech, "milestones") && !Object.hasOwn(tech, "useCasesNow")) return tech;
+      const copy = { ...tech };
+      delete copy.milestones;
+      delete copy.useCasesNow;
+      return copy;
+    });
+  }
+  const workshop = src.workshop;
+  if (workshop && typeof workshop === "object") {
+    const compact = buildCompactWorkshopSummary(workshop);
+    if (compact) {
+      next.workshop = {
+        version: workshop.version,
+        runId: workshop.runId,
+        revision: workshop.revision,
+        compact,
+      };
+    }
+  }
+  return next;
 }
 
 /**

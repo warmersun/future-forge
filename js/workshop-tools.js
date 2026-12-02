@@ -17,6 +17,8 @@ You should have received a copy of the GNU General Public License
 along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { crisisHoldNeedLabel } from "./sim/collapse.js";
+
 export const WORKSHOP_TOOL_VERSION = 2;
 
 export const WORKSHOP_DRAFT_FIELDS = Object.freeze({
@@ -228,18 +230,21 @@ When the player asks you to act on the board, call the matching tool directly:
 You may chain multiple tool calls in a single turn (using '$last_use_case', '$last_idea', '$last_pathway' if creating and connecting in one turn).
 When asked for advice or brainstorming without a request to change the board, discuss options first instead of mutating the board unasked.
 Do not quote crisis meter levels or lamp colors while evaluationPending is true.
+Lane 4 meters run 0–5. Higher is worse, even when the label sounds good (Public support). 5 collapses the quest. The hold line is the number to get down to. Green means at or under that line. Easing lowers the number; a positive change raises it. In inspect_workshop rows, pressure is that severity out of 5 and goal is the hold line, not points to raise.
 Do not use legacy proposal fields (addTechIds, inventionHow, etc.) when workshop tools are active — use the workshop tools instead.`;
 
 export function workshopSnapshot(context) {
   const snapshot = context?.workshop;
+  const body =
+    (snapshot?.sections && typeof snapshot.sections === "object") ||
+    (snapshot?.compact && typeof snapshot.compact === "object");
   return (
     context?.pathwayInvent &&
     snapshot?.version === WORKSHOP_TOOL_VERSION &&
     typeof snapshot.runId === "string" &&
     snapshot.runId.length > 0 &&
     typeof snapshot.revision === "string" &&
-    snapshot.sections &&
-    typeof snapshot.sections === "object"
+    body
   )
     ? snapshot
     : null;
@@ -270,14 +275,101 @@ function clipStr(value, limit) {
   return typeof value === "string" ? value.trim().slice(0, limit) : "";
 }
 
+const INSPECT_PAGE = 12;
+const INSPECT_TEXT = 420;
+
+function clipInspect(value, depth) {
+  if (typeof value === "string") return value.slice(0, INSPECT_TEXT);
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "boolean" || value == null) return value;
+  if (depth >= 3) return undefined;
+  if (Array.isArray(value)) {
+    const out = [];
+    for (const item of value) {
+      if (out.length >= 8) break;
+      const clipped = clipInspect(item, depth + 1);
+      if (clipped !== undefined) out.push(clipped);
+    }
+    return out;
+  }
+  if (typeof value === "object") {
+    const out = {};
+    for (const key of Object.keys(value).slice(0, 24)) {
+      const clipped = clipInspect(value[key], depth + 1);
+      if (clipped !== undefined) out[key.slice(0, 40)] = clipped;
+    }
+    return out;
+  }
+  return undefined;
+}
+
+/**
+ * Cap one inspect_workshop page so a voice result cannot carry the catalog.
+ * @param {object|null|undefined} raw
+ */
+export function boundInspectPayload(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  if (Array.isArray(raw.rows)) {
+    const rows = [];
+    for (const row of raw.rows) {
+      if (rows.length >= INSPECT_PAGE) break;
+      const clipped = clipInspect(row, 0);
+      if (clipped && typeof clipped === "object" && !Array.isArray(clipped)) rows.push(clipped);
+    }
+    const total = Number.isFinite(Number(raw.total))
+      ? Math.max(0, Math.floor(Number(raw.total)))
+      : rows.length;
+    const nextCursor = Number.isSafeInteger(raw.nextCursor) ? raw.nextCursor : null;
+    return { rows, total, nextCursor };
+  }
+  if (Object.hasOwn(raw, "data")) {
+    const data = clipInspect(raw.data, 0);
+    return { data: data === undefined ? null : data };
+  }
+  return {};
+}
+
+/**
+ * One page of a workshop section. Non-lists return as `data`.
+ * @param {unknown} value
+ * @param {{ target?: string, cursor?: number }} [args]
+ */
+export function pageWorkshopSection(value, args = {}) {
+  if (!Array.isArray(value)) {
+    return { output: { ok: true, ...boundInspectPayload({ data: value ?? null }) } };
+  }
+  const target = args.target;
+  const rows = target
+    ? value.filter(
+        (row) =>
+          row &&
+          [row.id, row.techId, row.pathwayId, row.crisisId, row.milestoneId].includes(target)
+      )
+    : value;
+  const cursor = args.cursor ?? 0;
+  const page = rows.slice(cursor, cursor + INSPECT_PAGE);
+  return {
+    output: {
+      ok: true,
+      ...boundInspectPayload({
+        rows: page,
+        total: rows.length,
+        nextCursor: cursor + page.length < rows.length ? cursor + page.length : null,
+      }),
+    },
+  };
+}
+
 /**
  * Compact live snapshot of everything on the board & visible UI, injected into
  * every text turn and synced to Grok Voice so the co-inventor always knows
  * what the player sees and just did without extra round-trips.
  *
+ * A voice wire snapshot already stores this summary on `compact`.
  * @param {object|null|undefined} snapshot
  */
 export function buildCompactWorkshopSummary(snapshot) {
+  if (snapshot?.compact && typeof snapshot.compact === "object") return snapshot.compact;
   if (!snapshot?.sections) return null;
   const s = snapshot.sections;
   const onBoardTechs = (Array.isArray(s.tech) ? s.tech : [])
@@ -333,6 +425,34 @@ export function workshopSummaryFingerprint(snapshot) {
   const compact = buildCompactWorkshopSummary(snapshot);
   if (!compact) return "";
   return JSON.stringify(compact);
+}
+
+/** Same three words as the Lane 4 card role badge. */
+const CRISIS_ROLE_LABELS = {
+  local: "Here & now",
+  global: "Root cause",
+  support: "Public support",
+};
+
+function crisisVoiceWho(cr) {
+  const role = CRISIS_ROLE_LABELS[String(cr?.role || "").trim()] || "";
+  const name = String(cr?.name || "").trim();
+  if (role && name && role !== name) return `${role} — ${name}`;
+  return role || name || String(cr?.id || "crisis");
+}
+
+/**
+ * Card wording: severity out of 5, then the hold line. Hide the number while scoring.
+ * @param {object} cr
+ * @param {boolean} hideLevel
+ */
+function speakCrisisMeter(cr, hideLevel) {
+  const who = `${crisisVoiceWho(cr)} [${cr.id}]`;
+  if (hideLevel) return `${who} (re-checking)`;
+  const level = Math.max(0, Math.min(5, Math.round(Number(cr.pressure) || 0)));
+  const hold = crisisHoldNeedLabel(cr.goal);
+  const light = cr.lamp || "unwired";
+  return `${who}: ${level}/5${hold ? `, ${hold}` : ""}, light ${light}`;
 }
 
 /**
@@ -432,12 +552,11 @@ export function buildVoiceWorkshopSummary(snapshot) {
 
   if (c.crises.length) {
     lines.push(
+      "Lane 4 meters run 0–5. Higher is worse, even when the label sounds good (Public support). 5 collapses the quest. The hold line is the number to get down to. Green means at or under that line. Easing lowers the number; a positive change raises it."
+    );
+    lines.push(
       `Lane 4 crises: ${c.crises
-        .map((cr) =>
-          ov.evaluationPending || cr.pending
-            ? `${cr.name} [${cr.id}] (re-checking)`
-            : `${cr.name} [${cr.id}] pressure ${cr.pressure}/${cr.goal} lamp ${cr.lamp || "unwired"}`
-        )
+        .map((cr) => speakCrisisMeter(cr, ov.evaluationPending || cr.pending))
         .join("; ")}.`
     );
   }
@@ -522,23 +641,17 @@ export function resolveWorkshopTool(name, raw, context, callId) {
   }
 
   if (name === "inspect_workshop") {
-    const value = snapshot.sections[args.section];
-    if (!Array.isArray(value)) return { output: { ok: true, data: value ?? null } };
-    const rows = args.target
-      ? value.filter(
-          (row) =>
-            row &&
-            [row.id, row.techId, row.pathwayId, row.crisisId, row.milestoneId].includes(args.target)
-        )
-      : value;
-    const cursor = args.cursor ?? 0;
-    const page = rows.slice(cursor, cursor + 12);
+    if (snapshot.sections && Object.hasOwn(snapshot.sections, args.section)) {
+      return pageWorkshopSection(snapshot.sections[args.section], args);
+    }
     return {
-      output: {
-        ok: true,
-        rows: page,
-        total: rows.length,
-        nextCursor: cursor + page.length < rows.length ? cursor + page.length : null,
+      output: { ok: true, status: "queued" },
+      action: {
+        id: String(callId || "").slice(0, 160),
+        name,
+        args,
+        runId: snapshot.runId,
+        revision: snapshot.revision,
       },
     };
   }
@@ -604,7 +717,9 @@ export function resolveWorkshopTool(name, raw, context, callId) {
     revision: snapshot.revision,
   };
   if (name === "prefill_workbench_draft") {
-    action.expected = snapshot.sections.workbench?.fields?.[args.field] ?? "";
+    const fields =
+      snapshot.sections?.workbench?.fields || snapshot.compact?.workbench?.fields || {};
+    action.expected = fields[args.field] ?? "";
   }
 
   const refByTool = {

@@ -24,7 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { VISION_STAGES, techById } from "../data.js";
 import { VisionRenderer } from "../vision.js?v=calm-stage-1";
 import { bindVisionSplit } from "../side-split.js";
-import { CoInventor } from "../coinventor.js?v=hud-voice-1";
+import { CoInventor } from "../coinventor.js?v=hud-voice-2";
 import { visionStageIdForDeployStage } from "../sim/deploy.js";
 import { visionPathwaysFromBoard, visionGivensFromBoard, visionPeopleMood } from "../board/evaluate.js?v=calm-stage-1";
 import { briefingOwnsRoot } from "../briefing-ui.js?v=calm-stage-2";
