@@ -224,9 +224,9 @@ export function resolveTourStep(raw) {
       if (s.useCaseCount === 0) {
         return step(
           "M4",
-          "Pick a milestone",
-          "Explore this emTech's capabilities, then click + Pick milestone on any milestone to deal its Use Cases onto Lane 2.",
-          sel('#ontology-tech-detail [data-action="toggle-milestone"]', "#ontology-tech-detail"),
+          "Pick a Use Case",
+          "Explore this emTech's capabilities, then click + Pick on any Use Case to add it to Lane 2.",
+          sel('#ontology-tech-detail [data-action="toggle-modal-usecase"]', "#ontology-tech-detail"),
           { skipDimmer: true }
         );
       }

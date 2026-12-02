@@ -28,10 +28,8 @@ import {
   EMTECH_FAMILIES,
   familyForTechId,
   buildFamilyCatalog,
-  milestoneSeriesKey,
-  cumulativeMilestonesFor,
-  cumulativeUseCasesFor,
-  classifyMilestonesForModal,
+  GENERAL_CAPABILITY_ID,
+  buildModalUseCases,
 } from "./index.js";
 import { TECHS } from "../data.js";
 
@@ -197,92 +195,35 @@ A device cart with a volunteer runbook.
     assert.equal(energyFam.members.length, 8);
   });
 
-  it("resolves cumulative milestones and modal frontier classification per unified capability timeline", () => {
+  it("builds capability-scoped Use Case rows for the emTech modal, skipping history anchors", () => {
     const milestones = [
       { id: "hist-2015", year: 2015, label: "Old baseline", status: "reached", origin: "catalog", isHistoryAnchor: true, useCases: [{ id: "uc-h", title: "Dup" }] },
-      { id: "cat-2026", year: 2026, label: "Catalog now", status: "reached", origin: "catalog", useCases: [{ id: "uc-cat-1", title: "Catalog current" }] },
-      { id: "quest-2026", year: 2026, label: "Quest pilot", status: "reached", origin: "quest", useCases: [{ id: "uc-q-1", title: "Quest current" }] },
-      { id: "cat-2029", year: 2029, label: "Catalog next", status: "predicted", origin: "catalog", useCases: [{ id: "uc-cat-2", title: "Catalog future" }] },
-      { id: "t-2018", year: 2018, label: "Empty survey dot", status: "reached", origin: "trend", capabilityId: "flops", useCases: [] },
-      { id: "t-2020", year: 2020, label: "Earlier trend", status: "reached", origin: "trend", capabilityId: "flops", useCases: [{ id: "uc-t1", title: "Text drafting" }] },
-      { id: "t-2026", year: 2026, label: "Trend 2026", status: "reached", origin: "trend", capabilityId: "flops", useCases: [{ id: "uc-t2", title: "Copilots" }] },
-      { id: "t-2029", year: 2029, label: "Future trend", status: "predicted", origin: "trend", capabilityId: "flops", useCases: [{ id: "uc-t3", title: "Agents" }] },
-      { id: "other-2025", year: 2025, label: "Other trend", status: "reached", origin: "trend", capabilityId: "other", useCases: [{ id: "uc-o1", title: "Other" }] },
-      { id: "col-2026", year: 2026, label: "Collected card", status: "reached", origin: "collector", useCases: [{ id: "uc-col", title: "Collected" }] },
+      { id: "cat-2026", year: 2026, label: "Catalog now", status: "reached", origin: "catalog", useCases: [{ id: "uc-cat-1", title: "Catalog current", blurb: "Catalog blurb." }] },
+      { id: "quest-2026", year: 2026, label: "Quest pilot", status: "reached", origin: "quest", useCases: [{ id: "uc-q-1", title: "Quest current", blurb: "Quest blurb." }] },
+      { id: "t-2020", year: 2020, label: "Earlier trend", status: "reached", origin: "trend", capabilityId: "flops", useCases: [{ id: "uc-t1", title: "Text drafting", blurb: "Draft text." }] },
+      { id: "t-2026", year: 2026, label: "Trend 2026", status: "reached", origin: "trend", capabilityId: "flops", useCases: [{ id: "uc-t2", title: "Copilots", blurb: "Assist teams." }] },
+      { id: "t-2029", year: 2029, label: "Future trend", status: "predicted", origin: "trend", capabilityId: "flops", useCases: [{ id: "uc-t3", title: "Agents", blurb: "Verify plans." }] },
+      { id: "other-2025", year: 2025, label: "Other trend", status: "reached", origin: "trend", capabilityId: "other", useCases: [{ id: "uc-o1", title: "Other", blurb: "Other." }] },
     ];
 
-    assert.equal(milestoneSeriesKey(milestones[1]), "baseline");
-    assert.equal(milestoneSeriesKey(milestones[1], "flops"), "trend:flops");
-    assert.equal(milestoneSeriesKey(milestones[2], "flops"), "trend:flops");
-    assert.equal(milestoneSeriesKey(milestones[5]), "trend:flops");
-    assert.equal(milestoneSeriesKey(milestones[9], "flops"), null);
-
-    // Clicking ANY of the three 2026 milestones (quest, catalog, or trend) in flops view produces the exact same batch
-    const expected2026 = ["t-2020", "cat-2026", "quest-2026", "t-2026"];
-    assert.deepEqual(
-      cumulativeMilestonesFor(milestones, milestones[1], { activeCapabilityId: "flops" }).map((m) => m.id),
-      expected2026
+    // Trend capability shows ONLY its own use cases chronologically, with early/dealt/linked flags
+    const flopsRows = buildModalUseCases(
+      milestones,
+      "flops",
+      2026,
+      new Set(["uc-t2"]),
+      new Set(["uc-t2"])
     );
-    assert.deepEqual(
-      cumulativeMilestonesFor(milestones, milestones[2], { activeCapabilityId: "flops" }).map((m) => m.id),
-      expected2026
-    );
-    assert.deepEqual(
-      cumulativeMilestonesFor(milestones, milestones[6], { activeCapabilityId: "flops" }).map((m) => m.id),
-      expected2026
-    );
+    assert.deepEqual(flopsRows.map((r) => r.id), ["uc-t1", "uc-t2", "uc-t3"]);
+    assert.equal(flopsRows[0].early, false);
+    assert.equal(flopsRows[0].milestoneLabel, "Earlier trend");
+    assert.equal(flopsRows[1].dealt, true);
+    assert.equal(flopsRows[1].linked, true);
+    assert.equal(flopsRows[2].early, true);
+    assert.equal(flopsRows[2].milestoneYear, 2029);
 
-    // Future 2029 unifies both catalog 2029 and trend 2029 + all earlier non-history milestones, isolating other trend & collector
-    const cumFuture = cumulativeMilestonesFor(milestones, milestones[7], { activeCapabilityId: "flops" });
-    assert.deepEqual(cumFuture.map((m) => m.id), ["t-2020", "cat-2026", "quest-2026", "t-2026", "cat-2029", "t-2029"]);
-    const cumUcs = cumulativeUseCasesFor(milestones, milestones[7], { activeCapabilityId: "flops" });
-    assert.deepEqual(cumUcs.own.map((u) => u.id), ["uc-t3"]);
-    assert.deepEqual(cumUcs.inherited.map((u) => u.id), ["uc-t1", "uc-cat-1", "uc-q-1", "uc-t2", "uc-cat-2"]);
-
-    // Standalone collector stays alone
-    assert.deepEqual(cumulativeMilestonesFor(milestones, milestones[9], { activeCapabilityId: "flops" }).map((m) => m.id), ["col-2026"]);
-
-    // Classification at Quest Year 2026 before picking: ALL THREE 2026 milestones are selectable!
-    const before = new Map(
-      classifyMilestonesForModal(milestones, 2026, [], { activeCapabilityId: "flops" }).map((m) => [m.id, m])
-    );
-    assert.equal(before.get("hist-2015").informative, true);
-    assert.equal(before.get("t-2018").informative, true);
-    assert.equal(before.get("t-2020").informative, true);
-    assert.equal(before.get("t-2020").includedAtYear, 2026);
-    for (const id of ["cat-2026", "quest-2026", "t-2026"]) {
-      assert.equal(before.get(id).selectable, true, `${id} should be selectable`);
-      assert.equal(before.get(id).isLatestInPlay, true, `${id} should be latest in-play`);
-      assert.equal(before.get(id).cumulativeUseCount, 4);
-    }
-    assert.equal(before.get("cat-2029").selectable, true);
-    assert.equal(before.get("t-2029").selectable, true);
-    assert.equal(before.get("col-2026").selectable, true);
-
-    // After picking 2026: all three 2026 rows are frontier; switching to unpicked "other" trend keeps frontierYear null
-    const afterFlops2026 = new Map(
-      classifyMilestonesForModal(milestones, 2026, expected2026, { activeCapabilityId: "flops" }).map((m) => [m.id, m])
-    );
-    for (const id of ["cat-2026", "quest-2026", "t-2026"]) {
-      assert.equal(afterFlops2026.get(id).isFrontier, true);
-    }
-    assert.equal(afterFlops2026.get("t-2020").isCoveredByLater, true);
-
-    const otherView = new Map(
-      classifyMilestonesForModal(milestones, 2026, expected2026, { activeCapabilityId: "other" }).map((m) => [m.id, m])
-    );
-    assert.equal(otherView.get("cat-2026").isFrontier, false);
-    assert.equal(otherView.get("other-2025").isCoveredByLater, false);
-
-    // Advancing questYear to 2029 when 2026 was picked keeps all 2026 rows removable and makes both 2029 rows latest in-play
-    const advanced = new Map(
-      classifyMilestonesForModal(milestones, 2029, expected2026, { activeCapabilityId: "flops" }).map((m) => [m.id, m])
-    );
-    assert.equal(advanced.get("t-2026").selectable, true);
-    assert.equal(advanced.get("t-2026").isFrontier, true);
-    assert.equal(advanced.get("cat-2029").selectable, true);
-    assert.equal(advanced.get("cat-2029").isLatestInPlay, true);
-    assert.equal(advanced.get("t-2029").selectable, true);
-    assert.equal(advanced.get("t-2029").isLatestInPlay, true);
+    // General & Quest capability shows ONLY unassigned non-history milestones (no history anchor, no trend rows)
+    const generalRows = buildModalUseCases(milestones, GENERAL_CAPABILITY_ID, 2026);
+    assert.deepEqual(generalRows.map((r) => r.id), ["uc-cat-1", "uc-q-1"]);
   });
 });

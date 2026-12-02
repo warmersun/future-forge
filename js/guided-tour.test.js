@@ -342,7 +342,7 @@ describe("resolveTourStep", () => {
       })
     );
     assert.equal(m4Detail.id, "M4");
-    assert.equal(m4Detail.target.selector, '#ontology-tech-detail [data-action="toggle-milestone"]');
+    assert.equal(m4Detail.target.selector, '#ontology-tech-detail [data-action="toggle-modal-usecase"]');
 
     const l2 = resolveTourStep(
       base({

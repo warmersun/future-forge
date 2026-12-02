@@ -448,11 +448,8 @@ describe("pathway workshop", () => {
     h.ws.focusTech("drones");
     h.ws.dealMilestone("drones", predicted.id);
     const placed = Object.values(h.board.useCases);
-    const forecastUcs = placed.filter((uc) => uc.milestoneId === predicted.id);
-    assert.ok(forecastUcs.length >= 1);
-    assert.ok(forecastUcs.every((uc) => uc.milestoneStatus === "predicted"));
-    assert.ok(placed.some((uc) => uc.milestoneStatus === "reached"), "cumulative catalog deal includes reached use cases");
-    h.click("toggle-use", { "data-id": forecastUcs[0].id });
+    assert.ok(placed.length >= 1);
+    assert.ok(placed.every((uc) => uc.milestoneStatus === "predicted"));
     await h.ws.askForIdeas();
     h.ws.placeSpark("spark-1");
     const pathwayId = Object.keys(h.board.pathways)[0];
@@ -531,14 +528,14 @@ describe("pathway workshop", () => {
     await h.ws.syncPathwayScores();
     assert.deepEqual(h.calls, []);
 
-    // Advancing year past predicted milestone moves QUEST YEAR divider while keeping Forecast badge
+    // Advancing year past predicted milestone moves QUEST YEAR divider while keeping Forecast badge on expand
     h.year = predicted.year + 1;
     await h.ws.refreshAfterYearChange();
     h.ws.openTechDetail("drones");
     assert.match(h.root.innerHTML, new RegExp(`QUEST YEAR: ${predicted.year + 1}`));
-    // Collapsed rows keep the forecast glyph; the status word lives in the expanded body.
-    assert.match(h.root.innerHTML, new RegExp(`◌ ~${predicted.year}`));
-    h.click("expand-milestone", { "data-tech-id": "drones", "data-milestone-id": predicted.id });
+    const predUcId = predicted.useCases[0].id;
+    h.click("expand-modal-usecase", { "data-tech-id": "drones", "data-milestone-id": predicted.id, "data-usecase-id": predUcId });
+    assert.match(h.root.innerHTML, new RegExp(`Unlocked by <span>~${predicted.year} · `));
     assert.match(h.root.innerHTML, /◌ Forecast/);
   });
 
@@ -2525,7 +2522,7 @@ describe("pathway workshop", () => {
     assert.ok(h.board.useCases[second.id]);
 
     h.click("remove-use", { "data-id": second.id });
-    assert.match(h.root.innerHTML, /Restore missing Use Cases/);
+    assert.match(h.root.innerHTML, new RegExp(`data-usecase-id="${second.id}"[^>]*>\\+ Pick<\\/button>`));
     assert.equal(h.ws.toggleMilestone("drones", milestone.id), true);
     assert.ok(h.board.useCases[first.id]);
     assert.ok(h.board.useCases[second.id]);
@@ -2733,14 +2730,13 @@ describe("pathway workshop", () => {
     h.ws.openTechDetail("quantum-internet");
     assert.doesNotMatch(customRoot.innerHTML, /data-action="select-trend"/);
     assert.match(customRoot.innerHTML, /data-action="select-capability"/);
-    assert.match(customRoot.innerHTML, /Capabilities \(2\)/);
+    assert.match(customRoot.innerHTML, /Capabilities \(3\)/);
+    assert.match(customRoot.innerHTML, /General &amp; Quest/);
     assert.match(customRoot.innerHTML, /Fiber quantum key distance/);
     assert.match(customRoot.innerHTML, /Hardware quantum random numbers/);
-    assert.match(customRoot.innerHTML, /1,002 km twin-field fiber QKD/);
     assert.match(customRoot.innerHTML, /Quest operators issue verified keys from the dockside relay/);
-    assert.doesNotMatch(customRoot.innerHTML, /Commercial quantum entropy cards ship<\/strong>/);
 
-    // Switch capability via card click
+    // Switch capability via card click to QRNG trend
     const capBtn = {
       closest: (sel) => (sel === "[data-action]" ? capBtn : null),
       getAttribute: (k) =>
@@ -2754,20 +2750,21 @@ describe("pathway workshop", () => {
     };
     listeners.click({ target: capBtn });
     assert.match(customRoot.innerHTML, /Generate physical randomness from quantum photon fluctuations/);
-    assert.match(customRoot.innerHTML, /Commercial quantum entropy cards ship/);
-    assert.doesNotMatch(customRoot.innerHTML, /1,002 km twin-field fiber QKD<\/strong>/);
+    assert.match(customRoot.innerHTML, /Hardware entropy seeding|Quantum key seeding|random/i);
 
-    // Toggle milestone onto board and back off
+    // Toggle an individual QRNG use case onto board and back off (activates & cleans up its backing milestone on Lane 1)
     const qrngMatch = customRoot.innerHTML.match(
-      /data-action="toggle-milestone" data-tech-id="quantum-internet" data-milestone-id="([^"]*qrng-2026[^"]*)"/
+      /data-action="toggle-modal-usecase" data-tech-id="quantum-internet" data-milestone-id="([^"]*qrng-2026[^"]*)" data-usecase-id="([^"]+)"/
     );
-    assert.ok(qrngMatch, "expected rendered qrng-2026 toggle button");
-    const qrngId = qrngMatch[1];
-    assert.equal(h.ws.toggleMilestone("quantum-internet", qrngId), true);
-    assert.equal(h.board.techTracks["quantum-internet"].activeMilestoneIds.includes(qrngId), true);
-    assert.equal(Object.keys(h.board.useCases).length >= 1, true);
-    assert.equal(h.ws.toggleMilestone("quantum-internet", qrngId), true);
-    assert.equal(h.board.techTracks["quantum-internet"].activeMilestoneIds.includes(qrngId), false);
+    assert.ok(qrngMatch, "expected rendered qrng-2026 use-case toggle button");
+    const [, qrngMsId, qrngUcId] = qrngMatch;
+    assert.equal(h.ws.toggleModalUseCase("quantum-internet", qrngMsId, qrngUcId), true);
+    assert.equal(h.board.techTracks["quantum-internet"].activeMilestoneIds.includes(qrngMsId), true);
+    assert.ok(h.board.useCases[qrngUcId]);
+    assert.equal(Object.keys(h.board.useCases).length, 1);
+    assert.equal(h.ws.toggleModalUseCase("quantum-internet", qrngMsId, qrngUcId), true);
+    assert.equal(h.board.techTracks["quantum-internet"].activeMilestoneIds.includes(qrngMsId), false);
+    assert.equal(Object.keys(h.board.useCases).length, 0);
   });
 
   it("filters milestones by capability and keeps unassigned quest milestones", () => {
@@ -3032,17 +3029,20 @@ describe("pathway workshop", () => {
     // Predictions preview collapses to a one-line link into the Predictions tab.
     assert.match(h.root.innerHTML, /class="ff-ms-predictions-link"[^>]*>🔮 2 predictions from Scenario bank →/);
     assert.doesNotMatch(h.root.innerHTML, /ff-tech-predictions-preview/);
-    assert.match(h.root.innerHTML, /Drafts whole batches/);
-    // Rows are collapsed until clicked; clicking the row expands without picking.
-    assert.doesNotMatch(h.root.innerHTML, /Staff-reviewed form drafts/);
+    assert.match(h.root.innerHTML, /Staff-reviewed form drafts/);
+    // Rows are collapsed until clicked; clicking the Use Case row expands to show its unlocking milestone without picking.
+    assert.doesNotMatch(h.root.innerHTML, /Unlocked by/);
     const batchId = "ms-ai-trend-form-drafting-batch";
-    h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": batchId });
-    assert.match(h.root.innerHTML, /Unlocks: <span>Staff-reviewed form drafts<\/span>/);
+    const ucMatch = h.root.innerHTML.match(/data-action="expand-modal-usecase"[^>]*data-usecase-id="([^"]+)"/);
+    assert.ok(ucMatch);
+    const ucId = ucMatch[1];
+    h.click("expand-modal-usecase", { "data-tech-id": "ai", "data-milestone-id": batchId, "data-usecase-id": ucId });
+    assert.match(h.root.innerHTML, /Unlocked by <span>~2029 · Drafts whole batches<\/span>/);
     assert.match(h.root.innerHTML, /Source: Scenario bank/);
-    assert.match(h.root.innerHTML, /data-ms-row="ms-ai-trend-form-drafting-batch"[\s\S]*?aria-expanded="true"/);
+    assert.match(h.root.innerHTML, new RegExp(`data-uc-row="${ucId}"[\\s\\S]*?aria-expanded="true"`));
     assert.deepEqual(h.board.useCases, {});
-    h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": batchId });
-    assert.doesNotMatch(h.root.innerHTML, /Staff-reviewed form drafts/);
+    h.click("expand-modal-usecase", { "data-tech-id": "ai", "data-milestone-id": batchId, "data-usecase-id": ucId });
+    assert.doesNotMatch(h.root.innerHTML, /Unlocked by/);
 
     // The shipped default bank counts as built-in: no attribution tag.
     bank = { ...bank, id: "future-forge-default", title: "Future Forge curated foresight" };
@@ -3086,7 +3086,8 @@ describe("pathway workshop", () => {
     assert.equal(Object.values(h.board.useCases)[0].title, "Bank packing case");
     h.ws.openTechDetail("robots");
     assert.match(h.root.innerHTML, /Quest packing/);
-    assert.match(h.root.innerHTML, /Bank cartons/);
+    h.click("select-capability", { "data-tech-id": "robots", "data-capability-id": "__general__" });
+    assert.match(h.root.innerHTML, /Bank packing case/);
   });
 
   it("seeds an assumed milestone grant and its use cases onto the board", () => {
@@ -3856,7 +3857,7 @@ describe("co-inventor workshop actions", () => {
     );
   });
 
-  it("deals cumulative use cases across trend, quest, and catalog milestones in the same capability view regardless of which latest-year row is clicked", async () => {
+  it("shows Use Cases in the emTech modal right pane, scopes capabilities cleanly, lets players pick individual Use Cases, and streamlines Lane 2 cards", async () => {
     const bank = {
       id: "future-forge-default",
       title: "Default foresight",
@@ -3934,126 +3935,69 @@ describe("co-inventor workshop actions", () => {
     h.ws.seedFromMission(mission);
     h.ws.openTechDetail("ai", "capabilities");
 
-    const m2020 = "ms-ai-trend-ai-flops-m-2020";
-    const m2026 = "ms-ai-trend-ai-flops-m-2026";
-    const q2026 = "ms-ai-quest-2026";
-    const cat2026 = "ms-ai-reached-2026";
-    const m2028 = "ms-ai-trend-ai-flops-m-2028";
-    const c2025 = "ms-ai-trend-ai-other-c-2025";
+    // Quest override puts General & Quest first and selected by default (showing only quest + catalog use cases, not trend use cases)
+    assert.match(h.root.innerHTML, /<h4>Use Cases<\/h4>/);
+    assert.match(h.root.innerHTML, /General &amp; Quest/);
+    assert.match(h.root.innerHTML, /Civic intake desk/);
+    assert.doesNotMatch(h.root.innerHTML, /General text drafting/);
+    assert.doesNotMatch(h.root.innerHTML, /Radiology triage/);
 
-    // Earlier in-play milestone (2020) is informative (no toggle button); ALL THREE 2026 milestones + 2028 are selectable
-    assert.doesNotMatch(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${m2020}"`));
-    for (const id of [q2026, cat2026, m2026, m2028]) {
-      assert.match(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${id}"`));
-    }
-    assert.match(h.root.innerHTML, /In 2026/);
-
-    // Clicking the quest 2026 row unlocks ALL THREE 2026 milestones + 2020 together (and NOT unrelated ai-other)
-    assert.equal(h.ws.toggleMilestone("ai", q2026), true);
-    assert.deepEqual(
-      [...h.board.techTracks.ai.activeMilestoneIds].sort(),
-      [m2020, q2026, cat2026, m2026].sort()
-    );
-    assert.equal(Object.values(h.board.useCases).some((u) => u.milestoneId === c2025), false);
-    // All three 2026 rows show ✓ On board
-    for (const id of [q2026, cat2026, m2026]) {
-      assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-on[^>]*data-milestone-id="${id}"[^>]*>✓ On board<\/button>`));
-    }
-
-    // Clicking a DIFFERENT 2026 row (e.g. m2026) toggles them all off identically!
-    assert.equal(h.ws.toggleMilestone("ai", m2026), true);
-    assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, []);
-    assert.deepEqual(h.board.useCases, {});
-
-    // Expanding m2028 previews both its own unlock and cumulative earlier use cases
-    h.click("expand-milestone", { "data-tech-id": "ai", "data-milestone-id": m2028 });
-    assert.match(h.root.innerHTML, /Unlocks: <span>Scientific sim partners<\/span>/);
-    assert.match(h.root.innerHTML, /Also includes earlier:.*General text drafting \(2020\).*Multimodal copilots \(2026\)/);
-
-    // Picking m2028 cumulatively deals m2020, all three 2026 rows, and m2028 (preserving true per-milestone years)
-    assert.equal(h.ws.toggleMilestone("ai", m2028), true);
-    assert.deepEqual(
-      [...h.board.techTracks.ai.activeMilestoneIds].sort(),
-      [m2020, q2026, cat2026, m2026, m2028].sort()
-    );
-    const ucs = Object.values(h.board.useCases);
-    assert.equal(ucs.find((u) => u.title === "General text drafting").milestoneYear, 2020);
-    assert.equal(ucs.find((u) => u.title === "General text drafting").milestoneStatus, "reached");
-    assert.equal(ucs.find((u) => u.title === "Civic intake desk").milestoneYear, 2026);
-    assert.equal(ucs.find((u) => u.title === "Multimodal copilots").milestoneYear, 2026);
-    assert.equal(ucs.find((u) => u.title === "Scientific sim partners").milestoneYear, 2028);
-    assert.equal(ucs.find((u) => u.title === "Scientific sim partners").milestoneStatus, "predicted");
-
-    // Modal shows ✓ Included on m2020 & all three 2026 rows, and ✓ On board on frontier m2028
-    assert.match(h.root.innerHTML, /ff-ms-info-tag is-included[^>]*>✓ Included<\/span>/);
-    assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-covered[^>]*data-milestone-id="${m2026}"[^>]*>✓ Included<\/button>`));
-    assert.match(h.root.innerHTML, new RegExp(`ff-ms-toggle-pill is-on[^>]*data-milestone-id="${m2028}"[^>]*>✓ On board<\/button>`));
-
-    // Clicking ANY 2026 row (e.g. cat2026) pulls the frontier back to 2026 (removes m2028, keeps 2020 + all 2026 rows)
-    assert.equal(h.ws.toggleMilestone("ai", cat2026), true);
-    assert.deepEqual(
-      [...h.board.techTracks.ai.activeMilestoneIds].sort(),
-      [m2020, q2026, cat2026, m2026].sort()
-    );
-
-    // Switching to ai-other: c2025 is informative (In 2026), and picking q2026 deals c2025;
-    // un-picking q2026 removes c2025 while keeping shared 2026 milestones because ai-flops is still active
-    h.click("select-capability", { "data-tech-id": "ai", "data-capability-id": "ai-other" });
-    assert.equal(h.ws.toggleMilestone("ai", q2026), true);
-    assert.ok(h.board.techTracks.ai.activeMilestoneIds.includes(c2025));
-    assert.equal(h.ws.toggleMilestone("ai", q2026), true);
-    assert.equal(h.board.techTracks.ai.activeMilestoneIds.includes(c2025), false);
-    assert.ok(h.board.techTracks.ai.activeMilestoneIds.includes(cat2026), "shared catalog milestone kept while ai-flops is still active");
-
-    // Switching back to ai-flops and un-picking clears everything cleanly
+    // Switch to Frontier training compute: shows ONLY that trend's cumulative Use Cases (2020 + 2026 above QUEST YEAR, ~2028 below)
     h.click("select-capability", { "data-tech-id": "ai", "data-capability-id": "ai-flops" });
-    assert.equal(h.ws.toggleMilestone("ai", m2026), true);
-    assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, []);
+    assert.match(h.root.innerHTML, /General text drafting[\s\S]*Multimodal copilots[\s\S]*QUEST YEAR: 2026[\s\S]*~2028[\s\S]*Scientific sim partners/);
+    assert.doesNotMatch(h.root.innerHTML, /Civic intake desk/);
+    assert.doesNotMatch(h.root.innerHTML, /Radiology triage/);
+
+    // Clicking a chart/timeline milestone dot expands its Use Case without picking it
+    const m2020 = "ms-ai-trend-ai-flops-m-2020";
+    const m2028 = "ms-ai-trend-ai-flops-m-2028";
+    assert.equal(h.ws.inspectMilestoneUseCase("ai", m2028), true);
+    assert.match(h.root.innerHTML, /Unlocked by <span>~2028 · Next-order training<\/span>/);
     assert.deepEqual(h.board.useCases, {});
-  });
 
-  it("accumulates baseline catalog milestones without duplicating history anchors and respects linked pathways on un-pick", async () => {
-    const h = harness();
-    h.ws.seedFromMission({ place: "Windward", pressure: { "Clean Water": 3 } });
-    const windTrack = resolveTechTrack("wind");
-    const past = windTrack.milestones.find((m) => m.isHistoryAnchor);
-    const reached = windTrack.milestones.find((m) => !m.isHistoryAnchor && m.status === "reached");
-    const predicted = windTrack.milestones.find((m) => m.status === "predicted");
-    assert.ok(past && reached && predicted);
-
-    h.ws.openTechDetail("wind", "capabilities");
-    // History anchor has no toggle button
-    assert.doesNotMatch(h.root.innerHTML, new RegExp(`data-action="toggle-milestone"[^>]*data-milestone-id="${past.id}"`));
-    assert.match(h.root.innerHTML, /History/);
-
-    // Picking predicted deals reached + predicted, NOT past
-    assert.equal(h.ws.toggleMilestone("wind", predicted.id), true);
-    assert.deepEqual(
-      [...h.board.techTracks.wind.activeMilestoneIds].sort(),
-      [reached.id, predicted.id].sort()
+    // Picking ONE Use Case (General text drafting) adds ONLY that Use Case to Lane 2 and ONLY its backing milestone (m2020) to Lane 1
+    const uc2020Match = h.root.innerHTML.match(
+      new RegExp(`data-action="toggle-modal-usecase" data-tech-id="ai" data-milestone-id="${m2020}" data-usecase-id="([^"]+)"`)
     );
-    assert.equal(h.board.techTracks.wind.activeMilestoneIds.includes(past.id), false);
+    assert.ok(uc2020Match);
+    const uc2020Id = uc2020Match[1];
+    assert.equal(h.ws.toggleModalUseCase("ai", m2020, uc2020Id), true);
+    assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, [m2020]);
+    assert.deepEqual(Object.keys(h.board.useCases), [uc2020Id]);
 
-    // Link a reached use case to a Pathway, then click frontier predicted to un-pick:
-    // predicted is cleanly removed while reached is preserved because it supplies a Pathway
-    const reachedUc = Object.values(h.board.useCases).find((u) => u.milestoneId === reached.id);
-    assert.ok(reachedUc);
-    h.click("toggle-use", { "data-id": reachedUc.id });
+    // Close modal and check streamlined Lane 2 card: Title + Description, NO redundant source header, world badge footer, or Use -> CTA
+    h.ws.closeTechModal();
+    assert.match(h.root.innerHTML, /<strong>General text drafting<\/strong>/);
+    assert.match(h.root.innerHTML, /<p class="ontology-use-description">Draft summaries and emails\.<\/p>/);
+    assert.doesNotMatch(h.root.innerHTML, /ontology-use-source/);
+    assert.doesNotMatch(h.root.innerHTML, /ontology-use-cta/);
+    assert.doesNotMatch(h.root.innerHTML, /ontology-use-foot/);
+
+    // Link that Use Case to a Pathway -> un-picking it is blocked; unlinking or un-picking an unlinked Use Case cleans up its Lane 1 milestone
+    h.click("toggle-use", { "data-id": uc2020Id });
     const idea = h.ws.addPlayerWorkbenchIdea({
-      title: "Ridge wind pump",
-      howText: "Community wind turbine powers water storage pumps overnight.",
+      title: "Drafting desk",
+      howText: "Local AI drafts summaries and emails for clinic coordinators.",
     });
     await flush();
     assert.ok(h.ws.startPathwayFromIdea(idea.id));
+    assert.equal(h.ws.toggleModalUseCase("ai", m2020, uc2020Id), false);
+    assert.ok(h.board.useCases[uc2020Id]);
 
-    assert.equal(h.ws.toggleMilestone("wind", predicted.id), true);
-    assert.deepEqual(h.board.techTracks.wind.activeMilestoneIds, [reached.id]);
-    assert.equal(
-      Object.values(h.board.useCases).some((u) => u.milestoneId === predicted.id),
-      false
+    // Pick a second, unlinked forecast Use Case (m2028) -> adds m2028 to Lane 1 and Too early tag to Lane 2; un-picking removes both cleanly
+    h.ws.openTechDetail("ai", "capabilities");
+    const uc2028Match = h.root.innerHTML.match(
+      new RegExp(`data-action="toggle-modal-usecase" data-tech-id="ai" data-milestone-id="${m2028}" data-usecase-id="([^"]+)"`)
     );
-    // Now reached is the frontier and is linked to a Pathway, so un-picking it is blocked
-    assert.equal(h.ws.toggleMilestone("wind", reached.id), false);
-    assert.deepEqual(h.board.techTracks.wind.activeMilestoneIds, [reached.id]);
+    assert.ok(uc2028Match);
+    const uc2028Id = uc2028Match[1];
+    assert.equal(h.ws.toggleModalUseCase("ai", m2028, uc2028Id), true);
+    assert.deepEqual([...h.board.techTracks.ai.activeMilestoneIds].sort(), [m2020, m2028].sort());
+    h.ws.closeTechModal();
+    assert.match(h.root.innerHTML, /Too early \(~2028\)/);
+
+    assert.equal(h.ws.toggleModalUseCase("ai", m2028, uc2028Id), true);
+    assert.deepEqual(h.board.techTracks.ai.activeMilestoneIds, [m2020]);
+    assert.equal(h.board.useCases[uc2028Id], undefined);
   });
 });
