@@ -670,10 +670,10 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     is_concrete_mechanism: {
       type: "noul",
       instructions:
-        "Does `invention.howText` describe a concrete technical or operational mechanism for how the idea works?",
+        "Does `invention.howText` name a recognizable technology, tool, or practical approach and what it does?",
       criteria: {
-        true: "Names concrete components, actions, or a working process that someone can judge for technical feasibility.",
-        false: "Too short, gibberish, a bare slogan, or only states a goal without explaining how it works.",
+        true: "Identifies a recognizable technology, device, method, or practical action and its purpose — even briefly in a short phrase or single sentence without engineering specs.",
+        false: "Empty, gibberish, a bare buzzword or slogan, or only states a desired goal without naming any concrete tool, method, or action.",
       },
     },
     is_physically_impossible: {
@@ -927,9 +927,6 @@ export function decideAssessFeasibility(answers = {}, payload = {}, meta = {}) {
     if (overclaimsScale !== null && overclaimsScale >= THRESHOLDS.NOUL_YES) {
       opt = TIMING_OPTIONS.scale_not_ready;
       reason = opt.label;
-    } else if (concrete !== null && concrete < THRESHOLDS.NOUL_YES) {
-      opt = TIMING_OPTIONS.too_vague;
-      reason = opt.label;
     } else {
       opt = TIMING_OPTIONS.possible_in_year;
       citedMilestone = resolveCitedMilestone(
@@ -1074,10 +1071,10 @@ export function buildAssessPlainRequest(payload = {}) {
     is_clear_action: {
       type: "noul",
       instructions:
-        "Does `invention.howText` describe a concrete ordinary human, community, or operational action someone could actually try?",
+        "Does `invention.howText` name an ordinary human, community, or operational action someone could try?",
       criteria: {
-        true: "States a clear, coherent action or organizational practice someone could carry out.",
-        false: "Too short, empty, or too vague to tell what action is being proposed.",
+        true: "Names a recognizable practical action, routine, or organizational practice someone could carry out — even briefly in a single sentence.",
+        false: "Empty, gibberish, a bare slogan, or only states a desired goal without naming any practical action.",
       },
     },
   };
@@ -1092,7 +1089,7 @@ export function decideAssessPlain(answers = {}) {
   let opt = PLAIN_OPTIONS.ordinary_action_ok;
   if (nonsense !== null && nonsense >= THRESHOLDS.NOUL_YES) {
     opt = PLAIN_OPTIONS.not_possible;
-  } else if (clear !== null && clear < THRESHOLDS.NOUL_MID) {
+  } else if (clear !== null && clear < THRESHOLDS.NOUL_NO) {
     opt = PLAIN_OPTIONS.too_vague;
   }
 
@@ -1535,10 +1532,10 @@ export function buildScorePathwayRequest(payload = {}) {
     has_concrete_mechanism: {
       type: "noul",
       instructions:
-        "Does `pathway` explain a concrete working mechanism rather than a vague wish or slogan?",
+        "Does `pathway` name a recognizable technology, tool, or practical approach and what it does?",
       criteria: {
-        true: "Explains specifically how components, people, or technology operate to produce an effect.",
-        false: "Too vague, generic, or only states a goal without describing how it works.",
+        true: "Identifies recognizable components, people, or technologies and what they do — even briefly without detailed engineering specs.",
+        false: "Empty, gibberish, a bare slogan, or only states a desired goal without naming any concrete tool, method, or action.",
       },
     },
   };

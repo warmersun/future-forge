@@ -229,6 +229,21 @@ describe("jev-decisions: assess-feasibility", () => {
     });
     assert.equal(vague.timing.level, "yellow");
     assert.equal(vague.timing.reasonCode, TIMING_OPTIONS.too_vague.code);
+
+    const briefButSupported = decideAssessFeasibility(
+      {
+        is_concrete_mechanism: { noul: 0.45 },
+        is_physically_impossible: { noul: 0.05 },
+        requires_far_future_capability: { noul: 0.05 },
+        requires_near_horizon_capability: { noul: 0.1 },
+        supported_by_available_or_commodity: { noul: 0.85 },
+        overclaims_demonstrated_scale: { noul: 0.1 },
+      },
+      { year: 2026 },
+      meta
+    );
+    assert.equal(briefButSupported.timing.level, "green");
+    assert.equal(briefButSupported.timing.reasonCode, TIMING_OPTIONS.possible_in_year.code);
   });
 
   it("enforces later-year monotonicity in code", () => {
@@ -326,6 +341,10 @@ describe("jev-decisions: assess-plain", () => {
     assert.equal(
       decideAssessPlain({ is_nonsense_or_impossible: { noul: 0.93 }, is_clear_action: { noul: 0.2 } }).timing.reasonCode,
       PLAIN_OPTIONS.not_possible.code
+    );
+    assert.equal(
+      decideAssessPlain({ is_nonsense_or_impossible: { noul: 0.1 }, is_clear_action: { noul: 0.4 } }).timing.reasonCode,
+      PLAIN_OPTIONS.ordinary_action_ok.code
     );
     assert.equal(
       decideAssessPlain({ is_nonsense_or_impossible: { noul: 0.1 }, is_clear_action: { noul: 0.25 } }).timing.reasonCode,
