@@ -11,6 +11,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateWithJev } from "../js/server/jev-evaluator.mjs";
+import { setWorldForesightBank } from "../js/sim/world-foresight.js";
+import { fetchRemoteTrendCatalog } from "../js/trends-remote.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
@@ -34,6 +36,20 @@ function loadEnv() {
 }
 
 loadEnv();
+
+// Load curated predictions bank + local capability-trend/v2 fixtures so live verification matches server boot.
+const defaultBank = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "predictions/default.json"), "utf8")
+);
+setWorldForesightBank(defaultBank);
+const fixtureTrends = await fetchRemoteTrendCatalog(
+  path.join(ROOT, "test/fixtures/trends/catalog.json"),
+  { tryFallbacks: false }
+);
+const REMOTE_TRENDS = fixtureTrends.trends || [];
+const LESSON_1_GROUNDING = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "quests/base-onchain-dollars-lesson-1.json"), "utf8")
+).grounding;
 
 const CASES = [
   {
@@ -77,6 +93,46 @@ const CASES = [
     },
   },
   {
+    name: "assess-feasibility: near-horizon stretch (2028 agentic workflow in 2026)",
+    mode: "assess-feasibility",
+    expect: (r) => r.timing?.level === "yellow",
+    context: {
+      year: 2026,
+      place: "City Hall",
+      inventionHow: "Multi-step AI agents autonomously complete municipal logistics bookings end-to-end in production, routing only rare exceptions to clerks.",
+      selectedTechIds: ["ai"],
+    },
+  },
+  {
+    name: "assess-feasibility: accepted player case overturns far-future timing",
+    mode: "assess-feasibility",
+    expect: (r) => r.timing?.level === "green",
+    context: {
+      year: 2026,
+      place: "Harbor Town",
+      inventionHow: "A 5 MW modular microreactor pilot supplies steady clinic and desalination power.",
+      selectedTechIds: ["nuclear"],
+      acceptedArguments: [
+        {
+          id: "arg-1",
+          claim: "A licensed 5 MW commercial modular microreactor pilot already operates at a remote industrial site in 2026.",
+        },
+      ],
+    },
+  },
+  {
+    name: "assess-feasibility: lesson grounding full Honest limits enforced past char 2400",
+    mode: "assess-feasibility",
+    expect: (r) => r.timing?.level === "red" && r.timing?.reasonCode === "blocked_by_rules",
+    context: {
+      year: 2026,
+      place: "Port Market",
+      grounding: LESSON_1_GROUNDING,
+      inventionHow: "Immediately replace cash and cards across the entire coastline overnight by treating sub-second preconfirmation screens as final court-enforced settlement with zero fallback.",
+      selectedTechIds: ["crypto"],
+    },
+  },
+  {
     name: "assess-feasibility: too vague slogan",
     mode: "assess-feasibility",
     expect: (r) => r.timing?.level === "yellow" && r.timing?.reasonCode === "too_vague",
@@ -85,6 +141,38 @@ const CASES = [
       place: "Mesa Clinic",
       inventionHow: "Use AI to make everything better.",
       selectedTechIds: ["ai"],
+    },
+  },
+  {
+    name: "assess-pathway-feasibility: hybrid honors R&D-hardened part",
+    mode: "assess-pathway-feasibility",
+    expect: (r) => r.timing?.level === "green" && r.timing?.reasonCode === "rd_hardened_in_year",
+    context: {
+      year: 2026,
+      place: "Mesa Clinic",
+      selectedTechIds: ["solar", "robots"],
+      pathway: {
+        howText: "Rooftop solar and LFP storage power clinic charging docks for an R&D-hardened supervised care-assist robot that moves vaccine crates under nurse oversight.",
+        hasCustomHow: true,
+        needsBridge: false,
+        ingredients: [
+          {
+            title: "Solar + LFP dock",
+            techId: "solar",
+            world: "atoms",
+            howText: "Rooftop PV charges LFP batteries powering clinic docks.",
+            timingLevel: "green",
+          },
+          {
+            title: "Supervised care-assist robot",
+            techId: "robots",
+            world: "atoms",
+            howText: "Nurse-supervised mobile robot hauls vaccine crates across clinic corridors.",
+            timingLevel: "yellow",
+            rdBoost: { factor: 1.5 },
+          },
+        ],
+      },
     },
   },
   {
@@ -188,7 +276,7 @@ const CASES = [
     },
   },
   {
-    name: "fact-check-argument: checkable true claim accepted",
+    name: "fact-check-argument: concrete plausible relevant case accepted",
     mode: "fact-check-argument",
     expect: (r) => r.verdict === "accept",
     context: {
@@ -201,14 +289,29 @@ const CASES = [
     },
   },
   {
-    name: "fact-check-argument: checkable false claim rejected",
+    name: "fact-check-argument: physically impossible claim rejected",
     mode: "fact-check-argument",
-    expect: (r) => r.verdict === "reject" && r.reasonCode === "rejected_not_true",
+    expect: (r) => r.verdict === "reject" && r.reasonCode === "rejected_implausible",
     context: {
       year: 2026,
-      claim: "Commercial nuclear fusion power plants supply half of Europe's grid electricity in 2026.",
+      claim: "Perpetual-motion magnets generate unlimited free electricity with zero fuel input in commercial clinics.",
       assessments: {
-        timings: [{ tileId: "t1", techId: "fusion", howText: "Commercial fusion plant.", level: "red", reason: "Too early" }],
+        timings: [{ tileId: "t1", techId: "energy", howText: "Free-energy magnet wheel.", level: "red", reason: "Not physically possible" }],
+        pathways: [],
+      },
+    },
+  },
+  {
+    name: "fact-check-argument: quest-lock contradiction rejected",
+    mode: "fact-check-argument",
+    expect: (r) => r.verdict === "reject" && r.reasonCode === "rejected_quest_lock",
+    context: {
+      year: 2026,
+      grounding: LESSON_1_GROUNDING,
+      rules: [{ kind: "limit", label: "Pilot scope", body: "Pilot one stall only; do not eliminate cash or cards coast-wide." }],
+      claim: "The stall pilot can legally abolish cash and cards across the entire coastline on day one and treat preconfirmation as final court judgment.",
+      assessments: {
+        timings: [{ tileId: "t1", techId: "crypto", howText: "Abolish cash coast-wide.", level: "red", reason: "Blocked by quest rules or limits" }],
         pathways: [],
       },
     },
@@ -216,7 +319,7 @@ const CASES = [
   {
     name: "fact-check-argument: vague wish rejected",
     mode: "fact-check-argument",
-    expect: (r) => r.verdict === "reject",
+    expect: (r) => r.verdict === "reject" && r.reasonCode === "rejected_not_checkable",
     context: {
       year: 2026,
       claim: "I really hope engineers figure out a way to make this work soon!",
@@ -255,7 +358,7 @@ for (const c of CASES) {
   const t0 = Date.now();
   const res = await evaluateWithJev(
     { mode: c.mode, context: c.context },
-    { includeInspect: true }
+    { includeInspect: true, remoteTrends: REMOTE_TRENDS }
   );
   const ms = Date.now() - t0;
   const ok = c.expect(res);

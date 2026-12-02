@@ -1006,6 +1006,29 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
     beyondForecasts: Boolean(ing.beyondForecasts),
     gapReason: ing.gapReason || "",
     collectorCardId: ing.collectorCardId || null,
+    arguments: (() => {
+      const boardArgs = opts.boardArguments || null;
+      const list = [];
+      const seen = new Set();
+      for (const id of ing.argumentIds || []) {
+        const a = boardArgs?.[id];
+        if (!a || seen.has(id)) continue;
+        seen.add(id);
+        list.push({
+          id: a.id,
+          claim: a.claim,
+          verdict: a.verdict,
+          reason: a.reason || "",
+          pending: Boolean(a.pending),
+        });
+      }
+      for (const a of ing.arguments || []) {
+        if (!a || !a.claim || (a.id && seen.has(a.id))) continue;
+        if (a.id) seen.add(a.id);
+        list.push({ ...a });
+      }
+      return list;
+    })(),
     seedLabel: "",
   };
 }
@@ -1049,6 +1072,7 @@ export function draftToIngredientPartials(draft) {
         timingReason: settledTiming ? draft.timingReason || "" : "",
         rdBoost: draft.rdBoost ? { ...draft.rdBoost } : null,
         collectorCardId: draft.collectorCardId || null,
+        arguments: copyDraftArguments(draft),
       },
       {
         techId: techB.id,
@@ -1064,6 +1088,7 @@ export function draftToIngredientPartials(draft) {
         timingReason: "",
         rdBoost: null,
         collectorCardId: null,
+        arguments: copyDraftArguments(draft),
       },
     ];
   }
@@ -1100,8 +1125,13 @@ export function draftToIngredientPartials(draft) {
       beyondForecasts: Boolean(draft.beyondForecasts),
       gapReason: draft.gapReason || "",
       collectorCardId: draft.collectorCardId || null,
+      arguments: copyDraftArguments(draft),
     },
   ];
+}
+
+function copyDraftArguments(draft) {
+  return Array.isArray(draft?.arguments) ? draft.arguments.map((a) => ({ ...a })) : [];
 }
 
 /**

@@ -2218,7 +2218,7 @@ function ensurePathwayWorkshop() {
     spendRdMint: () => spendRdMint(),
     syncRdCount: (count) => syncRdCountFromBoard(count),
     spendArgumentAp: () => {
-      if (!apEnabled()) return { ok: true };
+      if (!apEnabled()) return { ok: true, amount: 0 };
       const pay = spendContributionAp("fact-check-argument");
       // Settle now so the 1 Move sticks and the turn is not left in ai_pending.
       if (pay?.ok && !pay.roomPaid && state.pendingAi) {
@@ -2227,6 +2227,25 @@ function ensurePathwayWorkshop() {
         mpSyncFromSolo();
       }
       return pay;
+    },
+    refundArgumentAp: (pay) => {
+      if (!apEnabled()) return;
+      const amount = Math.max(0, Math.floor(Number(pay?.amount) || 0));
+      if (!pay?.ok || amount <= 0) return;
+      if (pay.roomPaid && roomBridge.isRoom()) {
+        try {
+          roomBridge.send({ type: "refund_ap", payload: { amount } });
+          state.ap = Math.min(state.apMax || 3, (state.ap || 0) + amount);
+          state.apSpentThisTurn = Math.max(0, (state.apSpentThisTurn || 0) - amount);
+          renderHud();
+        } catch {
+          /* ignore */
+        }
+        return;
+      }
+      dispatchSim("refund_ap", { amount });
+      renderHud();
+      mpSyncFromSolo();
     },
     flashToast: (msg, opts) => flashToast(msg, opts),
     canEditBoard: () => mpPathwayEditsAllowed(),

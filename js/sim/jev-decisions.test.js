@@ -9,6 +9,7 @@ import {
   FACT_CHECK_OPTIONS,
   CONTRIBUTION_OPTIONS,
   BACKCAST_GAP_LABEL,
+  buildCapabilityBuckets,
   buildAssessFeasibilityRequest,
   decideAssessFeasibility,
   buildAssessPathwayFeasibilityRequest,
@@ -52,11 +53,55 @@ describe("FF_DECISIONS_API_ONLY config", () => {
   });
 });
 
+describe("jev-decisions: buildCapabilityBuckets", () => {
+  it("splits milestones into 3 time buckets, rolls TECHS.maturity.near at 2029+, and computes curve values", () => {
+    const remoteTrends = [
+      {
+        id: "li-ion-pack-cost",
+        techId: "battery",
+        name: "Lithium-ion pack cost",
+        capability: "Cheaper energy storage packs",
+        summary: "Pack prices fall with scale.",
+        trendSummary: "Pack costs halve every few years.",
+        unit: "USD/kWh",
+        hasCurve: true,
+        compounding: { kind: "halving", periodYears: 4 },
+        anchor: { date: "2024", value: 120 },
+        domain: { start: "2020", end: "2035" },
+        milestones: [
+          { id: "bat-2026", label: "Sub-$100 packs in pilots", date: "2026", status: "reached", detail: "LFP cells cheap." },
+          { id: "bat-2028", label: "Sub-$70 packs mainstream", date: "2028", status: "predicted", detail: "Grid scale." },
+          { id: "bat-2032", label: "Solid-state aviation packs", date: "2032", status: "predicted", detail: "High Wh/kg." },
+        ],
+        useCases: [{ id: "uc-bat", title: "Clinic microgrid", blurb: "Night backup", world: "atoms" }],
+      },
+    ];
+
+    const b2026 = buildCapabilityBuckets({ year: 2026, remoteTrends, bank: { trends: [] } });
+    assert.equal(b2026.availableNow.milestones.some((m) => m.id === "bat-2026"), true);
+    assert.equal(b2026.nearHorizonStretch.milestones.some((m) => m.id === "bat-2028"), true);
+    assert.equal(b2026.farFutureNotReady.milestones.some((m) => m.id === "bat-2032"), true);
+    assert.equal(b2026.availableNow.quantitativeCurves.length, 1);
+    assert.match(b2026.availableNow.quantitativeCurves[0].valueInQuestYear, /USD\/kWh/);
+    assert.equal(b2026.availableNow.techBaselines.length, 29);
+    assert.equal(b2026.nearHorizonStretch.techNearHorizon.length, 29);
+    assert.equal(b2026.farFutureNotReady.techFrontier.length, 29);
+
+    const b2029 = buildCapabilityBuckets({ year: 2029, remoteTrends, bank: { trends: [] } });
+    assert.equal(b2029.availableNow.milestones.some((m) => m.id === "bat-2028"), true);
+    assert.equal(b2029.farFutureNotReady.milestones.some((m) => m.id === "bat-2032"), true);
+    assert.equal(b2029.nearHorizonStretch.techNearHorizon, undefined);
+    assert.equal(b2029.availableNow.techBaselines.every((t) => Boolean(t.unlockedNearTerm)), true);
+  });
+});
+
 describe("jev-decisions: assess-feasibility", () => {
-  it("precomputes temporal statuses in state instead of asking Jev to compare years", () => {
+  it("precomputes 3 time buckets and full untruncated quest grounding instead of asking Jev to compare years", () => {
+    const longGrounding = `${"Context. ".repeat(350)}## Honest limits\nPilot one stall, not the whole coast.`;
     const req = buildAssessFeasibilityRequest({
       year: 2028,
       place: "Mesa Clinic",
+      grounding: longGrounding,
       inventionHow: "Battery cargo drones fly cold-chain vaccines 15 km from depot to clinic.",
       stack: [
         { id: "drones", name: "Drones", readyYear: 2026, summary: "Autonomous cargo hops" },
@@ -64,40 +109,115 @@ describe("jev-decisions: assess-feasibility", () => {
       ],
       worldClock: [
         { trendId: "drones", headline: "BVLOS cargo routes routine", year: 2027, status: "due" },
+        { trendId: "robots", headline: "Care-assist robots under supervision", year: 2029, status: "not_yet" },
         { trendId: "fusion", headline: "Commercial fusion pilot", year: 2036, status: "not_yet" },
       ],
     });
-    assert.equal(req.state.technologies[0].readinessInQuestYear, "ready_by_quest_year");
-    assert.equal(req.state.technologies[1].readinessInQuestYear, "not_yet_ready_in_quest_year");
-    assert.equal(req.state.capabilityCalendar[0].calendarStatus, "already_demonstrated_by_quest_year");
-    assert.equal(req.state.capabilityCalendar[1].calendarStatus, "not_yet_ready_in_quest_year");
+    assert.equal(req.state.selectedTechnologies[0].readinessInQuestYear, "ready_by_quest_year");
+    assert.equal(req.state.selectedTechnologies[1].readinessInQuestYear, "not_yet_ready_in_quest_year");
+    assert.equal(
+      req.state.availableNow.milestones.some((m) => m.label === "BVLOS cargo routes routine"),
+      true
+    );
+    assert.equal(
+      req.state.nearHorizonStretch.milestones.some((m) => m.label === "Care-assist robots under supervision"),
+      true
+    );
+    assert.equal(
+      req.state.farFutureNotReady.milestones.some((m) => m.label === "Commercial fusion pilot"),
+      true
+    );
+    assert.ok(req.state.questGrounding.includes("## Honest limits"), "preserves full grounding past 2400 chars");
     assert.ok(req.questions.is_concrete_mechanism);
     assert.ok(req.questions.is_physically_impossible);
-    assert.ok(req.questions.capability_maturity);
+    assert.ok(req.questions.requires_far_future_capability);
+    assert.ok(req.questions.requires_near_horizon_capability);
+    assert.ok(req.questions.supported_by_available_or_commodity);
+    assert.ok(req.questions.overclaims_demonstrated_scale);
   });
 
-  it("maps Jev answers to predefined timing options via truth table", () => {
-    const ok = decideAssessFeasibility({
-      is_concrete_mechanism: { noul: 0.92 },
-      is_physically_impossible: { noul: 0.04 },
-      capability_maturity: { choice: "demonstrated_in_year" },
-    });
+  it("maps atomic Jev answers through the 3-bucket truth table with deterministic milestone citations", () => {
+    const meta = {
+      year: 2026,
+      milestoneById: {
+        "ms-now": { id: "ms-now", label: "Cheap renewables + storage are real", year: 2026 },
+        "ms-near": { id: "ms-near", label: "Narrow agentic workflows in production", year: 2028 },
+        "ms-far": { id: "ms-far", label: "First SMR fleets online in some regions", year: 2032 },
+      },
+      availShortlistIds: ["ms-now", "ms-other"],
+      nearShortlistIds: ["ms-near", "ms-other"],
+      farShortlistIds: ["ms-far", "ms-other"],
+    };
+
+    const ok = decideAssessFeasibility(
+      {
+        is_concrete_mechanism: { noul: 0.92 },
+        is_physically_impossible: { noul: 0.04 },
+        requires_far_future_capability: { noul: 0.03 },
+        requires_near_horizon_capability: { noul: 0.08 },
+        supported_by_available_or_commodity: { noul: 0.91 },
+        overclaims_demonstrated_scale: { noul: 0.1 },
+        supporting_available_milestone: { choice: "ms-now", probabilities: { "ms-now": 0.85, "ms-other": 0.15 } },
+      },
+      { year: 2026 },
+      meta
+    );
     assert.equal(ok.timing.level, "green");
     assert.equal(ok.timing.reasonCode, TIMING_OPTIONS.possible_in_year.code);
-    assert.equal(ok.timing.reason, TIMING_OPTIONS.possible_in_year.label);
+    assert.match(ok.timing.reason, /Cheap renewables \+ storage are real/);
 
-    const early = decideAssessFeasibility({
-      is_concrete_mechanism: { noul: 0.85 },
-      is_physically_impossible: { noul: 0.1 },
-      capability_maturity: { choice: "too_early" },
-    });
+    const near = decideAssessFeasibility(
+      {
+        is_concrete_mechanism: { noul: 0.88 },
+        is_physically_impossible: { noul: 0.02 },
+        requires_far_future_capability: { noul: 0.1 },
+        requires_near_horizon_capability: { noul: 0.86 },
+        supported_by_available_or_commodity: { noul: 0.2 },
+        blocking_near_horizon_milestone: { choice: "ms-near", probabilities: { "ms-near": 0.8, "ms-other": 0.2 } },
+      },
+      { year: 2026 },
+      meta
+    );
+    assert.equal(near.timing.level, "yellow");
+    assert.equal(near.timing.reasonCode, TIMING_OPTIONS.near_horizon_stretch.code);
+    assert.match(near.timing.reason, /Narrow agentic workflows in production.*2028/);
+
+    const early = decideAssessFeasibility(
+      {
+        is_concrete_mechanism: { noul: 0.85 },
+        is_physically_impossible: { noul: 0.1 },
+        requires_far_future_capability: { noul: 0.89 },
+        requires_near_horizon_capability: { noul: 0.15 },
+        supported_by_available_or_commodity: { noul: 0.1 },
+        blocking_far_future_milestone: { choice: "ms-far", probabilities: { "ms-far": 0.9, "ms-other": 0.1 } },
+      },
+      { year: 2026 },
+      meta
+    );
     assert.equal(early.timing.level, "red");
     assert.equal(early.timing.reasonCode, TIMING_OPTIONS.too_early.code);
+    assert.match(early.timing.reason, /First SMR fleets online in some regions.*2032/);
+
+    const unlisted = decideAssessFeasibility(
+      {
+        is_concrete_mechanism: { noul: 0.88 },
+        is_physically_impossible: { noul: 0.05 },
+        requires_far_future_capability: { noul: 0.2 },
+        requires_near_horizon_capability: { noul: 0.25 },
+        supported_by_available_or_commodity: { noul: 0.35 },
+        overclaims_demonstrated_scale: { noul: 0.2 },
+      },
+      { year: 2026 },
+      meta
+    );
+    assert.equal(unlisted.timing.level, "yellow");
+    assert.equal(unlisted.timing.reasonCode, TIMING_OPTIONS.unlisted_needs_rd_or_case.code);
+    assert.match(unlisted.timing.reason, /Outside our capability bank for 2026/);
 
     const impossible = decideAssessFeasibility({
       is_concrete_mechanism: { noul: 0.8 },
       is_physically_impossible: { noul: 0.91 },
-      capability_maturity: { choice: "demonstrated_in_year" },
+      supported_by_available_or_commodity: { noul: 0.8 },
     });
     assert.equal(impossible.timing.level, "red");
     assert.equal(impossible.timing.reasonCode, TIMING_OPTIONS.not_possible.code);
@@ -105,7 +225,7 @@ describe("jev-decisions: assess-feasibility", () => {
     const vague = decideAssessFeasibility({
       is_concrete_mechanism: { noul: 0.15 },
       is_physically_impossible: { noul: 0.05 },
-      capability_maturity: { choice: "demonstrated_in_year" },
+      supported_by_available_or_commodity: { noul: 0.9 },
     });
     assert.equal(vague.timing.level, "yellow");
     assert.equal(vague.timing.reasonCode, TIMING_OPTIONS.too_vague.code);
@@ -116,7 +236,7 @@ describe("jev-decisions: assess-feasibility", () => {
       {
         is_concrete_mechanism: { noul: 0.9 },
         is_physically_impossible: { noul: 0.05 },
-        capability_maturity: { choice: "too_early" },
+        requires_far_future_capability: { noul: 0.9 },
       },
       { year: 2030, priorTiming: { year: 2028, level: "green" } }
     );
@@ -152,7 +272,10 @@ describe("jev-decisions: assess-feasibility", () => {
       {
         is_concrete_mechanism: { noul: 0.9 },
         is_physically_impossible: { noul: 0.02 },
-        capability_maturity: { choice: "demonstrated_in_year" },
+        requires_far_future_capability: { noul: 0.02 },
+        requires_near_horizon_capability: { noul: 0.05 },
+        supported_by_available_or_commodity: { noul: 0.92 },
+        overclaims_demonstrated_scale: { noul: 0.05 },
         backcast_fits_catalog: { noul: 0.91 },
         backcast_tech: { choice: "solar" },
         backcast_beyond_forecasts: { noul: 0.05 },
@@ -176,7 +299,7 @@ describe("jev-decisions: assess-feasibility", () => {
       {
         is_concrete_mechanism: { noul: 0.85 },
         is_physically_impossible: { noul: 0.05 },
-        capability_maturity: { choice: "too_early" },
+        requires_far_future_capability: { noul: 0.88 },
         backcast_fits_catalog: { noul: 0.8 },
         backcast_tech: { choice: "solar" },
         backcast_beyond_forecasts: { noul: 0.85 },
@@ -256,53 +379,78 @@ describe("jev-decisions: assess-pathway-feasibility", () => {
     assert.equal(req.state.pathway.parts[0].rdOutcome, "succeeded_via_extra_rd");
     assert.equal(req.state.pathway.parts[1].individualAssessment, "feasible_in_year");
     assert.equal(req.state.pathway.parts[1].rdOutcome, "stumbled_in_rd");
-    assert.equal(req.state.technologies[0].readinessInQuestYear, "ready_by_quest_year");
-    assert.equal(req.state.technologies[1].readinessInQuestYear, "not_yet_ready_in_quest_year");
+    assert.equal(req.state.selectedTechnologies[0].readinessInQuestYear, "ready_by_quest_year");
+    assert.equal(req.state.selectedTechnologies[1].readinessInQuestYear, "not_yet_ready_in_quest_year");
+    assert.ok(req.state.availableNow);
+    assert.ok(req.state.nearHorizonStretch);
+    assert.ok(req.state.farFutureNotReady);
     assert.ok(req.questions.parts_integrate_coherently);
     assert.ok(req.questions.parts_contradict);
     assert.ok(req.questions.combined_physically_impossible);
-    assert.ok(req.questions.combined_readiness);
+    assert.ok(req.questions.combined_introduces_far_future_claim);
+    assert.ok(req.questions.combined_introduces_near_horizon_claim);
+    assert.ok(req.questions.combined_scale_or_handoff_gap);
+    assert.ok(req.questions.combined_supported_by_parts_or_available);
     assert.ok(req.questions.violates_hard_limit);
     assert.equal(req.meta.hasRdSuccess, true);
     assert.equal(req.meta.needsBridge, true);
   });
 
-  it("maps Jev answers through the whole-pathway truth table, honors per-idea R&D, and enforces monotonicity", () => {
+  it("maps Jev answers through the hybrid whole-pathway truth table, honors per-idea R&D, and enforces monotonicity", () => {
     const baseOk = {
       parts_integrate_coherently: { noul: 0.91 },
       parts_contradict: { noul: 0.04 },
       combined_physically_impossible: { noul: 0.02 },
       violates_hard_limit: { noul: 0.05 },
-      combined_readiness: { choice: "demonstrated_in_year" },
+      combined_introduces_far_future_claim: { noul: 0.03 },
+      combined_introduces_near_horizon_claim: { noul: 0.06 },
+      combined_scale_or_handoff_gap: { noul: 0.08 },
+      combined_supported_by_parts_or_available: { noul: 0.92 },
     };
 
-    const coherent = decideAssessPathwayFeasibility(baseOk, {}, { hasRdSuccess: false, needsBridge: false });
+    const coherent = decideAssessPathwayFeasibility(baseOk, {}, { year: 2026, hasRdSuccess: false, needsBridge: false });
     assert.equal(coherent.timing.level, "green");
     assert.equal(coherent.timing.reasonCode, PATHWAY_TIMING_OPTIONS.coherent_in_year.code);
 
-    const rdHardened = decideAssessPathwayFeasibility(baseOk, {}, { hasRdSuccess: true, needsBridge: false });
+    const rdHardened = decideAssessPathwayFeasibility(baseOk, {}, { year: 2026, hasRdSuccess: true, needsBridge: false });
     assert.equal(rdHardened.timing.level, "green");
     assert.equal(rdHardened.timing.reasonCode, PATHWAY_TIMING_OPTIONS.rd_hardened_in_year.code);
 
-    const missingBridge = decideAssessPathwayFeasibility(baseOk, {}, { hasRdSuccess: false, needsBridge: true });
+    const missingBridge = decideAssessPathwayFeasibility(baseOk, {}, { year: 2026, hasRdSuccess: false, needsBridge: true });
     assert.equal(missingBridge.timing.level, "yellow");
     assert.equal(missingBridge.timing.reasonCode, PATHWAY_TIMING_OPTIONS.missing_handoff.code);
 
     const thin = decideAssessPathwayFeasibility(
       { ...baseOk, parts_integrate_coherently: { noul: 0.35 } },
       {},
-      { hasRdSuccess: false, needsBridge: false }
+      { year: 2026, hasRdSuccess: false, needsBridge: false }
     );
     assert.equal(thin.timing.level, "yellow");
     assert.equal(thin.timing.reasonCode, PATHWAY_TIMING_OPTIONS.thin_integration.code);
 
     const scaleGap = decideAssessPathwayFeasibility(
-      { ...baseOk, combined_readiness: { choice: "scale_or_handoff_gap" } },
+      { ...baseOk, combined_scale_or_handoff_gap: { noul: 0.85 } },
       {},
-      { hasRdSuccess: false, needsBridge: false }
+      { year: 2026, hasRdSuccess: false, needsBridge: false }
     );
     assert.equal(scaleGap.timing.level, "yellow");
     assert.equal(scaleGap.timing.reasonCode, PATHWAY_TIMING_OPTIONS.scale_not_ready.code);
+
+    const nearStretch = decideAssessPathwayFeasibility(
+      { ...baseOk, combined_introduces_near_horizon_claim: { noul: 0.86 } },
+      {},
+      { year: 2026, hasRdSuccess: false, needsBridge: false }
+    );
+    assert.equal(nearStretch.timing.level, "yellow");
+    assert.equal(nearStretch.timing.reasonCode, PATHWAY_TIMING_OPTIONS.near_horizon_stretch.code);
+
+    const unlisted = decideAssessPathwayFeasibility(
+      { ...baseOk, combined_supported_by_parts_or_available: { noul: 0.3 } },
+      {},
+      { year: 2026, hasRdSuccess: false, needsBridge: false }
+    );
+    assert.equal(unlisted.timing.level, "yellow");
+    assert.equal(unlisted.timing.reasonCode, PATHWAY_TIMING_OPTIONS.unlisted_needs_rd_or_case.code);
 
     const contradictory = decideAssessPathwayFeasibility({ ...baseOk, parts_contradict: { noul: 0.88 } });
     assert.equal(contradictory.timing.level, "red");
@@ -316,12 +464,12 @@ describe("jev-decisions: assess-pathway-feasibility", () => {
     assert.equal(impossible.timing.level, "red");
     assert.equal(impossible.timing.reasonCode, PATHWAY_TIMING_OPTIONS.not_possible.code);
 
-    const tooEarly = decideAssessPathwayFeasibility({ ...baseOk, combined_readiness: { choice: "too_early" } });
+    const tooEarly = decideAssessPathwayFeasibility({ ...baseOk, combined_introduces_far_future_claim: { noul: 0.88 } });
     assert.equal(tooEarly.timing.level, "red");
     assert.equal(tooEarly.timing.reasonCode, PATHWAY_TIMING_OPTIONS.too_early.code);
 
     const monotonic = decideAssessPathwayFeasibility(
-      { ...baseOk, combined_readiness: { choice: "too_early" } },
+      { ...baseOk, combined_introduces_far_future_claim: { noul: 0.88 } },
       { year: 2030, priorTiming: { year: 2028, level: "green" } }
     );
     assert.equal(monotonic.timing.level, "green");
@@ -406,7 +554,7 @@ describe("jev-decisions: convergence, fact-check, contribution", () => {
     assert.equal(oneWay.convergences[0].reasonCode, CONVERGENCE_OPTIONS.no_convergence.code);
   });
 
-  it("fact-checks arguments with predefined reject/accept reasons and short-circuits empty assessments", () => {
+  it("fact-checks arguments with guardrailed player-case checks and quest lock enforcement", () => {
     const emptyReq = buildFactCheckRequest({ year: 2026, claim: "Solar is cheap.", assessments: { timings: [], pathways: [] } });
     assert.equal(emptyReq.questions, null);
     const emptyDec = decideFactCheckArgument({}, {}, emptyReq.meta);
@@ -416,11 +564,23 @@ describe("jev-decisions: convergence, fact-check, contribution", () => {
     const req = buildFactCheckRequest({
       year: 2026,
       claim: "Commercial utility solar LCOE is already under $40/MWh in sunny regions.",
+      grounding: "## Honest limits\nPilot one stall, not the whole coast.",
       assessments: { timings: [{ tileId: "t1", techId: "solar", level: "red", reason: "Too early" }], pathways: [] },
     });
+    assert.ok(req.questions.is_concrete_factual_case);
+    assert.ok(req.questions.is_physically_plausible);
+    assert.ok(req.questions.bears_on_assessment);
+    assert.ok(req.questions.violates_quest_lock);
+    assert.equal(req.questions.is_true_in_year, undefined);
+
     assert.equal(
       decideFactCheckArgument(
-        { is_checkable_fact: { noul: 0.9 }, bears_on_assessment: { noul: 0.88 }, is_true_in_year: { noul: 0.92 } },
+        {
+          is_concrete_factual_case: { noul: 0.9 },
+          is_physically_plausible: { noul: 0.95 },
+          violates_quest_lock: { noul: 0.05 },
+          bears_on_assessment: { noul: 0.88 },
+        },
         {},
         req.meta
       ).verdict,
@@ -428,11 +588,42 @@ describe("jev-decisions: convergence, fact-check, contribution", () => {
     );
     assert.equal(
       decideFactCheckArgument(
-        { is_checkable_fact: { noul: 0.2 }, bears_on_assessment: { noul: 0.9 }, is_true_in_year: { noul: 0.9 } },
+        {
+          is_concrete_factual_case: { noul: 0.2 },
+          is_physically_plausible: { noul: 0.9 },
+          violates_quest_lock: { noul: 0.05 },
+          bears_on_assessment: { noul: 0.9 },
+        },
         {},
         req.meta
       ).reasonCode,
       FACT_CHECK_OPTIONS.rejected_not_checkable.code
+    );
+    assert.equal(
+      decideFactCheckArgument(
+        {
+          is_concrete_factual_case: { noul: 0.9 },
+          is_physically_plausible: { noul: 0.1 },
+          violates_quest_lock: { noul: 0.05 },
+          bears_on_assessment: { noul: 0.9 },
+        },
+        {},
+        req.meta
+      ).reasonCode,
+      FACT_CHECK_OPTIONS.rejected_implausible.code
+    );
+    assert.equal(
+      decideFactCheckArgument(
+        {
+          is_concrete_factual_case: { noul: 0.9 },
+          is_physically_plausible: { noul: 0.9 },
+          violates_quest_lock: { noul: 0.85 },
+          bears_on_assessment: { noul: 0.9 },
+        },
+        {},
+        req.meta
+      ).reasonCode,
+      FACT_CHECK_OPTIONS.rejected_quest_lock.code
     );
   });
 

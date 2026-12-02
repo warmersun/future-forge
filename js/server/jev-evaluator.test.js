@@ -79,22 +79,26 @@ describe("jev-evaluator (fail-closed)", () => {
     assert.equal(out.reasonCode, FACT_CHECK_OPTIONS.rejected_no_assessments.code);
   });
 
-  it("returns predefined options + developer inspect trace on success", async () => {
+  it("returns predefined options, full untruncated grounding, and developer inspect trace on success", async () => {
+    const longGrounding = `${"Lesson detail. ".repeat(300)}## Honest limits\nPilot one stall, not the whole coast.`;
     const mockClient = {
       async systemOne(req) {
         assert.ok(req.state.invention.howText.includes("Solar"));
+        assert.ok(req.state.availableNow);
+        assert.ok(req.state.nearHorizonStretch);
+        assert.ok(req.state.farFutureNotReady);
+        assert.ok(req.state.questGrounding.includes("## Honest limits"));
         return {
           model: "jev-1.14.0",
           usage: { input_tokens: 420, output_tokens: 0 },
           answers: {
             is_concrete_mechanism: { type: "noul", noul: 0.94 },
             is_physically_impossible: { type: "noul", noul: 0.02 },
-            capability_maturity: {
-              type: "choice",
-              choice: "demonstrated_in_year",
-              confidence: 0.91,
-              probabilities: { demonstrated_in_year: 0.95, pilot_or_scale_gap: 0.04, too_early: 0.01 },
-            },
+            violates_hard_limit: { type: "noul", noul: 0.03 },
+            requires_far_future_capability: { type: "noul", noul: 0.02 },
+            requires_near_horizon_capability: { type: "noul", noul: 0.05 },
+            supported_by_available_or_commodity: { type: "noul", noul: 0.95 },
+            overclaims_demonstrated_scale: { type: "noul", noul: 0.06 },
           },
         };
       },
@@ -102,14 +106,17 @@ describe("jev-evaluator (fail-closed)", () => {
     const out = await evaluateWithJev(
       {
         mode: "assess-feasibility",
-        context: { year: 2026, inventionHow: "Solar PV powers drip irrigation pumps." },
+        context: {
+          year: 2026,
+          inventionHow: "Solar PV powers drip irrigation pumps.",
+          grounding: longGrounding,
+        },
       },
       { client: mockClient, includeInspect: true }
     );
     assert.equal(out.source, "typesafe");
     assert.equal(out.timing.level, "green");
     assert.equal(out.timing.reasonCode, TIMING_OPTIONS.possible_in_year.code);
-    assert.equal(out.timing.reason, TIMING_OPTIONS.possible_in_year.label);
     assert.equal(out.llm.provider, "typesafe");
     assert.equal(out.llm.model, "jev-1.14.0");
     assert.equal(out._quotaTokens.inputTokens, 420);
@@ -121,7 +128,8 @@ describe("jev-evaluator (fail-closed)", () => {
         assert.equal(req.state.pathway.parts.length, 2);
         assert.equal(req.state.pathway.parts[0].rdOutcome, "succeeded_via_extra_rd");
         assert.ok(req.questions.parts_integrate_coherently);
-        assert.ok(req.questions.combined_readiness);
+        assert.ok(req.questions.combined_introduces_far_future_claim);
+        assert.ok(req.questions.combined_supported_by_parts_or_available);
         return {
           model: "jev-1.14.0",
           usage: { input_tokens: 510, output_tokens: 0 },
@@ -129,12 +137,10 @@ describe("jev-evaluator (fail-closed)", () => {
             parts_integrate_coherently: { type: "noul", noul: 0.9 },
             parts_contradict: { type: "noul", noul: 0.03 },
             combined_physically_impossible: { type: "noul", noul: 0.01 },
-            combined_readiness: {
-              type: "choice",
-              choice: "demonstrated_in_year",
-              confidence: 0.89,
-              probabilities: { demonstrated_in_year: 0.91, scale_or_handoff_gap: 0.07, too_early: 0.02 },
-            },
+            combined_introduces_far_future_claim: { type: "noul", noul: 0.02 },
+            combined_introduces_near_horizon_claim: { type: "noul", noul: 0.04 },
+            combined_scale_or_handoff_gap: { type: "noul", noul: 0.05 },
+            combined_supported_by_parts_or_available: { type: "noul", noul: 0.91 },
           },
         };
       },

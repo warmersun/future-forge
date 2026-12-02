@@ -2432,7 +2432,7 @@ describe("pathway workshop", () => {
     assert.match(h.root.innerHTML, /Buddy team route swap/);
   });
 
-  it("uses the displayed Deliver Pathway for per-idea R&D and the Argument default after restore", async () => {
+  it("uses the displayed Deliver Pathway for per-idea R&D and shows Deliver pathway case button only when whole-pathway feasibility is yellow/red", async () => {
     let spends = 0;
     const h = harness({ api: { spendRdMint: () => { spends++; return { ok: true }; } } });
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
@@ -2454,7 +2454,11 @@ describe("pathway workshop", () => {
         `data-action="tool-rd-ingredient" data-pathway-id="${second}" data-ingredient-id="${secondIngId}"`
       )
     );
-    assert.ok(h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${second}"`));
+    // Single-idea green pathway does NOT show Deliver-tab pathway argument button
+    assert.equal(
+      h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${second}"`),
+      false
+    );
     h.click("tool-rd-ingredient", {
       "data-pathway-id": second,
       "data-ingredient-id": secondIngId,
@@ -2463,6 +2467,18 @@ describe("pathway workshop", () => {
     assert.equal(spends, 1);
     assert.equal(Boolean(h.board.pathways[first].ingredients[0].rdBoost), false);
     assert.ok(h.board.pathways[second].ingredients[0].rdBoost);
+    // When whole-pathway feasibility is yellow (edited/combined pathway), Deliver shows the optional pathway case button
+    h.board.pathways[second].customHow = "Combined irrigation log and gate automation workflow.";
+    h.board.pathways[second].pathwayTiming = {
+      level: "yellow",
+      pct: 55,
+      reason: "Combined scale not yet demonstrated",
+      pending: false,
+    };
+    h.ws.restoreFromBoard(h.board);
+    h.ws.openWorkbench();
+    h.ws.setWorkbenchStep("deliver");
+    assert.ok(h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${second}"`));
     h.click("tool-argument", { "data-pathway-id": second });
     assert.ok(h.root.innerHTML.includes(`<option value="${second}" selected>Second Pathway</option>`));
   });
@@ -3585,5 +3601,243 @@ describe("co-inventor workshop actions", () => {
     } finally {
       GAME.decisionsApiOnly = true;
     }
+  });
+
+  it("lets players add proof on a Yellow/Red Develop idea, re-assesses it to Green, and carries the accepted case into Deliver and back on Break Apart", async () => {
+    const seenFeasibilityContexts = [];
+    const h = harness({
+      api: {
+        coInvent: async (mode, _msg, ctx) => {
+          if (mode === "assess-feasibility") {
+            seenFeasibilityContexts.push(ctx);
+            const hasProof = Array.isArray(ctx?.acceptedArguments) && ctx.acceptedArguments.length > 0;
+            return {
+              source: "typesafe",
+              timing: hasProof
+                ? { level: "green", reasonCode: "possible_in_year", reason: "Possible in 2026" }
+                : {
+                    level: "red",
+                    reasonCode: "too_early",
+                    reason: "Too early — relies on 'First SMR fleets online' (2032)",
+                  },
+            };
+          }
+          if (mode === "fact-check-argument") {
+            return {
+              source: "typesafe",
+              verdict: "accept",
+              reasonCode: "accepted_verified",
+              reason: "Accepted player case — applied to this invent",
+            };
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({ pressure: { "Grid Outages": 3 } });
+    h.ws.openWorkbench();
+    h.ws.setWorkbenchStep("ideate");
+
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      title: "Compact Microreactor",
+      techId: "nuclear",
+      world: "atoms",
+      howText: "Factory-built microreactor powers the coastal clinic microgrid.",
+    });
+    await flush();
+
+    // Red idea in Develop is blocked from starting a Pathway AND shows ⚖️ Add proof right on the Develop card
+    assert.ok(
+      h.root.innerHTML.includes(`data-action="tool-argument-draft" data-draft-id="${idea.id}"`)
+    );
+    assert.equal(h.ws.startPathwayFromIdea(idea.id), false);
+
+    // Click Add proof in Develop and submit a concrete factual case
+    h.click("tool-argument-draft", { "data-draft-id": idea.id });
+    assert.match(h.root.innerHTML, /Add factual case \/ proof/);
+    assert.match(h.root.innerHTML, /name="targetKind" value="draft"/);
+
+    const res = await h.ws.submitArgument(
+      { kind: "draft", draftId: idea.id },
+      "A licensed 5 MW commercial microreactor pilot already operates at a remote industrial site in 2026."
+    );
+    await flush();
+    assert.equal(res?.verdict, "accept");
+    assert.equal(seenFeasibilityContexts.length, 2);
+    assert.equal(seenFeasibilityContexts[1].acceptedArguments?.length, 1);
+
+    // Re-assessed draft turned Green -> can now start Pathway and inherits the accepted case into Deliver
+    assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.equal(h.board.pathways[pwId].ingredients[0].argumentIds.length, 1);
+    h.ws.setWorkbenchStep("deliver");
+    assert.match(h.root.innerHTML, /licensed 5 MW commercial microreactor/);
+
+    // Breaking apart preserves the accepted case back on the Develop card
+    h.click("wb-break-pathway", { "data-pathway-id": pwId });
+    await flush();
+    assert.equal(Object.keys(h.board.pathways).length, 0);
+    assert.match(h.root.innerHTML, /licensed 5 MW commercial microreactor/);
+  });
+
+  it("reassesses one idea with its own proof and pathway proof, not a sibling's case", async () => {
+    const seen = [];
+    const h = harness({
+      api: {
+        coInvent: async (mode, _msg, ctx) => {
+          if (mode === "assess-feasibility" || mode === "assess-plain") {
+            seen.push(ctx?.acceptedArguments || []);
+            return {
+              source: "typesafe",
+              timing: { level: "yellow", reasonCode: "partial", reason: "Partial stretch" },
+            };
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const first = h.ws.addPlayerWorkbenchIdea({
+      title: "Storage bank",
+      techId: "battery",
+      world: "atoms",
+      howText: "A 40 kWh LFP bank covers the clinic through the night.",
+    });
+    const second = h.ws.addPlayerWorkbenchIdea({
+      title: "Roof array",
+      techId: "solar",
+      world: "atoms",
+      howText: "Rooftop PV covers the clinic roof and feeds the bank.",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(first.id), true);
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.equal(h.ws.addIdeaToPathway(second.id, pwId), true);
+    const [ingA, ingB] = h.board.pathways[pwId].ingredients;
+    h.board.arguments["arg-sib"] = {
+      id: "arg-sib",
+      pathwayId: pwId,
+      ingredientId: ingB.id,
+      claim: "Commercial PV inverters are standard hardware in 2026.",
+      verdict: "accept",
+      reason: "ok",
+      pending: false,
+    };
+    ingB.argumentIds = ["arg-sib"];
+    h.board.arguments["arg-pw"] = {
+      id: "arg-pw",
+      pathwayId: pwId,
+      claim: "Combined storage-plus-PV plants are operating in 2026.",
+      verdict: "accept",
+      reason: "ok",
+      pending: false,
+    };
+    h.board.pathways[pwId].argumentIds = ["arg-pw"];
+    await flush();
+    await flush();
+    seen.length = 0;
+    h.click("retry-ingredient-timing", {
+      "data-pathway-id": pwId,
+      "data-ingredient-id": ingA.id,
+    });
+    await flush();
+    assert.equal(seen.length, 1);
+    assert.deepEqual(seen[0], ["Combined storage-plus-PV plants are operating in 2026."]);
+  });
+
+  it("refuses an ingredient case while that idea's feasibility is in error, and refunds a failed check", async () => {
+    const toasts = [];
+    let charges = 0;
+    let refunds = 0;
+    let factChecks = 0;
+    const h = harness({
+      api: {
+        flashToast: (msg) => toasts.push(String(msg || "")),
+        spendArgumentAp: () => {
+          charges += 1;
+          return { ok: true, amount: 1 };
+        },
+        refundArgumentAp: () => {
+          refunds += 1;
+        },
+        coInvent: async (mode) => {
+          if (mode === "assess-feasibility" || mode === "assess-plain") {
+            return {
+              source: "typesafe",
+              timing: { level: "yellow", reasonCode: "partial", reason: "Partial stretch" },
+            };
+          }
+          if (mode === "fact-check-argument") {
+            factChecks += 1;
+            throw new Error("Assessment unavailable — retry");
+          }
+          return {};
+        },
+      },
+    });
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const settled = h.ws.addPlayerWorkbenchIdea({
+      title: "Storage bank",
+      techId: "battery",
+      world: "atoms",
+      howText: "A 40 kWh LFP bank covers the clinic through the night.",
+    });
+    const waiting = h.ws.addPlayerWorkbenchIdea({
+      title: "Roof array",
+      techId: "solar",
+      world: "atoms",
+      howText: "Rooftop PV covers the clinic roof and feeds the bank.",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(settled.id), true);
+    const pwId = Object.keys(h.board.pathways)[0];
+    assert.equal(h.ws.addIdeaToPathway(waiting.id, pwId), true);
+    const errored = h.board.pathways[pwId].ingredients[1];
+    errored.timingLevel = null;
+    errored.timingError = "Assessment unavailable — retry";
+    errored.timingPending = false;
+
+    const blocked = await h.ws.submitArgument(
+      { kind: "ingredient", pathwayId: pwId, ingredientId: errored.id },
+      "Commercial rooftop PV already feeds clinic microgrids in 2026."
+    );
+    assert.equal(blocked, null);
+    assert.equal(charges, 0);
+    assert.equal(factChecks, 0);
+    assert.ok(toasts.some((t) => /feasibility check/.test(t)));
+
+    const settledIng = h.board.pathways[pwId].ingredients[0];
+    const failed = await h.ws.submitArgument(
+      { kind: "ingredient", pathwayId: pwId, ingredientId: settledIng.id },
+      "Utility LFP packs already ship under $100/kWh in 2026."
+    );
+    assert.equal(failed, null);
+    assert.equal(charges, 1);
+    assert.equal(factChecks, 1);
+    assert.equal(refunds, 1);
+    assert.equal(
+      (h.board.pathways[pwId].ingredients[0].argumentIds || []).includes(undefined),
+      false
+    );
+    assert.equal(
+      Object.values(h.board.arguments || {}).some((a) => /LFP packs/.test(a.claim || "")),
+      false
+    );
+
+    errored.timingLevel = "yellow";
+    errored.timingError = null;
+    h.board.pathways[pwId].customHow = "Combined storage and rooftop workflow.";
+    h.board.pathways[pwId].pathwayTiming = {
+      level: "yellow",
+      error: "Assessment unavailable — retry",
+      pending: false,
+    };
+    h.ws.restoreFromBoard(h.board);
+    h.ws.openWorkbench();
+    h.ws.setWorkbenchStep("deliver");
+    assert.equal(
+      h.root.innerHTML.includes(`data-action="tool-argument" data-pathway-id="${pwId}"`),
+      false
+    );
   });
 });

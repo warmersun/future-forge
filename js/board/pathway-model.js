@@ -439,12 +439,88 @@ export function effectiveTiming(pathway, useCases, questYear) {
   };
 }
 
+export function acceptedArgumentsForIngredient(board, ingredient) {
+  if (!ingredient) return [];
+  const out = [];
+  const seen = new Set();
+  for (const id of ingredient.argumentIds || []) {
+    const a = board?.arguments?.[id];
+    if (a && a.verdict === "accept" && a.claim && !seen.has(a.claim)) {
+      seen.add(a.claim);
+      out.push(a.claim);
+    }
+  }
+  for (const a of ingredient.arguments || []) {
+    if (a && a.verdict === "accept" && a.claim && !seen.has(a.claim)) {
+      seen.add(a.claim);
+      out.push(a.claim);
+    }
+  }
+  return out;
+}
+
+/**
+ * Accepted cases that may move this ingredient's own feasibility:
+ * the ingredient's cases plus pathway-wide cases. Sibling ingredients' cases stay out.
+ */
+export function acceptedArgumentsAffectingIngredient(board, pathway, ingredient) {
+  if (!board || !ingredient) return [];
+  const out = [];
+  const seen = new Set();
+  const push = (claim) => {
+    const text = String(claim || "").trim();
+    if (!text || seen.has(text)) return;
+    seen.add(text);
+    out.push(text);
+  };
+  for (const claim of acceptedArgumentsForIngredient(board, ingredient)) push(claim);
+  for (const id of pathway?.argumentIds || []) {
+    const a = board.arguments?.[id];
+    if (a?.verdict === "accept") push(a.claim);
+  }
+  return out;
+}
+
+function ensureIdList(owner, key) {
+  if (!owner) return [];
+  if (!Array.isArray(owner[key])) owner[key] = [];
+  return owner[key];
+}
+
+export function argumentsForPathway(board, pathway) {
+  if (!board || !pathway) return [];
+  const out = [];
+  const seen = new Set();
+  for (const ing of pathway.ingredients || []) {
+    for (const id of ing.argumentIds || []) {
+      if (seen.has(id)) continue;
+      const a = board.arguments?.[id];
+      if (!a) continue;
+      seen.add(id);
+      out.push({ ...a, inheritedFromIngredientId: ing.id, inheritedFromTitle: ing.title || "" });
+    }
+  }
+  for (const id of pathway.argumentIds || []) {
+    if (seen.has(id)) continue;
+    const a = board.arguments?.[id];
+    if (!a) continue;
+    seen.add(id);
+    out.push({ ...a });
+  }
+  return out;
+}
+
 export function acceptedArgumentsForPathway(board, pathway) {
   if (!board || !pathway) return [];
-  return (pathway.argumentIds || [])
-    .map((id) => board.arguments?.[id])
-    .filter((a) => a && a.verdict === "accept" && a.claim)
-    .map((a) => a.claim);
+  const out = [];
+  const seen = new Set();
+  for (const a of argumentsForPathway(board, pathway)) {
+    if (a && a.verdict === "accept" && a.claim && !seen.has(a.claim)) {
+      seen.add(a.claim);
+      out.push(a.claim);
+    }
+  }
+  return out;
 }
 
 /**
@@ -731,8 +807,9 @@ function ingredientFrom(next, partial, useCases) {
           : "plain";
   const defaultWorld =
     techId || techStatus === "unbound" || techStatus === "proposed" ? "bits" : "plain";
+  const id = partial.id || nextId(next, "ing");
   return {
-    id: partial.id || nextId(next, "ing"),
+    id,
     techId,
     techStatus,
     proposedTechId:
@@ -774,6 +851,37 @@ function ingredientFrom(next, partial, useCases) {
           }
         : null,
     collectorCardId: partial.collectorCardId || first?.collectorCardId || null,
+    argumentIds: (() => {
+      const argIds = Array.isArray(partial.argumentIds)
+        ? [...new Set(partial.argumentIds.map(String).filter(Boolean))]
+        : [];
+      if (Array.isArray(partial.arguments) && next.arguments) {
+        for (const rawArg of partial.arguments) {
+          if (!rawArg || !rawArg.claim) continue;
+          const aid = String(rawArg.id || nextId(next, "arg"));
+          if (!next.arguments[aid]) {
+            next.arguments[aid] = {
+              id: aid,
+              pathwayId: null,
+              ingredientId: id,
+              claim: String(rawArg.claim || "").slice(0, 400),
+              verdict:
+                rawArg.verdict === "accept"
+                  ? "accept"
+                  : rawArg.verdict === "pending"
+                    ? "pending"
+                    : "reject",
+              reason: String(rawArg.reason || "").slice(0, 280),
+              pending: Boolean(rawArg.pending || rawArg.verdict === "pending"),
+            };
+          } else {
+            next.arguments[aid].ingredientId = id;
+          }
+          if (!argIds.includes(aid)) argIds.push(aid);
+        }
+      }
+      return argIds;
+    })(),
   };
 }
 
@@ -837,6 +945,9 @@ export function mintStagedDraftsToPathway(board, partials = [], opts = {}) {
   const ingredients = list.map((p) => {
     const ing = ingredientFrom(next, p, next.useCases);
     if (ing.techId) ensureTrackInPlace(next, ing.techId);
+    for (const argId of ing.argumentIds || []) {
+      if (next.arguments?.[argId]) next.arguments[argId].pathwayId = id;
+    }
     return ing;
   });
   next.pathways[id] = {
@@ -875,6 +986,9 @@ export function fuseDraftIntoPathway(board, pathwayId, partials = []) {
   const added = list.map((p) => {
     const ing = ingredientFrom(next, p, next.useCases);
     if (ing.techId) ensureTrackInPlace(next, ing.techId);
+    for (const argId of ing.argumentIds || []) {
+      if (next.arguments?.[argId]) next.arguments[argId].pathwayId = pathwayId;
+    }
     return ing;
   });
   target.ingredients = [...target.ingredients, ...added];
@@ -1082,8 +1196,14 @@ export function fusePathways(board, targetId, sourceId) {
   target.convergences = convergenceRows(target.ingredients);
   clearWovenHow(target);
   if (!target.rdBoost && source.rdBoost) target.rdBoost = source.rdBoost;
+  for (const ing of source.ingredients || []) {
+    for (const argId of ing.argumentIds || []) {
+      if (next.arguments[argId]) next.arguments[argId].pathwayId = targetId;
+    }
+  }
+  const targetArgIds = ensureIdList(target, "argumentIds");
   for (const argId of source.argumentIds || []) {
-    if (!target.argumentIds.includes(argId)) target.argumentIds.push(argId);
+    if (!targetArgIds.includes(argId)) targetArgIds.push(argId);
     if (next.arguments[argId]) next.arguments[argId].pathwayId = targetId;
   }
   delete next.pathways[sourceId];
@@ -1132,6 +1252,9 @@ export function unfuseIngredient(board, pathwayId, ingredientId) {
     rdBoost: null,
     argumentIds: [],
   };
+  for (const argId of ing.argumentIds || []) {
+    if (next.arguments[argId]) next.arguments[argId].pathwayId = spawnedId;
+  }
   if (!pathway.ingredients.length) {
     delete next.pathways[pathwayId];
     for (const [wireId, wire] of Object.entries(next.wires)) {
@@ -1554,9 +1677,12 @@ export function attachArgument(board, pathwayId, argument) {
   const pathway = next.pathways[pathwayId];
   if (!pathway || !argument) return next;
   const id = argument.id || nextId(next, "arg");
+  const ingId = argument.ingredientId ? String(argument.ingredientId) : null;
+  const ing = ingId ? (pathway.ingredients || []).find((r) => r.id === ingId) : null;
   next.arguments[id] = {
     id,
     pathwayId,
+    ...(ing ? { ingredientId: ing.id } : {}),
     claim: String(argument.claim || "").slice(0, 400),
     verdict:
       argument.verdict === "accept"
@@ -1567,7 +1693,13 @@ export function attachArgument(board, pathwayId, argument) {
     reason: String(argument.reason || "").slice(0, 280),
     pending: Boolean(argument.pending || argument.verdict === "pending"),
   };
-  if (!pathway.argumentIds.includes(id)) pathway.argumentIds.push(id);
+  if (ing) {
+    const ingArgIds = ensureIdList(ing, "argumentIds");
+    if (!ingArgIds.includes(id)) ingArgIds.push(id);
+  } else {
+    const pathwayArgIds = ensureIdList(pathway, "argumentIds");
+    if (!pathwayArgIds.includes(id)) pathwayArgIds.push(id);
+  }
   return bump(next);
 }
 
@@ -1588,6 +1720,13 @@ export function removeArgument(board, argumentId) {
   const pw = next.pathways?.[arg.pathwayId];
   if (pw && Array.isArray(pw.argumentIds)) {
     pw.argumentIds = pw.argumentIds.filter((id) => id !== argumentId);
+  }
+  for (const p of Object.values(next.pathways || {})) {
+    for (const ing of p?.ingredients || []) {
+      if (Array.isArray(ing.argumentIds)) {
+        ing.argumentIds = ing.argumentIds.filter((id) => id !== argumentId);
+      }
+    }
   }
   delete next.arguments[argumentId];
   return bump(next);

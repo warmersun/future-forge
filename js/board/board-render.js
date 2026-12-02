@@ -852,7 +852,7 @@ export function renderOntologyBoard(view) {
     : "";
 
   const argumentModal = view?.argumentModalOpen
-    ? renderArgumentModal(pathways, view?.argumentTargetPathwayId, view?.argumentClaim, Boolean(view?.argumentBusy))
+    ? renderArgumentModal(view, pathways)
     : "";
 
   const wireRoadblockTokens = renderWireRoadblockTokens(wires, highlight);
@@ -1102,11 +1102,26 @@ function renderIdeaFeasibility(item, opts = {}) {
     ? `<span class="ontology-badge is-rd wb-idea-rd-badge" title="Extra R&amp;D boost applied to this idea">🧪 R&amp;D ${escapeHtml(item.rdBoost.factor)}×</span>`
     : "";
   let rdBtn = "";
+  let argBtn = "";
   if (!hasRd && !pending && opts.kind === "draft") {
     rdBtn = `<button type="button" class="wb-idea-rd-btn" data-action="tool-rd-draft" data-draft-id="${escapeHtml(item.id)}" title="Spend 1 Move + 1 Budget to roll an R&amp;D boost on this idea">🧪 Roll R&amp;D</button>`;
   } else if (!hasRd && !pending && opts.kind === "ingredient" && opts.pathwayId) {
     rdBtn = `<button type="button" class="wb-idea-rd-btn" data-action="tool-rd-ingredient" data-pathway-id="${escapeHtml(opts.pathwayId)}" data-ingredient-id="${escapeHtml(item.id)}" title="Spend 1 Move + 1 Budget to roll an R&amp;D boost on this idea">🧪 Roll R&amp;D</button>`;
   }
+  const canArgue = !pending && (level === "yellow" || level === "red");
+  if (canArgue && opts.kind === "draft") {
+    argBtn = `<button type="button" class="wb-idea-rd-btn wb-idea-arg-btn" data-action="tool-argument-draft" data-draft-id="${escapeHtml(item.id)}" title="Add a concrete real-world factual case to challenge this feasibility call">⚖️ Add proof</button>`;
+  } else if (canArgue && opts.kind === "ingredient" && opts.pathwayId) {
+    argBtn = `<button type="button" class="wb-idea-rd-btn wb-idea-arg-btn" data-action="tool-argument-ingredient" data-pathway-id="${escapeHtml(opts.pathwayId)}" data-ingredient-id="${escapeHtml(item.id)}" title="Add a concrete real-world factual case to challenge this feasibility call">⚖️ Add proof</button>`;
+  }
+  const itemArgBadges = (Array.isArray(item?.arguments) ? item.arguments : [])
+    .map((a) => {
+      const tone = a.pending ? "is-pending" : a.verdict === "accept" ? "is-accept" : "is-reject";
+      const icon = a.pending ? "⏳" : a.verdict === "accept" ? "⚖️✓" : "⚖️✗";
+      const snippet = String(a.claim || "").slice(0, 44);
+      return `<span class="ontology-badge is-arg ${tone}" title="${escapeHtml(a.reason || a.claim || "")}">${icon} ${escapeHtml(snippet)}${String(a.claim || "").length > 44 ? "…" : ""}</span>`;
+    })
+    .join("");
   if (opts.decisionsApiOnly || item?.decisionsApiOnly) {
     if (pending) {
       return `<div class="wb-idea-assess is-pending">
@@ -1125,8 +1140,9 @@ function renderIdeaFeasibility(item, opts = {}) {
     return `<div class="wb-idea-assess is-${escapeHtml(level)}">
       <div class="wb-idea-assess-head">
         <span class="ff-eval-tag is-${escapeHtml(level)}">${escapeHtml(tagText)}</span>
-        <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}</div>
+        <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}${argBtn}</div>
       </div>
+      ${itemArgBadges ? `<div class="ontology-badges wb-idea-arg-badges">${itemArgBadges}</div>` : ""}
     </div>`;
   }
   const label = pending
@@ -1142,9 +1158,10 @@ function renderIdeaFeasibility(item, opts = {}) {
         ${lampDot(level, pending)}
         <span>${escapeHtml(label)}</span>
       </span>
-      <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}</div>
+      <div class="wb-idea-assess-tools">${rdBadge}${rdBtn}${argBtn}</div>
     </div>
     ${reason ? `<p class="wb-idea-assess-reason">${escapeHtml(reason)}</p>` : ""}
+    ${itemArgBadges ? `<div class="ontology-badges wb-idea-arg-badges">${itemArgBadges}</div>` : ""}
   </div>`;
 }
 
@@ -2151,28 +2168,79 @@ function renderRoadblockModal(ch, isTutorial) {
   </div>`;
 }
 
-function renderArgumentModal(pathways, pathwayId, claim, busy) {
+function argumentTargetUnready(view, pathways) {
+  const kind = String(view?.argumentTargetKind || "pathway");
+  if (kind === "draft") {
+    const draft = (view?.workbench?.ideas || []).find((d) => d.id === view?.argumentTargetDraftId);
+    if (!draft) return true;
+    const err = String(draft.timingError || draft.effTimingError || "").trim();
+    return Boolean(draft.timingPending || draft.effTimingPending || err || !draft.timingLevel);
+  }
+  if (kind === "ingredient") {
+    const pw = (pathways || []).find((p) => p.id === view?.argumentTargetPathwayId);
+    const ing = (pw?.ingredients || []).find((row) => row.id === view?.argumentTargetIngredientId);
+    if (!ing) return true;
+    const err = String(ing.timingError || ing.effTimingError || "").trim();
+    return Boolean(ing.timingPending || ing.effTimingPending || err || !ing.timingLevel);
+  }
+  const pathwayId = view?.argumentTargetPathwayId;
+  const pw = (pathways || []).find((p) => p.id === pathwayId) || pathways?.[0];
+  if (!pw) return true;
+  return Boolean(pw.timingPending || pw.timingError);
+}
+
+function renderArgumentModal(view, pathways) {
+  const kind = String(view?.argumentTargetKind || "pathway");
+  const pathwayId = view?.argumentTargetPathwayId;
+  const draftId = view?.argumentTargetDraftId;
+  const ingredientId = view?.argumentTargetIngredientId;
+  const targetLabel = String(view?.argumentTargetLabel || "").trim();
+  const claim = view?.argumentClaim || "";
+  const busy = Boolean(view?.argumentBusy);
+  const unready = argumentTargetUnready(view, pathways);
   const targetId = pathways.some((p) => p.id === pathwayId) ? pathwayId : pathways[0]?.id;
+
+  const targetField =
+    kind === "draft"
+      ? `<input type="hidden" name="targetKind" value="draft" />
+         <input type="hidden" name="draftId" value="${escapeHtml(draftId || "")}" />
+         <div class="ontology-how-label">
+           <span>Attach to Idea</span>
+           <strong>${escapeHtml(targetLabel || "Idea")}</strong>
+         </div>`
+      : kind === "ingredient"
+        ? `<input type="hidden" name="targetKind" value="ingredient" />
+           <input type="hidden" name="pathwayId" value="${escapeHtml(pathwayId || "")}" />
+           <input type="hidden" name="ingredientId" value="${escapeHtml(ingredientId || "")}" />
+           <div class="ontology-how-label">
+             <span>Attach to Idea</span>
+             <strong>${escapeHtml(targetLabel || "Idea")}</strong>
+           </div>`
+        : `<input type="hidden" name="targetKind" value="pathway" />
+           <label class="ontology-how-label">
+             <span>Attach to Pathway</span>
+             <select name="pathwayId" class="ontology-select">
+               ${pathways.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === targetId ? "selected" : ""}>${escapeHtml(p.title)}</option>`).join("")}
+             </select>
+           </label>`;
+
+  const targetNoun = kind === "pathway" ? "Pathway" : "Idea";
   return `<div class="ontology-modal-scrim" data-action="close-argument-scrim">
-    <div id="ontology-argument" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" aria-label="File a fact-checked argument">
+    <div id="ontology-argument" class="ontology-roadblock-modal" role="dialog" aria-modal="true" tabindex="-1" aria-label="Add factual case / proof">
       <header class="ontology-modal-head">
-        <h3>⚖️ File a fact-checked argument</h3>
+        <h3>⚖️ Add factual case / proof</h3>
         <button type="button" class="btn btn-ghost btn-sm" data-action="close-argument">Close</button>
       </header>
-      <p class="ontology-meta">Disagree with a timing or capability assessment? State a real-world demonstrated fact. An independent fact-check verifies the claim and attaches it to your Pathway.</p>
+      <p class="ontology-meta">Disagree with a capability or timing call? State a concrete real-world product, demonstration, or metric. If it is specific, plausible, relevant, and respects quest rules, it attaches to this ${targetNoun} as an accepted player case and re-runs feasibility.</p>
       <form data-action="submit-argument">
-        <label class="ontology-how-label">
-          <span>Attach to Pathway</span>
-          <select name="pathwayId" class="ontology-select">
-            ${pathways.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === targetId ? "selected" : ""}>${escapeHtml(p.title)}</option>`).join("")}
-          </select>
-        </label>
+        ${targetField}
         <label class="ontology-how-label">
           <span>Demonstrated real-world fact</span>
-          <textarea name="claim" class="ontology-textarea" rows="3" maxlength="400" placeholder="e.g. Quantized 14B open-weight models already run at >15 tokens/sec on 16GB consumer laptops offline.">${escapeHtml(claim || "")}</textarea>
+          <textarea name="claim" class="ontology-textarea" rows="3" maxlength="400" placeholder="e.g. Quantized 14B open-weight models already run at >15 tokens/sec on 16GB consumer laptops offline.">${escapeHtml(claim)}</textarea>
         </label>
+        ${unready ? `<p class="ontology-meta">Wait for this feasibility check to finish before adding a case.</p>` : ""}
         <div class="ontology-inline-actions">
-          <button type="submit" class="btn btn-primary btn-sm" ${busy ? "disabled" : ""}>${busy ? "Fact-checking…" : "Fact-check & attach"}</button>
+          <button type="submit" class="btn btn-primary btn-sm" ${busy || unready ? "disabled" : ""}>${busy ? "Checking case…" : "Check & attach case"}</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="close-argument">Cancel</button>
         </div>
       </form>
@@ -3020,9 +3088,9 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
         ${timingBar}
         ${scoringBanner}
         ${convBadges || convErrorBadge || rdBadge || argBadges ? `<div class="ontology-badges">${convBadges}${convErrorBadge}${rdBadge}${argBadges}</div>` : ""}
-        <div class="ff-deliver-boost-actions">
-          <button type="button" class="btn btn-secondary btn-sm" data-action="tool-argument" data-pathway-id="${escapeHtml(activePw.id)}">⚖️ File fact-checked argument</button>
-        </div>
+        ${activePw.isWholePathwayTiming && !activePw.timingPending && !activePw.timingError && activePw.timingLevel !== "green" ? `<div class="ff-deliver-boost-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="tool-argument" data-pathway-id="${escapeHtml(activePw.id)}">⚖️ Add pathway case</button>
+        </div>` : ""}
       </section>
 
       <section class="ff-deliver-panel" aria-label="Target crises and scoring">

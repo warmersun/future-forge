@@ -489,6 +489,11 @@ export async function fetchRemoteTrendCatalog(
   };
 }
 
+/** Synchronous read of the last fetched remote trend catalog (empty array before boot fetch). */
+export function getCachedRemoteTrends() {
+  return Array.isArray(cache?.trends) ? cache.trends : [];
+}
+
 /** Test helper */
 export function _resetRemoteTrendCache() {
   cache = null;

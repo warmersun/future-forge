@@ -20,11 +20,93 @@ the Free Software Foundation, either version 3 of the License, or
 import { DECISIONS_API_ALLOWED_MODES } from "../data.js";
 import { buildFastPayload } from "./fast-eval.mjs";
 import { JEV_MODE_BUILDERS } from "../sim/jev-decisions.js";
+import { predictionsBankForContext } from "../companion-context.js";
+import { getCachedRemoteTrends } from "../trends-remote.mjs";
 import {
   buildTypeSafeInspect,
   getTypeSafeClient,
   resolveTypeSafeModel,
 } from "./typesafe-client.mjs";
+
+const JEV_GROUNDING_CAP = 16_000;
+const JEV_BRIEFING_CAP = 8_000;
+
+function fullGroundingOf(context) {
+  const g =
+    (typeof context?.grounding === "string" && context.grounding.trim()) ||
+    (typeof context?.mission?.grounding === "string" &&
+      context.mission.grounding.trim()) ||
+    "";
+  return g ? g.slice(0, JEV_GROUNDING_CAP) : null;
+}
+
+function fullBriefingOf(context) {
+  const raw =
+    (typeof context?.briefMd === "string" && context.briefMd) ||
+    (typeof context?.briefing === "string" && context.briefing) ||
+    (typeof context?.mission?.briefMd === "string" && context.mission.briefMd) ||
+    "";
+  const text = String(raw).trim();
+  return text ? text.slice(0, JEV_BRIEFING_CAP) : null;
+}
+
+function rawRulesOf(context) {
+  const raw = context?.rules || context?.mission?.rules || [];
+  if (!Array.isArray(raw) || !raw.length) return null;
+  return raw.slice(0, 12).map((r) => ({
+    id: r?.id || null,
+    kind: r?.kind || null,
+    label: String(r?.label || "").trim().slice(0, 120),
+    body: String(r?.body || "").trim().slice(0, 400),
+    status: r?.status === "suspended" ? "suspended" : "active",
+  }));
+}
+
+function questTrendsOf(context) {
+  const raw = Array.isArray(context?.trends)
+    ? context.trends
+    : Array.isArray(context?.mission?.trends)
+      ? context.mission.trends
+      : [];
+  return raw.length ? raw : null;
+}
+
+/**
+ * Enrich the fast-eval payload specifically for Jev without altering legacy
+ * buildFastPayload contracts: passes full untruncated quest grounding/briefing,
+ * active rules, and the full server-layered curated capability catalog.
+ */
+function enrichPayloadForJev(mode, payload, context, opts = {}) {
+  if (!payload || typeof payload !== "object") return payload;
+  const enriched = { ...payload };
+
+  if (
+    mode === "assess-feasibility" ||
+    mode === "assess-pathway-feasibility" ||
+    mode === "score-pathway" ||
+    mode === "fact-check-argument"
+  ) {
+    const fullGrounding = fullGroundingOf(context);
+    if (fullGrounding) enriched.grounding = fullGrounding;
+    const fullBriefing = fullBriefingOf(context);
+    if (fullBriefing) enriched.briefing = fullBriefing;
+    const rules = rawRulesOf(context);
+    if (rules) enriched.rules = rules;
+  }
+
+  if (mode === "assess-feasibility" || mode === "assess-pathway-feasibility") {
+    const remoteTrends = Array.isArray(opts.remoteTrends)
+      ? opts.remoteTrends
+      : getCachedRemoteTrends();
+    if (remoteTrends.length) enriched.remoteTrends = remoteTrends;
+    const questTrends = questTrendsOf(context);
+    if (questTrends) enriched.questTrends = questTrends;
+    const bank = predictionsBankForContext(context);
+    if (bank) enriched.predictionsBank = bank;
+  }
+
+  return enriched;
+}
 
 /**
  * Create a structured HTTP-aware error for fail-closed Decisions API behavior.
@@ -63,7 +145,7 @@ export async function evaluateWithJev(body = {}, opts = {}) {
   }
 
   const context = body?.context && typeof body.context === "object" ? body.context : {};
-  const payload = buildFastPayload(mode, context);
+  const payload = enrichPayloadForJev(mode, buildFastPayload(mode, context), context, opts);
   const spec = JEV_MODE_BUILDERS[mode];
   const built = spec.build(payload);
 

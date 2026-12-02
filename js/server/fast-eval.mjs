@@ -185,10 +185,11 @@ function acceptedArgumentsOf(context) {
     : [];
   const out = [];
   for (const row of raw) {
-    const claim = clip(row?.claim || row?.howText, 400);
+    const claim =
+      typeof row === "string" ? clip(row, 400) : clip(row?.claim || row?.howText, 400);
     if (!claim) continue;
     out.push({
-      id: row?.id ? String(row.id).slice(0, 80) : null,
+      id: typeof row === "object" && row?.id ? String(row.id).slice(0, 80) : null,
       claim,
     });
     if (out.length >= 8) break;
