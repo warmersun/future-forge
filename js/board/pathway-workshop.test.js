@@ -22,6 +22,7 @@ import assert from "node:assert/strict";
 import { resolveWorkshopTool } from "../workshop-tools.js";
 import { voiceWireContext } from "../voice-context.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
+import { clearCaptainLog, listCaptainLog } from "../captain-log.js?v=crisis-role-3";
 import { resolveTechTrack } from "../ontology/index.js";
 import { localCoInvent } from "../server/co-invent-local.mjs";
 import { milestonesForCapability, renderOntologyBoard, resolveChainHighlight, formatChainSentence, worldBadge } from "./board-render.js";
@@ -85,6 +86,29 @@ function harness(opts = {}) {
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 describe("pathway workshop", () => {
+  it("writes placed ideas, connections, and settled scores into the captain's log", async () => {
+    clearCaptainLog();
+    const h = harness();
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      techId: "drones",
+      howText: "Drones map the sluice after heavy rain and mark the gate that is dumping silt.",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
+    const placed = listCaptainLog({ filter: "action", order: "chrono" });
+    assert.ok(placed.some((row) => row.title === "Placed"), "placing an idea is an action");
+    const [pathwayId] = Object.keys(h.board.pathways);
+    assert.equal(await h.ws.plug(pathwayId, "crisis-local"), true);
+    await flush();
+    const rows = listCaptainLog({ filter: "all", order: "chrono" });
+    assert.ok(rows.some((row) => row.kind === "action" && row.title === "Connected"));
+    assert.ok(
+      rows.some((row) => row.kind === "assessment"),
+      "a settled score is an assessment"
+    );
+  });
+
   it("applies a co-inventor explanation at pathway level and scores it alongside the original ingredient", async () => {
     const scores = [];
     const h = harness({

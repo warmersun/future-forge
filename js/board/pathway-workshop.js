@@ -47,7 +47,13 @@ import {
 } from "../idea-cards.js";
 import { localPose } from "../challenge-pose.js";
 import { paintCollectorPicker } from "../collector-cards.js";
-import { appendCaptainLog } from "../captain-log.js?v=crisis-role-3";
+import {
+  appendCaptainLog,
+  formatAppliedTo,
+  formatPathwayScoreLog,
+  formatTimingLog,
+  ideaIdentityText,
+} from "../captain-log.js?v=crisis-role-3";
 import { techCost, formatHeavyTechCost } from "../sim/economy.js";
 import { applyPressureRiseYears } from "../sim/pressure.js";
 import {
@@ -2114,6 +2120,10 @@ export function createPathwayWorkshop(api) {
     let current = board();
     if (!isPathwayBoard(current)) current = migrateToPathwayBoard(current || {});
     if (!preview && !current.techTracks?.[id]) {
+      logAction({
+        title: `Added ${techById(id)?.name || id}`,
+        detail: "On Lane 1.",
+      });
       commit(addTechTrack(current, id), { bill: false });
       return true;
     }
@@ -2164,6 +2174,12 @@ export function createPathwayWorkshop(api) {
     }
     traceSelection = { type: "milestone", id: milestoneId };
     recordActivity(`Picked ${techById(techId)?.name || techId} milestone: ${milestone.label}`);
+    if (!alreadyDealt) {
+      logAction({
+        title: "Picked a milestone",
+        detail: `${techById(techId)?.name || techId}: ${milestone.label}`,
+      });
+    }
     commit(dealMilestoneOn(current, techId, milestone), { bill: false });
     return true;
   }
@@ -2245,17 +2261,21 @@ export function createPathwayWorkshop(api) {
       isUseCaseEarly(current.useCases?.[id], y)
     );
     if (earlyUc) {
-      commit(
+      const earlyReason = "Relies on a forecast milestone still ahead of this quest year.";
+      const committed = commit(
         setIngredientTiming(current, pathwayId, ingredientId, {
           timingLevel: "red",
           timingPct: 20,
-          timingReason: "Relies on a forecast milestone still ahead of this quest year.",
+          timingReason: earlyReason,
           timingPending: false,
           timingFailed: false,
           needsTimingAssess: true,
         }),
         { bill: false }
       );
+      if (committed && timingIsNew(ing.timingLevel, ing.timingReason, "red", earlyReason)) {
+        logIdeaTiming(ing, "red", earlyReason, pw);
+      }
       return;
     }
 
@@ -2385,6 +2405,11 @@ export function createPathwayWorkshop(api) {
     const isWired = Object.values(updated.wires || {}).some((w) => w.pathwayId === livePathwayId);
     if (!commit(updated, { bill: false })) return;
     const livePwNow = board()?.pathways?.[livePathwayId];
+    if (timingIsNew(prevLevel, liveIng.timingReason, result.timingLevel, result.timingReason)) {
+      const settledIng =
+        livePwNow?.ingredients?.find((row) => row.id === ingredientId) || liveIng;
+      logIdeaTiming(settledIng, result.timingLevel, result.timingReason, livePwNow);
+    }
     if (
       !opts.skipPathwayAssess &&
       livePwNow &&
@@ -2617,6 +2642,10 @@ export function createPathwayWorkshop(api) {
         fingerprint: fp,
       });
       if (!commit(settled, { bill: false })) return null;
+      const settledPw = board()?.pathways?.[pathwayId];
+      if (timingIsNew(pw.pathwayTiming?.level, pw.pathwayTiming?.reason, fallback.level, fallback.reason)) {
+        logPathwayTiming(settledPw, fallback.level, fallback.reason);
+      }
       const isWired = Object.values(settled.wires || {}).some((w) => w.pathwayId === pathwayId);
       if (isWired && !opts.skipScore) {
         commit(await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) }), {
@@ -2765,6 +2794,9 @@ export function createPathwayWorkshop(api) {
     });
     const isWired = Object.values(updated.wires || {}).some((w) => w.pathwayId === pathwayId);
     if (!commit(updated, { bill: false })) return null;
+    if (timingIsNew(priorPathwayTiming?.level, priorPathwayTiming?.reason, result.level, result.reason)) {
+      logPathwayTiming(board()?.pathways?.[pathwayId], result.level, result.reason);
+    }
     if (isWired && !opts.skipScore) {
       commit(await scoreWired(board(), { forcePathwayIds: new Set([pathwayId]) }), {
         bill: false,
@@ -2991,6 +3023,11 @@ export function createPathwayWorkshop(api) {
       return false;
     }
     if (ok) {
+      logAction({
+        title: "Placed",
+        ideas: logIdeas(board()?.pathways?.[created.pathwayId]?.ingredients),
+        detail: "On the board.",
+      });
       if (!early) {
         assessIngredientFeasibility(created.pathwayId, created.ingredientId).catch((e) =>
           console.warn("[assess-feasibility]", e)
@@ -3073,6 +3110,11 @@ export function createPathwayWorkshop(api) {
     traceSelection = { type: "pathway", id: created.pathwayId };
     const ok = commit(created.board, { bill: !unbound });
     if (ok) {
+      logAction({
+        title: "Placed",
+        ideas: logIdeas(board()?.pathways?.[created.pathwayId]?.ingredients),
+        detail: "On the board.",
+      });
       if (!early) {
         assessIngredientFeasibility(created.pathwayId, created.ingredientId).catch((e) =>
           console.warn("[assess-feasibility]", e)
@@ -3162,6 +3204,11 @@ export function createPathwayWorkshop(api) {
       preserveIngredients: proposedText !== undefined,
     });
     const pw = next.pathways?.[pathwayId];
+    logAction({
+      title: "Pathway description updated",
+      ideas: logIdeas(pw?.ingredients),
+      description: text,
+    });
     if (pw?.ingredients?.length === 1 && !pw.customHow) {
       next = setIngredientTiming(next, pathwayId, pw.ingredients[0].id, {
         timingPending: true,
@@ -3208,6 +3255,13 @@ export function createPathwayWorkshop(api) {
         factor: hit.factor,
         reason: hit.reason,
       });
+      const neighbor = neighbors.find((row) => row.id === hit.neighborId) || neighbors[0];
+      logAssessment({
+        title: "Convergence",
+        ideas: logIdeas([placed, neighbor]),
+        detail: String(hit.reason || "").trim(),
+        tone: "green",
+      });
       commit(updated, { bill: false });
     } catch {
       /* optional AI convergence */
@@ -3230,6 +3284,11 @@ export function createPathwayWorkshop(api) {
     const ok = commit(result.board, { bill: false });
     if (ok) {
       const pw = result.board.pathways?.[result.pathwayId];
+      logAction({
+        title: "Pathway updated",
+        ideas: logIdeas(pw?.ingredients),
+        description: pathwayLogText(pw),
+      });
       if (pw && !(pw.convergences || []).length) {
         void checkAiConvergence(result.pathwayId);
       }
@@ -3247,9 +3306,17 @@ export function createPathwayWorkshop(api) {
   }
 
   function unfuse(pathwayId, ingredientId) {
+    const lifted = board()?.pathways?.[pathwayId]?.ingredients?.find((row) => row.id === ingredientId);
     const result = unfuseIngredient(board(), pathwayId, ingredientId);
     if (!result.ok) return false;
     const ok = commit(result.board, { bill: false });
+    if (ok) {
+      logAction({
+        title: "Lifted",
+        ideas: logIdeas([lifted]),
+        detail: "Off this pathway.",
+      });
+    }
     if (ok && result.board.pathways?.[pathwayId]) {
       const remPw = result.board.pathways[pathwayId];
       if (needsWholePathwayAssessment(remPw)) {
@@ -3485,6 +3552,7 @@ export function createPathwayWorkshop(api) {
       if (result.kind === "early") {
         landing.pathwayImpacts[result.fingerprint] = result.impact;
         applied = true;
+        logPathwayScoreEntry(pathway, result.impact, result.scoredRoles);
         continue;
       }
 
@@ -3552,6 +3620,24 @@ export function createPathwayWorkshop(api) {
       };
       landing.pathwayImpacts[result.fingerprint] = mergedImpact;
       applied = true;
+      const scoredRoles = result.scoredRoles || [];
+      logPathwayScoreEntry(
+        pathway,
+        {
+          crisisDelta: Object.fromEntries(
+            scoredRoles
+              .filter((role) => Object.prototype.hasOwnProperty.call(baseDelta, role))
+              .map((role) => [role, baseDelta[role]])
+          ),
+          crisisReasons: Object.fromEntries(
+            scoredRoles
+              .filter((role) => baseReasons[role])
+              .map((role) => [role, baseReasons[role]])
+          ),
+          concerns: result.scoredConcerns ? mergedConcerns : {},
+        },
+        scoredRoles
+      );
 
       if (newlySettledRoles.length) {
         const connected = new Set();
@@ -3600,17 +3686,36 @@ export function createPathwayWorkshop(api) {
     expandCard("crisis", crisisId);
     traceSelection = { type: "pathway", id: pathwayId };
     recordActivity(`Plugged ${pathwayId} into ${board()?.crises?.[crisisId]?.name || crisisId}`);
+    logAction({
+      title: "Connected",
+      ideas: logIdeas(pw.ingredients),
+      detail: formatAppliedTo([current.crises[crisisId]?.name || crisisId], []),
+    });
     commit(result.board, { bill: false, silent: true });
     const scored = await scoreWired(board());
     return commit(scored, { bill: false });
   }
 
   async function unplug(wireId) {
+    const current = board();
+    const wire = current?.wires?.[wireId];
+    const pw = wire ? current?.pathways?.[wire.pathwayId] : null;
+    const crisisName = wire ? current?.crises?.[wire.crisisId]?.name : "";
     if (traceSelection?.type === "wire" && traceSelection.id === wireId) {
       traceSelection = null;
     }
-    const next = unplugWire(board(), wireId);
-    return commit(next, { bill: false });
+    const next = unplugWire(current, wireId);
+    const ok = commit(next, { bill: false });
+    if (ok) {
+      logAction({
+        title: "Disconnected",
+        ideas: logIdeas(pw?.ingredients),
+        detail: crisisName
+          ? `No longer applied to crisis ${crisisName}.`
+          : "No longer applied to that crisis.",
+      });
+    }
+    return ok;
   }
 
   async function summonNextChallenger() {
@@ -3734,6 +3839,10 @@ export function createPathwayWorkshop(api) {
       openChallengerId = result.id;
       roadblockDraft = "";
       commit(result.board, { bill: false });
+      logAction({
+        title: `Challenger · ${angle}`,
+        concern: [posed.speech, posed.question].filter(Boolean).join("\n\n"),
+      });
     } finally {
       summonBusy = false;
       summoningState = null;
@@ -3853,6 +3962,16 @@ export function createPathwayWorkshop(api) {
       roadblockDraft = answer;
     }
     commit(next, { bill: false });
+    logAction({
+      title: `Answered ${ch?.angle || "challenger"}`,
+      reply: answer,
+    });
+    const judgedTone = quality === "hit" ? "green" : quality === "miss" ? "red" : "yellow";
+    logAssessment({
+      title: `${ch?.angle || "Challenger"} · ${quality}`,
+      detail: feedback || "Judged.",
+      tone: judgedTone,
+    });
   }
 
   async function polishHow(pathwayId) {
@@ -3898,6 +4017,11 @@ export function createPathwayWorkshop(api) {
     const live = board() || current;
     const next = setPathwayHow(live, pathwayId, text);
     const pw = next.pathways?.[pathwayId];
+    logAction({
+      title: "Pathway description updated",
+      ideas: logIdeas(pw?.ingredients),
+      description: text,
+    });
     if (pw?.ingredients?.length === 1 && !pw.customHow) {
       const pendingNext = setIngredientTiming(next, pathwayId, pw.ingredients[0].id, {
         timingPending: true,
@@ -4064,6 +4188,10 @@ export function createPathwayWorkshop(api) {
       });
       persistLocalWorkbench();
       paint();
+      logAction({
+        title: "Filed an argument",
+        detail: claim,
+      });
 
       const assessments = {
         timings: [
@@ -4120,6 +4248,11 @@ export function createPathwayWorkshop(api) {
             ? `⚖️ Argument accepted: ${reason || "attached to idea."}`
             : `⚖️ Argument rejected: ${reason || "claim not verified."}`
         );
+        logAssessment({
+          title: verdict === "accept" ? "Argument accepted" : "Argument rejected",
+          detail: reason,
+          tone: verdict === "accept" ? "green" : "red",
+        });
         persistLocalWorkbench();
         paint();
         if (verdict === "accept" && liveDraft) {
@@ -4213,6 +4346,10 @@ export function createPathwayWorkshop(api) {
       targetIngredientId ? { ingredientId: targetIngredientId } : {}
     );
     commit(next, { bill: false });
+    logAction({
+      title: "Filed an argument",
+      detail: claim,
+    });
 
     try {
       let verdict = null;
@@ -4244,6 +4381,11 @@ export function createPathwayWorkshop(api) {
           ? `⚖️ Argument accepted: ${reason || (targetIngredientId ? "attached to idea." : "attached to pathway.")}`
           : `⚖️ Argument rejected: ${reason || "claim not verified."}`
       );
+      logAssessment({
+        title: verdict === "accept" ? "Argument accepted" : "Argument rejected",
+        detail: reason,
+        tone: verdict === "accept" ? "green" : "red",
+      });
       if (!commit(settled, { bill: false })) return null;
       if (verdict === "accept") {
         const pwNow = board()?.pathways?.[targetPathwayId];
@@ -5734,6 +5876,12 @@ export function createPathwayWorkshop(api) {
     persistLocalWorkbench();
     runPostMintPipelines(minted.pathwayId, minted.ingredientIds, mintedBoard, y);
     const pw = mintedBoard.pathways?.[minted.pathwayId];
+    logAction({
+      title: (pw?.ingredients || []).length >= 2 ? "Pathway created" : "Placed",
+      ideas: logIdeas(pw?.ingredients),
+      description: (pw?.ingredients || []).length >= 2 ? pathwayLogText(pw) : "",
+      detail: (pw?.ingredients || []).length >= 2 ? "" : "On the board.",
+    });
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
       void checkAiConvergence(minted.pathwayId);
     }
@@ -5828,6 +5976,11 @@ export function createPathwayWorkshop(api) {
 
     const ok = commit(det.board, { bill: true });
     if (!ok) return false;
+    logAction({
+      title: "Lifted",
+      ideas: logIdeas([det.ingredient]),
+      detail: "Back in the ideas tray.",
+    });
 
     const needArt = Boolean(api.fetchIdeaImage && !restored.artUrl);
     if (needArt) restored.artPending = true;
@@ -5892,6 +6045,11 @@ export function createPathwayWorkshop(api) {
 
     const ok = commit(next, { bill: true });
     if (!ok) return false;
+    logAction({
+      title: "Pathway broken into ideas",
+      ideas: logIdeas(pw.ingredients),
+      description: pathwayLogText(pw),
+    });
 
     const needArt = Boolean(api.fetchIdeaImage);
     const toPaint = [];
@@ -5973,6 +6131,11 @@ export function createPathwayWorkshop(api) {
     notePathwayIngredientsChanged(destRes.pathwayId);
 
     const destPw = destRes.board.pathways?.[destRes.pathwayId];
+    logAction({
+      title: targetPathwayIdOrNew === "new" ? "Pathway created" : "Pathway updated",
+      ideas: logIdeas([ing]),
+      description: pathwayLogText(destPw),
+    });
     if (destPw && (destPw.ingredients || []).length >= 2 && !(destPw.convergences || []).length) {
       void checkAiConvergence(destRes.pathwayId);
     }
@@ -6060,6 +6223,12 @@ export function createPathwayWorkshop(api) {
     persistLocalWorkbench();
     runPostMintPipelines(minted.pathwayId, minted.ingredientIds, mintedBoard, y);
     const pw = mintedBoard.pathways?.[minted.pathwayId];
+    logAction({
+      title: (pw?.ingredients || []).length >= 2 ? "Pathway created" : "Placed",
+      ideas: logIdeas(pw?.ingredients),
+      description: (pw?.ingredients || []).length >= 2 ? pathwayLogText(pw) : "",
+      detail: (pw?.ingredients || []).length >= 2 ? "" : "On the board.",
+    });
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
       void checkAiConvergence(minted.pathwayId);
     }
@@ -6129,6 +6298,11 @@ export function createPathwayWorkshop(api) {
     persistLocalWorkbench();
     runPostMintPipelines(pathwayId, fused.ingredientIds, fusedBoard, y);
     const pw = fusedBoard.pathways?.[pathwayId];
+    logAction({
+      title: "Pathway updated",
+      ideas: logIdeas(drafts),
+      description: pathwayLogText(pw),
+    });
     if (pw && (pw.ingredients || []).length >= 2 && !(pw.convergences || []).length) {
       void checkAiConvergence(pathwayId);
     }
@@ -6148,6 +6322,10 @@ export function createPathwayWorkshop(api) {
     if (removed.count > 0) {
       const ok = commit(pruned, { bill: removed.pathwayIds.length > 0, silent: true });
       if (!ok) return false;
+      logAction({
+        title: "Cleared unused",
+        detail: summary.parts ? `Cleared ${summary.parts}.` : "Cleared unused cards.",
+      });
     }
     wipeSparkBatches();
     dropClearedSelection(pruned, removed);
@@ -7131,6 +7309,80 @@ export function createPathwayWorkshop(api) {
   const usedWorkshopActions = new Set();
   let workshopActivitySeq = 0;
   let workshopActivity = [];
+
+  function logIdea(ing) {
+    if (!ing || typeof ing !== "object") return null;
+    const tech = ing.techId ? String(techById(ing.techId)?.name || "") : "";
+    const text = ideaIdentityText(ing.title, ing.howText);
+    if (!text && !tech) return null;
+    return { text: text || "Idea", tech };
+  }
+
+  function logIdeas(list) {
+    return (Array.isArray(list) ? list : []).map(logIdea).filter(Boolean).slice(0, 12);
+  }
+
+  function pathwayLogText(pw) {
+    if (!pw) return "";
+    const how = String(composePathwayHow(pw) || "").trim();
+    if (how) return how;
+    return (pw.ingredients || [])
+      .map((ing) => String(ing.howText || ing.title || "").trim())
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  function logAction(entry) {
+    appendCaptainLog({ kind: "action", tone: "neutral", ...entry });
+  }
+
+  function logAssessment(entry) {
+    appendCaptainLog({ kind: "assessment", ...entry });
+  }
+
+  function timingIsNew(prevLevel, prevReason, level, reason) {
+    if (!["red", "yellow", "green"].includes(level)) return false;
+    return prevLevel !== level || String(prevReason || "").trim() !== String(reason || "").trim();
+  }
+
+  function logIdeaTiming(ing, level, reason, pw) {
+    if (!["red", "yellow", "green"].includes(level)) return;
+    const row = formatTimingLog(level, reason);
+    const multi = (pw?.ingredients || []).length >= 2;
+    const idea = logIdea(ing);
+    logAssessment({
+      title: row.title,
+      ideas: idea ? [idea] : [],
+      description: multi ? pathwayLogText(pw) : "",
+      partOf: multi,
+      detail: row.detail,
+      tone: row.tone,
+    });
+  }
+
+  function logPathwayTiming(pw, level, reason) {
+    if (!["red", "yellow", "green"].includes(level)) return;
+    const row = formatTimingLog(level, reason);
+    logAssessment({
+      title: row.title,
+      ideas: logIdeas(pw?.ingredients),
+      description: pathwayLogText(pw),
+      detail: row.detail,
+      tone: row.tone,
+    });
+  }
+
+  function logPathwayScoreEntry(pw, score, crisisRoles) {
+    const scored = formatPathwayScoreLog(score, { crisisRoles });
+    if (!scored.detail) return;
+    logAssessment({
+      title: scored.title,
+      ideas: logIdeas(pw?.ingredients),
+      description: pathwayLogText(pw),
+      detail: scored.detail,
+      tone: scored.tone,
+    });
+  }
 
   function recordActivity(summary) {
     const text = String(summary || "").trim().slice(0, 180);
