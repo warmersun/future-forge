@@ -203,13 +203,12 @@ describe("trend-chart", () => {
     assert.equal(ann.neededLine.label.content, "🎯 Needed (~2029)");
   });
 
-  it("omits informative (selectable: false) dots from clickable datasets and shows cumulative counts in tooltips", () => {
+  it("includes unlocked use-case titles and inspect cue in milestone tooltips", () => {
     const cfg = buildTrendChartConfig(trend, {
       yearNow: 2026,
       playableMilestones: [
-        { id: "ms-2014", year: 2014, label: "Old reached", status: "reached", selectable: false, useCases: [{}] },
-        { id: "ms-2026", year: 2026, label: "Current", status: "reached", selectable: true, dealt: false, useCases: [{}], cumulativeUseCount: 2 },
-        { id: "ms-2027", year: 2027, label: "Future", status: "predicted", selectable: true, dealt: false, useCases: [{}], cumulativeUseCount: 3 },
+        { id: "ms-2026", year: 2026, label: "Current", status: "reached", useCases: [{ title: "Clinic sequencing" }] },
+        { id: "ms-2027", year: 2027, label: "Future", status: "predicted", useCases: [{ title: "Pocket reads" }] },
       ],
     });
     const pr = cfg.data.datasets.find((d) => d.label === "Playable reached");
@@ -217,7 +216,7 @@ describe("trend-chart", () => {
     assert.deepEqual(pr.data.map((p) => p.milestoneId), ["ms-2026"]);
     assert.deepEqual(pf.data.map((p) => p.milestoneId), ["ms-2027"]);
     const labelCb = cfg.options.plugins.tooltip.callbacks.label;
-    assert.match(labelCb({ raw: pr.data[0] }), /2 use cases \(cumulative\)/);
-    assert.match(labelCb({ raw: pf.data[0] }), /3 use cases \(cumulative\)/);
+    assert.match(labelCb({ raw: pr.data[0] }), /Unlocks: Clinic sequencing · Click to inspect/);
+    assert.match(labelCb({ raw: pf.data[0] }), /Unlocks: Pocket reads · Click to inspect/);
   });
 });

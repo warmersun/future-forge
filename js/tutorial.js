@@ -221,7 +221,7 @@ function fieldOf(snap, path) {
 const closeWorkbenchTarget = sel('#ontology-workbench-modal [data-action="toggle-workbench"]');
 const backToIdeasTarget = sel('#ontology-workbench-modal [data-action="wb-set-step"][data-step="ideate"]');
 const quickInventTarget = sel('#ontology-workbench-modal [data-action="wb-choose-flow"][data-flow="quick"]');
-const litMilestoneTarget = sel('#ontology-tech-detail .ff-ms-row:not(.is-early) [data-action="toggle-milestone"]');
+const litMilestoneTarget = sel('#ontology-tech-detail .ff-ms-row:not(.is-early) [data-action="toggle-modal-usecase"]');
 const closeTechModalTarget = sel('#ontology-tech-detail [data-action="close-tech-modal"]');
 
 /**
@@ -562,7 +562,7 @@ function clickableTargets(step) {
  */
 export function deniedSelectors(step, _snap) {
   if (step?.id === "deal-drones" || step?.id === "add-battery") {
-    return ['#ontology-tech-detail .ff-ms-row.is-early [data-action="toggle-milestone"]'];
+    return ['#ontology-tech-detail .ff-ms-row.is-early [data-action="toggle-modal-usecase"]'];
   }
   return [];
 }

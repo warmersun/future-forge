@@ -632,6 +632,39 @@ export function setChartOpen(board, techId, open) {
 }
 
 /**
+ * Deal a single use case from a milestone into Lane 2 and activate its backing
+ * milestone on Lane 1. Copies milestone status; never rewrites it.
+ */
+export function dealUseCase(board, techId, milestone, useCase) {
+  const next = addTechTrack(board, techId);
+  const ms = milestone || {};
+  const uc = useCase || {};
+  const msId = String(ms.id || "");
+  const track = next.techTracks[techId];
+  if (msId && !track.activeMilestoneIds.includes(msId)) track.activeMilestoneIds.push(msId);
+  if (ms.collectorCardId && !track.collectorCardIds.includes(ms.collectorCardId)) {
+    track.collectorCardIds.push(ms.collectorCardId);
+  }
+  const id = String(uc.id || nextId(next, "uc"));
+  if (!next.useCases[id]) {
+    next.useCases[id] = {
+      id,
+      techId,
+      milestoneId: msId || null,
+      milestoneLabel: String(ms.label || "").slice(0, 120),
+      milestoneYear: Number(ms.year) || 2026,
+      milestoneStatus: ms.status === "reached" ? "reached" : "predicted",
+      title: String(uc.title || "Use case").slice(0, 80),
+      blurb: String(uc.blurb || "").slice(0, 280),
+      world: worldOf(uc.world, "bits"),
+      origin: uc.origin || ms.origin || "catalog",
+      collectorCardId: ms.collectorCardId || null,
+    };
+  }
+  return bump(next);
+}
+
+/**
  * Deal a milestone's use cases into Lane 2. Copies status; never rewrites it.
  */
 export function dealMilestone(board, techId, milestone) {

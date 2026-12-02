@@ -36,10 +36,8 @@ import {
   trendRateSummary,
   buildBackcastCandidates,
   matchIdeaToOntology,
-  milestoneSeriesKey,
-  cumulativeMilestonesFor,
-  seriesFrontierInfo,
-  classifyMilestonesForModal,
+  GENERAL_CAPABILITY_ID,
+  buildModalUseCases,
 } from "../ontology/index.js";
 import { collectorMilestonesForTech } from "../ontology/collector-ontology.js";
 import {
@@ -86,6 +84,7 @@ import {
   addTechTrack,
   removeTechTrack,
   setChartOpen,
+  dealUseCase as dealUseCaseOn,
   dealMilestone as dealMilestoneOn,
   undealMilestone as undealMilestoneOn,
   removeUseCase,
@@ -385,10 +384,10 @@ export function createPathwayWorkshop(api) {
   let techModalFamilyId = null;
   let techModalTechId = null;
   let techModalTab = "capabilities";
-  /** Milestone row expanded in the emTech detail list (one at a time). */
-  let expandedMilestoneId = null;
-  /** Milestone row to scroll into view after the next paint (chart dot click). */
-  let pendingMilestoneScroll = null;
+  /** Use Case row expanded in the emTech detail list (one at a time). */
+  let expandedUseCaseId = null;
+  /** Use Case row to scroll into view after the next paint (chart dot click). */
+  let pendingUseCaseScroll = null;
   let customUseOpen = false;
   let writeOpen = false;
   let draftHow = "";
@@ -1283,74 +1282,64 @@ export function createPathwayWorkshop(api) {
       if (!resolved) return null;
       const row = current?.techTracks?.[techModalTechId] || null;
       const dealt = new Set(row?.activeMilestoneIds || []);
+      const boardUcIds = new Set(Object.keys(current?.useCases || {}));
+      const linkedUcIds = new Set();
+      for (const pw of Object.values(current?.pathways || {})) {
+        for (const ing of pw.ingredients || []) {
+          for (const ucId of ing.useCaseIds || []) linkedUcIds.add(ucId);
+        }
+      }
       const allTrends = resolved?.trends?.length
         ? resolved.trends
         : trendsForTech(techModalTechId, predictionsBank);
-      const pickedTrendId = selectedTrendByTech.get(techModalTechId);
-      const activeTrend =
-        allTrends.find((t) => t.id === pickedTrendId) || allTrends[0] || null;
-      const activeCapId = activeTrend?.id || null;
-      const classified = classifyMilestonesForModal(
-        resolved?.milestones || [],
-        y,
-        dealt,
-        { activeCapabilityId: activeCapId }
-      );
-      const msById = new Map(classified.map((m) => [m.id, m]));
-      const allMilestones = classified.map((m) => {
-        const cumBatch = (m.cumulativeMilestoneIds || [])
-          .map((id) => msById.get(id))
-          .filter(Boolean);
-        const missingUseCases = m.isFrontier
-          ? cumBatch.some((item) => milestoneHasMissingUseCases(current, item))
-          : !m.seriesKey && m.dealt && milestoneHasMissingUseCases(current, m);
-        const frontierSiblings =
-          m.seriesKey && !m.isHistoryAnchor && m.isFrontier
-            ? classified.filter(
-                (other) =>
-                  other.seriesKey === m.seriesKey &&
-                  !other.isHistoryAnchor &&
-                  other.dealt &&
-                  Number(other.year) === Number(m.year) &&
-                  !sharedByOtherTrend(classified, dealt, other, activeCapId)
-              )
-            : [m];
-        const linkedUseCases = m.isFrontier
-          ? frontierSiblings.some((item) =>
-              milestoneHasLinkedUseCases(current, techModalTechId, item.id)
-            )
-          : !m.seriesKey && m.dealt && milestoneHasLinkedUseCases(current, techModalTechId, m.id);
-        const laterLinkedUseCases =
-          m.seriesKey && !m.isHistoryAnchor && m.isCoveredByLater
-            ? classified.some(
-                (other) =>
-                  other.seriesKey === m.seriesKey &&
-                  !other.isHistoryAnchor &&
-                  other.dealt &&
-                  Number(other.year) > Number(m.year) &&
-                  !sharedByOtherTrend(classified, dealt, other, activeCapId) &&
-                  milestoneHasLinkedUseCases(current, techModalTechId, other.id)
-              )
-            : false;
-        return {
+      const allMilestones = (resolved?.milestones || [])
+        .map((m) => ({
           ...m,
-          missingUseCases,
-          linkedUseCases,
-          laterLinkedUseCases,
+          dealt: dealt.has(m.id),
+          missingUseCases: dealt.has(m.id) && milestoneHasMissingUseCases(current, m),
+          linkedUseCases: dealt.has(m.id) && milestoneHasLinkedUseCases(current, techModalTechId, m.id),
           needed: neededMilestoneIds.has(m.id),
           neededBy: neededByMilestone.get(m.id) || [],
-        };
-      });
+        }))
+        .sort(
+          (a, b) =>
+            Number(a.year) - Number(b.year) ||
+            String(a.id).localeCompare(String(b.id))
+        );
+      const hasGeneral = allMilestones.some(
+        (m) => !m.isHistoryAnchor && !m.capabilityId && (m.useCases || []).length > 0
+      );
+      const pickedTrendId = selectedTrendByTech.get(techModalTechId);
+      const activeCapId =
+        pickedTrendId === GENERAL_CAPABILITY_ID && hasGeneral
+          ? GENERAL_CAPABILITY_ID
+          : allTrends.some((t) => t.id === pickedTrendId)
+            ? pickedTrendId
+            : resolved.hasQuestOverride && hasGeneral
+              ? GENERAL_CAPABILITY_ID
+              : allTrends.length
+                ? allTrends[0].id
+                : GENERAL_CAPABILITY_ID;
+      const activeTrend =
+        activeCapId === GENERAL_CAPABILITY_ID
+          ? null
+          : allTrends.find((t) => t.id === activeCapId) || null;
+      const modalUseCases = buildModalUseCases(
+        allMilestones,
+        activeCapId,
+        y,
+        boardUcIds,
+        linkedUcIds
+      );
       const capabilityText =
-        (resolved?.hasQuestOverride
-          ? resolved?.capability
-          : activeTrend?.capability) ||
+        (activeTrend?.capability ||
+          (resolved?.hasQuestOverride ? resolved?.capability : "")) ||
         resolved?.capability ||
         "";
       const trendSummaryText =
-        (resolved?.hasQuestOverride
-          ? resolved?.trendSummary
-          : activeTrend?.trendSummary || trendRateSummary(activeTrend)) ||
+        (activeTrend
+          ? activeTrend.trendSummary || trendRateSummary(activeTrend)
+          : resolved?.trendSummary) ||
         resolved?.trendSummary ||
         "";
       return {
@@ -1362,10 +1351,14 @@ export function createPathwayWorkshop(api) {
         trendSummary: trendSummaryText,
         chartOpen: true,
         hasQuestOverride: resolved.hasQuestOverride,
+        hasGeneral,
+        activeCapId,
         trends: allTrends,
         activeTrend,
         descExpanded: true,
         milestones: allMilestones,
+        modalUseCases,
+        boardUseCaseIds: [...boardUcIds],
         capabilityGaps: gapsByTech.get(techModalTechId) || [],
       };
     })();
@@ -1403,7 +1396,7 @@ export function createPathwayWorkshop(api) {
         techId: techModalTechId,
         tab: techModalTab,
         track: techModalTrack,
-        expandedMilestoneId,
+        expandedUseCaseId,
         predictionsBankId: predictionsBank?.id || "",
         predictionsBankTitle: predictionsBank?.title,
         predictionsBankAttribution: predictionsBank?.attribution?.name || "",
@@ -1588,11 +1581,11 @@ export function createPathwayWorkshop(api) {
         if (top) pane.scrollTop = top;
       }
     }
-    if (pendingMilestoneScroll) {
-      const msId = pendingMilestoneScroll;
-      pendingMilestoneScroll = null;
-      const row = [...root.querySelectorAll("[data-ms-row]")]
-        .find((el) => el.getAttribute("data-ms-row") === msId);
+    if (pendingUseCaseScroll) {
+      const ucId = pendingUseCaseScroll;
+      pendingUseCaseScroll = null;
+      const row = [...root.querySelectorAll("[data-uc-row]")]
+        .find((el) => el.getAttribute("data-uc-row") === ucId);
       row?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
     }
     if (prevScrollTop) root.scrollTop = prevScrollTop;
@@ -1629,7 +1622,9 @@ export function createPathwayWorkshop(api) {
       if (!trend || trend.hasCurve === false || !trend.compounding || !trend.anchor) {
         continue;
       }
-      const playableMilestones = milestonesForCapability(trackView);
+      const playableMilestones = (trackView?.milestones || []).filter(
+        (m) => m.capabilityId === trend.id && !m.isHistoryAnchor
+      );
       const neededMsList = playableMilestones.filter(
         (m) => m.needed && m.capabilityId === trend.id
       );
@@ -1662,10 +1657,7 @@ export function createPathwayWorkshop(api) {
         playableMilestones,
         ...(neededThreshold ? { neededThreshold } : {}),
         onClickMilestone: (milestoneId) => {
-          if (!milestoneId) return;
-          expandedMilestoneId = milestoneId;
-          pendingMilestoneScroll = milestoneId;
-          toggleMilestone(techId, milestoneId);
+          inspectMilestoneUseCase(techId, milestoneId);
         },
       });
       if (chart) charts.set(techId, chart);
@@ -1977,7 +1969,7 @@ export function createPathwayWorkshop(api) {
     techModalFamilyId = null;
     techModalTechId = null;
     techModalTab = "capabilities";
-    expandedMilestoneId = null;
+    expandedUseCaseId = null;
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
@@ -2041,7 +2033,7 @@ export function createPathwayWorkshop(api) {
     techModalFamilyId = null;
     techModalTechId = null;
     techModalTab = "capabilities";
-    expandedMilestoneId = null;
+    expandedUseCaseId = null;
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
@@ -2151,7 +2143,7 @@ export function createPathwayWorkshop(api) {
     if (!preview) focusedTechId = id;
     chartOverride.clear();
     trackFor(id);
-    if (techModalTechId !== id) expandedMilestoneId = null;
+    if (techModalTechId !== id) expandedUseCaseId = null;
     techModalOpen = true;
     techModalPreview = preview;
     techModalView = "detail";
@@ -2201,59 +2193,69 @@ export function createPathwayWorkshop(api) {
     commit(addTechTrack(current, techId), { bill: false });
   }
 
-  function activeCapabilityIdFor(techId, resolved, milestone = null) {
-    if (milestone?.capabilityId) return milestone.capabilityId;
-    const allTrends = resolved?.trends?.length
-      ? resolved.trends
-      : trendsForTech(techId, api.getPredictionsBank?.());
-    const picked = selectedTrendByTech.get(techId);
-    const activeTrend = allTrends.find((t) => t.id === picked) || allTrends[0] || null;
-    return activeTrend?.id || null;
-  }
-
-  function sharedByOtherTrend(allMilestones, activeSet, m, capId) {
-    if (!m || m.capabilityId || !capId) return false;
-    const mYear = Number(m.year);
-    return (Array.isArray(allMilestones) ? allMilestones : []).some(
-      (other) =>
-        other &&
-        other.capabilityId &&
-        other.capabilityId !== capId &&
-        activeSet.has(other.id) &&
-        Number(other.year) >= mYear
+  function useCaseIsLinked(current, useCaseId) {
+    return Object.values(current?.pathways || {}).some((pw) =>
+      pw.ingredients.some((ing) => (ing.useCaseIds || []).includes(useCaseId))
     );
   }
 
-  function dealMilestoneBatch(current, techId, batch) {
-    let next = current;
-    for (const item of batch) {
-      next = dealMilestoneOn(next, techId, item);
+  function inspectMilestoneUseCase(techId, milestoneId) {
+    if (!milestoneId) return false;
+    const resolved = trackFor(techId);
+    const ms = (resolved?.milestones || []).find((m) => m.id === milestoneId);
+    const firstUcId = ms?.useCases?.[0]?.id || null;
+    if (!firstUcId) return false;
+    expandedUseCaseId = firstUcId;
+    pendingUseCaseScroll = firstUcId;
+    paint();
+    return true;
+  }
+
+  function toggleModalUseCase(techId, milestoneId, useCaseId) {
+    const current = board();
+    if (!isPathwayBoard(current)) return false;
+    const ucId = String(useCaseId || "").trim();
+    if (!ucId) return false;
+    if (current.useCases?.[ucId]) {
+      if (useCaseIsLinked(current, ucId)) {
+        api.flashToast?.("This Use Case is used by a Pathway.");
+        return false;
+      }
+      focusedTechId = techId;
+      selectedUseCaseIds = selectedUseCaseIds.filter((x) => x !== ucId);
+      if (traceSelection?.type === "usecase" && traceSelection.id === ucId) {
+        traceSelection = null;
+      }
+      commit(removeUseCase(current, ucId), { bill: false });
+      return true;
     }
-    return next;
+    const resolved = trackFor(techId);
+    const milestones = resolved?.milestones || [];
+    const milestone =
+      milestones.find((m) => m.id === milestoneId) ||
+      milestones.find((m) => (m.useCases || []).some((u) => u.id === ucId));
+    const useCase = (milestone?.useCases || []).find((u) => u.id === ucId);
+    if (!milestone || !useCase) return false;
+    focusedTechId = techId;
+    traceSelection = { type: "usecase", id: ucId };
+    recordActivity(`Picked ${techById(techId)?.name || techId} use case: ${useCase.title}`);
+    logAction({
+      title: "Picked a use case",
+      detail: `${techById(techId)?.name || techId}: ${useCase.title}`,
+    });
+    commit(dealUseCaseOn(current, techId, milestone, useCase), { bill: false });
+    return true;
   }
 
   function dealMilestone(techId, milestoneId) {
     const resolved = trackFor(techId);
-    const allMilestones = resolved?.milestones || [];
-    const milestone = allMilestones.find((m) => m.id === milestoneId);
+    const milestone = (resolved?.milestones || []).find((m) => m.id === milestoneId);
     if (!milestone) return false;
     let current = board();
     if (!isPathwayBoard(current)) return false;
-    const activeCapId = activeCapabilityIdFor(techId, resolved, milestone);
-    const batch = cumulativeMilestonesFor(allMilestones, milestone, {
-      activeCapabilityId: activeCapId,
-    });
-    const activeSet = new Set(current.techTracks?.[techId]?.activeMilestoneIds || []);
-    const allAlreadyDealt = batch.every(
-      (m) => activeSet.has(m.id) && !milestoneHasMissingUseCases(current, m)
-    );
-    const alreadyDealt = activeSet.has(milestoneId);
+    const alreadyDealt = (current.techTracks?.[techId]?.activeMilestoneIds || []).includes(milestoneId);
     focusedTechId = techId;
-    if (
-      allAlreadyDealt &&
-      traceSelection?.type === "milestone" &&
-      traceSelection.id === milestoneId
-    ) {
+    if (alreadyDealt && traceSelection?.type === "milestone" && traceSelection.id === milestoneId) {
       traceSelection = null;
       paint();
       return true;
@@ -2266,113 +2268,33 @@ export function createPathwayWorkshop(api) {
         detail: `${techById(techId)?.name || techId}: ${milestone.label}`,
       });
     }
-    commit(dealMilestoneBatch(current, techId, batch), { bill: false });
+    commit(dealMilestoneOn(current, techId, milestone), { bill: false });
     return true;
   }
 
   function toggleMilestone(techId, milestoneId) {
     const current = board();
     if (!isPathwayBoard(current)) return false;
-    const resolved = trackFor(techId);
-    const allMilestones = resolved?.milestones || [];
-    const milestone = allMilestones.find((m) => m.id === milestoneId);
-    if (!milestone) return false;
     const active = current.techTracks?.[techId]?.activeMilestoneIds || [];
-    const activeSet = new Set(active);
-    const activeCapId = activeCapabilityIdFor(techId, resolved, milestone);
-    const seriesKey = milestoneSeriesKey(milestone, activeCapId);
-
-    if (!seriesKey || milestone.isHistoryAnchor) {
-      if (activeSet.has(milestoneId)) {
-        if (milestoneHasMissingUseCases(current, milestone)) {
-          focusedTechId = techId;
-          traceSelection = { type: "milestone", id: milestoneId };
-          return commit(dealMilestoneOn(current, techId, milestone), { bill: false });
-        }
-        if (milestoneHasLinkedUseCases(current, techId, milestoneId)) {
-          api.flashToast?.("This milestone supplies a Use Case to a Pathway.");
-          return false;
-        }
+    if (active.includes(milestoneId)) {
+      const milestone = trackFor(techId)?.milestones?.find((m) => m.id === milestoneId);
+      if (milestoneHasMissingUseCases(current, milestone)) {
         focusedTechId = techId;
-        if (traceSelection?.type === "milestone" && traceSelection.id === milestoneId) {
-          traceSelection = null;
-        }
-        commit(undealMilestoneOn(current, techId, milestoneId), { bill: false });
-        return true;
+        traceSelection = { type: "milestone", id: milestoneId };
+        return commit(dealMilestoneOn(current, techId, milestone), { bill: false });
       }
-      return dealMilestone(techId, milestoneId);
-    }
-
-    const targetYear = Number(milestone.year);
-    const batch = cumulativeMilestonesFor(allMilestones, milestone, {
-      activeCapabilityId: activeCapId,
-    });
-    const { frontierYear, dealtInSeries } = seriesFrontierInfo(
-      allMilestones,
-      seriesKey,
-      activeSet,
-      activeCapId
-    );
-
-    if (frontierYear == null || targetYear > frontierYear) {
-      return dealMilestone(techId, milestoneId);
-    }
-
-    if (targetYear < frontierYear) {
-      const laterDealt = dealtInSeries.filter(
-        (m) =>
-          Number(m.year) > targetYear &&
-          !sharedByOtherTrend(allMilestones, activeSet, m, activeCapId)
-      );
-      if (laterDealt.some((m) => milestoneHasLinkedUseCases(current, techId, m.id))) {
-        api.flashToast?.("A later milestone on this trend supplies a Use Case to a Pathway.");
+      if (milestoneHasLinkedUseCases(current, techId, milestoneId)) {
+        api.flashToast?.("This milestone supplies a Use Case to a Pathway.");
         return false;
       }
       focusedTechId = techId;
-      traceSelection = { type: "milestone", id: milestoneId };
-      let next = current;
-      for (const m of laterDealt) {
-        next = undealMilestoneOn(next, techId, m.id);
+      if (traceSelection?.type === "milestone" && traceSelection.id === milestoneId) {
+        traceSelection = null;
       }
-      next = dealMilestoneBatch(next, techId, batch);
-      commit(next, { bill: false });
+      commit(undealMilestoneOn(current, techId, milestoneId), { bill: false });
       return true;
     }
-
-    if (batch.some((m) => milestoneHasMissingUseCases(current, m))) {
-      focusedTechId = techId;
-      traceSelection = { type: "milestone", id: milestoneId };
-      commit(dealMilestoneBatch(current, techId, batch), { bill: false });
-      return true;
-    }
-
-    const removable = dealtInSeries.filter(
-      (m) => !sharedByOtherTrend(allMilestones, activeSet, m, activeCapId)
-    );
-    const frontierMilestones = removable.filter((m) => Number(m.year) === frontierYear);
-    if (frontierMilestones.some((m) => milestoneHasLinkedUseCases(current, techId, m.id))) {
-      api.flashToast?.("This milestone supplies a Use Case to a Pathway.");
-      return false;
-    }
-
-    const unlinked = removable.filter((m) => !milestoneHasLinkedUseCases(current, techId, m.id));
-    const keptLinked = removable.length > unlinked.length;
-    focusedTechId = techId;
-    if (
-      traceSelection?.type === "milestone" &&
-      unlinked.some((m) => m.id === traceSelection.id)
-    ) {
-      traceSelection = null;
-    }
-    let next = current;
-    for (const m of unlinked) {
-      next = undealMilestoneOn(next, techId, m.id);
-    }
-    commit(next, { bill: false });
-    if (keptLinked) {
-      api.flashToast?.("Kept earlier milestones used by a Pathway.");
-    }
-    return true;
+    return dealMilestone(techId, milestoneId);
   }
 
   function setUseCaseSelected(id, selected) {
@@ -6627,12 +6549,22 @@ export function createPathwayWorkshop(api) {
     } else if (action === "select-capability") {
       const capId = btn.getAttribute("data-capability-id");
       if (techId && capId) {
-        if (selectedTrendByTech.get(techId) !== capId) expandedMilestoneId = null;
+        if (selectedTrendByTech.get(techId) !== capId) expandedUseCaseId = null;
         selectedTrendByTech.set(techId, capId);
       }
-    } else if (action === "expand-milestone") {
-      const msId = btn.getAttribute("data-milestone-id");
-      expandedMilestoneId = msId && expandedMilestoneId !== msId ? msId : null;
+    } else if (action === "expand-modal-usecase") {
+      const ucId = btn.getAttribute("data-usecase-id");
+      expandedUseCaseId = ucId && expandedUseCaseId !== ucId ? ucId : null;
+    } else if (action === "toggle-modal-usecase") {
+      toggleModalUseCase(
+        techId,
+        btn.getAttribute("data-milestone-id"),
+        btn.getAttribute("data-usecase-id")
+      );
+      return;
+    } else if (action === "inspect-milestone") {
+      inspectMilestoneUseCase(techId, btn.getAttribute("data-milestone-id"));
+      return;
     } else if (action === "filter-picker-domain") {
       techModalFamilyId = btn.getAttribute("data-domain") || null;
     } else if (action === "pick-tech") {
@@ -7137,7 +7069,7 @@ export function createPathwayWorkshop(api) {
     if (!sel || !root?.contains(sel)) return;
     const techId = sel.getAttribute("data-tech-id");
     if (techId && sel.value) {
-      if (selectedTrendByTech.get(techId) !== sel.value) expandedMilestoneId = null;
+      if (selectedTrendByTech.get(techId) !== sel.value) expandedUseCaseId = null;
       selectedTrendByTech.set(techId, sel.value);
       paint();
     }
@@ -7573,14 +7505,9 @@ export function createPathwayWorkshop(api) {
     const view = viewOf(current);
     const milestones = view.catalog.flatMap(({ id: techId }) => {
       const dealt = current.techTracks[techId]?.activeMilestoneIds || [];
-      const resolved = trackFor(techId);
-      const activeCapId = activeCapabilityIdFor(techId, resolved);
-      return classifyMilestonesForModal(resolved?.milestones || [], view.year, dealt, {
-        activeCapabilityId: activeCapId,
-      }).map((row) => ({
+      return (trackFor(techId)?.milestones || []).map((row) => ({
         id: row.id, techId, label: row.label, year: row.year,
-        forecast: Number(row.year) > view.year, dealt: row.dealt,
-        selectable: row.selectable, cumulativeUseCount: row.cumulativeUseCount,
+        forecast: Number(row.year) > view.year, dealt: dealt.includes(row.id),
         capabilityId: row.capabilityId, status: row.status, detail: row.detail, attribution: row.attribution,
         useCases: row.useCases?.map(({ id, title }) => ({ id, title })),
       }));
@@ -7768,31 +7695,10 @@ export function createPathwayWorkshop(api) {
       if (!(current.techTracks?.[techId]?.activeMilestoneIds || []).includes(msId)) {
         return toolError("unknown_target");
       }
-      const resolved = trackFor(techId);
-      const allMilestones = resolved?.milestones || [];
-      const milestone = allMilestones.find((m) => m.id === msId);
-      const activeCapId = activeCapabilityIdFor(techId, resolved, milestone);
-      const seriesKey = milestoneSeriesKey(milestone, activeCapId);
-      const activeSet = new Set(current.techTracks?.[techId]?.activeMilestoneIds || []);
-      const toRemove =
-        seriesKey && !milestone?.isHistoryAnchor
-          ? allMilestones.filter(
-              (m) =>
-                !m.isHistoryAnchor &&
-                milestoneSeriesKey(m, activeCapId) === seriesKey &&
-                activeSet.has(m.id) &&
-                Number(m.year) >= Number(milestone.year) &&
-                !sharedByOtherTrend(allMilestones, activeSet, m, activeCapId)
-            )
-          : [{ id: msId }];
-      if (toRemove.some((m) => milestoneHasLinkedUseCases(current, techId, m.id))) {
+      if (milestoneHasLinkedUseCases(current, techId, msId)) {
         return toolError("action_unavailable");
       }
-      let next = current;
-      for (const m of toRemove) {
-        next = undealMilestoneOn(next, techId, m.id);
-      }
-      commit(next, { bill: false });
+      commit(undealMilestoneOn(current, techId, msId), { bill: false });
       recordActivity(`Removed milestone ${msId} from ${tech.name}`);
       return { ok: true, status: "milestone_undealt", techId, milestoneId: msId };
     }
@@ -8308,12 +8214,10 @@ export function createPathwayWorkshop(api) {
       case "milestone": {
         const milestone = getWorkshopToolSnapshot().sections.milestones.find((row) => row.id === resolvedId);
         if (!milestone) return toolError("unknown_target");
-        if (milestone.capabilityId) selectedTrendByTech.set(milestone.techId, milestone.capabilityId);
+        selectedTrendByTech.set(milestone.techId, milestone.capabilityId || GENERAL_CAPABILITY_ID);
         openTechDetail(milestone.techId, "capabilities", { preview: true });
-        selector = milestone.selectable === false ? "[data-ms-row]" : '[data-action="toggle-milestone"]';
-        matches = milestone.selectable === false
-          ? (el) => el.getAttribute("data-ms-row") === resolvedId
-          : attr("milestone-id");
+        selector = '[data-action="toggle-modal-usecase"]';
+        matches = attr("milestone-id");
         break;
       }
       case "use_case":
@@ -8655,6 +8559,8 @@ export function createPathwayWorkshop(api) {
     openTechDetail,
     closeTechModal,
     toggleMilestone,
+    toggleModalUseCase,
+    inspectMilestoneUseCase,
     openWorkbenchForCrisis,
     commitProposedTech,
     openWorkbench,
