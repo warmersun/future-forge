@@ -24,6 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { getClientSessionId } from "./client-session.js";
 import { apiFetch } from "./auth.js";
+import { GAME } from "./data.js";
 
 /** Hide control below this length (after normalize). */
 export const MIN_CHARS = 100;
@@ -446,7 +447,7 @@ export function refreshReadAloud(contentEl) {
 
   const text = normalizeSpeakText(rec.getText());
   const hostHidden = Boolean(rec.contentEl.hidden);
-  const show = !hostHidden && text.length >= rec.minChars;
+  const show = !GAME.decisionsApiOnly && !hostHidden && text.length >= rec.minChars;
   rec.bar.hidden = !show;
 
   const prev = rec.lastText;
@@ -466,6 +467,16 @@ export function refreshReadAloud(contentEl) {
 
   if (changed && activeContent === contentEl) {
     stopReadAloud();
+  }
+}
+
+/**
+ * Re-evaluate visibility for every attached host (e.g. when FF_DECISIONS_API_ONLY changes).
+ */
+export function refreshAllReadAloud() {
+  if (GAME.decisionsApiOnly) releaseReadAloudFollow();
+  for (const contentEl of hosts.keys()) {
+    refreshReadAloud(contentEl);
   }
 }
 
@@ -549,6 +560,13 @@ async function onHostClick(contentEl) {
   const rec = hosts.get(contentEl);
   if (!rec) return;
 
+  if (GAME.decisionsApiOnly) {
+    rec.following = false;
+    stopReadAloud();
+    refreshReadAloud(contentEl);
+    return;
+  }
+
   if (activeContent === contentEl) {
     rec.following = false;
     stopReadAloud();
@@ -567,6 +585,11 @@ async function onHostClick(contentEl) {
 async function startSpeaking(contentEl) {
   const rec = hosts.get(contentEl);
   if (!rec) return;
+  if (GAME.decisionsApiOnly) {
+    rec.following = false;
+    refreshReadAloud(contentEl);
+    return;
+  }
 
   const text = clampTtsText(rec.getText());
   if (text.length < rec.minChars) {
@@ -688,6 +711,11 @@ async function playCloudOrFallback(text, rec, gen) {
  * @param {AbortSignal} signal
  */
 async function fetchCloudAudioUrl(text, signal) {
+  if (GAME.decisionsApiOnly) {
+    const err = new Error("Cloud TTS disabled under FF_DECISIONS_API_ONLY");
+    err.code = "cloud_unavailable";
+    throw err;
+  }
   const key = cacheKeyFor(text);
   const cached = audioCache.get(key);
   if (cached) return cached;

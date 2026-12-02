@@ -36,7 +36,15 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 import OpenAI from "openai";
-import { GAME, configureWorldDocking } from "./js/data.js";
+import {
+  GAME,
+  configureWorldDocking,
+  configureDecisionsApiOnly,
+  DECISIONS_API_ALLOWED_MODES,
+  decisionsModeSkipsCloudQuota,
+} from "./js/data.js";
+import { hasTypeSafeApiKey, resolveTypeSafeModel } from "./js/server/typesafe-client.mjs";
+import { evaluateWithJev } from "./js/server/jev-evaluator.mjs";
 import {
   buildWorldCard,
   resolveShot,
@@ -272,6 +280,7 @@ function loadEnvFile() {
 // HTTP integration tests use fixture-only env and must never load real keys.
 if (process.env.FF_SKIP_GAME_ENV_FILE !== "1") loadEnvFile();
 configureWorldDocking(process.env);
+const DECISIONS_API_ONLY = configureDecisionsApiOnly(process.env);
 
 const QUESTS_DIR = resolveQuestsDir(ROOT);
 ensureQuestsDir(QUESTS_DIR);
@@ -496,6 +505,12 @@ async function applyOfficialTutor(req, body) {
 async function hostedAi(req, route, body, call, measure, turnLatency = null) {
   const gate = gateExpensive(req, route, body);
   if (!gate.ok) return { ok: false, gate };
+  if (decisionsModeSkipsCloudQuota(DECISIONS_API_ONLY, body?.mode)) {
+    turnLatency?.mark("quota_reserve_start");
+    turnLatency?.mark("quota_reserve_done");
+    const result = await call({ ok: true, skipped: true, reservationId: null });
+    return { ok: true, result, ip: gate.ip, reserved: { ok: true, skipped: true } };
+  }
   const kind = quotaKindForRoute(route);
   const chars = kind === "tts" ? String(body?.text || "").length : 0;
   const inputTokens = kind === "text" ? estimateInputTokens(body) : 0;
@@ -1665,6 +1680,39 @@ async function handleCoInvent(body, opts = {}) {
   const sessionId = clientSessionFromBody(body);
   if (sessionId) usage.touchSession(sessionId);
 
+  if (DECISIONS_API_ONLY) {
+    const t0 = Date.now();
+    try {
+      const out = await evaluateWithJev(body, {
+        signal: opts.signal,
+        includeInspect: DEVELOPER_MODE,
+      });
+      recordAiText({
+        mode,
+        source: "typesafe",
+        model: out._typesafeModel || resolveTypeSafeModel(),
+        usage: out._typesafeUsage || null,
+        latencyMs: Date.now() - t0,
+        ok: true,
+        sessionId,
+      });
+      delete out._typesafeUsage;
+      delete out._typesafeModel;
+      return out;
+    } catch (e) {
+      recordAiText({
+        mode,
+        source: "error",
+        model: resolveTypeSafeModel(),
+        usage: null,
+        latencyMs: Date.now() - t0,
+        ok: false,
+        sessionId,
+      });
+      throw e;
+    }
+  }
+
   let client = await getClient();
   if (!client) {
     if (!allowLocal) {
@@ -2407,11 +2455,15 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && req.url?.startsWith("/api/health")) {
     // Probe auth without blocking on refresh unless needed
     let ai = false;
-    try {
-      const token = await resolveAccessToken();
-      ai = Boolean(token);
-    } catch {
-      ai = false;
+    if (DECISIONS_API_ONLY) {
+      ai = hasTypeSafeApiKey();
+    } else {
+      try {
+        const token = await resolveAccessToken();
+        ai = Boolean(token);
+      } catch {
+        ai = false;
+      }
     }
     /** Public health — no LAN IPs / paths / room counts (Funnel-safe). */
     const portalOrigin = String(process.env.FF_PORTAL_URL || "")
@@ -2422,26 +2474,34 @@ const server = http.createServer(async (req, res) => {
     const joinUrls = joinOrigin ? [joinOrigin] : [];
     const publicHealth = {
       ok: true,
-      coInventor: true,
-      vision: ai,
+      coInventor: !DECISIONS_API_ONLY,
+      vision: DECISIONS_API_ONLY ? false : ai,
       ai,
-      auth: authInfo.source ? "configured" : null,
+      auth: DECISIONS_API_ONLY
+        ? ai
+          ? "typesafe"
+          : null
+        : authInfo.source
+          ? "configured"
+          : null,
       rooms: ROOMS_ENABLED,
       config: {
         FF_ENFORCE_BITS_VS_ATOMS_WORLDS: GAME.enforceWorldDocking,
+        FF_DECISIONS_API_ONLY: DECISIONS_API_ONLY,
       },
       features: {
         actionPoints: Boolean(GAME.features?.actionPoints),
         budgetWill: Boolean(GAME.features?.budgetWill),
         rooms: ROOMS_ENABLED,
-        tts: ai,
+        decisionsApiOnly: DECISIONS_API_ONLY,
+        tts: DECISIONS_API_ONLY ? false : ai,
         ttsVoice: TTS_VOICE,
-        voice: ai,
-        ...coInventStreamHealth(),
+        voice: DECISIONS_API_ONLY ? false : ai,
+        ...(DECISIONS_API_ONLY ? { coInventStream: false } : coInventStreamHealth()),
       },
       usageEnabled: usage.enabled,
       developer: DEVELOPER_MODE,
-      aiSearch: AI_SEARCH_ENABLED,
+      aiSearch: DECISIONS_API_ONLY ? false : AI_SEARCH_ENABLED,
       portal: { origin: portalOrigin || null, quests: portalQuestsEnabled() },
       cloudAi: CLOUD_AI,
       shareOrigin,
@@ -2456,9 +2516,9 @@ const server = http.createServer(async (req, res) => {
     const lanIps = listLanIpv4();
     return sendJson(res, 200, {
       ...publicHealth,
-      auth: authInfo.source,
-      model: MODEL,
-      imageModel: IMAGE_MODEL,
+      auth: DECISIONS_API_ONLY ? (ai ? "typesafe" : null) : authInfo.source,
+      model: DECISIONS_API_ONLY ? resolveTypeSafeModel() : MODEL,
+      imageModel: DECISIONS_API_ONLY ? null : IMAGE_MODEL,
       port: PORT,
       lanIps,
       lanUrls: lanIps.map((ip) => `http://${ip}:${PORT}`),
@@ -2732,6 +2792,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && req.url?.startsWith("/api/vision")) {
+    if (DECISIONS_API_ONLY) {
+      return sendJson(res, 403, {
+        ok: false,
+        error: "decisions_api_only_disabled",
+        message: "Image generation is disabled under FF_DECISIONS_API_ONLY.",
+      });
+    }
     try {
       const body = await readBody(req);
       const outcome = await hostedAi(
@@ -2763,6 +2830,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && req.url?.startsWith("/api/idea-image")) {
+    if (DECISIONS_API_ONLY) {
+      return sendJson(res, 403, {
+        ok: false,
+        error: "decisions_api_only_disabled",
+        message: "Image generation is disabled under FF_DECISIONS_API_ONLY.",
+      });
+    }
     try {
       const body = await readBody(req);
       const outcome = await hostedAi(
@@ -2793,6 +2867,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && req.url?.startsWith("/api/tts")) {
+    if (DECISIONS_API_ONLY) {
+      return sendJson(res, 403, {
+        ok: false,
+        error: "decisions_api_only_disabled",
+        message: "Cloud TTS is disabled under FF_DECISIONS_API_ONLY.",
+      });
+    }
     try {
       const body = await readBody(req);
       const outcome = await hostedAi(
@@ -2838,6 +2919,13 @@ const server = http.createServer(async (req, res) => {
     (req.url?.startsWith("/api/co-invent-voice/session") ||
       req.url?.startsWith("/api/co-invent-voice/hangup"))
   ) {
+    if (DECISIONS_API_ONLY) {
+      return sendJson(res, 403, {
+        ok: false,
+        error: "decisions_api_only_disabled",
+        message: "Voice mode is disabled under FF_DECISIONS_API_ONLY.",
+      });
+    }
     try {
       const body = await readBody(req);
       const hangup = req.url.startsWith("/api/co-invent-voice/hangup");
@@ -2958,14 +3046,29 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const tutorOn = Boolean(body?.tutor || body?.context?.tutorMode);
       const mode = body?.mode || "chat";
+      if (DECISIONS_API_ONLY && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
+        return sendJson(res, 403, {
+          error: "decisions_api_mode_disabled",
+          source: "error",
+          message: `Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`,
+          proposals: {
+            addTechIds: [],
+            removeTechIds: [],
+            inventionName: null,
+            inventionHow: null,
+            inventionImpact: null,
+          },
+          teaching: [],
+        });
+      }
       turnLatency = createTurnLatency({
         requestId: body?.requestId,
         mode,
-        tutor: tutorOn,
+        tutor: DECISIONS_API_ONLY ? false : tutorOn,
         transport: "json",
-        model: MODEL,
-        effort: reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null,
-        promptVariant: conversationPromptVariant(mode),
+        model: DECISIONS_API_ONLY ? resolveTypeSafeModel() : MODEL,
+        effort: DECISIONS_API_ONLY ? null : (reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null),
+        promptVariant: DECISIONS_API_ONLY ? "typesafe-jev" : conversationPromptVariant(mode),
       });
       turnLatency.mark("authority_start");
       const emptyProposals = {
@@ -2993,7 +3096,7 @@ const server = http.createServer(async (req, res) => {
           teaching: [],
         });
       }
-      const wantStream = coInventStreamRequested(req, mode);
+      const wantStream = DECISIONS_API_ONLY ? false : coInventStreamRequested(req, mode);
       if (wantStream && isConversationalStreamMode(mode)) turnLatency.trace.transport = "sse";
       const outcome = await hostedAi(
         req,
@@ -3117,11 +3220,14 @@ const server = http.createServer(async (req, res) => {
         });
       }
       return sendJson(res, status, {
-        error: e.message || "Co-inventor failed",
+        error: e?.code || e.message || "Co-inventor failed",
         source: "error",
-        message: CLOUD_AI
-          ? "The hosted co-inventor is offline."
-          : "The co-inventor hit a snag. Try again in a moment.",
+        ...(e?.decisionsApi ? { retryable: true, decisionsApi: true } : {}),
+        message: e?.decisionsApi
+          ? e.message || "Assessment unavailable — retry."
+          : CLOUD_AI
+            ? "The hosted co-inventor is offline."
+            : "The co-inventor hit a snag. Try again in a moment.",
         proposals: {
           addTechIds: [],
           removeTechIds: [],
@@ -3143,7 +3249,9 @@ const server = http.createServer(async (req, res) => {
     return serveContent(CONTENT_DIR, req, res);
   }
 
-  if (req.method === "GET") return serveStatic(ROOT, req, res);
+  if (req.method === "GET") {
+    return serveStatic(ROOT, req, res, { decisionsApiOnly: DECISIONS_API_ONLY });
+  }
 
   res.writeHead(405);
   res.end("Method not allowed");
@@ -3160,15 +3268,21 @@ if (roomManager) {
       delete body.quotaGrant;
     }
     const mode = body?.mode || "chat";
+    if (DECISIONS_API_ONLY && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
+      throw Object.assign(
+        new Error(`Mode "${mode}" is disabled under FF_DECISIONS_API_ONLY.`),
+        { status: 403, code: "decisions_api_mode_disabled", decisionsApi: true }
+      );
+    }
     const tutorOn = Boolean(body?.tutor || body?.context?.tutorMode);
     const turnLatency = createTurnLatency({
       requestId: body?.requestId,
       mode,
-      tutor: tutorOn,
+      tutor: DECISIONS_API_ONLY ? false : tutorOn,
       transport: "room",
-      model: MODEL,
-      effort: reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null,
-      promptVariant: conversationPromptVariant(mode),
+      model: DECISIONS_API_ONLY ? resolveTypeSafeModel() : MODEL,
+      effort: DECISIONS_API_ONLY ? null : (reasoningEffortForCoInvent({ mode, tutor: tutorOn }) ?? null),
+      promptVariant: DECISIONS_API_ONLY ? "typesafe-jev" : conversationPromptVariant(mode),
     });
     const finishLatency = (status) => recordTurnLatency(turnLatency, status);
     try {
@@ -3193,8 +3307,11 @@ if (roomManager) {
     authorizedQuestBodies.add(body);
     const kind = body?.mode === "vision" ? "image" : "text";
     const inputTokens = kind === "text" ? estimateInputTokens(body) : 0;
+    const skipQuota = decisionsModeSkipsCloudQuota(DECISIONS_API_ONLY, mode);
     turnLatency.mark("quota_reserve_start");
-    const reserved = await reserveCloudQuotaForUser({ userId, kind, quotaGrant, inputTokens });
+    const reserved = skipQuota
+      ? { ok: true, skipped: true, reservationId: null }
+      : await reserveCloudQuotaForUser({ userId, kind, quotaGrant, inputTokens });
     turnLatency.mark("quota_reserve_done");
     if (!reserved.ok) {
       finishLatency("denied");
@@ -3247,6 +3364,7 @@ if (roomManager) {
     }
     try {
       const streamOn =
+        !DECISIONS_API_ONLY &&
         coInventStreamEnabled() &&
         isConversationalStreamMode(mode) &&
         typeof ctx.onDelta === "function";
@@ -3459,14 +3577,16 @@ return null;
 }
 
 const roomWss = attachRoomSockets();
-const voiceWss = attachVoiceSockets(server, {
-  sessions: voiceSessions,
-  getAccessToken: (o) => resolveAccessToken(o),
-  maxPayload: WS_MAX_PAYLOAD,
-  voice: TTS_VOICE,
-  model: VOICE_MODEL,
-  onUsage: (event) => usage.record(event),
-});
+const voiceWss = DECISIONS_API_ONLY
+  ? null
+  : attachVoiceSockets(server, {
+      sessions: voiceSessions,
+      getAccessToken: (o) => resolveAccessToken(o),
+      maxPayload: WS_MAX_PAYLOAD,
+      voice: TTS_VOICE,
+      model: VOICE_MODEL,
+      onUsage: (event) => usage.record(event),
+    });
 
 server.on("upgrade", (req, socket, head) => {
   const path = String(req.url || "").split("?")[0];
@@ -3640,19 +3760,25 @@ async function afterListen() {
   if (API_SECRET) {
     console.log("API secret: ON (expensive POST routes require FF_API_SECRET)");
   }
-  try {
-    const token = await resolveAccessToken();
-    if (token && authInfo.source === "supergrok") {
-      console.log(
-        `Co-inventor: SuperGrok session${authInfo.email ? ` (${authInfo.email})` : ""} · model ${MODEL}`
-      );
-    } else if (token) {
-      console.log(`Co-inventor: API key auth · model ${MODEL}`);
-    } else {
-      console.log("Co-inventor: local only — run `grok login` for SuperGrok");
+  if (DECISIONS_API_ONLY) {
+    console.log(
+      `Decisions API only (FF_DECISIONS_API_ONLY=1): TypeSafe Jev · model ${resolveTypeSafeModel()} · key ${hasTypeSafeApiKey() ? "configured" : "MISSING"}`
+    );
+  } else {
+    try {
+      const token = await resolveAccessToken();
+      if (token && authInfo.source === "supergrok") {
+        console.log(
+          `Co-inventor: SuperGrok session${authInfo.email ? ` (${authInfo.email})` : ""} · model ${MODEL}`
+        );
+      } else if (token) {
+        console.log(`Co-inventor: API key auth · model ${MODEL}`);
+      } else {
+        console.log("Co-inventor: local only — run `grok login` for SuperGrok");
+      }
+    } catch (e) {
+      console.log("Co-inventor: local only —", e.message);
     }
-  } catch (e) {
-    console.log("Co-inventor: local only —", e.message);
   }
 }
 

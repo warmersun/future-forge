@@ -434,12 +434,16 @@ export const TUTORIAL_STEPS = [
             : [sel("#btn-to-challenge")],
     pinPopup: (s) => Boolean(s.concernsOnBoard > 0),
     dockBottom: true,
+    skipIf: (s) => Boolean(s.decisionsApiOnly),
     advanceWhen: (s) => Boolean(s.roadblockClear),
   },
   {
     id: "declare-holds",
-    title: "6 · Declare the pathway holds",
-    body: "When the lights are yellow or green, declare the pathway holds. The Future Vision shows what changed.",
+    title: (s) => (s.decisionsApiOnly ? "5 · Declare the pathway holds" : "6 · Declare the pathway holds"),
+    body: (s) =>
+      s.decisionsApiOnly
+        ? "When the lights are yellow or green, declare the pathway holds."
+        : "When the lights are yellow or green, declare the pathway holds. The Future Vision shows what changed.",
     targets: [sel("#btn-to-challenge")],
     dockVision: true,
     advanceWhen: (s) => s.screen === "outcome",
@@ -448,7 +452,10 @@ export const TUTORIAL_STEPS = [
     id: "graduation",
     mode: "finish",
     title: "You held the pathway",
-    body: "That was the whole loop: a milestone, a use, an invention, a fuse, a wire, one hard question, and a future. Start a Quest when you want a new place.",
+    body: (s) =>
+      s.decisionsApiOnly
+        ? "That was the whole loop: a milestone, a use, an invention, a fuse, a wire, and a holding pathway. Start a Quest when you want a new place."
+        : "That was the whole loop: a milestone, a use, an invention, a fuse, a wire, one hard question, and a future. Start a Quest when you want a new place.",
     targets: [],
   },
 ];

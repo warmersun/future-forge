@@ -19,13 +19,16 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
+import { GAME } from "./data.js";
 import {
   MIN_CHARS,
   TTS_MAX_CHARS,
   SPEAK_CHUNK_MAX,
   SPEAK_CHUNK_TARGET,
+  attachReadAloud,
   normalizeSpeakText,
   formatHeadingForSpeech,
+  refreshAllReadAloud,
   stripSpeakTags,
   shouldShowReadAloud,
   cacheKeyFor,
@@ -180,6 +183,136 @@ describe("splitSpeakChunks", () => {
     assert.ok(joined.includes("Plain invent invitation"));
     for (const c of chunks) {
       assert.ok(c.length > 0);
+    }
+  });
+});
+
+describe("decisionsApiOnly read-aloud gating", () => {
+  function fakeNode(tag = "DIV") {
+    const el = {
+      tagName: tag,
+      className: "",
+      id: "",
+      hidden: false,
+      innerHTML: "",
+      textContent: "",
+      title: "",
+      disabled: false,
+      dataset: {},
+      attrs: {},
+      children: [],
+      childNodes: [],
+      parentNode: null,
+      cloneNode() {
+        return {
+          textContent: el.textContent,
+          childNodes: [],
+          children: [],
+          querySelectorAll: () => [],
+        };
+      },
+      querySelectorAll: () => [],
+      get nextSibling() {
+        if (!el.parentNode) return null;
+        const i = el.parentNode.children.indexOf(el);
+        return i >= 0 ? el.parentNode.children[i + 1] || null : null;
+      },
+      get nextElementSibling() {
+        return el.nextSibling;
+      },
+      classList: {
+        _c: new Set(),
+        add(...xs) {
+          xs.forEach((x) => this._c.add(x));
+        },
+        remove(...xs) {
+          xs.forEach((x) => this._c.delete(x));
+        },
+        contains(x) {
+          return this._c.has(x);
+        },
+      },
+      appendChild(child) {
+        child.parentNode = el;
+        el.children.push(child);
+        return child;
+      },
+      insertBefore(child, ref) {
+        child.parentNode = el;
+        const i = ref ? el.children.indexOf(ref) : -1;
+        if (i >= 0) el.children.splice(i, 0, child);
+        else el.children.push(child);
+        return child;
+      },
+      setAttribute(k, v) {
+        el.attrs[k] = String(v);
+      },
+      removeAttribute(k) {
+        delete el.attrs[k];
+      },
+      listeners: {},
+      addEventListener(ev, fn) {
+        (el.listeners[ev] ||= []).push(fn);
+      },
+      click() {
+        for (const fn of el.listeners.click || []) fn({ preventDefault() {} });
+      },
+    };
+    return el;
+  }
+
+  it("hides Read out loud controls when decisionsApiOnly is true and reveals them when false", () => {
+    const prevDoc = globalThis.document;
+    const prevFlag = GAME.decisionsApiOnly;
+    const prevSpeech = globalThis.speechSynthesis;
+    let spokeCount = 0;
+
+    globalThis.document = {
+      createElement: (tag) => fakeNode(String(tag).toUpperCase()),
+    };
+    globalThis.speechSynthesis = {
+      cancel() {},
+      speak() {
+        spokeCount += 1;
+      },
+    };
+
+    try {
+      _resetReadAloudForTests();
+      GAME.decisionsApiOnly = true;
+
+      const overlay = fakeNode("DIV");
+      const speak = fakeNode("DIV");
+      speak.textContent = "Nurse Amina seals a swab under the awning while the cooler fills.";
+      overlay.appendChild(speak);
+
+      const bar = attachReadAloud(speak, {
+        minChars: 12,
+        continueOnChange: true,
+        getText: () => speak.textContent,
+      });
+      assert.ok(bar);
+      assert.equal(bar.hidden, true);
+
+      // Programmatic click while in decisionsApiOnly must not trigger speechSynthesis
+      bar.children[0].click();
+      assert.equal(spokeCount, 0);
+
+      // Flipping decisionsApiOnly off reveals the bar via refreshAllReadAloud
+      GAME.decisionsApiOnly = false;
+      refreshAllReadAloud();
+      assert.equal(bar.hidden, false);
+
+      // Flipping back on hides it again
+      GAME.decisionsApiOnly = true;
+      refreshAllReadAloud();
+      assert.equal(bar.hidden, true);
+    } finally {
+      _resetReadAloudForTests();
+      GAME.decisionsApiOnly = prevFlag;
+      globalThis.document = prevDoc;
+      if (prevSpeech === undefined) delete globalThis.speechSynthesis;
+      else globalThis.speechSynthesis = prevSpeech;
     }
   });
 });

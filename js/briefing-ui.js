@@ -29,6 +29,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { attachReadAloud, pruneDetachedReadAloud, stopReadAloudFor } from "./read-aloud.js";
 import { escapeHtml, renderMarkdownSafe } from "./md-lite.js";
 import { apiFetch } from "./auth.js";
+import { GAME } from "./data.js";
 import { getClientSessionId } from "./client-session.js";
 import { dataUrlToBlobUrl } from "./vision.js?v=calm-stage-1";
 import {
@@ -879,7 +880,7 @@ function rememberArt(id, url) {
 }
 
 function fetchBeatArt(id, prompt) {
-  if (!id) return Promise.resolve("");
+  if (!id || GAME.decisionsApiOnly) return Promise.resolve("");
   if (artCache.has(id)) return Promise.resolve(artCache.get(id) || "");
   const hit = artInflight.get(id);
   if (hit) return hit;

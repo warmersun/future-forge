@@ -437,5 +437,21 @@ describe("workbench-methods", () => {
     assert.match(p.question, /specific instance/i);
     assert.match(p.hint, /HOW/i);
     assert.match(p.hint, /concrete, specific example/i);
+
+    const pNoAi = buildLensPrompt("seed", {
+      place: "North Stack",
+      year: 2026,
+      scarcity: "Learning",
+      useCaseTitles: ["Room server box"],
+      decisionsApiOnly: true,
+    });
+    assert.doesNotMatch(pNoAi.hint, /deal 3 AI ideas/i);
+    const sitNoAi = buildLensPrompt("sit", {
+      place: "North Stack",
+      year: 2026,
+      seedTitle: "USB Study Kit",
+      decisionsApiOnly: true,
+    });
+    assert.doesNotMatch(sitNoAi.hint, /deal AI ideas/i);
   });
 });

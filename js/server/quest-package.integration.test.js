@@ -80,6 +80,7 @@ it("two local packages with identical bank ids keep separate worlds through the 
       HOME: work,
       TMPDIR: os.tmpdir(),
       FF_SKIP_GAME_ENV_FILE: "1",
+      FF_DECISIONS_API_ONLY: "0",
       FF_PORT: String(port),
       FF_HOST: "127.0.0.1",
       FF_QUESTS_DIR: quests,

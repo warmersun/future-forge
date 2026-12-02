@@ -26,9 +26,18 @@ import {
   isPublicRel,
   safePublicPath,
   safeContentPath,
+  stampDecisionsApiOnly,
 } from "./static.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+describe("decisions-only HTML stamp", () => {
+  it("writes the server flag onto the document element before first paint", () => {
+    const html = `<html lang="en" data-decisions-api-only="1"><head></head></html>`;
+    assert.match(stampDecisionsApiOnly(html, false), /<html lang="en" data-decisions-api-only="0">/);
+    assert.match(stampDecisionsApiOnly(`<html lang="en">`, true), /<html lang="en" data-decisions-api-only="1">/);
+  });
+});
 
 describe("static allowlist", () => {
   it("serves index and public trees", () => {

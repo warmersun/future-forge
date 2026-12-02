@@ -107,6 +107,12 @@ export function authoritativeQuestContext(clientContext, resolved) {
   context.winMax = structuredClone(mission.winMax || {});
   context.rules = structuredClone(mission.rules || []);
   context.grounding = mission.grounding || tile.grounding || "";
+  const questTrends = Array.isArray(mission.trends)
+    ? mission.trends
+    : Array.isArray(tile.trends)
+      ? tile.trends
+      : [];
+  if (questTrends.length) context.trends = structuredClone(questTrends);
   context.sourceConstraint = companion ? sourceConstraintText(companion) : "";
   context.predictionsBank = bank ? selectPackageBank({ [bank.id]: bank }, bank.id) : null;
   context.predictionsBankId = bankId;

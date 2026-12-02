@@ -576,8 +576,8 @@ export const PATHWAY_TEXT_MAX = 4000;
  * Win: concerns summoned AND every active given lamp is yellow or green.
  * @param {object} board
  */
-export function boardHolds(board) {
-  if (isPathwayBoard(board)) return pathwayBoardHolds(board, board.questYear ?? 2026);
+export function boardHolds(board, opts = {}) {
+  if (isPathwayBoard(board)) return pathwayBoardHolds(board, board.questYear ?? 2026, opts);
   if (!board?.concernsSummoned) return false;
   const givens = Object.values(board.tiles || {}).filter(
     (t) => t.kind === TILE_KIND.crisis || t.kind === TILE_KIND.concern

@@ -924,6 +924,8 @@ export function buildLensPrompt(method, opts = {}) {
   const seedText = String(opts.seedText || "").trim();
   const seedRef = seedTitle || (seedText ? clip(seedText, 48) : "your active idea");
 
+  const noAiDeal = Boolean(opts.decisionsApiOnly);
+
   if (method === "sit") {
     const lens = SIT_LENSES.find((l) => l.id === opts.sitLens) || SIT_LENSES[0];
     const qByLens = {
@@ -932,12 +934,13 @@ export function buildLensPrompt(method, opts = {}) {
       multiplication: `Copy one part already inside "${seedRef}" and tweak the copy for a second threshold or condition.`,
       addition: `Give a second job to a person, ledger, vehicle, or hardware loop already present in ${place} alongside "${seedRef}".`,
     };
+    const dealSuffix = noAiDeal ? "." : " — or deal AI ideas.";
     return {
       heading: `SIT · ${lens.symbol} ${lens.label}`,
       question: qByLens[lens.id] || lens.hint,
       hint: hmwBrief
-        ? `Tweak the draft below to explain the new HOW (aiming at: ${clip(hmwBrief, 100)}) — or deal AI ideas.`
-        : `${lens.hint} Tweak the draft below to explain the new HOW — or deal AI ideas.`,
+        ? `Tweak the draft below to explain the new HOW (aiming at: ${clip(hmwBrief, 100)})${dealSuffix}`
+        : `${lens.hint} Tweak the draft below to explain the new HOW${dealSuffix}`,
     };
   }
 
@@ -956,10 +959,11 @@ export function buildLensPrompt(method, opts = {}) {
         : scarcity
           ? ` to ease "${scarcity}"`
           : "";
+    const dealSuffix = noAiDeal ? "." : " — or deal AI ideas.";
     return {
       heading: `SCAMPER · ${labels}`,
       question: `Remix "${seedRef}" using ${labels} in ${place}${challengeBit}.`,
-      hint: angleNote || `${chosen[0].hint} Tweak the draft below to explain the new HOW — or deal AI ideas.`,
+      hint: angleNote || `${chosen[0].hint} Tweak the draft below to explain the new HOW${dealSuffix}`,
     };
   }
 
@@ -970,6 +974,12 @@ export function buildLensPrompt(method, opts = {}) {
   const capability = ucTitles.length
     ? ucTitles.slice(0, 2).join(" + ")
     : techName || "your chosen emerging tech";
+  const ucHint = noAiDeal
+    ? "Focus on explaining the HOW — turn the pre-filled general category into a more concrete, specific example (or save it as-is)."
+    : "Focus on explaining the HOW — turn the pre-filled general category into a more concrete, specific example (or save it as-is / deal 3 AI ideas).";
+  const plainHint = noAiDeal
+    ? "Focus on explaining the HOW — come up with a concrete, specific instance or example."
+    : "Focus on explaining the HOW — come up with a concrete, specific instance or example (or deal 3 AI ideas).";
   if (hmwBrief) {
     if (opts.problemFirst && !hasExplicitTech) {
       return {
@@ -981,9 +991,7 @@ export function buildLensPrompt(method, opts = {}) {
     return {
       heading: "Seed Ideas for Your Brief",
       question: `How can a specific instance of ${capability} answer your "How Might We…" brief in ${place} (${year})?`,
-      hint: ucTitles.length
-        ? "Focus on explaining the HOW — turn the pre-filled general category into a more concrete, specific example (or save it as-is / deal 3 AI ideas)."
-        : "Focus on explaining the HOW — come up with a concrete, specific instance or example (or deal 3 AI ideas).",
+      hint: ucTitles.length ? ucHint : plainHint,
     };
   }
   const target = scarcity ? `"${scarcity}"` : "the core problem";
@@ -997,9 +1005,7 @@ export function buildLensPrompt(method, opts = {}) {
   return {
     heading: "Seed Ideas",
     question: `How can a specific instance of ${capability} address ${target} in ${place} (${year})?`,
-    hint: ucTitles.length
-      ? "Focus on explaining the HOW — turn the pre-filled general category into a more concrete, specific example (or save it as-is / deal 3 AI ideas)."
-      : "Focus on explaining the HOW — come up with a concrete, specific instance or example (or deal 3 AI ideas).",
+    hint: ucTitles.length ? ucHint : plainHint,
   };
 }
 

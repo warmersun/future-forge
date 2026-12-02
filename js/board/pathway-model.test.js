@@ -40,13 +40,13 @@ import {
   refreshCrisisLamps,
   pathwayContentFingerprint,
   boardHolds,
+  setIngredientTiming,
   effectiveTiming,
   effectiveIngredientTiming,
   setPathwayTiming,
   attachIngredientRd,
   countRdPathways,
   removeArgument,
-  acceptedArgumentsForIngredient,
   argumentsForPathway,
   forecastWireState,
   applyBackcastLink,
@@ -65,6 +65,8 @@ import {
   attachArgument,
   settleArgument,
   acceptedArgumentsForPathway,
+  acceptedArgumentsForIngredient,
+  acceptedArgumentsAffectingIngredient,
   pairConverges,
 } from "./pathway-model.js";
 
@@ -677,8 +679,40 @@ describe("pathway board", () => {
     assert.equal(boardHolds(gap.board, 2026), false);
   });
 
-  it("applies per-ingredient R&D boosts and whole-pathway timing verdicts with convergence", () => {
-    const start = addTechTrack(createPathwayBoard(), "drones");
+  it("holds without challengers under decisionsApiOnly and fails closed on timingError", () => {
+    let b = seedCrises(createPathwayBoard(), [
+      { id: "c-local", role: "local", name: "Shortage", meterKey: "Shortage", lamp: "red" },
+    ]);
+    b.pressureBase = { Shortage: 3 };
+    const created = createPathway(b, {
+      techId: "solar",
+      title: "Clinic Microgrid",
+      howText: "Solar panels and LFP packs run clinic refrigerators.",
+      timingLevel: "green",
+      timingPct: 86,
+      timingReason: "Possible in this year",
+    });
+    b = created.board;
+    const wired = plugWire(b, created.pathwayId, "c-local");
+    b = applyScoreToCrisis(wired.board, "c-local", { delta: -2, reason: "Strong relief" }, { Shortage: 1 });
+
+    // Without challengers: legacy mode does not hold, decisionsApiOnly holds
+    assert.equal(boardHolds(b, 2026), false);
+    assert.equal(boardHolds(b, 2026, { decisionsApiOnly: true }), true);
+
+    // Fail-closed: timingError blocks hold
+    const errored = setIngredientTiming(b, created.pathwayId, created.ingredientId, {
+      timingLevel: null,
+      timingError: "Assessment unavailable — retry",
+    });
+    assert.equal(boardHolds(errored, 2026, { decisionsApiOnly: true }), false);
+  });
+
+  it("applies per-ingredient R&D boosts, whole-pathway verdicts with convergence, and fail-closed pathwayTiming errors", () => {
+    const start = seedCrises(addTechTrack(createPathwayBoard(), "drones"), [
+      { id: "c-local", role: "local", name: "Shortage", meterKey: "Shortage", lamp: "red" },
+    ]);
+    start.pressureBase = { Shortage: 3 };
     const minted = mintStagedDraftsToPathway(start, [
       {
         techId: "drones",
@@ -730,6 +764,173 @@ describe("pathway board", () => {
     assert.equal(pwTiming.timingPct, 75); // 60 * 1.25 convergence
     assert.equal(pwTiming.timingLevel, "green");
     assert.equal(pwTiming.timingReason, "Combined operation needs clear battery swap logistics.");
+    // Fail-closed: whole-pathway timing error blocks boardHolds under decisionsApiOnly
+    const wired = plugWire(b, pwId, "c-local");
+    let scored = applyScoreToCrisis(wired.board, "c-local", { delta: -2, reason: "Strong relief" }, { Shortage: 1 });
+    assert.equal(boardHolds(scored, 2026, { decisionsApiOnly: true }), true);
+    scored = setPathwayTiming(scored, pwId, {
+      level: null,
+      pct: 0,
+      reason: "",
+      error: "Assessment unavailable — retry",
+      pending: false,
+    });
+    const errTiming = effectiveTiming(scored.pathways[pwId], scored.useCases, 2026);
+    assert.equal(errTiming.error, true);
+    assert.equal(errTiming.timingError, "Assessment unavailable — retry");
+    assert.equal(boardHolds(scored, 2026, { decisionsApiOnly: true }), false);
+  });
+
+  it("attaches arguments to individual ingredients, inherits them on pathways, and keeps them on unfuse/fuse", () => {
+    let b = createPathwayBoard({ year: 2026 });
+    const minted = mintStagedDraftsToPathway(b, [
+      {
+        techId: "battery",
+        title: "LFP Pack",
+        howText: "40 kWh LFP storage bank.",
+        timingLevel: "yellow",
+        arguments: [
+          {
+            id: "arg-draft-1",
+            claim: "Utility LFP battery packs already ship under $100/kWh in 2026.",
+            verdict: "accept",
+            reason: "Accepted player case",
+            pending: false,
+          },
+        ],
+      },
+      {
+        techId: "solar",
+        title: "Solar Array",
+        howText: "Rooftop PV array.",
+        timingLevel: "green",
+      },
+    ]);
+    b = minted.board;
+    const pwId = minted.pathwayId;
+    const [ing1Id, ing2Id] = minted.ingredientIds;
+    assert.deepEqual(b.pathways[pwId].ingredients[0].argumentIds, ["arg-draft-1"]);
+    assert.deepEqual(acceptedArgumentsForPathway(b, b.pathways[pwId]), [
+      "Utility LFP battery packs already ship under $100/kWh in 2026.",
+    ]);
+
+    // Attaching an argument directly to an ingredient also surfaces on the pathway
+    b = attachArgument(b, pwId, {
+      id: "arg-ing-2",
+      ingredientId: ing2Id,
+      claim: "Commercial PV inverters are standard hardware in 2026.",
+      verdict: "accept",
+      reason: "Accepted player case",
+    });
+    assert.deepEqual(b.pathways[pwId].ingredients[1].argumentIds, ["arg-ing-2"]);
+    assert.equal(acceptedArgumentsForPathway(b, b.pathways[pwId]).length, 2);
+
+    // Unfusing keeps the ingredient's argument attached to its spawned pathway
+    const unfused = unfuseIngredient(b, pwId, ing1Id);
+    assert.equal(unfused.ok, true);
+    assert.deepEqual(
+      acceptedArgumentsForPathway(unfused.board, unfused.board.pathways[unfused.pathwayId]),
+      ["Utility LFP battery packs already ship under $100/kWh in 2026."]
+    );
+    assert.deepEqual(acceptedArgumentsForPathway(unfused.board, unfused.board.pathways[pwId]), [
+      "Commercial PV inverters are standard hardware in 2026.",
+    ]);
+  });
+
+  it("scopes ingredient feasibility cases to that idea plus pathway-wide proof", () => {
+    let b = createPathwayBoard({ year: 2026 });
+    const minted = mintStagedDraftsToPathway(b, [
+      { techId: "battery", title: "LFP Pack", howText: "40 kWh LFP storage bank.", timingLevel: "yellow" },
+      { techId: "solar", title: "Solar Array", howText: "Rooftop PV array.", timingLevel: "yellow" },
+    ]);
+    b = minted.board;
+    const pwId = minted.pathwayId;
+    const [ingA, ingB] = minted.ingredientIds;
+    b = attachArgument(b, pwId, {
+      id: "arg-sib",
+      ingredientId: ingB,
+      claim: "Commercial PV inverters are standard hardware in 2026.",
+      verdict: "accept",
+    });
+    b = attachArgument(b, pwId, {
+      id: "arg-own",
+      ingredientId: ingA,
+      claim: "Utility LFP packs already ship under $100/kWh in 2026.",
+      verdict: "accept",
+    });
+    b = attachArgument(b, pwId, {
+      id: "arg-pw",
+      claim: "Combined storage-plus-PV plants are operating in 2026.",
+      verdict: "accept",
+    });
+    const pw = b.pathways[pwId];
+    const pack = pw.ingredients.find((ing) => ing.id === ingA);
+    assert.deepEqual(acceptedArgumentsAffectingIngredient(b, pw, pack), [
+      "Utility LFP packs already ship under $100/kWh in 2026.",
+      "Combined storage-plus-PV plants are operating in 2026.",
+    ]);
+    assert.deepEqual(acceptedArgumentsForIngredient(b, pack), [
+      "Utility LFP packs already ship under $100/kWh in 2026.",
+    ]);
+  });
+
+  it("initializes missing argument id lists when attaching or fusing", () => {
+    let b = createPathwayBoard({ year: 2026 });
+    const target = createPathway(b, { techId: "battery", title: "Pack", howText: "Storage bank." });
+    b = target.board;
+    const source = createPathway(b, { techId: "solar", title: "Array", howText: "Rooftop array." });
+    b = source.board;
+    delete b.pathways[target.pathwayId].argumentIds;
+    b = attachArgument(b, source.pathwayId, {
+      id: "arg-src",
+      claim: "Commercial PV inverters are standard hardware in 2026.",
+      verdict: "accept",
+    });
+    delete b.pathways[target.pathwayId].argumentIds;
+    const fused = fusePathways(b, target.pathwayId, source.pathwayId);
+    assert.equal(fused.ok, true);
+    assert.deepEqual(fused.board.pathways[target.pathwayId].argumentIds, ["arg-src"]);
+  });
+
+  it("keeps a dual-tech idea's accepted case on both minted ingredients", () => {
+    const b = createPathwayBoard({ year: 2026 });
+    const minted = mintStagedDraftsToPathway(b, [
+      {
+        techId: "ai",
+        title: "Drone AI (AI)",
+        howText: "AI routes inspections.",
+        arguments: [
+          {
+            id: "arg-pair",
+            claim: "Commercial inspection drones already fly scheduled routes in 2026.",
+            verdict: "accept",
+            reason: "Accepted player case",
+            pending: false,
+          },
+        ],
+      },
+      {
+        techId: "drones",
+        title: "Drones pair",
+        howText: "Paired drone craft.",
+        arguments: [
+          {
+            claim: "Commercial inspection drones already fly scheduled routes in 2026.",
+            verdict: "accept",
+            reason: "Accepted player case",
+            pending: false,
+          },
+        ],
+      },
+    ]);
+    const ings = minted.board.pathways[minted.pathwayId].ingredients;
+    assert.equal(ings.length, 2);
+    assert.deepEqual(acceptedArgumentsForIngredient(minted.board, ings[0]), [
+      "Commercial inspection drones already fly scheduled routes in 2026.",
+    ]);
+    assert.deepEqual(acceptedArgumentsForIngredient(minted.board, ings[1]), [
+      "Commercial inspection drones already fly scheduled routes in 2026.",
+    ]);
   });
 
   it("scopes idea arguments to ingredients, inherits them into Pathways, and preserves them across fuse/unfuse", () => {

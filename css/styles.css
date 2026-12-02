@@ -21060,7 +21060,8 @@ body.ontology-board .wb-idea-assess.is-yellow {
   background: rgba(234, 179, 8, 0.08);
 }
 
-body.ontology-board .wb-idea-assess.is-red {
+body.ontology-board .wb-idea-assess.is-red,
+body.ontology-board .wb-idea-assess.is-error {
   border-color: rgba(248, 113, 113, 0.42);
   background: rgba(239, 68, 68, 0.1);
 }
@@ -21201,6 +21202,7 @@ body.ontology-board .ontology-arg-context-reason {
   line-height: 1.4;
   color: var(--text-dim);
 }
+
 
 body.ontology-board .wb-idea-assess-reason {
   margin: 0;
@@ -21664,4 +21666,180 @@ body.ontology-board .ff-ideate-ing-thumb {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ===== FF_DECISIONS_API_ONLY (TypeSafe Jev decisions-only mode) ===== */
+
+html[data-decisions-api-only="1"] .side-tab-item:has(#tab-vision),
+html[data-decisions-api-only="1"] .side-tab-coinventor,
+html[data-decisions-api-only="1"] body:not(.is-quest-briefing) #side-vision,
+html[data-decisions-api-only="1"] #side-coinventor,
+html[data-decisions-api-only="1"] .vision-split-handle,
+html[data-decisions-api-only="1"] [data-ai-voice-header],
+html[data-decisions-api-only="1"] .read-aloud-bar,
+html[data-decisions-api-only="1"] [data-workbench-chat],
+html[data-decisions-api-only="1"] #ws-vision-mini,
+html[data-decisions-api-only="1"] #outcome-vision-root,
+html[data-decisions-api-only="1"] #challenge-vision-root,
+html[data-decisions-api-only="1"] #deploy-vision-root,
+html[data-decisions-api-only="1"] #btn-ask-ideas,
+html[data-decisions-api-only="1"] #btn-regen-scenarios,
+html[data-decisions-api-only="1"] #btn-regen-vision,
+html[data-decisions-api-only="1"] #hs-co-inventor-root,
+html[data-decisions-api-only="1"] #mp-co-inventor-root,
+html[data-decisions-api-only="1"] #ch-co-inventor-root,
+html[data-decisions-api-only="1"] #dep-co-inventor-root,
+html[data-decisions-api-only="1"] .wb-inv-art-box,
+html[data-decisions-api-only="1"] .wb-idea-thumb,
+html[data-decisions-api-only="1"] .ontology-art-strip,
+html[data-decisions-api-only="1"] .ontology-art-shimmer,
+html[data-decisions-api-only="1"] .ff-ideate-ing-thumb,
+html[data-decisions-api-only="1"] [data-action="wb-deal-ai"],
+html[data-decisions-api-only="1"] [data-action="wb-deal-discover-ai"],
+html[data-decisions-api-only="1"] [data-action="wb-deal-hmw-ai"],
+html[data-decisions-api-only="1"] [data-action="polish-how"],
+html[data-decisions-api-only="1"] [data-action="ask-co-inventor"],
+html[data-decisions-api-only="1"] [data-action="open-roadblock"],
+html[data-decisions-api-only="1"] [data-action="wb-remix-roadblock"],
+html[data-decisions-api-only="1"] body.is-quest-briefing #side-assessment,
+html[data-decisions-api-only="1"] body.is-quest-briefing #side-log,
+html[data-decisions-api-only="1"] body.is-quest-briefing #side-aitrace {
+  display: none !important;
+}
+
+html[data-decisions-api-only="1"] body.ontology-board .wb-inv-tile,
+html[data-decisions-api-only="1"] body.ontology-board .ff-deliver-card .wb-inv-tile.is-solo,
+html[data-decisions-api-only="1"] body.ontology-board .ff-deliver-card .wb-inv-tile.is-part {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+html[data-decisions-api-only="1"] body.ontology-board .wb-inv-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+html[data-decisions-api-only="1"] body.ontology-board .ff-deliver-card .wb-inv-caption {
+  padding: 0.55rem 0.7rem;
+}
+
+html[data-decisions-api-only="1"] body.is-quest-briefing #side-vision {
+  display: flex !important;
+}
+
+html[data-decisions-api-only="1"] body.ontology-board .side-tab-assessment,
+html[data-decisions-api-only="1"] #screen-workshop .vision-panel .side-tab-assessment {
+  display: inline-flex !important;
+}
+
+html[data-decisions-api-only="1"] #side-assessment:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ff-eval-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text, #eef2ff);
+  max-width: 100%;
+}
+
+.ff-eval-tag.is-green,
+.ff-eval-tag.is-good {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+}
+
+.ff-eval-tag.is-yellow,
+.ff-eval-tag.is-flat {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+}
+
+.ff-eval-tag.is-red,
+.ff-eval-tag.is-bad,
+.ff-eval-tag.is-error {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+.ff-eval-tag.is-pending {
+  background: rgba(124, 156, 255, 0.12);
+  border-color: rgba(124, 156, 255, 0.35);
+  color: #c7d2fe;
+}
+
+.ff-assess-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ff-assess-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ff-assess-status.is-green {
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.09);
+}
+
+.ff-assess-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ff-assess-section h4 {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #9aa4bf);
+}
+
+.ff-assess-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ff-assess-row-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.ff-assess-crisis-name,
+.ff-assess-crisis-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
