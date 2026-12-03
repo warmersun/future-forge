@@ -358,7 +358,7 @@ import {
   setBriefingDismissed,
   hasQuestBriefing,
   replayQuestBriefing,
-} from "./briefing-ui.js?v=calm-stage-2";
+} from "./briefing-ui.js?v=brief-meters-1";
 import {
   assessmentTabBadgeLevel,
   resolveWorkshopStage,
@@ -740,8 +740,8 @@ const state = {
   lastDeployRoll: null,
 };
 
-/** v15: persist mission.rules (local policy weather). Drop v14 slims that omitted them. */
-const STORAGE_SCENARIOS = "future-forge:scenarioCache:v15";
+/** v16: drop pre-overhaul scenario packs so 4-beat d13 quests and negative-polarity meters load cleanly. */
+const STORAGE_SCENARIOS = "future-forge:scenarioCache:v16";
 const STORAGE_SOLVED = "future-forge:solvedMissions";
 const STORAGE_RUNS = "future-forge:runReports";
 const STORAGE_LAST_RUN = "future-forge:lastRun";
@@ -4453,6 +4453,7 @@ function loadPersistedProgress() {
     localStorage.removeItem("future-forge:scenarioCache:v12");
     localStorage.removeItem("future-forge:scenarioCache:v13");
     localStorage.removeItem("future-forge:scenarioCache:v14");
+    localStorage.removeItem("future-forge:scenarioCache:v15");
   } catch {
     /* ignore */
   }
@@ -4463,9 +4464,12 @@ function loadPersistedProgress() {
       if (parsed && typeof parsed === "object") {
         for (const [gid, list] of Object.entries(parsed)) {
           if (!Array.isArray(list)) continue;
-          state.scenarioCache[gid] = list
+          const normalized = list
             .slice(0, SCENARIO_COUNT)
             .map((m) => normalizeMission(m, gid));
+          if (isScenarioCacheFresh(normalized)) {
+            state.scenarioCache[gid] = normalized;
+          }
         }
       }
     }
@@ -8826,6 +8830,15 @@ function paintMissionCards(list, { disabled = false } = {}) {
   });
 }
 
+function isScenarioCacheFresh(list) {
+  if (!Array.isArray(list) || !list.length) return false;
+  return list.every((m) => {
+    const id = String(m?.id || "");
+    if (id.startsWith("gen-")) return id.endsWith(`-${SCENARIO_PACK_REV}`);
+    return m?.source === "generated";
+  });
+}
+
 async function ensureScenarios(global, { force = false } = {}) {
   if (!global) return [];
   // Prefer last cached set (unless user asked for a fresh generation).
@@ -8833,13 +8846,8 @@ async function ensureScenarios(global, { force = false } = {}) {
   const cachedList = !force && state.scenarioCache[global.id]?.length
     ? state.scenarioCache[global.id]
     : null;
-  const cacheRevOk =
-    Array.isArray(cachedList) &&
-    cachedList.every((m) =>
-      String(m?.id || "").endsWith(`-${SCENARIO_PACK_REV}`)
-    );
-  if (cacheRevOk) {
-    return state.scenarioCache[global.id].slice(0, SCENARIO_COUNT);
+  if (isScenarioCacheFresh(cachedList)) {
+    return cachedList.slice(0, SCENARIO_COUNT);
   }
 
   // Product default: curated seed packs for every theme (not AI one-shots).
@@ -9027,7 +9035,7 @@ async function renderMissions({ force = false } = {}) {
     state.scenariosLoading = false;
     paintMissionCards(list, { disabled: false });
     renderProblemBrief(g, { drafting: false });
-    setMissionStatus("Tutorial Quest — Green film coats the Paddy Step Wells.");
+    setMissionStatus("Tutorial Quest — Fertilizer runoff fouling the Paddy Step Wells.");
     if (regenBtn) {
       regenBtn.disabled = true;
       regenBtn.textContent = "Generate new Quests";
@@ -9038,7 +9046,10 @@ async function renderMissions({ force = false } = {}) {
   // Brief is static — show immediately so the learner can read during drafting
   renderProblemBrief(g, { drafting: true });
 
-  const cached = !force && state.scenarioCache[g.id];
+  const cached =
+    !force && isScenarioCacheFresh(state.scenarioCache[g.id])
+      ? state.scenarioCache[g.id]
+      : null;
   const needsGenerate = force || !cached?.length;
 
   // Ready cache (last 4): clickable immediately — no network wait
