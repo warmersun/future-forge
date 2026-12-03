@@ -30,6 +30,7 @@ import {
   formatClerkLoginLine,
   setCloudProfileCache,
   getCloudProfileCache,
+  shouldPromptCloudSignIn,
 } from "./auth.js";
 
 describe("clerkFrontendApiHost", () => {
@@ -530,5 +531,14 @@ describe("client device handoff (offline browser behavior)", () => {
     assert.equal(await browser.auth.resumePendingDeviceHandshake(), false);
     assert.equal(browser.values.has(pendingKey), false);
     assert.equal(browser.statusCalls().length, 0);
+  });
+});
+
+describe("shouldPromptCloudSignIn", () => {
+  it("opens sign-in only for an unsigned player after Clerk is ready", () => {
+    assert.equal(shouldPromptCloudSignIn("sign_in_required", { ready: true, signedIn: false }), true);
+    assert.equal(shouldPromptCloudSignIn("sign_in_required", { ready: true, signedIn: true }), false);
+    assert.equal(shouldPromptCloudSignIn("sign_in_required", { ready: false, signedIn: false }), false);
+    assert.equal(shouldPromptCloudSignIn("package_reference_forbidden", { ready: true, signedIn: false }), false);
   });
 });

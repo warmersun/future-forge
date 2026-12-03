@@ -24,7 +24,14 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { workshopFailureText } from "./workshop-tools.js";
 import { getClientSessionId } from "./client-session.js";
 import { inventDraftFieldsForContext } from "./lean-coinvent-context.js";
-import { apiFetch, isClerkReady, openCloudSignIn } from "./auth.js";
+import {
+  apiFetch,
+  isClerkReady,
+  isClerkSignedIn,
+  openCloudSignIn,
+  refreshClerkToken,
+  shouldPromptCloudSignIn,
+} from "./auth.js";
 import { notifyQuotaDepleted, refreshAiUsage } from "./ai-usage.js";
 import { isSafeHttpUrl, renderChatMarkdown } from "./md-lite.js?v=voice-18";
 import { bindPackageMediaUrls, resolvePackageMediaUrl } from "./lesson-media.js?v=voice-18";
@@ -78,6 +85,9 @@ import { createLatencyTrace, markLatency, publicLatencyRecord } from "./coinvent
 function noteAiUsage() {
   refreshAiUsage(apiFetch).catch(() => {});
 }
+
+const SIGNED_IN_TUTOR_RETRY_MESSAGE =
+  "The tutor couldn't confirm this sign-in. Try the message again.";
 
 function cloudQuotaText(data) {
   const base = data?.message || data?.error || "Co-inventor unavailable";
@@ -1630,32 +1640,57 @@ export class CoInventor {
       };
       markLatency(trace, "auth_headers_start");
       let data = null;
-      if (this.transport) {
-        markLatency(trace, "auth_headers_done");
-        data = await this.transport(requestBody, {
-          signal: this._abort.signal,
-          requestId,
-          onEvent: (ev) => this._onStreamEvent(turn, ev, trace),
-        });
-      } else if (isConversationalStreamMode(mode)) {
-        const read = await postCoInvent(apiFetch, requestBody, {
-          signal: this._abort.signal,
-          requestId,
-          onEvent: (ev) => this._onStreamEvent(turn, ev, trace),
-          onResponse: () => markLatency(trace, "auth_headers_done"),
-        });
-        if (!this._turnCurrent(turn)) return;
-        if (read.kind === "error") {
-          const view = terminalTurnView({
-            aborted: Boolean(this._abort?.signal.aborted),
-            stopReason: this._stopReason,
-            preview: this._pendingPreview(),
-            errorMessage: read.data?.message,
+      let sessionRetried = false;
+      for (;;) {
+        data = null;
+        let denied = null;
+        if (this.transport) {
+          markLatency(trace, "auth_headers_done");
+          data = await this.transport(requestBody, {
+            signal: this._abort.signal,
+            requestId,
+            onEvent: (ev) => this._onStreamEvent(turn, ev, trace),
           });
-          if (view.cancelled) {
-            clearTimeout(deadline);
-            this._traceTurn(trace, requestBody, null, false, null, true);
-            if (view.message) {
+        } else if (isConversationalStreamMode(mode)) {
+          const read = await postCoInvent(apiFetch, requestBody, {
+            signal: this._abort.signal,
+            requestId,
+            onEvent: (ev) => this._onStreamEvent(turn, ev, trace),
+            onResponse: () => markLatency(trace, "auth_headers_done"),
+          });
+          if (!this._turnCurrent(turn)) return;
+          if (read.kind === "error") {
+            const view = terminalTurnView({
+              aborted: Boolean(this._abort?.signal.aborted),
+              stopReason: this._stopReason,
+              preview: this._pendingPreview(),
+              errorMessage: read.data?.message,
+            });
+            if (view.cancelled) {
+              clearTimeout(deadline);
+              this._traceTurn(trace, requestBody, null, false, null, true);
+              if (view.message) {
+                this._pending = null;
+                this.pushAssistant({
+                  message: view.message,
+                  proposals: emptyProposals(),
+                  teaching: [],
+                });
+              }
+              this._invalidateTurn(view.outcome === "timeout" ? "timeout" : "stop");
+              return;
+            }
+            if (view.unfinishedNote && this._pendingPreview()) {
+              const pending = this._pending;
+              const preview = this._pendingPreview();
+              this._pending = null;
+              this._unfinished.push({
+                requestId: pending.requestId,
+                text: preview,
+                note: view.unfinishedNote,
+              });
+              this._paintTransient();
+            } else {
               this._pending = null;
               this.pushAssistant({
                 message: view.message,
@@ -1663,68 +1698,54 @@ export class CoInventor {
                 teaching: [],
               });
             }
-            this._invalidateTurn(view.outcome === "timeout" ? "timeout" : "stop");
+            this._traceTurn(trace, requestBody, read.data, false, read.data?.error || "co_invent_failed", false);
+            noteAiUsage();
+            settle(false);
             return;
           }
-          if (view.unfinishedNote && this._pendingPreview()) {
-            const pending = this._pending;
-            const preview = this._pendingPreview();
-            this._pending = null;
-            this._unfinished.push({
-              requestId: pending.requestId,
-              text: preview,
-              note: view.unfinishedNote,
-            });
-            this._paintTransient();
-          } else {
-            this._pending = null;
-            this.pushAssistant({
-              message: view.message,
-              proposals: emptyProposals(),
-              teaching: [],
-            });
-          }
-          this._traceTurn(trace, requestBody, read.data, false, read.data?.error || "co_invent_failed", false);
-          noteAiUsage();
-          settle(false);
-          return;
+          data = read.data;
+          if (read.kind === "json" && !read.ok && data?.error) denied = data;
+        } else {
+          const res = await apiFetch("/api/co-invent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(requestBody),
+            signal: this._abort.signal,
+          });
+          markLatency(trace, "auth_headers_done");
+          data = await res.json();
+          if (!res.ok && data?.error) denied = data;
         }
-        data = read.data;
-        if (read.kind === "json" && !read.ok && data?.error) {
+        if (
+          denied?.error === "sign_in_required" &&
+          !sessionRetried &&
+          !this.transport &&
+          isClerkSignedIn()
+        ) {
+          sessionRetried = true;
+          const token = await refreshClerkToken();
+          if (token && this._turnCurrent(turn) && !this._abort?.signal.aborted) continue;
+        }
+        if (denied) {
           this._pending = null;
-          if (data.error === "sign_in_required" && isClerkReady()) openCloudSignIn();
+          if (shouldPromptCloudSignIn(denied.error, {
+            ready: isClerkReady(),
+            signedIn: isClerkSignedIn(),
+          })) openCloudSignIn();
+          const message = denied.error === "sign_in_required" && isClerkSignedIn()
+            ? SIGNED_IN_TUTOR_RETRY_MESSAGE
+            : cloudQuotaText(denied);
           this.pushAssistant({
-            message: cloudQuotaText(data),
+            message,
             proposals: emptyProposals(),
             teaching: [],
           });
-          this._traceTurn(trace, requestBody, data, false, data.error, false);
+          this._traceTurn(trace, requestBody, denied, false, denied.error, false);
           noteAiUsage();
           settle(false);
           return;
         }
-      } else {
-        const res = await apiFetch("/api/co-invent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(requestBody),
-          signal: this._abort.signal,
-        });
-        markLatency(trace, "auth_headers_done");
-        data = await res.json();
-        if (!res.ok && data?.error) {
-          this._pending = null;
-          if (data.error === "sign_in_required" && isClerkReady()) openCloudSignIn();
-          this.pushAssistant({
-            message: cloudQuotaText(data),
-            proposals: emptyProposals(),
-            teaching: [],
-          });
-          this._traceTurn(trace, requestBody, data, false, data.error, false);
-          noteAiUsage();
-          settle(false);
-          return;
-        }
+        break;
       }
       if (!this._turnCurrent(turn)) return;
       if (data?.error && !data.message) {

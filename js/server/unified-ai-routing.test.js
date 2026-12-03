@@ -19,6 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { it } from "node:test";
 import assert from "node:assert/strict";
+import { TUTOR_SIGN_IN_MESSAGE } from "./tutor-authority-message.mjs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:http";
@@ -64,9 +65,29 @@ it("routes Jev free and Grok metered requests independently on hosted server", {
       req.on("data", (c) => { raw += c; });
       req.on("end", () => {
         const parsed = raw ? JSON.parse(raw) : {};
+        const tutor = Boolean(parsed.context?.tutorMode || parsed.tutor);
+        if (tutor && parsed.context?.questId === "catalog-down") {
+          res.writeHead(503, { "content-type": "application/json" });
+          res.end(JSON.stringify({ ok: false, error: "package_authority_unavailable" }));
+          return;
+        }
+        if (tutor && auth !== VALID_JWT) {
+          res.writeHead(401, { "content-type": "application/json" });
+          res.end(JSON.stringify({ ok: false, error: "sign_in_required" }));
+          return;
+        }
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, context: parsed.context || {} }));
       });
+      return;
+    }
+    if (req.url?.startsWith("/api/quests/")) {
+      const id = decodeURIComponent(req.url.split("/").pop() || "");
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({
+        ok: true,
+        tile: { id, aiTutorContext: "Stay with the learner." },
+      }));
       return;
     }
     if (req.url?.startsWith("/api/quests")) {
@@ -116,6 +137,7 @@ it("routes Jev free and Grok metered requests independently on hosted server", {
       FF_PORT: String(gamePort),
       FF_HOST: "127.0.0.1",
       FF_CLOUD_AI: "1",
+      FF_PORTAL_QUESTS: "1",
       FF_PORTAL_URL: `http://127.0.0.1:${portalPort}`,
       FF_API_SECRET: "test-secret",
       FF_XAI_API_KEY: "xai-test-key",
@@ -229,6 +251,60 @@ it("routes Jev free and Grok metered requests independently on hosted server", {
   assert.equal(visionZeroBody.topUpUrl, "https://buy.stripe.com/test_20?client_reference_id=user_1");
   assert.equal(visionZeroBody.jevAvailable, true);
   assert.equal(portalCalls.reserve, 2);
+
+  // 8. Signed-in Grok tutor reaches quota, not the tutor sign-in sentence.
+  const tutorSignedIn = await fetch(`${gameOrigin}/api/co-invent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: VALID_JWT },
+    body: JSON.stringify({
+      mode: "chat",
+      aiEngine: "grok",
+      tutor: true,
+      messages: [{ role: "user", content: "help me start" }],
+      context: { tutorMode: true, questId: "lesson-1", isLearningModule: true },
+    }),
+  });
+  assert.equal(tutorSignedIn.status, 402);
+  const tutorSignedInBody = await tutorSignedIn.json();
+  assert.equal(tutorSignedInBody.error, "subscription_required");
+  assert.equal(tutorSignedInBody.message.includes(TUTOR_SIGN_IN_MESSAGE), false);
+  assert.equal(portalCalls.reserve, 3);
+
+  // 9. A missing bearer on a tutor turn is the sign-in sentence.
+  const tutorUnsigned = await fetch(`${gameOrigin}/api/co-invent`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      mode: "chat",
+      aiEngine: "grok",
+      tutor: true,
+      messages: [{ role: "user", content: "help me start" }],
+      context: { tutorMode: true, questId: "lesson-1", isLearningModule: true },
+    }),
+  });
+  assert.equal(tutorUnsigned.status, 401);
+  const tutorUnsignedBody = await tutorUnsigned.json();
+  assert.equal(tutorUnsignedBody.error, "sign_in_required");
+  assert.equal(tutorUnsignedBody.message, TUTOR_SIGN_IN_MESSAGE);
+  assert.equal(portalCalls.reserve, 3);
+
+  // 10. Catalog failure on a signed-in tutor turn is not rewritten as sign-in.
+  const tutorCatalog = await fetch(`${gameOrigin}/api/co-invent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: VALID_JWT },
+    body: JSON.stringify({
+      mode: "chat",
+      aiEngine: "grok",
+      tutor: true,
+      messages: [{ role: "user", content: "help me start" }],
+      context: { tutorMode: true, questId: "catalog-down", isLearningModule: true },
+    }),
+  });
+  assert.equal(tutorCatalog.status, 503);
+  const tutorCatalogBody = await tutorCatalog.json();
+  assert.equal(tutorCatalogBody.error, "package_authority_unavailable");
+  assert.equal(tutorCatalogBody.message.includes("Sign in"), false);
+  assert.equal(portalCalls.reserve, 3);
 });
 
 it("honors FF_DECISIONS_API_ONLY=1 operator override", { timeout: 25_000 }, async (t) => {

@@ -47,6 +47,7 @@ import {
 import { hasTypeSafeApiKey, resolveTypeSafeModel } from "./js/server/typesafe-client.mjs";
 import { evaluateWithJev } from "./js/server/jev-evaluator.mjs";
 import { createHostedAccountCache } from "./js/server/hosted-account-cache.mjs";
+import { tutorAuthorityMessage } from "./js/server/tutor-authority-message.mjs";
 import {
   buildWorldCard,
   resolveShot,
@@ -2756,6 +2757,7 @@ const server = http.createServer(async (req, res) => {
         ip,
         clerkUserId: portalUser?.userId || null,
         quotaGrant: portalUser?.quotaGrant || null,
+        authorization: req.headers.authorization || "",
       });
       return sendJson(res, result.ok ? 200 : result.status || 400, result);
     } catch (e) {
@@ -2781,6 +2783,7 @@ const server = http.createServer(async (req, res) => {
           ip,
           clerkUserId: portalUser?.userId || null,
           quotaGrant: portalUser?.quotaGrant || null,
+          authorization: req.headers.authorization || "",
         });
         return sendJson(res, result.ok ? 200 : result.status || 400, result);
       } catch (e) {
@@ -2991,9 +2994,11 @@ const server = http.createServer(async (req, res) => {
       }
       const tutorDenied = await applyOfficialTutor(req, body);
       if (tutorDenied) {
+        const error = tutorDenied.error || "sign_in_required";
         return sendJson(res, tutorDenied.status || 401, {
           ok: false,
-          error: tutorDenied.error || "sign_in_required",
+          error,
+          message: tutorAuthorityMessage(error),
           subscribeUrl: tutorDenied.subscribeUrl || undefined,
         });
       }
@@ -3134,15 +3139,11 @@ const server = http.createServer(async (req, res) => {
       turnLatency.mark("authority_done");
       if (tutorDenied) {
         recordTurnLatency(turnLatency, "denied");
+        const error = tutorDenied.error || "sign_in_required";
         return sendJson(res, tutorDenied.status || 401, {
-          error: tutorDenied.error || "sign_in_required",
+          error,
           source: "error",
-          message:
-            tutorDenied.error === "content_required"
-              ? "This lesson is paid content. It needs the Content plan."
-              : tutorDenied.error === "subscription_required"
-                ? "A subscription is required for this lesson."
-                : "Sign in to use the tutor on this lesson.",
+          message: tutorAuthorityMessage(error),
           subscribeUrl: tutorDenied.subscribeUrl || undefined,
           proposals: emptyProposals,
           teaching: [],
@@ -3352,7 +3353,7 @@ if (roomManager) {
       throw Object.assign(new Error(checked?.code || "package_revision_unavailable"), { status: 409 });
     }
     const guarded = portalQuestsEnabled() || CLOUD_AI
-      ? await portalQuestAuthority(body)
+      ? await portalQuestAuthority(body, { authorization: player?.authorization || "" })
       : await localQuestAuthority(body, { identity: { enabled: true, signedIn: Boolean(player?.clerkUserId), userId: player?.clerkUserId || null }, entitled: false });
     turnLatency.mark("authority_done");
     if (!guarded.ok) {

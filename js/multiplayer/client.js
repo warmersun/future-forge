@@ -23,10 +23,16 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { getClientSessionId } from "../client-session.js";
-import { apiFetch } from "../auth.js";
+import { apiFetch, currentClerkAuthorization } from "../auth.js";
 import { CO_INVENT_TURN_MS } from "../coinventor-stream.js?v=stream-1";
 
 const SS_KEY = "future-forge:roomSession";
+
+function withSeatAuthorization(payload) {
+  const authorization = currentClerkAuthorization();
+  if (!authorization) return payload;
+  return { ...payload, authorization };
+}
 
 export function loadRoomSession() {
   try {
@@ -335,7 +341,7 @@ export class RoomClient {
     this.ws.send(
       JSON.stringify({
         type: "request_ai",
-        payload: { ...payload, clientActionId },
+        payload: withSeatAuthorization({ ...payload, clientActionId }),
       })
     );
     return clientActionId;
@@ -439,7 +445,7 @@ export class RoomClient {
         socket.send(
           JSON.stringify({
             type: "request_ai",
-            payload: {
+            payload: withSeatAuthorization({
               mode: body.mode || "chat",
               messages: body.messages,
               context: body.context,
@@ -449,7 +455,8 @@ export class RoomClient {
               clientActionId,
               userLabel: body.userLabel,
               prompt: body.prompt,
-            },
+              ...(body.aiEngine ? { aiEngine: body.aiEngine } : {}),
+            }),
           })
         );
       } catch (e) {

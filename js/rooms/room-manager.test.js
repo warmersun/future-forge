@@ -23,6 +23,7 @@ import {
   RoomManager,
   randomRoomCode,
   normalizeRoomSettings,
+  rememberSeatAuthorization,
 } from "./room-manager.mjs";
 import { TECHS } from "../data.js";
 import { MIN_PLAYERS, MAX_PLAYERS } from "../sim/mp-session.js";
@@ -791,5 +792,25 @@ describe("room co-invent stream", () => {
     const done = await pending;
     assert.equal(done.ok, false);
     assert.equal(done.error, "cancelled");
+  });
+
+  it("keeps a seat bearer for portal authority and off the public snapshot", () => {
+    const rm = new RoomManager();
+    const created = rm.createRoom({
+      displayName: "Host",
+      clerkUserId: "user_1",
+      authorization: "secret-jwt",
+    });
+    const room = rm.rooms.get(created.code);
+    assert.equal(room.players[0].authorization, "Bearer secret-jwt");
+    assert.equal(JSON.stringify(created.snapshot).includes("secret-jwt"), false);
+    const rejoined = rm.joinRoom(created.code, {
+      playerToken: created.playerToken,
+      authorization: "Bearer next-jwt",
+    });
+    assert.equal(room.players[0].authorization, "Bearer next-jwt");
+    assert.equal(JSON.stringify(rejoined.snapshot).includes("next-jwt"), false);
+    rememberSeatAuthorization(room.players[0], "");
+    assert.equal(room.players[0].authorization, "Bearer next-jwt");
   });
 });

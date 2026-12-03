@@ -24,7 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { getClientSessionId } from "./client-session.js";
-import { apiFetch, isClerkReady, openCloudSignIn } from "./auth.js";
+import { apiFetch, isClerkReady, isClerkSignedIn, openCloudSignIn, shouldPromptCloudSignIn } from "./auth.js";
 import { notifyQuotaDepleted } from "./ai-usage.js";
 import { stopReadAloud } from "./read-aloud.js";
 import {
@@ -393,7 +393,9 @@ export function createVoiceCall(opts) {
       const err = String(event.error || "voice_error");
       if (isRecoverableVoiceError(err)) return;
       emit({ type: "error", error: err });
-      if (err === "sign_in_required" && isClerkReady()) openCloudSignIn();
+      if (shouldPromptCloudSignIn(err, { ready: isClerkReady(), signedIn: isClerkSignedIn() })) {
+        openCloudSignIn();
+      }
       hangup();
       setState("error", { error: err });
       return;
@@ -655,7 +657,9 @@ export function createVoiceCall(opts) {
       const data = await res.json().catch(() => ({}));
       if (signal.aborted) return;
       if (!res.ok) {
-        if (data.error === "sign_in_required" && isClerkReady()) openCloudSignIn();
+        if (shouldPromptCloudSignIn(data.error, { ready: isClerkReady(), signedIn: isClerkSignedIn() })) {
+          openCloudSignIn();
+        }
         throw new Error(cloudQuotaText(data));
       }
       session = data;

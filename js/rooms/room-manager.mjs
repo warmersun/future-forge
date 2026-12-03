@@ -245,7 +245,7 @@ export class RoomManager {
     return { ok: true, player, isHost };
   }
 
-  createRoom({ displayName, ip, clerkUserId, quotaGrant } = {}) {
+  createRoom({ displayName, ip, clerkUserId, quotaGrant, authorization } = {}) {
     this.sweep();
     if (this.rooms.size >= this.maxRooms) {
       return { ok: false, error: "server_full", status: 503 };
@@ -277,6 +277,7 @@ export class RoomManager {
           role: "host",
           clerkUserId: clerkUserId || null,
           quotaGrant: quotaGrant || null,
+          authorization: seatAuthorization(authorization),
         },
       ],
       settings: {
@@ -322,7 +323,7 @@ export class RoomManager {
     };
   }
 
-  joinRoom(code, { displayName, playerToken, ip, clerkUserId, quotaGrant } = {}) {
+  joinRoom(code, { displayName, playerToken, ip, clerkUserId, quotaGrant, authorization } = {}) {
     this.sweep();
     const room = this.rooms.get(String(code || "").toUpperCase());
     if (!room) return { ok: false, error: "room_not_found", status: 404 };
@@ -340,6 +341,7 @@ export class RoomManager {
         seat.connected = true;
         if (clerkUserId) seat.clerkUserId = clerkUserId;
         if (quotaGrant) seat.quotaGrant = quotaGrant;
+        rememberSeatAuthorization(seat, authorization);
         if (room.mp?.invents?.[seat.id]) {
           room.mp.invents[seat.id].connected = true;
         }
@@ -372,6 +374,7 @@ export class RoomManager {
         seat.displayName = name;
         if (clerkUserId) seat.clerkUserId = clerkUserId;
         if (quotaGrant) seat.quotaGrant = quotaGrant;
+        rememberSeatAuthorization(seat, authorization);
         if (room.mp?.invents?.[seat.id]) {
           room.mp.invents[seat.id].connected = true;
         }
@@ -408,6 +411,7 @@ export class RoomManager {
       role: "polymath",
       clerkUserId: clerkUserId || null,
       quotaGrant: quotaGrant || null,
+      authorization: seatAuthorization(authorization),
     });
     room.updatedAt = Date.now();
     this._emitRoomPlayers(room);
@@ -1071,6 +1075,10 @@ export class RoomManager {
   }
 
   async requestAi(room, player, payload = {}) {
+    if (payload && typeof payload === "object") {
+      rememberSeatAuthorization(player, payload.authorization);
+      delete payload.authorization;
+    }
     if (!room.mp) return { ok: false, error: "not_started" };
     if (!player) return { ok: false, error: "no_player" };
     if (activeSeatId(room.mp) !== player.id) {
@@ -1397,6 +1405,26 @@ export class RoomManager {
   stats() {
     return { rooms: this.rooms.size };
   }
+}
+
+/**
+ * Keep a seat's portal bearer in memory. Never copy it into snapshots.
+ * An empty value leaves the previous bearer in place.
+ * @param {object|null|undefined} player
+ * @param {unknown} raw
+ * @returns {string}
+ */
+export function rememberSeatAuthorization(player, raw) {
+  if (!player || typeof player !== "object") return "";
+  const header = seatAuthorization(raw);
+  if (header) player.authorization = header;
+  return player.authorization || "";
+}
+
+function seatAuthorization(raw) {
+  const value = String(raw || "").trim();
+  if (!value) return "";
+  return /^bearer\s+/i.test(value) ? value : `Bearer ${value}`;
 }
 
 function cleanName(n) {

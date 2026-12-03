@@ -187,6 +187,23 @@ export function isClerkSignedIn() {
   return true;
 }
 
+/**
+ * Open the sign-in flow only when this denial is an auth miss and the
+ * player is not already signed in. A live session must not be sent back
+ * through sign-in because Clerk has finished booting.
+ * @param {string} [error]
+ * @param {{ ready?: boolean, signedIn?: boolean }} [state]
+ */
+export function shouldPromptCloudSignIn(error, { ready = false, signedIn = false } = {}) {
+  return error === "sign_in_required" && Boolean(ready) && !signedIn;
+}
+
+/** Bearer for a room seat. Empty when the stored session is missing or expired. */
+export function currentClerkAuthorization() {
+  if (!handshakeJwt || storedJwtExpired()) return "";
+  return `Bearer ${handshakeJwt}`;
+}
+
 export function invalidateClerkSession() {
   if (!handshakeJwt) return;
   writeStoredJwt(null);
@@ -314,19 +331,43 @@ async function loadCloudProfileForChip() {
 /**
  * @returns {Promise<string|null>}
  */
+async function clerkSessionToken(clerk, { skipCache = false } = {}) {
+  if (!clerk?.session || typeof clerk.session.getToken !== "function") return "";
+  try {
+    const token = await clerk.session.getToken(skipCache ? { skipCache: true } : undefined);
+    return token || "";
+  } catch {
+    return "";
+  }
+}
+
+function storeClerkToken(token) {
+  if (!token) return null;
+  if (token !== handshakeJwt) writeStoredJwt(token);
+  return token;
+}
+
+/**
+ * Force a fresh Clerk session token. Used when a signed-in tutor turn is
+ * rejected because the request left without a usable bearer.
+ * @returns {Promise<string|null>}
+ */
+export async function refreshClerkToken() {
+  const clerk = hostedClerk ? getClerk() : null;
+  const fresh = await clerkSessionToken(clerk, { skipCache: true });
+  if (fresh) return storeClerkToken(fresh);
+  if (storedJwtExpired()) return null;
+  return handshakeJwt;
+}
+
+/**
+ * @returns {Promise<string|null>}
+ */
 export async function getClerkToken() {
   const clerk = hostedClerk ? getClerk() : null;
-  if (clerk?.session) {
-    try {
-      const token = await clerk.session.getToken();
-      if (token) {
-        if (token !== handshakeJwt) writeStoredJwt(token);
-        return token;
-      }
-    } catch {
-      /* use the stored session token */
-    }
-  }
+  let token = await clerkSessionToken(clerk);
+  if (!token) token = await clerkSessionToken(clerk, { skipCache: true });
+  if (token) return storeClerkToken(token);
   if (storedJwtExpired()) return null;
   return handshakeJwt;
 }

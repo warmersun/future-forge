@@ -67,6 +67,7 @@ import {
   resolveQuestPackagesDir,
 } from "../js/server/quest-package-resolver.mjs";
 import { createQuestRequestAuthority } from "../js/server/quest-request-authority.mjs";
+import { tutorAuthorityMessage } from "../js/server/tutor-authority-message.mjs";
 import { createHostedPackageResolverFromEnv } from "../js/server/hosted-package-resolver.mjs";
 import { parsePackageRef } from "../js/server/package-paths.mjs";
 import { SCENE_PROSE, SCENE_PROSE_CAPSULE } from "../js/scene-prose.js";
@@ -3830,15 +3831,11 @@ const server = http.createServer(async (req, res) => {
       if (!prepared.ok) {
         turnLatency.mark("authority_done");
         recordTurnLatency(turnLatency, "denied");
+        const error = prepared.error || "sign_in_required";
         return sendJson(res, prepared.status || 401, {
-          error: prepared.error || "sign_in_required",
+          error,
           source: "error",
-          message:
-            prepared.error === "content_required"
-              ? "This lesson is paid content. It needs the Content plan."
-              : prepared.error === "subscription_required"
-                ? "A subscription is required for this lesson."
-                : "Sign in to use the tutor on this lesson.",
+          message: tutorAuthorityMessage(error),
           subscribeUrl:
             prepared.error === "content_required" || prepared.error === "subscription_required"
               ? subscribeUrlFromEnv()
