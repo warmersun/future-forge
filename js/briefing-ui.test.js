@@ -22,6 +22,7 @@ import assert from "node:assert/strict";
 import {
   briefingOwnsRoot,
   briefingStorageKey,
+  extractBriefingMeters,
   hasQuestBriefing,
   isBriefingDismissed,
   lastBriefingPaint,
@@ -419,5 +420,87 @@ describe("briefing-ui paint", () => {
     assert.equal(lastMode, "walk");
     assert.equal(body.classList.contains("is-quest-briefing"), true);
     assert.equal(briefingOwnsRoot(root), true);
+  });
+
+  it("extracts crisis meters from both normalized and structured missions", () => {
+    const norm = extractBriefingMeters({
+      pressure: { "Missed Asteroids": 3, "Warning Delay": 2 },
+      pressureDesc: {
+        "Missed Asteroids": "Sunward objects slip past ground telescopes unnoticed.",
+        "Warning Delay": "Slow orbit checks leave cities little time to prepare.",
+      },
+    });
+    assert.equal(norm.length, 2);
+    assert.equal(norm[0].label, "Missed Asteroids");
+    assert.equal(norm[0].value, 3);
+    assert.match(norm[0].description, /ground telescopes/);
+
+    const structured = extractBriefingMeters({
+      pressure: {
+        local: { label: "Untreated Fevers", pressure: 3, description: "Patients wait days for answers." },
+        support: { label: "Market Panic", pressure: 2, description: "Rumors empty the trading floor." },
+      },
+    });
+    assert.equal(structured.length, 2);
+    assert.equal(structured[1].label, "Market Panic");
+    assert.equal(structured[1].value, 2);
+  });
+
+  it("shows crisis meters only on the final beat of the walkthrough", () => {
+    installDom();
+    const root = fakeEl("vision-canvas-wrap");
+    const listeners = [];
+    root.addEventListener = (type, fn) => {
+      if (type === "click") listeners.push(fn);
+    };
+    const mission = {
+      id: "q-meters-final",
+      place: "Survey Desk",
+      briefMd: [
+        "## The place",
+        "",
+        "Analysts missed a fast rock coming from the daytime sky.",
+        "",
+        "## What's in the way",
+        "",
+        "Ground telescopes cannot look near the sun.",
+        "",
+        "## The bigger problem",
+        "",
+        "City-killer asteroids can arrive with days of warning.",
+        "",
+        "## Your job",
+        "",
+        "Spot sunward asteroids weeks earlier so orbits can be checked.",
+      ].join("\n"),
+      pressure: {
+        "Blind-Spot Rocks": 3,
+        "Late Warnings": 2,
+      },
+      pressureDesc: {
+        "Blind-Spot Rocks": "Objects approaching from near the sun go unseen.",
+        "Late Warnings": "Short notice leaves no time for civil protection.",
+      },
+    };
+    const snap = paintQuestBriefing(root, mission, { storage: memStore() });
+    assert.equal(snap.beats.length, 4);
+    assert.equal(snap.index, 0);
+    const overlay = root.querySelector(".quest-briefing-overlay");
+    assert.ok(overlay);
+    assert.equal(overlay.innerHTML.includes("quest-briefing-meters"), false);
+
+    // Jump straight to Beat 4 (index 3) via dot click
+    const dotBtn = fakeEl("quest-briefing-dot");
+    dotBtn.setAttribute("data-brief", "dot");
+    dotBtn.setAttribute("data-brief-i", "3");
+    root.contains = () => true;
+    dotBtn.closest = () => dotBtn;
+    listeners[0]({ target: dotBtn, preventDefault() {} });
+
+    assert.equal(lastBriefingPaint().index, 3);
+    assert.match(overlay.innerHTML, /quest-briefing-meters/);
+    assert.match(overlay.innerHTML, /Blind-Spot Rocks/);
+    assert.match(overlay.innerHTML, /3\/5/);
+    assert.match(overlay.innerHTML, /Objects approaching from near the sun/);
   });
 });

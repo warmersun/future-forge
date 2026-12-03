@@ -208,12 +208,12 @@ describe("lobby write / suspend", () => {
 });
 
 describe("packRulesForMission", () => {
-  it("restores the Cedar Junction piece-rate lock by title", () => {
+  it("restores the automation transition rule by title", () => {
     const r = packRulesForMission({
       globalId: "automation",
-      title: "Aisles that pick themselves",
+      title: "Robotic sorting lines idling thousands of shift workers",
     });
-    assert.equal(r?.[0]?.id, "piece-rate-follows-robots");
+    assert.equal(r?.[0]?.id, "paid-transition-gap");
   });
 });
 

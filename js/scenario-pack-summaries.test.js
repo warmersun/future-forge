@@ -47,6 +47,6 @@ describe("scenario pack summaries", () => {
     const g = globalById("rogue-si");
     const list = localScenariosForGlobal(g, { count: 1, salt: 0 });
     assert.ok(Array.isArray(list[0]?.rules) && list[0].rules.length);
-    assert.equal(list[0].rules[0].id, "override-lock");
+    assert.equal(list[0].rules[0].id, "eval-deadline-pressure");
   });
 });

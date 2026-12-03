@@ -8893,17 +8893,14 @@ async function ensureScenarios(global, { force = false } = {}) {
           year: GAME.startYear,
           depthCharacter: global.depthCharacter || undefined,
           guidance:
-            "Quests are local crisis episodes under this theme. Each quest scene MUST include: (1) lived local harm in a concrete place, (2) a local driver of the theme problem (not only how people shelter from it). " +
+            "Quests are concrete, on-topic crisis episodes under this theme. Write in dead-simple plain English — no cryptic vignettes, no 'Who designs…' riddles, no boilerplate. " +
             "Different geographies, stakeholders, and angles. Inventable with emerging tech. " +
-            "For source themes (air pollution, emissions, short-termism, etc.), pure shelter-only framing is incomplete — the driver must still be visible in the scene. " +
-            SCENE_PROSE +
-            " " +
             BRIEF_MD_RECIPE +
-            " Each Quest also needs briefMd with those three headings, and suggestedWhy for each suggested tech. " +
-            " Crisis meter names (pressure keys) are shown on the HUD: plain English, 1–3 words, spaces allowed — e.g. Dirty air, Sick days, Truck exhaust. " +
-            "Each present pressure role should also include description: 1–3 everyday sentences of what that meter means in this place (not the generic local/global/support lecture). " +
+            " Each Quest needs briefMd with those exact four headings (## The place, ## What's in the way, ## The bigger problem, ## Your job — 1–2 plain sentences each), 3–5 fitting suggested techs, and a concrete suggestedWhy for each suggested tech. " +
+            "Crisis meter names (pressure keys) MUST name BAD things (higher = worse, 5 collapses): e.g. Dirty Air, Missed Threats, Public Distrust, Income Loss — NEVER positive labels like Trust, Jobs, Safety, or Access. " +
+            "Each present pressure role MUST include description: 1 plain sentence explaining what gets worse in this place as the meter climbs. " +
             "Never camelCase or jargon ids (not AlleyPM, BenzeneSpikes, GensetHours). " +
-            "Challenges must match the theme's true scale. Asteroid = civilization-class NEO / planetary defense, not a village siren. Nuclear = strategic misjudgment risk.",
+            "Challenges must match the theme's true frontline scale: Asteroid = planetary defense & impact warning; Nuclear = early-warning & escalation control; Chem-Bio = DNA screening & pathogen/precursor defense; Rogue SI = frontier AI oversight & control.",
         },
       }),
     });

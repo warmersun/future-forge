@@ -27,6 +27,7 @@ import { excerptFromBrief, isSafeHttpUrl, plainTextFromMarkdown } from "./md-lit
 export const BRIEF_BEAT_ROLES = [
   "job",
   "place",
+  "obstacle",
   "strain",
   "hint",
   "other",
@@ -45,13 +46,14 @@ export const BRIEF_BEAT_CAPS = {
 
 const ROLE_SET = new Set(BRIEF_BEAT_ROLES);
 
-/** Canonical walkthrough order (story first, invent job last). */
-const ROLE_ORDER = ["place", "strain", "hint", "other", "job"];
+/** Canonical walkthrough order (story first, obstacle, bigger problem, invent job last). */
+const ROLE_ORDER = ["place", "obstacle", "strain", "hint", "other", "job"];
 
 const HEADING_ROLE = {
   "your job": "job",
   "your brief": "job",
   "the place": "place",
+  "what's in the way": "obstacle",
   "the bigger problem": "strain",
   "what's strained": "strain",
   "a hint": "hint",
@@ -154,9 +156,9 @@ export function outcomeJobFromMission(mission, opts = {}) {
 }
 
 /**
- * Three-line recap after the walk (place / bigger problem / job).
+ * Compact recap after the walk (place / what's in the way / bigger problem / job).
  * @param {BriefBeat[]|null|undefined} beats
- * @returns {{ place: string, strain: string, job: string }}
+ * @returns {{ place: string, obstacle: string, strain: string, job: string }}
  */
 export function compactRecapFromBeats(beats) {
   const list = Array.isArray(beats) ? beats : [];
@@ -170,18 +172,20 @@ export function compactRecapFromBeats(beats) {
   };
   return {
     place: take("place"),
+    obstacle: take("obstacle"),
     strain: take("strain"),
     job: take("job"),
   };
 }
 
-/** Prompt paste: three-heading player brief. Short. Author chooses the telling. */
+/** Prompt paste: four-heading player brief. Short, plain English. */
 export const BRIEF_MD_RECIPE = [
-  "QUEST BRIEF (mission.briefMd, Markdown). Less is more. Cut anything the reader does not need. Do not pad to a word count.",
-  "Headings in this order, nothing else:",
-  "## The place — one instance of the global problem. One paragraph is enough. A blank line starts another card, so add one only if the instance is unclear without it.",
-  "## The bigger problem — what the global problem is, in everyday words.",
-  "## Your job — optional. An outcome to invent, or which emTech, capability, and use case fit this place. Not a law, a ban, or a bill.",
+  "QUEST BRIEF (mission.briefMd, Markdown). Plain everyday English. Short sentences. Cut anything the reader does not need.",
+  "Headings in this order:",
+  "## The place — 1–2 plain sentences: who is stuck, where, and what just failed.",
+  "## What's in the way — 1–2 plain sentences: the real bottleneck or why existing fixes fail here.",
+  "## The bigger problem — 1–2 plain sentences: how this connects to the global problem.",
+  "## Your job — 1 concrete sentence: the outcome to invent (not a law, ban, or boilerplate).",
 ].join(" ");
 
 /**
@@ -366,7 +370,9 @@ export function briefBeatImagePrompt(beat, opts = {}) {
     .slice(0, 160);
   const role = beat?.role || "place";
   let lead = `Lived scene in ${place}.`;
-  if (role === "strain") {
+  if (role === "obstacle") {
+    lead = `The practical obstacle blocking a fix in ${place}.`;
+  } else if (role === "strain") {
     lead = `Visible human strain and pressure in ${place}.`;
   } else if (role === "hint") {
     lead = `A clue in everyday life in ${place}. No product, no finished invention.`;
@@ -450,6 +456,7 @@ export function deriveBriefBeats(briefMd, opts = {}) {
   /** @type {Record<string, BriefBeat[]>} */
   const buckets = {
     place: [],
+    obstacle: [],
     strain: [],
     hint: [],
     other: [],
@@ -623,6 +630,8 @@ function titleForRole(role) {
   switch (role) {
     case "job":
       return "Your job";
+    case "obstacle":
+      return "What's in the way";
     case "strain":
       return "The bigger problem";
     case "hint":
@@ -832,7 +841,7 @@ function mergeToCap(beats, cap) {
  * @param {BriefBeat[]} out
  */
 function findMergeIndex(out) {
-  const rank = { job: 0, hint: 1, strain: 2, other: 4, place: 5 };
+  const rank = { job: 0, hint: 1, strain: 2, obstacle: 3, other: 4, place: 5 };
   let bestI = -1;
   let bestRank = 99;
   let bestLen = 1;

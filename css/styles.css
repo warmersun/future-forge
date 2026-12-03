@@ -12300,6 +12300,85 @@ body.is-quest-briefing .workshop-layout > .vision-panel:has(.vision-canvas-wrap.
 .quest-briefing-invent-spacer {
   grid-column: 3;
 }
+.quest-briefing-meters {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  pointer-events: auto;
+}
+.quest-briefing-meters-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+.quest-briefing-meters-note {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #94a3b8;
+}
+.quest-briefing-meter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.45rem;
+}
+.quest-briefing-meter {
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(8, 13, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+}
+.quest-briefing-meter-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.quest-briefing-meter-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.quest-briefing-meter-val {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fbbf24;
+  font-variant-numeric: tabular-nums;
+}
+.quest-briefing-meter-pips {
+  display: flex;
+  gap: 0.22rem;
+  margin: 0.32rem 0 0.35rem;
+}
+.quest-briefing-meter-pip {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.quest-briefing-meter-pip.is-filled {
+  background: #f59e0b;
+}
+.quest-briefing-meter-pip.is-filled.is-high {
+  background: #f87171;
+}
+.quest-briefing-meter-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #e2e8f0;
+}
 
 .quest-job-line {
   margin: 0.35rem 0 0.15rem;

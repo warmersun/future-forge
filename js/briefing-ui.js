@@ -74,6 +74,7 @@ const artInflight = new Map();
  *   jobLine: string,
  *   place: string,
  *   globalId: string,
+ *   meters: Array<{ label: string, value: number, winMax: number, description: string }>,
  *   index: number,
  *   mode: "walk" | "off",
  *   onChange: ((snap: BriefingSnapshot) => void) | null,
@@ -296,6 +297,7 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
   });
   const place = String(mission?.place || "").trim();
   const globalId = String(opts.globalId || mission?.globalId || "").trim();
+  const meters = extractBriefingMeters(mission);
   const dismissed = isBriefingDismissed(missionId, opts.storage);
   if (dismissed) markQuestBriefed(missionId);
 
@@ -311,6 +313,7 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
       jobLine,
       place,
       globalId,
+      meters,
       index: 0,
       mode: dismissed ? "off" : "walk",
       onChange: typeof opts.onChange === "function" ? opts.onChange : null,
@@ -323,6 +326,7 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
     rec.jobLine = jobLine;
     rec.place = place;
     rec.globalId = globalId;
+    rec.meters = meters;
     rec.missionId = missionId;
     rec.sceneEl = sceneEl;
     if (typeof opts.onChange === "function") rec.onChange = opts.onChange;
@@ -586,7 +590,123 @@ function paintWalkOverlay(overlay, rec) {
   }
   syncWalkKicker(overlay, speak, rec.beats[rec.index]);
   body.innerHTML = overlayCaptionHtml(rec.beats[rec.index]);
+  syncWalkMeters(overlay, nav, rec);
   nav.innerHTML = renderWalkNavInner(rec);
+}
+
+/**
+ * Extract 0–5 crisis meters (label, value, winMax, description) from either a
+ * normalized mission ({ pressure: { Label: 3 }, pressureDesc: { Label: "..." } })
+ * or a structured mission ({ pressure: { local: { label, pressure, description } } }).
+ * @param {object|null|undefined} mission
+ * @returns {Array<{ label: string, value: number, winMax: number, description: string }>}
+ */
+export function extractBriefingMeters(mission) {
+  if (!mission || typeof mission !== "object") return [];
+  const raw = mission.pressure && typeof mission.pressure === "object" ? mission.pressure : null;
+  const out = [];
+  if (raw) {
+    const descs =
+      mission.pressureDesc && typeof mission.pressureDesc === "object"
+        ? mission.pressureDesc
+        : {};
+    const wins =
+      mission.winMax && typeof mission.winMax === "object" ? mission.winMax : {};
+    for (const [key, val] of Object.entries(raw)) {
+      if (val && typeof val === "object" && !Array.isArray(val)) {
+        const label = String(val.label || val.name || key || "").trim();
+        if (!label) continue;
+        const num = Number(val.pressure ?? val.value ?? 2);
+        const value = Number.isFinite(num) ? Math.max(0, Math.min(5, Math.round(num))) : 2;
+        const wm = Number(val.winMax ?? 1);
+        const winMax = Number.isFinite(wm) ? Math.max(0, Math.min(5, Math.round(wm))) : 1;
+        const description = String(val.description || val.desc || descs[label] || "").trim();
+        out.push({ label, value, winMax, description });
+      } else if (typeof val === "number" && Number.isFinite(val)) {
+        const label = String(key || "").trim();
+        if (!label) continue;
+        const value = Math.max(0, Math.min(5, Math.round(val)));
+        const wm = Number(wins[label] ?? 1);
+        const winMax = Number.isFinite(wm) ? Math.max(0, Math.min(5, Math.round(wm))) : 1;
+        const description = String(descs[label] || "").trim();
+        out.push({ label, value, winMax, description });
+      }
+    }
+  } else if (mission.crisisMeters && typeof mission.crisisMeters === "object") {
+    const roles = ["local", "global", "support"];
+    for (const role of roles) {
+      const val = mission.crisisMeters[role];
+      if (!val) continue;
+      const label =
+        typeof val === "object"
+          ? String(val.label || val.name || "").trim()
+          : String(val).trim();
+      if (!label) continue;
+      const description =
+        typeof val === "object" ? String(val.description || val.desc || "").trim() : "";
+      out.push({
+        label,
+        value: role === "local" ? 3 : 2,
+        winMax: 1,
+        description,
+      });
+    }
+  }
+  return out.slice(0, 4);
+}
+
+function shouldShowWalkMeters(rec) {
+  if (!Array.isArray(rec?.meters) || !rec.meters.length) return false;
+  return rec.index >= rec.beats.length - 1;
+}
+
+function renderWalkMetersInnerHtml(rec) {
+  const cards = rec.meters
+    .map((m) => {
+      const pips = Array.from({ length: 5 }, (_, idx) => {
+        const filled = idx < m.value;
+        const warn = filled && m.value >= 3 ? " is-high" : "";
+        return `<span class="quest-briefing-meter-pip${filled ? " is-filled" : ""}${warn}" aria-hidden="true"></span>`;
+      }).join("");
+      const desc = m.description
+        ? `<p class="quest-briefing-meter-desc">${escapeHtml(m.description)}</p>`
+        : "";
+      return `<div class="quest-briefing-meter">
+          <div class="quest-briefing-meter-top">
+            <span class="quest-briefing-meter-label">${escapeHtml(m.label)}</span>
+            <span class="quest-briefing-meter-val" aria-label="Starts at ${m.value} out of 5">${m.value}/5</span>
+          </div>
+          <div class="quest-briefing-meter-pips" aria-hidden="true">${pips}</div>
+          ${desc}
+        </div>`;
+    })
+    .join("");
+  return `<div class="quest-briefing-meters-head">
+        <span>Crisis meters to bring down</span>
+        <span class="quest-briefing-meters-note">higher is worse · 5 collapses</span>
+      </div>
+      <div class="quest-briefing-meter-list">${cards}</div>`;
+}
+
+function renderWalkMetersHtml(rec) {
+  if (!shouldShowWalkMeters(rec)) return "";
+  return `<div class="quest-briefing-meters" aria-label="Crisis meters">${renderWalkMetersInnerHtml(rec)}</div>`;
+}
+
+function syncWalkMeters(overlay, nav, rec) {
+  let existing = overlay.querySelector(".quest-briefing-meters");
+  if (!shouldShowWalkMeters(rec)) {
+    existing?.remove();
+    return;
+  }
+  if (!existing) {
+    existing = document.createElement("div");
+    existing.className = "quest-briefing-meters";
+    existing.setAttribute("aria-label", "Crisis meters");
+    if (overlay.insertBefore) overlay.insertBefore(existing, nav);
+    else overlay.appendChild(existing);
+  }
+  existing.innerHTML = renderWalkMetersInnerHtml(rec);
 }
 
 /**
@@ -670,6 +790,7 @@ function renderRecap(rec) {
   const recap = compactRecapFromBeats(rec.beats);
   const sections =
     recapSection("The place", recap.place) +
+    recapSection("What's in the way", recap.obstacle) +
     recapSection("The bigger problem", recap.strain);
   const essay = essayWithoutJob(rec.briefMd);
   const full = essay
@@ -744,9 +865,11 @@ function renderWalk(rec) {
       )}</span></div>`
     : "";
   const caption = overlayCaptionHtml(beat);
+  const meters = renderWalkMetersHtml(rec);
   return `${kicker}<div class="quest-briefing-speak">
       <div class="quest-briefing-body" aria-live="polite">${caption}</div>
     </div>
+    ${meters}
     <div class="quest-briefing-nav">${renderWalkNavInner(rec)}</div>`;
 }
 

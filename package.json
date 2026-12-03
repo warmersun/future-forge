@@ -20,6 +20,7 @@
     "check:portal-spa": "node --test portal/app.test.js portal/functions/*.test.js",
     "check:quest-id": "node scripts/check-quest-id.mjs",
     "check:briefs": "node scripts/check-problem-briefs.mjs",
+    "check:seeds": "node scripts/check-scenario-seeds.mjs",
     "check:vision-prompts": "node scripts/check-vision-prompts.mjs",
     "generate:quests": "node scripts/generate-scenario-seeds.mjs",
     "generate:quests:local": "node scripts/generate-scenario-seeds.mjs --local-only",

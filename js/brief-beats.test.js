@@ -67,6 +67,8 @@ describe("brief-beats headings", () => {
     assert.equal(roleFromHeading("Your job"), "job");
     assert.equal(roleFromHeading("Your brief"), "job");
     assert.equal(roleFromHeading("The place"), "place");
+    assert.equal(roleFromHeading("What's in the way"), "obstacle");
+    assert.equal(roleFromHeading("What’s in the way"), "obstacle");
     assert.equal(roleFromHeading("The bigger problem"), "strain");
     assert.equal(roleFromHeading("A hint"), "hint");
     assert.equal(roleFromHeading("What just became possible"), "other");
@@ -535,5 +537,33 @@ describe("job line and stills", () => {
     });
     assert.match(ex, /Amina/);
     assert.equal(ex.includes("**"), false);
+  });
+
+  it("orders What's in the way between The place and The bigger problem", () => {
+    const md = [
+      "## The place",
+      "",
+      "The sky-survey team missed a fast rock coming from the sunward glare.",
+      "",
+      "## What's in the way",
+      "",
+      "Ground telescopes cannot look near the sun without blinding their sensors.",
+      "",
+      "## The bigger problem",
+      "",
+      "City-killer asteroids can approach from the daytime sky with days of warning.",
+      "",
+      "## Your job",
+      "",
+      "Spot sunward asteroids weeks earlier so teams can track their orbits.",
+    ].join("\n");
+    const beats = deriveBriefBeats(md);
+    assert.deepEqual(
+      beats.map((b) => b.role),
+      ["place", "obstacle", "strain", "job"]
+    );
+    assert.equal(beats[1].title, "What's in the way");
+    const recap = compactRecapFromBeats(beats);
+    assert.match(recap.obstacle, /blinding their sensors/);
   });
 });

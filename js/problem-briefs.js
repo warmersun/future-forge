@@ -29,11 +29,11 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 export const PROBLEM_BRIEFS = {
   "rogue-si": {
     currentState:
-      "Scoring systems already outvote the person who still signs: trauma discharge, call routing, water cuts, night buses. Frontier labs also race: models help write the next model, and a pause in one place is a lead for another. Full “superintelligence” is not here; locked overrides and racing evals already are.",
+      "Autonomous AI agents already write code, run cyber defenses, and trade power faster than human teams can audit. Frontier labs also race ahead while safety verification lags behind training scale. Full superintelligence is not here yet; systems that outrun human oversight already are.",
     rootCauses:
-      "Liability and contracts punish human overrides; races reward speed over a reachable stop; evaluation of open-ended systems is hard; once a score is the path, reverse is costly. A ban on the tool does not unlock the last call.",
+      "Commercial and national races reward speed over verification; autonomous agents act in milliseconds while human review takes hours; testing a system inside an environment it can modify lets failures hide; opaque clusters make outside checks hard.",
     warnings:
-      "A smarter model that still grays the override is not a fix. Prefer a human-in-the-loop that still works this year, audit trails, and narrow scopes. Do not invent as if a treaty or an unplug is the invent, or as if full autonomous AGI is already reliable infrastructure.",
+      "A smarter model with the same broken oversight is not a fix. Prefer verifiable sandboxes, fast human override paths, hardware-backed audits, and narrow control bounds that work this year—not wishful bans or hand-wavy treaties.",
   },
   genocide: {
     currentState:
