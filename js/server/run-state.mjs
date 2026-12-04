@@ -205,6 +205,13 @@ export function sanitizePlay(raw) {
     focusedTechId: sanitizeQuestId(raw.focusedTechId),
     ideas: sanitizeIdeaCache(raw.ideas),
     sparkBatches: sanitizeSparkBatches(raw.sparkBatches),
+    ...(raw.pathwayEasePaid && typeof raw.pathwayEasePaid === "object"
+      ? { pathwayEasePaid: sanitizePathwayEasePaid(raw.pathwayEasePaid) }
+      : {}),
+    ...(Array.isArray(raw.rules) ? { rules: sanitizeRules(raw.rules) } : {}),
+    ...(raw.workbench && typeof raw.workbench === "object"
+      ? { workbench: sanitizeWorkbench(raw.workbench) }
+      : {}),
   };
   const suppliedRef = raw.packageRef ?? play.mission?.packageRef;
   if (suppliedRef != null) {
@@ -221,6 +228,230 @@ export function sanitizePlay(raw) {
     if (reflection.trim() && !looksInline(reflection)) play.reflection = reflection;
   }
   return play;
+}
+
+function sanitizePathwayEasePaid(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out = {};
+  let n = 0;
+  for (const [key, val] of Object.entries(raw)) {
+    if (n >= 12) break;
+    const k = clipStr(key, 40).trim();
+    if (!k || !val || looksInline(k)) continue;
+    out[k] = true;
+    n += 1;
+  }
+  return out;
+}
+
+function sanitizeRules(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const item of raw.slice(0, 16)) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const label = clipStr(item.label, 140).trim();
+    const id = clipStr(item.id, 80).trim();
+    if (!label && !id) continue;
+    const body = clipStr(item.body, 600);
+    if (looksInline(label) || looksInline(body)) continue;
+    const rule = {
+      ...(id ? { id } : {}),
+      label: label || id,
+      ...(body ? { body } : {}),
+      ...(item.status === "suspended" || item.status === "active" ? { status: item.status } : {}),
+      ...(typeof item.origin === "string" && item.origin ? { origin: clipStr(item.origin, 40) } : {}),
+      ...(typeof item.source === "string" && item.source ? { source: clipStr(item.source, 40) } : {}),
+      ...(optionalInt(item.year, 2020, 2300) != null ? { year: optionalInt(item.year, 2020, 2300) } : {}),
+      ...(typeof item.actor === "string" && item.actor ? { actor: clipStr(item.actor, 80) } : {}),
+      ...(typeof item.suspendedBy === "string" && item.suspendedBy
+        ? { suspendedBy: clipStr(item.suspendedBy, 80) }
+        : {}),
+      ...(Array.isArray(item.effects)
+        ? {
+            effects: item.effects
+              .map((e) => clipStr(e, 60).trim())
+              .filter((e) => e && !looksInline(e))
+              .slice(0, 12),
+          }
+        : {}),
+    };
+    out.push(rule);
+  }
+  return out;
+}
+
+function sanitizeWorkbenchArguments(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const arg of raw.slice(0, 8)) {
+    if (!arg || typeof arg !== "object" || Array.isArray(arg)) continue;
+    const claim = clipStr(arg.claim, 500).trim();
+    if (!claim || looksInline(claim)) continue;
+    const verdict =
+      arg.verdict === "accept" || arg.verdict === "reject" ? arg.verdict : null;
+    out.push({
+      id: clipStr(arg.id, 80) || `arg-${out.length + 1}`,
+      claim,
+      ...(verdict ? { verdict } : {}),
+      ...(typeof arg.reason === "string" && arg.reason && !looksInline(arg.reason)
+        ? { reason: clipStr(arg.reason, 400) }
+        : {}),
+      pending: false,
+    });
+  }
+  return out;
+}
+
+function sanitizeWorkbenchIdea(raw, idx) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const id = clipStr(raw.id, 96).trim();
+  const title = clipStr(raw.title, 120).trim();
+  const howText = clipStr(raw.howText, 1200).trim();
+  if (!id || !howText || looksInline(howText) || looksInline(title)) return null;
+  const techId = raw.techId ? sanitizeQuestId(raw.techId) : null;
+  const proposedTechId = raw.proposedTechId ? sanitizeQuestId(raw.proposedTechId) : null;
+  const world = ["bits", "atoms", "split", "plain"].includes(raw.world) ? raw.world : null;
+  const techStatus = ["committed", "proposed", "unbound", "plain"].includes(raw.techStatus)
+    ? raw.techStatus
+    : null;
+  const timingLevel =
+    raw.timingLevel === "green" || raw.timingLevel === "yellow" || raw.timingLevel === "red"
+      ? raw.timingLevel
+      : null;
+  const artUrl =
+    typeof raw.artUrl === "string" && raw.artUrl && !looksInline(raw.artUrl) && !/data:image/i.test(raw.artUrl)
+      ? clipStr(raw.artUrl, 500)
+      : null;
+  const rdFactor = Number(raw.rdBoost?.factor);
+  const rdBoost =
+    raw.rdBoost && typeof raw.rdBoost === "object" && Number.isFinite(rdFactor) && rdFactor > 0
+      ? {
+          factor: Math.min(10, Math.max(1, Math.round(rdFactor * 100) / 100)),
+          ...(typeof raw.rdBoost.label === "string" ? { label: clipStr(raw.rdBoost.label, 60) } : {}),
+        }
+      : null;
+  const args = sanitizeWorkbenchArguments(raw.arguments);
+  return {
+    id,
+    method: ["seed", "sit", "scamper"].includes(raw.method) ? raw.method : "seed",
+    lens: clipStr(raw.lens || "seed", 40),
+    lensLabel: clipStr(raw.lensLabel || "Idea", 64),
+    author: raw.author === "ai" ? "ai" : "player",
+    title: title || howText.slice(0, 52),
+    howText,
+    techId,
+    ...(proposedTechId ? { proposedTechId } : {}),
+    ...(techStatus ? { techStatus } : {}),
+    secondaryTechId: null,
+    useCaseIds: Array.isArray(raw.useCaseIds)
+      ? raw.useCaseIds.map((x) => clipStr(x, 96).trim()).filter(Boolean).slice(0, 8)
+      : [],
+    ...(world ? { world } : {}),
+    eases: clipStr(raw.eases, 80),
+    imagePrompt: looksInline(raw.imagePrompt) ? "" : clipStr(raw.imagePrompt, 400),
+    artUrl,
+    artId: raw.artId ? clipStr(raw.artId, 120) : null,
+    artPending: false,
+    timingLevel,
+    timingPct: optionalInt(raw.timingPct, 0, 100),
+    timingReason: looksInline(raw.timingReason) ? "" : clipStr(raw.timingReason, 400),
+    ...(raw.timingReasonCode ? { timingReasonCode: clipStr(raw.timingReasonCode, 60) } : {}),
+    timingPending: false,
+    ...(raw.needsTimingAssess ? { needsTimingAssess: true } : {}),
+    ...(raw.linkedMilestoneId ? { linkedMilestoneId: clipStr(raw.linkedMilestoneId, 96) } : {}),
+    ...(optionalInt(raw.linkedMilestoneYear, 2000, 2300) != null
+      ? { linkedMilestoneYear: optionalInt(raw.linkedMilestoneYear, 2000, 2300) }
+      : {}),
+    ...(raw.linkedMilestoneStatus
+      ? { linkedMilestoneStatus: clipStr(raw.linkedMilestoneStatus, 32) }
+      : {}),
+    ...(raw.linkedMilestoneLabel
+      ? { linkedMilestoneLabel: clipStr(raw.linkedMilestoneLabel, 140) }
+      : {}),
+    ...(raw.beyondForecasts ? { beyondForecasts: true } : {}),
+    rdBoost,
+    collectorCardId: raw.collectorCardId ? clipStr(raw.collectorCardId, 96) : null,
+    seedLabel: clipStr(raw.seedLabel, 80),
+    ...(args.length ? { arguments: args } : {}),
+  };
+}
+
+function sanitizeWorkbench(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const rawIdeas = Array.isArray(raw.ideas)
+    ? raw.ideas
+    : Array.isArray(raw.drafts)
+      ? raw.drafts
+      : [];
+  const ideas = [];
+  const seenIds = new Set();
+  for (let i = 0; i < rawIdeas.length && ideas.length < 24; i += 1) {
+    const clean = sanitizeWorkbenchIdea(rawIdeas[i], i);
+    if (!clean || seenIds.has(clean.id)) continue;
+    seenIds.add(clean.id);
+    ideas.push(clean);
+  }
+  const customClues = Array.isArray(raw.customClues)
+    ? raw.customClues
+        .slice(0, 12)
+        .filter((c) => c && typeof c === "object" && c.id && c.title)
+        .map((c) => ({
+          id: clipStr(c.id, 80),
+          badge: clipStr(c.badge || "Field note", 40),
+          title: clipStr(c.title, 140),
+          detail: clipStr(c.detail || "", 260),
+        }))
+    : [];
+  const aiHmwOptions = Array.isArray(raw.aiHmwOptions)
+    ? raw.aiHmwOptions
+        .slice(0, 6)
+        .filter((o) => o && typeof o === "object" && o.howText)
+        .map((o) => ({
+          id: clipStr(o.id || "", 80),
+          tag: clipStr(o.tag || "How Might We", 40),
+          howText: clipStr(o.howText, 280),
+        }))
+    : [];
+  const wb = {
+    boardFlow: raw.boardFlow === "problem-first" ? "problem-first" : "tech-first",
+    showTechHints: Boolean(raw.showTechHints),
+    started: Boolean(raw.started || ideas.length > 0),
+    flow: ["quick", "double-diamond", "sit", "scamper"].includes(raw.flow) ? raw.flow : "quick",
+    step: ["picker", "discover", "define", "ideate", "deliver"].includes(raw.step)
+      ? raw.step
+      : "picker",
+    ideateTechId: raw.ideateTechId ? sanitizeQuestId(raw.ideateTechId) : null,
+    ideasFilter: ["active", "all", "plain", "unbound"].includes(raw.ideasFilter)
+      ? raw.ideasFilter
+      : "active",
+    selectedUseCaseIds: Array.isArray(raw.selectedUseCaseIds)
+      ? raw.selectedUseCaseIds.map((x) => clipStr(x, 96).trim()).filter(Boolean).slice(0, 24)
+      : [],
+    diamond: raw.diamond === "solution" ? "solution" : "problem",
+    selectedClueIds: Array.isArray(raw.selectedClueIds)
+      ? raw.selectedClueIds.map((x) => clipStr(x, 96)).filter(Boolean).slice(0, 12)
+      : [],
+    cluesTouched: Boolean(raw.cluesTouched),
+    customClues,
+    aiHmwOptions,
+    dismissedHmwKeys: Array.isArray(raw.dismissedHmwKeys)
+      ? raw.dismissedHmwKeys.map((x) => clipStr(x, 280)).filter(Boolean).slice(0, 24)
+      : [],
+    hmwBrief: clipStr(raw.hmwBrief, 280),
+    hmwLocked: Boolean(raw.hmwLocked),
+    scarcityFocus: clipStr(raw.scarcityFocus, 140),
+    activeMethod: ["seed", "sit", "scamper"].includes(raw.activeMethod) ? raw.activeMethod : "seed",
+    sitLens: clipStr(raw.sitLens || "subtraction", 40),
+    scamperLetters: Array.isArray(raw.scamperLetters)
+      ? raw.scamperLetters.map((l) => clipStr(l, 2).toUpperCase()).filter(Boolean).slice(0, 3)
+      : ["S", "C", "R"],
+    targetPathwayId: raw.targetPathwayId ? clipStr(raw.targetPathwayId, 96) : null,
+    ideas,
+    ...(Number.isFinite(Number(raw.savedAt)) && Number(raw.savedAt) > 0
+      ? { savedAt: Math.trunc(Number(raw.savedAt)) }
+      : {}),
+  };
+  return wb;
 }
 
 function sanitizeIdeaCache(raw) {

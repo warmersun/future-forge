@@ -208,4 +208,111 @@ describe("Continue workshop snapshots", () => {
     assert.equal(ing.artId, "art-geo-watch", "artId kept for cache restore");
     assert.equal(ing.imagePrompt, "Geothermal control room");
   });
+
+  it("round-trips unassigned Workbench ideas, selectedUseCaseIds, rules, and pathwayEasePaid through snapshotForWire + parseRunStateBody", () => {
+    let b = createPathwayBoard();
+    b.crises["crisis-local"] = {
+      id: "crisis-local",
+      role: "local",
+      name: "Missed Early Cases",
+      meterKey: "Missed Early Cases",
+      description: "Early signs go missed.",
+      lamp: "red",
+      initialLamp: "red",
+    };
+    b = addTechTrack(b, "materials");
+    b = addTechTrack(b, "ai");
+    const uc = addCustomUseCase(b, {
+      techId: "materials",
+      title: "Saliva biomarker coating",
+      blurb: "Room-temperature assay coating",
+      world: "atoms",
+      milestoneYear: 2026,
+    });
+    b = uc.board;
+    const made = createPathway(b, {
+      techId: "ai",
+      title: "Clinic speech screener",
+      howText: "Local AI flags early speech pauses.",
+      world: "bits",
+    });
+    b = projectToTiles(plugWire(made.board, made.pathwayId, "crisis-local").board);
+
+    const wire = snapshotForWire({
+      questId: "st-jude-memory",
+      year: 2026,
+      tutor: false,
+      runId: "run-wb-1",
+      board: b,
+      play: {
+        focusedTechId: "materials",
+        pathwayEasePaid: { local: true },
+        rules: [
+          {
+            id: "rule-lobby-1",
+            label: "15-minute preventive screen",
+            body: "Clinics reserve screening slots.",
+            status: "active",
+            origin: "lobby",
+            effects: ["screening_access"],
+          },
+        ],
+        workbench: {
+          boardFlow: "tech-first",
+          started: true,
+          flow: "quick",
+          step: "ideate",
+          ideateTechId: "materials",
+          ideasFilter: "active",
+          selectedUseCaseIds: [uc.id],
+          hmwBrief: "How might we screen early in 15 minutes?",
+          hmwLocked: true,
+          savedAt: 1796410000000,
+          ideas: [
+            {
+              id: "idea-mat-1",
+              method: "seed",
+              lens: "seed",
+              lensLabel: "💡 Seed · Yours",
+              author: "player",
+              title: "Nano-porous saliva strip",
+              howText: "Strip binds early amyloid markers during a routine checkup.",
+              techId: "materials",
+              techStatus: "committed",
+              useCaseIds: [uc.id],
+              world: "atoms",
+              artUrl: "data:image/png;base64," + "B".repeat(2000),
+              artId: "art-mat-strip",
+              timingLevel: "yellow",
+              timingPct: 58,
+              timingReason: "Stretch in 2026.",
+              rdBoost: { factor: 1.5, label: "1.5× R&D" },
+              arguments: [
+                { id: "arg-1", claim: "Published 2025 clinical pilot.", verdict: "accept", reason: "Verified.", pending: false },
+              ],
+            },
+          ],
+        },
+      },
+    });
+    assert.ok(!JSON.stringify(wire).includes("data:image"), "inline workbench draft art stripped on wire");
+
+    const parsed = parseRunStateBody(wire);
+    assert.equal(parsed.ok, true, parsed.error);
+    assert.deepEqual(parsed.state.play.pathwayEasePaid, { local: true });
+    assert.equal(parsed.state.play.rules.length, 1);
+    assert.equal(parsed.state.play.rules[0].label, "15-minute preventive screen");
+    assert.deepEqual(parsed.state.play.workbench.selectedUseCaseIds, [uc.id]);
+    assert.equal(parsed.state.play.workbench.ideateTechId, "materials");
+    assert.equal(parsed.state.play.workbench.ideas.length, 1);
+    const idea = parsed.state.play.workbench.ideas[0];
+    assert.equal(idea.id, "idea-mat-1");
+    assert.equal(idea.techId, "materials");
+    assert.deepEqual(idea.useCaseIds, [uc.id]);
+    assert.equal(idea.artUrl, null, "data URL stripped");
+    assert.equal(idea.artId, "art-mat-strip", "artId preserved for cache restore");
+    assert.equal(idea.rdBoost.factor, 1.5);
+    assert.equal(idea.arguments.length, 1);
+    assert.equal(idea.arguments[0].verdict, "accept");
+  });
 });

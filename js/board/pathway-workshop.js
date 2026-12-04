@@ -432,6 +432,7 @@ export function createPathwayWorkshop(api) {
   let wbDiamond = "problem";
   let wbIdeateTechId = null;
   let wbIdeasFilter = "active";
+  let wbLastSavedAt = 0;
   let wbConvCollapsed = false;
   let wbSelectedClueIds = [];
   let wbCluesTouched = false;
@@ -476,50 +477,66 @@ export function createPathwayWorkshop(api) {
     return id ? `ff.workbench.v1:${id}` : "";
   }
 
-  function persistLocalWorkbench() {
+  function buildCompactWorkbenchState() {
+    const compactIdeas = wbDrafts.slice(0, WORKBENCH_IDEA_CAP).map((d) => ({
+      ...d,
+      artPending: false,
+      artUrl:
+        typeof d.artUrl === "string" && d.artUrl.startsWith("data:")
+          ? null
+          : d.artUrl || null,
+      ...(Array.isArray(d.arguments)
+        ? { arguments: d.arguments.filter((a) => a && !a.pending) }
+        : {}),
+    }));
+    const rawRunId = api.getRunId?.();
+    const runId = typeof rawRunId === "string" && rawRunId ? rawRunId : null;
+    return {
+      boardFlow,
+      showTechHints,
+      started: wbStarted,
+      flow: wbFlow,
+      step: wbStep,
+      ideateTechId: wbIdeateTechId,
+      ideasFilter: wbIdeasFilter,
+      selectedUseCaseIds: selectedIds().slice(0, 24),
+      convCollapsed: wbConvCollapsed,
+      diamond: wbDiamond,
+      selectedClueIds: wbSelectedClueIds.slice(0, 12),
+      cluesTouched: wbCluesTouched,
+      customClues: wbCustomClues.slice(0, 12),
+      aiHmwOptions: wbAiHmwOptions.slice(0, 6),
+      dismissedHmwKeys: wbDismissedHmwKeys.slice(0, 24),
+      hmwBrief: wbHmwBrief,
+      hmwLocked: wbHmwLocked,
+      scarcityFocus: wbScarcityFocus,
+      activeMethod: wbMethod,
+      sitLens: wbSitLens,
+      scamperLetters: [...wbScamperLetters],
+      targetPathwayId: wbTargetPathwayId,
+      ideas: compactIdeas,
+      ...(runId ? { runId } : {}),
+      savedAt: wbLastSavedAt || Date.now(),
+    };
+  }
+
+  function exportWorkbenchState() {
+    return buildCompactWorkbenchState();
+  }
+
+  function persistLocalWorkbench(opts = {}) {
+    wbLastSavedAt = Date.now();
     const storage = browserStorage();
-    if (!storage) return;
     const key = wbStorageKey();
-    if (!key) return;
-    try {
-      const compactIdeas = wbDrafts.slice(0, WORKBENCH_IDEA_CAP).map((d) => ({
-        ...d,
-        artPending: false,
-        artUrl:
-          typeof d.artUrl === "string" && d.artUrl.startsWith("data:")
-            ? null
-            : d.artUrl || null,
-        ...(Array.isArray(d.arguments)
-          ? { arguments: d.arguments.filter((a) => a && !a.pending) }
-          : {}),
-      }));
-      const payload = {
-        boardFlow,
-        showTechHints,
-        started: wbStarted,
-        flow: wbFlow,
-        step: wbStep,
-        ideateTechId: wbIdeateTechId,
-        ideasFilter: wbIdeasFilter,
-        convCollapsed: wbConvCollapsed,
-        diamond: wbDiamond,
-        selectedClueIds: wbSelectedClueIds.slice(0, 12),
-        cluesTouched: wbCluesTouched,
-        customClues: wbCustomClues.slice(0, 12),
-        aiHmwOptions: wbAiHmwOptions.slice(0, 6),
-        dismissedHmwKeys: wbDismissedHmwKeys.slice(0, 24),
-        hmwBrief: wbHmwBrief,
-        hmwLocked: wbHmwLocked,
-        scarcityFocus: wbScarcityFocus,
-        activeMethod: wbMethod,
-        sitLens: wbSitLens,
-        scamperLetters: wbScamperLetters,
-        targetPathwayId: wbTargetPathwayId,
-        ideas: compactIdeas,
-      };
-      storage.setItem(key, JSON.stringify(payload));
-    } catch {
-      /* storage optional */
+    if (storage && key) {
+      try {
+        storage.setItem(key, JSON.stringify(buildCompactWorkbenchState()));
+      } catch {
+        /* storage optional */
+      }
+    }
+    if (!opts?.silentCloud) {
+      api.onWorkbenchChange?.();
     }
   }
 
@@ -547,6 +564,7 @@ export function createPathwayWorkshop(api) {
     wbDiamond = "problem";
     wbIdeateTechId = null;
     wbIdeasFilter = "active";
+    wbLastSavedAt = 0;
     wbConvCollapsed = false;
     wbSelectedClueIds = [];
     wbCluesTouched = false;
@@ -577,100 +595,119 @@ export function createPathwayWorkshop(api) {
     if (clearStorage) clearLocalWorkbenchStorage();
   }
 
-  function restoreLocalWorkbench() {
-    resetWorkbenchMemory(false);
+  function readLocalWorkbenchSnapshot() {
     const storage = browserStorage();
-    if (!storage) return;
+    if (!storage) return null;
     const key = wbStorageKey();
-    if (!key) return;
+    if (!key) return null;
     try {
       const raw = storage.getItem(key);
-      if (!raw) return;
+      if (!raw) return null;
       const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object") return;
-      if (parsed.boardFlow === "problem-first" || parsed.boardFlow === "tech-first") {
-        boardFlow = parsed.boardFlow;
-      }
-      showTechHints = Boolean(parsed.showTechHints);
-      const rawTechId =
-        typeof parsed.ideateTechId === "string"
-          ? parsed.ideateTechId
-          : Array.isArray(parsed.techPair) && parsed.techPair[0]
-            ? String(parsed.techPair[0])
-            : Array.isArray(parsed.convPair) && parsed.convPair[0]
-              ? String(parsed.convPair[0])
-              : "";
-      wbIdeateTechId = rawTechId && techById(rawTechId) ? rawTechId : null;
-      if (["active", "all", "plain", "unbound"].includes(parsed.ideasFilter)) {
-        wbIdeasFilter = parsed.ideasFilter;
-      }
-      wbConvCollapsed = Boolean(parsed.convCollapsed);
-      if (["quick", "double-diamond", "sit", "scamper"].includes(parsed.flow)) {
-        wbFlow = parsed.flow;
-      }
-      if (["picker", "discover", "define", "ideate", "deliver"].includes(parsed.step)) {
-        wbStep = parsed.step;
-      }
-      wbStarted = Boolean(parsed.started || (wbStep && wbStep !== "picker"));
-      if (parsed.diamond === "problem" || parsed.diamond === "solution") {
-        wbDiamond = parsed.diamond;
-      }
-      if (Array.isArray(parsed.selectedClueIds)) {
-        wbSelectedClueIds = parsed.selectedClueIds.map(String).slice(0, 12);
-      }
-      wbCluesTouched = Boolean(parsed.cluesTouched);
-      if (Array.isArray(parsed.customClues)) {
-        wbCustomClues = parsed.customClues
-          .filter((c) => c && typeof c === "object" && c.id && c.title)
-          .slice(0, 12);
-      }
-      if (Array.isArray(parsed.aiHmwOptions)) {
-        wbAiHmwOptions = parsed.aiHmwOptions
-          .filter((o) => o && typeof o === "object" && o.howText)
-          .slice(0, 6);
-      }
-      if (Array.isArray(parsed.dismissedHmwKeys)) {
-        wbDismissedHmwKeys = parsed.dismissedHmwKeys.map(String).filter(Boolean).slice(0, 24);
-      }
-      if (typeof parsed.hmwBrief === "string") {
-        wbHmwBrief = parsed.hmwBrief.slice(0, 280);
-      }
-      wbHmwLocked = Boolean(parsed.hmwLocked);
-      if (typeof parsed.scarcityFocus === "string") {
-        wbScarcityFocus = parsed.scarcityFocus.slice(0, 140);
-      }
-      if (["seed", "sit", "scamper"].includes(parsed.activeMethod)) {
-        wbMethod = parsed.activeMethod;
-      } else {
-        wbMethod = "seed";
-      }
-      if (SIT_LENSES.some((l) => l.id === parsed.sitLens)) {
-        wbSitLens = parsed.sitLens;
-      }
-      if (Array.isArray(parsed.scamperLetters)) {
-        const clean = parsed.scamperLetters
-          .map((l) => String(l).toUpperCase())
-          .filter((id) => SCAMPER_LENSES.some((l) => l.id === id))
-          .slice(0, 3);
-        if (clean.length) wbScamperLetters = clean;
-      }
-      if (typeof parsed.targetPathwayId === "string" && parsed.targetPathwayId) {
-        wbTargetPathwayId = parsed.targetPathwayId;
-      }
-      const storedList = Array.isArray(parsed.ideas)
-        ? parsed.ideas
-        : Array.isArray(parsed.drafts)
-          ? parsed.drafts
-          : [];
-      if (storedList.length) {
-        wbDrafts = storedList
-          .filter((d) => d && typeof d === "object" && d.id && d.title && d.howText)
-          .slice(0, WORKBENCH_IDEA_CAP);
-        if (wbDrafts.length) wbStarted = true;
-      }
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
     } catch {
-      /* ignore corrupt local storage */
+      return null;
     }
+  }
+
+  function applyWorkbenchSnapshot(parsed, currentBoard = null) {
+    if (!parsed || typeof parsed !== "object") return false;
+    if (parsed.boardFlow === "problem-first" || parsed.boardFlow === "tech-first") {
+      boardFlow = parsed.boardFlow;
+    }
+    showTechHints = Boolean(parsed.showTechHints);
+    const rawTechId =
+      typeof parsed.ideateTechId === "string"
+        ? parsed.ideateTechId
+        : Array.isArray(parsed.techPair) && parsed.techPair[0]
+          ? String(parsed.techPair[0])
+          : Array.isArray(parsed.convPair) && parsed.convPair[0]
+            ? String(parsed.convPair[0])
+            : "";
+    wbIdeateTechId = rawTechId && techById(rawTechId) ? rawTechId : null;
+    if (["active", "all", "plain", "unbound"].includes(parsed.ideasFilter)) {
+      wbIdeasFilter = parsed.ideasFilter;
+    }
+    wbConvCollapsed = Boolean(parsed.convCollapsed);
+    if (["quick", "double-diamond", "sit", "scamper"].includes(parsed.flow)) {
+      wbFlow = parsed.flow;
+    }
+    if (["picker", "discover", "define", "ideate", "deliver"].includes(parsed.step)) {
+      wbStep = parsed.step;
+    }
+    wbStarted = Boolean(parsed.started || (wbStep && wbStep !== "picker"));
+    if (parsed.diamond === "problem" || parsed.diamond === "solution") {
+      wbDiamond = parsed.diamond;
+    }
+    if (Array.isArray(parsed.selectedUseCaseIds)) {
+      const cleanUcs = parsed.selectedUseCaseIds.map(String).filter(Boolean).slice(0, 24);
+      selectedUseCaseIds = currentBoard?.useCases
+        ? cleanUcs.filter((id) => Boolean(currentBoard.useCases?.[id]))
+        : cleanUcs;
+    }
+    if (Array.isArray(parsed.selectedClueIds)) {
+      wbSelectedClueIds = parsed.selectedClueIds.map(String).slice(0, 12);
+    }
+    wbCluesTouched = Boolean(parsed.cluesTouched);
+    if (Array.isArray(parsed.customClues)) {
+      wbCustomClues = parsed.customClues
+        .filter((c) => c && typeof c === "object" && c.id && c.title)
+        .slice(0, 12);
+    }
+    if (Array.isArray(parsed.aiHmwOptions)) {
+      wbAiHmwOptions = parsed.aiHmwOptions
+        .filter((o) => o && typeof o === "object" && o.howText)
+        .slice(0, 6);
+    }
+    if (Array.isArray(parsed.dismissedHmwKeys)) {
+      wbDismissedHmwKeys = parsed.dismissedHmwKeys.map(String).filter(Boolean).slice(0, 24);
+    }
+    if (typeof parsed.hmwBrief === "string") {
+      wbHmwBrief = parsed.hmwBrief.slice(0, 280);
+    }
+    wbHmwLocked = Boolean(parsed.hmwLocked);
+    if (typeof parsed.scarcityFocus === "string") {
+      wbScarcityFocus = parsed.scarcityFocus.slice(0, 140);
+    }
+    if (["seed", "sit", "scamper"].includes(parsed.activeMethod)) {
+      wbMethod = parsed.activeMethod;
+    } else {
+      wbMethod = "seed";
+    }
+    if (SIT_LENSES.some((l) => l.id === parsed.sitLens)) {
+      wbSitLens = parsed.sitLens;
+    }
+    if (Array.isArray(parsed.scamperLetters)) {
+      const clean = parsed.scamperLetters
+        .map((l) => String(l).toUpperCase())
+        .filter((id) => SCAMPER_LENSES.some((l) => l.id === id))
+        .slice(0, 3);
+      if (clean.length) wbScamperLetters = clean;
+    }
+    if (typeof parsed.targetPathwayId === "string" && parsed.targetPathwayId) {
+      wbTargetPathwayId = parsed.targetPathwayId;
+    }
+    const storedList = Array.isArray(parsed.ideas)
+      ? parsed.ideas
+      : Array.isArray(parsed.drafts)
+        ? parsed.drafts
+        : [];
+    if (storedList.length) {
+      wbDrafts = storedList
+        .filter((d) => d && typeof d === "object" && d.id && d.title && d.howText)
+        .slice(0, WORKBENCH_IDEA_CAP);
+      if (wbDrafts.length) wbStarted = true;
+    }
+    if (Number.isFinite(Number(parsed.savedAt)) && Number(parsed.savedAt) > 0) {
+      wbLastSavedAt = Math.trunc(Number(parsed.savedAt));
+    }
+    return true;
+  }
+
+  function restoreLocalWorkbench(currentBoard = null) {
+    resetWorkbenchMemory(false);
+    const parsed = readLocalWorkbenchSnapshot();
+    if (parsed) applyWorkbenchSnapshot(parsed, currentBoard);
   }
 
   function countUnusedSparks() {
@@ -1752,6 +1789,17 @@ export function createPathwayWorkshop(api) {
     });
   }
 
+  function syncWires() {
+    const root = rootEl();
+    const current = board();
+    if (!root || !isPathwayBoard(current)) return;
+    syncOntologyWireGeometry(root, {
+      wires: currentWiresView(current, year()),
+      highlight: lastHighlight,
+    });
+    scheduleWireSync();
+  }
+
   function scrollLaneIntoView(laneKey) {
     const root = rootEl();
     const laneEl = root?.querySelector?.(`#ontology-lane-${laneKey}`);
@@ -2354,7 +2402,25 @@ export function createPathwayWorkshop(api) {
     customUseOpen = false;
     writeOpen = false;
     draftHow = "";
-    restoreLocalWorkbench();
+    const current = isPathwayBoard(incomingBoard) ? incomingBoard : board();
+    resetWorkbenchMemory(false);
+    const localSnap = readLocalWorkbenchSnapshot();
+    const cloudWb = opts.workbench && typeof opts.workbench === "object" ? opts.workbench : null;
+    const rawRunId = api.getRunId?.();
+    const activeRunId = typeof rawRunId === "string" && rawRunId ? rawRunId : null;
+    if (cloudWb) {
+      const localSameRun = Boolean(
+        localSnap &&
+          (!activeRunId || !localSnap.runId || String(localSnap.runId) === String(activeRunId))
+      );
+      const localNewer =
+        localSameRun &&
+        Number(localSnap?.savedAt || 0) > Number(cloudWb.savedAt || 0) &&
+        ((localSnap.ideas?.length || 0) > 0 || (cloudWb.ideas?.length || 0) === 0);
+      applyWorkbenchSnapshot(localNewer ? localSnap : cloudWb, current);
+    } else if (localSnap) {
+      applyWorkbenchSnapshot(localSnap, current);
+    }
     const knownIds = new Set(wbDrafts.map((idea) => idea.id));
     const savedIdeas = (opts.savedIdeas || []).map((row) => {
       const id = `idea-restored-${row.id}`;
@@ -2369,10 +2435,12 @@ export function createPathwayWorkshop(api) {
     }).filter((idea) => idea && !knownIds.has(idea.id));
     if (savedIdeas.length) {
       wbDrafts = [...wbDrafts, ...savedIdeas].slice(0, WORKBENCH_IDEA_CAP);
-      persistLocalWorkbench();
+      wbStarted = true;
+    }
+    if (cloudWb || savedIdeas.length) {
+      persistLocalWorkbench({ silentCloud: true });
     }
 
-    const current = isPathwayBoard(incomingBoard) ? incomingBoard : board();
     const trackIds = Object.keys(current?.techTracks || {});
     for (const tid of trackIds) {
       trackFor(tid);
@@ -2411,6 +2479,14 @@ export function createPathwayWorkshop(api) {
             imagePrompt: ing.imagePrompt || ing.howText?.slice(0, 400) || ing.title,
             kind: ing.techId ? undefined : "plain",
           });
+        }
+      }
+      if (!GAME.decisionsApiOnly && wbDrafts.length) {
+        const draftsNeedingArt = wbDrafts.filter(
+          (d) => d && !d.artUrl && (d.artId || d.imagePrompt || d.howText || d.title)
+        );
+        if (draftsNeedingArt.length) {
+          void fetchArtForWorkbenchIdeas(draftsNeedingArt);
         }
       }
     }
@@ -2711,6 +2787,7 @@ export function createPathwayWorkshop(api) {
     if (workbenchOpen && wbStep === "ideate" && wbMethod === "seed") {
       syncWorkbenchDraftPrefill();
     }
+    persistLocalWorkbench();
     return true;
   }
 
@@ -9401,6 +9478,8 @@ export function createPathwayWorkshop(api) {
     getWorkshopToolSnapshot,
     runWorkshopToolActions,
     restoreFromBoard,
+    syncWires,
+    exportWorkbenchState,
     cancelSummon: () => {
       summonBusy = false;
     },
@@ -9463,7 +9542,10 @@ export function createPathwayWorkshop(api) {
           }
         }
       }
-      if (!commit(next, { bill: false })) return;
+      if (readyAssess.length > 0 || Number(current.questYear) !== y) {
+        next.questYear = y;
+        if (!commit(next, { bill: false })) return;
+      }
 
       // Re-assess saved player ideas in Develop Ideas for the new year (e.g. unblocking red/early ideas).
       const draftIdsToAssess = [];

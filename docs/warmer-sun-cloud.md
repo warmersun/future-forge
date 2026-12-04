@@ -224,7 +224,7 @@ Surface: Achievements on the title strip when signed in.
 
 **Idea.** Close the laptop mid-quest, open another device, board and crisis lights are still there.
 
-**How.** A debounced update saves the four-lane board, play state, and co-inventor and tutor chats to `run_state`. Select **Continue** on the title screen when signed in. The snapshot includes committed pathways, crisis connections, and roadblocks. Saved Workbench ideas live in the current browser. The cloud snapshot strips inline artwork and caps its size.
+**How.** A debounced update (flushed on tab hide/unload and returning to the title screen) saves the four-lane board, play state (including unassigned Ideation Workbench ideas, selected use cases, lobbied town rules, and earned budget bonuses), and co-inventor and tutor chats to `run_state`. Select **Continue** on the title screen when signed in. The snapshot includes committed pathways, unassigned Workbench ideas, emTechs, use cases, all lane connections, and roadblocks. The cloud snapshot strips inline artwork while keeping `artId` cache keys and caps its size.
 
 <a id="C4"></a>
 ### C4. Merge on first sign-in — **done** (solved-id union + last completed run; board continue is [C3](#C3))

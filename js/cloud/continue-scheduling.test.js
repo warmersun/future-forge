@@ -91,3 +91,33 @@ test('imported past runs do not bind to the active quest', async () => {
   await req;
   assert.equal(h.state.cloudRunId, null);
 });
+
+test('flushCloudRunState cancels pending debounce timer and sends keepalive PUT on pagehide', async () => {
+  const source = fs.readFileSync(new URL('../game.js', import.meta.url), 'utf8');
+  const scheduler = source.slice(source.indexOf('function scheduleCloudRunState()'), source.indexOf('function applyRestoredPlay('));
+  const flusher = source.slice(source.indexOf('function flushCloudRunState('), source.indexOf('async function maybeOfferContinue('));
+  const state = { mission: mission('quest-a', 'local-import'), cloudRunId: null, cloudContinue: null, progress: 'latest-wire' };
+  const calls = [], timers = new Map(); let nextTimer = 0;
+  const apiFetch = (url, options) => {
+    calls.push({ url, keepalive: Boolean(options.keepalive), body: JSON.parse(options.body) });
+    return Promise.resolve({ ok: true });
+  };
+  const payload = () => ({ questId: state.mission.id, runId: state.cloudRunId, progress: state.progress });
+  const methods = new Function('state', 'apiFetch', 'isClerkSignedIn', 'flashToast', 'setTimeout', 'clearTimeout', 'cloudRunStatePayload', 'isPathwayBoard', 'saveLocalPathwayBoardMirror',
+    `let cloudRunStateTimer = null; ${scheduler}\n${flusher}\nreturn { scheduleCloudRunState, flushCloudRunState };`)(
+    state, apiFetch, () => true, () => {}, (fn) => { timers.set(++nextTimer, fn); return nextTimer; }, (id) => timers.delete(id), payload, () => false, () => {});
+
+  // No pending timer -> keepalive flush is a quiet no-op
+  assert.equal(methods.flushCloudRunState({ keepalive: true }), false);
+  assert.equal(calls.length, 0);
+
+  // Schedule a debounced save, then immediately flush on pagehide before timer ticks
+  methods.scheduleCloudRunState();
+  assert.equal(timers.size, 1);
+  assert.equal(methods.flushCloudRunState({ keepalive: true }), true);
+  assert.equal(timers.size, 0, 'pending debounce timer cancelled');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].keepalive, true);
+  assert.equal(calls[0].body.progress, 'latest-wire');
+  assert.equal(state.cloudContinue.progress, 'latest-wire');
+});

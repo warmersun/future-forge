@@ -2363,7 +2363,10 @@ function ensurePathwayWorkshop() {
     },
     setBoard: (b) => {
       state.pathwayBoard = b;
-      scheduleCloudRunState();
+      if (!restoringMissionBoard) scheduleCloudRunState();
+    },
+    onWorkbenchChange: () => {
+      if (!seedingMissionBoard && !restoringMissionBoard) scheduleCloudRunState();
     },
     getYear: () => state.year,
     getPressure: () => state.pressure,
@@ -4804,6 +4807,7 @@ function cloudRunStatePayload() {
         ? Object.fromEntries(ideaSparkCache.entries())
         : null,
       sparkBatches: pathwayWorkshop?.exportSparkBatches?.() || null,
+      workbench: pathwayWorkshop?.exportWorkbenchState?.() || null,
     },
     chats: state.coInventor?.exportHistories?.() || null,
   });
@@ -4846,7 +4850,7 @@ function readLocalPathwayBoardMirror(questId, runId, cloudBoard) {
     if (!saved || saved.questId !== String(questId) || !isPathwayBoard(saved.board)) return null;
     const sameRun = Boolean(runId && saved.runId && String(saved.runId) === String(runId));
     if (isPathwayBoard(cloudBoard)) {
-      if (sameRun && (Number(saved.board.rev) || 0) > (Number(cloudBoard.rev) || 0)) {
+      if ((sameRun || !saved.runId) && (Number(saved.board.rev) || 0) > (Number(cloudBoard.rev) || 0)) {
         return saved.board;
       }
       return null;
@@ -4891,6 +4895,7 @@ function scheduleCloudRunState() {
         if (state.mission !== mission) return;
         if (res.ok) {
           continueSaveWarned = false;
+          state.cloudContinue = body;
           return;
         }
         if (!continueSaveWarned) {
@@ -4986,6 +4991,39 @@ function applyRestoredPlay(play, board) {
       if (Array.isArray(list) && list.length) ideaSparkCache.set(key, list);
     }
   }
+}
+
+function flushCloudRunState({ keepalive = false } = {}) {
+  if (!state.mission?.id) return false;
+  if (isPathwayBoard(state.pathwayBoard) && !state.tutorialRun) {
+    saveLocalPathwayBoardMirror(state.mission.id, state.cloudRunId, state.pathwayBoard);
+  }
+  const hadTimer = Boolean(cloudRunStateTimer);
+  if (cloudRunStateTimer) {
+    clearTimeout(cloudRunStateTimer);
+    cloudRunStateTimer = null;
+  }
+  if (!isClerkSignedIn()) return false;
+  if (!hadTimer && keepalive) return false;
+  const mission = state.mission;
+  if (mission.packageRef && mission.runWorld?.trust !== "local-import" && !state.cloudRunId) {
+    return false;
+  }
+  const body = cloudRunStatePayload();
+  if (!body) return false;
+  state.cloudContinue = body;
+  void apiFetch("/api/me/run-state", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    ...(keepalive ? { keepalive: true } : {}),
+  })
+    .then((res) => {
+      if (state.mission !== mission) return;
+      if (res.ok) continueSaveWarned = false;
+    })
+    .catch(() => {});
+  return true;
 }
 
 async function maybeOfferContinue() {
@@ -5087,6 +5125,13 @@ async function continueCloudRun() {
         await refreshHostedQuests({ silent: true });
       } catch {
         /* stub / cache may still restore */
+      }
+    }
+    if (!state.hostedTrendsLoaded) {
+      try {
+        await refreshHostedTrends({ silent: true });
+      } catch {
+        /* local trend fallbacks still restore */
       }
     }
     const mission = await resolveContinueMission(st);
@@ -5310,6 +5355,8 @@ function hangupVoiceOnScreenChange(prevScreenId, nextScreenId) {
 let keepTutorialOnTitle = false;
 /** True while startMission seeds the initial board before paintQuestBriefing owns #vision-root. */
 let seedingMissionBoard = false;
+/** True while startMission restores a saved board/workbench snapshot on Continue. */
+let restoringMissionBoard = false;
 
 function resetWorkshopScroll() {
   const center = $("#screen-workshop .invent-center");
@@ -5384,6 +5431,7 @@ function showScreen(id) {
   if (id !== "workshop") suspendCapabilityExplorer();
   hangupVoiceOnScreenChange(prevScreen, id);
   if (prevScreen === "workshop" && id !== "workshop") {
+    flushCloudRunState();
     resetTutorVisionDock($("#screen-workshop .workshop-layout"));
   }
   if (id !== "workshop") {
@@ -5404,6 +5452,7 @@ function showScreen(id) {
       }
     }
     renderTitleMeta();
+    void maybeOfferContinue();
   }
   if (id === "quest-hub") renderQuestHub();
   if (id === "quest-catalog") renderQuestCatalog();
@@ -5422,6 +5471,7 @@ function showScreen(id) {
       const openTutorNow = isLearningTutorSessionActive();
       setCoInventorCollapsed(!openTutorNow);
     }
+    pathwayWorkshop?.syncWires?.();
     requestAnimationFrame(() => {
       ensureVision();
       const inBriefing = document.body.classList.contains("is-quest-briefing");
@@ -5429,6 +5479,7 @@ function showScreen(id) {
       if (roomBridge.isRoom()) scheduleRoomVisionRefresh({ immediate: true });
       else if (inBriefing) updateVision({ debounceMs: 160, prewarm: true });
       else updateVision({ immediate: true });
+      pathwayWorkshop?.syncWires?.();
     });
   }
   if (id === "outcome") renderOutcome();
@@ -9516,7 +9567,6 @@ function startMission(mission, opts = {}) {
   );
   state.cloudRunId = restored.cloudRunId;
   if (!restored.skipNewRun) postCloudRunStart(merged);
-  scheduleCloudRunState();
   // Clear invent progress immediately (before first paint) for non-learning quests
   if (!shouldShowInventLessonProgress(merged)) {
     hideInventLessonProgress();
@@ -9628,20 +9678,37 @@ function startMission(mission, opts = {}) {
   try {
     const workshop = ensurePathwayWorkshop();
     if (restored.skipSeed && restored.pathwayBoard) {
-      const saved = restored.pathwayBoard;
-      const mirrored = readLocalPathwayBoardMirror(state.mission?.id, state.cloudRunId, saved);
-      const incoming = migrateToPathwayBoard(mirrored || saved);
-      incoming.questYear = state.year;
-      state.pathwayBoard = projectToTiles(incoming);
-      const savedIdeas = Object.values(saved.tiles || {}).filter(
-        (row) => row?.kind === "invention" && !isBoardEntryPlaced(row)
-      );
-      const focus = focusedTechId || restored.play?.focusedTechId || savedIdeas[0]?.techId || null;
-      if (focus) focusedTechId = focus;
-      workshop.restoreFromBoard(state.pathwayBoard, { focusedTechId: focus, savedIdeas });
-      workshop.importSparkBatches(restored.play?.sparkBatches);
-      workshop.syncPathwayScores();
-      if (restored.year != null) workshop.refreshAfterYearChange();
+      restoringMissionBoard = true;
+      try {
+        const saved = restored.pathwayBoard;
+        const mirrored = readLocalPathwayBoardMirror(state.mission?.id, state.cloudRunId, saved);
+        const incoming = migrateToPathwayBoard(mirrored || saved);
+        incoming.questYear = state.year;
+        if (Array.isArray(restored.play?.rules)) {
+          incoming.rules = cloneRules(state.rules);
+        } else if (Array.isArray(incoming.rules) && incoming.rules.length) {
+          state.rules = cloneRules(incoming.rules);
+        }
+        state.pathwayBoard = projectToTiles(incoming);
+        const savedIdeas = Object.values(saved.tiles || {}).filter(
+          (row) => row?.kind === "invention" && !isBoardEntryPlaced(row)
+        );
+        const focus = focusedTechId || restored.play?.focusedTechId || savedIdeas[0]?.techId || null;
+        if (focus) focusedTechId = focus;
+        workshop.restoreFromBoard(state.pathwayBoard, {
+          focusedTechId: focus,
+          savedIdeas,
+          workbench: restored.play?.workbench || null,
+        });
+        workshop.importSparkBatches(restored.play?.sparkBatches);
+      } finally {
+        restoringMissionBoard = false;
+      }
+      void Promise.resolve(workshop.syncPathwayScores())
+        .then(() => {
+          if (restored.year != null) return workshop.refreshAfterYearChange();
+        })
+        .catch((e) => console.warn("[continue sync]", e));
     } else {
       clearLocalPathwayBoardMirror(state.mission?.id);
       seedingMissionBoard = true;
@@ -9654,6 +9721,7 @@ function startMission(mission, opts = {}) {
         state.pathwayBoard.concernRoster = ["stakeholder"];
         state.pathwayBoard.concernTargetCount = 1;
       }
+      scheduleCloudRunState();
     }
   } catch (e) {
     console.warn("[pathway board seed]", e);
@@ -23579,6 +23647,14 @@ function bind() {
     startTutorial();
   });
   $("#btn-cloud-continue")?.addEventListener("click", () => continueCloudRun());
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", () => flushCloudRunState({ keepalive: true }));
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushCloudRunState({ keepalive: true });
+    });
+  }
   $("#btn-cloud-forge")?.addEventListener("click", () => openForge());
   $("#btn-cloud-forge-back")?.addEventListener("click", () => showScreen("title"));
   $("#btn-cloud-forge-edit")?.addEventListener("click", () => void openCloudProfile());

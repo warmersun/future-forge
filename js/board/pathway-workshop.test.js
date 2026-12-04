@@ -4789,4 +4789,93 @@ describe("co-inventor workshop actions", () => {
     h.ws.pruneUnused();
     assert.ok(h.board.useCases[matUc.id], "Use Case referenced by unassigned Workbench idea must survive Clear unused");
   });
+
+  it("restores all emTechs, milestones, Use Cases, Pathways, unassigned Workbench ideas, and all connection ports on Continue without localStorage", async () => {
+    const wbChanges = [];
+    const h1 = harness({
+      api: {
+        onWorkbenchChange: () => wbChanges.push(true),
+      },
+    });
+    h1.ws.seedFromMission({
+      id: "continue-roundtrip-quest",
+      place: "St. Jude Memory Clinic, Columbus",
+      pressure: { "Missed Early Cases": 3 },
+      spotlight: { techId: "materials" },
+    });
+    assert.equal(h1.ws.quickAddTech("ai"), true);
+    const matMs = resolveTechTrack("materials").milestones.find((m) => (m.useCases || []).length > 0);
+    assert.ok(matMs);
+    h1.ws.dealMilestone("materials", matMs.id);
+    const matUc = Object.values(h1.board.useCases).find((u) => u.techId === "materials");
+    assert.ok(matUc);
+    h1.click("toggle-use", { "data-id": matUc.id });
+
+    // Create an unassigned Material Science idea linked to the Use Case, plus an AI Pathway plugged into Crisis
+    h1.ws.openWorkbenchForTech("materials");
+    assert.equal(h1.ws.chooseWorkbenchFlow("quick"), true);
+    const unassigned = h1.ws.addPlayerWorkbenchIdea({
+      title: "Saliva sensor patch",
+      howText: "Nano-porous material patch captures early markers during check-in.",
+    });
+    assert.equal(unassigned.techId, "materials");
+    assert.deepEqual(unassigned.useCaseIds, [matUc.id]);
+    assert.ok(wbChanges.length > 0, "Workbench mutations notify cloud save callback");
+
+    h1.click("wb-toggle-ideate-tech", { "data-tech-id": "ai" });
+    const aiIdea = h1.ws.addPlayerWorkbenchIdea({
+      title: "Speech cadence screener",
+      howText: "Local AI checks speech pauses during routine clinic checkups.",
+    });
+    await flush();
+    assert.equal(h1.ws.startPathwayFromIdea(aiIdea.id), true);
+    const [pwId] = Object.keys(h1.board.pathways);
+    const [crisisId] = Object.keys(h1.board.crises);
+    await h1.ws.plug(pwId, crisisId);
+    h1.ws.closeWorkbench();
+
+    // Simulate cloud snapshot export -> restore onto a brand-new workshop instance (zero localStorage!)
+    const exportedBoard = structuredClone(h1.board);
+    const exportedWorkbench = h1.ws.exportWorkbenchState();
+    assert.equal(exportedWorkbench.ideas.length, 1);
+    assert.deepEqual(exportedWorkbench.selectedUseCaseIds, [matUc.id]);
+
+    let restoredBoard = exportedBoard;
+    const h2 = harness({
+      api: {
+        getBoard: () => restoredBoard,
+        setBoard: (b) => { restoredBoard = b; },
+      },
+    });
+    h2.ws.restoreFromBoard(restoredBoard, {
+      focusedTechId: "materials",
+      workbench: exportedWorkbench,
+    });
+    h2.ws.syncWires();
+
+    // Every single lane entity and port connection is restored
+    assert.ok(restoredBoard.techTracks.materials && restoredBoard.techTracks.ai);
+    assert.ok(restoredBoard.useCases[matUc.id]);
+    assert.ok(restoredBoard.pathways[pwId]);
+    assert.equal(Object.keys(restoredBoard.wires).length, 1);
+    assert.equal(h2.ws.getWorkbenchState().ideas.length, 1);
+    assert.equal(h2.ws.getWorkbenchState().ideas[0].id, unassigned.id);
+
+    const html = h2.root.innerHTML;
+    // Tier 1: Milestone -> Use Case ports
+    assert.match(html, new RegExp(`data-port-ms="${matMs.id}"`));
+    assert.match(html, new RegExp(`data-port-uc-in="${matUc.id}"[^>]*data-from-ms="${matMs.id}"`));
+    // Tier 2 (Workbench): Use Case -> Ideation Workbench card ports + summary pill
+    assert.match(html, new RegExp(`data-port-uc-out="${matUc.id}"`));
+    assert.match(html, new RegExp(`data-port-wb-in="workbench"[^>]*data-from-ucs="${matUc.id}"`));
+    assert.match(html, /1 unassigned idea →/);
+    // Tier 2 (Pathway): Direct AI emTech -> Pathway ports
+    assert.match(html, new RegExp(`data-port-tech="ai"`));
+    assert.match(html, new RegExp(`data-port-pw-in="${pwId}"[^>]*data-from-techs="ai"`));
+    // Tier 3: Pathway -> Crisis ports & wire readout
+    assert.match(html, new RegExp(`data-port-pw-out="${pwId}"`));
+    assert.match(html, new RegExp(`data-port-crisis-in="${crisisId}"`));
+    // Restored selected Use Case remains selected in Lane 2
+    assert.match(html, new RegExp(`data-action="toggle-use" data-id="${matUc.id}" aria-pressed="true"`));
+  });
 });
