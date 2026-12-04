@@ -16369,6 +16369,13 @@ body.ontology-board .ontology-wire-reason {
   color: var(--text-dim);
 }
 
+body.ontology-board .ontology-wire-read .ff-eval-tag {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  border-radius: 8px;
+}
+
 body.ontology-board .ontology-roadblock-pill {
   margin-top: 0.28rem;
   width: 100%;
@@ -21825,9 +21832,9 @@ html[data-decisions-api-only="1"] #side-assessment:not([hidden]) {
   gap: 0.35rem;
   font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1.25;
-  padding: 0.22rem 0.55rem;
-  border-radius: 999px;
+  line-height: 1.32;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text, #eef2ff);
@@ -22068,4 +22075,357 @@ html[data-decisions-api-only="1"] #side-assessment:not([hidden]) {
 
 .ai-depleted-actions [hidden] {
   display: none !important;
+}
+
+/* ── Lane 3 persistent Ideation Workbench summary card ──────────────────── */
+body.ontology-board .ontology-dashed-cta.is-invent-pathway {
+  position: relative;
+  gap: 0.36rem;
+}
+
+body.ontology-board .ontology-dashed-cta.is-invent-pathway.is-chain-linked {
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 14px rgba(56, 189, 248, 0.16);
+}
+
+body.ontology-board .ontology-wire-path.is-tier-2.is-workbench-wire {
+  stroke: rgba(250, 204, 21, 0.56);
+  stroke-width: 1.9;
+  stroke-dasharray: 5 4;
+}
+
+body.ontology-board .ontology-wire-path.is-tier-2.is-workbench-wire.is-highlighted {
+  stroke: #facc15;
+  stroke-width: 3;
+  stroke-dasharray: 7 4;
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.78));
+}
+
+body.ontology-board .ontology-port.is-wb-port {
+  background: #facc15;
+  border-color: #fef08a;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+}
+
+body.ontology-board .ontology-dashed-cta.is-invent-pathway.has-ideas {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.52);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+body.ontology-board .ontology-dashed-cta.is-invent-pathway.has-ideas-waiting {
+  border-style: solid;
+  border-color: rgba(250, 204, 21, 0.65);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.11), rgba(56, 189, 248, 0.09));
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.2);
+}
+
+body.ontology-board .ontology-wb-cta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+body.ontology-board .ontology-wb-cta-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  white-space: nowrap;
+}
+
+body.ontology-board .ontology-wb-cta-badge.is-waiting {
+  background: rgba(250, 204, 21, 0.2);
+  color: #fef08a;
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+body.ontology-board .ontology-wb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  width: 100%;
+}
+
+body.ontology-board .ontology-wb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+body.ontology-board .ontology-wb-pill strong {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+body.ontology-board .ontology-wb-pill.is-plain {
+  border-color: rgba(148, 163, 184, 0.4);
+  color: #e2e8f0;
+}
+
+body.ontology-board .ontology-wb-pill.is-uc {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+}
+
+/* ── Workbench single-select Using emTech + nested Use Cases ─────────────── */
+body.ontology-board .wb-method-panel.ff-seed-bar.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.42rem;
+}
+
+body.ontology-board .wb-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.55);
+  color: inherit;
+  margin-left: 0.12rem;
+}
+
+body.ontology-board .wb-seed-tech-chip.is-add-tech {
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: var(--text-dim);
+}
+
+body.ontology-board .wb-seed-tech-chip.is-add-tech:hover,
+body.ontology-board .wb-seed-tech-chip.is-add-tech.is-on {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
+
+body.ontology-board .wb-seed-uc-subrow {
+  padding-top: 0.34rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+body.ontology-board .wb-opt-hint {
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+body.ontology-board .wb-seed-uc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-dim);
+  font-size: 0.71rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+body.ontology-board .wb-seed-uc-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+body.ontology-board .wb-seed-uc-btn.is-on {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #e0f2fe;
+}
+
+body.ontology-board .wb-seed-uc-check {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+/* ── Workbench Ideas filter pills & card badges ─────────────────────────── */
+body.ontology-board .wb-bench-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+body.ontology-board .wb-ideas-filter-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+body.ontology-board .wb-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-dim);
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+body.ontology-board .wb-filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+body.ontology-board .wb-filter-pill.is-on {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.58);
+  color: #e0f2fe;
+}
+
+body.ontology-board .wb-idea-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #bae6fd;
+}
+
+body.ontology-board .wb-idea-tech-badge.is-plain {
+  background: rgba(148, 163, 184, 0.15);
+  border-color: rgba(148, 163, 184, 0.36);
+  color: #e2e8f0;
+}
+
+body.ontology-board .wb-idea-tech-badge.is-unbound {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.36);
+  color: #fde68a;
+}
+
+body.ontology-board .wb-idea-uc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24rem;
+  margin-bottom: 0.18rem;
+}
+
+body.ontology-board .wb-idea-uc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+}
+
+/* ── Pathway-level complementary synergy partner hints ─────────────────── */
+body.ontology-board .wb-pw-pair-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-top: 0.35rem;
+  padding: 0.36rem 0.52rem;
+  border-radius: 8px;
+  background: rgba(250, 204, 21, 0.06);
+  border: 1px dashed rgba(250, 204, 21, 0.32);
+}
+
+body.ontology-board .wb-pw-pair-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fde68a;
+}
+
+body.ontology-board .wb-pw-pair-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+body.ontology-board .wb-pw-pair-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.36);
+  background: rgba(250, 204, 21, 0.09);
+  color: #fef08a;
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+body.ontology-board .wb-pw-pair-chip:hover {
+  border-color: rgba(250, 204, 21, 0.75);
+  background: rgba(250, 204, 21, 0.2);
+}
+
+body.ontology-board .wb-pw-pair-chip.is-in-play {
+  border-color: rgba(56, 189, 248, 0.48);
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+
+body.ontology-board .ff-wb-close-btn {
+  color: var(--text-dim);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+
+body.ontology-board .ff-wb-close-btn:hover {
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.55);
+}
+
+body.ontology-board .ff-dd-half.is-disabled,
+body.ontology-board .ff-dd-half:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+body.ontology-board .ff-dd-half.is-disabled:hover .ff-dd-shape polygon,
+body.ontology-board .ff-dd-half:disabled:hover .ff-dd-shape polygon {
+  fill: rgba(255, 255, 255, 0.045);
+  stroke: rgba(148, 163, 184, 0.36);
+}
+
+body.ontology-board .ff-wb-step-foot .btn.is-disabled,
+body.ontology-board .ff-wb-step-foot .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: saturate(0.25);
+  pointer-events: auto;
 }

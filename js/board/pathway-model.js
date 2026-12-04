@@ -1141,6 +1141,8 @@ export function findUnusedItems(board, opts = {}) {
     .filter((p) => !keepPathwayIds.has(p.id))
     .map((p) => p.id);
 
+  const wbIdeas = Array.isArray(opts.workbenchIdeas) ? opts.workbenchIdeas : [];
+
   const keepUseCaseIds = new Set();
   if (keepPathwayIds.size > 0) {
     for (const pwId of keepPathwayIds) {
@@ -1153,6 +1155,11 @@ export function findUnusedItems(board, opts = {}) {
     }
   } else {
     for (const uc of useCases) keepUseCaseIds.add(uc.id);
+  }
+  for (const idea of wbIdeas) {
+    for (const ucId of idea?.useCaseIds || []) {
+      if (board.useCases?.[ucId]) keepUseCaseIds.add(ucId);
+    }
   }
 
   const unusedUseCaseIds = useCases
@@ -1167,6 +1174,12 @@ export function findUnusedItems(board, opts = {}) {
       if (ing.proposedTechId && board.techTracks?.[ing.proposedTechId]) {
         keepTechIds.add(ing.proposedTechId);
       }
+    }
+  }
+  for (const idea of wbIdeas) {
+    if (idea?.techId && board.techTracks?.[idea.techId]) keepTechIds.add(idea.techId);
+    if (idea?.proposedTechId && board.techTracks?.[idea.proposedTechId]) {
+      keepTechIds.add(idea.proposedTechId);
     }
   }
   for (const ucId of keepUseCaseIds) {

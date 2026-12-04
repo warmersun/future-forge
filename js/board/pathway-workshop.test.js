@@ -157,6 +157,7 @@ describe("pathway workshop", () => {
     assert.equal(idea.techId, "battery");
     assert.deepEqual(idea.useCaseIds, []);
 
+    h.ws.pickIdeateTech("drones");
     const next = h.ws.addPlayerWorkbenchIdea({ howText: "A drone surveys the canal gates after each storm." });
     assert.equal(next.techId, "drones");
     assert.deepEqual(next.useCaseIds, [useCaseId]);
@@ -329,7 +330,7 @@ describe("pathway workshop", () => {
     }
   });
 
-  it("carries the canvas pair through generated ideas and ignores it in Tech → Problem", async () => {
+  it("keeps individual ideas single-emTech and pairs emTechs strictly at the Pathway level", async () => {
     let useLocal = true;
     const requests = [];
     const h = harness({
@@ -337,7 +338,7 @@ describe("pathway workshop", () => {
         coInvent: async (mode, _message, context) => {
           requests.push(context);
           if (mode === "workbench-lens" && !useLocal) {
-            return { ideas: [{ title: "Aerial charging relay", howText: "Solar panels charge drones that map washed-out roads.", techId: "drones" }] };
+            return { ideas: [{ title: "Solar micro-array", howText: "Roof solar panels power local clinic chargers.", techId: "solar" }] };
           }
           return localCoInvent({ mode, context });
         },
@@ -345,24 +346,32 @@ describe("pathway workshop", () => {
     });
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 }, spotlight: { techId: "battery" } });
     h.ws.setBoardFlow("problem-first");
-    h.ws.pickConvergenceTech("drones");
-    h.ws.pickConvergenceTech("solar");
+    h.ws.pickIdeateTech("drones", { addToBoard: true });
     h.ws.setWorkbenchMethod("seed");
-    const local = await h.ws.dealWorkbenchAiIdeas();
-    assert.ok(local.some((draft) => draft.techId === "drones" && draft.secondaryTechId === "solar"));
+    const droneLocal = await h.ws.dealWorkbenchAiIdeas();
+    assert.ok(droneLocal.some((draft) => draft.techId === "drones"));
+    assert.ok(droneLocal.every((draft) => draft.secondaryTechId === null));
+
+    // Selecting a second tech switches single-select focus rather than pairing on one idea
+    h.ws.pickIdeateTech("solar", { addToBoard: true });
     useLocal = false;
-    const [generated] = await h.ws.dealWorkbenchAiIdeas();
-    assert.equal(generated.secondaryTechId, "solar");
-    assert.equal(h.ws.startPathwayFromIdea(generated.id), true);
-    const [pathway] = Object.values(h.board.pathways);
+    const [solarIdea] = await h.ws.dealWorkbenchAiIdeas();
+    assert.equal(solarIdea.techId, "solar");
+    assert.equal(solarIdea.secondaryTechId, null);
+
+    // Combine the two single-emTech ideas into one Pathway for Pathway-level pairing
+    assert.equal(h.ws.startPathwayFromIdea(droneLocal[0].id), true);
+    const [pathwayId] = Object.keys(h.board.pathways);
+    assert.equal(h.ws.addIdeaToPathway(solarIdea.id, pathwayId), true);
+    const pathway = h.board.pathways[pathwayId];
     assert.deepEqual(pathway.ingredients.map((ing) => ing.techId), ["drones", "solar"]);
     await flush();
-    // Each generated idea is assessed on its own, then the two-idea pathway is assessed as a whole.
     const wholeCalls = requests.filter((context) => context.pathway?.ingredients);
     assert.equal(wholeCalls.length, 1);
     assert.deepEqual(wholeCalls[0].selectedTechIds, ["drones", "solar"]);
 
     h.ws.setBoardFlow("tech-first");
+    h.ws.pickIdeateTech("battery");
     const written = h.ws.addPlayerWorkbenchIdea({ howText: "The well crew meters extra power during each maintenance shift." });
     assert.equal(written.techId, "battery");
     assert.equal(written.secondaryTechId, null);
@@ -630,6 +639,10 @@ describe("pathway workshop", () => {
     });
     assert.ok(a && b);
     await flush();
+    // Default filter shows active emTech (Drones); switching to All shows both IoT and Drones
+    assert.match(h.root.innerHTML, new RegExp(`data-action="wb-delete-draft" data-draft-id="${b.id}"`));
+    assert.doesNotMatch(h.root.innerHTML, new RegExp(`data-wb-draft-id="${a.id}"`));
+    h.ws.setWorkbenchIdeasFilter("all");
     assert.match(h.root.innerHTML, new RegExp(`data-action="wb-delete-draft" data-draft-id="${a.id}"`));
     assert.match(h.root.innerHTML, /data-action="wb-clear-drafts"/);
 
@@ -1322,6 +1335,7 @@ describe("pathway workshop", () => {
     assert.equal(h.ws.startPathwayFromIdea(seedIdeas[0].id), true);
     assert.equal(Object.keys(h.board.pathways).length, 1);
     assert.equal(h.ws.getWorkbenchState().ideas.length, 2);
+    h.ws.setWorkbenchIdeasFilter("all");
     assert.match(h.root.innerHTML, /\+ Add to Pathway #1/);
 
     assert.equal(h.ws.addIdeaToPathway(seedIdeas[1].id), true);
@@ -2894,11 +2908,11 @@ describe("pathway workshop", () => {
     const [first, second] = milestone.useCases;
     h.ws.toggleMilestone("drones", milestone.id);
     h.click("toggle-use", { "data-id": second.id });
-    assert.match(h.root.innerHTML, /Invent from 1 selected Use Case/);
+    assert.match(h.root.innerHTML, /🎯 1 Use Case selected/);
     assert.match(h.root.innerHTML, /<p class="ontology-use-description">/);
     assert.doesNotMatch(h.root.innerHTML, /<details class="ontology-use-description">/);
     h.ws.toggleMilestone("drones", milestone.id);
-    assert.doesNotMatch(h.root.innerHTML, /Invent from 1 selected Use Case/);
+    assert.doesNotMatch(h.root.innerHTML, /1 Use Case selected/);
     assert.equal(h.board.useCases[second.id], undefined);
 
     h.ws.toggleMilestone("drones", milestone.id);
@@ -3324,13 +3338,13 @@ describe("pathway workshop", () => {
     assert.equal(h.ws.getWorkbenchState().step, "ideate");
     assert.doesNotMatch(customRoot.innerHTML, /class="wb-conv-panel/);
 
-    // Toggle Pair Techs (Convergence) pop-over open -> 11 families + hint gating
+    // Toggle + Add an emTech pop-over open -> 11 families + hint gating
     const convBtn = {
-      getAttribute: (k) => (k === "data-action" ? "wb-toggle-conv" : null),
+      getAttribute: (k) => (k === "data-action" ? "wb-toggle-add-tech" : null),
       closest: (sel) => (sel === "[data-action]" ? convBtn : null),
     };
     listeners.click({ target: convBtn });
-    assert.match(customRoot.innerHTML, /Pair Technologies \(11 Families\)/);
+    assert.match(customRoot.innerHTML, /\+ Add an emTech \(11 Families\)/);
     assert.match(customRoot.innerHTML, /💡 Show tech hints/);
     assert.doesNotMatch(customRoot.innerHTML, /wb-conv-chip[^"]*is-rec/);
     h.ws.toggleTechHints();
@@ -3745,6 +3759,7 @@ describe("co-inventor workshop actions", () => {
     await flush();
     await flush();
 
+    h.ws.setWorkbenchIdeasFilter("all");
     assert.match(h.root.innerHTML, /General superintelligence solving everything is not demonstrated/);
     assert.match(h.root.innerHTML, /Blocked \(Red\)/);
     assert.equal(h.ws.startPathwayFromIdea(redIdea.id), false, "red idea blocked from entering pathway");
@@ -4427,15 +4442,13 @@ describe("co-inventor workshop actions", () => {
       spotlight: { techId: "ai" },
     });
 
-    // Deal reached Use Cases on AI and Energy
-    const aiMs = resolveTechTrack("ai").milestones.find((m) => m.status === "reached" && m.useCases.length);
-    const enMs = resolveTechTrack("energy").milestones.find((m) => m.status === "reached" && m.useCases.length);
-    assert.ok(aiMs && enMs);
+    // Deal reached Use Cases on AI (2 Use Cases on the same emTech for single-emTech idea concatenation)
+    const aiMs = resolveTechTrack("ai").milestones.find((m) => m.status === "reached" && m.useCases.length >= 2)
+      || resolveTechTrack("ai").milestones.find((m) => m.useCases.length >= 2);
+    assert.ok(aiMs);
     h.ws.dealMilestone("ai", aiMs.id);
-    h.ws.dealMilestone("energy", enMs.id);
-    const allUcs = Object.values(h.board.useCases);
-    const ucA = allUcs.find((u) => u.techId === "ai");
-    const ucB = allUcs.find((u) => u.techId === "energy");
+    const allUcs = Object.values(h.board.useCases).filter((u) => u.techId === "ai");
+    const [ucA, ucB] = allUcs;
     assert.ok(ucA && ucB);
 
     // 1. With 0 concrete Ideas/Pathways, Method Picker disables SIT & SCAMPER and blocks direct selection
@@ -4537,13 +4550,14 @@ describe("co-inventor workshop actions", () => {
     assert.equal(h.ws.getWorkbenchState().step, "picker");
     assert.equal(h.root.innerHTML.includes('id="ontology-tech-detail"'), false);
 
-    // 3. Closing Workbench shows Lane 1 Invent -> CTA, optional Lane 2 copy, and Lane 3 "Invent with Solar Power ->" CTA
+    // 3. Closing Workbench shows Lane 1 Invent -> CTA, optional Lane 2 copy, and tech-neutral Lane 3 Ideation Workbench card
     h.ws.closeWorkbench();
     assert.match(h.root.innerHTML, /data-action="invent-with-tech" data-tech-id="solar"/);
     assert.match(h.root.innerHTML, /Unlock building blocks <span class="ontology-optional-pill">Optional<\/span>/);
-    assert.match(h.root.innerHTML, /✨ Invent with Solar Power →/);
+    assert.match(h.root.innerHTML, /💡 Ideation Workbench/);
+    assert.doesNotMatch(h.root.innerHTML, /✨ Invent with Solar Power →/);
 
-    // 4. Inside Ideate (with 0 Use Cases), Lane 1 emTech chips and Pair from all techs are shown
+    // 4. Inside Ideate, Lane 1 emTech chips are strictly single-select with + Add emTech (no Pair from all techs)
     assert.equal(h.ws.quickAddTech("battery"), true);
     assert.ok(h.board.techTracks.battery);
     h.ws.openWorkbenchForTech("solar");
@@ -4551,20 +4565,22 @@ describe("co-inventor workshop actions", () => {
     assert.match(h.root.innerHTML, /Using emTech:/);
     assert.match(h.root.innerHTML, /data-action="wb-toggle-ideate-tech" data-tech-id="solar"/);
     assert.match(h.root.innerHTML, /data-action="wb-toggle-ideate-tech" data-tech-id="battery"/);
-    assert.match(h.root.innerHTML, /data-action="wb-toggle-tech-pair"/);
+    assert.match(h.root.innerHTML, /data-action="wb-toggle-add-tech"/);
+    assert.doesNotMatch(h.root.innerHTML, /Pair from all techs/);
     assert.doesNotMatch(h.root.innerHTML, /data-action="wb-toggle-conv"/);
 
-    // Clicking a 2nd Lane 1 chip pairs both for direct Convergence; clicking Battery back off leaves Solar
+    // Clicking Battery switches single-select focus to Battery (never 2-tech pairing on one idea)
     h.click("wb-toggle-ideate-tech", { "data-tech-id": "battery" });
-    const pairedIdea = h.ws.addPlayerWorkbenchIdea({
-      title: "Solar battery microgrid",
-      howText: "Solar panels charge clinic battery banks across Sunridge ridges.",
+    const batteryIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Clinic battery bank",
+      howText: "Modular clinic battery banks hold overnight charge across Sunridge ridges.",
     });
-    assert.equal(pairedIdea.techId, "solar");
-    assert.equal(pairedIdea.secondaryTechId, "battery");
+    assert.equal(batteryIdea.techId, "battery");
+    assert.equal(batteryIdea.secondaryTechId, null);
 
-    // Toggle Battery off so only Solar is selected, write a single-tech idea, and start a Pathway bypassing Lane 2
-    h.click("wb-toggle-ideate-tech", { "data-tech-id": "battery" });
+    // Switch back to Solar, write a single-tech Solar idea, and verify Ideas filter to Solar
+    h.click("wb-toggle-ideate-tech", { "data-tech-id": "solar" });
+    assert.doesNotMatch(h.root.innerHTML, /Clinic battery bank/, "Battery idea hidden while filtered to Solar");
     const directIdea = h.ws.addPlayerWorkbenchIdea({
       title: "Clinic Solar Bank",
       howText: "Rooftop solar panels feed clinic vaccine fridges directly during grid blackouts.",
@@ -4589,5 +4605,188 @@ describe("co-inventor workshop actions", () => {
     assert.match(h.root.innerHTML, new RegExp(`data-port-pw-in="${pwId}"[^>]*data-from-techs="solar"`));
     assert.match(h.root.innerHTML, /is-tech-port is-lit[^"]*" data-port-tech="solar"/);
     assert.equal(findUnusedItems(h.board, { focusedTechId: "solar" }).techIds.includes("solar"), false);
+  });
+
+  it("shows persistent Lane 3 Workbench summary card, smart-resumes Workbench, filters/deduplicates Ideas, nests Use Cases, and pairs at Pathway level", async () => {
+    const h = harness();
+    h.ws.seedFromMission({
+      place: "St. Jude Memory Clinic, Columbus",
+      pressure: { "Missed Early Cases": 3 },
+      spotlight: { techId: "ai" },
+    });
+    assert.equal(h.ws.quickAddTech("computing"), true);
+
+    // Deal a milestone on AI so Lane 2 has Use Cases for AI
+    const aiMs = resolveTechTrack("ai").milestones.find((m) => (m.useCases || []).length > 0);
+    assert.ok(aiMs);
+    h.ws.dealMilestone("ai", aiMs.id);
+    const aiUc = Object.values(h.board.useCases).find((u) => u.techId === "ai");
+    assert.ok(aiUc);
+
+    // 1. First click on Lane 3 Ideation Workbench opens Method Picker
+    h.click("open-workbench-smart");
+    assert.equal(h.ws.getWorkbenchState().open, true);
+    assert.equal(h.ws.getWorkbenchState().step, "picker");
+    assert.match(h.root.innerHTML, /Close ×/);
+    assert.doesNotMatch(h.root.innerHTML, />Done<\/button>/);
+
+    // 2. Choose Quick Invent -> Using emTech + nested Use case row under AI; Deliver & Score stays disabled until a Pathway exists
+    assert.equal(h.ws.chooseWorkbenchFlow("quick"), true);
+    assert.match(h.root.innerHTML, /data-step="deliver"[^>]*disabled/);
+    assert.equal(h.ws.setWorkbenchStep("deliver"), false);
+    assert.equal(h.ws.getWorkbenchState().step, "ideate");
+    h.click("wb-toggle-ideate-tech", { "data-tech-id": "ai" });
+    assert.match(h.root.innerHTML, /Use case <span class="wb-opt-hint">\(optional\)<\/span>:/);
+    assert.match(h.root.innerHTML, new RegExp(`data-action="wb-toggle-ideate-uc" data-id="${aiUc.id}"`));
+    h.click("wb-toggle-ideate-uc", { "data-id": aiUc.id });
+
+    // Save an AI idea with a Use Case and no separate title -> duplicate body suppressed, emTech & UC badges shown
+    const aiIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "",
+      howText: "Speech biomarkers on clinic tablet",
+    });
+    assert.equal(aiIdea.techId, "ai");
+    assert.deepEqual(aiIdea.useCaseIds, [aiUc.id]);
+    assert.match(h.root.innerHTML, /wb-idea-tech-badge/);
+    assert.match(h.root.innerHTML, /wb-idea-uc-tag/);
+    assert.doesNotMatch(h.root.innerHTML, /<p class="wb-draft-how">Speech biomarkers on clinic tablet/);
+
+    // Switch to Computing -> AI idea is filtered out; save a Computing idea and a Non-emTech idea
+    h.click("wb-toggle-ideate-tech", { "data-tech-id": "computing" });
+    assert.doesNotMatch(h.root.innerHTML, /wb-draft-title">Speech biomarkers on clinic tablet/);
+    const compIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Local clinic NPU box",
+      howText: "A desk-sized NPU box runs speech models on-site without cloud uploads.",
+    });
+    assert.equal(compIdea.techId, "computing");
+    assert.match(h.root.innerHTML, /Local clinic NPU box/);
+    assert.match(h.root.innerHTML, /<p class="wb-draft-how">A desk-sized NPU box/);
+
+    // Save a Non-emTech invention -> auto-switches filter to Non-emTech so it is immediately visible
+    const plainIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Nurse recall checklist",
+      howText: "Nurses call high-risk patients six months after baseline screening.",
+      techId: null,
+      techStatus: "plain",
+      world: "plain",
+    });
+    assert.equal(h.ws.getWorkbenchState().ideasFilter, "plain");
+    assert.match(h.root.innerHTML, /Nurse recall checklist/);
+
+    // 3. Close Workbench -> Lane 3 shows persistent summary card with 3 unassigned ideas, per-emTech breakdown, and highlighted waiting state
+    h.ws.closeWorkbench();
+    assert.match(h.root.innerHTML, /has-ideas-waiting/);
+    assert.match(h.root.innerHTML, /3 unassigned ideas →/);
+    assert.match(h.root.innerHTML, /ontology-wb-pill[^>]*>[\s\S]*?Computing <strong>1<\/strong>/);
+    assert.match(h.root.innerHTML, /Non-emTech <strong>1<\/strong>/);
+    assert.match(h.root.innerHTML, /No Pathways assembled yet/);
+
+    // 4. Reopening from Lane 3 resumes directly into Develop Ideas (skipping Method Picker)
+    h.click("open-workbench-smart");
+    assert.equal(h.ws.getWorkbenchState().open, true);
+    assert.equal(h.ws.getWorkbenchState().step, "ideate");
+
+    // 5. Clicking Lane 1 "Invent ->" on Computing after session started jumps directly to Develop Ideas with Computing selected
+    h.ws.closeWorkbench();
+    h.click("invent-with-tech", { "data-tech-id": "computing" });
+    assert.equal(h.ws.getWorkbenchState().step, "ideate");
+    assert.equal(h.ws.getWorkbenchState().activeTechId, "computing");
+
+    // 6. Scoped Clear shown only removes Computing ideas, preserving AI and Non-emTech ideas
+    h.click("wb-clear-drafts");
+    assert.equal(h.ws.getWorkbenchState().ideas.length, 2);
+    assert.ok(h.ws.getWorkbenchState().ideas.some((d) => d.id === aiIdea.id));
+    assert.ok(h.ws.getWorkbenchState().ideas.some((d) => d.id === plainIdea.id));
+
+    // 7. Starting a 1-tech Pathway enables Deliver & Score and shows Pathway-level complementary synergy partner chips
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(aiIdea.id), true);
+    assert.doesNotMatch(h.root.innerHTML, /data-step="deliver"[^>]*disabled/);
+    assert.equal(h.ws.setWorkbenchStep("deliver"), true);
+    assert.equal(h.ws.getWorkbenchState().step, "deliver");
+    const [pwId] = Object.keys(h.board.pathways);
+    assert.match(h.root.innerHTML, /⚡ Pair for Convergence/);
+    assert.match(h.root.innerHTML, /data-action="wb-pair-pathway-tech"/);
+    h.click("wb-pair-pathway-tech", { "data-tech-id": "computing", "data-pathway-id": pwId });
+    assert.equal(h.ws.getWorkbenchState().activeTechId, "computing");
+    assert.equal(h.ws.getWorkbenchState().step, "ideate");
+    assert.equal(h.ws.getWorkbenchState().targetPathwayId, pwId);
+  });
+
+  it("wires Lane 1 emTechs and Lane 2 Use Cases to unassigned Ideation Workbench ideas and protects them from Clear unused", async () => {
+    const h = harness();
+    h.ws.seedFromMission({
+      place: "St. Jude Memory Clinic, Columbus",
+      pressure: { "Missed Early Cases": 3 },
+      spotlight: { techId: "materials" },
+    });
+    assert.equal(h.ws.quickAddTech("ai"), true);
+    assert.equal(h.ws.quickAddTech("solar"), true);
+
+    // 1. Create an unassigned idea with Material Science (direct, no Use Case)
+    h.ws.openWorkbenchForTech("materials");
+    assert.equal(h.ws.chooseWorkbenchFlow("quick"), true);
+    const matIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Nano-porous saliva strip",
+      howText: "A cheap nano-porous strip binds early amyloid markers during a 5-minute checkup.",
+    });
+    assert.equal(matIdea.techId, "materials");
+
+    // 2. Create a second idea using Super Intelligence (ai) and add it to a Pathway
+    h.click("wb-toggle-ideate-tech", { "data-tech-id": "ai" });
+    const aiIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Clinic speech screener",
+      howText: "Local AI models flag subtle speech pauses during routine annual checkups.",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(aiIdea.id), true);
+    h.ws.closeWorkbench();
+
+    // 3. Lane 1 Materials port & Lane 3 Ideation Workbench input port are wired directly
+    assert.match(
+      h.root.innerHTML,
+      /data-port-wb-in="workbench"[^>]*data-from-techs="materials"/,
+      "Workbench card exposes direct incoming link from Material Science"
+    );
+    assert.match(
+      h.root.innerHTML,
+      /is-tech-port is-lit[^"]*" data-port-tech="materials"/,
+      "Material Science Lane 1 tech port lights up for unassigned Workbench idea"
+    );
+
+    // 4. Clear unused removes only truly unused Solar Power — Material Science is kept!
+    assert.equal(h.ws.pruneUnused(), true);
+    assert.ok(h.board.techTracks.materials, "Material Science must not be pruned while it has an unassigned Workbench idea");
+    assert.ok(h.board.techTracks.ai, "Super Intelligence kept by Pathway");
+    assert.equal(h.board.techTracks.solar, undefined, "Unused Solar Power pruned cleanly");
+
+    // 5. Also verify Use Case -> Workbench linkage when an unassigned idea is created from a Lane 2 Use Case
+    const matMs = resolveTechTrack("materials").milestones.find((m) => (m.useCases || []).length > 0);
+    assert.ok(matMs);
+    h.ws.dealMilestone("materials", matMs.id);
+    const matUc = Object.values(h.board.useCases).find((u) => u.techId === "materials");
+    assert.ok(matUc);
+    h.click("toggle-use", { "data-id": matUc.id });
+    h.click("open-workbench-smart");
+    const matUcIdea = h.ws.addPlayerWorkbenchIdea({
+      title: "Strip coating assay",
+      howText: "Engineered coating stabilizes biomarker binding at room temperature.",
+    });
+    assert.deepEqual(matUcIdea.useCaseIds, [matUc.id]);
+    h.ws.closeWorkbench();
+
+    assert.match(
+      h.root.innerHTML,
+      new RegExp(`data-port-wb-in="workbench"[^>]*data-from-ucs="${matUc.id}"`),
+      "Workbench card exposes incoming link from Lane 2 Use Case"
+    );
+    assert.match(
+      h.root.innerHTML,
+      new RegExp(`ontology-port is-out is-lit[^"]*" data-port-uc-out="${matUc.id}"`),
+      "Use Case output port lights up when feeding an unassigned Workbench idea"
+    );
+    // Clear unused also preserves the Use Case linked to the unassigned Workbench idea
+    h.ws.pruneUnused();
+    assert.ok(h.board.useCases[matUc.id], "Use Case referenced by unassigned Workbench idea must survive Clear unused");
   });
 });

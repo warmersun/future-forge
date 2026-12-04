@@ -21,6 +21,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   addTechTrack,
+  addCustomUseCase,
   dealMilestone,
   createPathway,
   mintStagedDraftsToPathway,
@@ -1045,5 +1046,34 @@ describe("pathway board", () => {
     assert.equal(fused.ok, true);
     assert.ok(fused.board.pathways[target.pathwayId].argumentIds.includes("arg-src"));
     assert.equal(fused.board.arguments["arg-src"].pathwayId, target.pathwayId);
+  });
+
+  it("retains techs and use cases referenced by unassigned Workbench ideas in findUnusedItems and pruneUnusedItems", () => {
+    let b = createPathwayBoard({ year: 2026 });
+    b = addTechTrack(b, "materials");
+    b = addTechTrack(b, "ai");
+    b = addTechTrack(b, "solar");
+    const customUc = addCustomUseCase(b, { techId: "materials", title: "Bio-sensor patch", world: "atoms" });
+    b = customUc.board;
+    const pw = createPathway(b, {
+      techId: "ai",
+      title: "AI Triage",
+      howText: "Local AI flags early memory shifts.",
+      world: "bits",
+    });
+    b = pw.board;
+
+    const wbIdeas = [
+      { id: "idea-mat", techId: "materials", useCaseIds: [customUc.id] },
+    ];
+    const unused = findUnusedItems(b, { workbenchIdeas: wbIdeas });
+    assert.deepEqual(unused.techIds, ["solar"]);
+    assert.deepEqual(unused.useCaseIds, []);
+
+    const { board: pruned } = pruneUnusedItems(b, { workbenchIdeas: wbIdeas });
+    assert.ok(pruned.techTracks.materials, "materials retained because of unassigned Workbench idea");
+    assert.ok(pruned.useCases[customUc.id], "use case retained because of unassigned Workbench idea");
+    assert.ok(pruned.techTracks.ai, "ai retained because of Pathway");
+    assert.equal(pruned.techTracks.solar, undefined, "truly unused solar tech pruned");
   });
 });
