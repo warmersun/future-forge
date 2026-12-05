@@ -192,6 +192,22 @@ body.ff-accounts .topbar-game {
   word-break: break-word;
 }
 
+.cloud-profile-portal {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cloud-profile-portal a {
+  color: var(--accent, #ffb347);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cloud-forge-portal-link {
+  text-decoration: none;
+}
+
 .cloud-profile-form .field {
   display: flex;
   flex-direction: column;
