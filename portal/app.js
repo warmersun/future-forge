@@ -162,6 +162,73 @@ async function completeDevice(code, token, base) {
   if (!res.ok || !data.ok) throw new Error(data.error || "Could not finish handshake");
 }
 
+function escapeHtml(raw) {
+  return String(raw ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatShortDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Pure renderer for the active PAT list so both browser and tests stay safe and deterministic.
+ * @param {Array<{ id: string, label: string, tokenPrefix: string, createdAt?: string|null, lastUsedAt?: string|null, expiresAt?: string|null }>} tokens
+ */
+export function renderMcpTokenListHtml(tokens) {
+  if (!Array.isArray(tokens) || !tokens.length) {
+    return '<p class="aside mcp-empty">No personal access tokens yet.</p>';
+  }
+  return `<ul class="mcp-token-list">${tokens
+    .map((t) => {
+      const meta = [
+        t.createdAt ? `Created ${formatShortDate(t.createdAt)}` : "",
+        t.lastUsedAt ? `Last used ${formatShortDate(t.lastUsedAt)}` : "Never used",
+        t.expiresAt ? `Expires ${formatShortDate(t.expiresAt)}` : "No expiry",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return `<li class="mcp-token-row">
+        <div class="mcp-token-info">
+          <strong>${escapeHtml(t.label)}</strong>
+          <code>${escapeHtml(t.tokenPrefix)}…</code>
+          <span class="mcp-token-meta">${escapeHtml(meta)}</span>
+        </div>
+        <button class="button mcp-revoke" type="button" data-revoke-token="${escapeHtml(t.id)}">Revoke</button>
+      </li>`;
+    })
+    .join("")}</ul>`;
+}
+
+/**
+ * Build a ready-to-paste JSON snippet for config-driven MCP clients.
+ * @param {string} mcpUrl
+ * @param {string} rawToken
+ */
+export function buildMcpConfigSnippet(mcpUrl, rawToken) {
+  return JSON.stringify(
+    {
+      mcpServers: {
+        "future-forge": {
+          url: mcpUrl,
+          headers: {
+            Authorization: `Bearer ${rawToken}`,
+          },
+        },
+      },
+    },
+    null,
+    2
+  );
+}
+
 const home = (base, signedIn = false) => `<section id="app-home" data-route="/"><p class="eyebrow">Future Forge · Warmer Sun Cloud</p>
   <h1>Invent with us. Run it your way.</h1>
   <p class="lead">${signedIn ? "You are signed in to Warmer Sun Cloud. The playable app runs separately from this account portal." : "Sign in to continue your Future Forge journey, or choose hosted access. The playable app runs separately from this account portal."}</p>
@@ -175,6 +242,41 @@ const signin = (deviceFlow) => `<section class="signin${deviceFlow ? " device" :
   <div id="signed-in" hidden>
     <p id="account"></p>
     <p class="links"><button id="sign-out" class="button" type="button">Sign out</button></p>
+    <section id="mcp-panel" class="mcp-panel" hidden>
+      <div class="mcp-header">
+        <h2>AI App Connection (MCP)</h2>
+        <span class="mcp-badge">Read-only</span>
+      </div>
+      <p class="aside">Connect Claude, ChatGPT, Cursor, Antigravity, or any MCP-compatible AI app to read your active Future Forge session for deep research (crisis root causes, capabilities, grounding, board pathways, and chats). Connected apps can never edit your session, profile, or billing.</p>
+      <div class="mcp-url-row">
+        <code id="mcp-url"></code>
+        <button id="mcp-copy-url" class="button" type="button">Copy URL</button>
+      </div>
+      <p class="aside mcp-oauth-note"><strong>Quick connect (OAuth 2.1):</strong> Add this URL as a Custom Connector / Remote MCP server in your AI app and sign in with your Warmer Sun account.</p>
+      <div class="mcp-pat-block">
+        <h3>Personal Access Tokens</h3>
+        <p class="aside">For config-file or header-based MCP clients. Up to <span id="mcp-max-tokens">5</span> active tokens.</p>
+        <form id="mcp-token-form" class="mcp-form">
+          <input id="mcp-token-label" class="mcp-input" type="text" maxlength="80" placeholder="Label (e.g. Cursor on laptop)" required />
+          <select id="mcp-token-expiry" class="mcp-select" aria-label="Token expiration">
+            <option value="never">No expiry</option>
+            <option value="30">Expires in 30 days</option>
+            <option value="90">Expires in 90 days</option>
+          </select>
+          <button class="button primary" type="submit">Create token</button>
+        </form>
+        <p id="mcp-status" class="aside" role="status"></p>
+        <div id="mcp-reveal" class="mcp-reveal" hidden>
+          <p><strong>Copy this token now</strong> — it will not be shown again.</p>
+          <div class="mcp-url-row">
+            <code id="mcp-raw-token"></code>
+            <button id="mcp-copy-token" class="button" type="button">Copy token</button>
+          </div>
+          <pre id="mcp-snippet" class="mcp-snippet"></pre>
+        </div>
+        <div id="mcp-token-list"></div>
+      </div>
+    </section>
   </div></section>`;
 const subscribe = `<div class="split" data-route="/subscribe"><section class="promise">
   <p class="eyebrow">Future Forge Cloud</p><h1>Free with Jev. Top up for Grok.</h1>
@@ -332,6 +434,132 @@ export function startPortal({ doc = document, win = window, base = portalBaseFro
         if (active(id)) status.textContent = e?.message || String(e);
       }
     };
+    void setupMcpPanel(id, Clerk, config, token);
+  }
+
+  async function setupMcpPanel(id, Clerk, config, initialToken) {
+    const mcpPanel = doc.getElementById("mcp-panel");
+    if (!mcpPanel) return;
+    const urlEl = doc.getElementById("mcp-url");
+    const copyUrlBtn = doc.getElementById("mcp-copy-url");
+    const maxEl = doc.getElementById("mcp-max-tokens");
+    const form = doc.getElementById("mcp-token-form");
+    const labelInput = doc.getElementById("mcp-token-label");
+    const expirySelect = doc.getElementById("mcp-token-expiry");
+    const mcpStatus = doc.getElementById("mcp-status");
+    const revealBox = doc.getElementById("mcp-reveal");
+    const rawTokenEl = doc.getElementById("mcp-raw-token");
+    const copyTokenBtn = doc.getElementById("mcp-copy-token");
+    const snippetEl = doc.getElementById("mcp-snippet");
+    const listEl = doc.getElementById("mcp-token-list");
+
+    const defaultUrl = `${config.apiOrigin}/mcp`;
+    let currentMcpUrl = defaultUrl;
+    if (urlEl) urlEl.textContent = defaultUrl;
+    mcpPanel.hidden = false;
+
+    const freshToken = async () => (await Clerk.session?.getToken?.()) || initialToken;
+    const copyText = async (text, btn, label) => {
+      try {
+        await win.navigator?.clipboard?.writeText?.(text);
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = label || "Copied";
+          setTimeout(() => { if (active(id)) btn.textContent = prev; }, 1600);
+        }
+      } catch {
+        if (mcpStatus) mcpStatus.textContent = "Copy manually from the box above.";
+      }
+    };
+
+    if (copyUrlBtn) copyUrlBtn.onclick = () => void copyText(currentMcpUrl, copyUrlBtn, "Copied!");
+
+    async function refreshTokens(tok) {
+      try {
+        const res = await fetch(`${config.apiOrigin}/api/me/mcp-tokens`, {
+          headers: { Authorization: `Bearer ${tok}` },
+        });
+        if (!active(id)) return;
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          if (mcpStatus) mcpStatus.textContent = "Could not load MCP tokens right now.";
+          return;
+        }
+        currentMcpUrl = data.mcpUrl || defaultUrl;
+        if (urlEl) urlEl.textContent = currentMcpUrl;
+        if (maxEl && data.maxTokens) maxEl.textContent = String(data.maxTokens);
+        if (listEl) listEl.innerHTML = renderMcpTokenListHtml(data.tokens || []);
+      } catch {
+        if (active(id) && mcpStatus) mcpStatus.textContent = "Could not load MCP tokens right now.";
+      }
+    }
+
+    if (form) {
+      form.onsubmit = async (event) => {
+        event?.preventDefault?.();
+        const label = String(labelInput?.value || "").trim();
+        if (!label) {
+          if (mcpStatus) mcpStatus.textContent = "Enter a label for this token.";
+          return;
+        }
+        const expVal = expirySelect?.value || "never";
+        const expiresInDays = expVal === "30" ? 30 : expVal === "90" ? 90 : null;
+        if (mcpStatus) mcpStatus.textContent = "Creating token…";
+        try {
+          const tok = await freshToken();
+          const res = await fetch(`${config.apiOrigin}/api/me/mcp-tokens`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${tok}` },
+            body: JSON.stringify({ label, expiresInDays }),
+          });
+          if (!active(id)) return;
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data?.ok) {
+            const msg = data?.error === "token_limit_reached"
+              ? "Token limit reached — revoke an existing token first."
+              : data?.error || "Could not create token.";
+            if (mcpStatus) mcpStatus.textContent = msg;
+            return;
+          }
+          if (labelInput) labelInput.value = "";
+          if (mcpStatus) mcpStatus.textContent = "Read-only token created.";
+          if (rawTokenEl) rawTokenEl.textContent = data.rawToken;
+          if (snippetEl) snippetEl.textContent = buildMcpConfigSnippet(data.mcpUrl || currentMcpUrl, data.rawToken);
+          if (revealBox) revealBox.hidden = false;
+          if (copyTokenBtn) copyTokenBtn.onclick = () => void copyText(data.rawToken, copyTokenBtn, "Copied!");
+          await refreshTokens(tok);
+        } catch {
+          if (active(id) && mcpStatus) mcpStatus.textContent = "Could not create token right now.";
+        }
+      };
+    }
+
+    if (listEl) {
+      listEl.onclick = async (event) => {
+        const btn = event?.target?.closest?.("button[data-revoke-token]");
+        const tokenId = btn?.getAttribute?.("data-revoke-token");
+        if (!tokenId) return;
+        if (mcpStatus) mcpStatus.textContent = "Revoking token…";
+        try {
+          const tok = await freshToken();
+          const res = await fetch(`${config.apiOrigin}/api/me/mcp-tokens/${encodeURIComponent(tokenId)}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${tok}` },
+          });
+          if (!active(id)) return;
+          if (!res.ok) {
+            if (mcpStatus) mcpStatus.textContent = "Could not revoke token.";
+            return;
+          }
+          if (mcpStatus) mcpStatus.textContent = "Token revoked.";
+          await refreshTokens(tok);
+        } catch {
+          if (active(id) && mcpStatus) mcpStatus.textContent = "Could not revoke token right now.";
+        }
+      };
+    }
+
+    await refreshTokens(initialToken);
   }
 
   async function showSubscribe(id) {

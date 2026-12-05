@@ -4803,6 +4803,15 @@ function cloudRunStatePayload() {
         ? { reflection: String(state.companionReflection).slice(0, 2000) }
         : {}),
       focusedTechId: focusedTechId || pathwayWorkshop?.getFocusedTechId?.() || null,
+      ...(state.challengeAngle || state.challengeQuestion || state.challengeText
+        ? {
+            challenger: {
+              ...(state.challengeAngle ? { angle: String(state.challengeAngle).slice(0, 40) } : {}),
+              ...(state.challengeQuestion ? { question: String(state.challengeQuestion).slice(0, 600) } : {}),
+              ...(state.challengeText ? { speech: String(state.challengeText).slice(0, 1200) } : {}),
+            },
+          }
+        : {}),
       ideas: ideaSparkCache.size
         ? Object.fromEntries(ideaSparkCache.entries())
         : null,
@@ -4982,6 +4991,11 @@ function applyRestoredPlay(play, board) {
     state.tutorSessionActive = play.tutorSessionActive;
   }
   if (play.focusedTechId) focusedTechId = String(play.focusedTechId);
+  if (play.challenger && typeof play.challenger === "object") {
+    if (play.challenger.angle) state.challengeAngle = String(play.challenger.angle);
+    if (play.challenger.question) state.challengeQuestion = String(play.challenger.question);
+    if (play.challenger.speech) state.challengeText = String(play.challenger.speech);
+  }
   if (typeof play.reflection === "string" && !play.reflection.startsWith("data:")) {
     state.companionReflection = play.reflection.slice(0, 2000);
   }
@@ -11376,6 +11390,7 @@ function onTechClick(id) {
   updateChallengeButton();
   updateVision();
   renderHud();
+  scheduleCloudRunState();
 }
 
 function ideaSparksKey(techId) {
@@ -11465,6 +11480,7 @@ function focusTech(techId) {
   updateLearnButton();
   syncCapabilityExplorer();
   refreshCoachMarks();
+  if (switching) scheduleCloudRunState();
 }
 
 async function openIdeaDeck(techId) {
@@ -14403,6 +14419,7 @@ async function poseScrutinyEncounters() {
     state.challengeText = speech;
     state.challengeQuestion = question;
     state.challengeAngle = enc.angleId;
+    scheduleCloudRunState();
 
     // Ensure reveal lock is clear (finishChallengerDraw should have done this)
     state.challengeRevealPending = false;

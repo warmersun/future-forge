@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import {
   startPortal, accountPortalHost, clerkFrontendApiHost, isAllowedGameReturnUrl,
-  portalBaseFromModuleUrl,
+  portalBaseFromModuleUrl, renderMcpTokenListHtml, buildMcpConfigSnippet,
 } from "./app.js";
 import { isAllowedGameReturnUrl as gameReturnAllowed } from "../js/cloud/portal-origin.js";
 
@@ -631,7 +631,7 @@ test("live portal serves only exact SPA routes/assets; API stays JSON", { timeou
     const res = await fetch(base + route);
     assert.equal(res.status, 200, route);
     assert.match(res.headers.get("content-type"), /text\/html/);
-    assert.match(await res.text(), /src="\.\/app\.js\?v=20261025-auth-repair"/);
+    assert.match(await res.text(), /src="\.\/app\.js\?v=20261204-mcp-portal"/);
   }
   for (const [asset, mime] of [["/app.js", "text/javascript"], ["/app.css", "text/css"]]) {
     const res = await fetch(base + asset);
@@ -657,4 +657,117 @@ test("portal shell includes App link to https://ff.warmersun.com in navigation",
   const html = await fs.promises.readFile(path.join(root, "portal/index.html"), "utf8");
   assert.match(html, /<a\s+href="https:\/\/ff\.warmersun\.com">App<\/a>/);
   assert.match(html, /<nav aria-label="Portal navigation">[\s\S]*?Home[\s\S]*?App[\s\S]*?Sign in[\s\S]*?Subscribe[\s\S]*?<\/nav>/);
+});
+
+test("MCP portal helpers escape labels safely and build copyable config snippet", () => {
+  const empty = renderMcpTokenListHtml([]);
+  assert.match(empty, /No personal access tokens yet/);
+  const html = renderMcpTokenListHtml([
+    {
+      id: "11111111-1111-1111-1111-111111111111",
+      label: "<script>bad</script>",
+      tokenPrefix: "ff_mcp_abcdef1",
+      createdAt: "2026-12-04T12:00:00Z",
+      lastUsedAt: null,
+      expiresAt: "2027-01-03T12:00:00Z",
+    },
+  ]);
+  assert.equal(html.includes("<script>"), false);
+  assert.ok(html.includes("&lt;script&gt;bad&lt;/script&gt;"));
+  assert.ok(html.includes('data-revoke-token="11111111-1111-1111-1111-111111111111"'));
+
+  const snippet = JSON.parse(buildMcpConfigSnippet("https://cloud.warmersun.com/mcp", "ff_mcp_secret"));
+  assert.equal(snippet.mcpServers["future-forge"].url, "https://cloud.warmersun.com/mcp");
+  assert.equal(snippet.mcpServers["future-forge"].headers.Authorization, "Bearer ff_mcp_secret");
+});
+
+test("signed-in account view loads, creates, reveals, and revokes read-only MCP tokens", async (t) => {
+  const previous = globalThis.fetch;
+  t.after(() => { globalThis.fetch = previous; });
+  const ui = fakeUi("https://warmersun.com/portal/signin");
+  const mcpEls = {
+    "mcp-panel": { hidden: true },
+    "mcp-url": { textContent: "" },
+    "mcp-copy-url": { onclick: null, textContent: "Copy URL" },
+    "mcp-max-tokens": { textContent: "5" },
+    "mcp-token-form": { onsubmit: null },
+    "mcp-token-label": { value: "Cursor" },
+    "mcp-token-expiry": { value: "30" },
+    "mcp-status": { textContent: "" },
+    "mcp-reveal": { hidden: true },
+    "mcp-raw-token": { textContent: "" },
+    "mcp-copy-token": { onclick: null, textContent: "Copy token" },
+    "mcp-snippet": { textContent: "" },
+    "mcp-token-list": { innerHTML: "", onclick: null },
+  };
+  const origGet = ui.doc.getElementById;
+  ui.doc.getElementById = (id) => mcpEls[id] || origGet(id);
+
+  let tokens = [];
+  globalThis.fetch = async (url, opts = {}) => {
+    if (String(url).endsWith("/api/health")) {
+      return new Response(JSON.stringify({
+        ok: true,
+        apiOrigin: "https://cloud.warmersun.com",
+        clerk: { enabled: true, publishableKey: key("clerk.warmersun.com") },
+      }), { status: 200 });
+    }
+    if (String(url) === "https://cloud.warmersun.com/api/me") {
+      return new Response(JSON.stringify({ ok: true, signedIn: true, subscription: { content: false } }), { status: 200 });
+    }
+    if (String(url) === "https://cloud.warmersun.com/api/me/mcp-tokens" && (!opts.method || opts.method === "GET")) {
+      return new Response(JSON.stringify({
+        ok: true, mcpUrl: "https://cloud.warmersun.com/mcp", oauthEnabled: true, maxTokens: 5, tokens,
+      }), { status: 200 });
+    }
+    if (String(url) === "https://cloud.warmersun.com/api/me/mcp-tokens" && opts.method === "POST") {
+      const body = JSON.parse(opts.body);
+      const token = {
+        id: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        label: body.label,
+        tokenPrefix: "ff_mcp_test123",
+        createdAt: "2026-12-04T00:00:00Z",
+        lastUsedAt: null,
+        expiresAt: null,
+      };
+      tokens = [token];
+      return new Response(JSON.stringify({
+        ok: true, mcpUrl: "https://cloud.warmersun.com/mcp", token, rawToken: "ff_mcp_test123_full_secret",
+      }), { status: 201 });
+    }
+    if (String(url).startsWith("https://cloud.warmersun.com/api/me/mcp-tokens/") && opts.method === "DELETE") {
+      tokens = [];
+      return new Response(JSON.stringify({ ok: true, revoked: true }), { status: 200 });
+    }
+    throw new Error(`Unexpected fetch ${opts.method || "GET"} ${url}`);
+  };
+
+  ui.win.Clerk = {
+    async load() {},
+    session: { async getToken() { return "clerk.jwt.token"; } },
+    user: { fullName: "Ada Lovelace" },
+    async signOut() {},
+  };
+
+  startPortal({ doc: ui.doc, win: ui.win, base: "/portal" });
+  await tick();
+  await tick();
+  await tick();
+
+  assert.equal(mcpEls["mcp-panel"].hidden, false);
+  assert.equal(mcpEls["mcp-url"].textContent, "https://cloud.warmersun.com/mcp");
+  assert.match(mcpEls["mcp-token-list"].innerHTML, /No personal access tokens yet/);
+
+  await mcpEls["mcp-token-form"].onsubmit({ preventDefault() {} });
+  assert.equal(mcpEls["mcp-reveal"].hidden, false);
+  assert.equal(mcpEls["mcp-raw-token"].textContent, "ff_mcp_test123_full_secret");
+  assert.match(mcpEls["mcp-token-list"].innerHTML, /Cursor/);
+
+  await mcpEls["mcp-token-list"].onclick({
+    target: {
+      closest: () => ({ getAttribute: () => "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" }),
+    },
+  });
+  assert.equal(mcpEls["mcp-status"].textContent, "Token revoked.");
+  assert.match(mcpEls["mcp-token-list"].innerHTML, /No personal access tokens yet/);
 });

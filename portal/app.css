@@ -24,3 +24,23 @@ button.button.primary{background:var(--gold);color:#1a1008}
 #signed-in[hidden]{display:none}
 #account{margin:0 0 .5rem;line-height:1.5}.device-flow .site-header, .device-flow footer { display: none; }
 .signin.device { max-width: 28rem; padding-top: 2rem; }
+.mcp-panel{margin-top:2rem;padding:1.4rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem}
+.mcp-panel[hidden],.mcp-reveal[hidden]{display:none}
+.mcp-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.mcp-header h2,.mcp-pat-block h3{margin:0;font-size:1.15rem}
+.mcp-pat-block{margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--line)}
+.mcp-badge{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--gold);color:var(--gold)}
+.mcp-url-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.75rem 0}
+.mcp-url-row code{flex:1;min-width:12rem;padding:.55rem .75rem;background:var(--bg);border:1px solid var(--line);border-radius:.55rem;overflow-wrap:anywhere;font-size:.9rem}
+.mcp-form{display:flex;flex-wrap:wrap;gap:.6rem;margin:.75rem 0}
+.mcp-input,.mcp-select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:.55rem;padding:.6rem .75rem}
+.mcp-input{flex:1;min-width:12rem}
+.mcp-reveal{margin:.9rem 0;padding:1rem;background:rgba(255,179,71,.07);border:1px solid var(--gold);border-radius:.75rem}
+.mcp-reveal p{margin:0 0 .5rem}
+.mcp-snippet{margin:.6rem 0 0;padding:.75rem;background:var(--bg);border:1px solid var(--line);border-radius:.55rem;overflow-x:auto;font-size:.82rem;line-height:1.45}
+.mcp-token-list{list-style:none;padding:0;margin:.85rem 0 0;display:grid;gap:.6rem}
+.mcp-token-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.7rem .85rem;background:var(--bg);border:1px solid var(--line);border-radius:.65rem}
+.mcp-token-info{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.mcp-token-info code{color:var(--gold);font-size:.85rem}
+.mcp-token-meta{color:var(--dim);font-size:.82rem}
+.mcp-revoke{padding:.45rem .75rem;font-size:.85rem}

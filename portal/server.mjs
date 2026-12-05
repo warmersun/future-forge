@@ -104,7 +104,8 @@ import {
   fetchClerkLoginSummary,
 } from "../js/server/clerk-auth.mjs";
 import { deviceAuth } from "../js/server/device-auth.mjs";
-import { mintGameSessionToken } from "../js/server/game-session.mjs";
+import { mintGameSessionToken, isGameSessionToken } from "../js/server/game-session.mjs";
+import { createMcpRoutes } from "./functions/mcp-routes.mjs";
 import {
   allowGameDeviceOrigin,
   gameDeviceOriginsFromEnv,
@@ -2558,8 +2559,65 @@ async function evictQuestStills(questId) {
   return keep;
 }
 
+let localMcpRoutes = null;
+function getLocalMcpRoutes() {
+  if (!localMcpRoutes) {
+    localMcpRoutes = createMcpRoutes({
+      db: getPool(),
+      env: process.env,
+    });
+  }
+  return localMcpRoutes;
+}
+
+async function nodeToWebRequest(req) {
+  const host = req.headers.host || `127.0.0.1:${PORT}`;
+  const url = new URL(req.url || "/", `http://${host}`);
+  const headers = new Headers();
+  for (const [k, v] of Object.entries(req.headers)) {
+    if (v == null) continue;
+    if (Array.isArray(v)) {
+      for (const item of v) headers.append(k, item);
+    } else {
+      headers.set(k, v);
+    }
+  }
+  const hasBody = req.method !== "GET" && req.method !== "HEAD" && req.method !== "OPTIONS";
+  let body;
+  if (hasBody) {
+    const chunks = [];
+    let total = 0;
+    for await (const chunk of req) {
+      total += chunk.length;
+      if (total > 128 * 1024) break;
+      chunks.push(chunk);
+    }
+    body = Buffer.concat(chunks);
+  }
+  return new Request(url.href, { method: req.method, headers, ...(body ? { body } : {}) });
+}
+
+async function writeWebResponse(res, webRes) {
+  const outHeaders = {};
+  webRes.headers.forEach((value, key) => {
+    outHeaders[key] = value;
+  });
+  res.writeHead(webRes.status, outHeaders);
+  const buf = Buffer.from(await webRes.arrayBuffer());
+  res.end(buf);
+}
+
 const server = http.createServer(async (req, res) => {
   const pathOnly = String(req.url || "/").split("?")[0];
+  if (
+    pathOnly === "/mcp" ||
+    pathOnly === "/.well-known/oauth-protected-resource" ||
+    pathOnly === "/.well-known/oauth-protected-resource/mcp"
+  ) {
+    const webReq = await nodeToWebRequest(req);
+    const webRes = await getLocalMcpRoutes().fetchMcp(webReq);
+    if (webRes) return writeWebResponse(res, webRes);
+  }
   if (req.method === "OPTIONS") {
     if (isDeviceApiPath(pathOnly)) {
       const origin = String(req.headers.origin || "");
@@ -2614,6 +2672,20 @@ const server = http.createServer(async (req, res) => {
       error: "not_found",
       service: "portal",
     });
+  }
+
+  if (
+    pathOnly === "/api/me/mcp-tokens" ||
+    /^\/api\/me\/mcp-tokens\/[^/]+$/.test(pathOnly)
+  ) {
+    const rawTok = extractBearerToken(req);
+    const ident = await authenticateClerkRequest(req);
+    const portalIdent = isGameSessionToken(rawTok)
+      ? { ...ident, signedIn: false, invalidToken: true, isGameSession: true }
+      : ident;
+    const webReq = await nodeToWebRequest(req);
+    const webRes = await getLocalMcpRoutes().fetchTokenRoutes(webReq, portalIdent);
+    if (webRes) return writeWebResponse(res, webRes);
   }
 
   if (req.method === "GET" && req.url?.startsWith("/api/health")) {

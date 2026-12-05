@@ -212,6 +212,12 @@ export function sanitizePlay(raw) {
     ...(raw.workbench && typeof raw.workbench === "object"
       ? { workbench: sanitizeWorkbench(raw.workbench) }
       : {}),
+    ...(raw.challenger && typeof raw.challenger === "object" && !Array.isArray(raw.challenger)
+      ? (() => {
+          const ch = sanitizeChallenger(raw.challenger);
+          return ch ? { challenger: ch } : {};
+        })()
+      : {}),
   };
   const suppliedRef = raw.packageRef ?? play.mission?.packageRef;
   if (suppliedRef != null) {
@@ -228,6 +234,20 @@ export function sanitizePlay(raw) {
     if (reflection.trim() && !looksInline(reflection)) play.reflection = reflection;
   }
   return play;
+}
+
+function sanitizeChallenger(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const angle = clipStr(raw.angle, 40).trim();
+  const question = clipStr(raw.question, 600).trim();
+  const speech = clipStr(raw.speech, 1200).trim();
+  if (looksInline(angle) || looksInline(question) || looksInline(speech)) return null;
+  if (!angle && !question && !speech) return null;
+  return {
+    ...(angle ? { angle } : {}),
+    ...(question ? { question } : {}),
+    ...(speech ? { speech } : {}),
+  };
 }
 
 function sanitizePathwayEasePaid(raw) {

@@ -364,3 +364,11 @@ In **Clerk Dashboard** &rarr; **Configure** &rarr; **Billing**:
 In **Stripe Dashboard**:
 - **Payment Link**: Create a one-time payment product for **$20 USD** (15,000 points usage reset) and create a Payment Link. Set its URL as `FF_STRIPE_TOPUP_URL` and its id (`plink_...`) as `FF_STRIPE_TOPUP_LINK_ID` on `cloudapi`. The webhook grants points only when the session is paid, `amount_total` is 2000 USD cents, and `payment_link` is that id.
 - **Webhook**: Add an endpoint at `https://cloud.warmersun.com/api/webhooks/stripe` subscribed to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Set its signing secret as `STRIPE_WEBHOOK_SECRET` on `cloudapi`.
+
+### 4.4. Read-Only Remote MCP Server (`https://cloud.warmersun.com/mcp`)
+`cloudapi` exposes a stateless read-only Streamable HTTP MCP server so signed-in players can connect external AI apps (Claude, ChatGPT, Cursor, Antigravity) to their active `run_state` session for deep research:
+- **Protected Resource Metadata**: `GET https://cloud.warmersun.com/.well-known/oauth-protected-resource` (and `/.well-known/oauth-protected-resource/mcp`), pointing `authorization_servers` at the Clerk Frontend API issuer decoded from `CLERK_PUBLISHABLE_KEY` (overrideable with `FF_CLERK_ISSUER_URL`).
+- **OAuth 2.1 Setup (Clerk Dashboard)**: In **Clerk Dashboard** &rarr; **Configure** &rarr; **OAuth Applications**, enable **Dynamic Client Registration** so MCP clients can perform one-click OAuth 2.1 + PKCE sign-in.
+- **Personal Access Tokens (Fallback)**: Players can also create and revoke up to 5 read-only PATs (`ff_mcp_...`, stored as SHA-256 hashes in `mcp_tokens` via migration `023_mcp_tokens.sql`) in the Account Portal (`warmersun.com/portal/signin` &rarr; `/api/me/mcp-tokens`).
+- **Optional Trend Bundle Override**: `FF_TRENDS_BUNDLE_URL` defaults to `https://warmersun.com/trends/bundle.json` (set to `off` to disable remote trend enrichment on `/mcp`).
+

@@ -32,6 +32,7 @@ import { createPlayerRoutes } from "./player-routes.mjs";
 import { createQuestWriteRoutes } from "./quest-write-routes.mjs";
 import { createPublicRoutes } from "./public-routes.mjs";
 import { createBillingRoutes } from "./billing-routes.mjs";
+import { createMcpRoutes } from "./mcp-routes.mjs";
 import { cloudCorsOriginsFromEnv, cloudOriginAllowed, gameDeviceOriginsFromEnv, validPortalCorsOrigin } from "../../js/cloud/portal-origin.js";
 
 const CODE_RE = /^[A-Za-z0-9_-]{24}$/;
@@ -43,9 +44,11 @@ const SIMPLE_METHODS = new Map([
   ["/api/me/import", "POST"], ["/api/me/pins", "GET, PUT"],
   ["/api/me/run-state", "GET, PUT"], ["/api/me/profile", "GET, PUT"],
   ["/api/me/achievements", "GET"], ["/api/me/cards", "GET"], ["/api/report", "POST"],
+  ["/api/me/mcp-tokens", "GET, POST"],
 ]);
 function allowedMethods(path) {
   if (SIMPLE_METHODS.has(path)) return SIMPLE_METHODS.get(path);
+  if (/^\/api\/me\/mcp-tokens\/[^/]+$/.test(path)) return "DELETE";
   if (/^\/api\/me\/cards\/[^/]+\/collect$/.test(path)) return "POST";
   if (/^\/api\/me\/quests\/[^/]+\/score$/.test(path)) return "POST";
   if (/^\/api\/me\/quests\/[^/]+\/still$/.test(path)) return "PUT";
@@ -104,8 +107,8 @@ async function readCode(request) {
 }
 
 /** Dependency injection keeps handler tests offline; production uses the injected branch DATABASE_URL. */
-export function createCloudApi({ env = process.env, db, verifyClerk, verifySignedWebhook,
-  getUserBillingSubscription, getUser, loadCatalog, resolvePackage, generateCode } = {}) {
+export function createCloudApi({ env = process.env, db, verifyClerk, verifyOAuthToken, verifySignedWebhook,
+  getUserBillingSubscription, getUser, loadCatalog, resolvePackage, fetchImpl, generateCode } = {}) {
   const allowedOrigins = cloudCorsOriginsFromEnv(env);
   // Return destinations are game origins, never the broader CORS-only list.
   const gameDeviceOrigins = gameDeviceOriginsFromEnv(env);
@@ -141,6 +144,8 @@ export function createCloudApi({ env = process.env, db, verifyClerk, verifySigne
         public: createPublicRoutes({ db: cx, env, verifyClerk: verify, loadCatalog }),
         billing: createBillingRoutes({ db: cx, env, verifyClerk: verify,
           verifySignedWebhook, getUserBillingSubscription }),
+        mcp: createMcpRoutes({ db: cx, env, loadCatalog, resolvePackage, verifyOAuthToken,
+          fetchImpl, enforcePackageCatalog: true }),
       };
     }
     return routes;
@@ -156,6 +161,10 @@ export function createCloudApi({ env = process.env, db, verifyClerk, verifySigne
   async function fetch(request) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === "/mcp" || path === "/.well-known/oauth-protected-resource" ||
+      path === "/.well-known/oauth-protected-resource/mcp") {
+      return handlers().mcp.fetchMcp(request);
+    }
     const origin = request.headers.get("origin");
     if (origin && !path.startsWith("/card/") && !cloudOriginAllowed(origin, env, allowedOrigins))
       return response({ ok: false, error: "origin_forbidden" }, 403);
@@ -187,6 +196,8 @@ export function createCloudApi({ env = process.env, db, verifyClerk, verifySigne
       return withCors(await handlers().quest.fetch(request, await requestIdentity(request)), origin);
     if (path === "/api/me" || path === "/api/me/cards" || /^\/api\/me\/cards\/[^/]+\/collect$/.test(path))
       return withCors(await handlers().account.fetch(request, await requestIdentity(request)), origin);
+    if (path === "/api/me/mcp-tokens" || /^\/api\/me\/mcp-tokens\/[^/]+$/.test(path))
+      return withCors(await handlers().mcp.fetchTokenRoutes(request, await requestIdentity(request, { allowGameSession: false })), origin);
     if (path.startsWith("/api/me/")) {
       const result = await handlers().player.fetch(request, await requestIdentity(request));
       return result ? withCors(result, origin) : response({ ok: false, error: "not_found" }, 404, cors);
@@ -282,12 +293,15 @@ export function createCloudApi({ env = process.env, db, verifyClerk, verifySigne
       return { userId, sessionId: normalizeClerkUserId(claims?.sid) };
     } catch { return null; }
   }
-  async function requestIdentity(request) {
+  async function requestIdentity(request, { allowGameSession = true } = {}) {
     const token = bearer(request);
     const base = { enabled: clerkOn, signedIn: false, userId: null, sessionId: null };
     if (!clerkOn) return base;
     if (!token) return { ...base, missingToken: true };
     if (!isJwtShaped(token)) return { ...base, invalidToken: true };
+    if (isGameSessionToken(token) && !allowGameSession) {
+      return { ...base, invalidToken: true, isGameSession: true };
+    }
     try {
       const claims = isGameSessionToken(token) ? verifyGameSessionToken(token, env) : await verify(token);
       const userId = normalizeClerkUserId(claims?.sub);

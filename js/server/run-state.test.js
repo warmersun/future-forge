@@ -278,4 +278,36 @@ describe("applyContinueSnapshot", () => {
     assert.equal(next.play.inventionHow, "kept");
     assert.equal(next.chats.coinventor[0].content, "hi");
   });
+
+  it("keeps bounded play.challenger prompts and drops inline data URLs", () => {
+    const kept = parseRunStateBody({
+      questId: "q-test",
+      year: 2028,
+      play: {
+        challenger: {
+          angle: "moloch",
+          question: "Who pays for maintenance?",
+          speech: "Every neighbor free-rides.",
+        },
+      },
+    });
+    assert.equal(kept.ok, true);
+    assert.deepEqual(kept.state.play.challenger, {
+      angle: "moloch",
+      question: "Who pays for maintenance?",
+      speech: "Every neighbor free-rides.",
+    });
+    const stripped = parseRunStateBody({
+      questId: "q-test",
+      year: 2028,
+      play: {
+        challenger: {
+          angle: "moloch",
+          question: "data:image/png;base64,AAAA",
+        },
+      },
+    });
+    assert.equal(stripped.ok, true);
+    assert.equal(stripped.state.play.challenger, undefined);
+  });
 });
