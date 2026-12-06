@@ -1250,6 +1250,7 @@ export function isFastEvalMode(mode) {
  */
 export function reasoningEffortForCoInvent(opts = {}) {
   if (isFastEvalMode(opts.mode)) return "low";
+  if (opts.mode === "wish-sparks" || opts.mode === "wish-match") return "low";
   if (opts.tutor) return "medium";
   return undefined;
 }

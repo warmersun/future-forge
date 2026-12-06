@@ -372,6 +372,8 @@ import {
   readTutorialDone,
   markTutorialDone,
 } from "./tutorial.js?v=crisis-intro-2";
+import { readWishFirstMode, writeWishFirstMode } from "./superpowers.js";
+import { createWishFirstUi } from "./wish-first-ui.js";
 import {
   BRIEF_MD_RECIPE,
   resolveBriefBeats,
@@ -1028,6 +1030,7 @@ function renderAiTierControls() {
       });
     }
   }
+  syncWishFirstToggleUi();
 
   const wsTier = $("#ws-ai-tier");
   if (wsTier) {
@@ -1135,7 +1138,135 @@ function showCreditsDepletedModal(detail = {}) {
   backdrop.classList.add("open");
 }
 
+let wishFirstEnabled = readWishFirstMode();
+
+function isWishFirstActive() {
+  return Boolean(
+    wishFirstEnabled &&
+      !GAME.decisionsApiOnly &&
+      !state.tutorialRun &&
+      !mpBridge() &&
+      !state.mp
+  );
+}
+
+function syncWishFirstToggleUi() {
+  const card = $("#title-wish-first");
+  const input = $("#toggle-wish-first");
+  const desc = $("#title-wish-first-desc");
+  if (!card || !input) return;
+  const locked = Boolean(GAME.decisionsApiOnly);
+  const checked = !locked && Boolean(wishFirstEnabled);
+  input.disabled = locked;
+  input.checked = checked;
+  input.setAttribute("aria-checked", checked ? "true" : "false");
+  input.setAttribute("aria-disabled", locked ? "true" : "false");
+  card.classList.toggle("is-locked", locked);
+  card.classList.toggle("is-on", checked);
+  if (desc) {
+    desc.textContent = locked
+      ? "Switch to Premium (Grok) mode to unlock the Wish-First & Superpowers intro."
+      : "Skip the 4-lane board at first — tell us what you wish existed and discover the tech superpowers behind it.";
+  }
+}
+
+function wishFirstCrisesPayload(mission) {
+  const boardCrises = Object.values(state.pathwayBoard?.crises || {});
+  if (boardCrises.length) {
+    return boardCrises.map((c) => ({
+      id: c.id,
+      name: c.name || c.title || c.id,
+      role: c.role || "",
+      description: c.description || c.text || "",
+    }));
+  }
+  return Array.isArray(mission?.crises)
+    ? mission.crises.map((c, idx) => ({
+        id: String(c?.id || `crisis-${idx + 1}`),
+        name: c?.name || c?.title || "",
+        role: c?.role || "",
+        description: c?.description || c?.text || "",
+      }))
+    : [];
+}
+
+const wishFirstUi = createWishFirstUi({
+  getRoot: () => $("#wish-first-stage"),
+  fetchSparks: async (mission, { signal } = {}) => {
+    const data = await apiCoInvent("wish-sparks", "[Wish sparks]", {
+      mission,
+      crises: wishFirstCrisesPayload(mission),
+      global: state.global ? { id: state.global.id, name: state.global.name } : null,
+      signal,
+    });
+    if (data?.error) throw new Error(data.message || data.error);
+    return data;
+  },
+  fetchMatches: async (mission, wish, { signal } = {}) => {
+    const data = await apiCoInvent("wish-match", wish, {
+      mission,
+      wish,
+      crises: wishFirstCrisesPayload(mission),
+      global: state.global ? { id: state.global.id, name: state.global.name } : null,
+      availableTechs: TECHS.map((t) => ({ id: t.id, name: t.name })),
+      signal,
+    });
+    if (data?.error) throw new Error(data.message || data.error);
+    return data;
+  },
+  onChooseSuperpower: async (card, wish) => {
+    const ws = ensurePathwayWorkshop();
+    const res = await ws.applyWishFirstChoice({
+      techId: card.techId,
+      wish,
+      draftTitle: card.draftTitle,
+      draftHow: card.draftHow,
+      targetCrisisIds: card.targetCrisisIds,
+    });
+    if (!res?.ok) return res || { ok: false, error: "Could not apply your superpower." };
+    applyInventSidePanes();
+    syncWorkshopStage();
+    renderHud();
+    try {
+      window.dispatchEvent(new Event("resize"));
+    } catch {
+      /* ignore */
+    }
+    return res;
+  },
+  onSkip: () => {
+    applyInventSidePanes();
+    syncWorkshopStage();
+    try {
+      window.dispatchEvent(new Event("resize"));
+    } catch {
+      /* ignore */
+    }
+    focusPostBriefingTarget();
+  },
+  getHeroImageUrl: (mission) => {
+    const liveImg = $("#screen-workshop .vision-canvas-wrap img")?.getAttribute?.("src");
+    if (liveImg) return liveImg;
+    const beats = resolveBriefBeats(mission || {}, { summary: mission?.summary, title: mission?.title });
+    const authored = beats.length ? briefBeatAuthoredUrl(beats[0]) : "";
+    return authored && isSafeBriefImageUrl(authored) ? authored : null;
+  },
+});
+
 function bindAiTierControls() {
+  const wishToggle = $("#toggle-wish-first");
+  if (wishToggle) {
+    wishToggle.addEventListener("change", () => {
+      if (GAME.decisionsApiOnly) {
+        syncWishFirstToggleUi();
+        return;
+      }
+      wishFirstEnabled = Boolean(wishToggle.checked);
+      writeWishFirstMode(wishFirstEnabled);
+      syncWishFirstToggleUi();
+    });
+    syncWishFirstToggleUi();
+  }
   $("#title-ai-tier-toggle")?.addEventListener("click", (ev) => {
     const btn = ev.target instanceof Element ? ev.target.closest("[data-ai-tier-choice]") : null;
     if (!btn || !hostedPlanState.canToggle) return;
@@ -2382,6 +2513,7 @@ function ensurePathwayWorkshop() {
     getMissionTitle: () => state.mission?.title || "",
     getMission: () => state.mission || null,
     isTutorial: () => Boolean(state.tutorialRun),
+    isWishFirstActive: () => isWishFirstActive(),
     canFocusDialogControl: (el) => tutorialCtl.canFocusDialogControl(el),
     getPredictionsBank: activeWorkshopPredictionsBank,
     getTrends: () => state.hostedTrends || [],
@@ -5449,6 +5581,7 @@ function showScreen(id) {
     resetTutorVisionDock($("#screen-workshop .workshop-layout"));
   }
   if (id !== "workshop") {
+    wishFirstUi.close();
     try {
       guidedTour.close();
     } catch {
@@ -9989,13 +10122,22 @@ function renderWorkshop() {
       replayBriefBtn.hidden = !hasWalk;
     }
   };
+  const wishFirstPending =
+    isWishFirstActive() && Object.keys(state.pathwayBoard?.pathways || {}).length === 0;
+  if (wishFirstPending) {
+    void wishFirstUi.prefetchSparks(m);
+  } else {
+    wishFirstUi.close();
+  }
   if (visionRoot) {
     const briefing = paintQuestBriefing(visionRoot, m, {
       sceneEl,
       summary: m.summary,
       globalId: m.globalId || g?.id,
+      inventLabel: wishFirstPending ? "Imagine what could help →" : "Start inventing",
       onChange: (snap) => {
         if (snap?.mode === "walk") {
+          wishFirstUi.close();
           const panel = $("#crisis-briefing");
           if (panel) panel.hidden = true;
           applyInventSidePanes();
@@ -10023,6 +10165,13 @@ function renderWorkshop() {
         } catch {
           /* ignore */
         }
+        if (
+          isWishFirstActive() &&
+          Object.keys(state.pathwayBoard?.pathways || {}).length === 0
+        ) {
+          wishFirstUi.open(m);
+          return;
+        }
         focusPostBriefingTarget();
         refreshCoachMarks();
       },
@@ -10030,6 +10179,9 @@ function renderWorkshop() {
     if (!briefing.active) {
       applyInventSidePanes();
       syncWorkshopStage();
+      if (wishFirstPending) {
+        wishFirstUi.open(m);
+      }
     } else {
       const panel = $("#crisis-briefing");
       if (panel) panel.hidden = true;
@@ -10042,6 +10194,9 @@ function renderWorkshop() {
     sceneEl.textContent = m.scene || m.problem || "";
     attachReadAloud(sceneEl);
     syncBannerBriefingActions();
+    if (wishFirstPending) {
+      wishFirstUi.open(m);
+    }
   }
   $("#ws-stakeholder").textContent = m.stakeholder ? `Stakeholder: ${m.stakeholder}` : "";
   const spotChip = $("#ws-spotlight-chip");

@@ -102,6 +102,26 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
             Start a Quest →
           </button>
         </div>
+        <div class="wish-first-toggle-card" id="title-wish-first">
+          <label class="wish-first-switch" for="toggle-wish-first">
+            <input
+              type="checkbox"
+              id="toggle-wish-first"
+              role="switch"
+              aria-checked="false"
+            />
+            <span class="wish-first-switch-track" aria-hidden="true"></span>
+            <span class="wish-first-switch-copy">
+              <span class="wish-first-switch-head">
+                <strong>New to emerging tech? Start with a Wish</strong>
+                <span class="wish-first-premium-pill" id="title-wish-first-badge">Premium · Grok</span>
+              </span>
+              <span class="wish-first-switch-desc" id="title-wish-first-desc">
+                Skip the 4-lane board at first — tell us what you wish existed and discover the tech superpowers behind it.
+              </span>
+            </span>
+          </label>
+        </div>
         <div class="ai-tier-card" id="title-ai-tier" hidden>
           <div class="ai-tier-head">
             <span class="ai-tier-badge" id="title-ai-tier-badge">Free · Jev</span>
@@ -1164,6 +1184,15 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
         </div>
         <p id="mp-view-hint" class="mp-view-hint muted" hidden></p>
       </div>
+
+      <!-- First-Time Experience: Wish-First & Superpower Cards (Premium · Grok) -->
+      <section
+        id="wish-first-stage"
+        class="wish-first-stage"
+        hidden
+        aria-label="Start with a Wish"
+        aria-live="polite"
+      ></section>
 
       <div class="workshop-layout">
         <aside class="tech-library" id="solo-tech-library">

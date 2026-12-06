@@ -381,6 +381,7 @@ export function createPathwayWorkshop(api) {
   let traceSelection = null;
   let lastHighlight = null;
   let editingPathwayId = null;
+  let wishFirstBanner = null;
   let editHowBuffer = "";
   let selectedUseCaseIds = [];
   let techModalOpen = false;
@@ -1748,6 +1749,8 @@ export function createPathwayWorkshop(api) {
       argumentBusy,
       decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
       coInventorSupported: !GAME.decisionsApiOnly && Boolean(api.openCoInventor),
+      showSuperpowers: Boolean(api.isWishFirstActive?.()),
+      wishFirstBanner: wishFirstBanner && !wishFirstBanner.dismissed ? { ...wishFirstBanner } : null,
       selectedUseCaseIds,
       enforceWorlds: enforceWorlds(),
       catalog: TECHS.map((tech) => {
@@ -2327,6 +2330,7 @@ export function createPathwayWorkshop(api) {
     lastHighlight = null;
     selectedUseCaseIds = [];
     editingPathwayId = null;
+    wishFirstBanner = null;
     openChallengerId = null;
     argumentModalOpen = false;
     techModalOpen = false;
@@ -2389,6 +2393,7 @@ export function createPathwayWorkshop(api) {
     selectedUseCaseIds = [];
     focusedPathwayId = null;
     editingPathwayId = null;
+    wishFirstBanner = null;
     editHowBuffer = "";
     openChallengerId = null;
     roadblockDraft = "";
@@ -7716,6 +7721,9 @@ export function createPathwayWorkshop(api) {
       }
       commit(removePathway(board(), pwId), { bill: true });
       return;
+    } else if (action === "dismiss-wish-first-banner") {
+      dismissWishFirstBanner();
+      return;
     } else if (action === "edit-pathway-how") {
       const pwId = btn.getAttribute("data-pathway-id");
       const pw = board()?.pathways?.[pwId];
@@ -9471,6 +9479,173 @@ export function createPathwayWorkshop(api) {
     return results;
   }
 
+  function dismissWishFirstBanner() {
+    if (!wishFirstBanner) return;
+    wishFirstBanner = { ...wishFirstBanner, dismissed: true };
+    paint();
+  }
+
+  /**
+   * Apply a Superpower Card chosen in the Wish-First intro:
+   *  1. Keep ONLY the chosen emTech on Lane 1 (clearing unrelated pre-seeded tech).
+   *  2. Draft the idea in Quick Invent linked to that emTech.
+   *  3. Run real feasibility evaluation, promote to Pathway on Lane 3,
+   *     wire to the target Crisis(es) on Lane 4, and run real impact scoring.
+   */
+  async function applyWishFirstChoice({
+    techId,
+    wish = "",
+    draftTitle = "",
+    draftHow = "",
+    targetCrisisIds = [],
+  } = {}) {
+    const current = board();
+    if (!isPathwayBoard(current)) return { ok: false, error: "Board is not ready." };
+    const chosenTechId = String(techId || "").trim();
+    if (!chosenTechId || !techById(chosenTechId)) {
+      return { ok: false, error: "Unknown technology selected." };
+    }
+    const howText = String(draftHow || wish || "").trim();
+    if (howText.length < 10) {
+      return { ok: false, error: "Could not draft a concrete local plan from that wish." };
+    }
+
+    // 1. Clean Lane 1 so ONLY the chosen emTech appears (no unrelated pre-seeded tech).
+    let cleanBoard = current;
+    const usedTechIds = new Set(
+      Object.values(cleanBoard.pathways || {})
+        .flatMap((pw) => (pw.ingredients || []).map((ing) => ing.techId))
+        .filter(Boolean)
+    );
+    for (const tid of Object.keys(cleanBoard.techTracks || {})) {
+      if (tid !== chosenTechId && !usedTechIds.has(tid)) {
+        cleanBoard = removeTechTrack(cleanBoard, tid);
+      }
+    }
+    if (!cleanBoard.techTracks?.[chosenTechId]) {
+      cleanBoard = addTechTrack(cleanBoard, chosenTechId);
+    }
+    focusedTechId = chosenTechId;
+    commit(cleanBoard, { bill: false, silent: true });
+
+    // 2. Draft the idea in Quick Invent linked to chosenTechId.
+    const draft = addPlayerWorkbenchDraft({
+      method: "seed",
+      lensLabel: "✨ From Your Wish",
+      techId: chosenTechId,
+      techStatus: "committed",
+      world: techById(chosenTechId)?.polarity || "bits",
+      title: String(draftTitle || "").trim(),
+      howText,
+    });
+    if (!draft) {
+      return { ok: false, error: "Could not draft your idea in Quick Invent." };
+    }
+
+    // 3. Evaluate feasibility through the real evaluator.
+    await assessWorkbenchDraft(draft.id);
+
+    // 4. Promote draft to a real Pathway on Lane 3 (preserving real red/early timing if future).
+    const y = year();
+    const liveBoard = board();
+    const liveDraft = wbDrafts.find((d) => d.id === draft.id);
+    if (!liveDraft) {
+      return { ok: false, error: "Draft was cleared before promotion." };
+    }
+
+    let pathwayId = null;
+    const promo = draftPromotionStatus(liveDraft, liveBoard, y);
+    const eff = effectiveIngredientTiming(liveDraft, liveBoard?.useCases, y);
+    // Wish-First still places a settled red/early idea so the player can see it.
+    // A pending, failed, or unavailable check must stay in Quick Invent.
+    const placeRedEarly =
+      promo.blocked &&
+      !promo.pending &&
+      !promo.failed &&
+      !eff.pending &&
+      !eff.failed &&
+      !eff.error &&
+      eff.timingLevel === "red";
+    if (!promo.blocked) {
+      if (startPathwayFromIdea(draft.id)) {
+        pathwayId = focusedPathwayId;
+      }
+    } else if (placeRedEarly) {
+      const partials = preparePartialsFromIdea(liveDraft, liveBoard, y);
+      const minted = mintStagedDraftsToPathway(liveBoard, partials);
+      if (minted.ok) {
+        const prevDrafts = [...wbDrafts];
+        const prevStaged = [...wbStagedIds];
+        const prevFocused = focusedPathwayId;
+        const prevTarget = wbTargetPathwayId;
+        const prevTrace = traceSelection;
+        wbDrafts = wbDrafts.filter((d) => d.id !== draft.id);
+        wbStagedIds = wbStagedIds.filter((x) => x !== draft.id);
+        focusedPathwayId = minted.pathwayId;
+        wbTargetPathwayId = minted.pathwayId;
+        traceSelection = { type: "pathway", id: minted.pathwayId };
+        const committed = commit(minted.board, { bill: true });
+        if (!committed) {
+          wbDrafts = prevDrafts;
+          wbStagedIds = prevStaged;
+          focusedPathwayId = prevFocused;
+          wbTargetPathwayId = prevTarget;
+          traceSelection = prevTrace;
+          paint();
+          return { ok: false, error: "Could not place your pathway on the board." };
+        }
+        persistLocalWorkbench();
+        runPostMintPipelines(minted.pathwayId, minted.ingredientIds, minted.board, y, {
+          skipFeasibility: true,
+        });
+        pathwayId = minted.pathwayId;
+      }
+    } else {
+      return { ok: false, error: promo.reason || "Could not evaluate your idea right now." };
+    }
+
+    if (!pathwayId) {
+      return { ok: false, error: promo.reason || "Could not place your pathway on the board." };
+    }
+
+    // 5. Link to relevant Crisis(es) on Lane 4 and run real impact evaluation.
+    const afterMint = board();
+    const validCrisisIds = Object.keys(afterMint?.crises || {});
+    const requested = Array.isArray(targetCrisisIds)
+      ? targetCrisisIds.map(String).filter((cid) => validCrisisIds.includes(cid))
+      : [];
+    const targets = requested.length
+      ? [...new Set(requested)].slice(0, 2)
+      : validCrisisIds.slice(0, 1);
+
+    let wiredBoard = afterMint;
+    for (const cid of targets) {
+      const res = plugWire(wiredBoard, pathwayId, cid);
+      if (res.ok) {
+        wiredBoard = res.board;
+        expandCard("crisis", cid);
+      }
+    }
+    expandCard("pathway", pathwayId);
+    focusedPathwayId = pathwayId;
+    traceSelection = { type: "pathway", id: pathwayId };
+    commit(wiredBoard, { bill: false, silent: true });
+
+    const scored = await scoreWired(board());
+    const finalPw = scored?.pathways?.[pathwayId];
+    const finalTiming = finalPw ? effectiveTiming(finalPw, scored?.useCases, y) : null;
+    wishFirstBanner = {
+      pathwayId,
+      techId: chosenTechId,
+      earlyBlocked: Boolean(
+        finalTiming?.timingLevel === "red" || finalTiming?.early || finalTiming?.beyondForecasts
+      ),
+      dismissed: false,
+    };
+    commit(scored, { bill: false });
+    return { ok: true, pathwayId, techId: chosenTechId, targetCrisisIds: targets };
+  }
+
   wireDom();
 
   return {
@@ -9745,6 +9920,8 @@ export function createPathwayWorkshop(api) {
     rollRdOnIngredient,
     assessWorkbenchDraft,
     assessPathwayFeasibility,
+    applyWishFirstChoice,
+    dismissWishFirstBanner,
     getWorkbenchState: () => {
       const current = board();
       const pathwaysList = Object.values(current?.pathways || {}).map((pw) => ({

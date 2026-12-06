@@ -1,0 +1,124 @@
+/*
+Copyright © 2026 Warmer Sun Education, a sole proprietorship by Tamas Simon
+GPL-3.0-or-later
+*/
+
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { TECHS } from "../data.js";
+import {
+  WISH_FIRST_MODES,
+  isWishFirstMode,
+  buildWishSparksPrompt,
+  buildWishMatchPrompt,
+  sanitizeWishSparks,
+  sanitizeWishMatch,
+} from "./wish-first.mjs";
+import { reasoningEffortForCoInvent } from "./fast-eval.mjs";
+
+describe("server wish-first prompts and sanitizers", () => {
+  it("recognizes wish-sparks and wish-match modes with low reasoning effort", () => {
+    assert.equal(isWishFirstMode("wish-sparks"), true);
+    assert.equal(isWishFirstMode("wish-match"), true);
+    assert.equal(isWishFirstMode("chat"), false);
+    assert.ok(WISH_FIRST_MODES["wish-sparks"].maxOutputTokens > 0);
+    assert.ok(WISH_FIRST_MODES["wish-match"].maxOutputTokens > 0);
+    assert.equal(reasoningEffortForCoInvent({ mode: "wish-sparks" }), "low");
+    assert.equal(reasoningEffortForCoInvent({ mode: "wish-match" }), "low");
+  });
+
+  it("builds wish-sparks prompt forbidding tech jargon", () => {
+    const { system, user } = buildWishSparksPrompt({
+      mission: {
+        title: "Fertilizer runoff fouling the Paddy Step Wells",
+        place: "Paddy Step Wells, Telangana",
+        job: "Keep runoff out of the wells without hurting rice harvests.",
+      },
+      crises: [{ id: "c1", name: "Water Contamination", description: "Algae blooms foul drinking water." }],
+    });
+    assert.match(system, /ZERO technology names/i);
+    assert.match(user, /Paddy Step Wells/);
+    assert.match(user, /Water Contamination/);
+  });
+
+  it("builds wish-match prompt framing technology as superpowers with no timing jargon", () => {
+    const { system, user } = buildWishMatchPrompt({
+      mission: { place: "Paddy Step Wells", title: "Runoff" },
+      wish: "I wish families got warned before drinking bad water",
+      crises: [{ id: "c1", name: "Water Contamination" }],
+      availableTechs: TECHS.map((t) => ({ id: t.id, name: t.name })),
+    });
+    assert.match(system, /technology is what gives humans superpowers/i);
+    assert.match(system, /DO NOT mention years, timelines, forecasts/i);
+    assert.match(user, /warned before drinking bad water/);
+    assert.match(user, /"iot"/);
+  });
+
+  it("sanitizes wish-sparks deduplicating and capping at 3", () => {
+    const out = sanitizeWishSparks({
+      wishes: [
+        "Warn families before dirty water reaches the well",
+        "warn families before dirty water reaches the well",
+        "Short",
+        "Keep fields thriving without washing chemicals downstream",
+        "Catch bad runoff before it spoils drinking pots",
+        "Extra fourth wish should be dropped",
+      ],
+    });
+    assert.equal(out.source, "ai");
+    assert.equal(out.wishes.length, 3);
+    assert.equal(out.wishes[0], "Warn families before dirty water reaches the well");
+  });
+
+  it("sanitizes wish-match dropping unknown/duplicate techIds and validating crisis targets", () => {
+    const out = sanitizeWishMatch(
+      {
+        cards: [
+          {
+            techId: "iot",
+            superpowerTitle: "Water-Watching Sensors",
+            superpowerPitch: "Tiny stick-on sensors that test water every minute.",
+            wishBridge: "Alerts Sita's village the moment runoff hits the well.",
+            draftTitle: "Step-well runoff sensor",
+            draftHow: "Mount cheap battery sensors on the well rim to text Sita before families fill pots.",
+            targetCrisisIds: ["c-water", "bogus-id"],
+          },
+          {
+            techId: "iot", // duplicate -> skipped
+            superpowerTitle: "Duplicate",
+            draftHow: "Duplicate entry",
+          },
+          {
+            techId: "not-a-real-tech", // unknown -> skipped
+            superpowerTitle: "Magic",
+            draftHow: "Invalid tech id",
+          },
+          {
+            techId: "synbio",
+            superpowerTitle: "Self-Feeding Crops",
+            superpowerPitch: "Engineered microbes that feed rice roots naturally.",
+            wishBridge: "Cuts chemical fertilizer before it ever runs off.",
+            draftTitle: "Nitrogen-fixing paddy microbes",
+            draftHow: "Coat paddy seeds with nitrogen-fixing microbes so farmers need far less fertilizer.",
+            targetCrisisIds: [], // falls back to first real crisis
+          },
+        ],
+      },
+      {
+        availableTechs: TECHS.map((t) => ({ id: t.id, name: t.name })),
+        crises: [
+          { id: "c-water", name: "Water Contamination" },
+          { id: "c-child", name: "Child Illness" },
+        ],
+      }
+    );
+
+    assert.equal(out.source, "ai");
+    assert.equal(out.cards.length, 2);
+    assert.equal(out.cards[0].techId, "iot");
+    assert.equal(out.cards[0].techName, "Internet of Things");
+    assert.deepEqual(out.cards[0].targetCrisisIds, ["c-water"]);
+    assert.equal(out.cards[1].techId, "synbio");
+    assert.deepEqual(out.cards[1].targetCrisisIds, ["c-water"]);
+  });
+});

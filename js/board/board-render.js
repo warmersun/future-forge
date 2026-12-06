@@ -26,6 +26,7 @@ import { CHALLENGE_ANGLES, DOMAINS, TECHS } from "../data.js";
 import { techLearnCardHtml } from "../learn-stack.js";
 import { GENERAL_CAPABILITY_ID, buildModalUseCases } from "../ontology/index.js";
 import { buildFamilyCatalog, familyForTechId } from "../ontology/tech-families.js";
+import { superpowerForTech } from "../superpowers.js";
 import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
 
 export function escapeHtml(value) {
@@ -746,6 +747,7 @@ export function renderOntologyBoard(view) {
     }
   }
 
+  const showSuperpowers = Boolean(view?.showSuperpowers);
   const techLane = tracks.length
     ? tracks
         .map((track) =>
@@ -754,7 +756,8 @@ export function renderOntologyBoard(view) {
             year,
             focusedTechId,
             highlight,
-            directTechUseCases.has(track.techId) || directTechPathways.has(track.techId)
+            directTechUseCases.has(track.techId) || directTechPathways.has(track.techId),
+            showSuperpowers
           )
         )
         .join("")
@@ -938,13 +941,14 @@ export function renderOntologyBoard(view) {
     ? renderTechModal(view.techModal, catalog, year, {
         isProblemFirst,
         showTechHints,
+        showSuperpowers,
       })
     : view?.pickerOpen
       ? renderTechModal(
           { open: true, view: "catalog", familyId: null, techId: null, tab: "capabilities", track: null },
           catalog,
           year,
-          { isProblemFirst, showTechHints }
+          { isProblemFirst, showTechHints, showSuperpowers }
         )
       : "";
 
@@ -1031,6 +1035,27 @@ export function renderOntologyBoard(view) {
         <button type="button" class="ontology-step-pill${wbOpen ? " is-active" : ""}" data-action="jump-lane" data-lane="pathway">3 · Pathway <span>${pathways.length}</span></button>
         <button type="button" class="ontology-step-pill" data-action="jump-lane" data-lane="problem">4 · Problem <span>${crises.length}</span></button>`;
 
+  const wishBanner =
+    view?.wishFirstBanner && !view.wishFirstBanner.dismissed && !wbOpen
+      ? (() => {
+          const wbInfo = view.wishFirstBanner;
+          const copy = wbInfo.earlyBlocked
+            ? `Your superpower is on the board — it's too early for ${year}. Try <strong>+2 yrs</strong> to watch the future catch up, or edit your plan.`
+            : `Look what you just built: <strong>Technology</strong> on the left → <strong>Your plan</strong> in the middle → <strong>Wired to the problem</strong> on the right.`;
+          return `<div class="wish-first-reveal-banner" role="status">
+            <span class="wish-first-reveal-copy">✨ ${copy}</span>
+            <div class="wish-first-reveal-actions">
+              ${
+                wbInfo.pathwayId
+                  ? `<button type="button" class="ontology-mini-btn is-accent" data-action="edit-pathway-how" data-pathway-id="${escapeHtml(wbInfo.pathwayId)}">Edit my idea</button>`
+                  : ""
+              }
+              <button type="button" class="ontology-icon-btn" data-action="dismiss-wish-first-banner" aria-label="Dismiss orientation banner" title="Dismiss">×</button>
+            </div>
+          </div>`;
+        })()
+      : "";
+
   return `<div class="ontology-topbar">
       <div class="ontology-flow-switch" role="group" aria-label="Innovation direction">
         <button type="button" class="ontology-flow-btn${!isProblemFirst ? " is-active" : ""}" data-action="set-flow" data-flow="tech-first" aria-pressed="${!isProblemFirst}" title="Tech-Push: start from emerging tech &amp; milestones → problem">Tech → Problem</button>
@@ -1053,6 +1078,7 @@ export function renderOntologyBoard(view) {
         <button type="button" class="ontology-mini-btn" data-action="tool-share">Share puzzle</button>
       </div>
     </div>
+    ${wishBanner}
     ${summonBanner}
     <div class="ontology-lanes-scroll" data-lanes-scroll>
     <div class="ontology-lanes-stage${highlight && !wbOpen ? " has-chain-highlight" : ""}${wbOpen ? " is-workbench-open" : ""}${isProblemFirst ? " is-problem-first" : ""}" data-lanes-stage>
@@ -1299,7 +1325,8 @@ function renderTrack(
   year,
   focusedTechId,
   highlight = null,
-  hasDirectUseCases = false
+  hasDirectUseCases = false,
+  showSuperpowers = false
 ) {
   const milestones = Array.isArray(track.milestones) ? track.milestones : [];
   const pickedMilestones = milestones.filter((m) => m.dealt || m.needed);
@@ -1365,6 +1392,12 @@ function renderTrack(
       ${worldBadge(track.world)}
       <button type="button" class="ontology-icon-btn is-remove" data-action="remove-tech" data-tech-id="${escapeHtml(track.techId)}" aria-label="Remove ${escapeHtml(track.name)}" title="Remove from board">×</button>
     </header>
+    ${(() => {
+      const sp = showSuperpowers ? superpowerForTech(track.techId) : null;
+      return sp
+        ? `<p class="ontology-tech-superpower"><strong>${escapeHtml(sp.title)}</strong> — ${escapeHtml(sp.pitch)}</p>`
+        : "";
+    })()}
     ${
       pickedMilestones.length
         ? `<div class="ontology-spine is-birdseye">${pickedMilestones.map(renderPickedMilestoneRow).join("")}</div>
@@ -2198,6 +2231,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
 
   const renderMemberCard = (tech) => {
     const showRec = showHints && tech.recommended;
+    const sp = opts.showSuperpowers ? superpowerForTech(tech.id) : null;
     return `<div class="ontology-picker-item${tech.onBoard ? " is-on-board" : ""}">
       <button type="button" class="tech-card${showRec ? " recommended" : ""}" data-action="pick-tech" data-tech-id="${escapeHtml(tech.id)}" data-id="${escapeHtml(tech.id)}">
         <span class="ontology-picker-top">
@@ -2205,6 +2239,7 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           ${worldBadge(tech.world)}
           ${tech.costLabel ? `<span class="ontology-cost-pill">${escapeHtml(tech.costLabel)}</span>` : ""}
         </span>
+        ${sp ? `<span class="ontology-picker-superpower">⚡ <strong>${escapeHtml(sp.title)}</strong> — ${escapeHtml(sp.pitch)}</span>` : ""}
         <span class="ontology-picker-why">${escapeHtml(showHints ? tech.why || "" : tech.genericSummary || tech.why || "")}</span>
       </button>
       <button type="button" class="ontology-picker-add-btn${tech.onBoard ? " is-on" : ""}" data-action="quick-add-tech" data-tech-id="${escapeHtml(tech.id)}" aria-pressed="${tech.onBoard ? "true" : "false"}" title="${tech.onBoard ? "Already in Lane 1 (click to remove if unused)" : "Add straight to Lane 1 without opening details"}">${tech.onBoard ? "✓ On board" : "+ Add"}</button>

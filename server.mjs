@@ -132,6 +132,14 @@ import {
   WORLD_CLOCK_CONTEXT_LINE,
 } from "./js/server/fast-eval.mjs";
 import {
+  WISH_FIRST_MODES,
+  isWishFirstMode,
+  buildWishSparksPrompt,
+  buildWishMatchPrompt,
+  sanitizeWishSparks,
+  sanitizeWishMatch,
+} from "./js/server/wish-first.mjs";
+import {
   coInventStreamRequested,
   coInventStreamHealth,
   coInventStreamEnabled,
@@ -1425,6 +1433,39 @@ function composeCoInventCall(body) {
   const context = body.context || {};
   const messages = Array.isArray(body.messages) ? body.messages : [];
   const availableIds = (context.availableTechs || []).map((t) => t.id);
+
+  // Premium-only Wish-First modes: tiny dedicated prompts, no workshop tools, no search.
+  if (isWishFirstMode(mode)) {
+    const wishSpec = WISH_FIRST_MODES[mode];
+    const prompt =
+      mode === "wish-sparks"
+        ? buildWishSparksPrompt(context)
+        : buildWishMatchPrompt(context);
+    const input = [
+      { role: "system", content: prompt.system },
+      { role: "user", content: prompt.user },
+    ];
+    /** @type {Record<string, unknown>} */
+    const createOpts = {
+      model: MODEL,
+      input,
+      temperature: wishSpec.temperature,
+      max_output_tokens: wishSpec.maxOutputTokens,
+    };
+    const reasoningEffort = reasoningEffortForCoInvent({ mode, tutor: false });
+    if (reasoningEffort) createOpts.reasoning = { effort: reasoningEffort };
+    return {
+      mode,
+      context,
+      messages,
+      availableIds,
+      systemContent: prompt.system,
+      userContent: prompt.user,
+      createOpts,
+      workshop: null,
+    };
+  }
+
   const fastSpec = FAST_EVAL_MODES[mode];
   const isTutor =
     !fastSpec && isTutorMode(context) && mode !== "generate-scenarios";
@@ -1556,8 +1597,26 @@ function stampDeveloperLlm(out, llm) {
   return out;
 }
 
+function sanitizeWishFirstOrThrow(mode, parsed, context) {
+  if (mode === "wish-sparks") {
+    return sanitizeWishSparks(parsed);
+  }
+  const out = sanitizeWishMatch(parsed, context);
+  if (!out.cards.length) {
+    throw Object.assign(
+      new Error("Could not match that wish to superpowers — try rephrasing."),
+      { status: 502, code: "wish_match_empty" }
+    );
+  }
+  return out;
+}
+
 function finalizeHostedCoInvent(call, parsed, rawText) {
   const { mode, context, availableIds } = call;
+  if (isWishFirstMode(mode)) {
+    const out = sanitizeWishFirstOrThrow(mode, parsed, context);
+    return stampDeveloperLlm(out, coInventLlm(call, { sent: true, rawOutput: String(rawText || "") }));
+  }
   if (isFastEvalMode(mode)) return sanitizeFast(mode, parsed, "ai", context);
   if (mode === "generate-scenarios") return sanitizeScenariosResult(parsed, context, "ai");
   const out = sanitizeResult(call.workshop ? { ...parsed, proposals: {} } : parsed, availableIds, "ai", mode, context);
@@ -1665,6 +1724,12 @@ async function aiCoInvent(body, client, meta = {}) {
   };
   const parsed = extractJson(text);
   if (!parsed) {
+    if (isWishFirstMode(mode)) {
+      throw Object.assign(
+        new Error("Could not read the Grok response — please try again."),
+        { status: 502, code: "wish_first_parse_failed" }
+      );
+    }
     if (isFastEvalMode(mode)) {
       return echoed(localCoInvent({ mode, messages, context }));
     }
@@ -1691,6 +1756,9 @@ async function aiCoInvent(body, client, meta = {}) {
       teaching: [],
     });
   }
+  if (isWishFirstMode(mode)) {
+    return echoed(sanitizeWishFirstOrThrow(mode, parsed, context));
+  }
   if (isFastEvalMode(mode)) {
     return echoed(sanitizeFast(mode, parsed, "ai", context));
   }
@@ -1703,15 +1771,21 @@ async function aiCoInvent(body, client, meta = {}) {
 
 async function handleCoInvent(body, opts = {}) {
   if (!authorizedQuestBodies.has(body)) throw Object.assign(new Error("package_authority_required"), { status: 403 });
-  const allowLocal = opts.allowLocal !== false;
   const context = body.context || {};
   const mode = body.mode || "chat";
+  const allowLocal = isWishFirstMode(mode) ? false : opts.allowLocal !== false;
   const messages = Array.isArray(body.messages) ? body.messages : [];
   const sessionId = clientSessionFromBody(body);
   if (sessionId) usage.touchSession(sessionId);
 
   const useJev = opts.engine === "jev" || requestUsesJev(body);
   if (useJev) {
+    if (isWishFirstMode(mode)) {
+      throw Object.assign(
+        new Error("Wish-First intro is a Premium (Grok) feature."),
+        { status: 403, code: "wish_first_requires_premium" }
+      );
+    }
     const t0 = Date.now();
     try {
       const out = await evaluateWithJev(body, {

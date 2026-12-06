@@ -301,6 +301,7 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
   const dismissed = isBriefingDismissed(missionId, opts.storage);
   if (dismissed) markQuestBriefed(missionId);
 
+  const inventLabel = String(opts.inventLabel || "").trim() || "Start inventing";
   let rec = records.get(visionRoot);
   if (!rec || rec.fingerprint !== fingerprint) {
     rec = {
@@ -314,6 +315,7 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
       place,
       globalId,
       meters,
+      inventLabel,
       index: 0,
       mode: dismissed ? "off" : "walk",
       onChange: typeof opts.onChange === "function" ? opts.onChange : null,
@@ -327,6 +329,7 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
     rec.place = place;
     rec.globalId = globalId;
     rec.meters = meters;
+    rec.inventLabel = inventLabel;
     rec.missionId = missionId;
     rec.sceneEl = sceneEl;
     if (typeof opts.onChange === "function") rec.onChange = opts.onChange;
@@ -887,6 +890,7 @@ function renderWalkNavInner(rec) {
         )}" ${di === i ? 'aria-current="step"' : ""}></button>`
     )
     .join("");
+  const ctaLabel = rec.inventLabel || "Start inventing";
   return `
       <div class="quest-briefing-pager">
         <button type="button" class="quest-briefing-arrow" data-brief="back" ${
@@ -895,11 +899,11 @@ function renderWalkNavInner(rec) {
         <div class="quest-briefing-dots" role="tablist" aria-label="Briefing steps">${dots}</div>
         <button type="button" class="quest-briefing-arrow" data-brief="${
           last ? "invent" : "next"
-        }" aria-label="${last ? "Start inventing" : "Next"}">&gt;</button>
+        }" aria-label="${last ? escapeHtml(ctaLabel) : "Next"}">&gt;</button>
       </div>
       ${
         last
-          ? `<button type="button" class="quest-briefing-invent" data-brief="invent">Start inventing</button>`
+          ? `<button type="button" class="quest-briefing-invent" data-brief="invent">${escapeHtml(ctaLabel)}</button>`
           : `<span class="quest-briefing-invent-spacer" aria-hidden="true"></span>`
       }
     `;
