@@ -5,11 +5,18 @@ GPL-3.0-or-later
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { TECHS } from "./data.js";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { TECHS, DOMAINS } from "./data.js";
 import {
   SUPERPOWERS,
+  ALLIANCE_HERO_IMAGE,
+  SUPERHERO_DOMAINS,
   WISH_FIRST_STORAGE_KEY,
   superpowerForTech,
+  superheroForDomain,
+  superheroForTech,
+  buildSuperpowerSceneDescription,
   formatSuperpowerCatalogForPrompt,
   readWishFirstMode,
   writeWishFirstMode,
@@ -57,5 +64,27 @@ describe("superpowers catalog & Wish-First toggle persistence", () => {
     assert.equal(readWishFirstMode(storage), true);
     writeWishFirstMode(false, storage);
     assert.equal(readWishFirstMode(storage), false);
+  });
+
+  it("maps every domain and all 29 techs to existing superhero reference assets", () => {
+    const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+    assert.equal(existsSync(path.join(repoRoot, ALLIANCE_HERO_IMAGE)), true);
+    for (const domainKey of Object.keys(DOMAINS)) {
+      const hero = superheroForDomain(domainKey);
+      assert.ok(hero, `Missing superhero entry for domain "${domainKey}"`);
+      assert.equal(existsSync(path.join(repoRoot, hero.image)), true, `Missing asset ${hero.image}`);
+    }
+    assert.equal(Object.keys(SUPERHERO_DOMAINS).length, Object.keys(DOMAINS).length);
+    for (const tech of TECHS) {
+      const hero = superheroForTech(tech.id);
+      assert.ok(hero, `Missing superhero for tech "${tech.id}"`);
+      assert.equal(hero.domain, tech.domain);
+    }
+    const scene = buildSuperpowerSceneDescription({
+      card: { techId: "synbio", superpowerTitle: "Living Soil Helpers", draftHow: "Feed rice roots naturally." },
+      mission: { place: "Paddy Step Wells" },
+    });
+    assert.match(scene, /LifeForce/);
+    assert.match(scene, /Paddy Step Wells/);
   });
 });

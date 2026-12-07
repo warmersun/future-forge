@@ -20,11 +20,16 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 /**
  * First-Time Experience overlay (Premium · Grok):
  *   Step 1: "What do you wish existed?" (plain human wish + 3 prefetched chips, zero tech jargon)
- *   Step 2: "Technology gives us superpowers" (3–4 Superpower Cards, zero timing jargon)
+ *   Loading ("thinking" & generating): displays `assets/superheroes/atoms-and-bits-alliance.png`
+ *   Step 2: "Technology gives us superpowers" (3–4 Grok Imagine illustrated Superpower Cards)
  *   Step 3: Instant click -> auto-draft, link to emTech & crises, evaluate -> zoom out to 4-lane board
  */
 
-import { superpowerForTech } from "./superpowers.js";
+import {
+  ALLIANCE_HERO_IMAGE,
+  superpowerForTech,
+  superheroForTech,
+} from "./superpowers.js";
 
 const BODY_CLASS = "is-wish-first";
 
@@ -54,6 +59,7 @@ function summarizeDilemma(mission) {
  *   getRoot: () => HTMLElement | null,
  *   fetchSparks: (mission: object, opts?: { signal?: AbortSignal }) => Promise<{ wishes?: string[] }>,
  *   fetchMatches: (mission: object, wish: string, opts?: { signal?: AbortSignal }) => Promise<{ cards?: object[] }>,
+ *   fetchCardImage?: (card: object, mission: object, opts?: { signal?: AbortSignal }) => Promise<string | null>,
  *   onChooseSuperpower: (card: object, wish: string) => Promise<{ ok: boolean, error?: string }>,
  *   onSkip?: () => void,
  *   getHeroImageUrl?: (mission: object) => string | null,
@@ -65,13 +71,15 @@ export function createWishFirstUi(opts) {
 
   let state = {
     open: false,
-    phase: "idle", // idle | wish | matching | superpowers | applying | error
+    phase: "idle", // idle | wish | matching | generating | superpowers | applying | error
     mission: null,
     missionId: "",
     wish: "",
     sparks: [],
     sparksLoading: false,
     cards: [],
+    imagesReady: 0,
+    imagesTotal: 0,
     selectedCard: null,
     error: "",
     errorAction: "match", // match | apply
@@ -81,6 +89,8 @@ export function createWishFirstUi(opts) {
   const sparksCache = new Map();
   let sparksAbort = null;
   let activeAbort = null;
+  let imageAbort = null;
+  let activeGenRunId = 0;
   let wiredRoot = null;
 
   function rootEl() {
@@ -90,6 +100,22 @@ export function createWishFirstUi(opts) {
   function setBodyActive(active) {
     if (!doc?.body?.classList) return;
     doc.body.classList.toggle(BODY_CLASS, Boolean(active));
+  }
+
+  function abortActiveRequests() {
+    activeGenRunId += 1;
+    try {
+      activeAbort?.abort?.();
+    } catch {
+      /* ignore */
+    }
+    try {
+      imageAbort?.abort?.();
+    } catch {
+      /* ignore */
+    }
+    activeAbort = null;
+    imageAbort = null;
   }
 
   function syncSparksFromCache(missionId) {
@@ -154,12 +180,7 @@ export function createWishFirstUi(opts) {
 
   function open(mission) {
     const missionId = String(mission?.id || "").trim() || "quest";
-    try {
-      activeAbort?.abort?.();
-    } catch {
-      /* ignore */
-    }
-    activeAbort = null;
+    abortActiveRequests();
 
     state = {
       open: true,
@@ -170,6 +191,8 @@ export function createWishFirstUi(opts) {
       sparks: [],
       sparksLoading: false,
       cards: [],
+      imagesReady: 0,
+      imagesTotal: 0,
       selectedCard: null,
       error: "",
       errorAction: "match",
@@ -196,12 +219,7 @@ export function createWishFirstUi(opts) {
   }
 
   function close() {
-    try {
-      activeAbort?.abort?.();
-    } catch {
-      /* ignore */
-    }
-    activeAbort = null;
+    abortActiveRequests();
     state.open = false;
     state.phase = "idle";
     setBodyActive(false);
@@ -217,15 +235,18 @@ export function createWishFirstUi(opts) {
     opts?.onSkip?.();
   }
 
+  function revealCardsNow() {
+    if (!state.open || state.phase !== "generating" || !state.cards.length) return;
+    state.phase = "superpowers";
+    render();
+  }
+
   async function submitWish(rawWish) {
     const wish = String(rawWish ?? state.wish ?? "").trim();
     if (wish.length < 4 || !state.mission) return false;
 
-    try {
-      activeAbort?.abort?.();
-    } catch {
-      /* ignore */
-    }
+    abortActiveRequests();
+    const runId = activeGenRunId;
     activeAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
 
     state.wish = wish;
@@ -233,21 +254,73 @@ export function createWishFirstUi(opts) {
     state.error = "";
     state.errorAction = "match";
     state.cards = [];
+    state.imagesReady = 0;
+    state.imagesTotal = 0;
     render();
 
     try {
       const res = await opts.fetchMatches(state.mission, wish, { signal: activeAbort?.signal });
-      if (!state.open) return false;
-      const cards = Array.isArray(res?.cards) ? res.cards.filter(Boolean).slice(0, 4) : [];
+      if (!state.open || runId !== activeGenRunId) return false;
+      const cards = Array.isArray(res?.cards)
+        ? res.cards
+            .filter(Boolean)
+            .slice(0, 4)
+            .map((c) => ({
+              ...c,
+              imageUrl: c.imageUrl || null,
+              imagePending: typeof opts?.fetchCardImage === "function" && !c.imageUrl,
+            }))
+        : [];
       if (!cards.length) {
         throw new Error("Could not find matching superpowers for that wish. Try rephrasing.");
       }
+
       state.cards = cards;
-      state.phase = "superpowers";
-      render();
+
+      if (typeof opts?.fetchCardImage === "function") {
+        imageAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const needCount = cards.filter((c) => c.imagePending).length;
+        state.imagesReady = cards.length - needCount;
+        state.imagesTotal = cards.length;
+        state.phase = needCount > 0 ? "generating" : "superpowers";
+        render();
+
+        if (needCount > 0) {
+          const missionSnap = state.mission;
+          await Promise.allSettled(
+            cards.map(async (card) => {
+              if (!card.imagePending) return;
+              try {
+                const url = await opts.fetchCardImage(card, missionSnap, {
+                  signal: imageAbort?.signal,
+                });
+                if (!state.open || runId !== activeGenRunId) return;
+                card.imageUrl = url || null;
+              } catch {
+                /* keep graceful hero portrait fallback on individual card */
+              } finally {
+                if (!state.open || runId !== activeGenRunId) return;
+                card.imagePending = false;
+                state.imagesReady = state.cards.filter((c) => !c.imagePending).length;
+                if (state.phase === "generating" || state.phase === "superpowers") {
+                  render();
+                }
+              }
+            })
+          );
+          if (!state.open || runId !== activeGenRunId) return false;
+          if (state.phase === "generating") {
+            state.phase = "superpowers";
+            render();
+          }
+        }
+      } else {
+        state.phase = "superpowers";
+        render();
+      }
       return true;
     } catch (e) {
-      if (e?.name === "AbortError" || !state.open) return false;
+      if (e?.name === "AbortError" || !state.open || runId !== activeGenRunId) return false;
       state.phase = "error";
       state.errorAction = "match";
       state.error = String(e?.message || "Could not reach Premium (Grok) AI right now.");
@@ -259,6 +332,11 @@ export function createWishFirstUi(opts) {
   async function chooseSuperpower(index) {
     const card = state.cards[index];
     if (!card || state.phase === "applying") return false;
+    try {
+      imageAbort?.abort?.();
+    } catch {
+      /* ignore */
+    }
     state.selectedCard = card;
     state.phase = "applying";
     state.error = "";
@@ -285,11 +363,7 @@ export function createWishFirstUi(opts) {
 
   function backToWish() {
     if (!state.open) return;
-    try {
-      activeAbort?.abort?.();
-    } catch {
-      /* ignore */
-    }
+    abortActiveRequests();
     state.phase = "wish";
     state.error = "";
     render();
@@ -321,6 +395,8 @@ export function createWishFirstUi(opts) {
         }
       } else if (action === "back-wish") {
         backToWish();
+      } else if (action === "reveal-cards-now") {
+        revealCardsNow();
       } else if (action === "choose-card") {
         const idx = Number(btn.getAttribute("data-card-index"));
         void chooseSuperpower(idx);
@@ -449,44 +525,98 @@ export function createWishFirstUi(opts) {
     `;
   }
 
-  function renderMatchingStep() {
+  function renderAllianceLoadingStep({ title, subtitle, showProgress = false }) {
+    const pct =
+      showProgress && state.imagesTotal > 0
+        ? Math.min(100, Math.round((state.imagesReady / state.imagesTotal) * 100))
+        : 0;
     return `
       ${renderTopBar()}
       <div class="wf-body wf-step-loading">
-        <div class="wf-loader-card">
-          <div class="wf-spinner" aria-hidden="true"></div>
-          <h2>Finding the real superpowers behind your wish…</h2>
-          <p class="wf-quoted-wish">“${escapeHtml(state.wish)}”</p>
-          <p class="wf-loader-sub">Matching your human wish to real technologies that give people superpowers.</p>
+        <div class="wf-alliance-card">
+          <div class="wf-alliance-media">
+            <img
+              src="${escapeHtml(ALLIANCE_HERO_IMAGE)}"
+              alt="The Atoms &amp; Bits Alliance — Power, Automator, Mover, LifeForce, Link, and Portal"
+            />
+          </div>
+          <div class="wf-alliance-status">
+            <div class="wf-alliance-head">
+              <div class="wf-spinner is-sm" aria-hidden="true"></div>
+              <h2>${escapeHtml(title)}</h2>
+            </div>
+            ${state.wish ? `<p class="wf-quoted-wish">“${escapeHtml(state.wish)}”</p>` : ""}
+            <p class="wf-loader-sub">${escapeHtml(subtitle)}</p>
+            ${
+              showProgress
+                ? `
+                  <div class="wf-gen-progress">
+                    <div class="wf-gen-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${state.imagesTotal}" aria-valuenow="${state.imagesReady}">
+                      <span class="wf-gen-fill" style="width:${pct}%"></span>
+                    </div>
+                    <span class="wf-gen-count">${state.imagesReady} / ${state.imagesTotal} illustrated</span>
+                    <button type="button" class="wf-skip-btn" data-wf-action="reveal-cards-now">
+                      Show cards now →
+                    </button>
+                  </div>
+                `
+                : ""
+            }
+          </div>
         </div>
       </div>
     `;
   }
 
   function renderSuperpowersStep() {
+    const gridClass =
+      state.cards.length === 3 ? "wf-power-grid is-grid-3" : "wf-power-grid is-grid-2";
+
     const cardsHtml = state.cards
       .map((card, idx) => {
         const fallbackSp = superpowerForTech(card.techId);
+        const hero = superheroForTech(card.techId);
         const title = card.superpowerTitle || fallbackSp?.title || card.techName || card.techId;
         const pitch = card.superpowerPitch || fallbackSp?.pitch || "";
         const bridge = card.wishBridge || "";
         const techName = card.techName || card.techId;
+        const imgSrc = card.imageUrl || hero?.image || ALLIANCE_HERO_IMAGE;
+        const isPortraitFallback = !card.imageUrl && Boolean(hero?.image);
+
         return `
-          <article class="wf-power-card">
-            <div class="wf-power-head">
-              <h3 class="wf-power-title">${escapeHtml(title)}</h3>
-              <span class="wf-power-tech-tag">Powered by <strong>${escapeHtml(techName)}</strong></span>
+          <article class="wf-power-card" style="--wf-hero-accent:${escapeHtml(hero?.accent || "#38bdf8")}">
+            <div class="wf-power-media${card.imagePending ? " is-pending" : ""}${isPortraitFallback ? " is-portrait-fallback" : ""}">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(hero ? `${hero.label}: ${title}` : title)}"
+              />
+              ${
+                hero
+                  ? `<span class="wf-hero-badge">${escapeHtml(hero.label)}</span>`
+                  : ""
+              }
+              ${
+                card.imagePending
+                  ? `<span class="wf-media-pending-pill">Illustrating…</span>`
+                  : ""
+              }
             </div>
-            ${pitch ? `<p class="wf-power-pitch">${escapeHtml(pitch)}</p>` : ""}
-            ${bridge ? `<p class="wf-power-bridge">${escapeHtml(bridge)}</p>` : ""}
-            <button
-              type="button"
-              class="btn btn-primary wf-power-cta"
-              data-wf-action="choose-card"
-              data-card-index="${idx}"
-            >
-              Try this superpower →
-            </button>
+            <div class="wf-power-content">
+              <div class="wf-power-head">
+                <h3 class="wf-power-title">${escapeHtml(title)}</h3>
+                <span class="wf-power-tech-tag">Powered by <strong>${escapeHtml(techName)}</strong></span>
+              </div>
+              ${pitch ? `<p class="wf-power-pitch">${escapeHtml(pitch)}</p>` : ""}
+              ${bridge ? `<p class="wf-power-bridge">${escapeHtml(bridge)}</p>` : ""}
+              <button
+                type="button"
+                class="btn btn-primary wf-power-cta"
+                data-wf-action="choose-card"
+                data-card-index="${idx}"
+              >
+                Try this superpower →
+              </button>
+            </div>
           </article>
         `;
       })
@@ -503,7 +633,7 @@ export function createWishFirstUi(opts) {
           <h2>Technology gives us superpowers</h2>
           <p>Pick one superpower below — we’ll draft your plan, wire it to the problem, and test how it holds up.</p>
         </div>
-        <div class="wf-power-grid">${cardsHtml}</div>
+        <div class="${gridClass}">${cardsHtml}</div>
       </div>
     `;
   }
@@ -511,13 +641,24 @@ export function createWishFirstUi(opts) {
   function renderApplyingStep() {
     const card = state.selectedCard || {};
     const place = String(state.mission?.place || "this place").trim();
+    const visualSrc = card.imageUrl || ALLIANCE_HERO_IMAGE;
     return `
       ${renderTopBar()}
       <div class="wf-body wf-step-loading">
-        <div class="wf-loader-card">
-          <div class="wf-spinner" aria-hidden="true"></div>
-          <h2>Bringing “${escapeHtml(card.superpowerTitle || card.techName || "your superpower")}” to ${escapeHtml(place)}…</h2>
-          <p class="wf-loader-sub">Drafting your idea in Quick Invent, linking it to ${escapeHtml(card.techName || "the technology")} and the local crisis, and running the evaluation.</p>
+        <div class="wf-alliance-card">
+          <div class="wf-alliance-media">
+            <img
+              src="${escapeHtml(visualSrc)}"
+              alt="${escapeHtml(card.superpowerTitle || card.techName || "The Atoms & Bits Alliance")}"
+            />
+          </div>
+          <div class="wf-alliance-status">
+            <div class="wf-alliance-head">
+              <div class="wf-spinner is-sm" aria-hidden="true"></div>
+              <h2>Bringing “${escapeHtml(card.superpowerTitle || card.techName || "your superpower")}” to ${escapeHtml(place)}…</h2>
+            </div>
+            <p class="wf-loader-sub">Drafting your idea in Quick Invent, linking it to ${escapeHtml(card.techName || "the technology")} and the local crisis, and running the evaluation.</p>
+          </div>
         </div>
       </div>
     `;
@@ -549,8 +690,19 @@ export function createWishFirstUi(opts) {
     }
     root.hidden = false;
     if (state.phase === "wish") root.innerHTML = renderWishStep();
-    else if (state.phase === "matching") root.innerHTML = renderMatchingStep();
-    else if (state.phase === "superpowers") root.innerHTML = renderSuperpowersStep();
+    else if (state.phase === "matching") {
+      root.innerHTML = renderAllianceLoadingStep({
+        title: "Finding the real superpowers behind your wish…",
+        subtitle: "Matching your human wish to the Atoms & Bits Alliance.",
+        showProgress: false,
+      });
+    } else if (state.phase === "generating") {
+      root.innerHTML = renderAllianceLoadingStep({
+        title: "Illustrating your superpowers with the Alliance…",
+        subtitle: "Painting each hero bringing your wish to life in this place.",
+        showProgress: true,
+      });
+    } else if (state.phase === "superpowers") root.innerHTML = renderSuperpowersStep();
     else if (state.phase === "applying") root.innerHTML = renderApplyingStep();
     else if (state.phase === "error") root.innerHTML = renderErrorStep();
   }
@@ -561,13 +713,14 @@ export function createWishFirstUi(opts) {
     close,
     skip,
     submitWish,
+    revealCardsNow,
     chooseSuperpower,
     backToWish,
     isOpen: () => state.open,
     getState: () => ({
       ...state,
       sparks: [...state.sparks],
-      cards: [...state.cards],
+      cards: state.cards.map((c) => ({ ...c })),
     }),
   };
 }

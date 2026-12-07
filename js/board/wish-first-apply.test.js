@@ -86,8 +86,9 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     assert.equal(wires.length, 1);
     assert.equal(wires[0].crisisId, crisisIds[0]);
 
-    // Real evaluators ran
-    assert.ok(calls.includes("assess-feasibility"), "feasibility evaluator should run");
+    // Real evaluators ran once each. A second overlapping feasibility call would
+    // overwrite the draft this intro already acted on.
+    assert.equal(calls.filter((mode) => mode === "assess-feasibility").length, 1);
     assert.ok(calls.includes("score-pathway"), "crisis scoring evaluator should run");
 
     // Orientation banner & superpower subtitle rendered on 4-lane board
@@ -144,10 +145,11 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       ws,
       choice,
       pathways: () => Object.values(board?.pathways || {}),
+      techIds: () => Object.keys(board?.techTracks || {}).sort(),
     };
   }
 
-  it("keeps a failed feasibility check in Quick Invent instead of minting a yellow pathway", async () => {
+  it("leaves the board and Quick Invent unchanged when feasibility fails, including on retry", async () => {
     GAME.decisionsApiOnly = false;
     const calls = [];
     const harness = workshopHarness({
@@ -165,10 +167,58 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     assert.equal(harness.pathways().length, 0);
     assert.doesNotMatch(harness.root.innerHTML, /wish-first-reveal-banner/);
     assert.equal(calls.includes("score-pathway"), false);
-    const ideas = harness.ws.exportWorkbenchState().ideas;
-    assert.equal(ideas.length, 1);
-    assert.equal(ideas[0].timingFailed, true);
-    assert.equal(ideas[0].timingLevel, null);
+    assert.equal(calls.filter((mode) => mode === "assess-feasibility").length, 1);
+    assert.equal(harness.ws.exportWorkbenchState().ideas.length, 0);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+
+    const retry = await harness.ws.applyWishFirstChoice(harness.choice);
+    assert.equal(retry.ok, false);
+    assert.equal(harness.ws.exportWorkbenchState().ideas.length, 0);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+    assert.equal(calls.filter((mode) => mode === "assess-feasibility").length, 2);
+  });
+
+  it("a later card after a failed check does not delete a track out from under a leftover draft", async () => {
+    GAME.decisionsApiOnly = false;
+    let attempt = 0;
+    const calls = [];
+    const harness = workshopHarness({
+      coInvent: async (mode) => {
+        calls.push(mode);
+        if (mode === "assess-feasibility") {
+          attempt += 1;
+          if (attempt === 1) return { error: "model down", source: "error" };
+          return {
+            source: "ai",
+            timing: { level: "green", reason: "Sensor kits are already used on these wells." },
+          };
+        }
+        if (mode === "score-pathway") {
+          return { source: "ai", crisisDelta: { local: -1 }, impactReason: "Flags unsafe water sooner." };
+        }
+        return {};
+      },
+    });
+
+    const failed = await harness.ws.applyWishFirstChoice(harness.choice);
+    assert.equal(failed.ok, false);
+    assert.equal(harness.ws.exportWorkbenchState().ideas.length, 0);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+
+    const later = await harness.ws.applyWishFirstChoice({
+      ...harness.choice,
+      techId: "ai",
+      draftTitle: "Well-water watch",
+      draftHow: "A local sensor reads each well and texts the steward when the water turns unsafe.",
+    });
+
+    assert.equal(later.ok, true);
+    assert.equal(later.techId, "ai");
+    assert.equal(harness.pathways().length, 1);
+    assert.equal(harness.pathways()[0].ingredients[0].techId, "ai");
+    assert.equal(harness.ws.exportWorkbenchState().ideas.length, 0);
+    assert.deepEqual(harness.techIds(), ["ai"]);
+    assert.equal(calls.filter((mode) => mode === "assess-feasibility").length, 2);
   });
 
   it("refuses an unavailable assessment instead of closing the intro as a success", async () => {
@@ -187,9 +237,8 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       assert.equal(res.error, "no evaluator");
       assert.equal(harness.pathways().length, 0);
       assert.doesNotMatch(harness.root.innerHTML, /wish-first-reveal-banner/);
-      const ideas = harness.ws.exportWorkbenchState().ideas;
-      assert.equal(ideas.length, 1);
-      assert.equal(ideas[0].timingError, "no evaluator");
+      assert.equal(harness.ws.exportWorkbenchState().ideas.length, 0);
+      assert.deepEqual(harness.techIds(), ["iot"]);
     } finally {
       GAME.decisionsApiOnly = false;
     }

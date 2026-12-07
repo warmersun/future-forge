@@ -28,7 +28,185 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Strictly Premium (Grok) only — never falls back to offline/local heuristics.
  */
 
-import { SUPERPOWERS, formatSuperpowerCatalogForPrompt } from "../superpowers.js";
+import path from "node:path";
+import zlib from "node:zlib";
+import { SUPERPOWERS, SUPERHERO_DOMAINS, formatSuperpowerCatalogForPrompt } from "../superpowers.js";
+
+export const SUPERHERO_DOMAIN_ALLOWLIST = new Set(Object.keys(SUPERHERO_DOMAINS));
+
+const CRC_TABLE = (() => {
+  const tbl = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    tbl[n] = c >>> 0;
+  }
+  return tbl;
+})();
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const t = Buffer.from(type, "ascii");
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
+  return Buffer.concat([len, t, data, crc]);
+}
+
+/**
+ * Center a portrait (e.g. 2:3) superhero PNG onto a clean 16:9 RGB canvas
+ * (1024×576) with zero stretching so Grok Imagine `/images/edits` with
+ * `aspect_ratio: "16:9"` preserves natural unstretched hero proportions.
+ * Zero external dependencies (uses built-in `node:zlib`).
+ *
+ * @param {Buffer} buf
+ * @param {{ outW?: number, outH?: number }} [opts]
+ * @returns {Buffer}
+ */
+export function padHeroPngTo16x9(buf, opts = {}) {
+  if (!Buffer.isBuffer(buf) || buf.length < 33) return buf;
+  if (buf.readUInt32BE(0) !== 0x89504e47) return buf;
+
+  let pos = 8;
+  let w = 0;
+  let h = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  const idat = [];
+  while (pos + 12 <= buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.subarray(pos + 4, pos + 8).toString("ascii");
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR" && data.length >= 10) {
+      w = data.readUInt32BE(0);
+      h = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+    } else if (type === "IDAT") {
+      idat.push(data);
+    }
+    pos += 12 + len;
+  }
+  if (!w || !h || bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) return buf;
+
+  const outW = opts.outW || 1024;
+  const outH = opts.outH || 576;
+  const bpp = colorType === 6 ? 4 : 3;
+  const raw = zlib.inflateSync(Buffer.concat(idat));
+  const stride = w * bpp;
+  const pixels = Buffer.alloc(h * stride);
+  const paeth = (a, b, c) => {
+    const p = a + b - c;
+    const pa = Math.abs(p - a);
+    const pb = Math.abs(p - b);
+    const pc = Math.abs(p - c);
+    return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+  };
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)];
+    const srcOff = y * (stride + 1) + 1;
+    const dstOff = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const xVal = raw[srcOff + x];
+      const a = x >= bpp ? pixels[dstOff + x - bpp] : 0;
+      const b = y > 0 ? pixels[dstOff - stride + x] : 0;
+      const c = y > 0 && x >= bpp ? pixels[dstOff - stride + x - bpp] : 0;
+      let v = xVal;
+      if (f === 1) v = (xVal + a) & 255;
+      else if (f === 2) v = (xVal + b) & 255;
+      else if (f === 3) v = (xVal + ((a + b) >> 1)) & 255;
+      else if (f === 4) v = (xVal + paeth(a, b, c)) & 255;
+      pixels[dstOff + x] = v;
+    }
+  }
+
+  const scale = Math.min(outW / w, outH / h);
+  const drawW = Math.max(1, Math.round(w * scale));
+  const drawH = Math.max(1, Math.round(h * scale));
+  const padL = Math.floor((outW - drawW) / 2);
+  const padT = Math.floor((outH - drawH) / 2);
+
+  const outRaw = Buffer.alloc(outH * (outW * 3 + 1));
+  for (let y = 0; y < outH; y++) {
+    const rowOff = y * (outW * 3 + 1);
+    outRaw[rowOff] = 0;
+    outRaw.fill(255, rowOff + 1, rowOff + 1 + outW * 3);
+    if (y < padT || y >= padT + drawH) continue;
+    const sy = Math.min(h - 1, Math.floor((y - padT) / scale));
+    const sRow = sy * stride;
+    for (let dx = 0; dx < drawW; dx++) {
+      const sx = Math.min(w - 1, Math.floor(dx / scale));
+      const si = sRow + sx * bpp;
+      const di = rowOff + 1 + (padL + dx) * 3;
+      if (bpp === 4) {
+        const a = pixels[si + 3] / 255;
+        outRaw[di] = Math.round(pixels[si] * a + 255 * (1 - a));
+        outRaw[di + 1] = Math.round(pixels[si + 1] * a + 255 * (1 - a));
+        outRaw[di + 2] = Math.round(pixels[si + 2] * a + 255 * (1 - a));
+      } else {
+        outRaw[di] = pixels[si];
+        outRaw[di + 1] = pixels[si + 1];
+        outRaw[di + 2] = pixels[si + 2];
+      }
+    }
+  }
+
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(outW, 0);
+  ihdr.writeUInt32BE(outH, 4);
+  ihdr[8] = 8; // 8-bit
+  ihdr[9] = 2; // RGB
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  return Buffer.concat([
+    sig,
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", zlib.deflateSync(outRaw, { level: 6 })),
+    pngChunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+/**
+ * Resolve the allowlisted on-disk PNG path for a superhero character reference.
+ * @param {string} domain
+ * @param {string} rootDir
+ * @returns {string | null}
+ */
+export function superheroAssetPath(domain, rootDir) {
+  const key = String(domain || "").trim().toLowerCase();
+  if (!key || !SUPERHERO_DOMAIN_ALLOWLIST.has(key) || !rootDir) return null;
+  return path.join(rootDir, "assets", "superheroes", `${key}.png`);
+}
+
+/**
+ * Build the Grok Imagine character-reference edit prompt for a Superpower Card.
+ * Keeps the reference hero's likeness, suit, colors, and emblem faithful while
+ * placing them in the Quest's real local setting demonstrating the idea.
+ * @param {string} rawPrompt
+ * @param {string} heroDomain
+ * @returns {string}
+ */
+export function buildSuperpowerHeroImagePrompt(rawPrompt, heroDomain) {
+  const hero = SUPERHERO_DOMAINS[String(heroDomain || "").trim().toLowerCase()];
+  const heroName = hero?.label || "the superhero";
+  const scene = String(rawPrompt || "").replace(/\s+/g, " ").trim().slice(0, 650);
+  return [
+    `Vibrant 16:9 cinematic concept art illustration featuring the exact superhero character ${heroName} from the reference image (keep their exact face, hair, natural unstretched proportions, costume design, colors, and chest emblem faithful).`,
+    "Replace the plain white reference background completely with the rich real-world outdoor or community setting below, showing the hero actively helping local people bring this emerging-technology superpower to life.",
+    "Dynamic composition, expressive warm daylight, rich environmental detail. Pure visual artwork with absolutely no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.",
+    scene || `${heroName} demonstrating a practical technology superpower alongside neighbors.`,
+  ].join(" ");
+}
 
 export const WISH_FIRST_MODES = Object.freeze({
   "wish-sparks": { temperature: 0.6, maxOutputTokens: 450 },

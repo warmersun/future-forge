@@ -129,4 +129,59 @@ describe("wish-first-ui controller", () => {
     assert.equal(ui.isOpen(), false);
     assert.equal(env.classes.has("is-wish-first"), false);
   });
+
+  it("shows atoms-and-bits-alliance.png while thinking/generating, generates card images in parallel, and uses 2x2 grid for 4 cards and 3-in-a-row for 3 cards", async () => {
+    const env = fakeEnv();
+    const phasesSeen = [];
+    const htmlWhileGenerating = [];
+    const imageCalls = [];
+
+    const makeCards = (count) =>
+      ["iot", "synbio", "ai", "quantum"].slice(0, count).map((techId, i) => ({
+        techId,
+        techName: techId,
+        superpowerTitle: `Power ${i + 1}`,
+        superpowerPitch: "Plain superpower pitch.",
+        wishBridge: "Connects to wish.",
+        draftTitle: `Plan ${i + 1}`,
+        draftHow: "Concrete local plan for Paddy Step Wells.",
+        targetCrisisIds: ["c1"],
+      }));
+
+    let cardCount = 4;
+    const ui = createWishFirstUi({
+      getRoot: () => env.root,
+      doc: env.doc,
+      fetchSparks: async () => ({ wishes: ["Clean water after early rains"] }),
+      fetchMatches: async () => {
+        phasesSeen.push(ui.getState().phase);
+        assert.match(env.root.innerHTML, /assets\/superheroes\/atoms-and-bits-alliance\.png/);
+        return { cards: makeCards(cardCount) };
+      },
+      fetchCardImage: async (card) => {
+        imageCalls.push(card.techId);
+        htmlWhileGenerating.push(env.root.innerHTML);
+        return `data:image/jpeg;base64,img-${card.techId}`;
+      },
+      onChooseSuperpower: async () => ({ ok: true }),
+    });
+
+    ui.open(mission);
+    await ui.submitWish("Clean water after early rains");
+
+    assert.deepEqual(phasesSeen, ["matching"]);
+    assert.equal(imageCalls.length, 4);
+    assert.ok(htmlWhileGenerating.every((h) => h.includes("assets/superheroes/atoms-and-bits-alliance.png")));
+    assert.equal(ui.getState().phase, "superpowers");
+    assert.match(env.root.innerHTML, /wf-power-grid is-grid-2/);
+    assert.match(env.root.innerHTML, /data:image\/jpeg;base64,img-synbio/);
+    assert.match(env.root.innerHTML, /LifeForce/);
+    assert.match(env.root.innerHTML, /Portal/);
+
+    // Now test 3 cards -> 3-in-a-row grid
+    cardCount = 3;
+    ui.backToWish();
+    await ui.submitWish("Another clean water wish");
+    assert.match(env.root.innerHTML, /wf-power-grid is-grid-3/);
+  });
 });

@@ -29,6 +29,84 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 export const WISH_FIRST_STORAGE_KEY = "future-forge:wishFirstMode";
 
+export const ALLIANCE_HERO_IMAGE = "assets/superheroes/atoms-and-bits-alliance.png";
+
+/**
+ * Six Atoms & Bits Alliance superheroes matching `DOMAINS` in `js/data.js`.
+ * @type {Record<string, { domain: string, label: string, image: string, accent: string }>}
+ */
+export const SUPERHERO_DOMAINS = Object.freeze({
+  power: {
+    domain: "power",
+    label: "Power",
+    image: "assets/superheroes/power.png",
+    accent: "#fbbf24",
+  },
+  automator: {
+    domain: "automator",
+    label: "Automator",
+    image: "assets/superheroes/automator.png",
+    accent: "#7c9cff",
+  },
+  mover: {
+    domain: "mover",
+    label: "Mover",
+    image: "assets/superheroes/mover.png",
+    accent: "#38bdf8",
+  },
+  lifeforce: {
+    domain: "lifeforce",
+    label: "LifeForce",
+    image: "assets/superheroes/lifeforce.png",
+    accent: "#34d399",
+  },
+  link: {
+    domain: "link",
+    label: "Link",
+    image: "assets/superheroes/link.png",
+    accent: "#c4b5fd",
+  },
+  portal: {
+    domain: "portal",
+    label: "Portal",
+    image: "assets/superheroes/portal.png",
+    accent: "#fb923c",
+  },
+});
+
+/** Tech ID -> domain map matching `TECHS` in `js/data.js`. */
+export const TECH_SUPERHERO_DOMAIN = Object.freeze({
+  computing: "power",
+  energy: "power",
+  crypto: "power",
+  quantum: "power",
+  geothermal: "power",
+  tidal: "power",
+  solar: "power",
+  wind: "power",
+  wave: "power",
+  nuclear: "power",
+  battery: "power",
+  ai: "automator",
+  robots: "automator",
+  networks: "mover",
+  transportation: "mover",
+  "self-driving": "mover",
+  drones: "mover",
+  "quantum-internet": "mover",
+  space: "mover",
+  synbio: "lifeforce",
+  bci: "lifeforce",
+  "genetic-engineering": "lifeforce",
+  "gene-sequencing": "lifeforce",
+  "alt-proteins": "lifeforce",
+  vr: "link",
+  print3d: "portal",
+  iot: "portal",
+  materials: "portal",
+  nano: "portal",
+});
+
 /**
  * Plain-English superpower entries keyed by `TECHS[i].id` from `js/data.js`.
  * @type {Record<string, { title: string, pitch: string }>}
@@ -160,6 +238,47 @@ export const SUPERPOWERS = Object.freeze({
 export function superpowerForTech(techId) {
   const id = String(techId || "").trim();
   return id && SUPERPOWERS[id] ? SUPERPOWERS[id] : null;
+}
+
+/**
+ * Look up the Atoms & Bits Alliance superhero for a domain key.
+ * @param {string} domain
+ * @returns {{ domain: string, label: string, image: string, accent: string } | null}
+ */
+export function superheroForDomain(domain) {
+  const key = String(domain || "").trim().toLowerCase();
+  return key && SUPERHERO_DOMAINS[key] ? SUPERHERO_DOMAINS[key] : null;
+}
+
+/**
+ * Look up the Atoms & Bits Alliance superhero for a technology ID.
+ * @param {string} techId
+ * @returns {{ domain: string, label: string, image: string, accent: string } | null}
+ */
+export function superheroForTech(techId) {
+  const id = String(techId || "").trim();
+  const domain = id ? TECH_SUPERHERO_DOMAIN[id] : null;
+  return domain ? SUPERHERO_DOMAINS[domain] : null;
+}
+
+/**
+ * Build a concise scene description for Grok Imagine illustrating a Superpower Card.
+ * @param {{ card: object, mission?: object }} opts
+ * @returns {string}
+ */
+export function buildSuperpowerSceneDescription({ card, mission } = {}) {
+  const place = String(mission?.place || mission?.title || "a local community").trim();
+  const hero = superheroForTech(card?.techId);
+  const heroLabel = hero?.label || "the superhero";
+  const title = String(card?.superpowerTitle || card?.draftTitle || "").trim();
+  const how = String(card?.draftHow || card?.wishBridge || card?.superpowerPitch || "").trim();
+  return [
+    `Hero ${heroLabel} in ${place}, demonstrating "${title}".`,
+    how,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 620);
 }
 
 /**

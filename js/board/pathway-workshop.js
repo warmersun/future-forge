@@ -6455,7 +6455,9 @@ export function createPathwayWorkshop(api) {
     wbDiamond = "solution";
     persistLocalWorkbench();
     paint();
-    if (author !== "ai") {
+    // Callers that await their own check (Wish-First) pass skipAutoAssess so a
+    // second in-flight response cannot overwrite the draft they already acted on.
+    if (author !== "ai" && !opts.skipAutoAssess) {
       void assessWorkbenchDraft(idea.id).catch((e) => console.warn("[assess-idea]", e));
     }
     if (needArt) {
@@ -9487,10 +9489,11 @@ export function createPathwayWorkshop(api) {
 
   /**
    * Apply a Superpower Card chosen in the Wish-First intro:
-   *  1. Keep ONLY the chosen emTech on Lane 1 (clearing unrelated pre-seeded tech).
-   *  2. Draft the idea in Quick Invent linked to that emTech.
-   *  3. Run real feasibility evaluation, promote to Pathway on Lane 3,
-   *     wire to the target Crisis(es) on Lane 4, and run real impact scoring.
+   *  1. Draft the idea and run one feasibility check before touching Lane 1.
+   *  2. On a settled check, keep ONLY the chosen emTech on Lane 1.
+   *  3. Promote to a Pathway on Lane 3, wire the target Crisis(es) on Lane 4,
+   *     and run real impact scoring.
+   * A failed or unavailable check leaves the board and Quick Invent unchanged.
    */
   async function applyWishFirstChoice({
     techId,
@@ -9510,7 +9513,10 @@ export function createPathwayWorkshop(api) {
       return { ok: false, error: "Could not draft a concrete local plan from that wish." };
     }
 
-    // 1. Clean Lane 1 so ONLY the chosen emTech appears (no unrelated pre-seeded tech).
+    // 1. Prepare Lane 1 so ONLY the chosen emTech appears, but do not commit it
+    // until the feasibility check settles. A failed check must leave the board
+    // and Quick Invent as they were, so Try again or a later card cannot stack
+    // a second idea or delete the tech track the first draft still points at.
     let cleanBoard = current;
     const usedTechIds = new Set(
       Object.values(cleanBoard.pathways || {})
@@ -9525,10 +9531,18 @@ export function createPathwayWorkshop(api) {
     if (!cleanBoard.techTracks?.[chosenTechId]) {
       cleanBoard = addTechTrack(cleanBoard, chosenTechId);
     }
-    focusedTechId = chosenTechId;
-    commit(cleanBoard, { bill: false, silent: true });
+    const focusedBefore = focusedTechId;
+
+    function dropUnplacedWishDraft(draftId) {
+      if (!draftId || !wbDrafts.some((d) => d.id === draftId)) return;
+      wbDrafts = wbDrafts.filter((d) => d.id !== draftId);
+      wbStagedIds = wbStagedIds.filter((x) => x !== draftId);
+      persistLocalWorkbench();
+      paint();
+    }
 
     // 2. Draft the idea in Quick Invent linked to chosenTechId.
+    // skipAutoAssess: this function awaits the one feasibility check below.
     const draft = addPlayerWorkbenchDraft({
       method: "seed",
       lensLabel: "✨ From Your Wish",
@@ -9537,27 +9551,25 @@ export function createPathwayWorkshop(api) {
       world: techById(chosenTechId)?.polarity || "bits",
       title: String(draftTitle || "").trim(),
       howText,
+      skipAutoAssess: true,
     });
     if (!draft) {
       return { ok: false, error: "Could not draft your idea in Quick Invent." };
     }
 
-    // 3. Evaluate feasibility through the real evaluator.
+    // 3. Evaluate feasibility through the real evaluator. One call only.
     await assessWorkbenchDraft(draft.id);
 
-    // 4. Promote draft to a real Pathway on Lane 3 (preserving real red/early timing if future).
     const y = year();
-    const liveBoard = board();
-    const liveDraft = wbDrafts.find((d) => d.id === draft.id);
-    if (!liveDraft) {
+    const assessedDraft = wbDrafts.find((d) => d.id === draft.id);
+    if (!assessedDraft) {
       return { ok: false, error: "Draft was cleared before promotion." };
     }
 
-    let pathwayId = null;
-    const promo = draftPromotionStatus(liveDraft, liveBoard, y);
-    const eff = effectiveIngredientTiming(liveDraft, liveBoard?.useCases, y);
+    const promo = draftPromotionStatus(assessedDraft, board(), y);
+    const eff = effectiveIngredientTiming(assessedDraft, board()?.useCases, y);
     // Wish-First still places a settled red/early idea so the player can see it.
-    // A pending, failed, or unavailable check must stay in Quick Invent.
+    // A pending, failed, or unavailable check never reaches Lane 1.
     const placeRedEarly =
       promo.blocked &&
       !promo.pending &&
@@ -9566,6 +9578,28 @@ export function createPathwayWorkshop(api) {
       !eff.failed &&
       !eff.error &&
       eff.timingLevel === "red";
+    if (promo.blocked && !placeRedEarly) {
+      dropUnplacedWishDraft(draft.id);
+      return { ok: false, error: promo.reason || "Could not evaluate your idea right now." };
+    }
+
+    focusedTechId = chosenTechId;
+    if (!commit(cleanBoard, { bill: false, silent: true })) {
+      focusedTechId = focusedBefore;
+      dropUnplacedWishDraft(draft.id);
+      return { ok: false, error: "Could not update the technology lane." };
+    }
+
+    // 4. Promote draft to a real Pathway on Lane 3 (preserving real red/early timing if future).
+    const liveBoard = board();
+    const liveDraft = wbDrafts.find((d) => d.id === draft.id);
+    if (!liveDraft) {
+      focusedTechId = focusedBefore;
+      commit(current, { bill: false, silent: true });
+      return { ok: false, error: "Draft was cleared before promotion." };
+    }
+
+    let pathwayId = null;
     if (!promo.blocked) {
       if (startPathwayFromIdea(draft.id)) {
         pathwayId = focusedPathwayId;
@@ -9600,8 +9634,6 @@ export function createPathwayWorkshop(api) {
         });
         pathwayId = minted.pathwayId;
       }
-    } else {
-      return { ok: false, error: promo.reason || "Could not evaluate your idea right now." };
     }
 
     if (!pathwayId) {

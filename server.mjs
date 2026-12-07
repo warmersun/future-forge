@@ -138,6 +138,10 @@ import {
   buildWishMatchPrompt,
   sanitizeWishSparks,
   sanitizeWishMatch,
+  SUPERHERO_DOMAIN_ALLOWLIST,
+  superheroAssetPath,
+  padHeroPngTo16x9,
+  buildSuperpowerHeroImagePrompt,
 } from "./js/server/wish-first.mjs";
 import {
   coInventStreamRequested,
@@ -1912,6 +1916,21 @@ const visionSessions = new Map();
 /** Cache market news illustrations by event id (no invent context). */
 /** Cache idea-card thumbnails by client-provided id. */
 const ideaImageCache = new Map();
+/** Cache base64 character reference PNGs from assets/superheroes/<domain>.png. */
+const superheroRefCache = new Map();
+
+function loadSuperheroRefDataUrl(heroDomain) {
+  const key = String(heroDomain || "").trim().toLowerCase();
+  if (!key || !SUPERHERO_DOMAIN_ALLOWLIST.has(key)) return null;
+  if (superheroRefCache.has(key)) return superheroRefCache.get(key);
+  const filePath = superheroAssetPath(key, __dirname);
+  if (!filePath || !fs.existsSync(filePath)) return null;
+  const rawBuf = fs.readFileSync(filePath);
+  const paddedBuf = padHeroPngTo16x9(rawBuf);
+  const dataUrl = `data:image/png;base64,${paddedBuf.toString("base64")}`;
+  superheroRefCache.set(key, dataUrl);
+  return dataUrl;
+}
 
 async function xaiImageRequest(path, payload, { forceRefresh = false } = {}) {
   let token = await resolveAccessToken({ forceRefresh });
@@ -2285,12 +2304,15 @@ async function handleIdeaImage(body) {
   }
   const rawPrompt = String(body?.prompt || "").slice(0, 700);
   const kind = String(body?.kind || "idea").toLowerCase();
-  const logKind = kind === "brief" || kind === "challenger" ? kind : "idea";
+  const heroDomain = String(body?.heroDomain || "").trim().toLowerCase();
+  const isSuperpowerRef = kind === "superpower" && SUPERHERO_DOMAIN_ALLOWLIST.has(heroDomain);
+  const logKind =
+    kind === "brief" || kind === "challenger" || kind === "superpower" ? kind : "idea";
   const cached = ideaImageCache.get(id);
   if (cached?.imageUrl) {
     recordAiImage({
       kind: logKind,
-      mode: "generate",
+      mode: cached.imageMode || "generate",
       source: "cache",
       imageCount: 0,
       ok: true,
@@ -2304,12 +2326,19 @@ async function handleIdeaImage(body) {
         model: IMAGE_MODEL,
         id,
       },
-      developerImageLlm(cached.prompt, { sent: false, note: "cache", imageMode: "generate" })
+      developerImageLlm(cached.prompt, {
+        sent: false,
+        note: "cache",
+        imageMode: cached.imageMode || "generate",
+      })
     );
   }
 
-  const prompt =
-    kind === "challenger"
+  const heroRefDataUrl = isSuperpowerRef ? loadSuperheroRefDataUrl(heroDomain) : null;
+  const imageMode = heroRefDataUrl ? "edit" : "generate";
+  const prompt = isSuperpowerRef
+    ? buildSuperpowerHeroImagePrompt(rawPrompt, heroDomain)
+    : kind === "challenger"
       ? [
           "Photoreal 4:3 documentary still of a local pressure or hard question facing a community pathway.",
           "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
@@ -2335,9 +2364,9 @@ async function handleIdeaImage(body) {
           ].join(" ");
 
   try {
-    const data = await runVisionImage("generate", prompt, null);
+    const data = await runVisionImage(imageMode, prompt, heroRefDataUrl);
     const imageUrl = await normalizeVisionDataUrl(data);
-    ideaImageCache.set(id, { imageUrl, prompt, updatedAt: Date.now() });
+    ideaImageCache.set(id, { imageUrl, prompt, imageMode, updatedAt: Date.now() });
     if (ideaImageCache.size > 80) {
       const oldest = [...ideaImageCache.entries()].sort(
         (a, b) => (a[1].updatedAt || 0) - (b[1].updatedAt || 0)
@@ -2346,7 +2375,7 @@ async function handleIdeaImage(body) {
     }
     recordAiImage({
       kind: logKind,
-      mode: "generate",
+      mode: imageMode,
       source: "live",
       imageCount: 1,
       usage: data?.usage || null,
@@ -2362,13 +2391,13 @@ async function handleIdeaImage(body) {
         model: IMAGE_MODEL,
         id,
       },
-      developerImageLlm(prompt, { sent: true, imageMode: "generate" })
+      developerImageLlm(prompt, { sent: true, imageMode })
     );
   } catch (e) {
     console.warn("[idea-image]", e.message || e);
     recordAiImage({
       kind: logKind,
-      mode: "generate",
+      mode: imageMode,
       source: "error",
       imageCount: 0,
       ok: false,

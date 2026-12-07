@@ -372,7 +372,12 @@ import {
   readTutorialDone,
   markTutorialDone,
 } from "./tutorial.js?v=crisis-intro-2";
-import { readWishFirstMode, writeWishFirstMode } from "./superpowers.js";
+import {
+  readWishFirstMode,
+  writeWishFirstMode,
+  superheroForTech,
+  buildSuperpowerSceneDescription,
+} from "./superpowers.js";
 import { createWishFirstUi } from "./wish-first-ui.js";
 import {
   BRIEF_MD_RECIPE,
@@ -1213,6 +1218,33 @@ const wishFirstUi = createWishFirstUi({
     });
     if (data?.error) throw new Error(data.message || data.error);
     return data;
+  },
+  fetchCardImage: async (card, mission, { signal } = {}) => {
+    if (GAME.decisionsApiOnly) return null;
+    const hero = superheroForTech(card?.techId);
+    if (!hero) return null;
+    const prompt = buildSuperpowerSceneDescription({ card, mission });
+    const id = `wf-hero-${ideaImageId({
+      techId: card.techId,
+      ideaId: `${mission?.id || "q"}-${card.superpowerTitle || card.draftTitle || card.techId}`,
+      place: mission?.place || "",
+      year: state.year || 2026,
+    })}`.slice(0, 80);
+    const res = await apiFetch("/api/idea-image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id,
+        kind: "superpower",
+        heroDomain: hero.domain,
+        prompt,
+        clientSessionId: getClientSessionId(),
+      }),
+      signal,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.ok || !data?.imageUrl) return null;
+    return data.imageUrl;
   },
   onChooseSuperpower: async (card, wish) => {
     const ws = ensurePathwayWorkshop();

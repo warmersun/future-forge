@@ -5,6 +5,8 @@ GPL-3.0-or-later
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { TECHS } from "../data.js";
 import {
   WISH_FIRST_MODES,
@@ -13,6 +15,9 @@ import {
   buildWishMatchPrompt,
   sanitizeWishSparks,
   sanitizeWishMatch,
+  superheroAssetPath,
+  padHeroPngTo16x9,
+  buildSuperpowerHeroImagePrompt,
 } from "./wish-first.mjs";
 import { reasoningEffortForCoInvent } from "./fast-eval.mjs";
 
@@ -120,5 +125,32 @@ describe("server wish-first prompts and sanitizers", () => {
     assert.deepEqual(out.cards[0].targetCrisisIds, ["c-water"]);
     assert.equal(out.cards[1].techId, "synbio");
     assert.deepEqual(out.cards[1].targetCrisisIds, ["c-water"]);
+  });
+
+  it("allowlists superhero reference paths and builds faithful character-reference prompts", () => {
+    assert.match(superheroAssetPath("lifeforce", "/app") || "", /\/app\/assets\/superheroes\/lifeforce\.png$/);
+    assert.match(superheroAssetPath("portal", "/app") || "", /\/app\/assets\/superheroes\/portal\.png$/);
+    assert.equal(superheroAssetPath("../secret", "/app"), null);
+    assert.equal(superheroAssetPath("unknown", "/app"), null);
+
+    const prompt = buildSuperpowerHeroImagePrompt(
+      "LifeForce helping farmers coat paddy seeds in Telangana",
+      "lifeforce"
+    );
+    assert.match(prompt, /LifeForce/);
+    assert.match(prompt, /reference image/i);
+    assert.match(prompt, /no text/i);
+  });
+
+  it("pads portrait 2:3 superhero PNGs onto an unstretched 16:9 (1024x576) PNG canvas", () => {
+    const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+    const portalPath = superheroAssetPath("portal", repoRoot);
+    const raw = fs.readFileSync(portalPath);
+    const padded = padHeroPngTo16x9(raw);
+    assert.equal(padded.readUInt32BE(0), 0x89504e47, "valid PNG signature");
+    const outW = padded.readUInt32BE(16);
+    const outH = padded.readUInt32BE(20);
+    assert.equal(outW, 1024);
+    assert.equal(outH, 576);
   });
 });
