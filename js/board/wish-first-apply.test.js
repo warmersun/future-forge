@@ -13,9 +13,12 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     GAME.decisionsApiOnly = false;
     let board = null;
     const calls = [];
+    let clickHandler = null;
     const root = {
       innerHTML: "",
-      addEventListener() {},
+      addEventListener(ev, fn) {
+        if (ev === "click") clickHandler = fn;
+      },
       querySelector() { return null; },
       querySelectorAll() { return []; },
       contains() { return true; },
@@ -110,15 +113,31 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     assert.match(root.innerHTML, /is-hero-domains/);
     ws.closeTechModal();
 
+    // Clicking "Edit my idea" from the 4-lane handover banner opens Workbench Deliver with the mechanism textarea ready
+    assert.equal(typeof clickHandler, "function");
+    const editBtn = {
+      getAttribute: (k) => (k === "data-action" ? "edit-pathway-how" : k === "data-pathway-id" ? res.pathwayId : null),
+      closest: (sel) => (sel === "[data-action]" ? editBtn : null),
+    };
+    clickHandler({ target: editBtn });
+    assert.equal(ws.getWorkbenchState().open, true);
+    assert.equal(ws.getWorkbenchState().step, "deliver");
+    assert.match(root.innerHTML, /data-role="pathway-how-input"/);
+    assert.match(root.innerHTML, /Coat local paddy seeds/);
+    ws.closeWorkbench();
+
     // Dismissing banner removes it cleanly
     ws.dismissWishFirstBanner();
     assert.doesNotMatch(root.innerHTML, /wish-first-reveal-banner/);
   });
 
   function workshopHarness({ coInvent, canPlaceInventions } = {}) {
+    let clickHandler = null;
     const root = {
       innerHTML: "",
-      addEventListener() {},
+      addEventListener(ev, fn) {
+        if (ev === "click") clickHandler = fn;
+      },
       querySelector() { return null; },
       querySelectorAll() { return []; },
       contains() { return true; },

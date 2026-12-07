@@ -7760,6 +7760,23 @@ export function createPathwayWorkshop(api) {
         editingPathwayId = pwId;
         editHowBuffer = composePathwayHow(pw);
         focusedPathwayId = pwId;
+        wbTargetPathwayId = pwId;
+        if (!workbenchOpen || wbStep !== "deliver") {
+          openWorkbench({ step: "deliver" });
+          const ta = rootEl()?.querySelector?.(
+            `[data-role="pathway-how-input"][data-pathway-id="${pwId}"]`
+          );
+          if (ta && typeof ta.focus === "function") {
+            setTimeout(() => {
+              try {
+                ta.focus();
+              } catch {
+                /* ignore */
+              }
+            }, 0);
+          }
+          return;
+        }
       }
     } else if (action === "cancel-edit-how") {
       editingPathwayId = null;
