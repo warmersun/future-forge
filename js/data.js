@@ -28,7 +28,7 @@ import { briefMdFromLivedStory } from "./brief-beats.js";
 
 export const GAME = {
   title: "Future Forge",
-  tagline: "Invent local solutions with emerging tech — field it as the future arrives.",
+  tagline: "Technology gives us superpowers — can you connect them to a real problem?",
   startYear: 2026,
   yearsPerTurn: 2,
   /** Solo / friends default action points per invent turn */

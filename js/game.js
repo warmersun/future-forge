@@ -1170,8 +1170,8 @@ function syncWishFirstToggleUi() {
   card.classList.toggle("is-on", checked);
   if (desc) {
     desc.textContent = locked
-      ? "Switch to Premium (Grok) mode to unlock the Wish-First & Superpowers intro."
-      : "Skip the 4-lane board at first — tell us what you wish existed and discover the tech superpowers behind it.";
+      ? "Switch to Premium (Grok) mode to unlock Start with a Wish & Superpowers."
+      : "Begin with what people need, see the superpowers behind real tech, then take the controls.";
   }
 }
 
@@ -1256,19 +1256,24 @@ const wishFirstUi = createWishFirstUi({
       targetCrisisIds: card.targetCrisisIds,
     });
     if (!res?.ok) return res || { ok: false, error: "Could not apply your superpower." };
+    return res;
+  },
+  onCompleteHandover: (card, _wish, result) => {
     applyInventSidePanes();
     syncWorkshopStage();
     renderHud();
+    ensureCoInventor();
+    seedWishFirstHandoverChat({ card, result });
     try {
       window.dispatchEvent(new Event("resize"));
     } catch {
       /* ignore */
     }
-    return res;
   },
   onSkip: () => {
     applyInventSidePanes();
     syncWorkshopStage();
+    maybeSeedCoInventorWelcome();
     try {
       window.dispatchEvent(new Event("resize"));
     } catch {
@@ -20630,6 +20635,7 @@ function pathwayInventSurface() {
 function maybeSeedCoInventorWelcome() {
   if (!state.coInventor) return;
   if (state.screen !== "workshop") return;
+  if (wishFirstUi.isOpen()) return;
   const tutor = isLearningTutorSessionActive();
   const key = tutor ? "tutor" : "coinventor";
   if ((state.coInventor.historyLength?.(key) || 0) > 0) return;
@@ -20649,6 +20655,53 @@ function maybeSeedCoInventorWelcome() {
     },
     { local: true }
   );
+}
+
+function seedWishFirstHandoverChat({ card, result } = {}) {
+  if (!state.coInventor) return;
+  if (state.screen !== "workshop") return;
+  const mission = state.mission;
+  if (!mission) return;
+  const techId = card?.techId || result?.techId;
+  const hero = superheroForTech(techId);
+  const techName = TECHS.find((t) => t.id === techId)?.name || card?.techName || techId || "this technology";
+  const place = mission.place || "this place";
+  const year = state.year || mission.startYear || GAME.startYear;
+  const draftTitle = result?.draftTitle || card?.draftTitle || "your first plan";
+  const outcome = result?.outcome || {};
+  const gaps = [
+    ...(Array.isArray(outcome.blockedCrises) ? outcome.blockedCrises : []),
+    ...(Array.isArray(outcome.unpluggedCrises) ? outcome.unpluggedCrises : []),
+  ].filter(Boolean);
+  const gapList =
+    gaps.length <= 2 ? gaps.join(" or ") : `${gaps.slice(0, 2).join(", ")} (+${gaps.length - 2} more)`;
+
+  let message;
+  if (outcome.earlyBlocked) {
+    message = `I've put **${techName}** in your hands and wired **${draftTitle}** onto **${place}** — it's ahead of ${year}. From here, you're in command: try **+2 yrs** to let the technology catch up, or edit your plan for today.`;
+  } else if (gaps.length) {
+    const trustNote = outcome.hasTrustGap
+      ? ", and no technology earns community trust without a **Town Rule**"
+      : "";
+    message = `I've put **${techName}** in your hands and wired **${draftTitle}** onto **${place}**. From here, you're in command — one superpower alone didn't clear **${gapList}**${trustNote}. Want to add another tech, refine the plan, or pass a Town Rule?`;
+  } else {
+    message = `I've put **${techName}** in your hands and wired **${draftTitle}** onto **${place}** — and your first move already made a dent! From here, you're in command: what do you want to build on next?`;
+  }
+
+  state.coInventor.replaceLocalWelcome?.({
+    message,
+    speaker: hero
+      ? {
+          label: `${hero.label} → You`,
+          sublabel: techName,
+          avatar: hero.image,
+          accent: hero.accent,
+        }
+      : null,
+    proposals: emptyProps(),
+    teaching: [],
+  });
+  setCoInventorCollapsed(false);
 }
 
 /** Room workshop co-inventor must hit requestAi so the server season-tax is paid. */

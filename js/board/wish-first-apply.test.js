@@ -91,11 +91,24 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     assert.equal(calls.filter((mode) => mode === "assess-feasibility").length, 1);
     assert.ok(calls.includes("score-pathway"), "crisis scoring evaluator should run");
 
-    // Orientation banner & superpower subtitle rendered on 4-lane board
+    // Orientation/handover banner & superpower subtitle rendered on 4-lane board
     assert.match(root.innerHTML, /wish-first-reveal-banner/);
+    assert.match(root.innerHTML, /assets\/superheroes\/lifeforce\.png/);
+    assert.match(root.innerHTML, /LifeForce handed you Synthetic Biology/);
+    assert.match(root.innerHTML, /\+ Add another tech/);
     assert.match(root.innerHTML, /Edit my idea/);
     assert.match(root.innerHTML, /ontology-tech-superpower/);
+    assert.match(root.innerHTML, /ontology-tech-hero-chip/);
     assert.match(root.innerHTML, /Helpful Living Microbes/);
+    assert.deepEqual(res.outcome.easedCrises, ["Water Contamination"]);
+    assert.deepEqual(res.outcome.unpluggedCrises, ["Child Illness"]);
+
+    // Opening + Add tech in Wish-First mode defaults to 6 Superpower Heroes
+    ws.openTechCatalog();
+    assert.match(root.innerHTML, /6 Superpower Heroes/);
+    assert.match(root.innerHTML, /6 Atoms &amp; Bits Superpower Heroes/);
+    assert.match(root.innerHTML, /is-hero-domains/);
+    ws.closeTechModal();
 
     // Dismissing banner removes it cleanly
     ws.dismissWishFirstBanner();
@@ -146,6 +159,7 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       choice,
       pathways: () => Object.values(board?.pathways || {}),
       techIds: () => Object.keys(board?.techTracks || {}).sort(),
+      useCaseIds: () => Object.keys(board?.useCases || {}).sort(),
     };
   }
 
@@ -270,6 +284,7 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     assert.equal(pathways[0].ingredients[0].timingPending, false);
     assert.equal(harness.ws.exportWorkbenchState().ideas.length, 0);
     assert.match(harness.root.innerHTML, /too early for 2026/);
+    assert.equal(res.outcome.earlyBlocked, true);
   });
 
   it("restores the draft when a red idea is unaffordable and does not claim success", async () => {
@@ -290,15 +305,88 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       },
     });
 
+    const useCasesBefore = harness.useCaseIds();
     const res = await harness.ws.applyWishFirstChoice(harness.choice);
 
     assert.equal(res.ok, false);
     assert.match(res.error, /Could not place your pathway/);
     assert.equal(harness.pathways().length, 0);
     assert.doesNotMatch(harness.root.innerHTML, /wish-first-reveal-banner/);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+    assert.deepEqual(harness.useCaseIds(), useCasesBefore);
     const ideas = harness.ws.exportWorkbenchState().ideas;
     assert.equal(ideas.length, 1);
     assert.equal(ideas[0].title, "Self-feeding paddy microbes");
+    assert.equal(ideas[0].techId, "synbio");
     assert.equal(ideas[0].timingLevel, "red");
+  });
+
+  it("rolls Lane 1 back when a settled green idea cannot be promoted", async () => {
+    GAME.decisionsApiOnly = false;
+    const harness = workshopHarness({
+      canPlaceInventions: () => ({ ok: false, techId: "synbio", error: "Not enough Budget." }),
+      coInvent: async (mode) => {
+        if (mode === "assess-feasibility") {
+          return {
+            source: "ai",
+            timing: { level: "green", reason: "Microbial seed coatings are already piloted in rice fields." },
+          };
+        }
+        return {};
+      },
+    });
+
+    const useCasesBefore = harness.useCaseIds();
+    const res = await harness.ws.applyWishFirstChoice(harness.choice);
+
+    assert.equal(res.ok, false);
+    assert.match(res.error, /Could not place your pathway/);
+    assert.equal(harness.pathways().length, 0);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+    assert.deepEqual(harness.useCaseIds(), useCasesBefore);
+    const ideas = harness.ws.exportWorkbenchState().ideas;
+    assert.equal(ideas.length, 1);
+    assert.equal(ideas[0].techId, "synbio");
+  });
+
+  it("keeps the seeded lane when a second card also fails to promote", async () => {
+    GAME.decisionsApiOnly = false;
+    const harness = workshopHarness({
+      canPlaceInventions: (tiles) => {
+        const techId = tiles?.[0]?.techId || "synbio";
+        return { ok: false, techId, error: "Not enough Budget." };
+      },
+      coInvent: async (mode) => {
+        if (mode === "assess-feasibility") {
+          return {
+            source: "ai",
+            timing: { level: "green", reason: "This approach is already in local pilots." },
+          };
+        }
+        return {};
+      },
+    });
+
+    const useCasesBefore = harness.useCaseIds();
+    const failed = await harness.ws.applyWishFirstChoice(harness.choice);
+    assert.equal(failed.ok, false);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+
+    const later = await harness.ws.applyWishFirstChoice({
+      ...harness.choice,
+      techId: "ai",
+      draftTitle: "Well-water watch",
+      draftHow: "A local sensor reads each well and texts the steward when the water turns unsafe.",
+    });
+
+    assert.equal(later.ok, false);
+    assert.equal(harness.pathways().length, 0);
+    assert.deepEqual(harness.techIds(), ["iot"]);
+    assert.deepEqual(harness.useCaseIds(), useCasesBefore);
+    const ideas = harness.ws.exportWorkbenchState().ideas;
+    assert.deepEqual(
+      ideas.map((idea) => idea.techId).sort(),
+      ["ai", "synbio"]
+    );
   });
 });

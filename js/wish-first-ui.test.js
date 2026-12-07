@@ -38,9 +38,10 @@ describe("wish-first-ui controller", () => {
     job: "Keep fertilizer runoff out of the step wells without hurting harvests.",
   };
 
-  it("prefetches sparks, walks Wish -> Superpowers -> Applying -> Close, and cleans up body class", async () => {
+  it("prefetches sparks, walks Wish -> Superpowers -> Applying -> Handover -> Complete, and cleans up body class", async () => {
     const env = fakeEnv();
     let appliedPayload = null;
+    let handoverPayload = null;
     const ui = createWishFirstUi({
       getRoot: () => env.root,
       doc: env.doc,
@@ -77,7 +78,20 @@ describe("wish-first-ui controller", () => {
       }),
       onChooseSuperpower: async (card, wish) => {
         appliedPayload = { card, wish };
-        return { ok: true };
+        return {
+          ok: true,
+          draftTitle: card.draftTitle,
+          outcome: {
+            earlyBlocked: false,
+            easedCrises: ["Water Contamination"],
+            blockedCrises: [],
+            unpluggedCrises: ["Child Illness"],
+            hasTrustGap: false,
+          },
+        };
+      },
+      onCompleteHandover: (card, wish, result) => {
+        handoverPayload = { card, wish, result };
       },
     });
 
@@ -102,6 +116,17 @@ describe("wish-first-ui controller", () => {
     const applied = await ui.chooseSuperpower(0);
     assert.equal(applied, true);
     assert.equal(appliedPayload?.card?.techId, "iot");
+    assert.equal(ui.getState().phase, "handover");
+    assert.equal(ui.isOpen(), true);
+    assert.equal(env.classes.has("is-wish-first"), true);
+    assert.match(env.root.innerHTML, /Torch Passed · Portal → You/);
+    assert.match(env.root.innerHTML, /Now you hold the superpower of Internet of Things\./);
+    assert.match(env.root.innerHTML, /First move eased Water Contamination/);
+    assert.match(env.root.innerHTML, /Take the controls →/);
+
+    ui.completeHandover();
+    assert.equal(handoverPayload?.card?.techId, "iot");
+    assert.equal(handoverPayload?.result?.draftTitle, "Well-rim runoff alert");
     assert.equal(ui.isOpen(), false);
     assert.equal(env.classes.has("is-wish-first"), false);
   });
@@ -183,5 +208,68 @@ describe("wish-first-ui controller", () => {
     ui.backToWish();
     await ui.submitWish("Another clean water wish");
     assert.match(env.root.innerHTML, /wf-power-grid is-grid-3/);
+  });
+
+  it("tailors Torch Passed outcome pulse for zero-impact and early-year results and finishes cleanly via skip", async () => {
+    const env = fakeEnv();
+    let completedCount = 0;
+    let skippedCount = 0;
+    let nextOutcome = {
+      earlyBlocked: false,
+      easedCrises: [],
+      blockedCrises: ["Wasted Brine", "Truck Feedstock"],
+      unpluggedCrises: ["Terrace Trust"],
+      hasTrustGap: true,
+    };
+    const ui = createWishFirstUi({
+      getRoot: () => env.root,
+      doc: env.doc,
+      fetchSparks: async () => ({ wishes: ["Keep brine in a closed loop"] }),
+      fetchMatches: async () => ({
+        cards: [
+          {
+            techId: "robots",
+            techName: "Robots",
+            superpowerTitle: "Tireless Helping Hands",
+            superpowerPitch: "Automate loop handling.",
+            wishBridge: "Protects workers.",
+            draftTitle: "Canister Swap on the Loop",
+            draftHow: "Use robots to swap sealed brine canisters on the loop.",
+            targetCrisisIds: ["c1", "c2"],
+          },
+        ],
+      }),
+      onChooseSuperpower: async (card) => ({
+        ok: true,
+        draftTitle: card.draftTitle,
+        outcome: nextOutcome,
+      }),
+      onCompleteHandover: () => {
+        completedCount += 1;
+      },
+      onSkip: () => {
+        skippedCount += 1;
+      },
+    });
+
+    ui.open(mission);
+    await ui.submitWish("Keep brine in a closed loop");
+    await ui.chooseSuperpower(0);
+    assert.equal(ui.getState().phase, "handover");
+    assert.match(env.root.innerHTML, /Torch Passed · Automator → You/);
+    assert.match(env.root.innerHTML, /One superpower hit real-world limits on Wasted Brine &amp; Truck Feedstock/);
+
+    ui.skip();
+    assert.equal(completedCount, 1);
+    assert.equal(skippedCount, 0);
+    assert.equal(ui.isOpen(), false);
+
+    nextOutcome = { earlyBlocked: true, easedCrises: [], blockedCrises: [], unpluggedCrises: [] };
+    ui.open(mission);
+    await ui.submitWish("Keep brine in a closed loop");
+    await ui.chooseSuperpower(0);
+    assert.match(env.root.innerHTML, /Ahead of its time here/);
+    ui.completeHandover();
+    assert.equal(completedCount, 2);
   });
 });

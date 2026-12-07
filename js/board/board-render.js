@@ -26,7 +26,7 @@ import { CHALLENGE_ANGLES, DOMAINS, TECHS } from "../data.js";
 import { techLearnCardHtml } from "../learn-stack.js";
 import { GENERAL_CAPABILITY_ID, buildModalUseCases } from "../ontology/index.js";
 import { buildFamilyCatalog, familyForTechId } from "../ontology/tech-families.js";
-import { superpowerForTech } from "../superpowers.js";
+import { SUPERHERO_DOMAINS, superpowerForTech, superheroForTech } from "../superpowers.js";
 import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
 
 export function escapeHtml(value) {
@@ -1039,18 +1039,43 @@ export function renderOntologyBoard(view) {
     view?.wishFirstBanner && !view.wishFirstBanner.dismissed && !wbOpen
       ? (() => {
           const wbInfo = view.wishFirstBanner;
+          const hero = superheroForTech(wbInfo.techId);
+          const heroLabel = hero?.label || "The Alliance";
+          const techName =
+            TECHS.find((t) => t.id === wbInfo.techId)?.name || wbInfo.techId || "this technology";
+          const blocked = Array.isArray(wbInfo.blockedCrises) ? wbInfo.blockedCrises : [];
+          const unplugged = Array.isArray(wbInfo.unpluggedCrises) ? wbInfo.unpluggedCrises : [];
+          const gaps = [...blocked, ...unplugged].filter(Boolean);
+          const hasGaps = gaps.length > 0;
+          const gapText =
+            gaps.length <= 2
+              ? gaps.join(" & ")
+              : `${gaps.slice(0, 2).join(", ")} (+${gaps.length - 2} more)`;
           const copy = wbInfo.earlyBlocked
-            ? `Your superpower is on the board — it's too early for ${year}. Try <strong>+2 yrs</strong> to watch the future catch up, or edit your plan.`
-            : `Look what you just built: <strong>Technology</strong> on the left → <strong>Your plan</strong> in the middle → <strong>Wired to the problem</strong> on the right.`;
-          return `<div class="wish-first-reveal-banner" role="status">
-            <span class="wish-first-reveal-copy">✨ ${copy}</span>
+            ? `<strong>${escapeHtml(heroLabel)} handed you ${escapeHtml(techName)}</strong> — it's too early for ${year}. Try <strong>+2 yrs</strong> to let the future catch up, or edit your plan.`
+            : hasGaps
+              ? `<strong>${escapeHtml(heroLabel)} handed you ${escapeHtml(techName)} — now you’re in command.</strong> One power isn’t enough for ${escapeHtml(gapText)}: add another tech, refine your plan${wbInfo.hasTrustGap ? ", or pass a Town Rule" : ""}.`
+              : `<strong>${escapeHtml(heroLabel)} handed you ${escapeHtml(techName)} — now you’re in command.</strong> Your first move landed — build on it to clear the board.`;
+          const avatarHtml = hero?.image
+            ? `<img class="wf-banner-avatar" src="${escapeHtml(hero.image)}" alt="" />`
+            : "";
+          return `<div class="wish-first-reveal-banner" role="status" style="--wf-hero-accent:${escapeHtml(hero?.accent || "#38bdf8")}">
+            <div class="wf-banner-lead">
+              ${avatarHtml}
+              <span class="wish-first-reveal-copy">${hero ? "" : "✨ "}${copy}</span>
+            </div>
             <div class="wish-first-reveal-actions">
+              ${
+                hasGaps && !wbInfo.earlyBlocked
+                  ? `<button type="button" class="ontology-mini-btn" data-action="open-tech-catalog">+ Add another tech</button>`
+                  : ""
+              }
               ${
                 wbInfo.pathwayId
                   ? `<button type="button" class="ontology-mini-btn is-accent" data-action="edit-pathway-how" data-pathway-id="${escapeHtml(wbInfo.pathwayId)}">Edit my idea</button>`
                   : ""
               }
-              <button type="button" class="ontology-icon-btn" data-action="dismiss-wish-first-banner" aria-label="Dismiss orientation banner" title="Dismiss">×</button>
+              <button type="button" class="ontology-icon-btn" data-action="dismiss-wish-first-banner" aria-label="Dismiss handover banner" title="Dismiss">×</button>
             </div>
           </div>`;
         })()
@@ -1394,8 +1419,12 @@ function renderTrack(
     </header>
     ${(() => {
       const sp = showSuperpowers ? superpowerForTech(track.techId) : null;
+      const hero = showSuperpowers ? superheroForTech(track.techId) : null;
       return sp
-        ? `<p class="ontology-tech-superpower"><strong>${escapeHtml(sp.title)}</strong> — ${escapeHtml(sp.pitch)}</p>`
+        ? `<div class="ontology-tech-superpower" style="--wf-hero-accent:${escapeHtml(hero?.accent || "#38bdf8")}">
+            ${hero ? `<span class="ontology-tech-hero-chip"><img class="ontology-tech-hero-avatar" src="${escapeHtml(hero.image)}" alt="" />${escapeHtml(hero.label)}</span>` : ""}
+            <span class="ontology-tech-superpower-text"><strong>${escapeHtml(sp.title)}</strong> — ${escapeHtml(sp.pitch)}</span>
+          </div>`
         : "";
     })()}
     ${
@@ -2224,25 +2253,36 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
     </div>`;
   }
 
-  // Catalog view: 11-family hierarchy + inline expansion
+  // Catalog view: 6 Superpower Heroes (in Wish-First) or 11-family hierarchy + inline expansion
   const recommended = showHints ? catalog.filter((t) => t.recommended) : [];
+  const browseMode = opts.showSuperpowers ? techModal?.browseMode || "heroes" : "families";
   const families = buildFamilyCatalog(catalog);
   const expandedFamId = techModal?.familyId || null;
+  const expandedHeroDomain = techModal?.heroDomain || null;
+
+  const HERO_DOMAIN_TAGLINES = {
+    power: "Clean energy, compute & raw grid capacity",
+    automator: "AI & robots doing tireless physical or cognitive work",
+    mover: "Transit, drones & global connectivity",
+    lifeforce: "Living systems, food & biotechnology",
+    link: "Shared presence, spatial tools & human alignment",
+    portal: "Sensors, 3D fabrication & programmable materials",
+  };
 
   const renderMemberCard = (tech) => {
     const showRec = showHints && tech.recommended;
     const sp = opts.showSuperpowers ? superpowerForTech(tech.id) : null;
     return `<div class="ontology-picker-item${tech.onBoard ? " is-on-board" : ""}">
-      <button type="button" class="tech-card${showRec ? " recommended" : ""}" data-action="pick-tech" data-tech-id="${escapeHtml(tech.id)}" data-id="${escapeHtml(tech.id)}">
+      <button type="button" class="tech-card${showRec ? " recommended" : ""}${tech.onBoard ? " is-on-board" : ""}" data-action="pick-tech" data-tech-id="${escapeHtml(tech.id)}" data-id="${escapeHtml(tech.id)}">
         <span class="ontology-picker-top">
           <strong>${escapeHtml(tech.icon ? `${tech.icon} ` : "")}${escapeHtml(tech.name)}</strong>
           ${worldBadge(tech.world)}
           ${tech.costLabel ? `<span class="ontology-cost-pill">${escapeHtml(tech.costLabel)}</span>` : ""}
+          ${tech.onBoard ? `<span class="ontology-on-board-pill" aria-label="Already on your board">✓ On board</span>` : ""}
         </span>
         ${sp ? `<span class="ontology-picker-superpower">⚡ <strong>${escapeHtml(sp.title)}</strong> — ${escapeHtml(sp.pitch)}</span>` : ""}
         <span class="ontology-picker-why">${escapeHtml(showHints ? tech.why || "" : tech.genericSummary || tech.why || "")}</span>
       </button>
-      <button type="button" class="ontology-picker-add-btn${tech.onBoard ? " is-on" : ""}" data-action="quick-add-tech" data-tech-id="${escapeHtml(tech.id)}" aria-pressed="${tech.onBoard ? "true" : "false"}" title="${tech.onBoard ? "Already in Lane 1 (click to remove if unused)" : "Add straight to Lane 1 without opening details"}">${tech.onBoard ? "✓ On board" : "+ Add"}</button>
     </div>`;
   };
 
@@ -2265,6 +2305,49 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
     </div>`;
   };
 
+  const heroGroups = Object.values(SUPERHERO_DOMAINS).map((hero) => {
+    const members = catalog.filter(
+      (t) => (superheroForTech(t.id)?.domain || t.domain) === hero.domain
+    );
+    return {
+      ...hero,
+      members,
+      onBoard: members.some((m) => m.onBoard),
+      recommended: members.some((m) => m.recommended),
+    };
+  });
+
+  const renderHeroDomainCard = (hg) => {
+    const showRec = showHints && hg.recommended;
+    const isExpanded = expandedHeroDomain === hg.domain;
+    return `<div class="ontology-picker-item is-family is-hero-domain${hg.onBoard ? " is-on-board" : ""}${isExpanded ? " is-expanded" : ""}" style="--wf-hero-accent:${escapeHtml(hg.accent)}">
+      <button type="button" class="tech-card is-family-card is-hero-domain-card${showRec ? " recommended" : ""}${isExpanded ? " is-expanded" : ""}" data-action="expand-tech-hero" data-hero-domain="${escapeHtml(hg.domain)}" aria-expanded="${isExpanded ? "true" : "false"}">
+        <span class="ontology-picker-top is-hero-top">
+          <img class="ontology-hero-domain-avatar" src="${escapeHtml(hg.image)}" alt="" />
+          <span class="ontology-hero-domain-meta">
+            <strong>${escapeHtml(hg.label)}</strong>
+            <span class="ff-family-count-pill">${hg.members.length} techs ${isExpanded ? "▾" : "▸"}</span>
+          </span>
+        </span>
+        <span class="ontology-picker-why">${escapeHtml(HERO_DOMAIN_TAGLINES[hg.domain] || "")}</span>
+      </button>
+    </div>`;
+  };
+
+  const expandedHero = heroGroups.find((h) => h.domain === expandedHeroDomain) || null;
+  const expandedHeroPanel = expandedHero
+    ? `<div class="ff-family-subpanel ff-hero-subpanel" role="region" aria-label="${escapeHtml(expandedHero.label)} technologies" style="--wf-hero-accent:${escapeHtml(expandedHero.accent)}">
+        <div class="ff-family-subhead">
+          <span class="ff-hero-subhead-lead">
+            <img class="ontology-tech-hero-avatar" src="${escapeHtml(expandedHero.image)}" alt="" />
+            <strong>${escapeHtml(expandedHero.label)} — choose which technology to take command of:</strong>
+          </span>
+          <button type="button" class="ontology-link-btn" data-action="expand-tech-hero" data-hero-domain="${escapeHtml(expandedHero.domain)}">Collapse ×</button>
+        </div>
+        <div class="ontology-picker-grid">${expandedHero.members.map(renderMemberCard).join("")}</div>
+      </div>`
+    : "";
+
   const expandedFam = families.find((f) => f.isMulti && f.id === expandedFamId) || null;
   const expandedPanel = expandedFam
     ? `<div class="ff-family-subpanel" role="region" aria-label="${escapeHtml(expandedFam.label)} technologies">
@@ -2273,6 +2356,13 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
           <button type="button" class="ontology-link-btn" data-action="expand-tech-family" data-family-id="${escapeHtml(expandedFam.id)}">Collapse ×</button>
         </div>
         <div class="ontology-picker-grid">${expandedFam.members.map(renderMemberCard).join("")}</div>
+      </div>`
+    : "";
+
+  const browseSwitcher = opts.showSuperpowers
+    ? `<div class="ontology-flow-switch ontology-picker-browse-switch" role="group" aria-label="Browse technologies by">
+        <button type="button" class="ontology-flow-btn${browseMode === "heroes" ? " is-active" : ""}" data-action="set-tech-browse-mode" data-mode="heroes" aria-pressed="${browseMode === "heroes"}">6 Superpower Heroes</button>
+        <button type="button" class="ontology-flow-btn${browseMode === "families" ? " is-active" : ""}" data-action="set-tech-browse-mode" data-mode="families" aria-pressed="${browseMode === "families"}">11 Tech Families</button>
       </div>`
     : "";
 
@@ -2305,9 +2395,15 @@ function renderTechModal(techModal, catalog, year, opts = {}) {
             : ""
         }
         <section class="ontology-picker-group">
-          <h4>11 Emerging Technology Families</h4>
-          <div class="ontology-picker-grid is-families">${families.map(renderFamilyCard).join("")}</div>
-          ${expandedPanel}
+          <div class="ontology-picker-head-row">
+            <h4>${browseMode === "heroes" ? "6 Atoms &amp; Bits Superpower Heroes" : "11 Emerging Technology Families"}</h4>
+            ${browseSwitcher}
+          </div>
+          ${
+            browseMode === "heroes"
+              ? `<div class="ontology-picker-grid is-hero-domains">${heroGroups.map(renderHeroDomainCard).join("")}</div>${expandedHeroPanel}`
+              : `<div class="ontology-picker-grid is-families">${families.map(renderFamilyCard).join("")}</div>${expandedPanel}`
+          }
         </section>
       </div>
     </div>

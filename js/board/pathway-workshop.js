@@ -382,11 +382,14 @@ export function createPathwayWorkshop(api) {
   let lastHighlight = null;
   let editingPathwayId = null;
   let wishFirstBanner = null;
+  let applyingWishFirst = false;
   let editHowBuffer = "";
   let selectedUseCaseIds = [];
   let techModalOpen = false;
   let techModalPreview = false;
   let techModalView = "catalog";
+  let techModalBrowseMode = null;
+  let techModalHeroDomain = null;
   let techModalFamilyId = null;
   let techModalTechId = null;
   let techModalTab = "capabilities";
@@ -1713,6 +1716,8 @@ export function createPathwayWorkshop(api) {
         open: Boolean(techModalOpen),
         preview: techModalPreview,
         view: techModalView,
+        browseMode: techModalBrowseMode || (api.isWishFirstActive?.() ? "heroes" : "families"),
+        heroDomain: techModalHeroDomain,
         familyId: techModalFamilyId,
         techId: techModalTechId,
         tab: techModalTab,
@@ -2530,6 +2535,7 @@ export function createPathwayWorkshop(api) {
     techModalPreview = false;
     techModalOpen = true;
     techModalView = "catalog";
+    techModalHeroDomain = null;
     techModalFamilyId = familyId ? String(familyId) : null;
     paint();
     return true;
@@ -2629,6 +2635,9 @@ export function createPathwayWorkshop(api) {
     }
     focusedTechId = techId;
     if (boardFlow !== "problem-first") wbIdeateTechId = techId;
+    if (wishFirstBanner && !wishFirstBanner.dismissed && techId !== wishFirstBanner.techId) {
+      wishFirstBanner = { ...wishFirstBanner, dismissed: true };
+    }
     traceSelection = { type: "tech", id: techId };
     recordActivity(`Added ${techById(techId)?.name || techId} to Lane 1`);
     persistLocalWorkbench();
@@ -3943,6 +3952,9 @@ export function createPathwayWorkshop(api) {
     }
     editingPathwayId = null;
     editHowBuffer = "";
+    if (wishFirstBanner && !wishFirstBanner.dismissed) {
+      wishFirstBanner = { ...wishFirstBanner, dismissed: true };
+    }
     let next = setPathwayHow(board(), pathwayId, text, {
       preserveIngredients: proposedText !== undefined,
     });
@@ -4524,6 +4536,9 @@ export function createPathwayWorkshop(api) {
     }
     const result = plugWire(current, pathwayId, crisisId);
     if (!result.ok) return false;
+    if (wishFirstBanner && !wishFirstBanner.dismissed) {
+      wishFirstBanner = { ...wishFirstBanner, dismissed: true };
+    }
     focusedPathwayId = pathwayId;
     expandCard("crisis", crisisId);
     traceSelection = { type: "pathway", id: pathwayId };
@@ -6973,6 +6988,9 @@ export function createPathwayWorkshop(api) {
     wbTargetPathwayId = minted.pathwayId;
     wbLastAdded = { pathwayId: minted.pathwayId, title: idea.title || "Idea" };
     traceSelection = { type: "pathway", id: minted.pathwayId };
+    if (!applyingWishFirst && wishFirstBanner && !wishFirstBanner.dismissed) {
+      wishFirstBanner = { ...wishFirstBanner, dismissed: true };
+    }
 
     const ok = commit(mintedBoard, { bill: true });
     if (!ok) {
@@ -7574,6 +7592,13 @@ export function createPathwayWorkshop(api) {
     } else if (action === "expand-tech-family") {
       const fid = btn.getAttribute("data-family-id");
       techModalFamilyId = techModalFamilyId === fid ? null : fid;
+    } else if (action === "set-tech-browse-mode") {
+      techModalBrowseMode = btn.getAttribute("data-mode") === "heroes" ? "heroes" : "families";
+      techModalFamilyId = null;
+      techModalHeroDomain = null;
+    } else if (action === "expand-tech-hero") {
+      const dom = btn.getAttribute("data-hero-domain");
+      techModalHeroDomain = techModalHeroDomain === dom ? null : dom;
     } else if (action === "tech-modal-tab") {
       const nextTab = btn.getAttribute("data-tab");
       techModalTab =
@@ -9494,6 +9519,8 @@ export function createPathwayWorkshop(api) {
    *  3. Promote to a Pathway on Lane 3, wire the target Crisis(es) on Lane 4,
    *     and run real impact scoring.
    * A failed or unavailable check leaves the board and Quick Invent unchanged.
+   * If a settled idea cannot be promoted, Lane 1 rolls back to the pre-choice
+   * board and the draft stays in Quick Invent.
    */
   async function applyWishFirstChoice({
     techId,
@@ -9513,7 +9540,9 @@ export function createPathwayWorkshop(api) {
       return { ok: false, error: "Could not draft a concrete local plan from that wish." };
     }
 
-    // 1. Prepare Lane 1 so ONLY the chosen emTech appears, but do not commit it
+    applyingWishFirst = true;
+    try {
+      // 1. Prepare Lane 1 so ONLY the chosen emTech appears, but do not commit it
     // until the feasibility check settles. A failed check must leave the board
     // and Quick Invent as they were, so Try again or a later card cannot stack
     // a second idea or delete the tech track the first draft still points at.
@@ -9539,6 +9568,11 @@ export function createPathwayWorkshop(api) {
       wbStagedIds = wbStagedIds.filter((x) => x !== draftId);
       persistLocalWorkbench();
       paint();
+    }
+
+    function restoreLaneBeforePromotion() {
+      focusedTechId = focusedBefore;
+      commit(current, { bill: false, silent: true });
     }
 
     // 2. Draft the idea in Quick Invent linked to chosenTechId.
@@ -9594,8 +9628,7 @@ export function createPathwayWorkshop(api) {
     const liveBoard = board();
     const liveDraft = wbDrafts.find((d) => d.id === draft.id);
     if (!liveDraft) {
-      focusedTechId = focusedBefore;
-      commit(current, { bill: false, silent: true });
+      restoreLaneBeforePromotion();
       return { ok: false, error: "Draft was cleared before promotion." };
     }
 
@@ -9625,7 +9658,7 @@ export function createPathwayWorkshop(api) {
           focusedPathwayId = prevFocused;
           wbTargetPathwayId = prevTarget;
           traceSelection = prevTrace;
-          paint();
+          restoreLaneBeforePromotion();
           return { ok: false, error: "Could not place your pathway on the board." };
         }
         persistLocalWorkbench();
@@ -9637,6 +9670,7 @@ export function createPathwayWorkshop(api) {
     }
 
     if (!pathwayId) {
+      restoreLaneBeforePromotion();
       return { ok: false, error: promo.reason || "Could not place your pathway on the board." };
     }
 
@@ -9663,19 +9697,77 @@ export function createPathwayWorkshop(api) {
     traceSelection = { type: "pathway", id: pathwayId };
     commit(wiredBoard, { bill: false, silent: true });
 
-    const scored = await scoreWired(board());
-    const finalPw = scored?.pathways?.[pathwayId];
-    const finalTiming = finalPw ? effectiveTiming(finalPw, scored?.useCases, y) : null;
-    wishFirstBanner = {
-      pathwayId,
-      techId: chosenTechId,
-      earlyBlocked: Boolean(
+      const scored = await scoreWired(board());
+      const finalPw = scored?.pathways?.[pathwayId];
+      const finalTiming = finalPw ? effectiveTiming(finalPw, scored?.useCases, y) : null;
+      const fp = finalPw ? pathwayContentFingerprint(finalPw, scored) : "";
+      const impact = fp ? scored?.pathwayImpacts?.[fp] || null : null;
+      const earlyBlocked = Boolean(
         finalTiming?.timingLevel === "red" || finalTiming?.early || finalTiming?.beyondForecasts
-      ),
-      dismissed: false,
-    };
-    commit(scored, { bill: false });
-    return { ok: true, pathwayId, techId: chosenTechId, targetCrisisIds: targets };
+      );
+      const wiredCrisisIds = new Set(
+        Object.values(scored?.wires || {})
+          .filter((w) => w.pathwayId === pathwayId)
+          .map((w) => w.crisisId)
+      );
+      const easedCrises = [];
+      const blockedCrises = [];
+      const unpluggedCrises = [];
+      let hasTrustGap = false;
+      for (const crisis of Object.values(scored?.crises || {})) {
+        const title = String(crisis?.name || crisis?.title || crisis?.label || crisis?.id || "").trim();
+        const role = crisis?.role || "local";
+        if (wiredCrisisIds.has(crisis?.id)) {
+          const delta =
+            earlyBlocked || impact?.error
+              ? 0
+              : Number(impact?.crisisDelta?.[role] ?? crisis?.delta ?? 0);
+          if (delta < 0) {
+            easedCrises.push(title);
+          } else {
+            blockedCrises.push(title);
+            if (role === "trust" || /trust|public|support/i.test(title)) {
+              hasTrustGap = true;
+            }
+          }
+        } else {
+          unpluggedCrises.push(title);
+          if (role === "trust" || /trust|public|support/i.test(title)) {
+            hasTrustGap = true;
+          }
+        }
+      }
+      const draftTitleClean = String(draftTitle || finalPw?.ingredients?.[0]?.title || "").trim();
+      wishFirstBanner = {
+        pathwayId,
+        techId: chosenTechId,
+        draftTitle: draftTitleClean,
+        wish: String(wish || "").trim(),
+        earlyBlocked,
+        easedCrises,
+        blockedCrises,
+        unpluggedCrises,
+        hasTrustGap,
+        dismissed: false,
+      };
+      commit(scored, { bill: false });
+      return {
+        ok: true,
+        pathwayId,
+        techId: chosenTechId,
+        targetCrisisIds: targets,
+        draftTitle: draftTitleClean,
+        outcome: {
+          earlyBlocked,
+          easedCrises,
+          blockedCrises,
+          unpluggedCrises,
+          hasTrustGap,
+        },
+      };
+    } finally {
+      applyingWishFirst = false;
+    }
   }
 
   wireDom();

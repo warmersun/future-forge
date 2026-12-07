@@ -1827,6 +1827,7 @@ export class CoInventor {
       content: data.message,
       proposals: data.proposals || emptyProposals(),
       teaching: data.teaching || [],
+      speaker: data.speaker || null,
       local: Boolean(local),
     });
     this.renderMessages();
@@ -1837,6 +1838,13 @@ export class CoInventor {
         /* host */
       }
     }
+  }
+
+  replaceLocalWelcome(data) {
+    if (this.messages.length > 0 && this.messages.every((m) => m.local)) {
+      this.messages.length = 0;
+    }
+    this.pushAssistant(data, { local: true });
   }
 
   pushThinking() {
@@ -2181,9 +2189,17 @@ export class CoInventor {
       <button type="button" class="co-apply" data-msg="${idx}" data-workshop-replacement="${index}">Apply replacement</button>
     `).join("");
 
+    const speakerHtml = m.speaker
+      ? `<div class="co-speaker-head" style="--co-speaker-accent:${escapeHtml(m.speaker.accent || "#38bdf8")}">
+          ${m.speaker.avatar ? `<img class="co-speaker-avatar" src="${escapeHtml(m.speaker.avatar)}" alt="" />` : ""}
+          <span class="co-speaker-label">${escapeHtml(m.speaker.label || "")}</span>
+          ${m.speaker.sublabel ? `<span class="co-speaker-sub">${escapeHtml(m.speaker.sublabel)}</span>` : ""}
+        </div>`
+      : "";
+
     return `<div class="co-msg assistant">
       ${renderThoughtRows(m.thoughts, idx, m.traceOpen)}
-      <div class="co-bubble co-bubble-md">${html}${lesson}${draft}${teach}${actions}${feedback}${replacements}</div>
+      <div class="co-bubble co-bubble-md">${speakerHtml}${html}${lesson}${draft}${teach}${actions}${feedback}${replacements}</div>
     </div>`;
   }
 

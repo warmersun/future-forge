@@ -56,14 +56,15 @@ describe("superpowers catalog & Wish-First toggle persistence", () => {
     assert.ok(iot.superpower.length > 0);
   });
 
-  it("defaults Wish-First mode to OFF and persists opt-in state", () => {
+  it("defaults Wish & Superpowers mode to ON and persists user preference", () => {
     const storage = memoryStorage();
+    assert.equal(readWishFirstMode(storage), true);
+    writeWishFirstMode(false, storage);
+    assert.equal(storage.getItem(WISH_FIRST_STORAGE_KEY), "0");
     assert.equal(readWishFirstMode(storage), false);
     writeWishFirstMode(true, storage);
     assert.equal(storage.getItem(WISH_FIRST_STORAGE_KEY), "1");
     assert.equal(readWishFirstMode(storage), true);
-    writeWishFirstMode(false, storage);
-    assert.equal(readWishFirstMode(storage), false);
   });
 
   it("maps every domain and all 29 techs to existing superhero reference assets", () => {

@@ -313,17 +313,20 @@ function resolveStorage(storage) {
 }
 
 /**
- * Opt-in Wish-First mode toggle (defaults OFF).
+ * Wish & Superpowers start mode toggle (defaults ON for everyone in Premium · Grok mode;
+ * returns false only when explicitly turned off).
  * @param {Storage|null|undefined} [storage]
  * @returns {boolean}
  */
 export function readWishFirstMode(storage) {
   const s = resolveStorage(storage);
-  if (!s) return false;
+  if (!s) return true;
   try {
-    return s.getItem(WISH_FIRST_STORAGE_KEY) === "1";
+    const raw = s.getItem(WISH_FIRST_STORAGE_KEY);
+    if (raw === null || raw === undefined || raw === "") return true;
+    return raw !== "0" && raw !== "false";
   } catch {
-    return false;
+    return true;
   }
 }
 

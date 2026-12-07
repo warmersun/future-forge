@@ -4529,14 +4529,15 @@ describe("co-inventor workshop actions", () => {
       spotlight: { techId: "drones" },
     });
 
-    // 1. Tech Catalog renders + Add button alongside pick-tech; clicking + Add adds to Lane 1 without leaving catalog
+    // 1. Tech Catalog renders full-width pick-tech cards with an inline "✓ On board" badge when active (no awkward side "+ Add" slab)
     h.ws.openTechCatalog();
     h.click("expand-tech-family", { "data-family-id": "energy" });
-    assert.match(h.root.innerHTML, /data-action="quick-add-tech" data-tech-id="solar"/);
+    assert.match(h.root.innerHTML, /data-action="pick-tech" data-tech-id="solar"/);
+    assert.doesNotMatch(h.root.innerHTML, /ontology-picker-add-btn/);
     assert.equal(h.ws.quickAddTech("solar"), true);
     assert.ok(h.board.techTracks.solar, "solar added straight to Lane 1");
-    assert.match(h.root.innerHTML, /id="ontology-tech-picker"/, "stays in catalog after + Add");
-    assert.match(h.root.innerHTML, /data-action="quick-add-tech" data-tech-id="solar"[^>]*>✓ On board</);
+    assert.match(h.root.innerHTML, /id="ontology-tech-picker"/, "stays in catalog after quickAddTech");
+    assert.match(h.root.innerHTML, /data-tech-id="solar"[\s\S]*?ontology-on-board-pill[^>]*>✓ On board</);
     // Clicking again removes unused tech cleanly
     assert.equal(h.ws.quickAddTech("solar"), true);
     assert.equal(h.board.techTracks.solar, undefined);

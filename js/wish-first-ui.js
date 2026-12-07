@@ -22,7 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  *   Step 1: "What do you wish existed?" (plain human wish + 3 prefetched chips, zero tech jargon)
  *   Loading ("thinking" & generating): displays `assets/superheroes/atoms-and-bits-alliance.png`
  *   Step 2: "Technology gives us superpowers" (3–4 Grok Imagine illustrated Superpower Cards)
- *   Step 3: Instant click -> auto-draft, link to emTech & crises, evaluate -> zoom out to 4-lane board
+ *   Step 3: Instant click -> auto-draft, link to emTech & crises, evaluate -> 1-click "Torch Passed" handover -> Big Boy Tempo 4-lane board
  */
 
 import {
@@ -60,7 +60,8 @@ function summarizeDilemma(mission) {
  *   fetchSparks: (mission: object, opts?: { signal?: AbortSignal }) => Promise<{ wishes?: string[] }>,
  *   fetchMatches: (mission: object, wish: string, opts?: { signal?: AbortSignal }) => Promise<{ cards?: object[] }>,
  *   fetchCardImage?: (card: object, mission: object, opts?: { signal?: AbortSignal }) => Promise<string | null>,
- *   onChooseSuperpower: (card: object, wish: string) => Promise<{ ok: boolean, error?: string }>,
+ *   onChooseSuperpower: (card: object, wish: string) => Promise<{ ok: boolean, error?: string, draftTitle?: string, outcome?: object }>,
+ *   onCompleteHandover?: (card: object | null, wish: string, result: object | null) => void,
  *   onSkip?: () => void,
  *   getHeroImageUrl?: (mission: object) => string | null,
  *   doc?: Document,
@@ -71,7 +72,7 @@ export function createWishFirstUi(opts) {
 
   let state = {
     open: false,
-    phase: "idle", // idle | wish | matching | generating | superpowers | applying | error
+    phase: "idle", // idle | wish | matching | generating | superpowers | applying | handover | error
     mission: null,
     missionId: "",
     wish: "",
@@ -81,6 +82,7 @@ export function createWishFirstUi(opts) {
     imagesReady: 0,
     imagesTotal: 0,
     selectedCard: null,
+    handoverResult: null,
     error: "",
     errorAction: "match", // match | apply
   };
@@ -194,6 +196,7 @@ export function createWishFirstUi(opts) {
       imagesReady: 0,
       imagesTotal: 0,
       selectedCard: null,
+      handoverResult: null,
       error: "",
       errorAction: "match",
     };
@@ -231,8 +234,21 @@ export function createWishFirstUi(opts) {
   }
 
   function skip() {
+    if (state.open && state.phase === "handover") {
+      completeHandover();
+      return;
+    }
     close();
     opts?.onSkip?.();
+  }
+
+  function completeHandover() {
+    if (!state.open) return;
+    const card = state.selectedCard;
+    const wish = state.wish;
+    const result = state.handoverResult;
+    close();
+    opts?.onCompleteHandover?.(card, wish, result);
   }
 
   function revealCardsNow() {
@@ -338,6 +354,7 @@ export function createWishFirstUi(opts) {
       /* ignore */
     }
     state.selectedCard = card;
+    state.handoverResult = null;
     state.phase = "applying";
     state.error = "";
     state.errorAction = "apply";
@@ -349,7 +366,19 @@ export function createWishFirstUi(opts) {
       if (result && result.ok === false) {
         throw new Error(result.error || "Could not evaluate that plan right now.");
       }
-      close();
+      state.handoverResult = result || { ok: true };
+      state.phase = "handover";
+      render();
+      const cta = rootEl()?.querySelector?.("[data-wf-action='complete-handover']");
+      if (cta && typeof cta.focus === "function") {
+        setTimeout(() => {
+          try {
+            cta.focus();
+          } catch {
+            /* ignore */
+          }
+        }, 30);
+      }
       return true;
     } catch (e) {
       if (!state.open) return false;
@@ -365,6 +394,7 @@ export function createWishFirstUi(opts) {
     if (!state.open) return;
     abortActiveRequests();
     state.phase = "wish";
+    state.handoverResult = null;
     state.error = "";
     render();
     const input = rootEl()?.querySelector?.("[data-wish-input]");
@@ -400,6 +430,8 @@ export function createWishFirstUi(opts) {
       } else if (action === "choose-card") {
         const idx = Number(btn.getAttribute("data-card-index"));
         void chooseSuperpower(idx);
+      } else if (action === "complete-handover") {
+        completeHandover();
       } else if (action === "retry") {
         if (state.errorAction === "apply" && state.selectedCard) {
           const idx = state.cards.indexOf(state.selectedCard);
@@ -664,6 +696,77 @@ export function createWishFirstUi(opts) {
     `;
   }
 
+  function formatHandoverList(items) {
+    const clean = (Array.isArray(items) ? items : []).map((s) => String(s || "").trim()).filter(Boolean);
+    if (!clean.length) return "";
+    if (clean.length === 1) return clean[0];
+    return `${clean.slice(0, 2).join(" & ")}${clean.length > 2 ? ` (+${clean.length - 2} more)` : ""}`;
+  }
+
+  function renderHandoverStep() {
+    const card = state.selectedCard || {};
+    const hero = superheroForTech(card.techId);
+    const sp = superpowerForTech(card.techId);
+    const techName = card.techName || sp?.title || card.techId || "this technology";
+    const heroLabel = hero?.label || "The Atoms & Bits Alliance";
+    const place = String(state.mission?.place || "this place").trim();
+    const draftTitle = String(
+      state.handoverResult?.draftTitle || card.draftTitle || "your first plan"
+    ).trim();
+    const outcome = state.handoverResult?.outcome || {};
+    const eased = Array.isArray(outcome.easedCrises) ? outcome.easedCrises : [];
+    const blocked = Array.isArray(outcome.blockedCrises) ? outcome.blockedCrises : [];
+    const unplugged = Array.isArray(outcome.unpluggedCrises) ? outcome.unpluggedCrises : [];
+    const gaps = [...blocked, ...unplugged];
+
+    let pulseText =
+      "Your first plan is wired onto the 4-lane board — combine powers, refine it, or pass Town Rules.";
+    if (outcome.earlyBlocked) {
+      pulseText =
+        "⏳ Ahead of its time here — on the board, try +2 yrs to jump forward or refine your plan.";
+    } else if (eased.length && gaps.length) {
+      pulseText = `✓ First move eased ${formatHandoverList(eased)} — one superpower isn’t enough yet for ${formatHandoverList(gaps)}.`;
+    } else if (eased.length) {
+      pulseText = `✓ First move already eased ${formatHandoverList(eased)} — keep building on the 4-lane board.`;
+    } else if (gaps.length) {
+      pulseText = `⚡ One superpower hit real-world limits on ${formatHandoverList(gaps)} — add another tech, refine your plan, or pass a Town Rule.`;
+    }
+
+    const visualSrc = card.imageUrl || hero?.image || ALLIANCE_HERO_IMAGE;
+    const isPortraitFallback = !card.imageUrl && Boolean(hero?.image);
+
+    return `
+      ${renderTopBar()}
+      <div class="wf-body wf-step-handover">
+        <article class="wf-handover-card" style="--wf-hero-accent:${escapeHtml(hero?.accent || "#38bdf8")}">
+          <div class="wf-handover-media${isPortraitFallback ? " is-portrait-fallback" : ""}">
+            <img
+              src="${escapeHtml(visualSrc)}"
+              alt="${escapeHtml(hero ? `${heroLabel} handing you ${techName}` : techName)}"
+            />
+            <span class="wf-torch-badge">🔥 Torch Passed · ${escapeHtml(heroLabel)} → You</span>
+          </div>
+          <div class="wf-handover-body">
+            <p class="wf-handover-kicker">Your turn on the real board</p>
+            <h2>Now you hold the superpower of ${escapeHtml(techName)}.</h2>
+            <p class="wf-handover-copy">
+              ${escapeHtml(heroLabel)} wired your first move (“${escapeHtml(draftTitle)}”) onto ${escapeHtml(place)}.
+              From here, the mentors step back — combine more technologies, sharpen the plan, or pass Town Rules to solve the whole crisis.
+            </p>
+            <p class="wf-handover-pulse" role="status">${escapeHtml(pulseText)}</p>
+            <button
+              type="button"
+              class="btn btn-primary wf-handover-cta"
+              data-wf-action="complete-handover"
+            >
+              Take the controls →
+            </button>
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
   function renderErrorStep() {
     return `
       ${renderTopBar()}
@@ -704,6 +807,7 @@ export function createWishFirstUi(opts) {
       });
     } else if (state.phase === "superpowers") root.innerHTML = renderSuperpowersStep();
     else if (state.phase === "applying") root.innerHTML = renderApplyingStep();
+    else if (state.phase === "handover") root.innerHTML = renderHandoverStep();
     else if (state.phase === "error") root.innerHTML = renderErrorStep();
   }
 
@@ -712,6 +816,7 @@ export function createWishFirstUi(opts) {
     open,
     close,
     skip,
+    completeHandover,
     submitWish,
     revealCardsNow,
     chooseSuperpower,
