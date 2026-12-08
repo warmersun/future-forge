@@ -262,6 +262,62 @@ export function superheroForTech(techId) {
 }
 
 /**
+ * Deduplicate and order unique superhero domain keys for a list of tech IDs.
+ * @param {Iterable<string>|null|undefined} techIds
+ * @returns {string[]}
+ */
+export function superheroDomainsForTechIds(techIds) {
+  if (!techIds || typeof techIds[Symbol.iterator] !== "function") return [];
+  const seen = new Set();
+  const out = [];
+  for (const rawId of techIds) {
+    const id = String(rawId || "").trim();
+    if (!id) continue;
+    const domain = TECH_SUPERHERO_DOMAIN[id];
+    if (!domain || !SUPERHERO_DOMAINS[domain] || seen.has(domain)) continue;
+    seen.add(domain);
+    out.push(domain);
+  }
+  return out;
+}
+
+/**
+ * Return unique superhero descriptor objects for a list of tech IDs.
+ * @param {Iterable<string>|null|undefined} techIds
+ * @returns {{ domain: string, label: string, image: string, accent: string }[]}
+ */
+export function superheroesForTechIds(techIds) {
+  return superheroDomainsForTechIds(techIds)
+    .map((domain) => SUPERHERO_DOMAINS[domain])
+    .filter(Boolean);
+}
+
+/**
+ * Build a concise scene description for an individual invention in Superhero Mode.
+ * @param {{ title?: string, howText?: string, techIds?: Iterable<string>, place?: string }} [opts]
+ * @returns {string}
+ */
+export function buildHeroInventionSceneDescription({
+  title = "",
+  howText = "",
+  techIds = [],
+  place = "",
+} = {}) {
+  const heroes = superheroesForTechIds(techIds);
+  const placeName = String(place || "").replace(/\s+/g, " ").trim() || "a local community";
+  const cleanTitle = String(title || "").replace(/\s+/g, " ").trim();
+  const cleanHow = String(howText || "").replace(/\s+/g, " ").trim();
+  const heroNames = heroes.map((h) => h.label).join(" and ");
+  const lead = heroes.length
+    ? `${heroes.length > 1 ? "Heroes" : "Hero"} ${heroNames} in ${placeName}${cleanTitle ? `, bringing "${cleanTitle}" to life` : ""}.`
+    : `Local people in ${placeName}${cleanTitle ? `, putting "${cleanTitle}" into practice` : ""}.`;
+  return [lead, cleanHow]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 620);
+}
+
+/**
  * Build a concise scene description for Grok Imagine illustrating a Superpower Card.
  * @param {{ card: object, mission?: object }} opts
  * @returns {string}

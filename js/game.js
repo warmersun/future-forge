@@ -376,8 +376,16 @@ import {
   readWishFirstMode,
   writeWishFirstMode,
   superheroForTech,
+  superheroDomainsForTechIds,
   buildSuperpowerSceneDescription,
+  buildHeroInventionSceneDescription,
 } from "./superpowers.js";
+import {
+  snapshotPathwayInventionsForStory,
+  buildSuperheroComicStory,
+  renderOutcomeComicHtml,
+  renderSuperheroComicPng,
+} from "./superhero-comic.js";
 import { createWishFirstUi } from "./wish-first-ui.js";
 import {
   BRIEF_MD_RECIPE,
@@ -592,6 +600,19 @@ function canWaitOnCurrentInvent() {
   return { ok: true };
 }
 
+function createEmptySuperheroStory() {
+  return {
+    wish: "",
+    openingUrl: "",
+    openingCaption: "",
+    challengerUrl: "",
+    challengerAngle: "",
+    challengerCaption: "",
+    climaxUrl: "",
+    climaxPending: false,
+  };
+}
+
 const state = {
   screen: "title",
   global: null,
@@ -665,6 +686,7 @@ const state = {
   lastNews: "",
   waitReport: "",
   outcome: null,
+  superheroStory: createEmptySuperheroStory(),
   runReport: null,
   aiBusy: false,
   /** True while Workshop summons challenger tiles (scrutinize + art). */
@@ -1155,6 +1177,10 @@ function isWishFirstActive() {
   );
 }
 
+function isSuperheroVisualsActive() {
+  return isWishFirstActive();
+}
+
 function syncWishFirstToggleUi() {
   const card = $("#title-wish-first");
   const input = $("#toggle-wish-first");
@@ -1254,8 +1280,10 @@ const wishFirstUi = createWishFirstUi({
       draftTitle: card.draftTitle,
       draftHow: card.draftHow,
       targetCrisisIds: card.targetCrisisIds,
+      artUrl: card.imageUrl || null,
     });
     if (!res?.ok) return res || { ok: false, error: "Could not apply your superpower." };
+    state.superheroStory.wish = String(wish || "").trim();
     return res;
   },
   onCompleteHandover: (card, _wish, result) => {
@@ -2624,6 +2652,7 @@ function ensurePathwayWorkshop() {
         ideaId: opts.ideaId,
         artId: opts.artId,
         techId: opts.techId,
+        secondaryTechId: opts.secondaryTechId || null,
         imagePrompt: opts.imagePrompt,
         title: opts.ideaId,
         place: opts.place,
@@ -3750,6 +3779,7 @@ function enterHotseatPlay(names, mission, global) {
   state.domainFilter = "all";
   state.sideTab = "vision";
   state.outcome = null;
+  state.superheroStory = createEmptySuperheroStory();
   state.runReport = null;
   state.scrutiny = null;
   state.coInventor?.reset?.(false);
@@ -9805,6 +9835,7 @@ function startMission(mission, opts = {}) {
   lastYearPulseKey = null;
   resetInfoBannerTimers();
   state.outcome = null;
+  state.superheroStory = createEmptySuperheroStory();
   state.runReport = null;
   state.aiTiming = null;
   resetStoryEdits();
@@ -10171,6 +10202,14 @@ function renderWorkshop() {
       sceneEl,
       summary: m.summary,
       globalId: m.globalId || g?.id,
+      superheroMode: isSuperheroVisualsActive(),
+      onFrameReady: ({ index, url, caption }) => {
+        if (!isSuperheroVisualsActive() || index !== 0 || !url) return;
+        if (!state.superheroStory.openingUrl) {
+          state.superheroStory.openingUrl = url;
+          if (caption) state.superheroStory.openingCaption = caption;
+        }
+      },
       inventLabel: wishFirstPending ? "Imagine what could help →" : "Start inventing",
       onChange: (snap) => {
         if (snap?.mode === "walk") {
@@ -11902,7 +11941,11 @@ function fetchIdeaImage(idea) {
 
 async function fetchIdeaImageRequest(idea) {
   if (GAME.decisionsApiOnly) return null;
-  const id =
+  const superheroMode = isSuperheroVisualsActive();
+  const heroDomains = superheroMode
+    ? superheroDomainsForTechIds([idea.techId, idea.secondaryTechId])
+    : [];
+  const baseId =
     idea.artId ||
     ideaImageId({
       techId: idea.techId || ideaDeckTechId || idea.id,
@@ -11910,12 +11953,31 @@ async function fetchIdeaImageRequest(idea) {
       place: idea.place || state.mission?.place,
       year: idea.year ?? state.year,
     });
+  const id = superheroMode
+    ? `${String(baseId).slice(0, 60)}-sh-${heroDomains.join("-") || "plain"}`.slice(0, 80)
+    : baseId;
+  const rawPrompt = idea.imagePrompt || idea.title;
+  const prompt = superheroMode
+    ? buildHeroInventionSceneDescription({
+        title: idea.title && idea.title !== idea.ideaId ? idea.title : "",
+        howText: rawPrompt,
+        techIds: [idea.techId, idea.secondaryTechId],
+        place: idea.place || state.mission?.place || "",
+      })
+    : rawPrompt;
   const sent = {
     id,
-    prompt: idea.imagePrompt || idea.title,
+    prompt,
     clientSessionId: getClientSessionId(),
   };
   if (idea.kind) sent.kind = idea.kind;
+  if (superheroMode) {
+    sent.superheroMode = true;
+    if (heroDomains.length) {
+      sent.heroDomains = heroDomains;
+      sent.heroDomain = heroDomains[0];
+    }
+  }
   const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
   const elapsed = () => {
     const now = typeof performance !== "undefined" ? performance.now() : Date.now();
@@ -18641,6 +18703,31 @@ function finishOutcome(kind, meta = {}) {
   if (report && state.mission?.id) persistRunReport(state.mission.id, report);
   // Snapshot invent vision now (before any screen teardown clears panels)
   const visionSnap = collectVisionForShare();
+  const rawVisionUrl =
+    state.vision?._rawKey && String(state.vision._rawKey).startsWith("data:image")
+      ? state.vision._rawKey
+      : visionSnap.url || "";
+  const superheroMode = isSuperheroVisualsActive();
+  const superheroInventions = superheroMode
+    ? snapshotPathwayInventionsForStory(state.pathwayBoard, techById)
+    : [];
+  const wantsClimax =
+    superheroMode && (kind === "win" || kind === "partial" || kind === "collapse");
+  if (wantsClimax) {
+    // Keep a durable frame on the last panel while the climax is painting.
+    // Clearing it left the share image with "No frame captured" whenever the
+    // new request failed or its URL could not be decoded.
+    const seededVision =
+      state.vision?._rawKey && String(state.vision._rawKey).startsWith("data:image")
+        ? state.vision._rawKey
+        : String(rawVisionUrl).startsWith("data:image")
+          ? rawVisionUrl
+          : "";
+    if (!String(state.superheroStory.climaxUrl || "").startsWith("data:image") && seededVision) {
+      state.superheroStory.climaxUrl = seededVision;
+    }
+    state.superheroStory.climaxPending = true;
+  }
   // Collapse / abandon does not mark solved — only deploy paths above do
   if (state.tutorialRun) {
     state.tutorialGraduated = true;
@@ -18662,13 +18749,36 @@ function finishOutcome(kind, meta = {}) {
     inventionHow: String(state.inventionHow || "").trim(),
     inventionImpact: String(state.inventionImpact || "").trim(),
     inventionName: String(state.inventionName || "").trim(),
-    visionUrl: visionSnap.url || "",
+    visionUrl: rawVisionUrl,
+    superheroMode,
+    superheroInventions,
+    superheroStory: superheroMode ? { ...state.superheroStory } : null,
     runReport: report,
     // Solo: never fall back to leftover Friends mpOutcome
     mpOutcome: thisMp,
   };
   state.mpOutcome = thisMp;
   showScreen("outcome");
+  if (wantsClimax) {
+    // The comic already snapshotted the challenger panel. A leftover beat
+    // would make the climax request redraw that challenge as "THE FUTURE".
+    state.challengeVisionBeat = null;
+    updateVision({
+      immediate: true,
+      force: true,
+      outcomeKind: kind,
+      onSettled: () => {
+        if (!state.superheroStory.climaxPending) return;
+        state.superheroStory.climaxPending = false;
+        if (state.outcome?.superheroMode) {
+          state.outcome.superheroStory = { ...state.superheroStory };
+        }
+        if (state.screen === "outcome") {
+          paintOutcomeComic(state.mission, state.outcome);
+        }
+      },
+    });
+  }
   const slim = slimLastRunFromState();
   stashLastRun(slim);
   if (slim && (slim.outcome === "hold" || slim.outcome === "partial")) {
@@ -19223,12 +19333,148 @@ function collectVisionForShare() {
   return { url: "", image: null };
 }
 
+function canNativeShareComicFiles() {
+  try {
+    return (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function" &&
+      typeof navigator.canShare === "function" &&
+      typeof File === "function"
+    );
+  } catch {
+    return false;
+  }
+}
+
+let outcomeComicBound = false;
+
+function currentOutcomeComicStory() {
+  const o = state.outcome;
+  const m = state.mission;
+  if (!o?.superheroMode) return null;
+  return buildSuperheroComicStory({
+    mission: m,
+    outcome: o,
+    inventions: o.superheroInventions,
+    storyState: o.superheroStory || state.superheroStory,
+    techById,
+  });
+}
+
+async function exportSuperheroComic(mode = "download") {
+  const story = currentOutcomeComicStory();
+  if (!story) {
+    flashToast("Nothing to share yet.");
+    return;
+  }
+  const slug = String(story.issueTitle || story.place || "story")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 40);
+  const filename = `future-forge-comic-${slug || "story"}.png`;
+  flashToast("Building superhero comic page…");
+  const rendered = await renderSuperheroComicPng(story);
+  if (!rendered?.dataUrl) {
+    flashToast("Could not build comic image.");
+    return;
+  }
+  if (mode === "copy") {
+    try {
+      if (
+        rendered.blob &&
+        typeof navigator !== "undefined" &&
+        navigator.clipboard?.write &&
+        typeof ClipboardItem === "function"
+      ) {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": rendered.blob })]);
+        flashToast("Comic image copied to clipboard.");
+        return;
+      }
+    } catch {
+      /* fall through to download */
+    }
+    downloadDataUrl(rendered.dataUrl, filename);
+    flashToast("Clipboard image blocked — downloaded comic PNG instead.");
+    return;
+  }
+  if (mode === "share" && canNativeShareComicFiles() && rendered.blob) {
+    try {
+      const file = new File([rendered.blob], filename, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: `${story.issueTitle} — Future Forge`,
+          text: story.wish ? `Wish: ${story.wish}` : "My Future Forge superhero story",
+        });
+        return;
+      }
+    } catch (e) {
+      if (e?.name === "AbortError") return;
+    }
+  }
+  downloadDataUrl(rendered.dataUrl, filename);
+  flashToast("Superhero comic downloaded — Future Forge by Warmer Sun.");
+}
+
+function paintOutcomeComic(m, o) {
+  const strip = $("#outcome-comic-strip");
+  const visionPanel = $("#outcome-vision-panel");
+  const shareBtn = $("#btn-outcome-share");
+  if (!strip) return;
+  if (!o?.superheroMode) {
+    strip.hidden = true;
+    strip.innerHTML = "";
+    if (visionPanel) visionPanel.hidden = false;
+    if (shareBtn) {
+      shareBtn.textContent = "Share card";
+      shareBtn.title = "Download a PNG share card with your invention vision — Future Forge by Warmer Sun";
+    }
+    return;
+  }
+  if (visionPanel) visionPanel.hidden = true;
+  if (shareBtn) {
+    shareBtn.textContent = "Share comic";
+    shareBtn.title = "Download a comic-book PNG of your full superhero story — Future Forge by Warmer Sun";
+  }
+  const story = buildSuperheroComicStory({
+    mission: m,
+    outcome: o,
+    inventions: o.superheroInventions,
+    storyState: o.superheroStory || state.superheroStory,
+    techById,
+  });
+  strip.innerHTML = renderOutcomeComicHtml(story, {
+    canNativeShare: canNativeShareComicFiles(),
+  });
+  strip.hidden = false;
+  if (!outcomeComicBound) {
+    outcomeComicBound = true;
+    strip.addEventListener("click", async (ev) => {
+      const btn = ev.target?.closest?.("[data-comic-action]");
+      if (!btn || btn.disabled) return;
+      const action = btn.getAttribute("data-comic-action");
+      if (!action) return;
+      try {
+        btn.disabled = true;
+        await exportSuperheroComic(action);
+      } catch (e) {
+        console.warn("[comic-share]", e);
+        flashToast("Could not share comic.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+}
+
 /**
  * Copy invent vision onto the outcome panel for display + share.
  * @param {object} [m] mission
  * @param {object} [o] outcome
  */
 function paintOutcomeVision(m, o) {
+  paintOutcomeComic(m, o);
+  if (o?.superheroMode) return;
   const img = $("#outcome-vision-image");
   if (!img) return;
   const snap = collectVisionForShare();
@@ -20164,10 +20410,14 @@ function updateVision(opts = {}) {
   }
   updateChallengeVisionLabels();
 
+  const outcomeKind = opts.outcomeKind || null;
+  // Outcome frames are the session climax. A leftover challenge beat must
+  // not count as "on challenge" or the final panel redraws the critic scene.
   const onChallenge =
-    opts.context === "challenge" ||
-    state.screen === "challenge-step" ||
-    Boolean(state.challengeVisionBeat);
+    !outcomeKind &&
+    (opts.context === "challenge" ||
+      state.screen === "challenge-step" ||
+      Boolean(state.challengeVisionBeat));
 
   // Attach renderer status/loading to the visible panel
   if (onChallenge && state.screen === "challenge-step") {
@@ -20214,6 +20464,10 @@ function updateVision(opts = {}) {
   if (briefingOwnsRoot(primaryRoot) && !opts.force && !opts.prewarm) return;
 
   const shouldRun = storyVisionGuard(opts);
+  const superheroMode = isSuperheroVisualsActive();
+  const heroDomains = superheroMode
+    ? superheroDomainsForTechIds(techsFromPathways.map((t) => t.id))
+    : [];
   state.vision.setState({
     stageId: stage.id,
     stage,
@@ -20234,6 +20488,9 @@ function updateVision(opts = {}) {
     place: state.mission.place,
     pressure: state.pressure,
     challengeBeat,
+    superheroMode,
+    heroDomains,
+    outcomeKind,
     immediate: Boolean(opts.immediate),
     force: Boolean(opts.force) && !followOnly,
     debounceMs:
@@ -20246,6 +20503,39 @@ function updateVision(opts = {}) {
     followOnly,
     visionRev,
     shouldRun,
+    onFrame: !superheroMode
+      ? undefined
+      : (info) => {
+          const rawUrl = info?.rawImageUrl;
+          if (!rawUrl) return;
+          if (info.outcomeKind) {
+            const next = String(rawUrl);
+            const current = String(state.superheroStory.climaxUrl || "");
+            // A generated data URL is the climax. Do not replace a durable
+            // frame with a blob or remote URL the share canvas cannot draw.
+            if (next.startsWith("data:image") || !current.startsWith("data:image")) {
+              state.superheroStory.climaxUrl = next;
+            }
+            state.superheroStory.climaxPending = false;
+            if (state.outcome?.superheroMode) {
+              state.outcome.superheroStory = { ...state.superheroStory };
+              if (state.screen === "outcome") {
+                paintOutcomeComic(state.mission, state.outcome);
+              }
+            }
+          } else if (info.challengeBeat?.angle) {
+            state.superheroStory.challengerUrl = rawUrl;
+            state.superheroStory.challengerAngle =
+              info.challengeBeat.label || info.challengeBeat.angle;
+            state.superheroStory.challengerCaption =
+              info.challengeBeat.response ||
+              info.challengeBeat.question ||
+              info.challengeBeat.speech ||
+              "";
+          } else if (!info.heroDomains?.length && !state.superheroStory.openingUrl) {
+            state.superheroStory.openingUrl = rawUrl;
+          }
+        },
     // Owner only: tell the room a new shared frame is ready
     onGenerated: followOnly
       ? undefined
@@ -24682,13 +24972,25 @@ function bind() {
     showScreen("friends");
   });
   $("#btn-outcome-share")?.addEventListener("click", async () => {
+    const btn = $("#btn-outcome-share");
+    if (btn?.disabled) return;
+    if (state.outcome?.superheroMode) {
+      try {
+        if (btn) btn.disabled = true;
+        await exportSuperheroComic("download");
+      } catch (e) {
+        console.warn("[comic-share]", e);
+        flashToast("Could not build comic image.");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+      return;
+    }
     const payload = state.sharePayload;
     if (!payload) {
       flashToast("Nothing to share yet.");
       return;
     }
-    const btn = $("#btn-outcome-share");
-    if (btn?.disabled) return;
     try {
       if (btn) btn.disabled = true;
       // Prefer already-decoded invent vision (never trust bare img.src — empty → page URL)

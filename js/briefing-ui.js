@@ -302,6 +302,8 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
   if (dismissed) markQuestBriefed(missionId);
 
   const inventLabel = String(opts.inventLabel || "").trim() || "Start inventing";
+  const superheroMode = Boolean(opts.superheroMode);
+  const onFrameReady = typeof opts.onFrameReady === "function" ? opts.onFrameReady : null;
   let rec = records.get(visionRoot);
   if (!rec || rec.fingerprint !== fingerprint) {
     rec = {
@@ -316,6 +318,8 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
       globalId,
       meters,
       inventLabel,
+      superheroMode,
+      onFrameReady,
       index: 0,
       mode: dismissed ? "off" : "walk",
       onChange: typeof opts.onChange === "function" ? opts.onChange : null,
@@ -330,6 +334,8 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
     rec.globalId = globalId;
     rec.meters = meters;
     rec.inventLabel = inventLabel;
+    rec.superheroMode = superheroMode;
+    if (onFrameReady) rec.onFrameReady = onFrameReady;
     rec.missionId = missionId;
     rec.sceneEl = sceneEl;
     if (typeof opts.onChange === "function") rec.onChange = opts.onChange;
@@ -919,11 +925,24 @@ function overlayCaptionHtml(beat) {
 
 function artIdFor(rec, beat) {
   if (!beat) return "";
-  return briefBeatArtId({
+  const base = briefBeatArtId({
     missionId: rec.missionId,
     beatId: beat.id,
     place: rec.place,
   });
+  return rec.superheroMode ? `${base.slice(0, 77)}-sh` : base;
+}
+
+const rawArtCache = new Map();
+
+function notifyBriefFrameReady(rec, index, beat, rawUrl) {
+  if (!rec?.onFrameReady || !rawUrl) return;
+  try {
+    const caption = captionMdFromBeatBody(String(beat?.bodyMd || "")).trim() || String(beat?.title || "").trim();
+    rec.onFrameReady({ index, url: rawUrl, caption });
+  } catch {
+    /* ignore */
+  }
 }
 
 function requestBeatArt(rec, index, prefetchNext = false) {
@@ -933,20 +952,31 @@ function requestBeatArt(rec, index, prefetchNext = false) {
   const authored = briefBeatAuthoredUrl(beat);
   if (authored) {
     applyCartoonFrame(rec, index, authored);
+    notifyBriefFrameReady(rec, index, beat, authored);
   } else {
-    const cached = artCache.get(artIdFor(rec, beat));
+    const id = artIdFor(rec, beat);
+    const cached = artCache.get(id);
     if (cached) {
       applyCartoonFrame(rec, index, cached);
+      notifyBriefFrameReady(rec, index, beat, rawArtCache.get(id) || cached);
     } else {
       const fallback = briefBeatStillUrl(beat, { globalId: rec.globalId });
       if (fallback) applyCartoonFrame(rec, index, fallback);
       if (briefBeatWantsImagine(beat)) {
         fetchBeatArt(
-          artIdFor(rec, beat),
-          briefBeatImagePrompt(beat, { place: rec.place })
+          id,
+          briefBeatImagePrompt(beat, { place: rec.place }),
+          { superheroMode: rec.superheroMode }
         ).then((url) => {
-          if (url) applyCartoonFrame(rec, index, url);
+          if (url) {
+            applyCartoonFrame(rec, index, url);
+            notifyBriefFrameReady(rec, index, beat, rawArtCache.get(id) || url);
+          } else if (fallback) {
+            notifyBriefFrameReady(rec, index, beat, fallback);
+          }
         });
+      } else if (fallback) {
+        notifyBriefFrameReady(rec, index, beat, fallback);
       }
     }
   }
@@ -958,7 +988,8 @@ function requestBeatArt(rec, index, prefetchNext = false) {
     } else if (next && briefBeatWantsImagine(next) && !artCache.has(artIdFor(rec, next))) {
       fetchBeatArt(
         artIdFor(rec, next),
-        briefBeatImagePrompt(next, { place: rec.place })
+        briefBeatImagePrompt(next, { place: rec.place }),
+        { superheroMode: rec.superheroMode }
       );
     } else if (next) {
       const nextStill = briefBeatAuthoredUrl(next) || briefBeatStillUrl(next, { globalId: rec.globalId });
@@ -1006,7 +1037,7 @@ function rememberArt(id, url) {
   }
 }
 
-function fetchBeatArt(id, prompt) {
+function fetchBeatArt(id, prompt, { superheroMode = false } = {}) {
   if (!id || GAME.decisionsApiOnly) return Promise.resolve("");
   if (artCache.has(id)) return Promise.resolve(artCache.get(id) || "");
   const hit = artInflight.get(id);
@@ -1021,6 +1052,7 @@ function fetchBeatArt(id, prompt) {
           id,
           prompt,
           kind: "brief",
+          superheroMode: Boolean(superheroMode),
           clientSessionId: getClientSessionId(),
         }),
       });
@@ -1028,6 +1060,7 @@ function fetchBeatArt(id, prompt) {
       const url = data?.ok && data.imageUrl ? String(data.imageUrl) : "";
       const display = stillSrcForDisplay(url);
       if (gen !== artGen) return "";
+      if (url) rawArtCache.set(id, url);
       if (display) rememberArt(id, display);
       return display;
     } catch {

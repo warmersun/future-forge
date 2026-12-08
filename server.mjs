@@ -58,6 +58,7 @@ import {
   shotNarrativeKey,
   visionHowNarrative,
   visionLifeNarrative,
+  visionPathwaysOf,
 } from "./js/vision-prompt.mjs";
 import { RoomManager } from "./js/rooms/room-manager.mjs";
 import {
@@ -141,8 +142,13 @@ import {
   SUPERHERO_DOMAIN_ALLOWLIST,
   superheroAssetPath,
   padHeroPngTo16x9,
+  composeHeroPngsTo16x9,
   buildSuperpowerHeroImagePrompt,
+  buildSuperheroInventionPrompt,
+  buildComicScenePrompt,
+  buildSuperheroVisionPrompt,
 } from "./js/server/wish-first.mjs";
+import { TECH_SUPERHERO_DOMAIN } from "./js/superpowers.js";
 import {
   coInventStreamRequested,
   coInventStreamHealth,
@@ -1919,6 +1925,19 @@ const ideaImageCache = new Map();
 /** Cache base64 character reference PNGs from assets/superheroes/<domain>.png. */
 const superheroRefCache = new Map();
 
+function normalizeAllowlistedHeroDomains(rawList) {
+  const list = Array.isArray(rawList) ? rawList : rawList ? [rawList] : [];
+  const seen = new Set();
+  const out = [];
+  for (const raw of list) {
+    const key = String(raw || "").trim().toLowerCase();
+    if (!key || !SUPERHERO_DOMAIN_ALLOWLIST.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    out.push(key);
+  }
+  return out;
+}
+
 function loadSuperheroRefDataUrl(heroDomain) {
   const key = String(heroDomain || "").trim().toLowerCase();
   if (!key || !SUPERHERO_DOMAIN_ALLOWLIST.has(key)) return null;
@@ -1929,6 +1948,27 @@ function loadSuperheroRefDataUrl(heroDomain) {
   const paddedBuf = padHeroPngTo16x9(rawBuf);
   const dataUrl = `data:image/png;base64,${paddedBuf.toString("base64")}`;
   superheroRefCache.set(key, dataUrl);
+  return dataUrl;
+}
+
+function loadSuperheroTeamRefDataUrl(heroDomains) {
+  const keys = normalizeAllowlistedHeroDomains(heroDomains);
+  if (!keys.length) return null;
+  if (keys.length === 1) return loadSuperheroRefDataUrl(keys[0]);
+  const sorted = [...keys].sort();
+  const cacheKey = `team:${sorted.join(",")}`;
+  if (superheroRefCache.has(cacheKey)) return superheroRefCache.get(cacheKey);
+  const buffers = [];
+  for (const key of sorted) {
+    const filePath = superheroAssetPath(key, __dirname);
+    if (!filePath || !fs.existsSync(filePath)) continue;
+    buffers.push(fs.readFileSync(filePath));
+  }
+  if (!buffers.length) return null;
+  const composed = composeHeroPngsTo16x9(buffers);
+  if (!composed) return null;
+  const dataUrl = `data:image/png;base64,${composed.toString("base64")}`;
+  superheroRefCache.set(cacheKey, dataUrl);
   return dataUrl;
 }
 
@@ -2167,16 +2207,89 @@ async function handleVision(body) {
     },
   });
 
-  let mode = shot.mode === "edit" ? "edit" : "generate";
-  if (mode === "edit" && !prev?.dataUrl?.startsWith("data:")) {
-    mode = "generate";
-    shot = { ...shot, mode: "generate", continuity: "new-shot", reason: "No prior frame to edit" };
-  }
+  const superheroMode = Boolean(body.superheroMode);
+  const outcomeKind = ["win", "partial", "collapse"].includes(body.outcomeKind)
+    ? body.outcomeKind
+    : null;
+  const derivedHeroDomains = (() => {
+    if (!superheroMode) return [];
+    if (Array.isArray(body.heroDomains)) {
+      return normalizeAllowlistedHeroDomains(body.heroDomains);
+    }
+    const paths = visionPathwaysOf(body);
+    if (!paths) return [];
+    return normalizeAllowlistedHeroDomains(
+      paths.flatMap((p) => (p.techs || []).map((t) => TECH_SUPERHERO_DOMAIN[t?.id])).filter(Boolean)
+    );
+  })();
+  const heroRosterKey = [...derivedHeroDomains].sort().join(",");
 
-  let prompt =
-    mode === "edit"
-      ? composeEditPrompt(worldCard, shot)
-      : composeGeneratePrompt(worldCard, shot, stageId);
+  let mode = shot.mode === "edit" ? "edit" : "generate";
+  let refDataUrl = prev?.dataUrl || null;
+  let isEdit = mode === "edit";
+  let continuity = shot.continuity || (mode === "edit" ? "same-frame" : "new-shot");
+  let reason = shot.reason || "";
+  let prompt;
+
+  if (superheroMode) {
+    if (outcomeKind) {
+      refDataUrl = derivedHeroDomains.length
+        ? loadSuperheroTeamRefDataUrl(derivedHeroDomains)
+        : null;
+      mode = refDataUrl ? "edit" : "generate";
+      isEdit = false;
+      continuity = "climax";
+      reason = `Final ${outcomeKind} climax`;
+    } else if (derivedHeroDomains.length > 0) {
+      const rosterChanged =
+        heroRosterKey !== (prev?.heroRosterKey || "") ||
+        !prev?.superheroMode ||
+        !prev?.dataUrl?.startsWith("data:") ||
+        force;
+      if (rosterChanged) {
+        refDataUrl = loadSuperheroTeamRefDataUrl(derivedHeroDomains);
+        mode = refDataUrl ? "edit" : "generate";
+        isEdit = false;
+        continuity = "new-shot";
+      } else {
+        refDataUrl = prev.dataUrl;
+        mode = "edit";
+        isEdit = true;
+        continuity = "same-frame";
+      }
+    } else {
+      const canEditBaseline =
+        shot.mode === "edit" &&
+        prev?.superheroMode &&
+        !prev?.heroRosterKey &&
+        prev?.dataUrl?.startsWith("data:") &&
+        !force;
+      refDataUrl = canEditBaseline ? prev.dataUrl : null;
+      mode = refDataUrl ? "edit" : "generate";
+      isEdit = Boolean(refDataUrl);
+      continuity = isEdit ? "same-frame" : prev?.dataUrl ? "new-shot" : "baseline";
+    }
+    prompt = buildSuperheroVisionPrompt({
+      worldCard,
+      shot,
+      stageId,
+      heroDomains: derivedHeroDomains,
+      isEdit,
+      outcomeKind,
+    });
+  } else {
+    if (mode === "edit" && !prev?.dataUrl?.startsWith("data:")) {
+      mode = "generate";
+      isEdit = false;
+      shot = { ...shot, mode: "generate", continuity: "new-shot", reason: "No prior frame to edit" };
+      continuity = "new-shot";
+      reason = shot.reason;
+    }
+    prompt =
+      mode === "edit"
+        ? composeEditPrompt(worldCard, shot)
+        : composeGeneratePrompt(worldCard, shot, stageId);
+  }
 
   const clean = assertCleanImagePrompt(prompt, { worldScene: worldCard.scene });
   if (!clean.ok) {
@@ -2185,34 +2298,88 @@ async function handleVision(body) {
 
   let data;
   let usedMode = mode;
-  let continuity = shot.continuity || (mode === "edit" ? "same-frame" : "new-shot");
-  let reason = shot.reason || "";
 
   try {
-    data = await runVisionImage(mode, prompt, prev?.dataUrl);
+    data = await runVisionImage(mode, prompt, mode === "edit" ? refDataUrl : null);
   } catch (e) {
     if (mode === "edit") {
       console.warn("[vision] edit failed, falling back to generate:", e.message || e);
-      usedMode = "generate";
-      continuity = "new-shot";
-      reason = `Edit failed — regenerate (${String(e.message || "error").slice(0, 80)})`;
-      prompt = composeGeneratePrompt(worldCard, shot, stageId);
-      try {
-        data = await runVisionImage("generate", prompt, null);
-      } catch (e2) {
-        recordAiImage({
-          kind: "vision",
-          mode: usedMode,
-          source: "error",
-          imageCount: 0,
-          latencyMs: null,
-          ok: false,
-          sessionId: clientSessionId,
-        });
-        throw failWithImageLlm(e2, prompt, {
-          imageMode: usedMode,
-          director: directorExchange,
-        });
+      if (superheroMode) {
+        const teamRef =
+          isEdit && derivedHeroDomains.length > 0
+            ? loadSuperheroTeamRefDataUrl(derivedHeroDomains)
+            : null;
+        if (teamRef) {
+          usedMode = "edit";
+          continuity = "new-shot";
+          reason = `Edit fallback — team reference (${String(e.message || "error").slice(0, 60)})`;
+          prompt = buildSuperheroVisionPrompt({
+            worldCard,
+            shot,
+            stageId,
+            heroDomains: derivedHeroDomains,
+            isEdit: false,
+            outcomeKind,
+          });
+          try {
+            data = await runVisionImage("edit", prompt, teamRef);
+          } catch {
+            usedMode = "generate";
+            data = null;
+          }
+        }
+        if (!data) {
+          usedMode = "generate";
+          continuity = "new-shot";
+          reason = `Edit failed — regenerate (${String(e.message || "error").slice(0, 80)})`;
+          prompt = buildSuperheroVisionPrompt({
+            worldCard,
+            shot,
+            stageId,
+            heroDomains: derivedHeroDomains,
+            isEdit: false,
+            outcomeKind,
+          });
+          try {
+            data = await runVisionImage("generate", prompt, null);
+          } catch (e2) {
+            recordAiImage({
+              kind: "vision",
+              mode: usedMode,
+              source: "error",
+              imageCount: 0,
+              latencyMs: null,
+              ok: false,
+              sessionId: clientSessionId,
+            });
+            throw failWithImageLlm(e2, prompt, {
+              imageMode: usedMode,
+              director: directorExchange,
+            });
+          }
+        }
+      } else {
+        usedMode = "generate";
+        continuity = "new-shot";
+        reason = `Edit failed — regenerate (${String(e.message || "error").slice(0, 80)})`;
+        prompt = composeGeneratePrompt(worldCard, shot, stageId);
+        try {
+          data = await runVisionImage("generate", prompt, null);
+        } catch (e2) {
+          recordAiImage({
+            kind: "vision",
+            mode: usedMode,
+            source: "error",
+            imageCount: 0,
+            latencyMs: null,
+            ok: false,
+            sessionId: clientSessionId,
+          });
+          throw failWithImageLlm(e2, prompt, {
+            imageMode: usedMode,
+            director: directorExchange,
+          });
+        }
       }
     } else {
       recordAiImage({
@@ -2250,6 +2417,8 @@ async function handleVision(body) {
     stageId,
     mode: usedMode,
     continuity,
+    superheroMode,
+    heroRosterKey,
     worldCard,
     lastShot: {
       mode: usedMode,
@@ -2304,11 +2473,20 @@ async function handleIdeaImage(body) {
   }
   const rawPrompt = String(body?.prompt || "").slice(0, 700);
   const kind = String(body?.kind || "idea").toLowerCase();
-  const heroDomain = String(body?.heroDomain || "").trim().toLowerCase();
-  const isSuperpowerRef = kind === "superpower" && SUPERHERO_DOMAIN_ALLOWLIST.has(heroDomain);
+  const superheroMode = Boolean(body?.superheroMode);
+  const heroDomains = normalizeAllowlistedHeroDomains(
+    Array.isArray(body?.heroDomains)
+      ? body.heroDomains
+      : body?.heroDomain
+        ? [body.heroDomain]
+        : []
+  );
+  const useHeroRef =
+    heroDomains.length > 0 && (kind === "superpower" || superheroMode);
   const logKind =
     kind === "brief" || kind === "challenger" || kind === "superpower" ? kind : "idea";
-  const cached = ideaImageCache.get(id);
+  const cacheKey = superheroMode ? `${id}::sh:${heroDomains.join(",") || "none"}` : id;
+  const cached = ideaImageCache.get(cacheKey);
   if (cached?.imageUrl) {
     recordAiImage({
       kind: logKind,
@@ -2334,39 +2512,43 @@ async function handleIdeaImage(body) {
     );
   }
 
-  const heroRefDataUrl = isSuperpowerRef ? loadSuperheroRefDataUrl(heroDomain) : null;
+  const heroRefDataUrl = useHeroRef ? loadSuperheroTeamRefDataUrl(heroDomains) : null;
   const imageMode = heroRefDataUrl ? "edit" : "generate";
-  const prompt = isSuperpowerRef
-    ? buildSuperpowerHeroImagePrompt(rawPrompt, heroDomain)
-    : kind === "challenger"
-      ? [
-          "Photoreal 4:3 documentary still of a local pressure or hard question facing a community pathway.",
-          "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
-          rawPrompt ||
-            "People and place under a concrete social, ethical, or natural-world pressure.",
-        ].join(" ")
-      : kind === "brief"
+  const prompt = useHeroRef
+    ? kind === "superpower" && heroDomains.length === 1
+      ? buildSuperpowerHeroImagePrompt(rawPrompt, heroDomains[0])
+      : buildSuperheroInventionPrompt(rawPrompt, heroDomains)
+    : superheroMode
+      ? buildComicScenePrompt(rawPrompt, { kind })
+      : kind === "challenger"
         ? [
-            "Photoreal cinematic 16:9 documentary still of a lived local scene for a design-challenge story.",
+            "Photoreal 4:3 documentary still of a local pressure or hard question facing a community pathway.",
             "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
-            rawPrompt || "A specific person in a specific place under concrete tension.",
+            rawPrompt ||
+              "People and place under a concrete social, ethical, or natural-world pressure.",
           ].join(" ")
-      : kind === "plain"
-        ? [
-            "Photoreal 4:3 documentary still of ordinary local work: people, land, tools, markets, or a paper schedule.",
-            "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
-            rawPrompt || "Neighbors doing practical work together in a specific place.",
-          ].join(" ")
-        : [
-            "Photoreal 4:3 documentary still of a local emerging-tech application.",
-            "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
-            rawPrompt || "People using a practical tool in a specific neighborhood.",
-          ].join(" ");
+        : kind === "brief"
+          ? [
+              "Photoreal cinematic 16:9 documentary still of a lived local scene for a design-challenge story.",
+              "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
+              rawPrompt || "A specific person in a specific place under concrete tension.",
+            ].join(" ")
+          : kind === "plain"
+            ? [
+                "Photoreal 4:3 documentary still of ordinary local work: people, land, tools, markets, or a paper schedule.",
+                "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
+                rawPrompt || "Neighbors doing practical work together in a specific place.",
+              ].join(" ")
+            : [
+                "Photoreal 4:3 documentary still of a local emerging-tech application.",
+                "Natural light, grounded, no readable text, no logos, no watermarks, no named real people.",
+                rawPrompt || "People using a practical tool in a specific neighborhood.",
+              ].join(" ");
 
   try {
     const data = await runVisionImage(imageMode, prompt, heroRefDataUrl);
     const imageUrl = await normalizeVisionDataUrl(data);
-    ideaImageCache.set(id, { imageUrl, prompt, imageMode, updatedAt: Date.now() });
+    ideaImageCache.set(cacheKey, { imageUrl, prompt, imageMode, updatedAt: Date.now() });
     if (ideaImageCache.size > 80) {
       const oldest = [...ideaImageCache.entries()].sort(
         (a, b) => (a[1].updatedAt || 0) - (b[1].updatedAt || 0)

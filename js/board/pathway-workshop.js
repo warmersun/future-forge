@@ -6410,7 +6410,8 @@ export function createPathwayWorkshop(api) {
       "Local idea";
 
     const ideaId = `idea-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-    const needArt = Boolean(api.fetchIdeaImage && !GAME.decisionsApiOnly);
+    const initialArtUrl = opts.artUrl || null;
+    const needArt = Boolean(api.fetchIdeaImage && !GAME.decisionsApiOnly && !initialArtUrl);
     const author = opts.author === "ai" ? "ai" : "player";
     const y = year();
     const localTiming =
@@ -6444,7 +6445,7 @@ export function createPathwayWorkshop(api) {
       world: normalizeWorkbenchWorld(world, techId),
       eases: String(opts.eases ?? wbScarcityFocus ?? "").slice(0, 60),
       imagePrompt: text.slice(0, 400),
-      artUrl: null,
+      artUrl: initialArtUrl,
       artId: null,
       artPending: needArt,
       ...initialTiming,
@@ -6502,6 +6503,7 @@ export function createPathwayWorkshop(api) {
       try {
         const url = await api.fetchIdeaImage({
           techId: target.techId || "plain",
+          secondaryTechId: target.secondaryTechId || null,
           ideaId: target.id,
           artId,
           place,
@@ -9545,6 +9547,7 @@ export function createPathwayWorkshop(api) {
     draftTitle = "",
     draftHow = "",
     targetCrisisIds = [],
+    artUrl = null,
   } = {}) {
     const current = board();
     if (!isPathwayBoard(current)) return { ok: false, error: "Board is not ready." };
@@ -9602,6 +9605,7 @@ export function createPathwayWorkshop(api) {
       world: techById(chosenTechId)?.polarity || "bits",
       title: String(draftTitle || "").trim(),
       howText,
+      artUrl: artUrl || null,
       skipAutoAssess: true,
     });
     if (!draft) {

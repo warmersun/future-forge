@@ -261,4 +261,59 @@ describe("vision pathways signature", () => {
     const shot = decideShot(body, { dataUrl: "data:image/jpeg;base64,xx" }, world);
     assert.equal(shot.reason, "Learner story frames the shot");
   });
+
+  it("paints a final climax instead of a leftover challenge beat", () => {
+    const challengeBeat = {
+      angle: "ethicist",
+      label: "Ethicist",
+      phase: "posed",
+      question: "Who pays for this?",
+      speech: "This plan ignores the poorest streets.",
+    };
+    const body = {
+      ...placeBody,
+      outcomeKind: "win",
+      pathways: [
+        {
+          techs: [{ id: "solar", name: "Solar Power" }],
+          howText: "Panels on clinic roofs keep the lights on.",
+        },
+      ],
+      challengeBeat,
+    };
+    const world = {
+      place: body.place,
+      title: body.challenge.title,
+      scene: body.challenge.scene,
+      visualSetting: body.challenge.scene,
+    };
+    const prior = { dataUrl: "data:image/jpeg;base64,xx" };
+    const shot = decideShot(body, prior, world);
+    assert.equal(shot.continuity, "climax");
+    assert.equal(shot.reason, "Final win climax");
+    assert.match(shot.happening, /crisis in Portside Ward has eased/i);
+    assert.doesNotMatch(shot.happening, /public challenge|Ethicist/i);
+
+    const challengeOnly = decideShot({ ...body, outcomeKind: null }, prior, world);
+    assert.match(challengeOnly.reason, /Challenge posed/i);
+    assert.match(challengeOnly.happening, /public challenge/i);
+  });
+
+  it("distinguishes superheroMode, heroDomains, and outcomeKind in fingerprints without altering standard runs", () => {
+    const std = {
+      ...placeBody,
+      pathways: [{ techs: [{ id: "solar", name: "Solar Power" }], howText: "Panels on clinic roofs." }],
+    };
+    const shBase = { ...std, superheroMode: true, heroDomains: [] };
+    const shPower = { ...std, superheroMode: true, heroDomains: ["power"] };
+    const shTeam = { ...std, superheroMode: true, heroDomains: ["power", "portal"] };
+    const shWin = { ...shTeam, outcomeKind: "win" };
+    const shCollapse = { ...shTeam, outcomeKind: "collapse" };
+
+    assert.notEqual(visionFingerprint(std), visionFingerprint(shBase));
+    assert.notEqual(visionFingerprint(shBase), visionFingerprint(shPower));
+    assert.notEqual(visionFingerprint(shPower), visionFingerprint(shTeam));
+    assert.notEqual(visionFingerprint(shTeam), visionFingerprint(shWin));
+    assert.notEqual(visionFingerprint(shWin), visionFingerprint(shCollapse));
+  });
 });

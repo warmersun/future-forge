@@ -16,7 +16,10 @@ import {
   superpowerForTech,
   superheroForDomain,
   superheroForTech,
+  superheroDomainsForTechIds,
+  superheroesForTechIds,
   buildSuperpowerSceneDescription,
+  buildHeroInventionSceneDescription,
   formatSuperpowerCatalogForPrompt,
   readWishFirstMode,
   writeWishFirstMode,
@@ -87,5 +90,35 @@ describe("superpowers catalog & Wish-First toggle persistence", () => {
     });
     assert.match(scene, /LifeForce/);
     assert.match(scene, /Paddy Step Wells/);
+  });
+
+  it("deduplicates superhero domains & builds multi-hero and plain invention descriptions", () => {
+    assert.deepEqual(
+      superheroDomainsForTechIds(["solar", "battery", "synbio", "", "unknown", "iot", "nano"]),
+      ["power", "lifeforce", "portal"]
+    );
+    const heroes = superheroesForTechIds(["ai", "robots", "drones"]);
+    assert.deepEqual(
+      heroes.map((h) => h.label),
+      ["Automator", "Mover"]
+    );
+
+    const dualScene = buildHeroInventionSceneDescription({
+      title: "Solar Micro-Irrigation",
+      howText: "Solar pumps feed drip lines monitored by soil sensors.",
+      techIds: ["solar", "iot"],
+      place: "Telangana",
+    });
+    assert.match(dualScene, /Heroes Power and Portal in Telangana/);
+    assert.match(dualScene, /Solar Micro-Irrigation/);
+
+    const plainScene = buildHeroInventionSceneDescription({
+      title: "Neighbor Watch",
+      howText: "Volunteers check valves every morning.",
+      techIds: [],
+      place: "Telangana",
+    });
+    assert.match(plainScene, /Local people in Telangana/);
+    assert.ok(!/Heroes? /i.test(plainScene));
   });
 });

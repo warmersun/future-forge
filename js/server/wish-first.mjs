@@ -62,18 +62,13 @@ function pngChunk(type, data) {
 }
 
 /**
- * Center a portrait (e.g. 2:3) superhero PNG onto a clean 16:9 RGB canvas
- * (1024×576) with zero stretching so Grok Imagine `/images/edits` with
- * `aspect_ratio: "16:9"` preserves natural unstretched hero proportions.
- * Zero external dependencies (uses built-in `node:zlib`).
- *
+ * Decode an 8-bit RGB or RGBA PNG buffer into raw pixels.
  * @param {Buffer} buf
- * @param {{ outW?: number, outH?: number }} [opts]
- * @returns {Buffer}
+ * @returns {{ w: number, h: number, bpp: 3|4, pixels: Buffer } | null}
  */
-export function padHeroPngTo16x9(buf, opts = {}) {
-  if (!Buffer.isBuffer(buf) || buf.length < 33) return buf;
-  if (buf.readUInt32BE(0) !== 0x89504e47) return buf;
+function decodePngPixels(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 33) return null;
+  if (buf.readUInt32BE(0) !== 0x89504e47) return null;
 
   let pos = 8;
   let w = 0;
@@ -95,10 +90,8 @@ export function padHeroPngTo16x9(buf, opts = {}) {
     }
     pos += 12 + len;
   }
-  if (!w || !h || bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) return buf;
+  if (!w || !h || bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) return null;
 
-  const outW = opts.outW || 1024;
-  const outH = opts.outH || 576;
   const bpp = colorType === 6 ? 4 : 3;
   const raw = zlib.inflateSync(Buffer.concat(idat));
   const stride = w * bpp;
@@ -127,38 +120,13 @@ export function padHeroPngTo16x9(buf, opts = {}) {
       pixels[dstOff + x] = v;
     }
   }
+  return { w, h, bpp, pixels };
+}
 
-  const scale = Math.min(outW / w, outH / h);
-  const drawW = Math.max(1, Math.round(w * scale));
-  const drawH = Math.max(1, Math.round(h * scale));
-  const padL = Math.floor((outW - drawW) / 2);
-  const padT = Math.floor((outH - drawH) / 2);
-
-  const outRaw = Buffer.alloc(outH * (outW * 3 + 1));
-  for (let y = 0; y < outH; y++) {
-    const rowOff = y * (outW * 3 + 1);
-    outRaw[rowOff] = 0;
-    outRaw.fill(255, rowOff + 1, rowOff + 1 + outW * 3);
-    if (y < padT || y >= padT + drawH) continue;
-    const sy = Math.min(h - 1, Math.floor((y - padT) / scale));
-    const sRow = sy * stride;
-    for (let dx = 0; dx < drawW; dx++) {
-      const sx = Math.min(w - 1, Math.floor(dx / scale));
-      const si = sRow + sx * bpp;
-      const di = rowOff + 1 + (padL + dx) * 3;
-      if (bpp === 4) {
-        const a = pixels[si + 3] / 255;
-        outRaw[di] = Math.round(pixels[si] * a + 255 * (1 - a));
-        outRaw[di + 1] = Math.round(pixels[si + 1] * a + 255 * (1 - a));
-        outRaw[di + 2] = Math.round(pixels[si + 2] * a + 255 * (1 - a));
-      } else {
-        outRaw[di] = pixels[si];
-        outRaw[di + 1] = pixels[si + 1];
-        outRaw[di + 2] = pixels[si + 2];
-      }
-    }
-  }
-
+/**
+ * Encode a raw filter-0 RGB scanline buffer (outH * (outW * 3 + 1)) into a PNG.
+ */
+function encodeRgbPng(outW, outH, outRaw) {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(outW, 0);
   ihdr.writeUInt32BE(outH, 4);
@@ -177,6 +145,99 @@ export function padHeroPngTo16x9(buf, opts = {}) {
 }
 
 /**
+ * Composite 1..6 portrait superhero PNGs side-by-side onto an unstretched
+ * 16:9 white RGB canvas (1024×576) so Grok Imagine `/images/edits` with
+ * `aspect_ratio: "16:9"` preserves natural proportions for every hero.
+ * Zero external dependencies (uses built-in `node:zlib`).
+ *
+ * @param {Buffer[]} buffers
+ * @param {{ outW?: number, outH?: number, padX?: number, padY?: number, gap?: number }} [opts]
+ * @returns {Buffer | null}
+ */
+export function composeHeroPngsTo16x9(buffers, opts = {}) {
+  const decoded = (Array.isArray(buffers) ? buffers : [])
+    .map((b) => decodePngPixels(b))
+    .filter(Boolean);
+  if (!decoded.length) return null;
+
+  const outW = opts.outW || 1024;
+  const outH = opts.outH || 576;
+  const outRaw = Buffer.alloc(outH * (outW * 3 + 1));
+  for (let y = 0; y < outH; y++) {
+    const rowOff = y * (outW * 3 + 1);
+    outRaw[rowOff] = 0;
+    outRaw.fill(255, rowOff + 1, rowOff + 1 + outW * 3);
+  }
+
+  const count = decoded.length;
+  const padX = count === 1 ? 0 : opts.padX ?? 24;
+  const padY = count === 1 ? 0 : opts.padY ?? 16;
+  const gap = count === 1 ? 0 : opts.gap ?? 16;
+  const availW = Math.max(1, outW - padX * 2 - gap * Math.max(0, count - 1));
+  const availH = Math.max(1, outH - padY * 2);
+  const slotW = availW / count;
+
+  const placements = decoded.map((img, idx) => {
+    const scale = Math.min(slotW / img.w, availH / img.h);
+    const drawW = Math.max(1, Math.round(img.w * scale));
+    const drawH = Math.max(1, Math.round(img.h * scale));
+    const slotLeft = padX + idx * (slotW + gap);
+    const drawX = Math.floor(slotLeft + (slotW - drawW) / 2);
+    const drawY =
+      count === 1
+        ? Math.floor((outH - drawH) / 2)
+        : Math.max(padY, outH - padY - drawH);
+    return { img, scale, drawW, drawH, drawX, drawY };
+  });
+
+  for (const p of placements) {
+    const { img, scale, drawW, drawH, drawX, drawY } = p;
+    const stride = img.w * img.bpp;
+    for (let dy = 0; dy < drawH; dy++) {
+      const oy = drawY + dy;
+      if (oy < 0 || oy >= outH) continue;
+      const rowOff = oy * (outW * 3 + 1);
+      const sy = Math.min(img.h - 1, Math.floor(dy / scale));
+      const sRow = sy * stride;
+      for (let dx = 0; dx < drawW; dx++) {
+        const ox = drawX + dx;
+        if (ox < 0 || ox >= outW) continue;
+        const sx = Math.min(img.w - 1, Math.floor(dx / scale));
+        const si = sRow + sx * img.bpp;
+        const di = rowOff + 1 + ox * 3;
+        if (img.bpp === 4) {
+          const a = img.pixels[si + 3] / 255;
+          if (a <= 0) continue;
+          outRaw[di] = Math.round(img.pixels[si] * a + outRaw[di] * (1 - a));
+          outRaw[di + 1] = Math.round(img.pixels[si + 1] * a + outRaw[di + 1] * (1 - a));
+          outRaw[di + 2] = Math.round(img.pixels[si + 2] * a + outRaw[di + 2] * (1 - a));
+        } else {
+          outRaw[di] = img.pixels[si];
+          outRaw[di + 1] = img.pixels[si + 1];
+          outRaw[di + 2] = img.pixels[si + 2];
+        }
+      }
+    }
+  }
+
+  return encodeRgbPng(outW, outH, outRaw);
+}
+
+/**
+ * Center a portrait (e.g. 2:3) superhero PNG onto a clean 16:9 RGB canvas
+ * (1024×576) with zero stretching so Grok Imagine `/images/edits` with
+ * `aspect_ratio: "16:9"` preserves natural unstretched hero proportions.
+ * Zero external dependencies (uses built-in `node:zlib`).
+ *
+ * @param {Buffer} buf
+ * @param {{ outW?: number, outH?: number }} [opts]
+ * @returns {Buffer}
+ */
+export function padHeroPngTo16x9(buf, opts = {}) {
+  return composeHeroPngsTo16x9([buf], opts) || buf;
+}
+
+/**
  * Resolve the allowlisted on-disk PNG path for a superhero character reference.
  * @param {string} domain
  * @param {string} rootDir
@@ -186,6 +247,26 @@ export function superheroAssetPath(domain, rootDir) {
   const key = String(domain || "").trim().toLowerCase();
   if (!key || !SUPERHERO_DOMAIN_ALLOWLIST.has(key) || !rootDir) return null;
   return path.join(rootDir, "assets", "superheroes", `${key}.png`);
+}
+
+function resolveHeroLabels(heroDomains) {
+  const list = Array.isArray(heroDomains) ? heroDomains : heroDomains ? [heroDomains] : [];
+  const seen = new Set();
+  const labels = [];
+  for (const raw of list) {
+    const key = String(raw || "").trim().toLowerCase();
+    if (!key || seen.has(key) || !SUPERHERO_DOMAINS[key]) continue;
+    seen.add(key);
+    labels.push(SUPERHERO_DOMAINS[key].label);
+  }
+  return labels;
+}
+
+function formatHeroNameList(labels) {
+  if (!labels.length) return "";
+  if (labels.length === 1) return labels[0];
+  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
+  return `${labels.slice(0, -1).join(", ")}, and ${labels.at(-1)}`;
 }
 
 /**
@@ -206,6 +287,148 @@ export function buildSuperpowerHeroImagePrompt(rawPrompt, heroDomain) {
     "Dynamic composition, expressive warm daylight, rich environmental detail. Pure visual artwork with absolutely no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.",
     scene || `${heroName} demonstrating a practical technology superpower alongside neighbors.`,
   ].join(" ");
+}
+
+/**
+ * Build the Grok Imagine character-reference prompt for an individual invention
+ * in Superhero Mode (supports 1 hero or 2+ heroes together).
+ * @param {string} rawPrompt
+ * @param {string|string[]} heroDomains
+ * @returns {string}
+ */
+export function buildSuperheroInventionPrompt(rawPrompt, heroDomains) {
+  const keys = Array.isArray(heroDomains) ? heroDomains : heroDomains ? [heroDomains] : [];
+  const uniqueKeys = [...new Set(keys.map((k) => String(k || "").trim().toLowerCase()).filter((k) => SUPERHERO_DOMAINS[k]))];
+  if (uniqueKeys.length === 1) {
+    return buildSuperpowerHeroImagePrompt(rawPrompt, uniqueKeys[0]);
+  }
+  const labels = resolveHeroLabels(uniqueKeys);
+  const heroList = formatHeroNameList(labels);
+  const scene = String(rawPrompt || "").replace(/\s+/g, " ").trim().slice(0, 650);
+  if (!labels.length) {
+    return buildComicScenePrompt(scene, { kind: "plain" });
+  }
+  return [
+    `Vibrant 16:9 cinematic concept art illustration featuring ALL of the exact superhero characters from the reference image (${heroList}) working side-by-side together (keep every hero's exact face, hair, natural unstretched proportions, costume design, colors, and chest emblem faithful).`,
+    "Replace the plain white reference background completely with the rich real-world outdoor or community setting below, showing the heroes actively teaming up with local people to put this invention into practice.",
+    "Dynamic comic concept-art composition, expressive warm lighting, rich environmental detail. Pure visual artwork with absolutely no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.",
+    scene || `${heroList} collaborating with local neighbors to bring a practical invention to life.`,
+  ].join(" ");
+}
+
+/**
+ * Build a cohesive vibrant comic/concept-art prompt for scenes without superheroes
+ * (opening briefing beats, ordinary non-emTech work, baseline places).
+ * @param {string} rawPrompt
+ * @param {{ kind?: string }} [opts]
+ * @returns {string}
+ */
+export function buildComicScenePrompt(rawPrompt, { kind = "plain" } = {}) {
+  const scene = String(rawPrompt || "").replace(/\s+/g, " ").trim().slice(0, 650);
+  const lead =
+    kind === "brief"
+      ? "Vibrant 16:9 cinematic comic concept-art illustration establishing a lived-in local place and human tension for an emerging-technology story."
+      : kind === "challenger"
+        ? "Vibrant 16:9 cinematic comic concept-art illustration of a local community debate and real-world pressure facing a neighborhood plan."
+        : "Vibrant 16:9 cinematic comic concept-art illustration of ordinary local people doing practical community work together (ordinary neighbors in everyday clothes, without superheroes).";
+  return [
+    lead,
+    "Expressive graphic-novel lighting, painterly cel-shaded depth, rich local terrain and architectural detail matching the superhero world aesthetic.",
+    "Pure visual artwork with absolutely no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.",
+    scene || "Neighbors working together in a specific local community.",
+  ].join(" ");
+}
+
+const SUPERHERO_STAGE_TONE = {
+  present: "present-day graphic-novel realism",
+  prototype: "early field prototypes appearing in the neighborhood",
+  transition: "community systems scaling across the town",
+  transformed: "a vibrant transformed future of this same community",
+};
+
+const SUPERHERO_OUTCOME_TONE = {
+  win: "FINAL CLIMAX — CRISIS RESOLVED: warm golden daylight shines across the restored community; the local crisis has lifted and neighbors celebrate alongside the heroes in relief and joy.",
+  partial: "FINAL CLIMAX — STEADY PROGRESS: dusk-to-dawn light shows real relief already taking hold in the community, with heroes and neighbors still determinedly finishing the remaining work.",
+  collapse: "FINAL CLIMAX — CRISIS ESCALATED: dramatic stormy overcast sky over the strained community; the crisis pressure has broken through, and heroes stand with local people confronting the fallout together.",
+};
+
+/**
+ * Build the Future Vision prompt in Superhero Mode.
+ * Supports:
+ * - Fresh team scene from a composite reference of all placed-pathway heroes
+ * - Same-roster in-place edit keeping existing heroes & landmarks intact
+ * - Hero-free baseline / climax scenes with ordinary local people in matching comic style
+ *
+ * @param {{
+ *   worldCard: { visualSetting?: string, place?: string, title?: string },
+ *   shot: { happening?: string, subjects?: string[], peopleMood?: string },
+ *   stageId?: string,
+ *   heroDomains?: string[],
+ *   isEdit?: boolean,
+ *   outcomeKind?: "win"|"partial"|"collapse"|null,
+ * }} opts
+ * @returns {string}
+ */
+export function buildSuperheroVisionPrompt({
+  worldCard = {},
+  shot = {},
+  stageId = "present",
+  heroDomains = [],
+  isEdit = false,
+  outcomeKind = null,
+} = {}) {
+  const labels = resolveHeroLabels(heroDomains);
+  const heroList = formatHeroNameList(labels);
+  const stageTone = SUPERHERO_STAGE_TONE[stageId] || SUPERHERO_STAGE_TONE.present;
+  const climaxLine = outcomeKind && SUPERHERO_OUTCOME_TONE[outcomeKind] ? SUPERHERO_OUTCOME_TONE[outcomeKind] : "";
+  const happening = String(shot?.happening || "").replace(/\s+/g, " ").trim().slice(0, 900);
+  const subjects =
+    Array.isArray(shot?.subjects) && shot.subjects.length
+      ? `Visible details: ${shot.subjects.map((s) => String(s || "").trim().slice(0, 40)).filter(Boolean).join("; ")}.`
+      : "";
+  const placeLine = worldCard?.place ? `Location: ${worldCard.place}.` : "";
+  const setting = String(worldCard?.visualSetting || "").replace(/\s+/g, " ").trim();
+
+  if (labels.length > 0 && isEdit) {
+    return [
+      `Edit this vibrant comic concept-art illustration to a later moment in the exact same place and camera view.`,
+      `Keep the same terrain, sky, landmarks, and the exact superhero character${labels.length > 1 ? "s" : ""} (${heroList}) with their exact faces, costumes, colors, and chest emblems intact.`,
+      placeLine,
+      happening ? `Show this change: ${happening}` : "",
+      climaxLine,
+      subjects,
+      `Style: vibrant comic concept-art illustration, ${stageTone}. Pure visual artwork with no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.`,
+    ]
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  if (labels.length > 0) {
+    return [
+      `Vibrant 16:9 cinematic comic concept-art illustration featuring ALL of the exact superhero character${labels.length > 1 ? "s" : ""} from the reference image (${heroList}) together in one cohesive scene (keep every hero's exact face, hair, natural unstretched proportions, costume design, colors, and chest emblem faithful).`,
+      "Replace the plain white reference background completely with the real-world local setting below, showing the heroes actively working alongside local residents.",
+      setting || placeLine,
+      worldCard?.title ? `Story context: ${worldCard.title}.` : "",
+      happening ? `Scene action: ${happening}` : "",
+      climaxLine,
+      subjects,
+      `Tone: ${stageTone}, expressive painterly comic lighting, rich local detail. Pure visual artwork with absolutely no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.`,
+    ]
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  return [
+    "Vibrant 16:9 cinematic comic concept-art illustration matching a superhero graphic-novel world, grounded in ordinary local people (without costumed superheroes in this frame).",
+    setting || placeLine,
+    worldCard?.title ? `Story context: ${worldCard.title}.` : "",
+    happening ? `Scene action: ${happening}` : "",
+    climaxLine,
+    subjects,
+    `Tone: ${stageTone}, expressive painterly comic lighting, rich local detail. Pure visual artwork with absolutely no text, no letters, no captions, no speech bubbles, no logos, and no watermarks.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export const WISH_FIRST_MODES = Object.freeze({

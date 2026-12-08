@@ -369,6 +369,31 @@ export function challengeBeatKey(beat) {
     .toLowerCase();
 }
 
+function shotFromOutcome(body, worldCard) {
+  const kind = String(body?.outcomeKind || "").trim().toLowerCase();
+  if (kind !== "win" && kind !== "partial" && kind !== "collapse") return null;
+  const place = worldCard.place || "this place";
+  const how = visionHowNarrative(body, 360);
+  const life = visionLifeNarrative(body, 280);
+  const names = techNames(body);
+  const lead =
+    kind === "win"
+      ? `The crisis in ${place} has eased. Warm daylight, relief, and neighbors celebrating a pathway that held.`
+      : kind === "partial"
+        ? `Real relief is taking hold in ${place}, while neighbors and the local work still finish what remains.`
+        : `The crisis in ${place} has broken through. Storm light over a strained community as people face what did not land in time.`;
+  const bits = [lead];
+  if (how) bits.push(`The work that landed: ${how}`);
+  if (life && life !== how) bits.push(life);
+  return {
+    mode: "generate",
+    continuity: "climax",
+    reason: `Final ${kind} climax`,
+    happening: groundInPlace(place, bits.join(" "), 900),
+    subjects: names,
+  };
+}
+
 function shotFromChallengeBeat(body, prev, worldCard) {
   const beat = body.challengeBeat;
   if (!beat || !beat.angle) return null;
@@ -449,6 +474,9 @@ export function decideShot(body, prev, worldCard) {
   const names = techNames(body);
   const hasPrior = Boolean(prev?.dataUrl?.startsWith("data:"));
   const force = Boolean(body.force);
+
+  const outcomeShot = shotFromOutcome(body, worldCard);
+  if (outcomeShot) return taggedShot(body, outcomeShot);
 
   const challengeShot = shotFromChallengeBeat(body, prev, worldCard);
   if (challengeShot) return taggedShot(body, challengeShot);
@@ -773,12 +801,14 @@ export async function resolveShot(
   const heuristic = decideShot(body, prev, worldCard);
   const nLen = narrativeLength(body);
 
-  // Skip director for baseline / force / thin narrative / no client
+  // Skip director for baseline / climax / force / thin narrative / no client.
+  // A cached or directed invent shot must not replace the final outcome frame.
   if (
     !client ||
     body.force ||
     nLen < 40 ||
     heuristic.continuity === "baseline" ||
+    heuristic.continuity === "climax" ||
     (body.techs || []).length === 0
   ) {
     return heuristic;
@@ -881,6 +911,16 @@ export function assertCleanImagePrompt(prompt, { worldScene = "" } = {}) {
   return { ok: issues.length === 0, issues };
 }
 
+function superheroKeySuffix(body) {
+  const isHero = Boolean(body?.superheroMode);
+  const domains = Array.isArray(body?.heroDomains)
+    ? [...new Set(body.heroDomains.map((d) => String(d || "").trim().toLowerCase()).filter(Boolean))].sort()
+    : [];
+  const outcome = String(body?.outcomeKind || "").trim().toLowerCase();
+  if (!isHero && !domains.length && !outcome) return "";
+  return `|sh:${isHero ? 1 : 0}:${domains.join(",")}|out:${outcome}`;
+}
+
 export function visionFingerprint(body) {
   const techIds = visionTechList(body, 12)
     .map((t) => t.id || t.name)
@@ -902,11 +942,11 @@ export function visionFingerprint(body) {
     .map((g) => `${g.id || g.name || g.kind}:${g.applied ? 1 : 0}:${g.lamp || ""}`)
     .join(",");
   const mood = visionPeopleMoodOf(body);
-  return `${place}|${scene}|${stage}|${year}|${pressure}|${techIds}|${pathKey}|${life}|${givenKey}|${mood}|${beat}`;
+  return `${place}|${scene}|${stage}|${year}|${pressure}|${techIds}|${pathKey}|${life}|${givenKey}|${mood}|${beat}${superheroKeySuffix(body)}`;
 }
 
 export function shotNarrativeKey(body) {
   const impact = visionLifeNarrative(body, 400);
   const beat = challengeBeatKey(body.challengeBeat);
-  return `${visionPathwaysKey(body)}|${impact}|${techNames(body).join(",")}|${beat}`;
+  return `${visionPathwaysKey(body)}|${impact}|${techNames(body).join(",")}|${beat}${superheroKeySuffix(body)}`;
 }

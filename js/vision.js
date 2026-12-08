@@ -432,6 +432,12 @@ export class VisionRenderer {
           .join(",")
       : "";
     const beatKey = this.challengeBeatKey(state.challengeBeat);
+    const heroKey = Array.isArray(state.heroDomains)
+      ? [...new Set(state.heroDomains.map((d) => String(d || "").trim().toLowerCase()).filter(Boolean))].sort().join(",")
+      : "";
+    const superheroKey = state.superheroMode || heroKey || state.outcomeKind
+      ? `sh:${state.superheroMode ? 1 : 0}:${heroKey}|out:${state.outcomeKind || ""}`
+      : "";
     const fingerprint = [
       state.challenge.id,
       state.stageId,
@@ -442,6 +448,7 @@ export class VisionRenderer {
       pathKey,
       state.peopleMood || "neutral",
       beatKey,
+      ...(superheroKey ? [superheroKey] : []),
     ].join("|");
     const followOnly = Boolean(state.followOnly);
     const localKey = followOnly
@@ -450,6 +457,20 @@ export class VisionRenderer {
     if (!state.force && localKey === this.lastFingerprint && this.currentUrl) {
       if (this.root && !briefingOwnsRootEl(this.root)) {
         this.attach(this.root);
+      }
+      if (typeof state.onFrame === "function" && this._rawKey) {
+        try {
+          state.onFrame({
+            rawImageUrl: this._rawKey,
+            cached: true,
+            stageId: state.stageId,
+            challengeBeat: state.challengeBeat || null,
+            heroDomains: Array.isArray(state.heroDomains) ? state.heroDomains : [],
+            outcomeKind: state.outcomeKind || null,
+          });
+        } catch {
+          /* ignore */
+        }
       }
       try {
         state.onSettled?.();
@@ -574,6 +595,9 @@ export class VisionRenderer {
             }))
           : [],
         peopleMood: state.peopleMood || "neutral",
+        superheroMode: Boolean(state.superheroMode),
+        heroDomains: Array.isArray(state.heroDomains) ? state.heroDomains : [],
+        outcomeKind: state.outcomeKind || null,
       };
 
       const res = await apiFetch("/api/vision", {
@@ -607,6 +631,20 @@ export class VisionRenderer {
         if (!(silentFollow && sameFrame)) {
           emitTrace({ ok: true, source });
         }
+        if (typeof state.onFrame === "function") {
+          try {
+            state.onFrame({
+              rawImageUrl: data.imageUrl,
+              cached: Boolean(data.cached),
+              stageId: state.stageId,
+              challengeBeat: state.challengeBeat || null,
+              heroDomains: payload.heroDomains,
+              outcomeKind: payload.outcomeKind,
+            });
+          } catch {
+            /* ignore */
+          }
+        }
         // Notify host after a *new* frame (not pure cache re-apply of same raw URL)
         if (
           !followOnly &&
@@ -618,6 +656,11 @@ export class VisionRenderer {
             state.onGenerated({
               sessionId: this.sessionId,
               fingerprint,
+              rawImageUrl: data.imageUrl,
+              stageId: state.stageId,
+              challengeBeat: state.challengeBeat || null,
+              heroDomains: payload.heroDomains,
+              outcomeKind: payload.outcomeKind,
             });
           } catch {
             /* ignore */

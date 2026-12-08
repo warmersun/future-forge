@@ -408,4 +408,43 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       ["ai", "synbio"]
     );
   });
+
+  it("carries a pre-generated superpower card artUrl straight onto the placed pathway ingredient without re-fetching", async () => {
+    GAME.decisionsApiOnly = false;
+    let fetchArtCalls = 0;
+    const harness = workshopHarness({
+      fetchIdeaImage: async () => {
+        fetchArtCalls += 1;
+        return "data:image/png;base64,SHOULD_NOT_REFETCH";
+      },
+      coInvent: async (mode) => {
+        if (mode === "assess-feasibility") {
+          return {
+            source: "ai",
+            timing: { level: "green", reason: "Ready to pilot today." },
+          };
+        }
+        if (mode === "score-pathway") {
+          return {
+            source: "ai",
+            crisisDelta: { local: -1 },
+            impactReason: "Eases local water contamination.",
+          };
+        }
+        return {};
+      },
+    });
+
+    const cardArt = "data:image/jpeg;base64,HERO_CARD_ART";
+    const res = await harness.ws.applyWishFirstChoice({
+      ...harness.choice,
+      artUrl: cardArt,
+    });
+
+    assert.equal(res.ok, true);
+    const pathways = harness.pathways();
+    assert.equal(pathways.length, 1);
+    assert.equal(pathways[0].ingredients[0].artUrl, cardArt);
+    assert.equal(fetchArtCalls, 0);
+  });
 });

@@ -17,8 +17,13 @@ import {
   sanitizeWishMatch,
   superheroAssetPath,
   padHeroPngTo16x9,
+  composeHeroPngsTo16x9,
   buildSuperpowerHeroImagePrompt,
+  buildSuperheroInventionPrompt,
+  buildComicScenePrompt,
+  buildSuperheroVisionPrompt,
 } from "./wish-first.mjs";
+import { assertCleanImagePrompt } from "../vision-prompt.mjs";
 import { reasoningEffortForCoInvent } from "./fast-eval.mjs";
 
 describe("server wish-first prompts and sanitizers", () => {
@@ -152,5 +157,94 @@ describe("server wish-first prompts and sanitizers", () => {
     const outH = padded.readUInt32BE(20);
     assert.equal(outW, 1024);
     assert.equal(outH, 576);
+  });
+
+  it("composites 2 and 6 superhero PNGs onto an unstretched 1024x576 RGB PNG", () => {
+    const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+    const bufs2 = ["power", "lifeforce"].map((d) =>
+      fs.readFileSync(superheroAssetPath(d, repoRoot))
+    );
+    const duo = composeHeroPngsTo16x9(bufs2);
+    assert.ok(duo);
+    assert.equal(duo.readUInt32BE(0), 0x89504e47);
+    assert.equal(duo.readUInt32BE(16), 1024);
+    assert.equal(duo.readUInt32BE(20), 576);
+    assert.equal(duo[25], 2, "RGB PNG color type");
+
+    const bufs6 = ["power", "automator", "mover", "lifeforce", "link", "portal"].map((d) =>
+      fs.readFileSync(superheroAssetPath(d, repoRoot))
+    );
+    const team = composeHeroPngsTo16x9(bufs6);
+    assert.ok(team);
+    assert.equal(team.readUInt32BE(16), 1024);
+    assert.equal(team.readUInt32BE(20), 576);
+    assert.equal(composeHeroPngsTo16x9([]), null);
+  });
+
+  it("builds clean superhero invention, comic scene, and team vision prompts", () => {
+    const multiInv = buildSuperheroInventionPrompt(
+      "Solar pumps paired with living microbes clean the well.",
+      ["power", "lifeforce"]
+    );
+    assert.match(multiInv, /Power and LifeForce/);
+    assert.match(multiInv, /no text/i);
+    assert.equal(assertCleanImagePrompt(multiInv).ok, true);
+
+    const briefComic = buildComicScenePrompt("Dry riverbed in summer.", { kind: "brief" });
+    assert.match(briefComic, /comic concept-art/i);
+    assert.equal(assertCleanImagePrompt(briefComic).ok, true);
+
+    const worldCard = {
+      place: "Paddy Step Wells",
+      title: "Clean Wells",
+      visualSetting: "Location: Paddy Step Wells. Terraced stone wells and rice paddies.",
+    };
+    const shot = {
+      happening: "Sensors and solar pumps keep drinking water clear.",
+      subjects: ["Solar Power", "Internet of Things"],
+    };
+
+    const teamFresh = buildSuperheroVisionPrompt({
+      worldCard,
+      shot,
+      stageId: "transition",
+      heroDomains: ["power", "portal"],
+      isEdit: false,
+    });
+    assert.match(teamFresh, /Power and Portal/);
+    assert.match(teamFresh, /reference image/i);
+    assert.equal(assertCleanImagePrompt(teamFresh).ok, true);
+
+    const teamEdit = buildSuperheroVisionPrompt({
+      worldCard,
+      shot,
+      stageId: "transition",
+      heroDomains: ["power", "portal"],
+      isEdit: true,
+    });
+    assert.match(teamEdit, /^Edit this vibrant comic/i);
+    assert.match(teamEdit, /Power and Portal/);
+    assert.equal(assertCleanImagePrompt(teamEdit).ok, true);
+
+    const winClimax = buildSuperheroVisionPrompt({
+      worldCard,
+      shot,
+      stageId: "transformed",
+      heroDomains: ["power", "portal"],
+      isEdit: false,
+      outcomeKind: "win",
+    });
+    assert.match(winClimax, /CRISIS RESOLVED/i);
+    assert.equal(assertCleanImagePrompt(winClimax).ok, true);
+
+    const baseline = buildSuperheroVisionPrompt({
+      worldCard,
+      shot: { happening: "Ordinary morning around the step well." },
+      stageId: "present",
+      heroDomains: [],
+      isEdit: false,
+    });
+    assert.match(baseline, /ordinary local people/i);
+    assert.equal(assertCleanImagePrompt(baseline).ok, true);
   });
 });

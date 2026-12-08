@@ -11207,6 +11207,267 @@ body.is-quest-briefing .workshop-layout > .vision-panel:has(.vision-canvas-wrap.
   min-height: 280px;
 }
 
+/* —— Superhero Mode Comic Story Strip —— */
+.outcome-comic-strip {
+  margin-bottom: 1.35rem;
+  padding: 1.1rem;
+  border-radius: 18px;
+  background: radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.1), transparent 45%),
+    linear-gradient(180deg, #0e1222 0%, #090c17 100%);
+  border: 2px solid rgba(253, 224, 71, 0.3);
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+}
+
+.outcome-comic-strip[hidden] {
+  display: none;
+}
+
+.comic-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.comic-masthead-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 0.2rem;
+}
+
+.comic-masthead-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.2;
+  color: #fff4e6;
+}
+
+.comic-masthead-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.comic-masthead-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.comic-verdict {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.15);
+  color: #fef08a;
+}
+
+.comic-verdict--win {
+  border-color: rgba(52, 211, 153, 0.65);
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+}
+
+.comic-verdict--collapse {
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(248, 113, 113, 0.16);
+  color: #fecaca;
+}
+
+.comic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.comic-wish-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(254, 240, 138, 0.1);
+  border: 1.5px solid rgba(253, 224, 71, 0.35);
+}
+
+.comic-wish-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+}
+
+.comic-wish-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fef3c7;
+}
+
+.comic-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.comic-row {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.comic-row--full {
+  grid-template-columns: 1fr;
+}
+
+.comic-row--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.comic-panel {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #090b12;
+  box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
+  background: #12172a;
+}
+
+.comic-panel-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #141a2e;
+  overflow: hidden;
+}
+
+.comic-panel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.comic-panel-empty {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.comic-panel-num {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: 6px;
+  background: #090b12;
+  border: 1.5px solid #fde68a;
+  color: #fde68a;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.comic-hero-pills {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  max-width: 72%;
+}
+
+.comic-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(9, 11, 18, 0.86);
+  border: 1.5px solid var(--hero-accent, #fbbf24);
+  color: #fff4e6;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.comic-hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hero-accent, #fbbf24);
+}
+
+.comic-climax-badge {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(9, 11, 18, 0.88);
+  border: 1.5px solid #38bdf8;
+  color: #bae6fd;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.comic-caption-box {
+  flex: 1;
+  padding: 0.72rem 0.9rem 0.8rem;
+  background: #fef08a;
+  border-top: 3px solid #090b12;
+  color: #0f172a;
+}
+
+.comic-caption-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a3412;
+  margin-bottom: 0.15rem;
+}
+
+.comic-caption-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.comic-caption-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.38;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+@media (max-width: 680px) {
+  .comic-masthead-side {
+    align-items: flex-start;
+  }
+  .comic-row--pair {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* —— Reveal / results —— */
 #screen-reveal .content,
 #screen-outcome .content {
@@ -12611,6 +12872,10 @@ body.is-quest-briefing .workshop-layout > .vision-panel:has(.vision-canvas-wrap.
   border-left: none;
   border-right: none;
   border-top: none;
+  /* overflow:hidden would otherwise let this flex item shrink to 0 and
+     clip the four challenger portraits to a thin strip. */
+  flex: 0 0 auto;
+  min-height: min-content;
 }
 
 .tech-chip-status {
