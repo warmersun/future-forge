@@ -481,3 +481,23 @@ it("portal delegation keeps the argument case when the portal omits it", async (
   assert.equal(preferPortal.body.context.claim, "Portal case.");
   assert.equal(preferPortal.body.context.grounding, "AUTHORED");
 });
+
+it("omits the workshop snapshot from the portal check and restores it afterward", async () => {
+  let posted = null;
+  const workshop = { revision: "4", sections: { milestones: [{ id: "m", detail: "x".repeat(50) }] } };
+  const authorize = createPortalQuestRequestAuthority({
+    origin: "https://portal.example",
+    fetchImpl: async (_url, opts) => {
+      posted = JSON.parse(opts.body);
+      return Response.json({ ok: true, context: { questId: "gen-poverty-0-0-d13", year: 2026 } });
+    },
+  });
+  const kept = await authorize({
+    mode: "chat",
+    context: { questId: "gen-poverty-0-0-d13", year: 2026, workshop, availableTechs: [{ id: "ai" }] },
+  });
+  assert.equal(posted.context.workshop, undefined);
+  assert.equal(posted.context.availableTechs[0].id, "ai");
+  assert.equal(kept.ok, true);
+  assert.equal(kept.body.context.workshop, workshop);
+});

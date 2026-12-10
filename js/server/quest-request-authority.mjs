@@ -182,6 +182,20 @@ function restoreForwardedPlayerFields(context, client) {
   return context;
 }
 
+/**
+ * The portal lesson check rejects bodies over 400KB. The workshop snapshot is
+ * the catalog the co-inventor needs locally; authority never reads it, and
+ * restoreForwardedPlayerFields puts it back when the portal omits it.
+ * @param {object} body
+ */
+function authorityRequestBody(body) {
+  const ctx = body?.context;
+  if (!ctx || typeof ctx !== "object" || !Object.hasOwn(ctx, "workshop")) return body;
+  const context = { ...ctx };
+  delete context.workshop;
+  return { ...body, context };
+}
+
 /** Game delegates private catalog, run ownership and current billing to the portal. */
 export function createPortalQuestRequestAuthority({ origin, fetchImpl = fetch } = {}) {
   return async (body, { authorization = "" } = {}) => {
@@ -190,7 +204,7 @@ export function createPortalQuestRequestAuthority({ origin, fetchImpl = fetch } 
       const response = await fetchImpl(`${origin.replace(/\/$/, "")}/api/quests/resolve-context`, {
         method: "POST", redirect: "error", signal: AbortSignal.timeout(12000),
         headers: { "Content-Type": "application/json", ...(authorization ? { Authorization: authorization } : {}) },
-        body: JSON.stringify(body),
+        body: JSON.stringify(authorityRequestBody(body)),
       });
       const result = await response.json();
       if (!response.ok || !result?.ok) return deny(result?.error || "package_authority_unavailable", response.status || 503);
