@@ -28,7 +28,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
     />
     <title>Future Forge — Invent Tomorrow</title>
     <link rel="icon" href="assets/brand/ff-mark-hex.png" type="image/png" />
-    <link rel="stylesheet" href="css/styles.css?v=workbench-4lane-1" />
+    <link rel="stylesheet" href="css/styles.css?v=quest-sources-1" />
   </head>
   <body class="ontology-board">
     <div id="ff-account" hidden>
@@ -309,7 +309,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
       </div>
     </section>
 
-    <!-- QUEST HUB — Themes / Sponsored / Learning / Library -->
+    <!-- QUEST HUB — Themes / Warmer Sun Quests / Local Library -->
     <section id="screen-quest-hub" class="screen">
       <header class="topbar">
         <div class="brand">
@@ -325,12 +325,9 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
       <div class="content">
         <div class="section-intro">
           <h1>Start a Quest</h1>
-          <p>
-            Pick how you want to enter: generate local challenges from a <strong>theme</strong>,
-            open a <strong>sponsored</strong> or <strong>learning</strong> path, or browse other
-            side-loaded Quests.
-          </p>
+          <p>Choose where to find your Quest.</p>
         </div>
+        <div id="quest-hub-grid" class="quest-hub-grid"></div>
         <section class="quest-id-panel" aria-labelledby="quest-id-heading">
           <h2 id="quest-id-heading">Have a Quest ID?</h2>
           <form id="quest-id-form" class="quest-id-form" novalidate>
@@ -344,11 +341,10 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           <p id="quest-id-status" class="mission-status" role="status" aria-live="polite" hidden></p>
           <div id="quest-id-preview" class="quest-catalog-grid" hidden></div>
         </section>
-        <div id="quest-hub-grid" class="quest-hub-grid"></div>
       </div>
     </section>
 
-    <!-- QUEST CATALOG — sponsored / learning / library lists -->
+    <!-- QUEST CATALOG — Warmer Sun Quests or Local Library -->
     <section id="screen-quest-catalog" class="screen">
       <header class="topbar">
         <div class="brand">
@@ -387,6 +383,12 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
               ↻
             </button>
           </div>
+        </div>
+        <div id="quest-catalog-filters" role="group" aria-label="Filter Warmer Sun Quests" hidden>
+          <button type="button" class="btn btn-sm" data-quest-filter="remote" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-sm" data-quest-filter="learning" aria-pressed="false">Learning</button>
+          <button type="button" class="btn btn-sm" data-quest-filter="companions" aria-pressed="false">Companions</button>
+          <button type="button" class="btn btn-sm" data-quest-filter="sponsored" aria-pressed="false">Sponsored</button>
         </div>
         <div id="quest-catalog-status" class="mission-status" hidden aria-live="polite"></div>
         <div id="quest-catalog-grid" class="quest-catalog-grid"></div>
@@ -725,8 +727,8 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
         <div class="panel room-lobby-mission">
           <h2>Quest</h2>
           <p id="room-mission-summary" class="muted room-mission-summary">
-            Host picks a Quest via <strong>Themes</strong>, <strong>Sponsored</strong>,
-            <strong>Learning</strong>, or the side-loaded <strong>Library</strong>.
+            The host picks from <strong>Themes</strong>, <strong>Warmer Sun Quests</strong>,
+            or the <strong>Local Library</strong>.
           </p>
           <article id="room-scenario-brief" class="mp-scenario-brief" hidden></article>
           <div id="room-host-controls" hidden>
@@ -2455,7 +2457,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
             <ul class="help-list">
               <li>Each person builds their own invention. You share one crisis — if the place falls, everyone loses.</li>
               <li>Live room (code) or <strong>Hotseat</strong> (one device). Use <strong>End turn →</strong> in the player bar to pass the turn.</li>
-              <li>Host can pick a theme, sponsored Spotlight, learning lesson, or Library tile.</li>
+              <li>The host picks from Themes, Warmer Sun Quests, or the Local Library.</li>
             </ul>
           </section>
 
@@ -2567,6 +2569,6 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
     <script src="js/vendor/chart.umd.min.js"></script>
     <script src="js/vendor/chartjs-plugin-annotation.min.js"></script>
-    <script type="module" src="js/main.js?v=hud-voice-2"></script>
+    <script type="module" src="js/main.js?v=quest-sources-1"></script>
   </body>
 </html>

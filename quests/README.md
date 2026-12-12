@@ -1,8 +1,8 @@
 # Local Quest folder (Library)
 
-Drop Future Forge **Quest tile** JSON files here for the in-app **Library** (side-loaded Quests).
+Drop Future Forge **Quest tile** JSON files here for the in-app **Local Library** (side-loaded Quests).
 
-Official **Sponsored** and **Learning** tiles are **not** served from this folder. They download from Warmer Sun:
+Official **Warmer Sun Quests** — learning paths, companions, and sponsored tiles — are **not** served from this folder. They download from Warmer Sun:
 
 `https://warmersun.com/quests/catalog.json`
 

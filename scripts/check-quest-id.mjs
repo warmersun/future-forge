@@ -160,7 +160,7 @@ try {
   await send("Page.navigate", { url: base }, sessionId);
   await until(() => evaluate("(() => { document.querySelector('#btn-choose-theme')?.click(); return document.querySelector('.screen.active')?.id === 'screen-quest-hub'; })()"), "app init and hub");
   await until(() => requests.includes("/api/quests"), "catalog via portal");
-  await evaluate("document.querySelector('[data-hub=\"sponsored\"]').click()");
+  await evaluate("document.querySelector('[data-hub=\"remote\"]').click()");
   await until(() => evaluate("!!document.querySelector('#quest-catalog-grid [data-copy-quest-id]')"), "catalog card");
   assert.equal(await evaluate("document.querySelectorAll('[data-catalog-copy-id], .catalog-copy').length"), 0, "Copy link removed from catalog");
   await evaluate(`document.querySelector('#quest-catalog-grid [data-copy-quest-id="${id}"]').click()`);

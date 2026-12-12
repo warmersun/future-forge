@@ -157,6 +157,7 @@ try {
         document.getElementById('btn-choose-theme')?.click();
         result.afterPlayQuest = active();
         result.hubCards = document.querySelectorAll('#quest-hub-grid .quest-hub-card').length;
+        result.hubIds = [...document.querySelectorAll('#quest-hub-grid .quest-hub-card')].map((card) => card.dataset.hub);
         document.getElementById('btn-quest-hub-back')?.click();
         result.afterHubBack = active();
         document.getElementById('btn-friends')?.click();
@@ -180,8 +181,8 @@ try {
   if (value?.afterPlayQuest !== "screen-quest-hub") {
     fail.push(`Start a Quest did not open hub (got ${value?.afterPlayQuest})`);
   }
-  if ((value?.hubCards || 0) < 4) {
-    fail.push(`Quest hub missing cards (got ${value?.hubCards})`);
+  if (JSON.stringify(value?.hubIds) !== JSON.stringify(["themes", "remote", "library"])) {
+    fail.push(`Quest hub doors changed (got ${JSON.stringify(value?.hubIds)})`);
   }
   if (value?.afterHubBack !== "screen-title") {
     fail.push(`Hub back did not return home (got ${value?.afterHubBack})`);

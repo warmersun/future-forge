@@ -262,7 +262,7 @@ Progress on the device is **Learn · {module title} · Lesson X/Y**, from `lesso
 
 Lesson pages ship inside a **`.ffquest`** zip with the tiles: `lessons/<folder>/*.html` and illustrations. The tutor may offer one of those pages after it has explained the idea. Chat is the conversation. The pages are the textbook. Format: [quest-package.md](quest-package.md). Authoring: [skills/future-forge-quest/references/learning-and-sponsor.md](../skills/future-forge-quest/references/learning-and-sponsor.md).
 
-Unsponsored learning paths appear in the **Learning** catalog, downloaded from Warmer Sun (`https://warmersun.com/quests/catalog.json`), not from the local `quests/` folder. A local copy or an import shows under **Library**, grouped the same way.
+Official learning paths download from Warmer Sun (`https://warmersun.com/quests/catalog.json`), not from the local `quests/` folder. On **Start a Quest**, open **Warmer Sun Quests** and choose **Learning**. A local copy or an import shows under **Local Library**, grouped the same way.
 
 ## Sponsored quests
 
@@ -275,7 +275,7 @@ A sponsored Quest names a partner and still requires an invent. Attribution is d
 
 The job stays an outcome for the people in the place. Naming the brand is not the solution. The product may appear once, as the instance that hit a milestone, inside `grounding`. Unlocks and applications stay at the category level. Player-facing story, summary, and job do not require the product.
 
-A sponsored learning path (wrapper or any lesson carries `sponsorName`) is listed under **Sponsored**, including when it is also a module. It is not listed a second time under Learning. Official Sponsored tiles come from the same Warmer Sun catalog as Learning. Refresh on the catalog skips the server’s ~10-minute cache.
+Official sponsored tiles come from the same Warmer Sun catalog. **Learning**, **Companions**, and **Sponsored** are overlapping filters inside **Warmer Sun Quests**, newest first. A sponsored learning path appears under both **Learning** and **Sponsored**. **All** also keeps published Quests that have none of those tags. Refresh on the catalog skips the server’s ~10-minute cache.
 
 `grounding` is required in practice. The skill’s copy rules and the one-lesson versus multi-lesson shapes are in [learning-and-sponsor.md](../skills/future-forge-quest/references/learning-and-sponsor.md).
 
@@ -376,7 +376,7 @@ In this checkout, quest, predictions, companion, and collector cards are also li
 
 | Skill | You author | It drives | Check |
 |-------|------------|-----------|-------|
-| [future-forge-quest](../skills/future-forge-quest/) | A Spotlight Quest tile. A learning Quest with pages also packs to one `.ffquest` | Library, External Quests, Sponsored and Learning catalogs, the briefing, grounding for every AI judgement, tutor mode | `npm run validate:quest -- <file> --strict` |
+| [future-forge-quest](../skills/future-forge-quest/) | A Spotlight Quest tile. A learning Quest with pages also packs to one `.ffquest` | Warmer Sun Quests, Local Library, the briefing, grounding for every AI judgement, tutor mode | `npm run validate:quest -- <file> --strict` |
 | [future-forge-predictions](../skills/future-forge-predictions/) | One `future-forge.predictions/v2` bank of capability tracks and societal forecasts, with attribution | Capability outlook, year dialog, outcome foresight cards, the AI world clock | `npm run validate:predictions -- <file>`, then `FF_PREDICTIONS_FILE=<file> npm start` |
 | [future-forge-companion](../skills/future-forge-companion/) | One companion quest from a YouTube video, podcast, blog, or X post, plus the grant rows when the premise is assumed | The source stage before play, and the bank that quest pins | The quest and predictions checks above. Procedure: that skill |
 | [future-forge-trends](../skills/future-forge-trends/) | One measured capability series (`future-forge.capability-trend/v1`): compounding, anchor, milestones. No invented statistics | Inline Capability outlook and Look Ahead charts; optional embed on a Quest | `npm run validate:trend -- <file>` |
@@ -414,7 +414,7 @@ Content knobs:
 | Env | Effect |
 |-----|--------|
 | `FF_QUESTS_DIR` | Library folder of Quest JSON (default `quests/`) |
-| `FF_QUESTS_REMOTE_URL` | Sponsored / Learning catalog. Unset prefers a local Warmer Sun checkout, then `https://warmersun.com/quests/catalog.json`. `off` disables remote |
+| `FF_QUESTS_REMOTE_URL` | Warmer Sun Quests catalog. Unset prefers a local Warmer Sun checkout, then `https://warmersun.com/quests/catalog.json`. `off` disables remote |
 | `FF_TRENDS_REMOTE_URL` | Capability-trend catalog. Same pattern; bundled fixtures are the offline fallback |
 | `FF_PREDICTIONS_FILE` | Replace the predictions bank |
 | `FF_PORTAL_URL` | Game → portal origin for Sign in |

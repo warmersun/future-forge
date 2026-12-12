@@ -171,7 +171,7 @@ import {
   catalogLessonSkipsPlan,
   catalogTileRequiresContentPlan,
   hostedSessionAllowed,
-} from "./cloud/hosted-plan.js?v=portal-86";
+} from "./cloud/hosted-plan.js?v=quest-sources-1";
 import {
   AI_TIERS,
   readAiTierPref,
@@ -320,15 +320,14 @@ import {
   learningProgressBarHtml,
 } from "./quest-tile.js";
 import {
-  isSponsoredMission,
   isModuleEntry,
   isLearningEntry,
-  isSponsoredEntry,
   isLibraryCatalogEntry,
   catalogNeedsAccount as catalogEntryNeedsAccount,
   partitionCatalogQuests as partitionCatalogBuckets,
   groupLearningModules,
   catalogTopLevel,
+  newestCatalogCards,
   catalogHubCounts,
   catalogLessonIndex,
   catalogLessonTotal,
@@ -337,7 +336,7 @@ import {
   catalogAccessKind,
   catalogGroupAccessKinds,
   CATALOG_ACCESS_CHIPS,
-} from "./quest-catalog.js";
+} from "./quest-catalog.js?v=quest-sources-1";
 import { mergeTrendsForStack } from "./capability-trend.js";
 import { createCapabilityExplorer } from "./capability-explorer.js?v=ontology-9";
 import {
@@ -633,7 +632,7 @@ const state = {
   hostedQuests: [],
   /** @type {object[]} Local `quests/` folder — Library side-load */
   localHostedQuests: [],
-  /** @type {object[]} Remote warmersun catalog — Sponsored / Learning */
+  /** @type {object[]} Warmer Sun Quests in catalog order */
   remoteQuests: [],
   hostedQuestsDir: "",
   remoteQuestsUrl: null,
@@ -5734,7 +5733,7 @@ function renderTitleCtas() {
     choose.hidden = false;
     choose.removeAttribute("hidden");
     choose.textContent = "Start a Quest →";
-    choose.title = "Themes, sponsored, learning modules, or side-loaded Quests";
+    choose.title = "Themes, Warmer Sun Quests, or Local Library";
     choose.classList.add("btn-primary");
     choose.classList.remove("btn-secondary");
   }
@@ -6725,7 +6724,7 @@ function renderDailyBoard() {
 }
 
 /**
- * Load quests: local folder (Library) + remote warmersun catalog (Sponsored/Learning).
+ * Load quests: Local Library and Warmer Sun Quests.
  * @param {{ silent?: boolean, force?: boolean }} [opts]
  */
 async function refreshHostedQuests(opts = {}) {
@@ -6756,7 +6755,7 @@ async function refreshHostedQuests(opts = {}) {
     state.remoteQuestsOk = data.remoteOk !== false;
     state.hostedQuestsLoaded = true;
     if (!opts.silent && data.remoteUrl && data.remoteOk === false) {
-      flashToast("Could not reach Warmer Sun quest catalog — Sponsored/Learning may be empty.");
+      flashToast("Could not refresh Warmer Sun Quests.");
     } else if (opts.force && !opts.silent) {
       const n = state.hostedQuests.length;
       flashToast(
@@ -6879,11 +6878,7 @@ function catalogEntryFromApi(e, source, opts = {}) {
     };
   }
   if (!e?.mission) {
-    const locked = lockedCatalogHubEntry(e, source, opts);
-    if (locked && e.companion && typeof e.companion === "object") {
-      locked.companion = e.companion;
-    }
-    return locked;
+    return lockedCatalogHubEntry(e, source, opts);
   }
   const id = String(e.id || e.mission.id || "");
   if (!id) return null;
@@ -6918,7 +6913,7 @@ function catalogEntryFromApi(e, source, opts = {}) {
 
 /**
  * Build hub entries.
- * Official Sponsored/Learning come from remote; Library from local folder + import.
+ * Warmer Sun Quests come from remote; Local Library from local folder + import.
  * @returns {{
  *   remote: object[],
  *   local: object[],
@@ -6994,19 +6989,12 @@ function collectCatalogBuckets() {
   return { remote, local, imported };
 }
 
-/**
- * Official channels = remote only. Library = local folder + browser import only.
- * @returns {{ all: object[], sponsored: object[], learning: object[], library: object[] }}
- */
 function partitionCatalogQuests() {
   return partitionCatalogBuckets(collectCatalogBuckets());
 }
 
 function allLearningCatalogEntries() {
-  const { sponsored, learning, library } = partitionCatalogQuests();
-  return [...sponsored, ...learning, ...library].filter((e) =>
-    isLearningEntry(e)
-  );
+  return partitionCatalogQuests().all.filter(isLearningEntry);
 }
 
 function catalogNeedsAccount(entry) {
@@ -7084,12 +7072,7 @@ async function playCatalogEntry(entry, opts = {}) {
   if (!hostedLaunchSettled && await enforceHostedPlan({ mission: entry })) return "blocked";
   if (isModuleEntry(entry)) {
     const title = String(entry.module || entry.title || "").trim();
-    const kind =
-      entry.source === "remote"
-        ? isSponsoredEntry(entry)
-          ? "sponsored"
-          : "learning"
-        : "library";
+    const kind = entry.source === "remote" ? "remote" : "library";
     openQuestCatalog(kind, { moduleKey: title || entry.id });
     return "opened_module";
   }
@@ -7482,7 +7465,10 @@ function stashLookedUpTile(tile) {
   const source = tile.source || tile.mission?.source || "remote";
   const bucket =
     source === "hosted" || source === "imported" ? "localHostedQuests" : "remoteQuests";
-  state[bucket] = [...(state[bucket] || []).filter((e) => e.id !== tile.id), tile];
+  // Looking up an existing ID must not make it the newest publication.
+  const index = state[bucket].findIndex((e) => e.id === tile.id);
+  if (index < 0) state[bucket].push(tile);
+  else state[bucket][index] = tile;
 }
 
 /**
@@ -7545,28 +7531,24 @@ async function loadQuestIdPreview() {
       status.textContent = messages.unavailable;
       return;
     }
-    // Module sponsorship can come from a lesson, not just the wrapper.
+    // A module preview needs the full set of lessons.
     if (isModuleEntry(entry) && !state.hostedQuestsLoaded) {
       await refreshHostedQuests({ silent: true });
     }
     // Keep the fetched entry available to module navigation and progress lookup.
-    const bucket = source === "hosted" ? "localHostedQuests" : "remoteQuests";
-    state[bucket] = [...state[bucket].filter((e) => e.id !== entry.id), result.tile];
-    const parts = partitionCatalogQuests();
-    const kind = source === "hosted"
-      ? "library"
-      : parts.sponsored.some((e) => e.id === entry.id) ? "sponsored" : "learning";
+    stashLookedUpTile(result.tile);
+    const kind = isLibraryCatalogEntry(entry) ? "library" : "remote";
     preview.hidden = false;
     if (isModuleEntry(entry)) {
-      const groups = groupLearningModules(parts[kind]).filter((g) => g.wrapper?.id === entry.id);
+      const groups = groupLearningModules(partitionCatalogQuests()[kind]).filter((g) => g.wrapper?.id === entry.id);
       preview.innerHTML = `<div class="challenge-grid">${groups.map(moduleCardHtml).join("")}</div>`;
       wireModuleCards(preview, kind, groups);
       if (result.status === "loaded") status.textContent = "Module loaded. Open it to choose a lesson.";
     } else {
       paintCatalogEntries(preview, [entry], kind);
     }
-    if (source === "hosted") {
-      status.textContent += " This Quest is from this server's local Library.";
+    if (kind === "library") {
+      status.textContent += " This Quest is from this server's Local Library.";
     }
   } finally {
     btn.disabled = false;
@@ -7674,12 +7656,10 @@ function handleQuestTileFileText(text) {
     flashToast("Import failed.");
     return;
   }
-  flashToast("Quest imported into Library.");
+  flashToast("Quest imported into the Local Library.");
   if (isLearningEntry({ ...v, tile: v.tile, mission: v.mission, kind: v.tile?.kind })) {
     const moduleTitle = String(v.tile?.module || v.mission?.module || "").trim();
     openQuestCatalog("library", moduleTitle ? { moduleKey: moduleTitle } : {});
-  } else if (isSponsoredMission(v.mission) || v.tile?.sponsorName) {
-    openQuestCatalog("library");
   } else {
     openQuestCatalog("library");
   }
@@ -7689,8 +7669,10 @@ function openQuestHub() {
   showScreen("quest-hub");
 }
 
+/** @typedef {"remote"|"learning"|"companions"|"sponsored"|"library"} CatalogView */
+
 /**
- * @param {"sponsored"|"learning"|"library"} kind
+ * @param {CatalogView} kind
  * @param {{ moduleKey?: string|null }} [opts]
  */
 function openQuestCatalog(kind, opts = {}) {
@@ -7712,20 +7694,8 @@ function learningModuleOutcomeOffer() {
   if (!title) return null;
 
   const parts = partitionCatalogQuests();
-  const pools = {
-    library: parts.library,
-    sponsored: parts.sponsored,
-    learning: parts.learning,
-  };
-  const preferred =
-    m.source === "hosted" || m.source === "imported"
-      ? "library"
-      : isSponsoredMission(m)
-        ? "sponsored"
-        : "learning";
-  const order = [preferred, "learning", "sponsored", "library"].filter(
-    (k, i, all) => all.indexOf(k) === i
-  );
+  const preferred = isLibraryCatalogEntry(m) ? "library" : "remote";
+  const order = preferred === "library" ? ["library", "remote"] : ["remote", "library"];
   const missionId = String(m.id || "");
 
   /** @type {string|null} */
@@ -7733,9 +7703,7 @@ function learningModuleOutcomeOffer() {
   /** @type {object[]} */
   let groups = [];
   for (const k of order) {
-    const grouped = groupLearningModules(
-      (pools[k] || []).filter((e) => isLearningEntry(e))
-    );
+    const grouped = groupLearningModules(parts[k].filter(isLearningEntry));
     const contains = missionId
       ? grouped.some((g) =>
           (g.entries || []).some(
@@ -7751,9 +7719,7 @@ function learningModuleOutcomeOffer() {
   }
   if (!kind) {
     for (const k of order) {
-      const grouped = groupLearningModules(
-        (pools[k] || []).filter((e) => isLearningEntry(e))
-      );
+      const grouped = groupLearningModules(parts[k].filter(isLearningEntry));
       if (grouped.some((g) => g.key === title || g.module === title)) {
         kind = k;
         groups = grouped;
@@ -7772,18 +7738,13 @@ function learningModuleOutcomeOffer() {
 function renderQuestHub() {
   const grid = $("#quest-hub-grid");
   if (!grid) return;
-  const { sponsored, learning, library } = partitionCatalogQuests();
   const mpPick = Boolean(missionPickSession);
-  const counts = catalogHubCounts(
-    { sponsored, learning, library },
-    { mpPick }
-  );
-
+  const counts = catalogHubCounts(partitionCatalogQuests());
   const intro = document.querySelector("#screen-quest-hub .section-intro p");
   if (intro) {
-    intro.innerHTML = mpPick
-      ? "Pick a Quest for the party: a <strong>theme</strong>, <strong>sponsored</strong> Spotlight, <strong>learning</strong> lesson, or side-loaded <strong>Library</strong> tile."
-      : "Pick how you want to enter: generate local challenges from a <strong>theme</strong>, open a <strong>sponsored</strong> or <strong>learning</strong> path, or browse other side-loaded Quests.";
+    intro.textContent = mpPick
+      ? "Choose where to find a Quest for your party."
+      : "Choose where to find your Quest.";
   }
   const h1 = document.querySelector("#screen-quest-hub .section-intro h1");
   if (h1) {
@@ -7795,45 +7756,25 @@ function renderQuestHub() {
     {
       id: "themes",
       title: "Themes",
-      blurb:
-        "Global problems as local places. Up to 4 Quests per theme — generate a fresh set anytime.",
-      meta: "Catalog themes",
+      blurb: "Explore global problems through local challenges. Generate a fresh set of Quests anytime.",
+      meta: "Built in",
       cta: mpPick ? "Pick a theme →" : "Browse themes →",
     },
     {
-      id: "sponsored",
-      title: "Sponsored",
-      blurb:
-        "Partner and product-attributed Spotlight Quests. Attribution only — you still invent the local application.",
-      meta: counts.sponsored
-        ? `${counts.sponsored} Quest${counts.sponsored === 1 ? "" : "s"}`
-        : "None loaded yet",
-      cta: "Open sponsored →",
+      id: "remote",
+      title: "Warmer Sun Quests",
+      blurb: "Discover new Quests published by Warmer Sun, inspired by emerging technologies, podcasts, articles and more.",
+      meta: counts.remote ? `Online · ${counts.remote} available` : "Online",
+      cta: "Browse quests →",
     },
     {
-      id: "learning",
-      title: "Learning",
-      blurb: mpPick
-        ? "Curriculum lessons for the party — same invent loop as other Quests (tutor stays solo)."
-        : "Modules of lessons. New lessons land here — pick a module and take the next one.",
-      meta: counts.learningLessons
-        ? `${counts.learningGroups} module${counts.learningGroups === 1 ? "" : "s"} · ${
-            counts.learningLessons
-          } lesson${counts.learningLessons === 1 ? "" : "s"}`
-        : "None loaded yet",
-      cta: mpPick ? "Pick a lesson →" : "Open learning →",
+      id: "library",
+      title: "Local Library",
+      blurb: "Play Quests you’ve imported or added to your installation.",
+      meta: counts.library ? `${counts.library} available` : "Import a Quest",
+      cta: "Open library →",
     },
   ];
-  cards.push({
-    id: "library",
-    title: "Library",
-    blurb:
-      "Side-loaded Quests from the local quests/ folder or Import (classroom / custom packs).",
-    meta: counts.library
-      ? `${counts.library} Quest${counts.library === 1 ? "" : "s"}`
-      : "Import or drop JSON in quests/",
-    cta: "Open library →",
-  });
   grid.innerHTML = cards
     .map(
       (c) => `
@@ -7849,8 +7790,7 @@ function renderQuestHub() {
     btn.addEventListener("click", () => {
       const hub = btn.dataset.hub;
       if (hub === "themes") showScreen("global");
-      else if (hub === "sponsored") openQuestCatalog("sponsored");
-      else if (hub === "learning") openQuestCatalog("learning");
+      else if (hub === "remote") openQuestCatalog("remote");
       else if (hub === "library") openQuestCatalog("library");
     });
   });
@@ -7878,30 +7818,6 @@ function catalogSpotlightTechId(entry) {
 }
 
 /**
- * Group catalog entries by emTech (spotlight / first suggested).
- * @param {object[]} entries
- * @returns {{ techId: string, title: string, entries: object[] }[]}
- */
-function groupCatalogByEmTech(entries) {
-  const map = new Map();
-  for (const e of entries) {
-    const techId = catalogSpotlightTechId(e) || "other";
-    if (!map.has(techId)) map.set(techId, []);
-    map.get(techId).push(e);
-  }
-  return [...map.entries()]
-    .map(([techId, items]) => {
-      const tech = techId !== "other" ? techById(techId) : null;
-      return {
-        techId,
-        title: tech?.name || (techId === "other" ? "Other" : techId),
-        entries: items,
-      };
-    })
-    .sort((a, b) => a.title.localeCompare(b.title));
-}
-
-/**
  * Group catalog entries by problem theme (globalId).
  * @param {object[]} entries
  * @returns {{ globalId: string, title: string, entries: object[] }[]}
@@ -7925,11 +7841,6 @@ function groupCatalogByTheme(entries) {
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 
-/**
- * Badge chips for catalog cards — lean labels per browse kind.
- * @param {object} entry
- * @param {"sponsored"|"learning"|"library"} kind
- */
 const ACCESS_ICON = {
   open: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.15" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M8 1.35v2.05M8 12.6v2.05M1.35 8h2.05M12.6 8h2.05M3.25 3.25l1.45 1.45M11.3 11.3l1.45 1.45M12.75 3.25l-1.45 1.45M4.7 11.3l-1.45 1.45" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
   account: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.15" r="2.05" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.7 13.15c.65-2.25 2.2-3.35 4.3-3.35s3.65 1.1 4.3 3.35" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
@@ -7952,15 +7863,14 @@ function catalogAccessMarksHtml(kinds) {
 }
 
 function catalogBadgesHtml(entry, kind) {
-  const m = entry.mission;
-  if (!m) return "";
-  const parts = [];
-  if (kind === "sponsored") {
-    // Grouped by emTech — no Server / Spotlight chips; keep sponsor name only.
-    parts.push(sponsorBadgeHtml(m));
-  } else if (kind === "learning") {
-    const lesson = Number(m.lesson);
-    const total = Number(m.totalLessons);
+  const m = entry.mission || entry;
+  const parts = [sponsorBadgeHtml(m.sponsorName ? m : entry)];
+  if (entry.companion || m.companion) {
+    parts.push(`<span class="scenario-tag companion-tag">Companion</span>`);
+  }
+  if (isLearningEntry(entry)) {
+    const lesson = catalogLessonIndex(entry);
+    const total = catalogLessonTotal(entry);
     if (Number.isFinite(lesson) && lesson >= 1) {
       const lessonLabel =
         Number.isFinite(total) && total >= 1
@@ -7971,16 +7881,15 @@ function catalogBadgesHtml(entry, kind) {
           lessonLabel
         )}</span>`
       );
+    } else {
+      parts.push(`<span class="scenario-tag learning-tag">Learning</span>`);
     }
     if (isMissionSolved(m.id || entry.id)) {
       parts.push(
         `<span class="scenario-tag solved-tag" title="You already deployed a solution here">Solved</span>`
       );
     }
-    parts.push(sponsorBadgeHtml(m));
   } else if (kind === "library") {
-    // No source tags; optional Sponsored + Spotlight · emTech.
-    parts.push(sponsorBadgeHtml(m));
     const techId = catalogSpotlightTechId(entry);
     const tech = techId ? techById(techId) : null;
     if (tech) {
@@ -8120,7 +8029,7 @@ function inspectPressureLabels(mission) {
 }
 
 /**
- * Developer inspect modal for a Sponsored / Learning / Library catalog entry.
+ * Developer inspect modal for a Warmer Sun or Local Library entry.
  * @param {object} entry
  */
 function openQuestCatalogInspect(entry) {
@@ -8317,21 +8226,20 @@ function openQuestCatalogInspect(entry) {
 
 /**
  * @param {object} entry
- * @param {"sponsored"|"learning"|"library"} kind
- * @param {{ groupBy?: "emTech"|"theme"|null }} [opts]
+ * @param {CatalogView} kind
+ * @param {{ groupBy?: "theme"|null }} [opts]
  */
 function catalogCardHtml(entry, kind, opts = {}) {
   const m = entry.mission;
   const g = globalById(entry.globalId);
   const img = problemVisualUrl(entry.globalId || "climate");
-  const scene = m?.briefMd
+  const scene = entry.summary || (m?.briefMd
     ? excerptFromBrief(m.briefMd, 140)
-    : String(m?.scene || entry.summary || "").slice(0, 140);
+    : String(m?.scene || "").slice(0, 140));
   const badges = catalogBadgesHtml(entry, kind);
-  const solved =
-    kind === "learning" && isMissionSolved(m?.id || entry.id);
+  const solved = isLearningEntry(entry) && isMissionSolved(m?.id || entry.id);
   // When grouped by theme, section title is the theme — card shows place only.
-  // Flat or emTech-grouped: show theme · place.
+  // Flat lists: show theme · place.
   const place = entry.place || m?.place || "";
   const metaLine =
     opts.groupBy === "theme"
@@ -8374,7 +8282,7 @@ function catalogCardHtml(entry, kind, opts = {}) {
           ${
             badges || nextTag
               ? `<span class="num">${nextTag}${badges}</span>`
-              : `<span class="num muted">${escapeHtml(place || "Quest")}</span>`
+              : `<span class="num muted">Quest</span>`
           }
           <h3>${escapeHtml(entry.title || m?.title || "Quest")}</h3>
           ${
@@ -8516,10 +8424,7 @@ function moduleCardHtml(group) {
           <img src="${escapeHtml(cover)}" alt="" loading="lazy" width="640" height="360" />
         </span>
         <span class="card-body">
-          <span class="num">${
-            sponsor ||
-            `<span class="scenario-tag learning-tag">Learn</span>`
-          }</span>
+          <span class="num">${sponsor}<span class="scenario-tag learning-tag">${total} lesson${total === 1 ? "" : "s"}</span></span>
           <h3>${escapeHtml(label)}</h3>
           ${progress}
           <p>${escapeHtml(summary || status)}</p>
@@ -8627,12 +8532,11 @@ function paintModuleDetail(grid, group, kind, els) {
     }
     return;
   }
-  const lessonKind = kind === "library" ? "library" : "learning";
   grid.innerHTML = `${moduleSummaryHtml(group)}<div id="catalog-module-lessons"></div>`;
   const host = grid.querySelector("#catalog-module-lessons");
   const lessons = group.entries || [];
   if (lessons.length && host) {
-    paintCatalogEntries(host, lessons, lessonKind, {
+    paintCatalogEntries(host, lessons, kind, {
       groupBy: null,
       suggestId: state.questCatalogSuggestId || "",
     });
@@ -8657,43 +8561,13 @@ function paintModuleDetail(grid, group, kind, els) {
   }
 }
 
-/**
- * Group catalog cards only when it helps scanability.
- * Small lists (e.g. 3 sponsored) stay one flat row; one bucket never needs a section header.
- * @param {object[]} entries
- * @param {"emTech"|"theme"|null|undefined} mode
- * @returns {"emTech"|"theme"|null}
- */
-function catalogGroupByIfUseful(entries, mode) {
-  if (!mode || !Array.isArray(entries)) return null;
-  const n = entries.length;
-  // One row of cards (~3) or a short grid — keep flat
-  if (n < 6) return null;
-  const sections =
-    mode === "emTech"
-      ? groupCatalogByEmTech(entries)
-      : mode === "theme"
-        ? groupCatalogByTheme(entries)
-        : [];
-  if (sections.length < 2) return null;
-  return mode;
-}
-
-/**
- * Paint flat or sectioned catalog cards and wire play/remove.
- * @param {HTMLElement} grid
- * @param {object[]} entries
- * @param {"sponsored"|"learning"|"library"} kind
- * @param {{ groupBy?: "emTech"|"theme"|null }} [opts]
- */
+/** Paint a flat list (preview or lessons), or group a large Local Library by theme. */
 function paintCatalogEntries(grid, entries, kind, opts = {}) {
-  const groupBy = catalogGroupByIfUseful(entries, opts.groupBy || null);
-  /** @type {object[]} */
-  let flat = entries;
-  const cardOpts = { groupBy, suggestId: opts.suggestId || "" };
-
-  if (groupBy === "emTech") {
-    const sections = groupCatalogByEmTech(entries);
+  const sections = opts.groupBy === "theme" && entries.length >= 6
+    ? groupCatalogByTheme(entries)
+    : [];
+  if (sections.length > 1) {
+    const cardOpts = { groupBy: "theme" };
     grid.innerHTML = sections
       .map(
         (sec) => `
@@ -8705,32 +8579,22 @@ function paintCatalogEntries(grid, entries, kind, opts = {}) {
       </section>`
       )
       .join("");
-    flat = sections.flatMap((s) => s.entries);
-  } else if (groupBy === "theme") {
-    const sections = groupCatalogByTheme(entries);
-    grid.innerHTML = sections
-      .map(
-        (sec) => `
-      <section class="catalog-section" aria-label="${escapeHtml(sec.title)}">
-        <h2 class="catalog-section-title">${escapeHtml(sec.title)}</h2>
-        <div class="challenge-grid">${sec.entries
-          .map((e) => catalogCardHtml(e, kind, cardOpts))
-          .join("")}</div>
-      </section>`
-      )
-      .join("");
-    flat = sections.flatMap((s) => s.entries);
   } else {
+    const cardOpts = { suggestId: opts.suggestId };
     grid.innerHTML = `<div class="challenge-grid">${entries
       .map((e) => catalogCardHtml(e, kind, cardOpts))
       .join("")}</div>`;
   }
 
   wireQuestIdCopyButtons(grid);
+  wireCatalogEntries(grid, entries);
+}
+
+function wireCatalogEntries(grid, entries) {
   void refreshQuestRatingHosts(grid);
-  grid.querySelectorAll(".catalog-card-wrap").forEach((wrap) => {
+  grid.querySelectorAll(".catalog-card-wrap[data-catalog-id]").forEach((wrap) => {
     const id = wrap.dataset.catalogId;
-    const entry = flat.find((e) => e.id === id);
+    const entry = entries.find((e) => e.id === id);
     wrap.querySelector(".catalog-play-card")?.addEventListener("click", (ev) => {
       if (pickCatalogCardFirst(wrap, ev)) return;
       void openCatalogEntry(entry);
@@ -8751,7 +8615,7 @@ function paintCatalogEntries(grid, entries, kind, opts = {}) {
       ev.stopPropagation();
       if (!entry?.canRemove) return;
       removeQuestFromLibrary(entry.id);
-      flashToast("Removed from library.");
+      flashToast("Removed from the Local Library.");
       renderQuestCatalog();
     });
   });
@@ -8769,45 +8633,31 @@ function renderQuestCatalog() {
   if (!grid) return;
 
   const parts = partitionCatalogQuests();
-  if (importLabel) importLabel.hidden = false;
-
-  const pool =
-    kind === "sponsored"
-      ? parts.sponsored
-      : kind === "library"
-        ? parts.library
-        : parts.learning;
-
+  const local = kind === "library";
+  const pool = parts[kind];
   const top = catalogTopLevel(pool);
-
-  if (backBtn) {
-    backBtn.textContent = moduleKey != null ? "← Modules" : "← Quests";
+  if (importLabel) importLabel.hidden = !local;
+  const filters = $("#quest-catalog-filters");
+  if (filters) {
+    filters.hidden = local || moduleKey != null;
+    filters.querySelectorAll("[data-quest-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.questFilter === kind));
+    });
   }
-
-  /** @type {"emTech"|"theme"|null} */
-  let groupBy = null;
-  if (kind === "sponsored") {
-    if (titleEl) titleEl.textContent = "Sponsored Quests";
-    if (blurbEl) {
-      blurbEl.textContent =
-        "From warmersun.com — partner Spotlight Quests. Attribution only; invent a local application.";
-    }
-    groupBy = "emTech";
-  } else if (kind === "library") {
-    if (titleEl) titleEl.textContent = "Library";
-    if (blurbEl) {
-      blurbEl.textContent = missionPickSession
-        ? "Side-loaded Quests for this party, including learning lessons."
-        : "Local side-load only (quests/ folder or Import).";
-    }
-    groupBy = "theme";
-  } else {
-    if (titleEl) titleEl.textContent = "Learning modules";
-    if (blurbEl) {
-      blurbEl.textContent = missionPickSession
-        ? "Curriculum lessons for this party — same invent loop as other Quests (tutor stays solo). Open a module, then a lesson."
-        : "From warmersun.com — curriculum paths with tutor-mode co-inventor. Open a module, then a lesson. Progress is saved on this device.";
-    }
+  const title = local ? "Local Library" : "Warmer Sun Quests";
+  if (backBtn) backBtn.textContent = moduleKey != null ? `← ${title}` : "← Quests";
+  if (titleEl) titleEl.textContent = title;
+  if (blurbEl) {
+    const descriptions = {
+      remote: "Browse all Quests published by Warmer Sun, newest first.",
+      learning: missionPickSession
+        ? "Pick a lesson for your party. The tutor is available in solo play."
+        : "Choose a single lesson or open a module to see its lessons in order.",
+      companions: "Explore an idea from a podcast, video or article by inventing a solution.",
+      sponsored: "These Quests are funded by the partners named on each card.",
+      library: "Import a Quest or choose one from this installation’s quests/ folder.",
+    };
+    blurbEl.textContent = descriptions[kind];
   }
 
   if (moduleKey != null) {
@@ -8815,28 +8665,37 @@ function renderQuestCatalog() {
     const group = groups.find((g) => g.key === String(moduleKey));
     paintModuleDetail(grid, group, kind, { titleEl, blurbEl, status });
   } else if (!top.groups.length && !top.standalone.length) {
-    const empty =
-      kind === "learning"
-        ? `No learning Quests loaded. Drop lesson JSON into <code>quests/</code> or Import.`
-        : `Nothing here yet. Drop Quest JSON into the server <code>quests/</code> folder or use Import.`;
+    let empty = "No Quests match this filter yet.";
+    if (!state.hostedQuestsLoaded) empty = "Loading Quests…";
+    else if (local) empty = "Your Local Library is empty. Use Import Quest to add one.";
+    else if (!parts.remote.length) {
+      empty = state.remoteQuestsOk
+        ? "No Warmer Sun Quests are available on this installation."
+        : "Could not load Warmer Sun Quests. Try Refresh.";
+    }
     grid.innerHTML = `<p class="empty-hint muted">${empty}</p>`;
     if (status) {
       status.hidden = true;
       status.textContent = "";
     }
   } else {
-    const modulesHtml = top.groups.length
-      ? `<div class="challenge-grid catalog-modules">${top.groups
-          .map(moduleCardHtml)
-          .join("")}</div>`
-      : "";
-    grid.innerHTML = `${modulesHtml}<div id="catalog-standalone"></div>`;
-    wireModuleCards(grid, kind, top.groups);
-    const standHost = grid.querySelector("#catalog-standalone");
-    if (standHost && top.standalone.length) {
-      paintCatalogEntries(standHost, top.standalone, kind, { groupBy });
-    } else if (standHost) {
-      standHost.remove();
+    if (local) {
+      grid.innerHTML = top.groups.length
+        ? `<div class="challenge-grid catalog-modules">${top.groups.map(moduleCardHtml).join("")}</div>`
+        : "";
+      wireModuleCards(grid, kind, top.groups);
+      if (top.standalone.length) {
+        const host = document.createElement("div");
+        grid.appendChild(host);
+        paintCatalogEntries(host, top.standalone, kind, { groupBy: "theme" });
+      }
+    } else {
+      const cards = newestCatalogCards(pool, top.groups);
+      grid.innerHTML = `<div class="challenge-grid">${cards.map(({ group, entry }) =>
+        group ? moduleCardHtml(group) : catalogCardHtml(entry, kind)
+      ).join("")}</div>`;
+      wireModuleCards(grid, kind, top.groups);
+      wireCatalogEntries(grid, top.standalone);
     }
     if (status) {
       status.hidden = false;
@@ -24333,6 +24192,12 @@ function bind() {
       return;
     }
     showScreen("title");
+  });
+  $("#quest-catalog-filters")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-quest-filter]");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    state.questCatalogKind = button.dataset.questFilter;
+    renderQuestCatalog();
   });
   $("#btn-quest-catalog-back")?.addEventListener("click", () => {
     if (state.questCatalogModuleKey != null) {

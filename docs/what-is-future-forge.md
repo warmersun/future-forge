@@ -227,11 +227,11 @@ A class is a self-hosted game plus a folder of Quest files (`quests/`, or `FF_QU
 
 ### Learning quests
 
-A learning Quest is a spotlight on a real recent advance, with an AI tutor that teaches one idea at a time and names that advance only after the learner has the story. A module is several lesson tiles plus pages, packed as one `.ffquest` file. Progress reads Lesson X/Y. The tutor runs in solo play. In a multi-user session the same Quest is still the invent. Official tiles download into the **Learning** catalog. Handbook: [Learning quests](./future-forge.md#learning-quests).
+A learning Quest is a spotlight on a real recent advance, with an AI tutor that teaches one idea at a time and names that advance only after the learner has the story. A module is several lesson tiles plus pages, packed as one `.ffquest` file. Progress reads Lesson X/Y. The tutor runs in solo play. In a multi-user session the same Quest is still the invent. Official tiles download into **Warmer Sun Quests**, under the **Learning** filter. Handbook: [Learning quests](./future-forge.md#learning-quests).
 
 ### Sponsored quests
 
-A sponsored Quest shows **Sponsored by {name}** and a plain-text tagline. That is attribution. It does not score the pathway or force a product. The invent stays an outcome for the people in the place. A sponsored lesson path is listed under **Sponsored**. Handbook: [Sponsored quests](./future-forge.md#sponsored-quests).
+A sponsored Quest shows **Sponsored by {name}** and a plain-text tagline. That is attribution. It does not score the pathway or force a product. The invent stays an outcome for the people in the place. A sponsored lesson path appears under both **Sponsored** and **Learning** in **Warmer Sun Quests**. Handbook: [Sponsored quests](./future-forge.md#sponsored-quests).
 
 ### Multi-user sessions
 

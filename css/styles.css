@@ -2835,9 +2835,9 @@ button.btn[hidden] {
   border-bottom: 1px solid var(--border);
 }
 
-/* Quest hub — Themes / Sponsored / Learning / Library */
+/* Quest hub — Themes / Warmer Sun Quests / Local Library */
 .quest-id-panel {
-  margin-bottom: 1.5rem;
+  margin-top: 1.5rem;
   padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -2872,7 +2872,7 @@ button.btn[hidden] {
 }
 .quest-hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
 }
 .quest-hub-card {
@@ -2932,6 +2932,40 @@ button.btn[hidden] {
   flex-shrink: 0;
   align-items: center;
   gap: 0.35rem;
+}
+.catalog-intro .mission-intro-text {
+  min-width: min(100%, 15rem);
+}
+#quest-catalog-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+#quest-catalog-filters .btn {
+  color: var(--text-dim);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+#quest-catalog-filters .btn:hover,
+#quest-catalog-filters .btn[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+#quest-catalog-filters .btn[aria-pressed="true"] {
+  background: rgba(56, 189, 248, 0.15);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 750;
+}
+@media (max-width: 460px) {
+  #quest-catalog-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.challenge-card .scenario-tag.companion-tag {
+  color: var(--accent);
+  border-color: currentColor;
 }
 .quest-catalog-grid {
   display: flex;
@@ -4606,6 +4640,10 @@ body.mp-hotseat .hud-product {
 
 .quest-module-card .lesson-progress {
   margin-top: 0.45rem;
+}
+.quest-module-card .lesson-progress-title {
+  /* The card heading already names the module. Keep the progress bar's accessible label. */
+  display: none;
 }
 
 .catalog-blurb-note {

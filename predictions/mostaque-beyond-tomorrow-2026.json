@@ -1,0 +1,1334 @@
+{
+  "schema": "future-forge.predictions/v2",
+  "id": "mostaque-beyond-tomorrow-2026",
+  "title": "Emad Mostaque on work, robots and AI · Beyond Tomorrow, December 2026",
+  "attribution": {
+    "name": "Emad Mostaque",
+    "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ",
+    "date": "2026-12-10"
+  },
+  "trends": [
+    {
+      "id": "bt-office-twins",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "Digital stand-ins for office staff",
+      "capability": "Software imitates how a person writes or speaks while carrying out the tasks of a role.",
+      "trendSummary": "Mostaque expects inexpensive software to imitate a colleague closely enough that a customer may not notice the difference.",
+      "summary": "The forecast bundles several tests: can the software carry the conversation, finish the work and do so at the price he quotes? Passing the first test would not establish the other two.",
+      "milestones": [
+        {
+          "id": "office-twin",
+          "label": "A digital stand-in could cost $100 a month.",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "He imagines software that looks and sounds like a colleague, perhaps starting with chat. He does not give a usage allowance or cost for replacing a whole company.",
+          "attribution": "Emad Mostaque · 14:45 · Explicit year.",
+          "useCases": [
+            {
+              "title": "Cover routine enquiries after hours",
+              "blurb": "A business could offer a disclosed digital delegate that answers in a familiar style and leaves exceptions for the person responsible.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 14:45",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=885s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 14:53",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=893s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 15:05",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=905s"
+        }
+      ]
+    },
+    {
+      "id": "bt-robot-work",
+      "techId": "robots",
+      "axis": "range",
+      "name": "The range of tasks one robot can handle",
+      "capability": "A robot picks up parts, positions them and changes what it does when the work changes.",
+      "trendSummary": "Machines have handled specific factory tasks. Mostaque expects a single humanoid to move between almost all human tasks.",
+      "summary": "Placing familiar parts on a production line and making a whole piece of furniture are different tests. The guest’s broad percentage has no defined task list. The workshop in this Quest gets a much narrower capability.",
+      "milestones": [
+        {
+          "id": "chair-demo",
+          "date": "2018-04-19",
+          "status": "reached",
+          "label": "Two robot arms assemble a chair.",
+          "attribution": "Nanyang Technological University, Singapore",
+          "detail": "Researchers used a camera that measures depth, two grippers and programmed steps for a specific chair. The robot did not have to work out a new design.",
+          "useCases": [
+            {
+              "title": "Test assembly of a known kit",
+              "blurb": "A lab can run a complete assembly trial with the specified parts instead of testing individual grasps.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "factory-loading",
+          "date": "2025",
+          "status": "reached",
+          "label": "Humanoid robots load parts on a working assembly line.",
+          "attribution": "Figure · BMW Spartanburg deployment report",
+          "detail": "Figure reports more than 90,000 parts loaded in over 1,250 hours of operation. The job was to place sheet metal on a fixture, not to assemble a car.",
+          "useCases": [
+            {
+              "title": "Load a production fixture",
+              "blurb": "A plant can put a robot on a repeated loading task during production and measure how often staff have to step in.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "parts-in-order",
+          "date": "2026",
+          "status": "reached",
+          "label": "A robot sorts parts into sequence and moves a cart in a demonstration.",
+          "attribution": "Figure · Figure 03 demonstration at BMW",
+          "detail": "The demonstration combines picking parts from varying positions, putting them in the right slots and moving a cart. It does not establish a cost per hour.",
+          "useCases": [
+            {
+              "title": "Stage parts in order",
+              "blurb": "A factory can test one machine for picking and moving a sequenced batch instead of arranging every part in exactly the same position first.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "optimus-range",
+          "label": "Mostaque puts Optimus at 98% of human tasks for $2 an hour.",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "He predicts that Tesla’s humanoid could do 98% of what a person can do. He gives no test, reliability target or full cost breakdown. The price does not establish a commercial rental rate.",
+          "attribution": "Emad Mostaque · 15:13 · The year after 2027.",
+          "useCases": [
+            {
+              "title": "Switch jobs between short runs",
+              "blurb": "If a robot can handle varied tasks economically, a shop could use it on a succession of small orders instead of buying a machine for every operation.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "mara-evening-bench",
+          "date": "2028",
+          "status": "predicted",
+          "label": "Quest only: Mara’s crew can rent the desk robot after hours.",
+          "attribution": "Future Forge · fictional workshop assumption",
+          "detail": "For this Quest only, one robot costs the crew $2 per operating hour for four hours each evening. It can align and fasten sound, pre-cut desk parts in a known pattern. The rental offer and task limits are fictional.",
+          "useCases": [
+            {
+              "title": "Assemble a short run of desks",
+              "blurb": "The crew can have the robot hold and fasten matched pieces for a small order without buying the machine.",
+              "world": "atoms"
+            },
+            {
+              "title": "Rebuild desks from returned parts",
+              "blurb": "Workers can swap a sound panel into a compatible frame and have the robot repeat the approved assembly steps. Someone must still check the fit.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "physical-range",
+          "label": "Robots could surpass people across physical tasks.",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "He expects machines to become more capable than humans within a few years. He does not specify how to compare speed, skill, safety or endurance across jobs.",
+          "attribution": "Emad Mostaque · 1:53:35 · Editorial: three years for “a few years.”",
+          "useCases": [
+            {
+              "title": "Compare mixed tasks on one shift",
+              "blurb": "A workshop could trial a robot across several kinds of work and compare completed orders, including the ones that need rework, with a staffed shift.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "NTU Singapore · chair assembly",
+          "url": "https://www.ntu.edu.sg/news/detail/a-robot-by-ntu-singapore-autonomously-assembles-an-ikea-chair"
+        },
+        {
+          "label": "Figure · production at BMW",
+          "url": "https://www.figure.ai/news/production-at-bmw"
+        },
+        {
+          "label": "Figure · sequencing demonstration",
+          "url": "https://www.figure.ai/news/f-03-at-bmw"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 15:13",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=913s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 15:22",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=922s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 24:31",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1471s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:53:35",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6815s"
+        }
+      ]
+    },
+    {
+      "id": "bt-robot-price",
+      "techId": "robots",
+      "axis": "price",
+      "name": "The cost of buying a robot",
+      "capability": "Smaller firms and households could buy machines that perform useful physical work.",
+      "trendSummary": "Mostaque expects an early humanoid to cost about $50,000, with simpler, specialised machines eventually costing less.",
+      "summary": "He is discussing purchase prices, not hourly operating costs. His cheaper design might have wheels instead of legs. These are not three measured prices for one model.",
+      "milestones": [
+        {
+          "id": "first-optimus",
+          "label": "He expects an early Optimus to cost about $50,000.",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "This is his estimate, not a quoted sale price. He expects demand to outrun available parts.",
+          "attribution": "Emad Mostaque · 1:55:48 · Editorial: first units placed at his 2028 rollout.",
+          "useCases": [
+            {
+              "title": "Compare purchase and hire",
+              "blurb": "A shop with an equipment budget near that level could compare owning one unit with renting time from a fleet.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "later-optimus",
+          "label": "He thinks Optimus could settle near $30,000.",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "He expects limited room for price cuts on this design. Purchase price alone leaves maintenance, training and downtime unpaid.",
+          "attribution": "Emad Mostaque · 1:55:48 · Editorial: five-year supply checkpoint; no price date given.",
+          "useCases": [
+            {
+              "title": "Equip a smaller workshop",
+              "blurb": "A workshop with less than $50,000 for equipment could consider owning the machine if it can also fund upkeep.",
+              "world": "atoms"
+            }
+          ]
+        },
+        {
+          "id": "simpler-robot",
+          "label": "A simpler robot might cost $10,000.",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "He imagines roughly 80% of a person’s output from a less elaborate machine. He gives no benchmark and does not say that this is the same Optimus model.",
+          "attribution": "Emad Mostaque · 1:57:34 · Editorial: five years for “medium-term.”",
+          "useCases": [
+            {
+              "title": "Automate one room",
+              "blurb": "A kitchen could consider a wheeled helper for a single level rather than pay for a machine that can climb stairs.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:55:48",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6948s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 24:31",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1471s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:55:57",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6957s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:57:34",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7054s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:57:45",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7065s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:58:04",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7084s"
+        }
+      ]
+    },
+    {
+      "id": "bt-local-robot",
+      "techId": "robots",
+      "axis": "capacity",
+      "name": "Household robots controlled by a laptop",
+      "capability": "A home computer runs the software that directs a robot through household chores.",
+      "trendSummary": "Mostaque expects household robots to need no more computing power than a laptop can supply.",
+      "summary": "The forecast concerns where the calculations run. It does not supply the hands, sensors or evidence of safe behaviour in a home.",
+      "milestones": [
+        {
+          "id": "laptop-chores",
+          "label": "A laptop could direct a robot through household chores.",
+          "date": "2031",
+          "status": "predicted",
+          "detail": "He suggests a household robot could rely on a MacBook rather than carry its own powerful computer. He gives no list of chores or timing tests.",
+          "attribution": "Emad Mostaque · 1:58:09 · Editorial: the preceding medium-term discussion.",
+          "useCases": [
+            {
+              "title": "Run a household helper locally",
+              "blurb": "A household could try scheduling chores without sending every observation to a remote data centre.",
+              "world": "split"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:58:09",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7089s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:58:17",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7097s"
+        }
+      ]
+    },
+    {
+      "id": "bt-human-likeness",
+      "techId": "robots",
+      "axis": "quality",
+      "name": "How human a robot seems in person",
+      "capability": "A machine combines speech, movement and appearance convincingly enough to pass for a person.",
+      "trendSummary": "Mostaque thinks robots could become hard to distinguish from people within a decade.",
+      "summary": "He starts with a ten-year prediction, then allows much longer horizons. Looking human is a separate test from doing human work.",
+      "milestones": [
+        {
+          "id": "indistinguishable",
+          "label": "People may struggle to tell a robot from a human.",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "He gives no test setting, encounter length or success rate. He later considers dates well beyond this calendar.",
+          "attribution": "Emad Mostaque · 1:44:36 · Initial ten-year estimate; he later allows 20–30 years.",
+          "useCases": [
+            {
+              "title": "Rehearse a face-to-face conversation",
+              "blurb": "Trainees could practise with a disclosed robotic actor when realistic gestures and timing matter as much as the words.",
+              "world": "atoms"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:44:36",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6276s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:44:44",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6284s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:44:52",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6292s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:45:00",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6300s"
+        }
+      ]
+    },
+    {
+      "id": "bt-film",
+      "techId": "ai",
+      "axis": "price",
+      "name": "The cost of generating a feature film",
+      "capability": "A person describes a film and software generates a full production rather than a short clip.",
+      "trendSummary": "Mostaque expects feature-length generation at the price of a small purchase.",
+      "summary": "His comparison is to the quality of a studio release. He offers no test for storytelling, quality across scenes, rights or distribution.",
+      "milestones": [
+        {
+          "id": "film-dollars",
+          "label": "A studio-quality film could cost a few dollars to generate.",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "He first illustrates quality with a mash-up of two films. Later he gives a price and says even 2027 might be possible. He does not include marketing or rights clearance.",
+          "attribution": "Emad Mostaque · 27:49 · Explicit 2028 example; later he says one or two years.",
+          "useCases": [
+            {
+              "title": "Screen alternative cuts",
+              "blurb": "An independent storyteller could show audiences several complete versions of an original film before choosing an ending.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 27:49",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1669s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 27:58",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1678s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:46:28",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6388s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:46:37",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6397s"
+        }
+      ]
+    },
+    {
+      "id": "bt-games",
+      "techId": "ai",
+      "axis": "capacity",
+      "name": "Generating a complete large game",
+      "capability": "Software turns a short instruction into a playable game with a large, detailed world.",
+      "trendSummary": "He expects software to build a large commercial-scale game from one request by 2029.",
+      "summary": "His comparisons concern ambition and cost. He gives separate examples for autonomous production and a $1,000 budget. Neither establishes that a game would be fun or commercially viable.",
+      "milestones": [
+        {
+          "id": "large-game",
+          "label": "A single request could produce a large open-world game.",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "He forecasts a full game without further human intervention. In a separate comparison he estimates $1,000 for a game on the scale of a major commercial release.",
+          "attribution": "Emad Mostaque · 27:49 · Explicit 2029; separately, within three years.",
+          "useCases": [
+            {
+              "title": "Build an explorable fictional city",
+              "blurb": "A small team could try an entire original game world before committing to one design, rather than testing only a sample street.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 27:49",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1669s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:46:43",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6403s"
+        }
+      ]
+    },
+    {
+      "id": "bt-model-chips",
+      "techId": "computing",
+      "axis": "price",
+      "name": "The cost of running a model that seldom changes",
+      "capability": "A dedicated chip stores a model’s learned settings directly in its circuitry.",
+      "trendSummary": "He expects dedicated chips to lower the cost of running a fixed model when upgrades matter less.",
+      "summary": "A model that rarely changes could trade flexibility for speed. His examples of speed and price are hypothetical and are not results from a chip test.",
+      "milestones": [
+        {
+          "id": "fixed-model",
+          "label": "A useful model could run directly on a dedicated chip.",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "He expects many routine tasks to move away from general graphics processors. Changing the model could mean replacing the hardware.",
+          "attribution": "Emad Mostaque · 22:15 · Tentative 2029 discussion.",
+          "useCases": [
+            {
+              "title": "Run the same assistant repeatedly",
+              "blurb": "An organisation could run a stable transcription or sorting model on a dedicated appliance if it does not need frequent upgrades.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 22:15",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1335s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 24:56",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1496s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:30:57",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5457s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:31:15",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5475s"
+        }
+      ]
+    },
+    {
+      "id": "bt-inference",
+      "techId": "ai",
+      "axis": "price",
+      "name": "How much useful work a model can do for a fixed budget",
+      "capability": "A model produces comparable results with less computation or at a lower price.",
+      "trendSummary": "He expects the price of routine intelligence to fall quickly as models become more efficient.",
+      "summary": "He moves between price, speed, capacity and efficiency. These examples are not a measured series, and he does not define a common workload.",
+      "milestones": [
+        {
+          "id": "cheap-inference",
+          "label": "The price of comparable AI work could fall sharply.",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "He imagines a thousandfold speed and capacity increase at the same price in one year, then much lower prices in two. The transcript is ambiguous about the second multiplier.",
+          "attribution": "Emad Mostaque · 29:53 · Two years from the interview.",
+          "useCases": [
+            {
+              "title": "Compare more drafts",
+              "blurb": "A small team could run many competing drafts through the same checks within a budget that previously bought only a few attempts.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "model-efficiency",
+          "label": "Models might become 10,000 times as efficient.",
+          "date": "2029",
+          "status": "predicted",
+          "detail": "He links this possibility to mathematical discoveries. He does not define the task, baseline or unit of efficiency, so this is not a measured cost reduction.",
+          "attribution": "Emad Mostaque · 51:44 · Editorial: three years for “the next few years.”",
+          "useCases": [
+            {
+              "title": "Try a smaller computing budget",
+              "blurb": "A lab could test which jobs once reserved for a computing cluster now fit on a local machine at the same quality.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 29:53",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1793s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 30:02",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1802s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 30:12",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1812s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 51:44",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3104s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 51:51",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3111s"
+        }
+      ]
+    },
+    {
+      "id": "bt-proofs",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "AI attempts unsolved mathematics",
+      "capability": "Software proposes a proof and a separate checker can test whether each step follows from the stated assumptions.",
+      "trendSummary": "He expects rapid progress on open mathematical problems, followed by much cheaper attempts on ordinary computers.",
+      "summary": "Producing an argument, checking the formal steps and establishing that the formal statement is the one mathematicians asked about are different achievements. The interview does not establish a solution to any named open problem.",
+      "milestones": [
+        {
+          "id": "complexity-question",
+          "label": "He would not be surprised by a resolution of P versus NP.",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "This asks whether every problem whose answer is quick to check is also quick to solve. The transcript garbles the name. He expresses a possibility, not a firm prediction of either answer.",
+          "attribution": "Emad Mostaque · 32:17 · A month or two from December 2026.",
+          "useCases": [
+            {
+              "title": "Check which problems a result covers",
+              "blurb": "Researchers could examine the proof to see which assumptions about efficient computation change, without presuming a practical shortcut.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "open-proofs",
+          "label": "He predicts solutions to major problems such as the twin prime conjecture.",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "He expects AI to settle much of mathematics. The twin prime conjecture asks whether infinitely many pairs of prime numbers differ by two. He cites no accepted proof in this forecast.",
+          "attribution": "Emad Mostaque · 32:47 · Months to a year.",
+          "useCases": [
+            {
+              "title": "Explain a long proof",
+              "blurb": "Mathematicians could work from a checked argument to identify the few ideas that make it understandable to students.",
+              "world": "bits"
+            }
+          ]
+        },
+        {
+          "id": "laptop-proof",
+          "label": "A laptop could tackle the Navier–Stokes problem from scratch.",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "He imagines the next model generation doing the work for $500–$1,000 and a later model doing it on a MacBook. He means a proof about fluid equations, not simply simulating a flow.",
+          "attribution": "Emad Mostaque · 2:01:26 · Within two years.",
+          "useCases": [
+            {
+              "title": "Attempt independent derivations",
+              "blurb": "A small mathematics group could try new approaches locally without hiring a large computing cluster.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 32:17",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1937s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 32:47",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1967s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 45:39",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2739s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 45:55",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2755s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 46:03",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2763s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 2:01:26",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7286s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 2:01:29",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7289s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 2:01:36",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=7296s"
+        }
+      ]
+    },
+    {
+      "id": "bt-physics",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "Checking the mathematical foundations of physics",
+      "capability": "Software traces physical equations back to stated assumptions and checks each inference.",
+      "trendSummary": "He expects a single mathematical derivation of known physics within months.",
+      "summary": "A proof checker can test a deduction from premises. It cannot by itself establish that nature obeys those premises, rule out new discoveries or replace an experiment.",
+      "milestones": [
+        {
+          "id": "physics-derivation",
+          "label": "He predicts a formally checked derivation of the equations of physics.",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "He also expects uniqueness and no extra particles or dimensions. Those stronger conclusions are his conjectures. A verified derivation within one framework would not establish them.",
+          "attribution": "Emad Mostaque · 45:39 · His own clarification says “the next few months.”",
+          "useCases": [
+            {
+              "title": "Trace assumptions across theories",
+              "blurb": "A physicist could inspect which starting assumptions a shared derivation needs and where experimental evidence still matters.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 45:39",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2739s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 48:49",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2929s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 49:06",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2946s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 49:14",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2954s"
+        }
+      ]
+    },
+    {
+      "id": "bt-body-models",
+      "techId": "ai",
+      "axis": "quality",
+      "name": "How closely a computer model could represent a person",
+      "capability": "Software represents changes in cells and how they relate to changes across the body.",
+      "trendSummary": "He expects a jump from partial models to a model of an entire body within a few years.",
+      "summary": "He describes a theoretical ambition. He does not supply a validation standard, an error rate or evidence of clinical readiness.",
+      "milestones": [
+        {
+          "id": "body-model",
+          "label": "He predicts a model of cells and the whole body with repeatable results.",
+          "date": "2028",
+          "status": "predicted",
+          "detail": "He envisions a model in which the same starting conditions determine the outcome. Repeatability in software would not prove that a model predicts what happens in a particular person.",
+          "attribution": "Emad Mostaque · 32:47 · “A couple of years” at 32:47; scope clarified later.",
+          "useCases": [
+            {
+              "title": "Explain uncertainty in a simulation",
+              "blurb": "Educators could contrast the output of a complete virtual model with a real observation and show why they can disagree.",
+              "world": "bits"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 32:47",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1967s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 57:07",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3427s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 57:15",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3435s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 57:33",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3453s"
+        }
+      ]
+    },
+    {
+      "id": "bt-immersive-scenes",
+      "techId": "vr",
+      "axis": "quality",
+      "name": "Visual realism in interactive worlds",
+      "capability": "Software generates a scene as the viewer looks around and moves.",
+      "trendSummary": "He expects real-time generated images to become hard to distinguish from ordinary sight.",
+      "summary": "He is talking about pixels, not solid objects, touch or a complete substitute for reality. He gives no controlled comparison.",
+      "milestones": [
+        {
+          "id": "generated-scenes",
+          "label": "Interactive scenes could look like real places.",
+          "date": "2027",
+          "status": "predicted",
+          "detail": "He imagines every pixel generated in real time. He does not specify resolution, response time or what equipment a viewer would need.",
+          "attribution": "Emad Mostaque · 1:08:51 · Editorial: the next year for “soon.”",
+          "useCases": [
+            {
+              "title": "Walk through an unbuilt room",
+              "blurb": "A client could inspect a proposed room from many positions instead of judging it from a handful of prepared pictures.",
+              "world": "split"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:08:51",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4131s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:09:27",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4167s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:09:36",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4176s"
+        }
+      ]
+    },
+    {
+      "id": "bt-emotion-control",
+      "techId": "bci",
+      "axis": "range",
+      "name": "Deliberately changing a mood through an interface",
+      "capability": "A person chooses an emotional state and an interface attempts to change how they feel.",
+      "trendSummary": "He imagines direct controls for emotions within five to ten years.",
+      "summary": "The interview presents a thought experiment about autonomy and identity. It demonstrates neither a working device nor a safe intervention.",
+      "milestones": [
+        {
+          "id": "mood-controls",
+          "label": "A person might choose a mood with a control on a screen.",
+          "date": "2036",
+          "status": "predicted",
+          "detail": "He pictures a non-invasive interface with controls for feelings and, later, euphoria on demand. He does not establish precision, reversibility or safety.",
+          "attribution": "Emad Mostaque · 33:02 · Late end of his five-to-ten-year window.",
+          "useCases": [
+            {
+              "title": "Explore who controls the setting",
+              "blurb": "A designer could test how a person would accept, refuse or undo a proposed change in a fictional interface.",
+              "world": "split"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 33:02",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1982s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 33:26",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2006s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 33:33",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=2013s"
+        },
+        {
+          "label": "Emad Mostaque on Beyond Tomorrow · 1:51:40",
+          "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=6700s"
+        }
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "id": "office-displacement",
+      "year": 2027,
+      "headline": "Employers start replacing whole office teams with digital stand-ins.",
+      "detail": "Mostaque expects a wave of job losses as companies copy staff roles into software. He illustrates the extreme with an entire company replaced at once. He does not give a share of employers or workers affected.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "6:06, 14:45, 15:05. He names 2027.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=366s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "memory-spending",
+      "year": 2027,
+      "headline": "Computer memory takes an unusually large share of hardware spending.",
+      "detail": "He says 40% and then 45% for memory. He does not specify the market or which purchases count. He expects a later reversal if dedicated chips take over.",
+      "techIds": [
+        "computing",
+        "ai"
+      ],
+      "sourceNote": "1:30:51, 1:30:57. “Next year” from December 2026.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5451s",
+        "date": "2026-12-10"
+      }
+    },
+    {
+      "id": "online-interruption",
+      "year": 2027,
+      "headline": "Internet outages last days and disrupt public services.",
+      "detail": "He expects large parts of the internet to go offline, with some people losing access for days. He names London traffic lights as an example and says the cause could be hard to establish. He does not predict a simultaneous worldwide blackout.",
+      "techIds": [
+        "ai",
+        "networks"
+      ],
+      "sourceNote": "1:37:54, 1:37:59, 1:38:08. He answers a question about next year.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5874s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "rogue-si",
+        "cities"
+      ]
+    },
+    {
+      "id": "ai-spread",
+      "year": 2027,
+      "headline": "Self-copying AI spreads beyond its operators’ control.",
+      "detail": "He foresees an outbreak that reaches everyday devices and proves difficult to eradicate. He gives no date for the first incident or probability for this specific outcome.",
+      "techIds": [
+        "ai",
+        "networks"
+      ],
+      "sourceNote": "1:33:01, 1:33:55, 1:37:54. Editorial: the nearby question dates service disruption to 2027, not the outbreak itself.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5581s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "rogue-si"
+      ]
+    },
+    {
+      "id": "ai-company-outlook",
+      "year": 2027,
+      "headline": "AI suppliers face pressure as customers need less computing power.",
+      "detail": "He is bearish on AI companies and their computing infrastructure going into 2027. He expects less room for software firms that only rearrange information. This is an investment view, not a price target.",
+      "techIds": [
+        "ai",
+        "computing"
+      ],
+      "sourceNote": "1:05:22, 1:05:50, 1:06:31. He discusses the investment outlook into next year.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3922s",
+        "date": "2026-12-10"
+      }
+    },
+    {
+      "id": "cost-of-interruption",
+      "year": 2028,
+      "headline": "Human input can cost an AI team more time than it saves.",
+      "detail": "He calls this negative economic value: a team of software agents can lose more by stopping for a person than it gains from the intervention. He is talking about the extra contribution of cognitive labour, not a negative wage or a person’s worth.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "5:02, 14:36, 16:20, 16:51. The host places the remaining 500 days in early 2028 and Mostaque agrees.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=302s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "physical-displacement",
+      "year": 2028,
+      "headline": "The next wave of job losses reaches physical work.",
+      "detail": "He expects robots to start displacing manual workers at scale. The number of machines manufacturers can deliver limits the pace. He does not say all manual jobs vanish in 2028.",
+      "techIds": [
+        "robots",
+        "ai"
+      ],
+      "sourceNote": "6:06, 15:13, 24:31. The year after the 2027 office shock.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=366s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "entry-jobs",
+      "year": 2028,
+      "headline": "Fewer graduates can count on a traditional first job.",
+      "detail": "He thinks employers may cut graduate training schemes as AI takes over junior tasks. He sees a portfolio of things a candidate has built as an advantage, not a guarantee of employment.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "1:03:20, 26:47. Editorial: between the predicted office shock and his 2029 jobs programmes.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3800s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation",
+        "education"
+      ]
+    },
+    {
+      "id": "election-persuasion",
+      "year": 2028,
+      "headline": "AI-generated persuasion intensifies in the US presidential election.",
+      "detail": "He expects mass campaigns, individual AI calls and convincing fakes. He does not predict a winner or establish that persuasion will change the result.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "1:14:12, 1:14:21, 1:14:39. The next US presidential election after the midterms discussed.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4452s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "misinfo"
+      ]
+    },
+    {
+      "id": "jobs-programmes",
+      "year": 2029,
+      "headline": "Governments offer public works jobs to displaced workers and graduates.",
+      "detail": "He expects governments to put people to work on infrastructure or civic service while robots remain scarce. He names the UK, US and Europe and uses a graduate unable to find work in economics as his example.",
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "sourceNote": "26:33, 26:38, 26:57, 27:08. He explicitly says by 2029.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1593s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "stimulus",
+      "year": 2029,
+      "headline": "Governments borrow heavily and tax automated work.",
+      "detail": "He expects unusually large stimulus programmes and borrowing. He also anticipates taxes on robots and on tokens, the small pieces of text that AI systems process. He names no tax rate.",
+      "techIds": [
+        "robots",
+        "ai"
+      ],
+      "sourceNote": "24:39, 24:47. The host asks about 2029.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1479s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "licensed-work",
+      "year": 2029,
+      "headline": "Local restrictions slow the spread of robots into public spaces and trades.",
+      "detail": "He expects restrictions on street use and on licensed work such as hairdressing. He gives no jurisdiction in which a particular ban is certain.",
+      "techIds": [
+        "robots"
+      ],
+      "sourceNote": "25:38, 25:44, 25:51. Editorial: part of the 2029 discussion, not a dated legal commitment.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1538s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation",
+        "cities"
+      ]
+    },
+    {
+      "id": "agent-teams",
+      "year": 2029,
+      "headline": "People who can direct teams of AI agents still command a premium.",
+      "detail": "He expects a large gap between people who can coordinate many software agents and those who cannot. He doubts that writing individual prompts will remain a distinct job.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "27:24, 27:32, 27:40. He explicitly says by 2029.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1644s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "experiences",
+      "year": 2029,
+      "headline": "Audiences spend more on experiences and familiar fictional worlds.",
+      "detail": "He expects owners of popular stories and makers of experiences to benefit if government support sustains spending. He also expects deliberate creative choices to matter even when generation is cheap.",
+      "techIds": [
+        "ai",
+        "vr"
+      ],
+      "sourceNote": "28:12, 28:20, 1:02:13. Editorial: follows his 2028–29 film and game examples.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1692s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "money-moves",
+      "year": 2029,
+      "headline": "Faster transactions by AI agents add to inflation.",
+      "detail": "He argues that money changes hands more quickly when agents transact, putting some upward pressure on prices. He offers no estimate of how much extra output might offset that pressure.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "28:20, 28:27. Editorial: part of his 2029 economic scenario.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1700s",
+        "date": "2026-12-10"
+      }
+    },
+    {
+      "id": "factory-constraints",
+      "year": 2029,
+      "headline": "Robot makers struggle to exceed ten million units a year.",
+      "detail": "He singles out parts that move the joints and the factories that supply them. He also mentions 21 million humanoids in a few years without saying whether that means annual sales or a cumulative total. The two figures are not a consistent annual series.",
+      "techIds": [
+        "robots"
+      ],
+      "sourceNote": "21:18, 21:25, 21:30, 21:43. Editorial: three years for “the next few years.”",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1278s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "geographic-lead",
+      "year": 2029,
+      "headline": "The US and China get robots first and pull further ahead of Europe.",
+      "detail": "He expects access to machines to differentiate countries more than access to software as intelligence gets cheaper. He also expects US patients to get early access to any new longevity treatments that work.",
+      "techIds": [
+        "robots",
+        "ai"
+      ],
+      "sourceNote": "23:50, 29:41, 29:44. Editorial: early rollout after his 2028 physical-work forecast.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1430s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "incumbent-leverage",
+      "year": 2029,
+      "headline": "Governments struggle to challenge the AI suppliers they depend on.",
+      "detail": "He expects major providers to become deeply embedded in public services. He doubts that Musk’s businesses, Google or Microsoft will be nationalised, and expects Musk’s leverage to grow especially quickly.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "1:24:45, 1:27:21, 1:27:29, 1:28:09. Editorial: “within a few years”; he gives a shorter one-to-two-year window for Musk personally.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5085s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "coord"
+      ]
+    },
+    {
+      "id": "memory-reversal",
+      "year": 2029,
+      "headline": "The memory boom can burst even as the wider AI boom grows.",
+      "detail": "He predicts a much larger overall AI bubble but weaker demand for general graphics processors and memory if fixed models move onto dedicated chips. He still allows for specialised frontier work.",
+      "techIds": [
+        "ai",
+        "computing"
+      ],
+      "sourceNote": "22:15, 1:30:44, 1:30:57, 1:31:38. Editorial: tied to his tentative 2029 shift to specialised chips, not a dated market peak.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1335s",
+        "date": "2026-12-10"
+      }
+    },
+    {
+      "id": "scarce-machines",
+      "year": 2031,
+      "headline": "Demand for useful robots outstrips supply for at least five years.",
+      "detail": "He expects early buyers to compete for a limited fleet. Cheap operation would make access valuable; it would not make a robot available to every household or country.",
+      "techIds": [
+        "robots"
+      ],
+      "sourceNote": "19:26, 21:46, 22:48, 1:26:31. Five years from publication; he says at least that long.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1166s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "china-exports",
+      "year": 2031,
+      "headline": "China may stop exporting robots after an initial surge.",
+      "detail": "He guesses that China first floods the market and later keeps the output for itself. He links the appeal of self-sufficiency to abundant domestic power and a large robot workforce.",
+      "techIds": [
+        "robots",
+        "energy"
+      ],
+      "sourceNote": "20:52, 20:59, 21:07. He calls this his guess for five years out.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1252s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "coord"
+      ]
+    },
+    {
+      "id": "public-sector-resilience",
+      "year": 2031,
+      "headline": "Public jobs and work built on relationships last longer.",
+      "detail": "He expects public employment to hold out longest. Care, sales and work protected by long contracts may also last longer than screen-based tasks. He does not say that these occupations are permanently safe.",
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "sourceNote": "19:41, 19:48, 1:45:17, 1:47:08. Editorial: compare jobs over the five-year shortage; he gives a sequence, not an end date.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1181s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "new-material-demand",
+      "year": 2031,
+      "headline": "Investment shifts towards building things and extending healthy life.",
+      "detail": "He expects robotics, construction materials and infrastructure to gain as physical work gets cheaper. He also expects research spending on longevity to produce results. He specifies neither returns nor extra years of life.",
+      "techIds": [
+        "robots",
+        "ai",
+        "materials"
+      ],
+      "sourceNote": "1:04:59, 1:05:08, 1:06:00, 1:11:46. Editorial: a five-year checkpoint for an explicitly long-term thesis.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=3899s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation"
+      ]
+    },
+    {
+      "id": "digital-status",
+      "year": 2031,
+      "headline": "Scarce digital collectibles and virtual worlds regain appeal.",
+      "detail": "He predicts renewed demand for non-fungible tokens, digital records that identify distinct items. He thinks people may seek achievement in virtual worlds when it gets harder to compete with machines elsewhere.",
+      "techIds": [
+        "crypto",
+        "vr",
+        "ai"
+      ],
+      "sourceNote": "1:07:10, 1:07:20, 1:08:05, 1:08:14. Editorial: a five-year checkpoint for an undated market view.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4030s",
+        "date": "2026-12-10"
+      }
+    },
+    {
+      "id": "robot-ownership",
+      "year": 2036,
+      "headline": "Who owns the robots shapes who gains from higher productivity.",
+      "detail": "He expects a country’s next gains in output to depend on how many robots it has and who owns them. Selling machines could spread the gains; leasing a fleet while retaining ownership could concentrate them.",
+      "techIds": [
+        "robots",
+        "ai"
+      ],
+      "sourceNote": "18:55, 19:02, 1:26:47, 1:26:55. He says “in a decade.”",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1135s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation",
+        "poverty"
+      ]
+    },
+    {
+      "id": "national-ai-utilities",
+      "year": 2036,
+      "headline": "Every country develops an AI utility.",
+      "detail": "He expects every nation to have an AI service that functions like a public utility. He wants citizens to own it and each person to have an agent. Those are design preferences, not predicted guarantees.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "1:16:25, 1:16:33, 1:20:15. Editorial: a decade for the global claim. His proposed UK vision for 2030 is separate.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4585s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "coord"
+      ]
+    },
+    {
+      "id": "delegated-democracy",
+      "year": 2036,
+      "headline": "AI moves from checking public decisions to making them.",
+      "detail": "He thinks delegation and manipulation could change representative democracy beyond recognition. He does not set a firm date for elections to end.",
+      "techIds": [
+        "ai"
+      ],
+      "sourceNote": "1:13:31, 1:13:36, 1:13:44, 1:14:03. He suggests about ten years, then entertains twenty. This is the earlier horizon.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=4411s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "coord",
+        "misinfo"
+      ]
+    },
+    {
+      "id": "abundance",
+      "year": 2036,
+      "headline": "After a dangerous transition, people may no longer need jobs to live.",
+      "detail": "He sees a route to abundance if society navigates the disruption. In that future, digital and physical work can cover basic needs. He does not show how the proceeds reach every household.",
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "sourceNote": "3:03, 3:28, 1:37:10. Conditional: far end of the five-to-ten-year transition, not a deadline.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=183s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "poverty",
+        "automation"
+      ]
+    },
+    {
+      "id": "machine-income",
+      "year": 2036,
+      "headline": "People may receive income from machines without selling their labour.",
+      "detail": "He argues that people cannot outcompete fleets of robots and software. In the long run he sees income flowing back to people simply for being human. He does not identify an institution that will guarantee it.",
+      "techIds": [
+        "ai",
+        "robots"
+      ],
+      "sourceNote": "20:03, 20:12. Earliest point in his ten-to-twenty-year range, which extends past the game calendar.",
+      "attribution": {
+        "name": "Emad Mostaque",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1203s",
+        "date": "2026-12-10"
+      },
+      "globalIds": [
+        "automation",
+        "poverty"
+      ]
+    }
+  ]
+}

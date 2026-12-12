@@ -19,7 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Catalog partition + learning-module grouping.
- * Pure helpers for hub / sponsored / learning / library lists.
+ * Pure helpers for Warmer Sun filters and the Local Library.
  */
 
 import { slugId } from "./quest-tile.js";
@@ -199,11 +199,12 @@ export function groupIsSponsored(group) {
 }
 
 /**
- * Official channels = remote only. Library = local folder + browser import.
- * Group learning paths first, then classify each **group** as Sponsored vs Learning.
+ * Source determines the shelf. Remote filters overlap and include whole modules,
+ * without changing the publication order of the catalog or a wrapper's lesson order.
+ * `all` is the cross-source lookup list, NOT the Warmer Sun All filter (`remote`).
  *
  * @param {{ remote?: object[], local?: object[], imported?: object[] }} buckets
- * @returns {{ all: object[], sponsored: object[], learning: object[], library: object[] }}
+ * @returns {{ all: object[], remote: object[], sponsored: object[], learning: object[], companions: object[], library: object[] }}
  */
 export function partitionCatalogQuests(buckets = {}) {
   const remote = Array.isArray(buckets.remote) ? buckets.remote : [];
@@ -211,25 +212,20 @@ export function partitionCatalogQuests(buckets = {}) {
   const imported = Array.isArray(buckets.imported) ? buckets.imported : [];
   const library = [...local, ...imported];
 
-  const remoteLearning = remote.filter((e) => isLearningEntry(e));
-  const remoteOther = remote.filter((e) => !isLearningEntry(e));
-  const groups = groupLearningModules(remoteLearning);
-
-  /** @type {object[]} */
-  const sponsored = [];
-  /** @type {object[]} */
-  const learning = [];
-  for (const g of groups) {
-    const dest = groupIsSponsored(g) ? sponsored : learning;
-    if (g.wrapper) dest.push(g.wrapper);
-    dest.push(...g.entries);
+  const learning = remote.filter(isLearningEntry);
+  const hasCompanion = (e) => Boolean(e.companion || e.mission?.companion || e.tile?.companion);
+  const sponsored = new Set(remote.filter(isSponsoredEntry));
+  const companions = new Set(remote.filter(hasCompanion));
+  for (const group of catalogTopLevel(learning).groups) {
+    const members = group.wrapper ? [group.wrapper, ...group.entries] : group.entries;
+    if (groupIsSponsored(group)) members.forEach((e) => sponsored.add(e));
+    if (members.some(hasCompanion)) members.forEach((e) => companions.add(e));
   }
-  for (const e of remoteOther) {
-    if (isSponsoredEntry(e)) sponsored.push(e);
-  }
-
-  const all = [...remote, ...library];
-  return { all, sponsored, learning, library };
+  return {
+    all: [...remote, ...library], remote, library, learning,
+    sponsored: remote.filter((e) => sponsored.has(e)),
+    companions: remote.filter((e) => companions.has(e)),
+  };
 }
 
 function moduleTitleOf(entry) {
@@ -276,7 +272,8 @@ export function catalogLessonTotal(entry) {
 
 /**
  * Hub row for a portal card that has no mission body.
- * Returns null unless the record is gated or access is account/paid.
+ * A slim package listing can be open. Keep its revision for the detail request;
+ * the absence of a mission is not itself a sign-in requirement.
  * @param {object|null|undefined} e
  * @param {string} [source]
  * @param {{ canRemove?: boolean }} [opts]
@@ -285,7 +282,7 @@ export function lockedCatalogHubEntry(e, source, opts = {}) {
   if (!e || typeof e !== "object" || isModuleEntry(e) || e.mission) return null;
   const access = e.access || e.tile?.access;
   const locked = e.gated === true || access === "account" || access === "paid";
-  if (!locked) return null;
+  if (!locked && !(access === "open" && (source || e.source) === "remote")) return null;
   const id = String(e.id || "").trim();
   if (!id) return null;
   /** @type {Record<string, unknown>} */
@@ -293,7 +290,7 @@ export function lockedCatalogHubEntry(e, source, opts = {}) {
     id,
     kind: "quest",
     source: source || e.source || "remote",
-    gated: true,
+    gated: locked,
     title: String(e.title || "Quest"),
     summary: String(e.summary || ""),
     place: String(e.place || ""),
@@ -303,6 +300,8 @@ export function lockedCatalogHubEntry(e, source, opts = {}) {
     mission: null,
   };
   if (e.globalId) entry.globalId = e.globalId;
+  if (e.packageRef) entry.packageRef = e.packageRef;
+  if (e.companion && typeof e.companion === "object") entry.companion = e.companion;
   if (access === "open" || access === "account" || access === "paid") entry.access = access;
   if (e.entitlement) entry.entitlement = e.entitlement;
   if (e.isLearningModule === true) entry.isLearningModule = true;
@@ -416,7 +415,8 @@ export function groupLearningModules(entries) {
   for (const e of lessons) {
     if (claimed.has(e)) continue;
     const title = moduleTitleOf(e);
-    const key = title || "other";
+    // Unrelated standalone lessons must not form a synthetic module.
+    const key = title || `standalone:${entryId(e)}`;
     if (!map.has(key)) map.set(key, emptyGroup(key, title || null));
     map.get(key).entries.push(e);
   }
@@ -484,6 +484,30 @@ export function catalogTopLevel(entries) {
     else lessonCards.push(...g.entries);
   }
   return { groups, standalone: [...lessonCards, ...nonLearning] };
+}
+
+/**
+ * Publishers append new records; catalog cards have no publication timestamp.
+ * Show a module once, at its newest member, without reversing the lesson list.
+ */
+export function newestCatalogCards(entries, groups) {
+  const owner = new Map();
+  for (const group of groups) {
+    if (group.wrapper) owner.set(group.wrapper, group);
+    for (const entry of group.entries) owner.set(entry, group);
+  }
+  const shown = new Set();
+  const cards = [];
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const entry = entries[i];
+    const group = owner.get(entry);
+    if (!group) cards.push({ entry });
+    else if (!shown.has(group)) {
+      cards.push({ group });
+      shown.add(group);
+    }
+  }
+  return cards;
 }
 
 /**
@@ -574,18 +598,14 @@ export function sameModuleLessonOffer(mission, groups, opts = {}) {
 /**
  * Hub meta counts: modules count as 1, nested lessons do not.
  *
- * @param {{ sponsored: object[], learning: object[], library: object[] }} parts
+ * @param {{ remote: object[], library: object[] }} parts
  * @param {{ mpPick?: boolean }} [_opts] unused — friends pick lists the same tiles as solo
  */
 export function catalogHubCounts(parts, _opts = {}) {
-  const sp = catalogTopLevel(parts.sponsored || []);
-  const learn = catalogTopLevel(parts.learning || []);
+  const remote = catalogTopLevel(parts.remote || []);
   const lib = catalogTopLevel(parts.library || []);
   return {
-    sponsored: sp.groups.length + sp.standalone.length,
-    learningGroups: learn.groups.length,
-    learningLessons: (parts.learning || []).filter((e) => !isModuleEntry(e))
-      .length,
+    remote: remote.groups.length + remote.standalone.length,
     library: lib.groups.length + lib.standalone.length,
   };
 }

@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
-import { isLibraryCatalogEntry } from "../quest-catalog.js";
+import { isLibraryCatalogEntry } from "../quest-catalog.js?v=quest-sources-1";
 
 /**
  * True when a tile's access level requires payment (the `content` plan).

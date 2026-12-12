@@ -75,7 +75,7 @@ AI agents (any harness) can research a recent emTech advance and author a portab
 
 **Open a Quest by link:** **Copy link** writes `?q=<quest-id>` on the server that is serving this page (`https://ff.warmersun.com/?q=<quest-id>` on the public app, `http://127.0.0.1:8765/?q=<quest-id>` on a local server). Opening that URL on the same server launches the Quest. A link does not travel to a different server. The Quest ID does. If the page was not opened from the server, Copy link says so and does not invent an address.
 
-**Browser import (per device):** title screen → **Import Quest…** (or drop a `.json`). Lands in **Library**. Example: `test/fixtures/quests/spotlight-gene-seq.json` (also copied under `quests/`).
+**Browser import (per device):** **Start a Quest** → **Local Library** → **Import Quest…** (or drop a `.json`). Example: `test/fixtures/quests/spotlight-gene-seq.json` (also copied under `quests/`).
 
 **Share a Quest:** **Copy link** for someone on this same server, or **Copy Quest ID** when they will load it on Start a Quest. `?q=` and `?quest=` launch the exact ID on the server that served the link.
 

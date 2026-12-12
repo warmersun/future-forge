@@ -34,6 +34,7 @@ import {
   partitionCatalogQuests,
   groupLearningModules,
   catalogTopLevel,
+  newestCatalogCards,
   catalogHubCounts,
   lockedCatalogHubEntry,
   sameModuleLessonOffer,
@@ -93,7 +94,7 @@ describe("quest-catalog", () => {
     assert.equal(isLearningEntry(lesson()), true);
   });
 
-  it("keeps sponsored learning out of the Learning partition", () => {
+  it("includes sponsored learning in both filters", () => {
     const sponsoredLesson = lesson({ id: "s1", sponsorName: "Base" });
     const unsponsored = lesson({
       id: "u1",
@@ -113,9 +114,60 @@ describe("quest-catalog", () => {
     });
     assert.equal(parts.sponsored.some((e) => e.id === "s1"), true);
     assert.equal(parts.sponsored.some((e) => e.id === "module-same-day-dollars"), true);
-    assert.equal(parts.learning.some((e) => e.id === "s1"), false);
+    assert.equal(parts.learning.some((e) => e.id === "s1"), true);
     assert.equal(parts.learning.some((e) => e.id === "u1"), true);
     assert.equal(parts.library.some((e) => e.id === "local-1"), true);
+  });
+
+  it("keeps all remote cards, even without a tag, and isolates local and imported Quests", () => {
+    const id = "companion-maras-robot-shift";
+    const packageRef = { packageId: "loose-quest", questId: id, revision: `sha256:${"a".repeat(64)}` };
+    const mara = lockedCatalogHubEntry({
+      id, gated: false, access: "open", packageRef,
+      companion: { medium: "podcast", move: "prediction" },
+    }, "remote");
+    assert.equal(mara.gated, false);
+    assert.equal(catalogNeedsAccount(mara, { clerkReady: true }), false);
+    assert.deepEqual(mara.packageRef, packageRef);
+    const plain = { id: "plain", mission: { id: "plain" } };
+    const disk = { ...mara, source: "hosted" };
+    const imported = lesson({ id: "import", sponsorName: "Base" });
+    const parts = partitionCatalogQuests({ remote: [plain, mara], local: [disk], imported: [imported] });
+    assert.deepEqual(parts.remote, [plain, mara]);
+    assert.deepEqual(parts.companions, [mara]);
+    assert.deepEqual(parts.learning, []);
+    assert.deepEqual(parts.sponsored, []);
+    assert.deepEqual(parts.library, [disk, imported]);
+    assert.deepEqual(parts.all, [plain, mara, disk, imported]);
+    assert.deepEqual(catalogHubCounts(parts), { remote: 2, library: 2 });
+  });
+
+  it("interleaves modules with standalone cards by latest addition, preserving lesson order", () => {
+    const w = wrapper({ lessons: ["first", "second"], totalLessons: 2 });
+    const first = lesson({ id: "first", lesson: 1, totalLessons: 2 });
+    const second = lesson({ id: "second", lesson: 2, totalLessons: 2 });
+    first.mission.companion = { move: "prediction" };
+    const older = { id: "older", mission: {} };
+    const latest = { id: "latest", companion: { medium: "podcast" } };
+    const remote = [w, first, older, second, latest];
+    const parts = partitionCatalogQuests({ remote });
+    const cards = (pool) => newestCatalogCards(pool, catalogTopLevel(pool).groups);
+    const order = (pool) => cards(pool).map(({ group, entry }) => group?.wrapper.id || entry.id);
+    assert.deepEqual(order(parts.remote), [latest.id, w.id, older.id]);
+    assert.deepEqual(order(parts.companions), [latest.id, w.id]);
+    assert.deepEqual(order(parts.sponsored), [w.id]);
+    assert.deepEqual(order(parts.learning), [w.id]);
+    assert.deepEqual(cards(parts.companions)[1].group.entries, [first, second]);
+    assert.deepEqual(remote, [w, first, older, second, latest]);
+  });
+
+  it("does not merge unrelated lessons without a module or transfer their tags", () => {
+    const one = { id: "one", isLearningModule: true, sponsorName: "Base" };
+    const two = { id: "two", isLearningModule: true, companion: { medium: "video" } };
+    const parts = partitionCatalogQuests({ remote: [one, two] });
+    assert.deepEqual(parts.companions, [two]);
+    assert.deepEqual(parts.sponsored, [one]);
+    assert.deepEqual(catalogTopLevel(parts.learning).standalone, [one, two]);
   });
 
   it("groups lessons and attaches a wrapper for summary + order", () => {
@@ -189,8 +241,8 @@ describe("quest-catalog", () => {
       imported: [],
     });
     const counts = catalogHubCounts(parts);
-    assert.equal(counts.sponsored, 2);
-    assert.equal(counts.learningGroups, 0);
+    assert.equal(counts.remote, 2);
+    assert.equal(parts.learning.length, 5);
   });
 
   it("mpPick does not hide learning tiles from hub counts", () => {
@@ -216,9 +268,9 @@ describe("quest-catalog", () => {
     const solo = catalogHubCounts(parts);
     const mp = catalogHubCounts(parts, { mpPick: true });
     assert.deepEqual(mp, solo);
-    assert.equal(mp.learningGroups, 1);
-    assert.equal(mp.learningLessons, 1);
-    assert.equal(mp.sponsored, 2);
+    assert.equal(mp.remote, 3);
+    assert.equal(parts.learning.length, 4);
+    assert.equal(parts.sponsored.length, 4);
     assert.equal(mp.library, 1);
   });
 
@@ -237,8 +289,8 @@ describe("quest-catalog", () => {
     assert.equal(parts.sponsored.some((e) => e.id === "module-same-day-dollars"), true);
     assert.equal(parts.sponsored.some((e) => e.id === "lesson-1"), true);
     assert.equal(parts.sponsored.some((e) => e.id === "lesson-2"), true);
-    assert.equal(parts.learning.length, 0);
-    assert.equal(catalogHubCounts(parts).sponsored, 1);
+    assert.equal(parts.learning.length, 3);
+    assert.equal(catalogHubCounts(parts).remote, 1);
   });
 
   it("classifies the group as Sponsored if only a lesson is sponsored", () => {
@@ -255,7 +307,7 @@ describe("quest-catalog", () => {
     });
     assert.equal(parts.sponsored.some((e) => e.id === "module-same-day-dollars"), true);
     assert.equal(parts.sponsored.some((e) => e.id === "lesson-2"), true);
-    assert.equal(parts.learning.length, 0);
+    assert.equal(parts.learning.length, 3);
   });
 
   it("attaches lessons by wrapper lessons[] even when module titles differ", () => {
