@@ -1,0 +1,253 @@
+{
+  "schema": "future-forge.quest-tile/v1",
+  "kind": "quest",
+  "id": "companion-maras-robot-shift",
+  "version": 1,
+  "title": "The Robot That Took Mara’s Shift",
+  "summary": "The factory robot took Mara’s shifts. Now the owner will rent it to her crew for $2 an hour. Local schools need desks repaired, but hardly any of the parts match.",
+  "author": {
+    "name": "Future Forge",
+    "note": "Independent companion to The Beyond Tomorrow Podcast."
+  },
+  "createdAt": "2026-12-11T21:56:57-07:00",
+  "tags": [
+    "companion",
+    "podcast",
+    "robots",
+    "automation"
+  ],
+  "placement": {
+    "mode": "library-only"
+  },
+  "access": "open",
+  "predictionBankId": "mostaque-beyond-tomorrow-2026",
+  "spotlight": {
+    "techId": "robots",
+    "advanceTitle": "A factory robot can put different parts in order and move the cart.",
+    "advanceSummary": "At a car plant, a humanoid robot picked parts from different positions, placed them in the right slots and moved a cart. The demonstration did not show that the robot could do any job for $2 an hour.",
+    "asOf": "2026-12",
+    "encourageCopy": "How could Mara’s crew earn steady pay from the robot that took their shifts, at a price schools can afford?"
+  },
+  "research": {
+    "topic": "What changes when the workers who lose a shift can hire the same robot?",
+    "bullets": [
+      "At 15:13 Mostaque predicts a robot capability and operating cost. At 18:55 and 1:26:47 he distinguishes output from ownership. At 1:20:15 he proposes a British model of collective ownership, not a guaranteed outcome.",
+      "The International Federation of Robotics counted 4,664,000 industrial robots in operation worldwide in 2024. This is not a count of humanoids or jobs lost.",
+      "The desk factory, access terms, repair market and workers are fictional. The demonstrations below establish narrower tasks."
+    ],
+    "sources": [
+      {
+        "title": "\"Should Normal People Be Scared of AI?\" Emad Mostaque Warns: ‘’YES’’",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ",
+        "accessed": "2026-12-11"
+      },
+      {
+        "title": "Mostaque on robot ownership and productivity",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=1135s",
+        "accessed": "2026-12-11"
+      },
+      {
+        "title": "Mostaque on owning versus leasing a fleet",
+        "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ&t=5207s",
+        "accessed": "2026-12-11"
+      },
+      {
+        "title": "International Federation of Robotics · Global Robot Demand in Factories Doubles Over 10 Years",
+        "url": "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years",
+        "accessed": "2026-12-11"
+      },
+      {
+        "title": "NTU Singapore · Autonomous chair assembly",
+        "url": "https://www.ntu.edu.sg/news/detail/a-robot-by-ntu-singapore-autonomously-assembles-an-ikea-chair",
+        "accessed": "2026-12-11"
+      },
+      {
+        "title": "Figure · Production at BMW",
+        "url": "https://www.figure.ai/news/production-at-bmw",
+        "accessed": "2026-12-11"
+      },
+      {
+        "title": "Figure · Figure 03 arrives at BMW",
+        "url": "https://www.figure.ai/news/f-03-at-bmw",
+        "accessed": "2026-12-11"
+      }
+    ]
+  },
+  "globalId": "automation",
+  "grounding": "## Technology\n- **emTech:** robots\n- **Product category:** A workshop robot that positions parts and fastens them in a known pattern.\n\n## Capabilities\nA robot can repeat an assembly sequence when parts fit and someone has checked the setup. A camera can locate a hole. It cannot tell from a surface image alone that a used joint will hold.\n\n## Trends & predictions\nIn 2018 a university team assembled one chair design with two robot arms. In 2025 Figure reported over 90,000 parts loaded on a car line. In 2026 it demonstrated sorting parts into sequence and moving a cart. These were different tasks, not a measured march toward a percentage of human work. Mostaque’s 2028 forecast is much broader.\n\n## Milestone\nOnly at fictional Larkspur Bend in 2028, the crew can rent one robot for four hours per evening at $2 per operating hour. It can align and fasten sound, pre-cut desk parts that fit a pattern it knows. The crew can sell the work. This is a scenario assumption, not a commercial offer.\n\n## Unlocks Use Case(s)\nA small crew can run short batches or rebuild desks from compatible returns without buying a machine. It still needs to find, prepare or adapt enough pieces to make each paid session worthwhile.\n\n## Applications\nConsider different routes. A vision model might group candidate parts by measured hole spacing across schools, with a person checking fit. A local printer could make a reusable guide that locates awkward pieces for a known pattern. Sensors could log actual machine time against completed jobs. Credit other ways to bridge the gap between varied returns and repeatable work. Look for how the capabilities work together, not a list of tools.\n\n## Honest limits\nThe robot cannot design a repair, cut a new panel, certify a used frame or handle any task on request. Reject damaged parts or route them to someone qualified. A printed guide is not a tested structural joint. Count preparation, supervision, collection, rejected work, materials and rework as well as rental. No assured volume, free labour, exclusive access beyond the offer or automatic transfer of ownership. Reward credible pay for the crew after costs, a way for others without capital to earn too, and desks the school can safely use within a repair budget. A new law, a pile of output or the owner’s savings alone does not pay the crew.",
+  "companion": {
+    "medium": "podcast",
+    "move": "prediction",
+    "source": {
+      "show": "The Beyond Tomorrow Podcast with Julian Issa",
+      "title": "\"Should Normal People Be Scared of AI?\" Emad Mostaque Warns: ‘’YES’’",
+      "url": "https://youtu.be/AQj6sNDlLF8?si=qQ69uM6BottrQWjQ",
+      "published": "2026-12-10",
+      "cue": "15:13",
+      "speaker": "Emad Mostaque",
+      "hosts": [
+        "Julian Issa"
+      ]
+    },
+    "claim": "Mostaque predicts that in 2028 a humanoid robot will be able to do nearly all human work for about $2 an hour.",
+    "quote": "The year after a Tesla Optimus robot will be able to do 98% of what a human can do for $2 an hour.",
+    "interpretation": "“The year after” means 2028. Later he asks who will own the machines. This story gives the people who lost their shifts a chance to rent one, not the money to buy it.",
+    "evidence": {
+      "status": "prediction",
+      "horizon": "2028",
+      "limits": "He gives neither a list of tasks behind 98% nor a full cost breakdown. An operating cost is not a rental quote. The evening offer and the desk factory are fictional.",
+      "reviewed": "2026-12-11"
+    },
+    "collaboration": "independent",
+    "invitation": "How could Mara’s crew earn steady pay from the robot that took their shifts, at a price schools can afford?",
+    "exploration": {
+      "version": 1,
+      "focus": "A cheap hour of robot time and an hour of paid work for Mara are two different things.",
+      "bridge": "The factory earns money on identical desks. Schools need one repair at a time. Mara knows which work the factory refuses. She has four hours on the same machine and no share in the factory.",
+      "premise": {
+        "mode": "assumed",
+        "bankId": "mostaque-beyond-tomorrow-2026",
+        "statement": "For this Quest, assume Mara’s crew can rent the factory robot for four hours each evening at $2 an hour. It can line up and fasten matching desk parts. The crew keeps what’s left after costs.",
+        "grants": [
+          {
+            "trendId": "bt-robot-work",
+            "milestoneId": "mara-evening-bench",
+            "scope": "From 2028 the crew can rent one factory robot for up to four hours each evening at $2 per operating hour. It aligns and fastens sound, pre-cut desk parts that fit a pattern it knows.",
+            "limits": "The robot does not find matching pieces, design new joints or decide whether an old desk is safe. The crew pays its other costs and has no guaranteed orders or second machine."
+          }
+        ]
+      },
+      "pressureLinks": {
+        "local": {
+          "connection": "The crew lost their shifts. Each evening starts with a rental bill.",
+          "criterion": "Trace an order from a school to money the crew keeps after transport, preparation, parts and machine time. Look for a reason the next order will pay too."
+        },
+        "global": {
+          "connection": "The people who can buy machines can keep the gains. Other crews face the same barrier as Mara.",
+          "criterion": "Show what a second crew without money for a robot can use, control or sell. Explain why a customer or machine owner would participate without relying on a one-off favour."
+        },
+        "support": {
+          "connection": "Schools cannot spend their repair money twice on the same desk.",
+          "criterion": "Make it clear how the school gets a stable desk within its budget and who catches or pays for a bad fit before a pupil uses it."
+        }
+      },
+      "challenges": {
+        "nature": {
+          "connection": "Some old panels look sound until the crew checks their edges.",
+          "question": "Half of tonight’s tops are split around the screw holes. What can the crew still deliver without putting a weak desk in a classroom?"
+        },
+        "moloch": {
+          "connection": "The owner sees which repairs make money and controls the machine.",
+          "question": "The factory starts bidding for the easiest repairs. What does the crew still have that schools will pay for?"
+        },
+        "ethicist": {
+          "connection": "Matching parts and collecting desks take time even when the robot sits idle.",
+          "question": "One worker spent all afternoon finding parts for tonight’s batch. If only finished desks earn money, how does that worker get paid?"
+        },
+        "stakeholder": {
+          "connection": "The school has money for repairs, not replacements.",
+          "question": "A repaired desk wobbles the next morning. Who puts it right, and what does that leave in the pay packet?"
+        }
+      },
+      "reflectionPrompt": "If the crew owned the robot tomorrow, which part of your invention would they still need to earn a living?"
+    }
+  },
+  "mission": {
+    "id": "companion-maras-robot-shift",
+    "globalId": "automation",
+    "title": "The Robot That Took Mara’s Shift",
+    "place": "Larkspur Bend desk factory (fictive)",
+    "startYear": 2028,
+    "collapseYear": 2034,
+    "yearsPerTurn": 1,
+    "pressure": {
+      "local": {
+        "label": "Lost pay",
+        "description": "Mara’s crew needs money left over after each batch covers the work, parts and robot time.",
+        "pressure": 3,
+        "pressureRise": 1,
+        "winMax": 1
+      },
+      "global": {
+        "label": "Ownership gap",
+        "description": "Other crews cannot afford their own robot. They need a way to earn from machines they do not own.",
+        "pressure": 2,
+        "pressureRise": 1,
+        "winMax": 1
+      },
+      "support": {
+        "label": "School trust",
+        "description": "Schools can afford one repair per desk. A wobbly desk costs them a second repair or a classroom seat.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      }
+    },
+    "scene": "Mara’s crew lost their shifts when a robot took over desk assembly at Larkspur Bend. They can rent it for four hours each evening at $2 an hour. Schools nearby can pay for repairs, but their broken desks come in different sizes. The robot only knows how to put matching parts together.",
+    "briefMd": "## The place\n\nMara checks Friday’s pay slip. She and her crew used to build school desks at Larkspur Bend. This week the factory shipped every order without giving them a single shift.\n\nThe owner offers them the same robot for four hours each evening at $2 an hour. They can keep what they earn. They’ll have to find their own customers.\n\nMara knows who’s waiting. Local schools have stacks of broken desks and just enough money for repairs. The factory turned them down.\n\nEvery stack is different. A good top from one desk might fit the legs of another, but the holes rarely line up. The robot only knows the patterns it learned at the factory.\n\n## The bigger problem\n\nFactories around the world used more than 4.6 million industrial robots in 2024. When a machine does more work, its owner can earn more even as the people it replaces lose their pay.\n\n## A hint\n\nThe school pays for a desk it can put back in a classroom. Who pays for the evenings when nothing fits?\n",
+    "briefBeats": [
+      {
+        "id": "place-1",
+        "role": "place",
+        "title": "The place",
+        "bodyMd": "Mara checks Friday’s pay slip. She and her crew used to build school desks at Larkspur Bend. This week the factory shipped every order without giving them a single shift.",
+        "imageUrl": "assets/companion-maras-robot-shift/place-1.jpg"
+      },
+      {
+        "id": "place-2",
+        "role": "place",
+        "title": "The place",
+        "bodyMd": "The owner offers them the same robot for four hours each evening at $2 an hour. They can keep what they earn. They’ll have to find their own customers.",
+        "imageUrl": "assets/companion-maras-robot-shift/place-2.jpg"
+      },
+      {
+        "id": "place-3",
+        "role": "place",
+        "title": "The place",
+        "bodyMd": "Mara knows who’s waiting. Local schools have stacks of broken desks and just enough money for repairs. The factory turned them down.",
+        "imageUrl": "assets/companion-maras-robot-shift/place-3.jpg"
+      },
+      {
+        "id": "place-4",
+        "role": "place",
+        "title": "The place",
+        "bodyMd": "Every stack is different. A good top from one desk might fit the legs of another, but the holes rarely line up. The robot only knows the patterns it learned at the factory.",
+        "imageUrl": "assets/companion-maras-robot-shift/place-4.jpg"
+      },
+      {
+        "id": "strain-1",
+        "role": "strain",
+        "title": "The bigger problem",
+        "bodyMd": "Factories around the world used more than 4.6 million industrial robots in 2024. When a machine does more work, its owner can earn more even as the people it replaces lose their pay.",
+        "imageUrl": "assets/companion-maras-robot-shift/strain-1.jpg"
+      },
+      {
+        "id": "hint-1",
+        "role": "hint",
+        "title": "A hint",
+        "bodyMd": "The school pays for a desk it can put back in a classroom. Who pays for the evenings when nothing fits?",
+        "imageUrl": "assets/companion-maras-robot-shift/hint-1.jpg"
+      },
+      {
+        "id": "job-1",
+        "role": "job",
+        "title": "Your job",
+        "bodyMd": "How could Mara’s crew earn steady pay from the robot that took their shifts, at a price schools can afford?",
+        "imageUrl": "assets/companion-maras-robot-shift/job-1.jpg"
+      }
+    ],
+    "stakeholder": "Mara, a desk assembler who lost her shifts",
+    "suggested": [
+      "robots",
+      "ai",
+      "print3d",
+      "iot"
+    ],
+    "suggestedWhy": {
+      "robots": "A robot can fasten matched parts in small batches, helping the crew recover Lost pay.",
+      "ai": "AI can match spare parts across schools so more crews can share paid orders and narrow the Ownership gap.",
+      "print3d": "A 3D printer can make a guide to check hole spacing before assembly, protecting School trust.",
+      "iot": "Sensors can record the time each crew uses so they can split the rent fairly and narrow the Ownership gap."
+    }
+  }
+}
