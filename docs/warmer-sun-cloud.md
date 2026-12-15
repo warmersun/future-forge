@@ -11,7 +11,7 @@
 | **game** | `npm start` → `server.mjs` | Future Forge engine as it was before this branch. Self-host, Invent Night, unsigned play. No Clerk, no Neon. |
 | **portal** | Neon Function `cloudapi` (`neon.portal.ts`) | Warmer Sun Cloud **HTTP APIs** (Clerk, Neon, quest boards, webhooks). No game UI. Live at **`https://cloud.warmersun.com`**. |
 
-Do not run both on port 8765. Render runs **game** (`FF_CLOUD_AI=1`, `FF_XAI_API_KEY`, `FF_TYPESAFE_API_KEY`); **portal** is the Neon Function and needs no service.
+Do not run the local game and the local portal on port 8765 together. The playable game is a long-running Node process (`npm start`). The hosted portal API is the Neon Function `cloudapi` and needs no separate service.
 
 Letter IDs that are **done** are in the repo. **Ready** means the next work is code, not a vendor search. That bucket is empty: every feature we could write on Clerk + Neon is **done**. **Todo** waits on **another building block** (a vendor or ops pick). Until we provision one, nothing moves to Ready.
 
@@ -33,13 +33,13 @@ Orgs that pay are **companies, clubs that commercialize, consultancies, other ho
 
 | Piece | Today |
 |--------|--------|
-| Identity | Clerk (`user_…`). Optional. Sign in chip on **game**; form on the Account Portal **`https://accounts.warmersun.com/sign-in`**. |
+| Identity | Clerk (`user_…`). Optional. Production keys (`pk_live_` / `sk_live_`) are live on the Function. On `https://ff.warmersun.com` the game loads Clerk and signs in at **`https://accounts.warmersun.com/sign-in`**. Every other host never loads Clerk; Sign in opens **`https://warmersun.com/portal/signin`** and finishes a device code against `https://cloud.warmersun.com`. |
 | Play | Works unsigned. Self-host needs no Clerk. |
 | Progress | `localStorage` always (cache). Signed-in + portal `DATABASE_URL`: `solved_quests` + `runs` in Neon after [A2](#A2) import / later holds. Quest log: [C1](#C1). Continue board: [C3](#C3). |
 | Daily | A **Learning** module (`isLearningModule`), not a UTC rotation. Play it from the Learning hub. Ranked on that tile’s [D1](#D1) board. |
-| Lessons | Quest tiles with `isLearningModule`. Tutor UI gated by [A1](#A1). No paywall ([B1](#B1) todo). Cloud progress via [C1](#C1) / [C3](#C3). |
+| Lessons | Quest tiles with `isLearningModule`. Tutor UI gated by [A1](#A1). The Content subscription is coming later ([B1](#B1)). Today a sign-in is enough. Cloud progress via [C1](#C1) / [C3](#C3). |
 | Friends | Rooms + WebSocket on **game**. Signed-in players send Clerk names ([E4](#E4)). Unsigned stays per-room names. |
-| Money | None in software as a copyright fee. `COMMERCIAL.md` states that the GPL allows commercial use and education use. A hosted subscription is a service, not a copyright license. Clerk Billing is unused. |
+| Money | None in software as a copyright fee. `COMMERCIAL.md` states that the GPL allows commercial use and education use. A hosted subscription is a service, not a copyright license. Clerk Billing is on. The Content plan (`content`, $48 USD/month or $480 USD/year) is in place, and the public site marks that subscription **coming later**. Hosted AI is a separate $20 Stripe top-up. |
 | Database | **Neon Postgres** (branch `proud-hill-53375382/main`, `us-east-2`; `DATABASE_URL` is injected into the Function). Cloud tables from `js/server/db/*.sql`. Usage JSONL is still only operator cost logs. |
 
 **Implementation default for almost everything below**
@@ -62,7 +62,7 @@ Three buckets. **Done** is in the repo or provisioned. **Ready** means a buildin
 
 | Item | Where |
 |------|--------|
-| Optional Sign in / Sign out | `js/auth.js`. Hosted game uses the Account Portal. Other hosts use the device handshake. `GET /signin` only finishes that handshake. |
+| Optional Sign in / Sign out | `js/auth.js`. Hosted game (`ff.warmersun.com`) loads Clerk and uses the Account Portal at `https://accounts.warmersun.com/sign-in`. Every other host never loads Clerk. `https://warmersun.com/portal/signin` mounts Clerk's own component and finishes the device handshake against the Function. |
 | [**A1**](#A1) catalog/tutor account door | `js/server/cloud-gate.mjs` — strip `aiTutorContext` unsigned; tutor `401`; Learning lock |
 | **App host** = **portal** | Neon Function `cloudapi` on `proud-hill-53375382/main`. Live: `https://cloud.warmersun.com`. [H](#H). |
 | `GET /api/health` `clerk` + `db` blocks, `GET /api/me`, JWT on expensive POSTs | `portal/functions/cloud-api.mjs`, `js/server/clerk-auth.mjs` |
@@ -82,7 +82,7 @@ Three buckets. **Done** is in the repo or provisioned. **Ready** means a buildin
 | [**E8**](#E8) Display name / hide email | profile hideEmail; public page never includes email; `POST /api/report` |
 | Clerk → DB webhooks | `POST /api/webhooks/clerk` verifies Svix; user.deleted cascades Neon rows |
 | [**C3**](#C3) Continue the board | `PUT/GET /api/me/run-state` — pathway board, play state, and chats; strips data-URL art; Continue on title |
-| Clerk app **Warmer Sun Cloud** (dev keys) | Dashboard + Function env |
+| Clerk app **Warmer Sun Cloud** (production keys on the Function) | Dashboard + Function env |
 | Neon project (branch `proud-hill-53375382/main`) | Injected into the Function; no connection string in the repo |
 | Neon agent skills | `.agents/skills/neon`, `neon-postgres` |
 | No ORM; Clerk = identity, Neon = Postgres only | [Decisions locked](#decisions-locked) |
@@ -100,8 +100,8 @@ The first stack was Clerk identity + Neon + portal on Neon Functions. That is **
 
 | Building block | What to pick | Then Ready |
 |----------------|--------------|------------|
-| **Clerk production** | Claim the app; `pk_live_` / `sk_live_`; production instance | Real users on a public origin. Not a lettered feature — ops so Cloud is not on keyless dev keys. |
-| **Clerk Billing** | Enable Billing; create the paid `cloud` plan (ignore `free_user`); `subscription.*` webhooks | [B1](#B1) paid modules. [B2](#B2) quota code is in; it stays dark until this plan exists. |
+| **Clerk production** | **Done.** `pk_live_` / `sk_live_` on the Function. | Real users on warmersun.com. |
+| **Clerk Billing** | **Done.** Content plan slug `content` ($48 USD/month or $480 USD/year). The public site marks the subscription coming later. Hosted AI is the $20 Stripe top-up, not a Clerk `cloud` plan. | [B1](#B1). [B2](#B2) quota is live for top-ups. |
 | **Clerk Organizations** | Enable Orgs (with Billing) | [F2](#F2) company seats. Only when a company asks with money. |
 | **Gated catalog CDN** | **Done — private Neon bucket.** The Function reads it with the branch's Object Storage credentials; nothing ships to the browser. | Superseded the here.now passworded-Site / Drive idea: there is no shared secret to leak. |
 | **Marketing surface** | Where `warmersun.com` is served; optional `/cloud` 302 | A Learning tile on the marketing site; [E1](#E1) `warmersun.com/u/…`. In-game pages are already **done**. |
@@ -111,8 +111,7 @@ The first stack was Clerk identity + Neon + portal on Neon Functions. That is **
 
 | Item | Why it is todo |
 |------|----------------|
-| **Clerk production** instance | Claim the keyless app; `pk_live_` / `sk_live_`; custom domain |
-| [**B1**](#B1) Paid lesson modules | Clerk **Billing** not enabled |
+| [**B1**](#B1) Public content subscription | Plan is in Clerk. The site says it is coming later. Today catalog content needs a sign-in. |
 | [**F2**](#F2) Company seats on our Cloud | Clerk Organizations + Billing not on |
 | Observability beyond console | Neon Function logs today |
 | Optional: `warmersun.com/cloud` redirect | Ops after first deploy |
@@ -131,7 +130,7 @@ The first stack was Clerk identity + Neon + portal on Neon Functions. That is **
 
 #### Access wording (source of truth)
 
-The tile's `access` field decides, not the id prefix and not `isLearningModule`. Core invent and any quest or module with `access: "open"` (learning modules included) use **"No account needed to invent"** (signup optional) on self-host, and are playable for free with TypeSafe Jev once signed in on hosted. Quests and modules with `access: "account"`, and remote learning tiles that leave `access` unset, use **"Free signup. No card."** `access: "paid"` that bills the player needs the **Content** plan (`FF_CONTENT_PLAN_SLUGS`, default `content`, $8 USD/month or $80 USD/year). Sponsored tiles and `entitlement: "catalog.free"` stay sign-in only. Hosted AI offers two tiers: **Free (TypeSafe Jev)** for every signed-in account (feasibility, crisis impact, and pathway evaluations at 0 credits) and **Premium (xAI Grok)** via $20 Stripe Payment Link top-ups (usage resets to 15,000 points for full AI co-inventor, voice mode, images, and TTS), separate from the Content subscription.
+The tile's `access` field decides, not the id prefix and not `isLearningModule`. Core invent and any quest or module with `access: "open"` (learning modules included) use **"No account needed to invent"** (signup optional) on self-host, and are playable for free with TypeSafe Jev once signed in on hosted. Quests and modules with `access: "account"`, and remote learning tiles that leave `access` unset, use **"Free signup. No card."** `access: "paid"` that bills the player needs the **Content** plan (`FF_CONTENT_PLAN_SLUGS`, default `content`, $48 USD/month or $480 USD/year). The public site marks that subscription coming later. Today, catalog content only needs a sign-in. Sponsored tiles and `entitlement: "catalog.free"` stay sign-in only. Hosted AI offers two tiers: **Free (TypeSafe Jev)** for every signed-in account (feasibility, crisis impact, and pathway evaluations at 0 credits) and **Premium (xAI Grok)** via $20 Stripe Payment Link top-ups (usage resets to 15,000 points for full AI co-inventor, voice mode, images, and TTS), separate from the Content subscription.
 
 Other docs and marketing copy must link here instead of restating the rule.
 
@@ -162,16 +161,17 @@ Other docs and marketing copy must link here instead of restating the rule.
 Lessons are quest tiles with a tutor (`isLearningModule`, `module`, `lesson`, `totalLessons`). Paid is a **catalog entitlement**, not a new game mode.
 
 <a id="B1"></a>
-### B1. Free shelf + paid modules — **todo** (Clerk Billing)
+### B1. Free shelf + paid modules — **coming later** (Content plan is in place)
+
+**Status.** The Clerk Content plan is in place: slug `content`, $48 USD/month or $480 USD/year, with a 3-day free trial. The public site marks that subscription **coming later**. Today, catalog content only needs a sign-in. Hosted AI is the separate $20 Stripe top-up, not this plan. The retired Clerk `cloud` plan is not the content gate.
 
 **Idea.** Lesson 1 of a module (or a named “open” set) is free with an account. The rest of the module is a paid pack: *Inventing with gene sequencing*, *Power as abundance*, etc. The invent job stays inventing — you are not buying a certificate.
 
 **How.**  
-- Tile field `entitlement` (string), e.g. `"lesson.gene-seq"` or `"catalog.free"`.  
-- Clerk **Billing**: two plans to start — **Cloud Free** (account, free lessons, modest AI) and **Cloud** (paid modules, higher AI). Optional add-on packs later.  
-- Server checks `has({ plan, feature })` from Clerk **or** a local entitlements table filled by Billing webhooks (`subscription.*`). Same check on **start-run** and **tutor co-invent**, not only on the hub. Hub price chip is cosmetic.  
-- Hub: paid cards show a price / “Included in Cloud”. Click without plan → Clerk `<PricingTable />` or Checkout. After pay, webhook → user can start.  
-- Self-host without Clerk: all local `quests/` tiles playable (operator’s catalog, operator’s AI bill). Paywall is **Warmer Sun Cloud’s** catalog, not the engine.
+- Tile field `access: "paid"` is the content gate. `entitlement: "catalog.free"` keeps a sponsored tile on sign-in only.  
+- The Content plan unlocks `access: "paid"` bodies. It does not grant hosted AI points.  
+- Server checks the Content entitlement from Clerk Billing webhooks (`subscription.*`). Same check on **start-run** and **tutor co-invent**, not only on the hub.  
+- Self-host without Clerk: all local `quests/` tiles playable (operator’s catalog, operator’s AI bill). The paywall is **Warmer Sun Cloud’s** catalog, not the engine.
 
 <a id="B2"></a>
 ### B2. Meter AI usage & Free Jev tier — **done** (Unified Grok top-up + Free Jev)
@@ -180,7 +180,7 @@ Lessons are quest tiles with a tutor (`isLearningModule`, `module`, `lesson`, `t
 
 **How.** When `FF_CLOUD_AI=1`, game holds `FF_XAI_API_KEY` and `FF_TYPESAFE_API_KEY`, and routes each AI request by `body.aiEngine` (`"jev"` | `"grok"`):
 - **Free (`aiEngine: "jev"`)**: Allowed for evaluation modes (`DECISIONS_API_ALLOWED_MODES`). Skips credit reservation and verifies the user's Clerk JWT via portal `GET /api/me` with a short-TTL bounded cache (`js/server/hosted-account-cache.mjs`). Unsigned calls return **401** (`sign_in_required`); Grok-only modes return **403** (`decisions_api_mode_disabled`).
-- **Premium (`aiEngine: "grok"`, or Grok-only endpoints `/api/vision`, `/api/idea-image`, `/api/tts`, `/api/co-invent-voice/session`)**: Game asks portal to reserve before each live call. Portal checks the user's top-up ledger row in Neon (`ai_usage_period` at `1970-01-01T00:00:00.000Z`, `spent_points` + `held_points`). Paid catalog bodies are a separate check: the $8 USD/month or $80 USD/year Clerk **Content** plan (`contentEntitled`). Each $20 Stripe Payment Link purchase (`POST /api/webhooks/stripe`) resets `spent_points` to `0`, giving `FF_CLOUD_AI_BUDGET` (default 15,000 points). Text counts `FF_QUOTA_TEXT_IN_PER_KTOK` and `FF_QUOTA_TEXT_OUT_PER_KTOK` points per started 1,000 tokens (defaults 2 and 6). An image is `FF_QUOTA_IMAGE` points (default 20). TTS is `FF_QUOTA_TTS_PER_KCHAR` points per started 1,000 characters (default 15). Voice is `FF_QUOTA_VOICE_PER_MIN` points per started minute (default 80, $0.08). A text hold is the input blocks plus `FF_QUOTA_TEXT_MAX_OUT` (default 8192) plus `FF_QUOTA_TEXT_HOLD` reasoning headroom (default 20). Settle charges no more than that hold and no more than the remaining budget. A rate of 0 makes that modality free against the quota. TTS cache hits count as 0. Unsigned calls or accounts that have not topped up return **402** (with `topUpUrl` and `jevAvailable`). A hold the remaining budget cannot cover returns **429** (also with `topUpUrl` and `jevAvailable`). Settle needs the reservation’s user id and settle token. Room reserves need a grant from `GET /api/me`, signed with a key that stays in Neon. Denied calls do not fall through to the local co-inventor. Top-up link (`FF_STRIPE_TOPUP_URL` with `?client_reference_id=<clerk_user_id>`) is surfaced in the game UI next to the AI usage meter and in the credit-depletion modal; Content subscription lives at portal `GET /subscribe`.
+- **Premium (`aiEngine: "grok"`, or Grok-only endpoints `/api/vision`, `/api/idea-image`, `/api/tts`, `/api/co-invent-voice/session`)**: Game asks portal to reserve before each live call. Portal checks the user's top-up ledger row in Neon (`ai_usage_period` at `1970-01-01T00:00:00.000Z`, `spent_points` + `held_points`). Paid catalog bodies are a separate check: the $48 USD/month or $480 USD/year Clerk **Content** plan (`contentEntitled`). The public site marks that subscription coming later. Each $20 Stripe Payment Link purchase (`POST /api/webhooks/stripe`) resets `spent_points` to `0`, giving `FF_CLOUD_AI_BUDGET` (default 15,000 points). Text counts `FF_QUOTA_TEXT_IN_PER_KTOK` and `FF_QUOTA_TEXT_OUT_PER_KTOK` points per started 1,000 tokens (defaults 2 and 6). An image is `FF_QUOTA_IMAGE` points (default 20). TTS is `FF_QUOTA_TTS_PER_KCHAR` points per started 1,000 characters (default 15). Voice is `FF_QUOTA_VOICE_PER_MIN` points per started minute (default 80, $0.08). A text hold is the input blocks plus `FF_QUOTA_TEXT_MAX_OUT` (default 8192) plus `FF_QUOTA_TEXT_HOLD` reasoning headroom (default 20). Settle charges no more than that hold and no more than the remaining budget. A rate of 0 makes that modality free against the quota. TTS cache hits count as 0. Unsigned calls or accounts that have not topped up return **402** (with `topUpUrl` and `jevAvailable`). A hold the remaining budget cannot cover returns **429** (also with `topUpUrl` and `jevAvailable`). Settle needs the reservation’s user id and settle token. Room reserves need a grant from `GET /api/me`, signed with a key that stays in Neon. Denied calls do not fall through to the local co-inventor. Top-up link (`FF_STRIPE_TOPUP_URL` with `?client_reference_id=<clerk_user_id>`) is surfaced in the game UI next to the AI usage meter and in the credit-depletion modal; Content subscription lives at portal `GET /subscribe`.
 - Setting `FF_DECISIONS_API_ONLY=1` on the game server continues to work as an operator override that locks the whole instance to Jev.
 
 <a id="B3"></a>
@@ -375,13 +375,13 @@ They do **not** need a paid license to self-host. We still **do not build classr
 
 ## Suggested order (if we do any of this)
 
-Items 1–7 are **done**. Remaining wait on a **next building block** (Clerk Billing, production instance, object storage, marketing surface).
+Items 1–7 are **done**. Production Clerk keys and the Content plan are in place. The public content subscription is coming later.
 
 1. **`runs` log + first-sign-in import** ([C1](#C1), [C4](#C4), [A2](#A2)) — **done**  
 2. **Per-quest boards** ([D1](#D1)) — **done**  
 3. **Achievements + profile privacy** ([C2](#C2), [E1](#E1)) — **done** (in-game; `warmersun.com/u/…` is **todo**)  
-4. **AI quota** ([B2](#B2)) — **done** (paid plan, configurable budget). Stays dark until the Clerk `cloud` plan exists.  
-5. **Paid lesson entitlements** ([B1](#B1)) — **todo** Clerk Billing  
+4. **AI quota** ([B2](#B2)) — **done**. Hosted Grok is the $20 Stripe top-up. The retired Clerk `cloud` plan is not the quota gate.  
+5. **Paid lesson entitlements** ([B1](#B1)) — Content plan is in Clerk. The public subscription is coming later.  
 6. **Friends identity** ([E4](#E4)) — **done**; gallery ([E5](#E5)) **dropped** (use [D1](#D1) boards)  
 7. **Continue board** ([C3](#C3)) — **done**  
 8. **Org seats** ([F2](#F2)) — **todo**; only when a company asks with money
@@ -408,7 +408,7 @@ If a feature’s main customer is a teacher, it does not belong in Warmer Sun Cl
 - Username required, or “Tamas S.” from Clerk?  
 - How brutal is the AI free cap? (This is a cost decision.)
 
-Identity, quest log, per-quest boards, Continue, and the portal host are **done**. Nothing is **ready**. Next is a building block, not a feature: Clerk production, Clerk Billing ([B1](#B1)), or the marketing surface.
+Identity, quest log, per-quest boards, Continue, the portal host, production Clerk keys, and the Content plan are **done**. The public content subscription ([B1](#B1)) is coming later. Today, catalog content only needs a sign-in.
 
 ---
 
@@ -419,7 +419,7 @@ These are settled. Do not re-open them in implementation.
 1. **No ORM.** This repo is vanilla JS, not TypeScript. Skip Drizzle, Prisma, and the rest. Talk to Neon with a Postgres driver (`pg` or `postgres`) and plain SQL (`CREATE TABLE`, migrations as `.sql` files under `js/server/db/`). Typed query builders buy nothing here.
 2. **Clerk is identity; Neon is only Postgres.** Do not enable Neon Auth (or Supabase Auth, or a second user table that pretends to be login). Session JWT we already verify is the user. Neon stores `runs`, achievements, quest scores — keyed by `clerk_user_id`.
 3. **The Cloud host is the gate.** The catalog lives in a **private Neon bucket**; only **portal** (the Function) holds the bucket credential. Neon, Clerk verify, and entitlements live **on portal**, not on here.now. Live xAI (co-inventor, Imagine, TTS) is **game**, not portal. **game** (self-host) never calls the portal. Details: [H](#H).
-4. **The portal host is the Neon Function `cloudapi`** (`neon.portal.ts`, `neon functions deploy`), not a long-running service. **game** is still a long-running Node process on Render (`render.yaml`). Funnel on this machine was a laptop prototype. Optional: `https://warmersun.com/cloud` 302s to the game URL.
+4. **The portal host is the Neon Function `cloudapi`** (`neon.portal.ts`, `neon functions deploy`), not a long-running service. **game** is a long-running Node process (`npm start`). This repo has no `render.yaml`. A laptop tunnel was a prototype, not the hosted portal. Optional: `https://warmersun.com/cloud` 302s to the game URL.
 
 ---
 
@@ -462,27 +462,27 @@ Browser
 **Neon Function** (`neon.portal.ts`, project `proud-hill-53375382`, branch `main`):
 
 1. **cloudapi.** Source `portal/functions/cloud-api-entry.mjs`. Env: Clerk keys, `CLERK_WEBHOOK_SECRET`, `FF_API_SECRET`, `FF_PORTAL_UI_URL=https://warmersun.com/portal/`, `FF_PUBLIC_ORIGIN=https://cloud.warmersun.com`, `FF_CLOUD_PLAN_SLUGS`, `FF_CONTENT_PLAN_SLUGS`, `FF_CLOUD_AI_BUDGET`, and the `FF_QUOTA_*` rates. **No `DATABASE_URL`** — Neon injects the branch URL. **No `FF_XAI_API_KEY`.** Custom domain `cloud.warmersun.com` (branch-scoped, bound to this one Function). Deploy: `neon deploy --config neon.portal.ts --env <env-file> --project-id proud-hill-53375382 --branch main --no-env-pull`. `neon.portal.ts` rejects that deploy if `FF_CONTENT_PLAN_SLUGS` is unset. After this code is deployed, a missing variable still means slug `content`.
-2. **Game** (Render Web Service, `render.yaml`). Start `npm start`. Env: `FF_TRUST_PROXY=1`, `FF_CLOUD_AI=1`, `FF_PORTAL_QUESTS=1`, `FF_XAI_API_KEY`, `FF_PORTAL_URL=https://cloud.warmersun.com`, `FF_PORTAL_UI_URL=https://warmersun.com/portal/`, the same `FF_API_SECRET`, `FF_JOIN_ORIGIN`. This process spends the key. Self-host leaves `FF_CLOUD_AI` and `FF_PORTAL_QUESTS` unset. Dashboard-managed hosted services must add the catalog flag before deploying this change; the Blueprint already declares it.
-3. Optional: on warmersun.com, **`/cloud` → 302** to the game. Sign in is Clerk's own component on the portal. **`https://warmersun.com/portal/signin`** finishes the local device handshake.
+2. **Game** (long-running Node, `npm start`). This repo does not ship its host config. Env on the process that serves the game: `FF_TRUST_PROXY=1`, `FF_CLOUD_AI=1`, `FF_PORTAL_QUESTS=1`, `FF_XAI_API_KEY`, `FF_PORTAL_URL=https://cloud.warmersun.com`, `FF_PORTAL_UI_URL=https://warmersun.com/portal/`, the same `FF_API_SECRET`, `FF_JOIN_ORIGIN`. This process spends the key. Self-host leaves `FF_CLOUD_AI` and `FF_PORTAL_QUESTS` unset. The hosted game must set `FF_PORTAL_QUESTS=1` to keep the gated catalog.
+3. Optional: on warmersun.com, **`/cloud` → 302** to the game. Sign-in has two paths. The hosted game at `https://ff.warmersun.com` loads Clerk and uses the Account Portal at `https://accounts.warmersun.com/sign-in`. Every other host never loads Clerk. **`https://warmersun.com/portal/signin`** mounts Clerk's own component and finishes the device handshake. `https://cloud.warmersun.com` is the API, not the sign-in page.
 
 Local Cloud: the Function needs the same env (see `neon.portal.ts`); the SPA is published from `portal/`. Engine only: `npm start` (`.env`).
 
 **Clerk / CORS**
 
-- Production Clerk keys load on `warmersun.com` and allowlisted subdomains. The hosted game at **`https://ff.warmersun.com`** calls `Clerk.load()`. Sign in is Clerk's own component on **`https://warmersun.com/portal/signin`**. `cloud.warmersun.com` is a Neon Functions custom domain (CNAME to Neon's edge) and serves the API; the account/subscribe SPA is at `warmersun.com/portal/`.
+- Production Clerk keys load on `warmersun.com` and allowlisted subdomains. The hosted game at **`https://ff.warmersun.com`** calls `Clerk.load()` and signs in on the Account Portal at **`https://accounts.warmersun.com/sign-in`**. Every other host never loads Clerk; sign-in is Clerk's own component on **`https://warmersun.com/portal/signin`**, then a device code against the Function. `cloud.warmersun.com` is a Neon Functions custom domain (CNAME to Neon's edge) and serves the API; the account/subscribe SPA is at `warmersun.com/portal/`.
 - Local **game** is HTTP **`:8765` only** (`http://127.0.0.1:8765` or `http://localhost:8765`). Do not bind port 443. That host never calls `Clerk.load()`.
-- `CLERK_AUTHORIZED_PARTIES`: `https://ff.warmersun.com`, `https://cloud.warmersun.com`, `https://warmersun.com`, plus loopback game origins (`http://127.0.0.1:8765`, `http://localhost:8765`). If that env var is set on Render it **replaces** code defaults — keep those hosts. Allowed subdomains are `ff.warmersun.com` and `cloud.warmersun.com`.
+- `CLERK_AUTHORIZED_PARTIES`: `https://ff.warmersun.com`, `https://cloud.warmersun.com`, `https://warmersun.com`, plus loopback game origins (`http://127.0.0.1:8765`, `http://localhost:8765`). If that env var is set, it **replaces** code defaults — keep those hosts. Allowed subdomains are `ff.warmersun.com` and `cloud.warmersun.com`.
 - Webhooks: `https://cloud.warmersun.com/api/webhooks/clerk`. Single destination; `020_clerk_webhook_events.sql` makes delivery idempotent. Add it in the Clerk dashboard — the Svix signing secret must match `CLERK_WEBHOOK_SECRET` on the Function, and here.now proxy routes do **not** forward the browser `Authorization` header, so authenticated calls go straight to the Function.
 - Device handshake (`POST /api/device/start`, `GET /api/device/status`) CORS is loopback game origins, any **private IPv4** origin (`http://192.168.1.140:8765`, `http://10.0.0.7:8765`, `http://172.16.0.9:8765`) by default, plus optional `FF_GAME_DEVICE_ORIGINS` (comma-separated Funnel/public game origins). Private literals are safe to accept because a page can only send one as its `Origin` when it is actually served from that address. `FF_ALLOW_LAN_ORIGINS=0` on the Function forbids private-LAN origins again; public HTTP hosts, link-local `169.254.x`, CGNAT `100.64.x`, IPv6 ULA and non-literal hostnames are always forbidden. Other Cloud APIs stay CORS `*`. Do not serve the playable SPA from portal.
 
-**Ops honesty:** Neon Functions scale to zero when idle, so the first request after inactivity pays a cold start. The hosted **game** is a Render Web Service — Render sleep on free instances = game down; use a paid instance if play must stay up. The custom domain is branch-scoped and bound to `cloudapi`: recreating `main` means re-registering it (`neon functions domains register cloud.warmersun.com --slug cloudapi`). Funnel on a laptop was the prototype; do not point production webhooks at `*.ts.net`.
+**Ops honesty:** Neon Functions scale to zero when idle, so the first request after inactivity pays a cold start. The custom domain is branch-scoped and bound to `cloudapi`: recreating `main` means re-registering it (`neon functions domains register cloud.warmersun.com --slug cloudapi`). A laptop tunnel was a prototype; do not point production webhooks at `*.ts.net`.
 
 ---
 
 <a id="G"></a>
 ## G. Outstanding building blocks — research and recommendation
 
-**Researched:** 2026-08-25. Prices and plan names move; re-check before spending. Clerk is identity only. Neon is the store (provisioned; schema **done**). Host pick: **Neon Functions for portal** (moved off Render 2026-10-19), not Fly. **game** stays a long-running Node process on Render.
+**Researched:** 2026-08-25. Prices and plan names move; re-check before spending. The host pick below is historical research. Current host: **portal** is the Neon Function `cloudapi` (moved off Render 2026-10-19). **game** stays a long-running Node process. Production Clerk keys are live. The Content plan is in place.
 
 <a id="G0"></a>
 ### G0. Constraints of *this* stack (do not pretend we are Next.js)
@@ -509,8 +509,8 @@ README deploy: **portal** is the Neon Function `cloudapi`; **game** is `npm star
 | **4. Clerk → our DB** | Webhooks + JWT on writes | **Done** — JWT + `POST /api/webhooks/clerk` | Names on the board, delete-account |
 | **5. Public webhook URL** | TLS endpoint Clerk/Svix can POST | **Done** — `https://cloud.warmersun.com/api/webhooks/clerk` | (4) in production |
 | **6. Backups** | PITR off the app disk | **Done** — Neon instant restore on the project | Not losing the quest log |
-| **7. Clerk production instance** | `pk_live_` / claimed app | **Todo** | Real users on warmersun.com |
-| **8. Billing** | Clerk Billing + `subscription.*` | **Todo** | [B1](#B1), [F2](#F2) |
+| **7. Clerk production instance** | `pk_live_` / `sk_live_` on the Function | **Done** | Real users on warmersun.com |
+| **8. Billing** | Content plan `content` ($48 USD/month or $480 USD/year). Public offer is coming later. | **Done** | [B1](#B1). Company seats ([F2](#F2)) still need Organizations. |
 | **9. Object storage** | Gallery stills | **Not needed** — top-3 stills are Neon BYTEA on [D1](#D1) | Dropped [E5](#E5) |
 | **10. Secrets / env** | Clerk keys, `FF_API_SECRET`, webhook secret | **Done** — Function env (`neon.portal.ts`); `DATABASE_URL` is injected by Neon | Deploy |
 | **11. Observability** | Process up, webhook failures | **Todo** | Operating Cloud |
@@ -558,7 +558,7 @@ Why this split:
 7. **Writes from the game** still use the session JWT we already attach. Never trust a client-supplied `userId`.
 8. **Object storage** not required. Per-quest stills are Neon BYTEA for the current top 3.
 9. **Billing** stays Clerk Billing when we reach [B1](#B1) — one vendor with identity.
-10. **Claim** the Clerk app into the Warmer Sun Cloud workspace and create a **production** instance before any real consumer data. Keyless dev keys are not a production identity.
+10. Production Clerk keys are live on the Function. Keyless dev keys are for local portal tests only (`.env.portal`).
 
 **If Fly is annoying:** Railway (app + Postgres in one project) is the second choice. **If you already have a happy VPS for `/forge`:** keep the Node there, still put Postgres on Neon (backups and “I destroyed the box” are the point). **If spend must be ~€5 total:** Hetzner VPS + SQLite + daily `sqlite3 .backup` to object storage — acceptable for a private beta of *you plus Invent Night*, not for a public leaderboard you cannot restore.
 
@@ -578,7 +578,7 @@ Infrastructure for save + Daily is cheap. Schema, webhook, and `runs` are **done
 <a id="G5"></a>
 ### G5. First infra slice — **done**
 
-1. Clerk app **Warmer Sun Cloud**; **dev** keys on localhost and on Render. Production instance is **todo**.  
+1. Clerk app **Warmer Sun Cloud**. Production keys are live on the Function. Local `npm run portal` may still use test keys in `.env.portal`.  
 2. Neon project `proud-hill-53375382`, region `us-east-2`. `DATABASE_URL` is injected into the Function.
 3. SQL migrations `001`–`020` (`users`, `runs`, achievements, profile, quota, pins, `run_state`, `quest_scores`, `device_handshakes`, `clerk_webhook_events`). No `daily_scores`. No ORM.  
 4. `POST /api/webhooks/clerk` on portal.  

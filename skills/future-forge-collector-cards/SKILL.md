@@ -29,7 +29,7 @@ You write **one collector card**: a real capability, in general terms, that a le
 
 One JSON file next to its page image:
 
-- **Daily card (weekday news flow):** `cards/daily/YYYY-MM-DD-<kebab-slug>.json`
+- **Card in `cards/daily/`:** `cards/daily/YYYY-MM-DD-<kebab-slug>.json`
 - **One-off / example:** `cards/<slug>.json` (examples live in `cards/examples/`)
 - Image: same basename, `.jpg` / `.jpeg` / `.png` / `.webp`, 16:9, ≤ 1.5 MB, **AI-generated** (no photos, no logos — same rule as Spotlight brief beats)
 - The daily card **must** carry a fixed UUID `"id"`. Mint one once with `node -e "console.log(crypto.randomUUID())"` and keep it forever. Reusing or changing an id creates (or would create) a second card.
@@ -132,9 +132,9 @@ Tell the user the JSON path, the fixed `id`, whether an image is beside it, and 
 ./scripts/issue-collector-card.sh cards/<slug>.json
 ```
 
-## Daily collector cards (weekday news)
+## Collector cards in `cards/daily/`
 
-Bob picks one real invention each weekday. Future Forge authors it as a collector card under `cards/daily/`, opens a PR in this repo, and Sic merges. The merge runs `.github/workflows/collector-cards-publish.yml`, which upserts the card into Neon on its UUID and posts the `/card/<uuid>` link on the PR.
+A collector card is one real invention. There is no fixed weekday release. Future Forge authors it under `cards/daily/`, opens a PR in this repo, and Sic merges. The merge runs `.github/workflows/collector-cards-publish.yml`, which upserts the card into Neon on its UUID and posts the `/card/<uuid>` link on the PR.
 
 | Rule | Detail |
 |------|--------|

@@ -13,7 +13,7 @@ The ways people run it:
 - [Learning quests](#learning-quests) — tutor, lesson pages, module progress
 - [Sponsored quests](#sponsored-quests) — a named partner, invent still required
 - [Multi-user sessions](#multi-user-sessions) — Friends rooms and hotseat
-- [Agent skills](#agent-skills) — the five MIT packages that author Quests, predictions, companion quests, trends, and collector cards
+- [Agent skills](#agent-skills) — the six MIT packages that author Quests, predictions, companion quests, trends, collector cards, and how a quest invites the learner
 
 ---
 
@@ -327,11 +327,11 @@ Sign-in is optional. Unsigned play is complete. Browser state (scenario cache, s
 | Process | Command | Role |
 |---------|---------|------|
 | **game** | `npm start` → `server.mjs` | The practice: static app, co-inventor, vision, voice, Friends WebSockets. No Clerk, no Neon. |
-| **portal** | `npm run portal` → `portal/server.mjs` | Warmer Sun Cloud HTTP APIs: Clerk, Neon, quest boards, webhooks. No game UI. Render runs this. |
+| **portal** | Neon Function `cloudapi` (`neon.portal.ts`) | Warmer Sun Cloud HTTP APIs at `https://cloud.warmersun.com`: Clerk, Neon, quest boards, webhooks. No game UI. `npm run portal` is the local API process only. |
 
-Both default to port **8765**. Do not run them together. Override the game with `FF_PORT`. Render sets `PORT` for the portal.
+Both the local game and the local portal default to port **8765**. Do not run them together. Override the game with `FF_PORT`.
 
-Learner identity is a Clerk session. The sign-in form is Clerk's Account Portal at `https://accounts.warmersun.com/sign-in`. The hosted game at `https://ff.warmersun.com` loads Clerk. Local game never loads Clerk; the Sign in chip opens the Account Portal, and `https://cloud.warmersun.com/signin` stores a session JWT. Set `FF_PORTAL_URL` on the game to the portal origin. After sign-in, Cloud can import the local solved set; cloud then becomes the source of truth for solved ids. Cloud stance and feature inventory: [warmer-sun-cloud.md](warmer-sun-cloud.md).
+Sign-in is optional. On `https://ff.warmersun.com` the game loads Clerk and signs in on Clerk's Account Portal at `https://accounts.warmersun.com/sign-in`, then returns to the game with the session. Every other host, including local `npm start`, never loads Clerk. The Sign in chip opens `https://warmersun.com/portal/signin`, which mounts Clerk's own sign-in component and finishes a device code against the Neon Function. `https://cloud.warmersun.com` is the API, not the sign-in page. Set `FF_PORTAL_URL` on the game to that API origin, and `FF_PORTAL_UI_URL` to `https://warmersun.com/portal/`. After sign-in, Cloud can import the local solved set; cloud then becomes the source of truth for solved ids. Cloud stance and feature inventory: [warmer-sun-cloud.md](warmer-sun-cloud.md).
 
 Two credentials are easy to mix up:
 
@@ -348,7 +348,7 @@ Put that same process on a server when other people should reach it. Point `FF_J
 
 The GPL allows this for any purpose, including a meeting, a public server, a school, and a company ([COMMERCIAL.md](../COMMERCIAL.md)). A school, university, bootcamp, or training organization may self-host for enrolled learners. That case is [Classes](#classes). A company or a paid host may run it too. License text: [LICENSE.md](../LICENSE.md).
 
-`npm run portal` is Warmer Sun Cloud’s API process (Clerk, Neon, quest boards). Render runs that. It is not required to self-host the practice, and it does not serve the game UI. Do not bind game and portal to the same port.
+`npm run portal` is the local Warmer Sun Cloud API process (Clerk, Neon, quest boards). The hosted API is the Neon Function `cloudapi`. Neither is required to self-host the practice, and neither serves the game UI. Do not bind game and portal to the same port.
 
 Install, env files, and hardening stay in the [README](../README.md).
 
@@ -370,23 +370,22 @@ A school, university, bootcamp, or training org may self-host for enrolled learn
 
 ## Agent skills
 
-Five MIT skill packages live in [skills/](../skills/). They teach **any** agent harness how to research and author portable JSON. They do not relicense the app. The app is GNU GPL version 3 or later; only the skill trees and their examples are MIT. Each package works by reading its `SKILL.md`. A symlink into a harness skills directory is optional.
-
-In this checkout, quest, predictions, companion, and collector cards are also linked from `.grok/skills/` so agents here discover them. Capability trends are read from `skills/future-forge-trends/` directly.
+Six MIT skill packages live in [skills/](../skills/). They teach **any** agent harness how to research and author portable JSON, and how to invite the learner. They do not relicense the app. The app is GNU GPL version 3 or later; only the skill trees and their examples are MIT. Each package works by reading its `SKILL.md`. A symlink into a harness skills directory is optional. `.grok/skills/` is not in this repo.
 
 | Skill | You author | It drives | Check |
 |-------|------------|-----------|-------|
 | [future-forge-quest](../skills/future-forge-quest/) | A Spotlight Quest tile. A learning Quest with pages also packs to one `.ffquest` | Warmer Sun Quests, Local Library, the briefing, grounding for every AI judgement, tutor mode | `npm run validate:quest -- <file> --strict` |
+| [future-forge-quest-engagement](../skills/future-forge-quest-engagement/) | How a quest invites the learner: a problem worth solving, clues, and room to invent | The prose of quest and companion drafts, read with the quest skill | No separate validator. Read with future-forge-quest |
 | [future-forge-predictions](../skills/future-forge-predictions/) | One `future-forge.predictions/v2` bank of capability tracks and societal forecasts, with attribution | Capability outlook, year dialog, outcome foresight cards, the AI world clock | `npm run validate:predictions -- <file>`, then `FF_PREDICTIONS_FILE=<file> npm start` |
 | [future-forge-companion](../skills/future-forge-companion/) | One companion quest from a YouTube video, podcast, blog, or X post, plus the grant rows when the premise is assumed | The source stage before play, and the bank that quest pins | The quest and predictions checks above. Procedure: that skill |
-| [future-forge-trends](../skills/future-forge-trends/) | One measured capability series (`future-forge.capability-trend/v1`): compounding, anchor, milestones. No invented statistics | Inline Capability outlook and Look Ahead charts; optional embed on a Quest | `npm run validate:trend -- <file>` |
+| [future-forge-trends](../skills/future-forge-trends/) | One capability series (`future-forge.capability-trend/v2`): dated milestones, and a measured curve only when the numbers are real. No invented statistics | Inline Capability outlook and Look Ahead charts; optional embed on a Quest | `npm run validate:trend -- <file>` |
 | [future-forge-collector-cards](../skills/future-forge-collector-cards/) | One capability card plus a sibling page image | Public `/card/<id>` page and a collected capability for use in pathways | `npm run validate:collector-card -- cards/<slug>.json` |
 
 Quest hard rules worth knowing before you edit a tile: the spotlight id is index 0 of `mission.suggested`, with 2–4 supporting ids; player-facing prose never names those technologies or a product as the answer; `briefMd` runs The place → The bigger problem → Your job (outcome only); `grounding` holds the truth the model must respect; new meters default to local 3↑1, global 2↑1, support 2↑0. The skill’s `references/` spell the character clips, the prose craft, and the lint codes.
 
 Predictions change how harshly timing is judged. Place years honestly. Due rows become “already real.” Rows still ahead stay forecasts. The shipped default mixes unattributed rows; `predictions/examples/musk-abundance.json` is the attributed example.
 
-Trends are plottable facts: anchor and milestone values must be greater than zero (log scale), and status is `reached` or `predicted`.
+Trends are `future-forge.capability-trend/v2`. Every series has dated milestones (`reached` or `predicted`). A measured curve is optional, and only when the numbers are real: then anchor and milestone values must be greater than zero (log scale).
 
 Examples worth imitating:
 
@@ -398,7 +397,7 @@ Examples worth imitating:
 
 ## Operations
 
-Requirements: **Node.js 18+** (20.9+ if you enable Clerk). Full AI and vision need SuperGrok or an xAI key. Without them, static play and the local co-inventor still run.
+Requirements: **Node.js 20.9 or newer**. Full AI and vision need SuperGrok or an xAI key. Without them, static play and the local co-inventor still run.
 
 ```bash
 git clone https://github.com/warmersun/future-forge.git
@@ -431,13 +430,13 @@ The process serves an allowlist of public assets (`index.html`, `css/`, client `
 
 `GET /api/health` is the public co-inventor check. Detailed health and `GET /api/usage` are loopback-only unless you pass the admin token. Prompts and learner text are not stored in usage logs.
 
-Deploy sketch: the practice is a long-running Node process. Warmer Sun Cloud on Render runs **portal** only (`render.yaml`): Clerk keys, `DATABASE_URL`, `FF_TRUST_PROXY=1`, no xAI key. People play on **game**, with `FF_PORTAL_URL` pointed at that service. Full steps, hardening, and voice limits are in the [README](../README.md).
+Deploy sketch: the practice is a long-running Node process (`npm start`). The hosted Cloud API is the Neon Function `cloudapi` at `https://cloud.warmersun.com`, deployed from `neon.portal.ts`. There is no `render.yaml` in this repo. People play on **game**, with `FF_PORTAL_URL` pointed at that Function. Full steps, hardening, and voice limits are in the [README](../README.md).
 
 ### License
 
 Future Forge by Warmer Sun Education, a sole proprietorship by Tamas Simon (© 2026), is [GNU GPL version 3 or later](https://www.gnu.org/licenses/gpl-3.0.html). Commercial use and education use are allowed. Distributing the program carries the GPL conditions. Text: [LICENSE.md](../LICENSE.md) and [COMMERCIAL.md](../COMMERCIAL.md).
 
-The five authoring skills are MIT and may be reused on their own. AI providers’ terms apply to any keys you use.
+The six authoring skills are MIT and may be reused on their own. AI providers’ terms apply to any keys you use.
 
 ---
 

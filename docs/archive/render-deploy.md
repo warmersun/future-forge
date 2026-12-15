@@ -1,5 +1,7 @@
 # Deploy Future Forge on Render
 
+> **Obsolete.** `render.yaml` is not in this repo. The portal API runs as the Neon Function `cloudapi` at `https://cloud.warmersun.com`. Do not follow this page as current deploy steps.
+
 Two Web Services from this repo. **Portal** is the Cloud API (Clerk, Neon, subscribe). **Game** is the playable app and the only process that holds `FF_XAI_API_KEY`.
 
 Players open the **game** URL. Sign-in is Clerk's Account Portal at `https://accounts.warmersun.com/sign-in`. Subscribe stays on the portal at `https://cloud.warmersun.com/subscribe`. `https://cloud.warmersun.com/signin` only finishes the local device-code handshake.

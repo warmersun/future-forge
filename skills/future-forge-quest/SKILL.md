@@ -154,7 +154,7 @@ npm run pack:quest -- <srcdir> -o <outdir>/<id>.ffquest
 
 V2 revisions identify all source bytes. Keep raw extracted releases separate from URL projections; edits require a new revision. Existing runs retain their exact revision subject to current access. Missing dependencies must stop with recovery guidance, never substitute the current default bank.
 
-Stage and deploy only when asked, from the warmersun repo. The v2 workflow must retain complete immutable releases and use the package publisher, never upload only loose Quest JSON. Use `npm run publish:quest-package -- <archive> --dry-run` for offline publication checks. A live CAS-capable storage adapter and staging verification remain required; consult `docs/testing/self-contained-quest-packages.md` for current gates.
+Deploy only when asked. Preview with `./scripts/sideload-local-package.sh <archive>`. `./deploy-quest.sh` publishes to production; `--staging` exits with an error. See `docs/deploy-quest.md` and `docs/quest-package.md`. The v2 workflow must retain complete immutable releases and use the package publisher, never upload only loose Quest JSON. Use `npm run publish:quest-package -- <archive> --dry-run` for offline publication checks.
 
 ## What lint cannot check (you still must)
 

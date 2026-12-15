@@ -13,9 +13,8 @@ flowchart TB
         PortalClient["Account & Billing SPA<br/>(warmersun.com/portal/)"]
     end
 
-    subgraph HomeLaptop["Home Laptop / Local Workstation (Zero DB/S3 Access)"]
-        CFTunnel["Cloudflare Tunnel<br/>(cloudflared)"]
-        GameServer["Future Forge Node.js Server<br/>(server.mjs on :8765)<br/>• WebSockets (Friends Rooms)<br/>• xAI Grok API Client<br/>• Disk Cache (data/tts-cache/)<br/><i>(Holds ZERO DB or S3 credentials)</i>"]
+    subgraph GameProcess["Playable game (long-running Node, zero DB/S3 access)"]
+        GameServer["Future Forge Node.js Server<br/>(server.mjs)<br/>• WebSockets (Friends Rooms)<br/>• xAI Grok API Client<br/>• Disk Cache (data/tts-cache/)<br/><i>(Holds ZERO DB or S3 credentials)</i>"]
     end
 
     subgraph HereNow["here.now Static CDN (Zero DB/S3 Access)"]
@@ -23,7 +22,7 @@ flowchart TB
     end
 
     subgraph ExternalServices["External APIs & Auth"]
-        Clerk["Clerk Auth & Billing<br/>(accounts.warmersun.com)"]
+        Clerk["Clerk Auth & Billing"]
         XAI["xAI Grok API<br/>(api.x.ai)"]
     end
 
@@ -39,8 +38,8 @@ flowchart TB
     end
 
     %% Network flows
-    GameClient -->|"HTTPS / WSS"| CFTunnel
-    CFTunnel -->|"localhost:8765"| GameServer
+    GameClient -->|"HTTPS / WSS"| GameServer
+    GameClient -->|"Account Portal sign-in"| Clerk
     GameServer -->|"LLM / Imagine / TTS"| XAI
     GameServer -->|"HTTPS Quota & Catalog calls<br/>(via cloud.warmersun.com)"| CloudApi
 
@@ -58,7 +57,7 @@ flowchart TB
 > [!IMPORTANT]
 > **Strict Data Plane Isolation: Serverless Functions are the SOLE DB & Storage Client**
 > - **Only the serverless Neon Function (`cloudapi`) connects to Lakebase Postgres and the Neon Object Store.**
-> - **The Home Laptop Game Server** holds **zero** database connection strings and **zero** object storage credentials. It communicates exclusively over HTTPS with `cloudapi` (`/api/internal/ai/reserve` and `/api/quests`).
+> - **The game server** holds **zero** database connection strings and **zero** object storage credentials. It communicates exclusively over HTTPS with `cloudapi` (`/api/internal/ai/reserve` and `/api/quests`).
 > - **Browser Clients** (both Game SPA and Portal SPA) never touch Postgres or the private S3 buckets directly.
 > - **The private `quests` bucket is completely sealed** from public read; `cloudapi` is the sole reader, enforcing authentication and subscription checks before serving quest data.
 
@@ -78,7 +77,7 @@ flowchart TB
 
 #### Key Responsibilities
 - **Account Dashboard (`/portal/`)**: Displays player identity, cloud progress, unlocked achievements, and claimed collector cards.
-- **Learner Sign-In (`/portal/signin`)**: Mounts Clerk's sign-in components and handles the device-code login flow initiated by the game client.
+- **Learner Sign-In (`/portal/signin`)**: Mounts Clerk's sign-in component and finishes the device-code login used by every game host except `https://ff.warmersun.com`. That hosted game loads Clerk and signs in on the Account Portal at `https://accounts.warmersun.com/sign-in`, then returns to the game. `https://cloud.warmersun.com` is the API, not the sign-in page.
 - **Subscription & Pricing (`/portal/subscribe`)**: Renders Clerk's Pricing Table and subscription checkout drawer for Warmer Sun Cloud memberships.
 
 #### Runtime Discovery & Upstream Proxies
@@ -184,21 +183,23 @@ The `cloudapi` function acts as the unified API gateway for Warmer Sun Cloud. It
 
 ---
 
-### 2.3. Hosted App at `ff.warmersun.com` (Home Laptop via Cloudflare Tunnel)
+### 2.3. Playable game at `ff.warmersun.com`
+
+The playable game is a long-running Node process (`npm start` → `server.mjs`). It is not the portal, and it is not a Neon Function. The hosted Cloud API is the Neon Function `cloudapi`. This repo does not include `render.yaml` or a Cloudflare Tunnel config.
 
 | Property | Detail |
 | --- | --- |
-| **Platform** | Local home laptop / workstation running Node.js (`node server.mjs` / `npm start`) |
-| **Local Port** | Port `8765` bound to `0.0.0.0` or `127.0.0.1` |
+| **Process** | `server.mjs` (`npm start`) |
 | **Public URL** | `https://ff.warmersun.com` |
-| **Ingress Proxy** | **Cloudflare Tunnel** (`cloudflared`) routing `https://ff.warmersun.com` &rarr; `http://localhost:8765` |
+| **Portal API** | `https://cloud.warmersun.com` (Neon Function `cloudapi`) |
 | **Core Components** | Playable Game SPA, WebSockets engine, xAI Grok client, local disk cache |
+
+Self-host is the same process: `npm start` on a machine you operate.
 
 #### Why the Game App Runs as a Long-Running Process (Not Serverless)
 1. **Real-time WebSockets**: Future Forge includes cooperative multiplayer "Friends" rooms (`/ws`). Persistent WebSockets require a stateful process to hold room state, peer lists, and low-latency broadcast channels.
 2. **Disk Caching**: Synthesized speech audio is cached on disk under `data/tts-cache/` to eliminate duplicate xAI TTS costs across repeated quest play.
 3. **xAI API Execution & Live AI Search**: The game server directly handles prompt assembly, vision inspection, and real-time web & X search (`FF_AI_SEARCH=1` or `--ai-search`) using xAI Grok (`FF_XAI_API_KEY`). Co-inventor text stays one buffered JSON response unless `FF_CO_INVENT_STREAM=1` and the browser sends `Accept: text/event-stream` for a conversational mode. A separate switch, `FF_CO_INVENT_PROMPT_COMPACT=1`, uses the shorter conversational prompt. That prompt still includes the world-clock line and, for the tutor, the send-to-read rule that offers one matching lesson page and its illustration. Leave the compact switch unset. Voice stays on its own realtime path. Ordinary hosted conversation, including the lesson tutor, forwards the reserved output-token ceiling into the provider call. This is a budget correction, not a measured speedup. Live first-useful-sentence latency has not been measured. The portal HTTP route reads the same three flags. Portal rooms stay disabled.
-4. **Cloudflare Tunnel Simplicity**: Running on the home laptop behind Cloudflare Tunnel provides stable public HTTPS and WSS endpoints without requiring open inbound router ports, static home IPs, or costly cloud server hosting.
 
 ---
 
@@ -217,7 +218,7 @@ Neon provides the managed serverless infrastructure underpinning Warmer Sun Clou
 
 This section details all environment variables required for each running application, what each variable does, and exactly where to locate or generate its value.
 
-### 3.1. Hosted Game App (`server.mjs` on Home Laptop)
+### 3.1. Game process (`server.mjs`)
 
 **Config Location:** `.env` (gitignored, copied from `.env.example`) or `.env.local`.
 
@@ -241,8 +242,8 @@ This section details all environment variables required for each running applica
 | `FF_TTS_VOICE` | Optional | `eve` | Default voice persona for text-to-speech audio synthesis. | Set in `.env`. Supported voices include `eve`, `ara`, etc. |
 | `FF_TTS_CACHE_DIR` | Optional | `./data/tts-cache` | Directory path on local disk to store cached TTS audio files. | Local filesystem directory path. Default is `./data/tts-cache`. |
 | `FF_GROK_HOME` | Optional | `~/.grok` | Path to Grok CLI credentials directory. Set to `/dev/null` to force exclusive use of `FF_XAI_API_KEY`. | Local filesystem path. Default is `~/.grok`. |
-| `FF_TRUST_PROXY` | Optional | `1` | Uses `X-Forwarded-For` for rate-limiting keys instead of the raw socket IP (`127.0.0.1`). Recommended when hosting publicly so rate limits apply per visitor IP rather than sharing one bucket for all players. Off by default. | Set to `1` if you want per-visitor rate limiting behind Cloudflare Tunnel. Leave unset otherwise. |
-| `FF_JOIN_ORIGIN` | Optional | `https://ff.warmersun.com` | Public base URL included in multiplayer Friends room share invitations. | Constant: `https://ff.warmersun.com` (or your active tunnel hostname). |
+| `FF_TRUST_PROXY` | Optional | `1` | Uses `X-Forwarded-For` for rate-limiting keys instead of the raw socket IP (`127.0.0.1`). Recommended when hosting publicly so rate limits apply per visitor IP rather than sharing one bucket for all players. Off by default. | Set to `1` behind a reverse proxy. Leave unset otherwise. |
+| `FF_JOIN_ORIGIN` | Optional | `https://ff.warmersun.com` | Public base URL included in multiplayer Friends room share invitations. | The public URL of the game. Hosted play uses `https://ff.warmersun.com`. |
 | `FF_MAX_ROOMS` | Optional | `10` | Maximum number of concurrent active multiplayer rooms to permit. | Operator limit. Default is `200` locally, or `10` for public server. |
 | `FF_ENABLE_ROOMS` | Optional | `1` | Toggles the multiplayer Friends room system on (`1`) or off (`0`). | Set to `1` to enable multiplayer rooms. |
 | `FF_WS_MAX_PAYLOAD` | Optional | `262144` | Maximum incoming WebSocket message payload in bytes (default 256 KB). | Set in `.env` if custom limits are needed. |
@@ -269,7 +270,7 @@ This section details all environment variables required for each running applica
 | `FF_QUESTS_BUCKET` | **Required** | `quests` | Name of the private Neon Object Storage bucket holding official quest packages. | Neon bucket name (`quests`). Created via `neon.portal.ts` / Neon Console. |
 | `FF_GAME_DEVICE_ORIGINS` | Optional | `https://ff.warmersun.com` | Comma-separated list of additional game origins allowed for device handshake CORS (loopbacks and LAN IPs are allowed automatically). | Add `https://ff.warmersun.com` and any custom Tailscale Funnel origins. |
 | `FF_ALLOW_LAN_ORIGINS` | Optional | `1` | Controls whether private LAN origins (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x`) are allowed for device handshake CORS. Default `1` (allowed); set to `0` to forbid. | Operator preference. Default is `1`. |
-| `FF_CONTENT_PLAN_SLUGS` | **Required** | `content` | Comma-separated list of Clerk subscription plan slugs eligible to unlock paid catalog quests (`access: "paid"`). | Matches the Content plan slug in **Clerk Dashboard** &rarr; **Billing** &rarr; **Plans** (`content`, $8 USD/month or $80 USD/year). |
+| `FF_CONTENT_PLAN_SLUGS` | **Required** | `content` | Comma-separated list of Clerk subscription plan slugs eligible to unlock paid catalog quests (`access: "paid"`). | Matches the Content plan slug in **Clerk Dashboard** &rarr; **Billing** &rarr; **Plans** (`content`, $48 USD/month or $480 USD/year). The public site marks this subscription coming later. |
 | `FF_STRIPE_TOPUP_URL` | **Required** for Top-Ups | `https://buy.stripe.com/...` | Stripe Payment Link URL for purchasing a $20 hosted AI usage reset (15,000 points). The backend appends `?client_reference_id=<clerk_user_id>`. | **Stripe Dashboard** &rarr; **Payment Links** &rarr; Copy Link URL. |
 | `FF_STRIPE_TOPUP_LINK_ID` | **Required** for Top-Ups | `plink_...` | Payment Link id the webhook must see on `checkout.session.payment_link` before it grants points. A Checkout that is not this link is ignored. | **Stripe Dashboard** &rarr; **Payment Links** &rarr; open the link &rarr; the id in the dashboard URL (`plink_...`). |
 | `FF_STRIPE_PRICE_ID` | Optional | `price_...` | When set, the session must also list this price. Use it with the link id. A price id alone works only when the webhook payload includes line items. | **Stripe Dashboard** &rarr; **Product catalog** &rarr; the $20 price id. |
@@ -302,16 +303,9 @@ This section details all environment variables required for each running applica
 
 ---
 
-### 3.4. Cloudflare Tunnel (`cloudflared` on Home Laptop)
+### 3.4. What does not host production
 
-**Config Location:** `~/.cloudflared/config.yml` or configured via **Cloudflare Zero Trust Dashboard**.
-
-| Configuration Item | Detail | Purpose | Where to Find / Configure |
-| --- | --- | --- | --- |
-| **Tunnel Token / Credentials** | `TUNNEL_TOKEN` or `~/.cloudflared/<tunnel-id>.json` | Authenticates the local `cloudflared` daemon with Cloudflare Edge. | **Cloudflare Zero Trust** ([one.dash.cloudflare.com](https://one.dash.cloudflare.com/)) &rarr; **Networks** &rarr; **Tunnels** &rarr; Select Tunnel &rarr; **Install Connector Token**. |
-| **Ingress Rule: Hostname** | `ff.warmersun.com` | Public hostname exposed to players. | **Cloudflare Zero Trust** &rarr; Tunnel Ingress Rules &rarr; Hostname: `ff.warmersun.com`. |
-| **Ingress Rule: Service** | `http://localhost:8765` | Local destination service forwarding incoming HTTP and WebSocket traffic. | Set service URL to `http://localhost:8765` in tunnel ingress config. |
-| **DNS Record** | CNAME `ff.warmersun.com` &rarr; `<tunnel-id>.cfargotunnel.com` | Directs public DNS queries to Cloudflare's tunnel edge. | Created automatically when adding public hostname in Cloudflare Zero Trust. |
+Production is not a home laptop behind a Cloudflare Tunnel, and it is not a Render service. `render.yaml` is not in this repo. The portal API is the Neon Function `cloudapi`. The account pages are the here.now Site at `https://warmersun.com/portal/`. The playable game is the long-running Node process in section 2.3. Self-host that same process with `npm start`.
 
 ---
 
@@ -358,7 +352,7 @@ In **Clerk Dashboard** &rarr; **Configure** &rarr; **Webhooks**:
 In **Clerk Dashboard** &rarr; **Configure** &rarr; **Billing**:
 - **Enable Billing**: Toggle on Clerk Billing / Pricing features.
 - **Create Plan** (user plan, not organization plan):
-  - **Slug:** `content` (must match `FF_CONTENT_PLAN_SLUGS=content`). Name “Content,” $8 USD monthly or $80 USD yearly, public on the user pricing table. Unlocks paid catalog bodies (`access: "paid"`). It does not grant hosted AI points.
+  - **Slug:** `content` (must match `FF_CONTENT_PLAN_SLUGS=content`). Name “Content,” $48 USD monthly or $480 USD yearly. The plan is in place. The public site marks the subscription coming later: today, catalog content only needs a sign-in. It unlocks paid catalog bodies (`access: "paid"`). It does not grant hosted AI points.
   *(The Hosted4U / `cloud` subscription plan has been retired in favor of Stripe top-ups. The backend ignores Clerk's built-in `free_user` plan and normalizes paid Clerk subscriptions to `content`.)*
 
 In **Stripe Dashboard**:

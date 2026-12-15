@@ -1,5 +1,7 @@
 # Marketing plan: Future Forge
 
+> **Obsolete license.** The program is GNU GPL version 3 or later, not CC BY-NC-SA. See `LICENSE.md` and `COMMERCIAL.md`. Do not follow license claims in this draft.
+
 Status: draft (2026-10-09, rev 22) | human-gate: required before any send/post
 
 **Contents**

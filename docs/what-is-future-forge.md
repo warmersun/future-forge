@@ -239,11 +239,12 @@ A sponsored Quest shows **Sponsored by {name}** and a plain-text tagline. That i
 
 ### Agent skills
 
-Five MIT packages under `skills/` teach any agent how to author content for the practice. They do not relicense the app.
+Six MIT packages under `skills/` teach any agent how to author content for the practice. They do not relicense the app. `.grok/skills/` is not in this repo.
 
 | Skill | What it writes |
 |-------|----------------|
 | [`skills/future-forge-quest/`](../skills/future-forge-quest/) | Spotlight, learning, and sponsored Quest tiles, and the `.ffquest` package |
+| [`skills/future-forge-quest-engagement/`](../skills/future-forge-quest-engagement/) | How a quest invites the learner: a problem worth solving, clues, and room to invent |
 | [`skills/future-forge-predictions/`](../skills/future-forge-predictions/) | The predictions bank the year dialog and the timing judge read |
 | [`skills/future-forge-companion/`](../skills/future-forge-companion/) | A companion quest from a YouTube video, podcast, blog, or X post, joined to that bank when the premise is assumed |
 | [`skills/future-forge-trends/`](../skills/future-forge-trends/) | One measured capability curve for Look Ahead charts |

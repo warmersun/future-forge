@@ -1,5 +1,7 @@
 # Move the official quests into object storage
 
+> **Obsolete host.** `render.yaml` is not in this repo. The portal API is the Neon Function `cloudapi`. Do not follow Render steps in this note.
+
 This document is for Grok Bot. Reading it is the request to copy the current official quest JSON into the private Neon `quests` bucket.
 
 Dry-run first. Upload when the dry-run matches the checks in this document. Leave warmersun.com, Render, and every tile's `access` field as they are.

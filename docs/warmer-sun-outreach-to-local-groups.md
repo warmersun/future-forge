@@ -5,7 +5,7 @@ September 2026
 
 This document is a synthesis of the conversation, not a transcript. It keeps the analysis, the mechanisms, the caveats on rates, and the recommendations that follow from them.
 
-> **License note (2026-11-03).** The public license is now the GNU GPL, version 3 or any later version. Commercial use and education use do not need a paid copyright license. The paid-license ladder later in this essay is superseded. See `LICENSE.md` and `COMMERCIAL.md`.
+> **License.** Future Forge is free software under the GNU GPL, version 3 or any later version. Commercial use and education use are allowed. There is no paid copyright license. See `LICENSE.md` and `COMMERCIAL.md`.
 
 ---
 
@@ -23,7 +23,7 @@ In-person is the format that still works. It is also local. So the thread asked,
 1. What actually works for network and bizdev outreach?
 2. What is the digital equivalent of being in the same room?
 3. Do online community platforms differ in any substantial way?
-4. Given that, how does Warmer Sun get people to self-host for fun, host for others, buy a commercial license, learn in a structured way, with warmersun.com as the hub and small city groups as the rooms?
+4. Given that, how does Warmer Sun get people to self-host for fun, host for others, run it at a school or a company under the GPL, learn in a structured way, with warmersun.com as the hub and small city groups as the rooms?
 
 ---
 
@@ -233,12 +233,12 @@ The product motion that follows from all of the above:
 
 - People self-host for fun.
 - People host for others.
-- Schools, companies, and paid hosts buy a commercial license.
+- Schools, companies, and paid hosts may run the software under the GPL. There is no paid copyright license.
 - People who want it can learn in a more formal, structured way.
 - warmersun.com is the hub.
 - They run small local community groups (see city meetups on the site).
 
-This is not a “pick Discord vs Circle” problem. It is a federation: software + local tables + a license ladder.
+This is not a “pick Discord vs Circle” problem. It is a federation: software + local tables.
 
 ### What already exists on the site and in the license
 
@@ -251,20 +251,16 @@ Vancouver Invent Night: eight seats, two hours, one new technology, a real probl
 **The federation is already promised.**  
 See if a Future Forge group exists near you. If not, register interest; approved groups appear as Coming… with a waiting list until they are solid. Vancouver is listed Active.
 
-**The legal shape is already correct.**  
-Future Forge is open source, CC BY-NC-SA 4.0 for non-commercial use. Education is commercial use. COMMERCIAL.md (github.com/warmersun/future-forge) already grants the distribution you want:
+**The legal shape is the GPL.**  
+Future Forge is free software under the GNU GPL, version 3 or later. Commercial use and education are allowed. A school, a university, a bootcamp, a company, or a paid host may run it. There is no separate paid copyright license. If you distribute the program, or a modified version, keep the notices, provide the source, and pass on the same license. See `LICENSE.md` and `COMMERCIAL.md`.
 
-- Free: host a meeting where you are present and participate, and do not charge for Future Forge.
-- Free: run a free online server with no commercial intent and no charge.
-- Paid license required: school, university, bootcamp, company, paid facilitation, selling seats, multi-tenant hosted offering.
-
-Tiers contemplated: Education (annual seat or site license), Commercial (annual entity license), Cloud / managed service (annual minimum + revenue share or per-tenant). Request path today: email or GitHub issue titled “Commercial license.” Pricing is custom until public plans are published.
+A hosted content subscription ($48 USD/month or $480 USD/year, with a 3-day free trial) is coming later. It is a service for one person, not a copyright license. Today, catalog content only needs a sign-in. Hosted AI is a separate $20 top-up.
 
 **Self-host exists, and it is a power-user path.**  
 Get-started is Grok CLI, Node 22, `npm start`, optional Tailscale Funnel for friends anywhere. Friends install nothing; they join via browser with a room code. Friends consume the host’s Grok subscription. This is the right motion for “I want this on my machine for fun.” It is the wrong on-ramp for a teacher starting a Tuesday table.
 
 **Structured learning already has a door.**  
-Warmer Sun Cloud: lessons, lesson tutor, a name that follows you (quest log, Continue, achievements, inventor page). `/schools` states Future Forge is inventing practice for high-school seniors and up; a teacher can use it with a class; education needs a license. The page is thin. The path from meetup → lesson → license is not yet a handoff.
+Warmer Sun Cloud: lessons, lesson tutor, a name that follows you (quest log, Continue, achievements, inventor page). A teacher can use Future Forge with a class. The GPL covers that. There is no education copyright license. The path from meetup → lesson is not yet a handoff.
 
 ### What is missing
 
@@ -288,7 +284,7 @@ A library night should run on the open table (`warmersun.com/forge`) or on one l
 
 If you invert that, only engineers host, and the map stays one city.
 
-Do not loosen CC-NC to chase WordPress economics. WordPress and Discourse allow commercial self-host; you already chose a different shape, and it matches the product (education is the commercial buyer). Do not tighten the license so hosting a free night feels risky. That kills the free grant that is your distribution.
+The license is already the GPL. Commercial self-host is allowed, including a school or a company. Do not add a paid copyright license on top. A free night is already allowed. Making that night feel legally risky kills the distribution.
 
 Do not copy Toastmasters’ charter paperwork or CrossFit’s affiliate extract this early. Steal parkrun’s lesson: same ritual, listed only when it actually runs. Steal D&D’s shape: play at home free, host for friends free, organized play has a kit and an official listing, the publisher sells the structured books.
 
@@ -298,9 +294,9 @@ Do not copy Toastmasters’ charter paperwork or CrossFit’s affiliate extract 
 
 ### The flywheel, in one line
 
-Play on the open table → run a free night from a kit → get listed on the hub → the people who need it for school or work buy a license.
+Play on the open table → run a free night from a kit → get listed on the hub → a school or a company runs its own copy under the GPL.
 
-Local groups are the product. The site is the index and the kit. The license is the exception path, not the homepage.
+Local groups are the product. The site is the index and the kit. There is no copyright-license exception path.
 
 ### How the four outcomes connect
 
@@ -309,7 +305,7 @@ Local groups are the product. The site is the index and the kit. The license is 
 | Self-host for fun | `/future-forge/get-started` | Own machine, friends on Wi-Fi, free server | Never, by design |
 | Host for others | Host Kit + `/cities` | Ritual + listing + Discord hallway | Never, if they are present and not charging |
 | Learn formally | Cloud lessons, then a cohort | Tutor, catalog, a name that follows them | After they have played |
-| Commercial license | `/schools` + COMMERCIAL.md | Seats or site license, facilitator notes | When a school, company, or paid host needs cover |
+| School or company | Self-host under the GPL (`COMMERCIAL.md`) | Their own copy. No copyright fee | When they want it on their machine. A hosted content subscription is a separate service, coming later |
 
 The website is the hub in three jobs only: open table, city index, kit and license in plain language. Discord is the scheduling hallway, not the source of truth for dates. X and the essays are how distant people bump into the work. The local eight-seat night is the thing that creates the next host.
 
@@ -323,7 +319,7 @@ For a solo founder with tens of paying subscribers, not a chapter operating syst
 2. **A Host Kit, one page, not a training academy.**  
    Agenda for two hours. Cap of eight. One technology, one local problem. The ten-minute rule. How to book a library room. What to say on Discord. Attribution line. And the license in one sentence:
 
-   > Friends night, you are in the room, no charge = free. School, company, or tickets = write us.
+   > A free night is already allowed under the GPL. A school or company may run its own copy under the same license. There is no paid copyright license.
 
 3. **Put that sentence on the homepage next to Invent Night.**  
    The free grant is your distribution.
@@ -338,14 +334,13 @@ Do not launch a chapter OS, a franchise portal, Circle, or a train-the-trainer c
 - Office hours for new hosts. Same format you already know: small live table, you host the hosts.
 - Promote a city from Coming… to Active only after a second night with seats filled.
 - Formal learning as a path *out of the room*, not the front door. One 4-week structured sequence in Cloud, pointed at from the kit: “if you want the tutor and the catalog after tonight.” Sell it to people who already invented, not to cold traffic.
-- When a school asks twice, publish a ballpark Education SKU (site license vs seats). A number beats “open a GitHub issue.” Keep the issue/email path until then. Custom quotes are fine for deal one through three. They are fatal as the motion.
+- When a school asks twice, point them at self-host under the GPL. There is no education copyright SKU to quote.
 
 ### Later
 
-- Checkout for commercial.
 - An “official table” badge so the hub stays the index of rooms.
 - A one-click installer. Until that exists, the group default is the hosted open table.
-- Cloud / managed hosting as a product only when someone wants to sell seats. That is a different business than city groups.
+- The hosted content subscription ($48 USD/month or $480 USD/year) is coming later. It is a service, not a copyright license, and it is a different business than city groups.
 
 ### What will break it
 
@@ -363,9 +358,9 @@ Cold outreach failed because interruption-without-context has negative expected 
 
 The digital equivalent of a local room is not a bigger app. It is a small recurring table with a third thing, plus a public hallway so strangers can check the work, plus an owned list so the graph survives a ban. Community platforms differ by class (voice hang vs work chat vs archive vs group text vs feed), not by vendor feature list.
 
-Warmer Sun already designed the model that follows from that analysis: open table, free friends night, listed city groups, license for school and work, Cloud for structured learning. The work now is not a new vision and not a new platform. It is the handoff.
+Warmer Sun already designed the model that follows from that analysis: open table, free friends night, listed city groups, GPL for school and work, Cloud for structured learning. The work now is not a new vision and not a new platform. It is the handoff.
 
-Prove the copy in Vancouver. Put the kit and the city form on the hub. Let the second and third tables appear from people who already sat in room 690 or invented on the open table. License the ones who cannot stay in the free grant.
+Prove the copy in Vancouver. Put the kit and the city form on the hub. Let the second and third tables appear from people who already sat in room 690 or invented on the open table. A school or a company that wants its own copy runs it under the GPL.
 
 That is the whole system.
 
@@ -396,4 +391,4 @@ Anything not on those pages (exact Education price, Host Kit contents, `/cities`
 | 1 | What is the solution for cold outreach? | There isn’t a high-volume cold channel left. Change temperature: intros, public work, inhabited rooms, hosting, IRL, signal-only outbound. |
 | 2 | IRL is great but local-only. Digital equivalent? | No 1:1 equivalent. Copy properties: recurring small live tables, inhabited rooms, work-as-room, public hallway. Then travel to densify. |
 | 3 | Substantial difference between community platforms? | Classes yes, brands inside a class no. Habitat, physics, identity, memory, gating, ownership. Stack, don’t pick-one. Stay on Discord for inventing nights. |
-| 4 | How do we get self-host, host-for-others, license, structured learning, site as hub, city groups? | Flywheel already designed. Make Vancouver copyable this month: `/cities`, Host Kit, visible free grant, artifacts after each night. Don’t require self-host to host. License the exception path. |
+| 4 | How do we get self-host, host-for-others, school and company use, structured learning, site as hub, city groups? | Flywheel already designed. Make Vancouver copyable this month: `/cities`, Host Kit, visible GPL grant, artifacts after each night. Don’t require self-host to host. Schools and companies run their own copy under the GPL. |

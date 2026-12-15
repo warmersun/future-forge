@@ -27,7 +27,7 @@ Open a technology’s full-screen detail to explore its capabilities, prediction
 
 ## Requirements
 
-- **Node.js** 18+ (ES modules). **Node 20.9+** if you enable Clerk learner accounts (`@clerk/backend`)
+- **Node.js** 20.9 or newer (`package.json` `engines`). npm comes with Node.
 - Optional but recommended for full AI + vision:
   - **SuperGrok** session via Grok CLI (`grok login`), **or**
   - An **xAI API key** (`FF_XAI_API_KEY`)
@@ -50,7 +50,7 @@ Open **http://127.0.0.1:8765**
 | Command | Purpose |
 |--------|---------|
 | `npm start` / `npm run serve` | **game** — Future Forge engine (`server.mjs`). No Clerk, no Neon. |
-| `npm run portal` | **portal** — Cloud account/subscribe SPA and APIs (`portal/server.mjs`). Clerk + Neon. No game UI. Render runs this until the Functions migration. |
+| `npm run portal` | **portal** — local Cloud API process (`portal/server.mjs`). Clerk + Neon. No game UI. The hosted API is the Neon Function `cloudapi`, not this process. |
 | `npm start -- --usage` | game with AI/session usage metrics writing to `data/usage/` |
 | `npm run check:briefs` | Verify problem-brief coverage for all themes |
 | `npm run validate:quest -- path.json` | Validate a Spotlight Quest tile JSON |
@@ -79,7 +79,7 @@ AI agents (any harness) can research a recent emTech advance and author a portab
 
 **Share a Quest:** **Copy link** for someone on this same server, or **Copy Quest ID** when they will load it on Start a Quest. `?q=` and `?quest=` launch the exact ID on the server that served the link.
 
-Default port: **8765** (override with `FF_PORT`). **game** and **portal** both default to 8765 — do not run them at the same time. Render sets `PORT` for portal.
+Default port: **8765** (override the game with `FF_PORT`). **game** and the local **portal** both default to 8765 — do not run them at the same time.
 
 ### Preview a quest package locally
 
@@ -87,7 +87,7 @@ Run `./scripts/sideload-local-package.sh path/to/package.ffquest` to play a pack
 
 ### Daily collector cards (publish on merge)
 
-Each weekday one real invention becomes a collector card. The card is authored with `skills/future-forge-collector-cards/`, opened as a PR in this repo, and merged by Sic. **Merging publishes it.** No bot holds the database password: only GitHub Actions does, as a repository secret.
+A collector card is one real invention. It is authored with `skills/future-forge-collector-cards/`, opened as a PR in this repo, and merged by Sic. **Merging publishes it.** There is no fixed weekday release. No bot holds the database password: only GitHub Actions does, as a repository secret.
 
 **Where cards go.** `cards/daily/YYYY-MM-DD-<kebab-slug>.json`, with the page image next to it under the same name (`.jpg`, `.png`, or `.webp`). The image is AI-generated, 16:9, at most 1.5 MB, with no photos and no logos (the same rule as Spotlight brief beats). Only `cards/daily/` is published. `cards/examples/` and `test/fixtures/` never are.
 
@@ -120,13 +120,13 @@ Nothing else is needed. The `collector_cards` table already exists, because the 
 
 ### Learner accounts (optional Clerk)
 
-Sign-in is **optional**. On **`https://ff.warmersun.com`** the game loads Clerk and returns there with the session. Local **game** (`npm start` at `http://127.0.0.1:8765`) never loads Clerk; the Sign in chip opens **`https://warmersun.com/portal/signin`**, which mounts Clerk's own sign-in component and then finishes a device code against the Neon Function. Future Forge stays fully playable without an account. Hosted Warmer Sun Cloud runs on Neon Functions so players have a stable identity (progress, quest boards, Continue).
+Sign-in is **optional**. On **`https://ff.warmersun.com`** the game loads Clerk and signs in on Clerk's Account Portal at **`https://accounts.warmersun.com/sign-in`**, then returns to the game with the session. Every other host, including local **game** (`npm start` at `http://127.0.0.1:8765`), never loads Clerk. The Sign in chip opens **`https://warmersun.com/portal/signin`**, which mounts Clerk's own sign-in component and then finishes a device code against the Neon Function. `https://cloud.warmersun.com` is the API, not the sign-in page. Future Forge stays fully playable without an account. Hosted Warmer Sun Cloud runs on Neon Functions so players have a stable identity (progress, quest boards, Continue).
 
 This is **not** the same as xAI / SuperGrok credentials below (those are the AI provider for the co-inventor).
 
 Set `FF_PORTAL_URL` on the game to the portal **API** origin — `https://cloud.warmersun.com` (a custom domain on the Neon Function `cloudapi`). Set `FF_PORTAL_UI_URL=https://warmersun.com/portal/` for subscription links. Do **not** point `FF_PORTAL_URL` at the static portal: `https://warmersun.com/portal/` proxies only `/api/health` and `/api/device/complete`, and here.now drops the `Authorization` header, so authenticated routes cannot go through it. Loopback cannot load Clerk's keys, so the local game uses the device-code callback.
 
-Accounts do not select the hosted quest catalog. Self-hosted games keep their Library and configured remote catalog unless they explicitly set `FF_PORTAL_QUESTS=1`. The hosted game must set this flag to retain the gated official catalog; the Render Blueprint includes it. Existing Dashboard-managed services need the flag added before deploying this change. Leave it unset for account-only connectivity.
+Accounts do not select the hosted quest catalog. Self-hosted games keep their Library and configured remote catalog unless they explicitly set `FF_PORTAL_QUESTS=1`. The hosted game must set this flag to retain the gated official catalog. Leave it unset for account-only connectivity.
 
 The development launcher `./scripts/dev-server.sh` explicitly opts into the gated official catalog with `--portal-quests` when `FF_PORTAL_URL` is configured. An explicit `FF_PORTAL_QUESTS=0` in the environment or `.env` overrides this default for local-only catalog work. Normal `npm start` remains account-only unless the flag or environment opt-in is supplied. Check `/api/health` → `portal.quests` to confirm which mode the running game uses. Local Library side-loads remain playable without an account; official account/paid quest content is fetched through the portal, never its ungated public mirror.
 
@@ -321,8 +321,8 @@ GET http://127.0.0.1:8765/api/health
 ```text
 future-forge/
   server.mjs          # game — engine (static + co-inventor + Friends WS)
-  portal/server.mjs   # portal — Warmer Sun Cloud (game + Clerk + Neon). Render runs this.
-  render.yaml         # Render Blueprint for portal
+  portal/server.mjs   # local portal API (Clerk + Neon). Hosted API is the Neon Function cloudapi.
+  neon.portal.ts      # hosted portal deploy config (Neon Function cloudapi)
   .env.example        # game env template → .env
   .env.portal.example # portal env template → .env.portal
   index.html          # app shell (shared)

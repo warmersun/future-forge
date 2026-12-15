@@ -1,5 +1,7 @@
 # Play the breakthrough: Future Forge as a participatory companion to technology media
 
+> **Obsolete license.** The program is GNU GPL version 3 or later, not CC BY-NC-SA. See `LICENSE.md` and `COMMERCIAL.md`.
+
 **Status:** Strategic proposal endorsed for documentation and evaluation; not a validated acquisition strategy or an implementation approval.  
 **Starting conditions:** Zero users, no established prospects, no marketing budget, and untested customer assumptions. Sic already participates on X and attends local meetups. Online distribution is primary; Vancouver outreach is deliberately limited.  
 **Scope:** Document the concept, compare it with Sponsored Quests, evaluate the broader format opportunity, and define a small test. No application, schema, access policy, licensing, or publishing changes are authorized by this document.

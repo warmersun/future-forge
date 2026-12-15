@@ -13,7 +13,7 @@ Az üzemeltetés módjai:
 - [Tanulási Questek](#learning-quests) — tutor, leckeoldalak, modulhaladás
 - [Szponzorált Questek](#sponsored-quests) — egy megnevezett partner, a feltalálás továbbra is kell
 - [Többszereplős menetek](#multi-user-sessions) — Friends szobák és hotseat
-- [Ügynökkészségek](#agent-skills) — az az öt MIT-csomag, amely Questeket, előrejelzéseket, kísérő Questeket, trendeket és gyűjtőkártyákat ír
+- [Ügynökkészségek](#agent-skills) — a hat MIT-csomag, amely Questeket, meghívást, előrejelzéseket, kísérő Questeket, trendeket és gyűjtőkártyákat ír
 
 ---
 
@@ -308,11 +308,11 @@ A bejelentkezés opcionális. A bejelentkezés nélküli használat teljes. A b�
 | Folyamat | Parancs | Szerep |
 |----------|---------|--------|
 | **game** | `npm start` → `server.mjs` | A gyakorlat: statikus alkalmazás, társfeltaláló, látvány, hang, Friends WebSocketek. Nincs Clerk, nincs Neon. |
-| **portal** | `npm run portal` → `portal/server.mjs` | A Warmer Sun Cloud HTTP API-jai: Clerk, Neon, Quest-táblák, webhookok. Nincs game felhasználói felület. A Render ezt futtatja. |
+| **portal** | Neon Function `cloudapi` (`neon.portal.ts`) | A Warmer Sun Cloud HTTP API-jai a `https://cloud.warmersun.com` címen: Clerk, Neon, Quest-táblák, webhookok. Nincs game felhasználói felület. Az `npm run portal` csak a helyi API-folyamat. |
 
-Mindkettő alapból a **8765**-ös porton indul. Ne futtasd őket együtt. A game-et az `FF_PORT`-tal írd felül. A Render a `PORT`-ot állítja be a portálnak.
+A helyi game és a helyi portál alapból a **8765**-ös porton indul. Ne futtasd őket együtt. A game-et az `FF_PORT`-tal írd felül.
 
-A tanulói identitás egy Clerk-munkamenet. A bejelentkező űrlap a Clerk Account Portalja a `https://accounts.warmersun.com/sign-in` címen. A hosztolt game a `https://ff.warmersun.com` címen betölti a Clerket. A helyi game soha nem tölti be a Clerket; a Sign in chip az Account Portalt nyitja, és a `https://cloud.warmersun.com/signin` eltárol egy munkamenet-JWT-t. Állítsd be a game-en az `FF_PORTAL_URL`-t a portál eredetére. Bejelentkezés után a Cloud importálhatja a helyi megoldott készletet; innentől a felhő a megoldott azonosítók forrása. A Cloud álláspontja és a funkcióleltár: [warmer-sun-cloud.md](../warmer-sun-cloud.md).
+A bejelentkezés opcionális. A `https://ff.warmersun.com` címen a game betölti a Clerket, és a Clerk Account Portalján jelentkezik be (`https://accounts.warmersun.com/sign-in`), majd a munkamenettel tér vissza a game-re. Minden más hoszt, a helyi `npm start` is, soha nem tölti be a Clerket. A Sign in chip a `https://warmersun.com/portal/signin` oldalt nyitja, amely a Clerk saját űrlapját mutatja, majd egy eszközkódot fejez be a Neon Function felé. A `https://cloud.warmersun.com` az API, nem a bejelentkező oldal. Állítsd be a game-en az `FF_PORTAL_URL`-t erre az API-eredetre, az `FF_PORTAL_UI_URL`-t pedig a `https://warmersun.com/portal/` címre. Bejelentkezés után a Cloud importálhatja a helyi megoldott készletet; innentől a felhő a megoldott azonosítók forrása. A Cloud álláspontja és a funkcióleltár: [warmer-sun-cloud.md](../warmer-sun-cloud.md).
 
 Két hitelesítőt könnyű összekeverni:
 
@@ -331,7 +331,7 @@ Tedd ezt a folyamatot szerverre, amikor másoknak is el kell érniük. Irányít
 
 A GPL ezt bármilyen célra megengedi, beleértve egy találkozót, egy nyilvános szervert, egy iskolát és egy céget ([COMMERCIAL.md](../../COMMERCIAL.md)). Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtathatja beiratkozott tanulóknak. Ez az eset az [Órák](#classes). Cég vagy fizetett hoszt is futtathatja. A licenc szövege: [LICENSE.md](../../LICENSE.md).
 
-Az `npm run portal` a Warmer Sun Cloud API-folyamata (Clerk, Neon, Quest-táblák). A Render ezt futtatja. Nem kell a gyakorlat saját üzemeltetéséhez, és nem szolgálja ki a game felhasználói felületét. Ne kösd a game-et és a portált ugyanahhoz a porthoz.
+Az `npm run portal` a Warmer Sun Cloud helyi API-folyamata (Clerk, Neon, Quest-táblák). A hosztolt API a Neon Function `cloudapi`. Egyik sem kell a gyakorlat saját üzemeltetéséhez, és egyik sem szolgálja ki a game felhasználói felületét. Ne kösd a game-et és a portált ugyanahhoz a porthoz.
 
 A telepítés, a környezetfájlok és a keményítés a [README](../../README.md)-ben marad.
 
@@ -357,23 +357,22 @@ Iskola, egyetem, bootcamp vagy képző szervezet saját üzemeltetésben futtath
 
 ## Ügynökkészségek
 
-Öt MIT-készségcsomag él a [skills/](../../skills/) alatt. Bármely ügynök-harnessnek megtanítják, hogyan kutasson és írjon hordozható JSON-t. Az alkalmazást nem licencelik újra. Az alkalmazás GNU GPL 3-as vagy későbbi verzió; csak a készségfák és a példáik MIT-esek. Minden csomag a `SKILL.md` elolvasásával működik. Egy szimbolikus link egy hám skills könyvtárába opcionális.
-
-Ebben a checkoutban a quest, a predictions, a companion és a gyűjtőkártyák a `.grok/skills/` alól is linkelve vannak, hogy az itteni ügynökök megtalálják őket. A képességtrendeket közvetlenül a `skills/future-forge-trends/` olvassa.
+Hat MIT-készségcsomag él a [skills/](../../skills/) alatt. Bármely ügynök-harnessnek megtanítják, hogyan kutasson és írjon hordozható JSON-t, és hogyan hívja meg a tanulót. Az alkalmazást nem licencelik újra. Az alkalmazás GNU GPL 3-as vagy későbbi verzió; csak a készségfák és a példáik MIT-esek. Minden csomag a `SKILL.md` elolvasásával működik. Egy szimbolikus link egy hám skills könyvtárába opcionális. A `.grok/skills/` nincs ebben a repóban.
 
 | Készség | Amit írsz | Amit hajt | Ellenőrzés |
 |---------|----------------|-----------|------------|
 | [future-forge-quest](../../skills/future-forge-quest/) | Egy Spotlight Quest-csempe. Egy oldalakat tartalmazó tanulási Quest egy `.ffquest` fájlba is csomagolódik | Library, External Questek, Sponsored és Learning katalógusok, a briefing, a grounding minden SI-ítélethez, tutor mód | `npm run validate:quest -- <file> --strict` |
+| [future-forge-quest-engagement](../../skills/future-forge-quest-engagement/) | Hogyan hívja meg a Quest a tanulót: megoldásra érdemes probléma, összeköthető nyomok, hely a saját feltalálásnak | A quest- és companion-vázlatok prózája, a quest-készséggel együtt | Nincs külön ellenőrző. Olvasd a future-forge-questtel |
 | [future-forge-predictions](../../skills/future-forge-predictions/) | Egy `future-forge.predictions/v2` bank képességtrendekből és társadalmi előrejelzésekből, forrásmegjelöléssel | Capability outlook, év párbeszédablak, kimenetel-előretekintő kártyák, az SI-világóra | `npm run validate:predictions -- <file>`, aztán `FF_PREDICTIONS_FILE=<file> npm start` |
 | [future-forge-companion](../../skills/future-forge-companion/) | Egy kísérő Quest egy YouTube-videóból, podcastból, blogból vagy X-bejegyzésből, plusz a felhatalmazási sorok, amikor a premisszát feltételezik | A forrás-szakasz a menet előtt, és a bank, amelyet az a Quest rögzít | A fenti Quest- és előrejelzés-ellenőrzések. Eljárás: az a készség |
-| [future-forge-trends](../../skills/future-forge-trends/) | Egy mért képességsorozat (`future-forge.capability-trend/v1`): összetett kamat, horgony, mérföldkövek. Nincsenek kitalált statisztikák | Inline Capability outlook és Look Ahead grafikonok; opcionális beágyazás egy Questen | `npm run validate:trend -- <file>` |
+| [future-forge-trends](../../skills/future-forge-trends/) | Egy képességsorozat (`future-forge.capability-trend/v2`): dátumozott mérföldkövek, és mért görbe csak akkor, ha a számok valódiak. Nincsenek kitalált statisztikák | Inline Capability outlook és Look Ahead grafikonok; opcionális beágyazás egy Questen | `npm run validate:trend -- <file>` |
 | [future-forge-collector-cards](../../skills/future-forge-collector-cards/) | Egy képességkártya plusz egy testvér oldalkép | Nyilvános `/card/<id>` oldal; begyűjtött képesség az útvonalakhoz | `npm run validate:collector-card -- cards/<slug>.json` |
 
 Quest kemény szabályok, amelyeket érdemes ismerni, mielőtt csempét szerkesztesz: a Spotlight-azonosító a `mission.suggested` 0. indexe, 2–4 támogató azonosítóval; a tanulóknak szóló próza soha nem nevezi meg ezeket a technológiákat vagy egy terméket válaszként; a `briefMd` így fut: The place → The bigger problem → Your job (csak kimenetel); a `grounding` tartja azt az igazságot, amelyet a modellnek tiszteletben kell tartania; az új mérők alapból local 3↑1, global 2↑1, support 2↑0. A készség `references/` mappája a karakterklipeket, a próza mesterségét és a lint-kódokat írja le.
 
 Az előrejelzések azt változtatják, milyen keményen ítélik meg az időzítést. Az éveket őszintén helyezd el. Az esedékes sorok „már valóságossá” válnak. A még előttünk álló sorok előrejelzések maradnak. A kiszállított alapértelmezés forrásmegjelölés nélküli sorokat is kever; a `predictions/examples/musk-abundance.json` a forrásmegjelölt példa.
 
-A trendek ábrázolható tények: a horgony és a mérföldkő értékeinek nullánál nagyobbnak kell lenniük (logaritmikus skála), a státusz pedig `reached` vagy `predicted`.
+A trendek `future-forge.capability-trend/v2` formátumúak. Minden sorozatnak dátumozott mérföldkövei vannak (`reached` vagy `predicted`). A mért görbe opcionális, és csak akkor, ha a számok valódiak: akkor a horgony és a mérföldkő értékeinek nullánál nagyobbnak kell lenniük (logaritmikus skála).
 
 Érdemes utánozni való példák:
 
@@ -385,7 +384,7 @@ A trendek ábrázolható tények: a horgony és a mérföldkő értékeinek null
 
 ## Üzemeltetés
 
-Követelmények: **Node.js 18+** (20.9+, ha bekapcsolod a Clerket). A teljes SI-hez és a látványhoz SuperGrok vagy xAI-kulcs kell. Nélkülük a statikus használat és a helyi társfeltaláló továbbra is fut.
+Követelmények: **Node.js 20.9 vagy újabb**. A teljes SI-hez és a látványhoz SuperGrok vagy xAI-kulcs kell. Nélkülük a statikus használat és a helyi társfeltaláló továbbra is fut.
 
 ```bash
 git clone https://github.com/warmersun/future-forge.git
@@ -418,13 +417,13 @@ A folyamat a nyilvános erőforrások engedélyezési listáját szolgálja ki (
 
 A `GET /api/health` a nyilvános társfeltaláló-ellenőrzés. A részletes egészség és a `GET /api/usage` csak loopbackről érhető el, hacsak nem adod át az admin tokent. A promptok és a tanulói szövegek nincsenek tárolva a használati naplókban.
 
-Üzembe állítási vázlat: a gyakorlat egy hosszan futó Node-folyamat. A Warmer Sun Cloud a Renderen csak a **portált** futtatja (`render.yaml`): Clerk-kulcsok, `DATABASE_URL`, `FF_TRUST_PROXY=1`, nincs xAI-kulcs. Az emberek a **game** folyamaton gyakorolnak, az `FF_PORTAL_URL` arra a szolgáltatásra mutatva. A teljes lépések, a keményítés és a hangkorlátok a [README](../../README.md)-ben vannak.
+Üzembe állítási vázlat: a gyakorlat egy hosszan futó Node-folyamat (`npm start`). A hosztolt Cloud API a Neon Function `cloudapi` a `https://cloud.warmersun.com` címen, a `neon.portal.ts` fájlból. Ebben a repóban nincs `render.yaml`. Az emberek a **game** folyamaton gyakorolnak, az `FF_PORTAL_URL` arra a Functionre mutatva. A teljes lépések, a keményítés és a hangkorlátok a [README](../../README.md)-ben vannak.
 
 ### Licenc
 
 A Future Forge a Warmer Sun Educationtól, Tamas Simon egyéni vállalkozásától (© 2026), [GNU GPL 3-as vagy későbbi verzió](https://www.gnu.org/licenses/gpl-3.0.html). A kereskedelmi és az oktatási használat megengedett. A program terjesztése a GPL feltételeit viseli. Szöveg: [LICENSE.md](../../LICENSE.md) és [COMMERCIAL.md](../../COMMERCIAL.md).
 
-Az öt szerzői készség MIT-es, és önmagában is újrafelhasználható. Az SI-szolgáltatók feltételei vonatkoznak minden kulcsra, amelyet használsz.
+A hat szerzői készség MIT-es, és önmagában is újrafelhasználható. Az SI-szolgáltatók feltételei vonatkoznak minden kulcsra, amelyet használsz.
 
 ---
 

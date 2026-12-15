@@ -2,7 +2,7 @@
 
 One file for a quest, or for a whole learning module, plus the lesson pages and images those tiles link to. The file is a zip. `unzip -l` works on it. The manifest says what is inside and records a sha256 for every file.
 
-This is how a Spotlight lesson moves from an authoring directory to staging and to warmersun.com. The game still plays quest JSON. The package is the envelope around that JSON and the lesson site that goes with it.
+This is how a Spotlight lesson moves from an authoring directory to warmersun.com. The game still plays quest JSON. The package is the envelope around that JSON and the lesson site that goes with it. There is no staging host. Preview on this machine with `./scripts/sideload-local-package.sh`. `./deploy-quest.sh --staging` exits with an error.
 
 ## Self-contained worlds (v2)
 
@@ -83,7 +83,7 @@ The legacy manifest example below uses schema `future-forge.quest-package/v1`. V
 
 `module` is omitted for a single quest. `quests[].lesson` is included when the tile has a lesson number. `lessons[].questIds` lists the quests whose text cites that folder, in lesson order.
 
-The zip stores package paths, not a host. A quest cites `lessons/<folder>/01-job.html` and `assets/cover.png`. A lesson page keeps links relative to itself (`href="01-job.html"`, `src="illustrations/cover.png"`), so those images work on the live site, on a staging preview, and when the HTML is opened with `file://`.
+The zip stores package paths, not a host. A quest cites `lessons/<folder>/01-job.html` and `assets/cover.png`. A lesson page keeps links relative to itself (`href="01-job.html"`, `src="illustrations/cover.png"`), so those images work on the live site and when the HTML is opened with `file://`.
 
 `pack` accepts those paths, and it also accepts the production hosts authors used to write: `https://warmersun.com/lessons/` becomes `lessons/`, and `https://warmersun.com/future-forge/quests/assets/` becomes `assets/`. The manifest records the prefixes:
 
@@ -97,13 +97,12 @@ For v1, `unpack` joins a root onto those paths in the extracted files. For v2, t
 
 ```bash
 python3 scripts/quest-package.py unpack out.ffquest path/to/destdir \
-  --lesson-root https://warmersun.com/staging/<token>/lessons/ \
-  --asset-root https://warmersun.com/staging/<token>/quests/package/assets/
+  --lesson-root https://warmersun.com/lessons/ \
+  --asset-root https://warmersun.com/future-forge/quests/assets/
 ```
 
 | Use | lesson root | asset root |
 |-----|-------------|------------|
-| Stage | `https://warmersun.com/staging/<token>/lessons/` | `https://warmersun.com/staging/<token>/quests/package/assets/` |
 | Website deploy (public catalog) | `https://warmersun.com/lessons/` | `https://warmersun.com/future-forge/quests/assets/` |
 | Gated deploy (object store) | `https://warmersun.com/lessons/` | `https://warmersun.com/quests/<source>/assets/` |
 | Lesson pages on disk | `file:///absolute/dir/lessons/` | `file:///absolute/dir/assets/` |
@@ -129,8 +128,8 @@ npm run verify:quest-package -- path/to/out.ffquest
 python3 scripts/quest-package.py inspect path/to/out.ffquest
 python3 scripts/quest-package.py inspect path/to/out.ffquest --json
 python3 scripts/quest-package.py unpack path/to/out.ffquest path/to/destdir \
-  --lesson-root https://warmersun.com/staging/<token>/lessons/ \
-  --asset-root https://warmersun.com/staging/<token>/quests/package/assets/
+  --lesson-root https://warmersun.com/lessons/ \
+  --asset-root https://warmersun.com/future-forge/quests/assets/
 ```
 
 `pack` checks the tree, runs `node scripts/validate-quest.mjs --strict` on every tile, then writes the zip. `--no-validate` skips that validator. It does not skip the package checks.

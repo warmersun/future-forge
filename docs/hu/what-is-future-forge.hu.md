@@ -241,11 +241,12 @@ Egy szponzorált Quest **Sponsored by {name}** feliratot mutat és egy sima szö
 
 ### Ügynökkészségek
 
-Öt MIT-csomag a `skills/` alatt bármely ügynöknek megtanítja, hogyan írjon tartalmat a gyakorlathoz. Az alkalmazást nem licencelik újra.
+Hat MIT-csomag a `skills/` alatt bármely ügynöknek megtanítja, hogyan írjon tartalmat a gyakorlathoz. Az alkalmazást nem licencelik újra. A `.grok/skills/` nincs ebben a repóban.
 
 | Készség | Amit ír |
 |---------|---------|
 | [`skills/future-forge-quest/`](../../skills/future-forge-quest/) | Spotlight, tanulási és szponzorált Quest-csempék, és a `.ffquest` csomag |
+| [`skills/future-forge-quest-engagement/`](../../skills/future-forge-quest-engagement/) | Hogyan hívja meg a Quest a tanulót: megoldásra érdemes probléma, nyomok, hely a saját feltalálásnak |
 | [`skills/future-forge-predictions/`](../../skills/future-forge-predictions/) | Az az előrejelzésbank, amelyet az év párbeszédablak és az időzítési bíró olvas |
 | [`skills/future-forge-companion/`](../../skills/future-forge-companion/) | Egy kísérő Quest egy YouTube-videóból, podcastból, blogból vagy X-bejegyzésből, ehhez a bankhoz csatolva, amikor a premisszát feltételezik |
 | [`skills/future-forge-trends/`](../../skills/future-forge-trends/) | Egy mért képességgörbe a Look Ahead grafikonokhoz |

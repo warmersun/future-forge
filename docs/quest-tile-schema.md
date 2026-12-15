@@ -40,7 +40,19 @@ Required:
 | `title`, `summary` | `summary` is required (≤420 chars). The **instance** of the global problem, as short as clarity allows. Shown whole on the invent banner and every catalog card. Naming the applicable emTech is allowed. |
 | `mission.title`, `mission.place`, `mission.scene` | Scene = plain-text design-challenge lede (≤500 chars; craft in `skills/future-forge-quest/references/scene-prose.md` / `js/scene-prose.js`) |
 
-Optional: `placement.mode` (legacy: `replace-daily` | `alongside` | `library-only` — daily/focus UI removed; imports always go to the Library catalog), `research`, `author`, `tags`, `resources`, `grounding`, `briefBeats`, learning-module fields, sponsor fields below.
+Optional: `placement.mode` (legacy: `replace-daily` | `alongside` | `library-only` — daily/focus UI removed; imports always go to the Library catalog), `access`, `research`, `author`, `tags`, `resources`, `grounding`, `briefBeats`, learning-module fields, sponsor fields below.
+
+### Access (`access`)
+
+Per-tile Cloud gate. A string, one of `open`, `account`, or `paid`. Any other string fails validation (`access_invalid`). A non-string fails (`access_not_string`). The field may sit on the tile or under `mission`.
+
+| Value | Hosted catalog |
+|-------|----------------|
+| `open` | No account. This is the default when the field is omitted and the tile is not a learning module. |
+| `account` | A signed-in learner. This is the default when the field is omitted on a learning module (`isLearningModule: true`), and on a remote learning tile that leaves `access` unset. |
+| `paid` | The Content plan. That subscription is coming later ($48 USD/month or $480 USD/year, with a 3-day free trial). Today the public site still serves catalog content with a sign-in. |
+
+A companion tile requires an explicit `access`. See Optional `companion` below. Sponsored tiles that should stay free of the Content plan set `access: "account"` and `entitlement: "catalog.free"`.
 
 ### What reaches the player and the AI (and what does not)
 
@@ -227,7 +239,7 @@ Quests may attach **plottable** exponential series for the Wait overlay, and spo
 
 | Field | Type | Notes |
 |-------|------|--------|
-| `trends` | array of capability-trend objects | Max 8; each validated as `future-forge.capability-trend/v1` (nested `schema` optional). Overrides catalog rows with the same `id`. |
+| `trends` | array of capability-trend objects | Max 8; each validated as `future-forge.capability-trend/v2` (nested `schema` optional). Overrides catalog rows with the same `id`. |
 | `spotlightTrends` | string[] | Trend ids to badge as spotlighted. May refer to catalog ids **or** embedded `trends[]` ids (dangling catalog refs OK at validate time). |
 
 See `docs/capability-trend-schema.md`. Markdown `grounding` remains AI source-of-truth prose — it is **not** a substitute for chart data.
