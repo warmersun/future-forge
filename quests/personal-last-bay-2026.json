@@ -1,0 +1,199 @@
+{
+  "schema": "future-forge.quest-tile/v1",
+  "kind": "quest",
+  "id": "personal-last-bay-2026",
+  "version": 1,
+  "title": "The cars are still here",
+  "summary": "The German brand Luis repairs is leaving the U.S. His customers still need a mechanic. His dealership is cutting three jobs.",
+  "author": {
+    "name": "Future Forge",
+    "note": "The people, dealer, market exit and budget are fictional. No German brand is identified or forecast to exit."
+  },
+  "createdAt": "2026-12-15",
+  "tags": [
+    "personal",
+    "automation",
+    "automotive"
+  ],
+  "license": "MIT",
+  "globalId": "automation",
+  "focus": "personal",
+  "character": {
+    "name": "Luis Vega",
+    "role": "dealership mechanic",
+    "standing": "worker",
+    "skills": "Luis diagnoses engine trouble, repairs brakes and suspension, and explains repair bills to customers. He has no high-voltage qualification or experience running a business.",
+    "interests": "He takes pride in fixing things people depend on. He wants to keep learning and working with his hands.",
+    "situation": "His boss can retain two of five mechanics after December. Luis earns money for each job. His $24,000 covers eight months at home. The garage costs $12,000 to open and $3,000 each month on top of $3,000 at home. He has no bookings of his own."
+  },
+  "spotlight": {
+    "techId": "robots",
+    "advanceTitle": "What can a humanoid do in a car factory?",
+    "advanceSummary": "A humanoid robot has placed metal parts for welding on a car production line. Tesla says it has begun making Optimus robots in California. How much of Luis’s day looks like the same job repeated on an assembly line?",
+    "asOf": "2026-12",
+    "encourageCopy": "How can Luis keep earning a living doing work he’s proud of?"
+  },
+  "research": {
+    "topic": "How quickly can the work change compared with the cars on the road?",
+    "bullets": [
+      "Fremont started Optimus production. Tesla labels California early ramp and Texas construction. A production line does not establish shipments to repair shops, cost per repair or unsupervised performance.",
+      "Average age was 12.8 years. This is not remaining life or the local mix of repair orders.",
+      "U.S. employment projected up 5% over 2025–35, with about 66,200 openings per year including replacement hiring. Neither is a forecast for one dealer.",
+      "Waymo names fleet maintenance and technician training as part of autonomous transport. Local access to those jobs is uncertain.",
+      "Figure 02 inserted sheet metal for welding in Spartanburg. This factory task is not general repair. BMW is an example, not the fictional brand.",
+      "Owners of retired brands can still get certified service through other dealers. Brand retirement and loss of a particular franchise are distinct.",
+      "All-electric cars have fewer moving parts and fewer fluid changes. Regenerative braking reduces wear. Hybrids still require engine maintenance.",
+      "Clerical roles have the highest exposure. The index measures task exposure, not job losses or the speed of physical automation.",
+      "Bosch describes symptom and fault-code assistance for software release 2026/4. Vendor description, not independent evidence of staffing savings or local availability.",
+      "Separate upfront equipment and recurring overhead. Budget for marketing. All dollar amounts in this story are invented for play, not industry averages.",
+      "Some software changes can reach the car over Wi-Fi without a visit. Physical repairs still require service.",
+      "Commercial autonomous ride-hailing with electric vehicles operates in selected markets."
+    ],
+    "sources": [
+      {
+        "title": "Tesla Q3 2026 Update",
+        "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026066738/tsla-20261021-gen.pdf",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "S&P Global Mobility: U.S. vehicle age, 2025",
+        "url": "https://www.spglobal.com/automotive-insights/en/blogs/2025/05/average-age-of-vehicle-in-us",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "BLS: Automotive Service Technicians and Mechanics",
+        "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/automotive-service-technicians-and-mechanics.htm",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "Waymo and TechForce, 2026",
+        "url": "https://waymo.com/blog/2026/02/partnering-with-techforce/",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "BMW Group: humanoids in production",
+        "url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg/",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "GM: Discontinued brands",
+        "url": "https://experience.gm.com/discontinued-brands",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "U.S. DOE: Maintenance and safety of electric vehicles",
+        "url": "https://afdc.energy.gov/vehicles/electric-maintenance",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "ILO: Generative AI and Jobs, 2025",
+        "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "Bosch: ESI[tronic] AI Assistant",
+        "url": "https://www.boschaftermarket.com/gb/en/news/latest-news-and-stories/esitronic-ai-assistant/",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "SBA: Calculate your startup costs",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "Tesla: Software updates",
+        "url": "https://www.tesla.com/support/software-updates",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "Waymo One",
+        "url": "https://waymo.com/waymo-one/",
+        "accessed": "2026-12-15"
+      }
+    ]
+  },
+  "grounding": "## The work\n\nLuis is a U.S. dealer mechanic paid by the jobs he completes. He diagnoses faults, repairs gas cars and earns drivers’ trust. His brand certification does not authorize independent warranty work. He wants to keep learning and doing useful hands-on work. This fictional German brand exits the U.S. in December 2026. Warranty work moves to another dealer. The cars remain, but their owners choose where to buy other repairs.\n\n## Technologies\n\nTime. U.S. vehicles averaged 12.8 years old in 2025 (S&P). BLS projects 5% growth in mechanic employment from 2025 to 2035. Neither protects this shop. ILO finds clerical work most exposed to generative AI, not a two- or three-year countdown for mechanics. Test both slow fleet turnover and rapid local change.\n\nRobots. Tesla reported early Optimus production in Fremont in Q3 2026. BMW demonstrated humanoid handling of sheet metal in a factory. Repetitive shop jobs could shrink first. Compare supervised cost and time on varied used cars before assuming a humanoid can replace Luis. A dealer could need fewer people well before every shop owns one.\n\nElectric cars drop oil changes and often wear brakes more slowly. Tires and suspension remain. Luis can learn electrical diagnosis alongside a qualified technician; check demand and training costs before buying equipment. Hybrids still have engines.\n\nSelf-driving electric taxis already carry passengers. A fleet can buy maintenance centrally. Ask who services it locally and what sensor training or contracts it requires. A busy fleet might never use a neighborhood shop.\n\nConnected cars can get software updates remotely. Workshop AI can suggest causes from symptoms. Luis can check suggestions against actual repairs and explain them to drivers. Measure repeat visits for the same fault, not just speed. Check access to vehicle data and paid tools.\n\n## Standing\n\nBuy-in is whether Luis can persuade his boss to try an idea at the dealership. What would make it worth her time, cost and risk? A new customer is not approval. Independent work needs no dealer buy-in. Luis cannot redirect warranty jobs or take customer records. Other employers, retraining, independent or mixed work are open. Do not steer him to ownership.\n\n## Honest limits\n\nFictional budget: $24,000 savings, $3,000 monthly household bills. The garage has a lift. Deposit, tools and setup cost $12,000. Rent, insurance, utilities and basic ads add $3,000 monthly. Without pay that leaves two months. At an assumed $300 per job after direct costs, 20 jobs a month cover both bills before taxes or surprises. Allow for slow bookings. How will drivers find him, book and return? Count extra ads and training. Interest is not a sale. No confirmed date for mass mechanic replacement or evidence this fictional exit predicts a real brand.",
+  "mission": {
+    "title": "The cars are still here",
+    "place": "West Alder Motors, a fictional U.S. dealership",
+    "startYear": 2026,
+    "collapseYear": 2032,
+    "yearsPerTurn": 1,
+    "scene": "Luis Vega repairs cars at a dealership that’s losing its warranty work. His boss can keep two of five mechanics. Luis has found a garage for rent, but he has no customers booked and only two months of savings left after opening if nobody comes.",
+    "briefMd": "## The person\n\nA customer asks Luis Vega, “Where do I take my car next year?” Luis has been her mechanic for twelve years. He’d like to know the answer himself.\n\n## The place\n\nLuis works at a U.S. dealership that sells one German brand. The carmaker is pulling out of the U.S. At the end of December, another dealer takes over the warranty repairs. Luis’s boss can keep only two of her five mechanics.\n\n## What's changing\n\n“How long before a robot can do my job?” Luis used to joke. Then his best customer bought an electric car. He still changes her tires, but she’ll never come in for an oil change again.\n\nLuis could rent a small garage near his house. It already has a lift. He’d have to buy tools, pay for ads and find customers. He’s never had to do that last part.\n\n## Your job\n\nLuis has enough saved to live for eight months without a paycheck. If he opens the garage, he can afford just two months without customers. How can he keep earning a living doing work he’s proud of?",
+    "suggested": [
+      "robots",
+      "battery",
+      "ai",
+      "self-driving",
+      "iot"
+    ],
+    "suggestedWhy": {
+      "robots": "Luis could win Buy-in by showing his boss how much time a rented tire machine saves on a busy day.",
+      "battery": "Luis could find Purpose in helping drivers tell a costly battery fault from a minor problem.",
+      "ai": "Luis could earn Buy-in by showing his boss how AI helps him find faults without replacing good parts.",
+      "self-driving": "A paid job maintaining a local self-driving fleet could protect his Runway while he learns new skills.",
+      "iot": "Luis could win Buy-in by showing how service alerts help drivers book repairs before a breakdown."
+    },
+    "pressure": {
+      "livelihood": {
+        "label": "Runway",
+        "description": "Luis has $24,000 saved. He spends $3,000 a month at home. Opening the garage costs $12,000 up front and another $3,000 a month to run.",
+        "pressure": 3,
+        "pressureRise": 1,
+        "winMax": 1
+      },
+      "fulfillment": {
+        "label": "Purpose",
+        "description": "Luis likes working with his hands and knowing that people trust him. He wants to keep learning as cars change.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      },
+      "buyIn": {
+        "label": "Buy-in",
+        "description": "If Luis wants to change how the shop works, can he convince his boss to give his idea a try?",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      }
+    }
+  },
+  "briefBeats": [
+    {
+      "id": "person",
+      "role": "person",
+      "title": "The question",
+      "bodyMd": "A customer asks Luis Vega, “Where do I take my car next year?” Luis has been her mechanic for twelve years. He’d like to know the answer himself.",
+      "imageUrl": "assets/personal-last-bay/person.jpg"
+    },
+    {
+      "id": "dealer",
+      "role": "place",
+      "title": "The dealership",
+      "bodyMd": "Luis works at a U.S. dealership that sells one German brand. The carmaker is pulling out of the U.S. At the end of December, another dealer takes over the warranty repairs. Luis’s boss can keep only two of her five mechanics.",
+      "imageUrl": "assets/personal-last-bay/dealer.jpg"
+    },
+    {
+      "id": "change",
+      "role": "change",
+      "title": "What’s changing",
+      "bodyMd": "“How long before a robot can do my job?” Luis used to joke. Then his best customer bought an electric car. He still changes her tires, but she’ll never come in for an oil change again.",
+      "imageUrl": "assets/personal-last-bay/change.jpg"
+    },
+    {
+      "id": "garage",
+      "role": "change",
+      "title": "A garage for rent",
+      "bodyMd": "Luis could rent a small garage near his house. It already has a lift. He’d have to buy tools, pay for ads and find customers. He’s never had to do that last part.",
+      "imageUrl": "assets/personal-last-bay/garage.jpg"
+    },
+    {
+      "id": "job",
+      "role": "job",
+      "title": "Your job",
+      "bodyMd": "Luis has enough saved to live for eight months without a paycheck. If he opens the garage, he can afford just two months without customers. How can he keep earning a living doing work he’s proud of?",
+      "imageUrl": "assets/personal-last-bay/job.jpg"
+    }
+  ]
+}
