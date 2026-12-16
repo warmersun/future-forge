@@ -29,7 +29,7 @@ import { ingredientGroups, isImpactRolePending, pathwayContentFingerprint as mod
 
 import { TILE_KIND, isBoardEntryPlaced, PATHWAY_TEXT_MAX } from "./board-state.js?v=plain-1";
 
-import { crisisRoleKeys, emptyCrisisDelta, emptyCrisisReasons, clipCrisisReason, crisisDeltaValues, crisisDeltaReasons } from "./crisis-delta.js?v=crisis-role-3";
+import { crisisRoleKeys, emptyCrisisDelta, emptyCrisisReasons, clipCrisisReason, crisisDeltaValues, crisisDeltaReasons, parseStance, applyIndependentBuyInClamp, PERSONAL_CRISIS_ROLES } from "./crisis-delta.js?v=crisis-role-3";
 
 function formatSignedDelta(n) {
   const v = Math.round(Number(n) || 0);
@@ -309,6 +309,25 @@ export function heuristicPathwayScore(inventions, year, opts = {}) {
     crisisReasons.support =
       "Nothing here earns public buy-in or a path beyond a pilot.";
   }
+  const personal = roles.some((role) => PERSONAL_CRISIS_ROLES.includes(role));
+  if (personal) {
+    if ((mature && howLen >= 40) || howLen >= 20) {
+      if (roles.includes("livelihood")) {
+        delta.livelihood = -1;
+        crisisReasons.livelihood = mature && howLen >= 40
+          ? "The how-text names a concrete move that can bring in pay."
+          : "There is a move on the page, but the pay is still thin.";
+      }
+    } else if (roles.includes("livelihood")) {
+      crisisReasons.livelihood = "Nothing here shows pay arriving in time.";
+    }
+    if (roles.includes("fulfillment") && !crisisReasons.fulfillment) {
+      crisisReasons.fulfillment = "Fit to this person's skills was not checked offline.";
+    }
+    if (roles.includes("buyIn") && !crisisReasons.buyIn) {
+      crisisReasons.buyIn = "Buy-in stays until a scored move says whether the employer has to agree.";
+    }
+  }
   const answers =
     opts.concernAnswers && typeof opts.concernAnswers === "object"
       ? opts.concernAnswers
@@ -338,7 +357,12 @@ export function heuristicPathwayScore(inventions, year, opts = {}) {
     };
   }
   return clampPathwayScore(
-    { crisisDelta: delta, crisisReasons, concerns },
+    {
+      crisisDelta: delta,
+      crisisReasons,
+      concerns,
+      ...(personal ? { stance: "employer" } : {}),
+    },
     inventions,
     opts
   );
@@ -363,7 +387,9 @@ export function normalizePathwayScore(raw, roles) {
       reason: String(row?.reason || "").slice(0, 280),
     };
   }
-  return { crisisDelta, crisisReasons, concerns };
+  const stance = parseStance(src.stance);
+  const score = { crisisDelta, crisisReasons, concerns, ...(stance ? { stance } : {}) };
+  return applyIndependentBuyInClamp(score, roles);
 }
 
 /**
@@ -383,12 +409,14 @@ export function blendPathwayScore(ai, local, roles = Object.keys(ai?.crisisDelta
     String(aiReasons[role] || "").trim()
   );
   const hasConcerns = Object.keys(ai?.concerns || {}).length > 0;
+  const stance = parseStance(ai?.stance) || parseStance(local?.stance);
   if (cdEmpty && !hasConcerns && !hasReasons) {
-    return {
+    return applyIndependentBuyInClamp({
       crisisDelta: localDelta,
       crisisReasons: { ...localReasons },
       concerns: { ...(local?.concerns || {}), ...(ai?.concerns || {}) },
-    };
+      ...(stance ? { stance } : {}),
+    }, keys);
   }
   const crisisReasons = emptyCrisisReasons(keys);
   for (const role of keys) {
@@ -399,11 +427,12 @@ export function blendPathwayScore(ai, local, roles = Object.keys(ai?.crisisDelta
       crisisReasons[role] = clipCrisisReason(localReasons[role]);
     }
   }
-  return {
+  return applyIndependentBuyInClamp({
     crisisDelta: cd,
     crisisReasons,
     concerns: { ...(local?.concerns || {}), ...(ai?.concerns || {}) },
-  };
+    ...(stance ? { stance } : {}),
+  }, keys);
 }
 
 /**

@@ -1,0 +1,63 @@
+{
+  "schema": "future-forge.quest-tile/v1",
+  "kind": "quest",
+  "id": "personal-night-shift-northline-2026",
+  "version": 1,
+  "title": "Aisle four, night shift",
+  "summary": "Mara Chen picks aisle four at Northline. Goods-to-person machines are coming onto her shift. She has three months of rent, and the pilot belongs to her supervisor.",
+  "globalId": "automation",
+  "focus": "personal",
+  "character": {
+    "name": "Mara Chen",
+    "role": "night-shift picker",
+    "standing": "worker",
+    "skills": "She knows the aisle, can show a new picker the route, and has a community-college logistics class.",
+    "interests": "She wants to teach the floor, not watch a machine do the walking.",
+    "situation": "Three months of rent and food. The goods-to-person pilot belongs to her supervisor. If she does nothing, the shift disappears and the savings run out."
+  },
+  "spotlight": {
+    "techId": "robots",
+    "advanceTitle": "Goods-to-person machines on the floor",
+    "advanceSummary": "Warehouse machines that bring shelves to a person are already in large buildings. A night shift can meet them as a job change or as work of their own.",
+    "asOf": "2026-12",
+    "encourageCopy": "Decide what Mara should do as the machines arrive on her aisle."
+  },
+  "mission": {
+    "title": "Aisle four, night shift",
+    "place": "Northline fulfillment (fictive)",
+    "startYear": 2026,
+    "collapseYear": 2032,
+    "yearsPerTurn": 2,
+    "suggested": ["robots", "ai"],
+    "suggestedWhy": {
+      "robots": "Shelf-bringing machines can change the night shift — for Runway.",
+      "ai": "A scheduling helper can match Mara to teaching new pickers — for Fit."
+    },
+    "scene": "Mara Chen clocks in at aisle four. The goods-to-person pilot starts on her shift next month, and her supervisor owns it.",
+    "briefMd": "## The person\n\nMara Chen picks the night shift at Northline. She can already train a new picker. She cannot sign a budget.\n\n## The place\n\nAisle four is a long walk between shelves. The break room fridge has a posted pilot date.\n\n## What's changing\n\nMachines that bring the shelves to a station are arriving on her aisle. The walking part of the job shrinks. The question is what she does with the years that follow.\n\n## Your job\n\nDecide what Mara should do: change the work from inside, build something of her own, or both.",
+    "pressure": {
+      "livelihood": {
+        "label": "Runway",
+        "description": "Rent and food. Three months of savings. If the shift goes and nothing replaces the pay, she cannot cover necessities.",
+        "pressure": 3,
+        "pressureRise": 1,
+        "winMax": 1
+      },
+      "fulfillment": {
+        "label": "Fit",
+        "description": "She wants to teach the floor. A move that only watches a machine does not match that.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      },
+      "buyIn": {
+        "label": "The company",
+        "description": "Her supervisor owns the pilot. A company-wide program needs a yes she cannot give herself.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      }
+    }
+  },
+  "grounding": "## The work\n\nNight-shift picking is walking, scanning, and showing new people the aisle. Pay is hourly. The supervisor owns pilots.\n\n## Technologies\n\nRobots that bring shelves to a station remove the walking. A person still scans, fixes jams, and trains others. The same machines let a small crew offer evening repair or kitting for nearby schools if they bring their own customers.\n\nScheduling software can match who is good at teaching to the nights when new pickers start. It does not by itself create a job or a customer.\n\n## Standing\n\nA picker can try a change inside work they already do, or ask a named champion. They cannot fund a building-wide program. A side move that does not use the company's customers, brand, or data does not need that yes.\n\n## Honest limits\n\nShelf-bringing machines are in large buildings, not in every small shop. A side repair table still needs customers and a place. Software does not replace the first month of rent."
+}

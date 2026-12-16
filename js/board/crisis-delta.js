@@ -23,13 +23,66 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 export const CRISIS_REASON_MAX = 280;
-export const CRISIS_ROLES = ["local", "global", "support"];
+/** World-quest meters. Scenario seeds and world prompts stay on this list. */
+export const WORLD_CRISIS_ROLES = ["local", "global", "support"];
+/** Personal-quest meters. A tile uses one set, never both. */
+export const PERSONAL_CRISIS_ROLES = ["livelihood", "fulfillment", "buyIn"];
+/** @deprecated World list. Prefer WORLD_CRISIS_ROLES or crisisRoleKeys. */
+export const CRISIS_ROLES = WORLD_CRISIS_ROLES;
+const ACCEPTED_CRISIS_ROLES = new Set([...WORLD_CRISIS_ROLES, ...PERSONAL_CRISIS_ROLES]);
+
+export const STANCES = ["employer", "independent", "hybrid"];
+
+/**
+ * @param {unknown} focus
+ * @returns {"personal"|"world"}
+ */
+export function normalizeFocus(focus) {
+  return focus === "personal" ? "personal" : "world";
+}
+
+/**
+ * @param {object|null|undefined} source
+ * @returns {"personal"|"world"}
+ */
+export function focusOf(source) {
+  return normalizeFocus(source?.focus || source?.mission?.focus);
+}
+
+/**
+ * @param {string} stance
+ * @returns {"employer"|"independent"|"hybrid"|""}
+ */
+export function parseStance(stance) {
+  const value = String(stance || "").trim();
+  return STANCES.includes(value) ? value : "";
+}
+
+/**
+ * Independent moves do not ask the employer, so buy-in stays put.
+ * @param {object} score
+ * @param {string[]} roles
+ * @returns {object}
+ */
+export function applyIndependentBuyInClamp(score, roles) {
+  const keys = crisisRoleKeys(roles);
+  if (parseStance(score?.stance) !== "independent" || !keys.includes("buyIn")) return score;
+  const prev = Number(score?.crisisDelta?.buyIn) || 0;
+  const reason = prev === 0
+    ? String(score?.crisisReasons?.buyIn || "").trim() || "This move does not ask the employer."
+    : "This move does not ask the employer.";
+  return {
+    ...score,
+    crisisDelta: { ...(score?.crisisDelta || {}), buyIn: 0 },
+    crisisReasons: { ...(score?.crisisReasons || {}), buyIn: clipCrisisReason(reason) },
+  };
+}
 
 /** Accept authored role names or context rows; absent roles mean no meters. */
 export function crisisRoleKeys(roles) {
   if (!Array.isArray(roles)) return [];
   return [...new Set(roles.map((row) => typeof row === "string" ? row : row?.role))]
-    .filter((role) => CRISIS_ROLES.includes(role));
+    .filter((role) => ACCEPTED_CRISIS_ROLES.has(role));
 }
 
 export function emptyCrisisDelta(roles = []) {

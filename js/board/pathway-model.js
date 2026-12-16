@@ -1997,14 +1997,34 @@ export function refreshCrisisLamps(board, winMax = {}) {
   return { board: next, displayPressure };
 }
 
+function buyInWaived(board) {
+  if (board?.focus !== "personal") return false;
+  const crises = Object.values(board?.crises || {});
+  if (!crises.some((crisis) => crisis?.role === "buyIn")) return false;
+  const wired = new Set();
+  for (const crisis of crises) {
+    if (crisis?.role === "buyIn") continue;
+    for (const wire of wiresOnCrisis(board, crisis.id)) wired.add(wire.pathwayId);
+  }
+  if (!wired.size) return false;
+  for (const pathwayId of wired) {
+    const pathway = board.pathways?.[pathwayId];
+    const fp = pathwayContentFingerprint(pathway, board);
+    if (board.pathwayImpacts?.[fp]?.stance !== "independent") return false;
+  }
+  return true;
+}
+
 export function boardHolds(board, questYear, opts = {}) {
   if (!isPathwayBoard(board)) return false;
   const skipChallengers = Boolean(opts?.decisionsApiOnly);
   if (!skipChallengers && !board.concernsSummoned) return false;
   const crises = Object.values(board.crises || {});
   if (!crises.length) return false;
+  const waiveBuyIn = buyInWaived(board);
   const wiredPathwayIds = new Set();
   for (const crisis of crises) {
+    if (waiveBuyIn && crisis.role === "buyIn") continue;
     const wires = wiresOnCrisis(board, crisis.id);
     if (!wires.length) return false;
     if (crisis.lamp !== "yellow" && crisis.lamp !== "green") return false;
@@ -2064,6 +2084,11 @@ export function applyScoreToCrisis(board, crisisId, score, winMax = {}) {
       pending: Object.keys(nextPendingRoles).length > 0,
       crisisDelta: { ...(prev.crisisDelta || {}), [role]: delta },
       crisisReasons: { ...(prev.crisisReasons || {}), [role]: reason },
+      ...(score?.stance === "employer" || score?.stance === "independent" || score?.stance === "hybrid"
+        ? { stance: score.stance }
+        : prev.stance
+          ? { stance: prev.stance }
+          : {}),
     };
   }
   return refreshCrisisLamps(bump(next), winMax).board;

@@ -265,6 +265,7 @@ import {
 import {
   isWin as simIsWin,
   isWin,
+  collapseCause,
   isCollapsed as simIsCollapsed,
   isMpPlaceCollapsed,
   crisisMeterLevel,
@@ -4581,9 +4582,39 @@ function maybeBudgetGameOver(_meta = {}) {
   return false;
 }
 
+function personalCollapseCopy(outcome, mission = state.mission) {
+  const pressure = outcome?.pressure || state.pressure || {};
+  const roles = mission?.crisisRoles || [];
+  const keys = Object.keys(mission?.pressure || {});
+  const meterKeyByRole = {};
+  roles.forEach((role, index) => {
+    meterKeyByRole[role] = keys[index] || role;
+  });
+  const cause = collapseCause(pressure, roles, meterKeyByRole, {
+    year: outcome?.year,
+    collapseYear: mission?.collapseYear,
+  });
+  const who = mission?.character?.name || "They";
+  const place = mission?.place || "this place";
+  if (cause === "livelihood") {
+    return { title: "Out of money", lead: `${who} can no longer cover necessities in ${place}.` };
+  }
+  if (cause === "fulfillment") {
+    return { title: "This life doesn't fit", lead: `The work in ${place} has become unbearable.` };
+  }
+  if (cause === "buyIn") {
+    return { title: "The workplace shuts it down", lead: `The workplace in ${place} blocks the move.` };
+  }
+  return { title: "The window closed", lead: `The window in ${place} has closed.` };
+}
+
 function pathwayEaseToast(roles, amount) {
   const labels = { local: "local crisis", global: "root cause", support: "support" };
-  const names = (roles || []).map((r) => labels[r] || r);
+  const names = (roles || []).map((r) => {
+    if (labels[r]) return labels[r];
+    const crisis = Object.values(state.pathwayBoard?.crises || {}).find((c) => c.role === r);
+    return crisis?.name || r;
+  });
   if (amount === 1) {
     return `Pathway eased the ${names[0] || "crisis"} — +1 Budget capacity.`;
   }
@@ -9103,6 +9134,9 @@ function sponsorBadgeHtml(mission) {
 function questMetaBadgesHtml(mission) {
   if (!mission || typeof mission !== "object") return "";
   return (
+    (mission.focus === "personal"
+      ? `<span class="scenario-tag crisis-tag" title="This quest is about one person's work">Personal</span>`
+      : "") +
     sponsorBadgeHtml(mission) +
     learningModuleBadgeHtml(mission) +
     resourceOverrideBadgeHtml(mission.resources) +
@@ -10133,7 +10167,12 @@ function renderWorkshop() {
       wishFirstUi.open(m);
     }
   }
-  $("#ws-stakeholder").textContent = m.stakeholder ? `Stakeholder: ${m.stakeholder}` : "";
+  if (m.focus === "personal" && m.character?.name) {
+    const standing = { worker: "worker", lead: "team lead", manager: "manager" }[m.character.standing] || "";
+    $("#ws-stakeholder").textContent = `${m.character.name}, ${m.character.role}${standing ? ` · ${standing}` : ""}`;
+  } else {
+    $("#ws-stakeholder").textContent = m.stakeholder ? `Stakeholder: ${m.stakeholder}` : "";
+  }
   const spotChip = $("#ws-spotlight-chip");
   const spotEncourage = $("#ws-spotlight-encourage");
   if (spotChip) {
@@ -10142,7 +10181,7 @@ function renderWorkshop() {
       spotChip.hidden = false;
       spotChip.removeAttribute("hidden");
       spotChip.style.display = "";
-      spotChip.textContent = `Spotlight · ${tech?.name || m.spotlight.techId}`;
+      spotChip.textContent = `${m.focus === "personal" ? "Arriving" : "Spotlight"} · ${tech?.name || m.spotlight.techId}`;
       if (m.spotlight.advanceSummary) {
         spotChip.title = m.spotlight.advanceSummary;
       }
@@ -18983,11 +19022,12 @@ function renderOutcomeResultBanner(o, m) {
         ? "Friends · Quest collapsed"
         : "Solo · too late";
     }
-    if (title) title.textContent = multiparty ? "Quest collapsed — no champion" : "Too late";
+    const personalEnd = !multiparty && state.mission?.focus === "personal" ? personalCollapseCopy(o) : null;
+    if (title) title.textContent = personalEnd?.title || (multiparty ? "Quest collapsed — no champion" : "Too late");
     if (sub) {
-      sub.textContent = multiparty
+      sub.textContent = personalEnd?.lead || (multiparty
         ? "The shared crisis got too bad (a meter hit 5, or every invent waited past the fail year). Everyone loses — no player ranking."
-        : "Crisis passed what a late invent could fix.";
+        : "Crisis passed what a late invent could fix.");
     }
   } else {
     if (kicker) kicker.textContent = "Outcome";
@@ -19639,9 +19679,11 @@ function renderOutcome() {
       (sidestepped
         ? `You sidestepped a ${o.meta?.angle || "challenge"} challenger (once per Quest), then deployed. `
         : `You faced a ${o.meta?.angle || "challenge"} attack, then deployed. `) +
-      (state.inventionImpact.trim()
-        ? `Everyday life: ${state.inventionImpact.trim()}`
-        : "A local face of a global problem got smaller.");
+      (m.focus === "personal"
+        ? `${m.character?.name || "This person"}'s next years changed.`
+        : state.inventionImpact.trim()
+          ? `Everyday life: ${state.inventionImpact.trim()}`
+          : "A local face of a global problem got smaller.");
     if (sidestepped) {
       lessons.push({
         type: "grow",
@@ -19659,7 +19701,9 @@ function renderOutcome() {
     });
     lessons.push({
       type: "good",
-      text: `Local → global: ${m.place} is one face of “${state.global?.title || "the larger problem"}”.`,
+      text: m.focus === "personal"
+        ? `${m.character?.name || "This person"}'s next years changed.`
+        : `Local → global: ${m.place} is one face of “${state.global?.title || "the larger problem"}”.`,
     });
   } else if (o.kind === "partial") {
     headline = "Not fully solved";
@@ -19711,6 +19755,11 @@ function renderOutcome() {
       type: "grow",
       text: "Calendar fail is unanimous: the Challenge only times out when every invent has waited to the fail year. Late solo waits do not sink teammates still working in the present.",
     });
+  } else if (o.kind === "collapse" && m.focus === "personal") {
+    const personalEnd = personalCollapseCopy(o, m);
+    headline = personalEnd.title;
+    story = personalEnd.lead;
+    lessons.push({ type: "grow", text: personalEnd.lead });
   } else if (o.kind === "collapse") {
     headline = "Too late";
     story =
@@ -20916,9 +20965,13 @@ function ensureCoInventor() {
               title: state.mission.title,
               problem,
               stakes: state.mission.place,
-              prompt: `Invent a local solution for ${state.mission.place} in ${state.year}.`,
+              prompt: state.mission.focus === "personal"
+                ? `Decide what ${state.mission.character?.name || "this person"} should do at ${state.mission.place} in ${state.year}: change the work from inside, build something of their own, or both.`
+                : `Invent a local solution for ${state.mission.place} in ${state.year}.`,
               recommended: state.mission.suggested,
-              successLens: "Local fit + timing + clear mechanism",
+              successLens: state.mission.focus === "personal"
+                ? "A feasible move for this person this year"
+                : "Local fit + timing + clear mechanism",
               flag: state.global?.kind === "before" ? "prevention" : "present",
             }
           : null,
@@ -20944,6 +20997,8 @@ function ensureCoInventor() {
         challengeQuestion: state.challengeQuestion,
         spotlightTechId: state.mission?.spotlight?.techId || null,
         spotlightAdvance: spotlightAdvanceForAi(state.mission),
+        focus: state.mission?.focus || "world",
+        character: state.mission?.character || null,
         grounding: state.mission?.grounding || null,
         ...sourceConstraintFields("chat", {
           challengeAngle: state.challengeAngle,
@@ -20956,9 +21011,11 @@ function ensureCoInventor() {
         questId: state.mission?.id || null,
         source: state.mission?.source || null,
         tutorMode: isLearningTutorSessionActive(),
-        guidance: state.mission?.spotlight?.techId
-          ? `This is a Spotlight Quest for tech "${state.mission.spotlight.techId}". Prefer proposals that use that capability honestly and pilot-fit for this year.`
-          : undefined,
+        guidance: state.mission?.focus === "personal"
+          ? `This capability is arriving at ${state.mission.character?.name || "this person"}'s job. They may use it, route around it, or use another suggested technology.`
+          : state.mission?.spotlight?.techId
+            ? `This is a Spotlight Quest for tech "${state.mission.spotlight.techId}". Prefer proposals that use that capability honestly and pilot-fit for this year.`
+            : undefined,
       };
     },
     applyProposals: applyCoInventorProposals,

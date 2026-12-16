@@ -1522,6 +1522,7 @@ function composeCoInventCall(body) {
         ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.`
         : WORLD_CLOCK_CONTEXT_LINE,
       searchLine: searchTools ? searchSystemLineForMode(mode) : "",
+      focus: context.focus === "personal" ? "personal" : "world",
     });
     if (grant) systemContent += grant;
     let payloadJson = buildUserPayload({ messages, context, mode });
@@ -1539,6 +1540,10 @@ function composeCoInventCall(body) {
   if (workshop) {
     systemContent += `\n${WORKSHOP_TOOL_INSTRUCTIONS}`;
     userContent += `\nCurrent 4-Lane Workshop live state (JSON): ${JSON.stringify(buildCompactWorkshopSummary(workshop))}`;
+  }
+
+  if (context.focus === "personal" && !fastSpec) {
+    systemContent += "\n\nPersonal quest: decide what this person should do this year — stay and change the work, build something of their own, or both. A law or benefits bill is not the move. Do not treat the job as making something scarce more abundant.";
   }
 
   const input = [

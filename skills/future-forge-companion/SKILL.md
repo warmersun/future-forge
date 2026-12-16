@@ -98,7 +98,7 @@ npm run validate:predictions -- <bank>
 
 ### 4. Write the quest
 
-Follow `skills/future-forge-quest/SKILL.md` for the fictive place, pressures, grounding, shelf, and prose. Then add `companion` and `exploration` from companion.md.
+Follow `skills/future-forge-quest/SKILL.md` for the fictive place, pressures, grounding, shelf, and prose. A companion may be a personal quest: then pressures, brief, grounding, and `pressureLinks` come from `skills/future-forge-quest/references/personal.md`. Then add `companion` and `exploration` from companion.md.
 
 - `research.sources` includes the exact `source.url`.
 - The invitation sentence also appears in `spotlight.encourageCopy` or `briefMd`.

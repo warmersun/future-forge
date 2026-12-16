@@ -93,6 +93,35 @@ export function isCollapsed({ year, collapseYear, pressure }) {
   return year >= collapseYear || maxPressure(pressure) >= 5;
 }
 
+const PERSONAL_COLLAPSE_ORDER = ["livelihood", "fulfillment", "buyIn"];
+
+/**
+ * Which meter ended a personal run. World callers keep using isCollapsed.
+ * @param {Record<string, number>} pressure — keyed by meter label
+ * @param {string[]} [crisisRoles]
+ * @param {Record<string, string>} [meterKeyByRole] — role → pressure key
+ * @param {{ year?: number, collapseYear?: number }} [clock]
+ * @returns {"livelihood"|"fulfillment"|"buyIn"|"calendar"|string}
+ */
+export function collapseCause(pressure, crisisRoles = [], meterKeyByRole = {}, clock = {}) {
+  const roles = Array.isArray(crisisRoles) ? crisisRoles : [];
+  const ordered = [
+    ...PERSONAL_COLLAPSE_ORDER.filter((role) => roles.includes(role)),
+    ...roles.filter((role) => !PERSONAL_COLLAPSE_ORDER.includes(role)),
+  ];
+  for (const role of ordered) {
+    const key = meterKeyByRole[role] || role;
+    if (Number(pressure?.[key]) >= 5) return role;
+  }
+  for (const [key, value] of Object.entries(pressure || {})) {
+    if (Number(value) >= 5) return key;
+  }
+  if (clock.year != null && clock.collapseYear != null && Number(clock.year) >= Number(clock.collapseYear)) {
+    return "calendar";
+  }
+  return "calendar";
+}
+
 /**
  * Multiplayer place collapse.
  *

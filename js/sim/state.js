@@ -185,6 +185,7 @@ export function cloneMission(m) {
 export function missionForFriendsPlay(mission) {
   const m = cloneMission(mission);
   if (!m) return null;
+  if (m.focus === "personal") return null;
   delete m.aiTutorContext;
   return m;
 }

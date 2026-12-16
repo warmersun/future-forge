@@ -8,8 +8,10 @@ description: >
   the warmersun repo, only when asked. Portable multi-harness skill — not tied to a
   single agent product. Player-facing prose is a short instance of the global
   problem and what that problem is. The ask may be an invention, or recognizing
-  which emTech, capability, and use case fit. Ships with a validator and craft
-  lint (including capacity and clock sanity checks).
+  which emTech, capability, and use case fit. Also authors a personal quest
+  (`focus: "personal"`): one person's work under emerging technology, with
+  livelihood, fulfillment, and buy-in meters. See references/personal.md.
+  Ships with a validator and craft lint (including capacity and clock sanity checks).
 ---
 
 # Future Forge Spotlight Quest author
@@ -33,6 +35,7 @@ Write the tile from **`references/output-contract.md`**. New tiles use a spotlig
 |-----|---------|
 | **`references/scene-prose.md`** | Short player prose: the instance and the global problem |
 | **`references/brief-template.md`** | `briefMd` headings: The place, The bigger problem; optional Your job |
+| **`references/personal.md`** | Personal quests: one person, livelihood / fulfillment / buy-in |
 | **`references/schema.md`** | Field reference, what each field reaches, lint codes |
 | **`references/grounding-template.md`** | Capability truth chain (emTech → product category → … → applications) |
 | **`references/output-contract.md`** | Skeleton, optional extensions, recipes A–G |
@@ -68,7 +71,7 @@ Write for these surfaces, not for the JSON. Numbers are character clips in the e
 3. **`mission.briefMd`** = Markdown, as short as clarity allows. Required headings: **The place** (what is wrong here) and **The bigger problem** (what this is an instance of). **Your job** is optional: an outcome to invent, or which emTech, capability, and use case to reach for. Each paragraph is a walkthrough card. The engine merges down to 8.
 4. **`mission.scene`** ≤500 chars. The instance, able to stand alone. It is the co-inventor's opening line.
 5. **`summary`** = the instance, short (≤420). **`title`** names the situation or the place. **`spotlight.encourageCopy`**, when present, is the optional ask (an outcome, or the applicable emTech / capability / use case).
-6. **`mission.pressure`** = structured roles `local` / `global` / `support` (omit a role to hide its meter), each `{ label, description, pressure, pressureRise, winMax }`. New tiles: local **3↑1**, global **2↑1**, support **2↑0**, `winMax` 1. Local hotter than global; support rise 0 unless you mean trust to rot with time. `description` is place-specific and shown to players.
+6. **`mission.pressure`** on a world quest = structured roles `local` / `global` / `support` (omit a role to hide its meter), each `{ label, description, pressure, pressureRise, winMax }`. New tiles: local **3↑1**, global **2↑1**, support **2↑0**, `winMax` 1. Local hotter than global; support rise 0 unless you mean trust to rot with time. `description` is place-specific and shown to players. A personal quest sets `focus: "personal"` and uses `livelihood` / `fulfillment` / `buyIn` instead. Follow **`references/personal.md`**. Do not mix the two sets.
 7. **`grounding`** (Markdown) is the capability truth every AI judgement reads: chain from emTech → product category → capabilities → trends/predictions → milestone → use cases → applications → **honest limits**. Keep it inside **3000 characters** or put **Honest limits** early; anything past the window cannot turn a light red. Tutor-only material (debate framings, discourse maps, SEQUENCE) goes in `aiTutorContext`. `research` is citation metadata for humans; nothing in the game reads it.
 8. **The ask is optional, and it is not a policy.** It may be an outcome to invent, or a recognition: which emTech, which capability, which use case fits. No "pass a law / ban / UBI" as the win. A rule may be the **root cause** and may be authored as **`rules`** weather.
 9. **`resources`** (optional, omit by default): town defaults are **3 Moves / year (`apMax: 3`)**, **5 reversible Budget (`startingBudget: 5`, max 10)**, and **3 reversible Goodwill (`startingWill: 3`, max 5)**. Removing a pathway frees 100% of its Budget & Goodwill; easing a crisis expands Budget (+1); Lobby (0 Budget) and clearing roadblocks expand Goodwill (+1). Override `resources` only if a scenario explicitly wants tighter or looser starting capacities.

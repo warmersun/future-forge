@@ -418,6 +418,11 @@ export function initFriendsUi(api) {
         };
         try {
           const safe = missionForFriendsPlay(mission);
+          if (!safe) {
+            flashToast("Personal quests are played solo.");
+            showScreen("room-lobby");
+            return;
+          }
           await client.hostCmd("set_quest", {
             globalId: roomPick.globalId,
             mission: safe,

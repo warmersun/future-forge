@@ -26,8 +26,10 @@ import { excerptFromBrief, isSafeHttpUrl, plainTextFromMarkdown } from "./md-lit
 
 export const BRIEF_BEAT_ROLES = [
   "job",
+  "person",
   "place",
   "obstacle",
+  "change",
   "strain",
   "hint",
   "other",
@@ -47,13 +49,15 @@ export const BRIEF_BEAT_CAPS = {
 const ROLE_SET = new Set(BRIEF_BEAT_ROLES);
 
 /** Canonical walkthrough order (story first, obstacle, bigger problem, invent job last). */
-const ROLE_ORDER = ["place", "obstacle", "strain", "hint", "other", "job"];
+const ROLE_ORDER = ["person", "place", "obstacle", "change", "strain", "hint", "other", "job"];
 
 const HEADING_ROLE = {
   "your job": "job",
   "your brief": "job",
+  "the person": "person",
   "the place": "place",
   "what's in the way": "obstacle",
+  "what's changing": "change",
   "the bigger problem": "strain",
   "what's strained": "strain",
   "a hint": "hint",
@@ -171,8 +175,10 @@ export function compactRecapFromBeats(beats) {
     return clipLede(plainTextFromMarkdown(beat.bodyMd), 220);
   };
   return {
+    person: take("person"),
     place: take("place"),
     obstacle: take("obstacle"),
+    change: take("change"),
     strain: take("strain"),
     job: take("job"),
   };
@@ -194,17 +200,30 @@ export const BRIEF_MD_RECIPE = [
  * @param {string|null|undefined} briefMd
  * @returns {string[]}
  */
-export function briefMdShapeIssues(briefMd) {
+export function briefMdShapeIssues(briefMd, focus = "world") {
   const md = String(briefMd || "").trim();
   /** @type {string[]} */
   const issues = [];
+  const personal = focus === "personal";
   if (!md) {
-    issues.push("brief_md_missing_place");
-    issues.push("brief_md_missing_bigger_problem");
+    if (personal) {
+      issues.push("brief_md_missing_person");
+      issues.push("brief_md_missing_place");
+      issues.push("brief_md_missing_change");
+    } else {
+      issues.push("brief_md_missing_place");
+      issues.push("brief_md_missing_bigger_problem");
+    }
     return issues;
   }
   const sections = splitMarkdownSections(md);
   const roles = sections.filter((s) => s.title).map((s) => s.role);
+  if (personal) {
+    if (!roles.includes("person")) issues.push("brief_md_missing_person");
+    if (!roles.includes("place")) issues.push("brief_md_missing_place");
+    if (!roles.includes("change")) issues.push("brief_md_missing_change");
+    return issues;
+  }
   if (!roles.includes("place")) issues.push("brief_md_missing_place");
   if (!roles.includes("strain")) issues.push("brief_md_missing_bigger_problem");
   return issues;
@@ -455,8 +474,10 @@ export function deriveBriefBeats(briefMd, opts = {}) {
   const sections = splitMarkdownSections(source);
   /** @type {Record<string, BriefBeat[]>} */
   const buckets = {
+    person: [],
     place: [],
     obstacle: [],
+    change: [],
     strain: [],
     hint: [],
     other: [],
@@ -630,8 +651,12 @@ function titleForRole(role) {
   switch (role) {
     case "job":
       return "Your job";
+    case "person":
+      return "The person";
     case "obstacle":
       return "What's in the way";
+    case "change":
+      return "What's changing";
     case "strain":
       return "The bigger problem";
     case "hint":

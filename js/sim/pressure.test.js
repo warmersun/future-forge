@@ -29,6 +29,7 @@ import {
 import { computeDeployDrop } from "./deploy.js";
 import {
   isWin,
+  collapseCause,
   isCollapsed,
   isMpPlaceCollapsed,
   isMpQuestOver,
@@ -112,6 +113,18 @@ describe("collapse / win", () => {
     assert.equal(isWin({ Floods: 3 }, { Floods: 2 }), false);
     assert.equal(isCollapsed({ year: 2030, collapseYear: 2032, pressure: { A: 5 } }), true);
     assert.equal(isCollapsed({ year: 2032, collapseYear: 2032, pressure: { A: 1 } }), true);
+    assert.equal(
+      collapseCause({ Runway: 5, Fit: 2 }, ["livelihood", "fulfillment"], { livelihood: "Runway", fulfillment: "Fit" }),
+      "livelihood"
+    );
+    assert.equal(
+      collapseCause({ Fit: 5 }, ["fulfillment", "buyIn"], { fulfillment: "Fit", buyIn: "The company" }, { year: 2027, collapseYear: 2032 }),
+      "fulfillment"
+    );
+    assert.equal(
+      collapseCause({ Runway: 3 }, ["livelihood"], { livelihood: "Runway" }, { year: 2032, collapseYear: 2032 }),
+      "calendar"
+    );
     assert.equal(isMpQuestOver("won"), true);
     assert.equal(isMpQuestOver("partial_locked"), false);
     assert.equal(isMpQuestOver("playing"), false);

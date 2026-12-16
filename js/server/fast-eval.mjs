@@ -27,7 +27,7 @@ import {
   sanitizeWorkbenchDrafts,
   localWorkbenchLensDrafts,
 } from "../board/workbench-methods.js";
-import { crisisRoleKeys, scopeCrisisScore } from "../board/crisis-delta.js";
+import { applyIndependentBuyInClamp, crisisRoleKeys, focusOf, parseStance, scopeCrisisScore } from "../board/crisis-delta.js";
 import { FILL_QUEST_SUMMARY_SYSTEM, clipSummary } from "../quest-summary.js";
 import { worldClockForYear } from "../sim/world-foresight.js";
 import {
@@ -230,11 +230,17 @@ function missionSlice(context) {
         status: r?.status === "suspended" ? "suspended" : "active",
       }))
     : [];
+  const focus = focusOf(context);
+  const character = context?.character || context?.mission?.character;
   return {
     title: title || null,
     scene: scene || null,
     globalId: globalId || null,
     rules: rules.length ? rules : null,
+    ...(focus === "personal" ? { focus } : {}),
+    ...(focus === "personal" && character && typeof character === "object"
+      ? { character }
+      : {}),
   };
 }
 
@@ -868,7 +874,8 @@ export function buildFastPayload(mode, context = {}) {
  * @param {object} [context]
  */
 export function fastEvalSystem(mode, context = {}) {
-  const base = FAST_EVAL_MODES[mode]?.system || "";
+  const personal = focusOf(context) === "personal";
+  const base = (personal && PERSONAL_FAST_EVAL_SYSTEMS[mode]) || FAST_EVAL_MODES[mode]?.system || "";
   const inquiry = sourceInquiryOf(context, mode);
   return `${base}${scenarioGrantSuffix(inquiry, mode)}`;
 }
@@ -886,12 +893,17 @@ function sanitizeScorePathway(parsed, source, context) {
       reason: String(row?.reason || "").slice(0, 280),
     };
   }
-  return {
+  const personal = focusOf(context) === "personal";
+  const stance = personal ? parseStance(parsed?.stance) : "";
+  const scored = applyIndependentBuyInClamp({
     source,
     crisisDelta,
     crisisReasons,
     concerns,
-  };
+    ...(stance ? { stance } : {}),
+  }, context?.crisisRoles);
+  if (!personal) delete scored.stance;
+  return scored;
 }
 
 function sanitizeBackcast(raw, candidates) {
@@ -1143,6 +1155,83 @@ export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "fact-check-argument") return sanitizeFactCheck(parsed, source);
   return { source };
 }
+
+export const ASSESS_FEASIBILITY_PERSONAL_SYSTEM = `You judge claim TIMING only for a personal Future Forge quest: is this mechanism possible or already demonstrated in year?
+The subject is what this person does this year: stay and change the work, build something of their own, or both. Do not judge whether the business is hard, whether the boss would say yes, or whether the work fits their skills and interests. Money is livelihood. Permission is buy-in. Fit is fulfillment.
+green = architecture exists or is demonstrated by year. yellow = vague, or the claimed scale is not yet demonstrated. red = only (1) grounding EXPLICITLY forbids / says not yet, or (2) sci-fi treated as routine. Never red because a side move is a hard business.
+If priorTiming is set with the same claims, a later year must not score harsher.
+Write a concrete, complete timing reason of at most 400 characters.
+${WORLD_CLOCK_TIMING_LINE}
+${ASSESS_GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+When texts conflict, a hard limit in briefing or in rules wins, then an accepted argument, then grounding. A hard limit is a ban, a law, a ration, or an explicit cannot.
+Return JSON only:
+{"timing":{"level":"green","reason":"one sentence"}}`;
+
+export const ASSESS_PATHWAY_FEASIBILITY_PERSONAL_SYSTEM = `You judge WHOLE-PATHWAY feasibility for a personal Future Forge quest: taken together as ONE move this person can carry out in this year, do the parts connect?
+Do not judge livelihood, fit, or permission. Those are the meters.
+green (pct 68-95) = the parts integrate into one move that can operate this year.
+yellow (pct 40-67) = plausible, but the handoff is thin or the combined scale is a stretch this year.
+red (pct 10-39) = the parts contradict each other, leap into sci-fi, or cannot be carried out this year.
+If priorTiming is set with the same claims, a later year must not score harsher.
+Write a concrete, complete reason of at most 400 characters.
+${WORLD_CLOCK_TIMING_LINE}
+${ASSESS_GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+When texts conflict, a hard limit in briefing or in rules wins, then an accepted argument, then grounding.
+Return JSON only:
+{"timing":{"level":"green","pct":82,"reason":"one sentence"}}`;
+
+export const SCORE_PATHWAY_PERSONAL_SYSTEM = `You score ONE move in a personal Future Forge quest.
+There is no invention name. pathway.inventions[] (techId + howText + timing) are the parts. pathway.howText is the combined move if the learner wrote one. Judge the combination as ONE move for this person and year.
+crisisDelta: return ONLY roles listed in context.crisisRoles, each as {delta, reason}. Omit absent roles. delta integers -2..+1: negative eases that meter; positive worsens it.
+livelihood = personal runway. Negative means the move creates or protects income soon enough to cover the necessities in the meter description. "They will figure out money" is 0. Spending the remaining savings with no near income can worsen it.
+fulfillment = match to character.skills and character.interests. A move that pays and fights those interests can ease livelihood and worsen fulfillment. Fulfillment cannot ease when the move uses none of the named skills and fights the named interests.
+buyIn = whether THIS move can get a yes, given character.standing and character.situation. worker: ease only for work they already do, or a champion the situation names. A company-wide program does not ease buy-in and can worsen it. lead: a pilot inside their team can ease it. manager: a pilot they can fund or allow inside their authority can ease it.
+stance is employer, independent, or hybrid. employer = the move needs the workplace to adopt, fund, or allow it. independent = it does not need the employer's budget, brand, customers, or permission. hybrid = their own move that still needs employer data, customers, brand, or a waiver. An independent move sets buyIn delta to 0. Do not ease buy-in because they left.
+A law, ban, or benefits bill is not the move: score each listed role delta 0.
+reason is one complete everyday sentence (≤280 chars). State the signed outcome first. Do not say "eases" when delta is 0 or positive.
+If a crisis role includes a non-empty description, that text is what the meter means. Use character when it is present.
+${GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+When texts conflict, a hard limit in briefing or in mission.rules wins, then an accepted argument, then grounding.
+Return JSON only with keys "crisisDelta", "concerns", and "stance".`;
+
+export const POSE_CHALLENGE_PERSONAL_SYSTEM = `You are a hostile critic in a personal Future Forge quest.
+Speak ONLY as the fixed challengeAngle: moloch (the trap in this workplace or this market), ethicist (who bears the cost if this move fails), stakeholder (the boss, or the household when the move is their own), or nature (a physical limit of the move).
+There is no invention name. Attack THIS pathway: pathway.inventions[] are the parts. Treat them as ONE move for this person. 2–4 vivid sentences. End with ONE sharp question.
+Do not demand public permits or a UN-scale fix. Permission is the boss or the household. Money is this person's runway.
+${GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+Return JSON only:
+{"angle":"<same as challengeAngle>","angleLabel":"<name>","challengeSpeech":"<2-4 sentences>","challengeQuestion":"<one question>"}`;
+
+export const IDEA_SPARKS_PERSONAL_SYSTEM = `You return exactly 3 SPARKS for what this person should do in this place and year.
+Each spark is a move: stay and change the work, build something of their own, or both. Use focusTechId when it fits. The learner may route around it.
+title is a plain noun phrase (≤60). howText is one mechanism sentence about what this person does (≤280).
+${WORLD_CLOCK_CONTEXT_LINE}
+${GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+Return JSON only:
+{"ideas":[{"id":"slug","title":"≤60 chars","blurb":"≤140","insertText":"≤280","howText":"≤280","imagePrompt":"≤400","year":2026}]}`;
+
+export const WORKBENCH_LENS_PERSONAL_SYSTEM = `You return structured cards for a personal Future Forge quest. The move is what this person should do: stay and change the work, build something of their own, or both.
+Every solution idea is a mechanism this person can carry out, not a bill, ban, or benefits program.
+title is a plain noun phrase (<=64 chars). howText is 1-2 everyday sentences. eases is the exact crisis label helped most.
+${WORLD_CLOCK_CONTEXT_LINE}
+${GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+Return JSON only:
+{"ideas":[{"id":"slug","lens":"subtraction","lensLabel":"SIT · Subtraction","title":"<=64 chars","howText":"<=360 chars","techId":"tech-id-or-null","secondaryTechId":"tech-id-or-null","world":"bits|atoms|split|plain","eases":"crisis label","imagePrompt":"<=400 chars"}]}`;
+
+const PERSONAL_FAST_EVAL_SYSTEMS = {
+  "score-pathway": SCORE_PATHWAY_PERSONAL_SYSTEM,
+  "assess-feasibility": ASSESS_FEASIBILITY_PERSONAL_SYSTEM,
+  "assess-pathway-feasibility": ASSESS_PATHWAY_FEASIBILITY_PERSONAL_SYSTEM,
+  "pose-challenge": POSE_CHALLENGE_PERSONAL_SYSTEM,
+  "idea-sparks": IDEA_SPARKS_PERSONAL_SYSTEM,
+  "workbench-lens": WORKBENCH_LENS_PERSONAL_SYSTEM,
+};
 
 export const FAST_EVAL_MODES = {
   "score-pathway": {

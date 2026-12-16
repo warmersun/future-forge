@@ -251,6 +251,67 @@ describe("pathway board", () => {
     assert.equal(boardHolds(lateWire.board, 2026), false);
   });
 
+  it("waives buy-in on an independent personal move and requires it for an in-house move", () => {
+    const winMax = { Runway: 1, Fit: 1, "The company": 1 };
+    let board = seedCrises(createPathwayBoard(), [
+      { id: "crisis-livelihood", role: "livelihood", name: "Runway", meterKey: "Runway", lamp: "red" },
+      { id: "crisis-fulfillment", role: "fulfillment", name: "Fit", meterKey: "Fit", lamp: "red" },
+      { id: "crisis-buyIn", role: "buyIn", name: "The company", meterKey: "The company", lamp: "red" },
+    ]);
+    board.focus = "personal";
+    board.pressureBase = { Runway: 3, Fit: 2, "The company": 2 };
+    board = dealMilestone(board, "drones", milestone);
+    const made = createPathway(board, {
+      useCaseIds: ["uc-map"],
+      howText: "She runs a weekend repair table for the schools.",
+      timingLevel: "green",
+      timingPct: 85,
+      world: "atoms",
+    });
+    const life = plugWire(made.board, made.pathwayId, "crisis-livelihood");
+    const both = plugWire(life.board, made.pathwayId, "crisis-fulfillment");
+    const summoned = summonChallenger(both.board, {
+      wireId: Object.values(both.board.wires)[0].id,
+      angle: "stakeholder",
+    });
+    const answered = setChallengerAnswer(summoned.board, summoned.id, {
+      answerQuality: "hit",
+      lamp: "green",
+    });
+    answered.focus = "personal";
+    const employer = applyScoreToCrisis(
+      applyScoreToCrisis(answered, "crisis-livelihood", {
+        crisisDelta: { livelihood: -2 },
+        crisisReasons: { livelihood: "The weekend table covers rent." },
+        stance: "employer",
+      }, winMax),
+      "crisis-fulfillment",
+      {
+        crisisDelta: { fulfillment: -1 },
+        crisisReasons: { fulfillment: "She already teaches new pickers." },
+        stance: "employer",
+      },
+      winMax
+    );
+    assert.equal(boardHolds(employer, 2026), false);
+    const independent = applyScoreToCrisis(
+      applyScoreToCrisis(answered, "crisis-livelihood", {
+        crisisDelta: { livelihood: -2 },
+        crisisReasons: { livelihood: "The weekend table covers rent." },
+        stance: "independent",
+      }, winMax),
+      "crisis-fulfillment",
+      {
+        crisisDelta: { fulfillment: -1 },
+        crisisReasons: { fulfillment: "She already teaches new pickers." },
+        stance: "independent",
+      },
+      winMax
+    );
+    assert.equal(boardHolds(independent, 2026), true);
+    assert.equal(independent.crises["crisis-buyIn"].lamp, "red");
+  });
+
   it("migrates adjacent inventions from an older save into a pathway and a crisis wire", () => {
     const legacy = {
       tiles: {

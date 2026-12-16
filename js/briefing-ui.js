@@ -797,10 +797,14 @@ function essayWithoutJob(briefMd) {
 
 function renderRecap(rec) {
   const recap = compactRecapFromBeats(rec.beats);
-  const sections =
-    recapSection("The place", recap.place) +
-    recapSection("What's in the way", recap.obstacle) +
-    recapSection("The bigger problem", recap.strain);
+  const personal = Boolean(recap.person || recap.change);
+  const sections = personal
+    ? recapSection("The person", recap.person) +
+      recapSection("The place", recap.place) +
+      recapSection("What's changing", recap.change)
+    : recapSection("The place", recap.place) +
+      recapSection("What's in the way", recap.obstacle) +
+      recapSection("The bigger problem", recap.strain);
   const essay = essayWithoutJob(rec.briefMd);
   const full = essay
     ? `<details class="quest-brief-full">

@@ -836,6 +836,34 @@ describe("assumed premise fast payloads", () => {
     };
   }
 
+  it("uses a personal score prompt and leaves the world prompt in place", () => {
+    const world = fastEvalSystem("score-pathway", { focus: "world" });
+    assert.match(world, /local = here-and-now relief/);
+    assert.equal(world.includes("livelihood = personal runway"), false);
+    const personal = fastEvalSystem("score-pathway", { focus: "personal" });
+    assert.match(personal, /livelihood = personal runway/);
+    assert.match(personal, /stance is employer/);
+    assert.equal(personal.includes("local = here-and-now relief"), false);
+    assert.match(fastEvalSystem("assess-feasibility", { focus: "personal" }), /Do not judge whether the business is hard/);
+    assert.match(fastEvalSystem("assess-feasibility", { focus: "world" }), /claim TIMING only in Future Forge/);
+    assert.match(fastEvalSystem("pose-challenge", { mission: { focus: "personal" } }), /the boss, or the household/);
+    const scored = sanitizeFast("score-pathway", {
+      crisisDelta: {
+        livelihood: { delta: -1, reason: "The side move pays the rent." },
+        buyIn: { delta: -2, reason: "They left, so the company no longer matters." },
+      },
+      stance: "independent",
+    }, "ai", { focus: "personal", crisisRoles: ["livelihood", "buyIn"] });
+    assert.equal(scored.crisisDelta.buyIn, 0);
+    assert.equal(scored.stance, "independent");
+    const worldScore = sanitizeFast("score-pathway", {
+      crisisDelta: { local: { delta: -1, reason: "Cuts the wait." } },
+      stance: "independent",
+    }, "ai", { focus: "world", crisisRoles: ["local"] });
+    assert.equal(worldScore.stance, undefined);
+    assert.equal(worldScore.crisisDelta.buyIn, undefined);
+  });
+
   it("score-pathway carries pressure criteria and the premise line", () => {
     const ctx = context("score-pathway");
     const payload = buildFastPayload("score-pathway", ctx);

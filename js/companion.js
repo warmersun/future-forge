@@ -154,7 +154,8 @@ const EXPLORATION_KEYS = new Set([
 ]);
 const PREMISE_KEYS = new Set(["mode", "bankId", "statement", "grants"]);
 const GRANT_KEYS = new Set(["predictionId", "trendId", "milestoneId", "scope", "limits"]);
-const PRESSURE_ROLES = new Set(["local", "global", "support"]);
+const WORLD_PRESSURE_ROLES = new Set(["local", "global", "support"]);
+const PERSONAL_PRESSURE_ROLES = new Set(["livelihood", "fulfillment", "buyIn"]);
 const CHALLENGE_ANGLES = ["nature", "moloch", "ethicist", "stakeholder"];
 const LINK_KEYS = new Set(["connection", "criterion"]);
 const CHALLENGE_KEYS = new Set(["connection", "question"]);
@@ -213,7 +214,7 @@ function rejectUnknown(obj, allowed, details, code) {
  * @param {string[]} details
  * @returns {object|null}
  */
-export function parseExploration(raw, details) {
+export function parseExploration(raw, details, opts = {}) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     details.push("exploration_not_object");
     return null;
@@ -289,8 +290,9 @@ export function parseExploration(raw, details) {
   } else {
     const roles = Object.keys(pressureIn);
     if (!roles.length || roles.length > 3) details.push("exploration_bad_pressure");
+    const allowedRoles = opts.questFocus === "personal" ? PERSONAL_PRESSURE_ROLES : WORLD_PRESSURE_ROLES;
     for (const role of roles) {
-      if (!PRESSURE_ROLES.has(role)) {
+      if (!allowedRoles.has(role)) {
         details.push("exploration_unknown_pressure");
         continue;
       }
@@ -524,7 +526,7 @@ export function parseCompanion(raw, opts = {}) {
 
   let exploration = null;
   if (raw.exploration != null) {
-    exploration = parseExploration(raw.exploration, details);
+    exploration = parseExploration(raw.exploration, details, opts);
   }
 
   if (details.length) return { ok: false, details };

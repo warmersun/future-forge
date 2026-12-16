@@ -2,6 +2,8 @@
 
 Prose: `references/scene-prose.md`. Short. Cut anything the reader does not need.
 
+A personal quest (`focus: "personal"`) uses **The person**, **The place**, and **What's changing** instead of The bigger problem. See `personal.md`. The template below is the world quest.
+
 The screen shows **one card per paragraph**, merged down to **8** cards. A blank line starts a new card. The co-inventor reads the first **2800** characters. The 12 000-character cap is a ceiling, not a target.
 
 ```markdown

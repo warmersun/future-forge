@@ -4466,6 +4466,13 @@ export function createPathwayWorkshop(api) {
         error: null,
         pendingRoles: nextPendingRoles,
         pending: Object.keys(nextPendingRoles).length > 0,
+        ...(result.score?.stance === "employer" ||
+        result.score?.stance === "independent" ||
+        result.score?.stance === "hybrid"
+          ? { stance: result.score.stance }
+          : prev?.stance
+            ? { stance: prev.stance }
+            : {}),
       };
       landing.pathwayImpacts[result.fingerprint] = mergedImpact;
       applied = true;

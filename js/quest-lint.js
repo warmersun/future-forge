@@ -44,6 +44,13 @@ export const BRIEF_AI_CLIP = 2800;
 export const GROUNDING_AI_CLIP = 3000;
 export const WALK_CARD_CAP = 8;
 
+const PERSONAL_GROUNDING_HEADINGS = new Set([
+  "the work",
+  "technologies",
+  "standing",
+  "honest limits",
+]);
+
 const GROUNDING_HEADINGS = new Set([
   "technology",
   "capabilities",
@@ -118,7 +125,8 @@ export function lintQuestTile(rawTile, validated, opts = {}) {
     ...beats.map((b, i) => [`briefBeats[${i}]`, plainTextFromMarkdown(str(b?.bodyMd))]),
   ];
 
-  lintBrief(briefMd, warn);
+  const focus = mission.focus === "personal" || pick("focus") === "personal" ? "personal" : "world";
+  lintBrief(briefMd, warn, focus);
   const pressure = missionIn.pressure && typeof missionIn.pressure === "object" ? missionIn.pressure : {};
   /** @type {[string, string][]} */
   const placeholderFields = [
@@ -135,7 +143,7 @@ export function lintQuestTile(rawTile, validated, opts = {}) {
   }
   lintPlaceholders(placeholderFields, warn);
   lintDoNotSay(playerFields, pressure, warn);
-  lintPressure(pressure, warn);
+  lintPressure(pressure, warn, focus);
   lintResourcesAndClock({
     resources: pick("resources"),
     spotlightId,
@@ -144,7 +152,7 @@ export function lintQuestTile(rawTile, validated, opts = {}) {
     missionIn,
     techs: opts.techs,
   }, warn);
-  lintGrounding(pick("grounding"), warn);
+  lintGrounding(pick("grounding"), warn, focus);
   lintResearch(tile.research, warn);
   lintCompanion(tile, mission, missionIn, warn);
   lintSuggestedWhy(suggested, mission.suggestedWhy || pick("suggestedWhy"), pressure, warn);
@@ -177,7 +185,7 @@ function lintModule(tile, validated, warn) {
   lintDoNotSay(fields, {}, warn);
 }
 
-function lintBrief(briefMd, warn) {
+function lintBrief(briefMd, warn, focus = "world") {
   if (!briefMd.trim()) return;
   const sections = splitMarkdownSections(briefMd);
   const roles = [];
@@ -188,14 +196,32 @@ function lintBrief(briefMd, warn) {
     chunkTotal += splitBodyChunks(s.body).length;
   }
 
-  if (!roles.includes("place")) {
-    warn("brief_missing_section:place", "No The place section; that is the local problem in the short form.");
-  }
-  if (!roles.includes("strain")) {
-    warn(
-      "brief_missing_section:strain",
-      "No The bigger problem section; that is what this scene is an instance of."
-    );
+  if (focus === "personal") {
+    if (!roles.includes("person")) {
+      warn("brief_missing_section:person", "No The person section; name who this quest is about and what they can decide.");
+    }
+    if (!roles.includes("place")) {
+      warn("brief_missing_section:place", "No The place section; that is where this person works or lives.");
+    }
+    if (!roles.includes("change")) {
+      warn("brief_missing_section:change", "No What's changing section; that is how the work is shifting.");
+    }
+    if (roles.includes("strain")) {
+      warn(
+        "personal_bigger_problem",
+        "A personal quest brief includes The bigger problem; keep the story on this person's work."
+      );
+    }
+  } else {
+    if (!roles.includes("place")) {
+      warn("brief_missing_section:place", "No The place section; that is the local problem in the short form.");
+    }
+    if (!roles.includes("strain")) {
+      warn(
+        "brief_missing_section:strain",
+        "No The bigger problem section; that is what this scene is an instance of."
+      );
+    }
   }
 
   const plain = plainTextFromMarkdown(briefMd);
@@ -244,7 +270,41 @@ function lintDoNotSay(fields, pressure, warn) {
   }
 }
 
-function lintPressure(pressure, warn) {
+function lintPressure(pressure, warn, focus = "world") {
+  if (focus === "personal") {
+    const livelihood = pressure.livelihood && typeof pressure.livelihood === "object" ? pressure.livelihood : null;
+    const fulfillment = pressure.fulfillment && typeof pressure.fulfillment === "object" ? pressure.fulfillment : null;
+    const buyIn = pressure.buyIn && typeof pressure.buyIn === "object" ? pressure.buyIn : null;
+    if (fulfillment && Number(fulfillment.pressureRise) > 0) {
+      warn(
+        "pressure_fulfillment_rises",
+        "Fulfillment rises with the calendar; set pressureRise 0 unless this job is actively draining them."
+      );
+    }
+    if (buyIn && Number(buyIn.pressureRise) > 0) {
+      warn(
+        "pressure_buyin_rises",
+        "Buy-in rises with the calendar; set pressureRise 0 unless the workplace door closes even if they stop asking."
+      );
+    }
+    const others = [fulfillment, buyIn].filter(Boolean).map((meter) => Number(meter.pressure));
+    if (livelihood && others.length && others.some((start) => Number(livelihood.pressure) <= start)) {
+      warn(
+        "pressure_livelihood_not_hotter",
+        "Livelihood is not the hottest meter; new personal tiles start livelihood at 3 so the runway is the first clock."
+      );
+    }
+    for (const role of ["livelihood", "fulfillment", "buyIn"]) {
+      const meter = pressure[role];
+      if (meter && typeof meter === "object" && !str(meter.description).trim()) {
+        warn(
+          `pressure_missing_description:${role}`,
+          `pressure.${role} has no description; one or two everyday sentences of what this meter means feed the crisis popup and the AI.`
+        );
+      }
+    }
+    return;
+  }
   const local = pressure.local && typeof pressure.local === "object" ? pressure.local : null;
   const global = pressure.global && typeof pressure.global === "object" ? pressure.global : null;
   const support = pressure.support && typeof pressure.support === "object" ? pressure.support : null;
@@ -346,7 +406,7 @@ function lintResourcesAndClock(
   }
 }
 
-function lintGrounding(grounding, warn) {
+function lintGrounding(grounding, warn, focus = "world") {
   if (typeof grounding !== "string" || !grounding.trim()) {
     warn(
       "grounding_missing",
@@ -371,7 +431,8 @@ function lintGrounding(grounding, warn) {
   for (const s of splitMarkdownSections(grounding)) {
     const key = normalizeBriefHeading(s.title).replace(/[:.]+$/, "");
     if (key === "the place") continue; // preamble before the first heading
-    if (!GROUNDING_HEADINGS.has(key)) {
+    const allowed = focus === "personal" ? PERSONAL_GROUNDING_HEADINGS : GROUNDING_HEADINGS;
+    if (!allowed.has(key)) {
       warn(
         `grounding_unknown_heading:${s.title}`,
         `"${s.title}" is not part of the grounding chain; move tutor-only notes to aiTutorContext.`

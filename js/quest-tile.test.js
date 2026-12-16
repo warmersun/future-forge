@@ -483,6 +483,72 @@ describe("quest-tile", () => {
     assert.equal(crisisRolesLabel(["local", "global", "support"]), null);
     assert.equal(crisisRolesLabel(["local"]), "Local");
     assert.equal(crisisRolesLabel(["support", "local"]), "Local · Support");
+    assert.equal(crisisRolesLabel(["livelihood", "fulfillment", "buyIn"]), null);
+    assert.equal(crisisRolesLabel(["livelihood", "buyIn"]), "Livelihood · Buy-in");
+  });
+
+  it("accepts a personal quest and rejects a mixed or incomplete one", () => {
+    const personal = baseTile({
+      focus: "personal",
+      character: {
+        name: "Mara Chen",
+        role: "night-shift picker",
+        standing: "worker",
+        skills: "She knows the aisle and can show a new picker the route.",
+        interests: "She wants to teach the floor, not watch a robot do it.",
+        situation: "Three months of rent. The pilot belongs to her supervisor.",
+      },
+      mission: {
+        ...baseTile().mission,
+        stakeholder: "",
+        briefMd:
+          "## The person\n\nMara Chen picks the night shift.\n\n## The place\n\nNorthline fulfillment, aisle 4.\n\n## What's changing\n\nGoods-to-person robots are arriving on her aisle.\n\n## Your job\n\nDecide what Mara should do.",
+        pressure: {
+          livelihood: { label: "Runway", description: "Rent and food.", pressure: 3, pressureRise: 1, winMax: 1 },
+          fulfillment: { label: "Fit", description: "The work matches her.", pressure: 2, pressureRise: 0, winMax: 1 },
+          buyIn: { label: "The company", description: "Her supervisor owns the pilot.", pressure: 2, pressureRise: 0, winMax: 1 },
+        },
+      },
+    });
+    const ok = validateQuestTile(personal, { techIds: TECHS, globalIds: GLOBALS });
+    assert.equal(ok.ok, true, ok.details?.join(","));
+    assert.equal(ok.mission.focus, "personal");
+    assert.equal(ok.mission.character.standing, "worker");
+    assert.equal(ok.mission.stakeholder, "Mara Chen, night-shift picker");
+    assert.deepEqual(ok.mission.crisisRoles, ["livelihood", "fulfillment", "buyIn"]);
+    assert.equal(ok.tile.focus, "personal");
+    assert.equal(validateQuestTile(baseTile(), { techIds: TECHS, globalIds: GLOBALS }).mission.focus, undefined);
+
+    const missing = validateQuestTile(
+      baseTile({ focus: "personal", mission: { ...baseTile().mission, pressure: personal.mission.pressure } }),
+      { techIds: TECHS, globalIds: GLOBALS }
+    );
+    assert.equal(missing.ok, false);
+    assert.ok(missing.details.includes("character_required"));
+
+    const mixed = validateQuestTile(
+      baseTile({
+        focus: "personal",
+        character: personal.character,
+        mission: {
+          ...baseTile().mission,
+          pressure: {
+            ...personal.mission.pressure,
+            local: { label: "Outbreak", pressure: 3, pressureRise: 1, winMax: 1 },
+          },
+        },
+      }),
+      { techIds: TECHS, globalIds: GLOBALS }
+    );
+    assert.equal(mixed.ok, false);
+    assert.ok(mixed.details.includes("pressure_mixed_focus"));
+
+    const castOnWorld = validateQuestTile(
+      baseTile({ character: personal.character }),
+      { techIds: TECHS, globalIds: GLOBALS }
+    );
+    assert.equal(castOnWorld.ok, false);
+    assert.ok(castOnWorld.details.includes("character_unexpected"));
   });
 
   it("accepts optional grounding string on tile or mission", () => {

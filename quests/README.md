@@ -44,7 +44,7 @@ The year dialog and the AI timing calendar come from one predictions bank, not f
 - Only `*.json` files in **this folder** (not subfolders).
 - Must pass `npm run validate:quest -- path.json`; tiles kept here should also be `--strict` lint clean.
 - Invalid files are skipped (logged in `/api/quests` as errors).
-- **Crisis meters** use structured `mission.pressure` — see `docs/quest-tile-schema.md`. Optional `description` per role is recommended on new tiles; omitted is valid. `resources` stays optional; town defaults apply. `npm run validate:quest -- path.json --strict` warns on capacity bounds, an unaffordable spotlight, and an immediate clock collapse.
+- **Crisis meters** use structured `mission.pressure` — see `docs/quest-tile-schema.md`. World quests use `local`, `global`, and `support`. A personal quest sets `focus: "personal"` and uses `livelihood`, `fulfillment`, and `buyIn`, plus a `character`. Optional `description` per role is recommended on new tiles; omitted is valid. `resources` stays optional; town defaults apply. `npm run validate:quest -- path.json --strict` warns on capacity bounds, an unaffordable spotlight, and an immediate clock collapse.
 
 ## Sample library tiles
 

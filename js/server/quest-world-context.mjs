@@ -83,6 +83,10 @@ export function authoritativeQuestContext(clientContext, resolved) {
   context.trust = resolved.trust || "local-import";
   context.questId = mission.id || resolved.record.id;
   context.globalId = mission.globalId || tile.globalId;
+  context.focus = mission.focus === "personal" || tile.focus === "personal" ? "personal" : "world";
+  if (mission.character && typeof mission.character === "object") {
+    context.character = structuredClone(mission.character);
+  }
   context.place = mission.place || "";
   context.missionTitle = mission.title || tile.title || "";
   context.missionScene = mission.scene || "";
@@ -126,6 +130,8 @@ export function authoritativeQuestContext(clientContext, resolved) {
     rules: structuredClone(mission.rules || []),
     companion: companion ? structuredClone(companion) : null,
     predictionBankId: bankId,
+    focus: context.focus,
+    ...(context.character ? { character: context.character } : {}),
   };
   context.sourceInquiry = buildSourceInquiry(companion, {
     bank: context.predictionsBank,

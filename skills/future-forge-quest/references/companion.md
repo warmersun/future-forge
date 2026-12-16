@@ -65,7 +65,7 @@ The outcome screen can show **Back to the idea**. The reflection is optional. Co
 
 The bank supplies the entry's year, headline, and detail. The game computes whether the grant is due from the Quest year. Grants with mixed target fields or unresolved IDs fail validation.
 
-`pressureLinks` has one to three of `local`, `global`, `support`. Each has `connection` ≤280 and `criterion` ≤400. `challenges` has exactly `nature`, `moloch`, `ethicist`, and `stakeholder`, each with `connection` ≤280 and `question` ≤400.
+`pressureLinks` has one to three keys from the quest's meter set: `local`, `global`, `support` on a world quest, or `livelihood`, `fulfillment`, `buyIn` on a personal quest. Never both. Each has `connection` ≤280 and `criterion` ≤400. `challenges` has exactly `nature`, `moloch`, `ethicist`, and `stakeholder`, each with `connection` ≤280 and `question` ≤400.
 
 Play contract: assume the premise and invent within its implications. Questioning the premise is optional reflection, not a win condition. Reject scopes that say the technology can do anything, that all technology is ready, or that the problem is already solved.
 

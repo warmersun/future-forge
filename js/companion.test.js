@@ -644,6 +644,7 @@ describe("parseExploration", () => {
       "exploration_bad_bankId",
     ],
     ["unknown pressure", { pressureLinks: { drama: { connection: "x", criterion: "y" } } }, "exploration_unknown_pressure"],
+    ["personal pressure on a world quest", { pressureLinks: { livelihood: { connection: "Rent is due.", criterion: "A move that pays." } } }, "exploration_unknown_pressure"],
     ["unknown critic", { challenges: { villain: { connection: "x", question: "y" } } }, "exploration_unknown_challenge"],
   ];
 
@@ -655,6 +656,27 @@ describe("parseExploration", () => {
       assert.ok(details.includes(code), details.join(","));
     });
   }
+
+  it("accepts livelihood links when the quest is personal", () => {
+    const details = [];
+    const parsed = parseExploration(
+      validExploration({
+        pressureLinks: {
+          livelihood: { connection: "Rent is due.", criterion: "A move that pays this year." },
+        },
+      }),
+      details,
+      { questFocus: "personal" }
+    );
+    assert.equal(parsed.pressureLinks.livelihood.connection, "Rent is due.");
+    assert.deepEqual(details, []);
+    const worldOnPersonal = [];
+    assert.equal(
+      parseExploration(validExploration(), worldOnPersonal, { questFocus: "personal" }),
+      null
+    );
+    assert.ok(worldOnPersonal.includes("exploration_unknown_pressure"));
+  });
 
   it("accepts a 280-character focus and leaves a legacy companion without exploration", () => {
     const details = [];

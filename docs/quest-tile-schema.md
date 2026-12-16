@@ -273,6 +273,16 @@ Quest tiles **must** use **structured** crisis meters (flat maps are rejected by
 | `global` | Systemic / global-scale pressure |
 | `support` | Support, trust, legitimacy, public fear |
 
+A personal quest sets `focus: "personal"` and uses a different set. Do not mix the sets (`pressure_mixed_focus`).
+
+| Key | Perspective |
+|-----|-------------|
+| `livelihood` | Personal runway. At 5 they cannot cover necessities. New tiles: 3, rise 1, hold at 1. |
+| `fulfillment` | Match to skills and interests. New tiles: 2, rise 0, hold at 1. |
+| `buyIn` | Whether an in-house move can get a yes, given `character.standing`. New tiles: 2, rise 0, hold at 1. |
+
+`character` is required when `focus` is `personal`: `name`, `role`, `standing` (`worker` \| `lead` \| `manager`), `skills`, `interests`, `situation`. Authoring recipe: `skills/future-forge-quest/references/personal.md`.
+
 Each active entry:
 
 | Field | Notes |

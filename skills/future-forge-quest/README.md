@@ -22,7 +22,7 @@ Follow **`SKILL.md`**. It opens with the table of what each field actually reach
 | Area | Summary |
 |------|---------|
 | **Core spotlight** | One spotlight tech + 2–4 supporting emTechs on the **For this place** shelf, each with a plain-words *why here*. Fictive place; instance story → bigger problem / root cause → outcome job. Tech names stay in the tray, `grounding`, and tutor mode. |
-| **Crisis meters** | Structured `mission.pressure`: `local` / `global` / `support` with a place-specific `description` each. Defaults: local 3↑1, global 2↑1, support 2↑0. |
+| **Crisis meters** | World quests: `local` / `global` / `support` (defaults 3↑1, 2↑1, 2↑0). Personal quests (`references/personal.md`): `livelihood` / `fulfillment` / `buyIn`. |
 | **Grounding** | Markdown capability truth every AI judgement reads (first 3000 chars in fast paths): emTech → product category → capabilities → trends → milestone → use cases → applications → honest limits. |
 | **Rules** | 1–3 named local locks already on the books (law / regulation / policy / ban). Weather and honesty gates, never the invent. |
 | **Resources** | Optional starting Moves (`apMax`), Budget (`startingBudget`), Goodwill (`startingWill`) — omit by default (3 / 5 / 3). Budget & Goodwill are 100% reversible town capacity. |

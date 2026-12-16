@@ -137,9 +137,10 @@ const PEOPLE_MOOD_LINE = {
 export function visionPeopleMoodOf(body) {
   const raw = String(body?.peopleMood || "").toLowerCase();
   if (PEOPLE_MOODS.has(raw)) return raw;
-  const local = visionGivensOf(body).find(
-    (g) => g.kind === "crisis" && g.role === "local"
-  );
+  const givens = visionGivensOf(body);
+  const local = givens.find((g) => g.kind === "crisis" && g.role === "local")
+    || givens.find((g) => g.kind === "crisis" && g.role === "livelihood")
+    || givens.find((g) => g.kind === "crisis");
   if (!local) return "neutral";
   if (local.lamp === "green") return "happy";
   if (local.lamp === "red") return "sad";

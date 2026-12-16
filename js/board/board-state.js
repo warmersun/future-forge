@@ -48,6 +48,9 @@ const CRISIS_ROLE_DEFAULT_NAMES = {
   local: "Here and now",
   global: "Root cause",
   support: "Public support",
+  livelihood: "Runway",
+  fulfillment: "Fit",
+  buyIn: "The company",
 };
 
 /**
@@ -276,6 +279,7 @@ export function seedCrisisBoard(mission, opts = {}) {
       Math.max(0, Math.min(5, Math.round(Number(v) || 0))),
     ])
   );
+  if (mission?.focus === "personal") board.focus = "personal";
   board.pathwayImpacts = {};
   board.concernTargetCount = clampChallengerCount(
     opts.challengerCount ?? mission?.challengerCount ?? GAME.challengerCount

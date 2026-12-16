@@ -57,6 +57,10 @@ Top-level `predictionBankId` is optional for ordinary loose/v1 Quests and requir
 
 Share a bank only when the complete calendar is deliberately shared. Required dependencies must be local; a loose package-bound Quest requires its archive. `packageRef` and `runWorld` are runtime projections, not author-authored alternatives to `predictionBankId`. See `docs/quest-package.md`.
 
+## Personal quests
+
+Set `focus` to `"personal"` when the quest is one person's work, not a local face of a global problem. Then `character` is required and `mission.pressure` uses `livelihood`, `fulfillment`, and `buyIn` only. Full recipe: [personal.md](personal.md). Omitting `focus` keeps the world meters below.
+
 ## Crisis meters — `mission.pressure` (required structured)
 
 Dictionary of up to three perspectives. **Only present keys appear on the HUD** and in win/collapse checks. Omit a role for focused / easier quests.

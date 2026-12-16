@@ -121,7 +121,8 @@ export function sanitizeCompanionForMcp(companion, sourceInquiry, sourceConstrai
   let pressureConnections = null;
   if (rawLinks && typeof rawLinks === "object" && !Array.isArray(rawLinks)) {
     const out = {};
-    for (const role of ["local", "global", "support"]) {
+    const linkRoles = ["local", "global", "support", "livelihood", "fulfillment", "buyIn"];
+    for (const role of linkRoles) {
       const conn = clip(rawLinks[role]?.connection, 280);
       if (conn) out[role] = { connection: conn };
     }
@@ -456,6 +457,8 @@ export function hydrateActiveSessionContext({ state, resolvedPackage = null, tre
     hasSession: true,
     syncedAt: state.updatedAt ? new Date(state.updatedAt).toISOString() : null,
     questId: String(state.questId),
+    focus: auth?.focus || missionStub.focus || "world",
+    character: auth?.character || missionStub.character || null,
     globalId: auth?.globalId || missionStub.globalId || null,
     runId: state.runId || null,
     missionTitle: auth?.missionTitle || missionStub.title || state.questId,

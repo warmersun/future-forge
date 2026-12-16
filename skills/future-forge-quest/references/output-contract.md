@@ -2,7 +2,7 @@
 
 1. Write UTF-8 JSON (pretty-printed OK).
 2. Instance first: `summary` (short) and `title` (the situation or the place). `spotlight.encourageCopy` is the outcome. Do not name the spotlight tech. Prose: `references/scene-prose.md`.
-3. Brief headings: `references/brief-template.md` — **The place** → **The bigger problem** → **Your job**. Short. One place paragraph is enough. Optional `briefBeats`: `brief-beats.md`.
+3. Brief headings: `references/brief-template.md` — world quests use **The place** → **The bigger problem** → **Your job**. Personal quests (`references/personal.md`) use **The person** → **The place** → **What's changing**. Short. One place paragraph is enough. Optional `briefBeats`: `brief-beats.md`.
 4. Schema: `references/schema.md`. Grounding chain: `references/grounding-template.md`. Learning/sponsor: `references/learning-and-sponsor.md`.
 5. **Omit** unused optional keys — do not emit `""`, `false`, or empty objects for optionals.
 6. Run `npm run validate:quest -- <file> --strict` until `OK:` with **no `WARN` lines** (craft lint, spotlight affordability, capacity bounds, and clock sanity; codes in `schema.md`). If a warning must stay, name it and why in the hand-off.

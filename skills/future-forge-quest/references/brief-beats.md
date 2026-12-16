@@ -7,7 +7,7 @@ Players no longer read the Quest brief as one scroll. Future Forge **steps** it 
 ## What the player sees
 
 - A **Your job** line in the left invent banner. Always visible while they read beats.
-- Beats in **place → bigger problem → hint → job** order, derived from `briefMd` (`js/brief-beats.js` `deriveBriefBeats`):
+- Beats in **place → bigger problem → hint → job** order for a world quest, or **person → place → what's changing → job** for a personal quest, derived from `briefMd` (`js/brief-beats.js` `deriveBriefBeats`):
   1. Every `##` heading opens a section; text before the first heading becomes a **The place** card.
   2. **One paragraph = one card** (split on blank lines). Consecutive list items form a single card. A paragraph over 120 words is split into sentence groups.
   3. Cards are reordered by role: place → bigger problem (old **What’s strained** still maps here) → **A hint** → unknown headings → **Your job**. **Your job is always moved last**, wherever it sits in the source.

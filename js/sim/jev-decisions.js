@@ -22,7 +22,7 @@ the Free Software Foundation, either version 3 of the License, or
  * - Zero free-text reasoning: every outcome maps to a predefined option code + label.
  */
 
-import { crisisRoleKeys } from "../board/crisis-delta.js";
+import { applyIndependentBuyInClamp, crisisRoleKeys, PERSONAL_CRISIS_ROLES } from "../board/crisis-delta.js";
 import { TECHS } from "../data.js";
 import { layerCapabilityTrends, valueAtYear, yearFromDate } from "../capability-trend.js";
 import { getWorldForesightBank } from "./world-foresight.js";
@@ -589,6 +589,9 @@ const ROLE_DESCRIPTIONS = Object.freeze({
   local: "Immediate here-and-now relief for affected people in this place",
   global: "Addressing the underlying root cause or lasting driver of the crisis",
   support: "Public buy-in, affordability, trust, and ability to scale beyond a pilot",
+  livelihood: "Personal runway: income soon enough to cover necessities",
+  fulfillment: "Match to this person's skills and interests",
+  buyIn: "Whether this move can get a yes from the workplace, given standing",
 });
 
 /* -------------------------------------------------------------------------- */
@@ -663,6 +666,9 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     ...(grounding ? { questGrounding: grounding } : {}),
     ...(acceptedFacts ? { acceptedFacts } : {}),
     ...(backcastOptions ? { backcastOptions } : {}),
+    ...(payload.focus === "personal" || payload.mission?.focus === "personal"
+      ? { questFocus: "personal", timingScope: "Judge whether the mechanism exists this year. Do not answer livelihood, fit, or permission." }
+      : {}),
   };
 
   /** @type {Record<string, object>} */
@@ -670,7 +676,7 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     is_concrete_mechanism: {
       type: "noul",
       instructions:
-        "Does `invention.howText` name a recognizable technology, tool, or practical approach and what it does?",
+        `${payload.focus === "personal" || payload.mission?.focus === "personal" ? "Timing only. Ignore pay, fit, and whether a boss would agree. " : ""}Does \`invention.howText\` name a recognizable technology, tool, or practical approach and what it does?`,
       criteria: {
         true: "Identifies a recognizable technology, device, method, or practical action and its purpose — even briefly in a short phrase or single sentence without engineering specs.",
         false: "Empty, gibberish, a bare buzzword or slogan, or only states a desired goal without naming any concrete tool, method, or action.",
@@ -1568,11 +1574,16 @@ export function buildScorePathwayRequest(payload = {}) {
     };
   }
 
+  const personalQuest = roles.some((role) => PERSONAL_CRISIS_ROLES.includes(role));
+  if (personalQuest && payload.character && typeof payload.character === "object") {
+    state.character = payload.character;
+  }
   for (const role of roles) {
+    const meaning = personalQuest ? ` (${ROLE_DESCRIPTIONS[role] || role})` : "";
     questions[`role_${role}_effect`] = {
       type: "choice",
       instructions:
-        `Considering \`mission\` and \`questYear\`, how does \`pathway\` affect the \`crisisMeters.${role}\` crisis meter?`,
+        `Considering \`mission\` and \`questYear\`, how does \`pathway\` affect the \`crisisMeters.${role}\` crisis meter${meaning}?`,
       criteria: {
         strong_relief: `Directly and substantially eases \`crisisMeters.${role}\` with a concrete, practical mechanism.`,
         partial_relief: `Provides meaningful partial or localized relief for \`crisisMeters.${role}\`, though incomplete in scope.`,
@@ -1582,10 +1593,22 @@ export function buildScorePathwayRequest(payload = {}) {
     };
   }
 
+  if (personalQuest) {
+    questions.stance = {
+      type: "choice",
+      instructions: "Does this move need the employer to adopt, fund, or allow it?",
+      criteria: {
+        employer: "The move happens inside the job and needs the workplace.",
+        independent: "The move does not need the employer's budget, brand, customers, or permission.",
+        hybrid: "Their own move that still needs employer data, customers, brand, or a waiver.",
+      },
+    };
+  }
+
   return {
     state,
     questions,
-    meta: { roles, globalId, checkShare, checkEval, backlash: Boolean(needs.backlash) },
+    meta: { roles, globalId, checkShare, checkEval, backlash: Boolean(needs.backlash), personalQuest },
   };
 }
 
@@ -1661,13 +1684,17 @@ export function decideScorePathway(answers = {}, _payload = {}, meta = {}) {
     }
   }
 
-  return {
+  const stance = ["employer", "independent", "hybrid"].includes(choiceVal(answers, "stance"))
+    ? choiceVal(answers, "stance")
+    : "";
+  return applyIndependentBuyInClamp({
     source: "typesafe",
     crisisDelta,
     crisisReasons,
     crisisReasonCodes,
     concerns: {},
-  };
+    ...(stance ? { stance } : {}),
+  }, roles);
 }
 
 /* -------------------------------------------------------------------------- */

@@ -351,14 +351,30 @@ export const RESOURCE_OVERRIDE_KEYS = ["apMax", "startingBudget", "startingWill"
  * Structured crisis meters on a quest tile: optional perspectives.
  * Only keys present are active on the HUD and in win/collapse checks.
  */
-export const CRISIS_ROLES = ["local", "global", "support"];
-const CRISIS_ROLE_SET = new Set(CRISIS_ROLES);
+export const WORLD_CRISIS_ROLES = ["local", "global", "support"];
+export const PERSONAL_CRISIS_ROLES = ["livelihood", "fulfillment", "buyIn"];
+/** World meters. Personal quests use PERSONAL_CRISIS_ROLES instead. */
+export const CRISIS_ROLES = WORLD_CRISIS_ROLES;
+const WORLD_CRISIS_ROLE_SET = new Set(WORLD_CRISIS_ROLES);
+const PERSONAL_CRISIS_ROLE_SET = new Set(PERSONAL_CRISIS_ROLES);
+const CRISIS_ROLE_SET = new Set([...WORLD_CRISIS_ROLES, ...PERSONAL_CRISIS_ROLES]);
+const STANDINGS = new Set(["worker", "lead", "manager"]);
+const CHARACTER_CAPS = {
+  name: 80,
+  role: 80,
+  skills: 280,
+  interests: 280,
+  situation: 500,
+};
 
 /** Player-facing names for selection chips. */
 export const CRISIS_ROLE_LABELS = {
   local: "Local",
   global: "Global",
   support: "Support",
+  livelihood: "Livelihood",
+  fulfillment: "Fulfillment",
+  buyIn: "Buy-in",
 };
 
 /** Soft cap for optional per-meter description (popup + AI clip). */
@@ -377,7 +393,8 @@ export function isStructuredPressure(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
   const keys = Object.keys(raw);
   if (!keys.length) return false;
-  // Prefer structured when every present key is a known role with an object value
+  // Prefer structured when every present key is a known role with an object value.
+  // A mix of world and personal roles is still structured; normalize rejects it.
   return keys.every(
     (k) =>
       CRISIS_ROLE_SET.has(k) &&
@@ -385,6 +402,46 @@ export function isStructuredPressure(raw) {
       typeof raw[k] === "object" &&
       !Array.isArray(raw[k])
   );
+}
+
+/**
+ * @param {object} tile
+ * @param {object} missionIn
+ * @returns {{ ok: true, value: "personal"|"world" } | { ok: false, details: string[] }}
+ */
+export function parseQuestFocus(tile, missionIn) {
+  const raw = pickTileOrMissionField(tile, missionIn, "focus");
+  if (raw == null || raw === "") return { ok: true, value: "world" };
+  if (raw !== "personal" && raw !== "world") return { ok: false, details: ["focus_invalid"] };
+  return { ok: true, value: raw };
+}
+
+/**
+ * @param {unknown} raw
+ * @returns {{ ok: true, value: object|null } | { ok: false, details: string[] }}
+ */
+export function parseCharacter(raw) {
+  if (raw == null) return { ok: true, value: null };
+  if (typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, details: ["character_not_object"] };
+  }
+  const details = [];
+  /** @type {Record<string, string>} */
+  const out = {};
+  for (const key of ["name", "role", "skills", "interests", "situation"]) {
+    const value = raw[key];
+    if (typeof value !== "string" || !value.trim()) {
+      details.push(`character_bad_${key}`);
+      continue;
+    }
+    const text = value.trim();
+    if (text.length > CHARACTER_CAPS[key]) details.push(`character_bad_${key}`);
+    else out[key] = text;
+  }
+  if (!STANDINGS.has(raw.standing)) details.push("character_bad_standing");
+  else out.standing = raw.standing;
+  if (details.length) return { ok: false, details };
+  return { ok: true, value: out };
 }
 
 /**
@@ -404,8 +461,19 @@ export function isStructuredPressure(raw) {
  *   crisisRoles: string[]|null,
  * } | { ok: false, details: string[] }}
  */
-export function normalizeMissionPressure(pressureRaw, riseRaw = null, winRaw = null) {
+export function normalizeMissionPressure(pressureRaw, riseRaw = null, winRaw = null, focus = "world") {
   if (isStructuredPressure(pressureRaw)) {
+    const present = Object.keys(pressureRaw);
+    const hasWorld = present.some((role) => WORLD_CRISIS_ROLE_SET.has(role));
+    const hasPersonal = present.some((role) => PERSONAL_CRISIS_ROLE_SET.has(role));
+    if (
+      (hasWorld && hasPersonal) ||
+      (focus === "personal" && hasWorld) ||
+      (focus !== "personal" && hasPersonal)
+    ) {
+      return { ok: false, details: ["pressure_mixed_focus"] };
+    }
+    const roleList = focus === "personal" ? PERSONAL_CRISIS_ROLES : WORLD_CRISIS_ROLES;
     /** @type {Record<string, number>} */
     const pressure = {};
     /** @type {Record<string, number>} */
@@ -419,7 +487,7 @@ export function normalizeMissionPressure(pressureRaw, riseRaw = null, winRaw = n
     const details = [];
     const usedLabels = new Set();
 
-    for (const role of CRISIS_ROLES) {
+    for (const role of roleList) {
       if (!(role in pressureRaw) || pressureRaw[role] == null) continue;
       const entry = pressureRaw[role];
       if (typeof entry !== "object" || Array.isArray(entry)) {
@@ -513,8 +581,10 @@ export function normalizeMissionPressure(pressureRaw, riseRaw = null, winRaw = n
  */
 export function crisisRolesLabel(crisisRoles) {
   if (!Array.isArray(crisisRoles) || !crisisRoles.length) return null;
-  const roles = CRISIS_ROLES.filter((r) => crisisRoles.includes(r));
-  if (!roles.length || roles.length === CRISIS_ROLES.length) return null;
+  const personal = PERSONAL_CRISIS_ROLES.filter((r) => crisisRoles.includes(r));
+  const catalog = personal.length ? PERSONAL_CRISIS_ROLES : CRISIS_ROLES;
+  const roles = catalog.filter((r) => crisisRoles.includes(r));
+  if (!roles.length || roles.length === catalog.length) return null;
   return roles.map((id) => CRISIS_ROLE_LABELS[id] || id).join(" · ");
 }
 
@@ -997,6 +1067,16 @@ export function validateQuestTile(tile, opts = {}) {
     return { ok: false, error: "missing_mission" };
   }
 
+  const focusParsed = parseQuestFocus(tile, missionIn);
+  if (!focusParsed.ok) details.push(...focusParsed.details);
+  const focus = focusParsed.ok ? focusParsed.value : "world";
+  const characterRaw = pickTileOrMissionField(tile, missionIn, "character");
+  const characterParsed = parseCharacter(characterRaw);
+  if (!characterParsed.ok) details.push(...characterParsed.details);
+  else if (focus === "personal" && !characterParsed.value) details.push("character_required");
+  else if (focus !== "personal" && characterParsed.value) details.push("character_unexpected");
+  const character = characterParsed.ok ? characterParsed.value : null;
+
   const title = String(tile.title || missionIn.title || "").trim();
   const place = String(missionIn.place || "").trim();
   if (!title) details.push("missing_title");
@@ -1013,7 +1093,7 @@ export function validateQuestTile(tile, opts = {}) {
     details.push("brief_md_unsafe");
   }
   if (briefMd) {
-    details.push(...briefMdShapeIssues(briefMd));
+    details.push(...briefMdShapeIssues(briefMd, focus));
   }
   if (scene.length > CAPS.scene) details.push("scene_too_long");
 
@@ -1164,6 +1244,7 @@ export function validateQuestTile(tile, opts = {}) {
     const explicitAccess = pickTileOrMissionField(tile, missionIn, "access");
     const parsedCompanion = parseCompanion(companionRaw, {
       access: explicitAccess === undefined || explicitAccess === null ? "" : accessParsed.ok ? accessParsed.value : "",
+      questFocus: focus,
     });
     if (!parsedCompanion.ok) details.push(...parsedCompanion.details);
     else companion = parsedCompanion.value;
@@ -1183,7 +1264,8 @@ export function validateQuestTile(tile, opts = {}) {
   const metersParsed = normalizeMissionPressure(
     missionIn.pressure,
     missionIn.pressureRise,
-    missionIn.winMax
+    missionIn.winMax,
+    focus
   );
   if (!metersParsed.ok) {
     details.push(...metersParsed.details);
@@ -1243,7 +1325,10 @@ export function validateQuestTile(tile, opts = {}) {
     pressureDesc: pressureDesc || {},
     scene: (scene || plainLedeFromBrief(briefMd)).slice(0, CAPS.scene),
     briefMd: briefMd.slice(0, CAPS.briefMd),
-    stakeholder: String(missionIn.stakeholder || "").slice(0, CAPS.stakeholder),
+    stakeholder: (
+      String(missionIn.stakeholder || "").trim() ||
+      (character ? `${character.name}, ${character.role}` : "")
+    ).slice(0, CAPS.stakeholder),
     suggested: suggested.slice(0, CAPS.suggested),
     visionTheme: String(missionIn.visionTheme || "rebuild-city").slice(0, 40),
     source: "imported",
@@ -1258,6 +1343,10 @@ export function validateQuestTile(tile, opts = {}) {
   }
   if (crisisRoles?.length) {
     mission.crisisRoles = crisisRoles;
+  }
+  if (focus === "personal") {
+    mission.focus = "personal";
+    if (character) mission.character = character;
   }
   if (grounding) {
     mission.grounding = grounding;
@@ -1330,6 +1419,10 @@ export function validateQuestTile(tile, opts = {}) {
   if (titleImageUrl) normalizedTile.titleImageUrl = titleImageUrl;
   if (companion) normalizedTile.companion = companion;
   if (mission.predictionBankId) normalizedTile.predictionBankId = mission.predictionBankId;
+  if (mission.focus === "personal") {
+    normalizedTile.focus = "personal";
+    if (mission.character) normalizedTile.character = mission.character;
+  }
 
   return { ok: true, tile: normalizedTile, mission, kind: "quest" };
 }

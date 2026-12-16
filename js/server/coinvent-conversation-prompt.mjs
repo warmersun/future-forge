@@ -142,6 +142,13 @@ export function composeConversationSystem(opts = {}) {
     );
   }
   if (opts.worldClockLine) parts.push(String(opts.worldClockLine));
+  if (opts.focus === "personal") {
+    parts.push(
+      opts.tutor
+        ? "This lesson is one person's decision as emerging technology changes their work. The theme is backdrop. Teach the move: stay and change the work, build something of their own, or both."
+        : "This is a personal quest. Decide what this person should do this year: stay and change the work, build something of their own, or both, using a capability that exists. A law or benefits bill is not the move. Do not treat the job as making something scarce more abundant."
+    );
+  }
   parts.push(SHARED_RULES);
   if (opts.searchLine) parts.push(String(opts.searchLine));
   parts.push(JSON_CONTRACT);

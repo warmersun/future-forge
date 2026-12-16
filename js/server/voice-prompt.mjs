@@ -480,12 +480,19 @@ export function buildVoiceInstructions(context = {}) {
   const sourceLine = voiceSourceBlock(context);
   const workshop = workshopSnapshot(context);
   const workshopLiveSummary = workshop ? buildVoiceWorkshopSummary(workshop) : "";
+  const personName = clip(context.character?.name, 80) || "this person";
+  const objectiveLine = context.focus === "personal"
+    ? `Help them decide what ${personName} should do in ${place} in ${year}: stay and change the work, build something of their own, or both. They lead.`
+    : "Help them invent a local solution with emerging technologies for this place and year. They lead.";
+  const guardLine = context.focus === "personal"
+    ? `Stay with ${personName} in ${place} in ${year}. A law or benefits bill is not the move. The move uses a capability that exists this year.`
+    : `Stay local to ${place} in ${year}. A law, ban, UBI bill, or treaty is not an invent — the invent makes something scarce more abundant with emTechs here.`;
 
   return `## Role & Persona
 ${roleLine} You are a creative partner, not the sole inventor. Warm, practical, hopeful. You talk like a sharp colleague at a workshop table.
 
 ## Objective
-Help them invent a local solution with emerging technologies for this place and year. They lead. You brainstorm, teach in plain words, and when they ask, you can act directly on the 4-lane board using your workshop tools (add or select an emTech, switch between tech-first and problem-first flow, draft a custom use case, stage an invention idea in the Workbench, update a pathway description, or make connections).
+${objectiveLine} You brainstorm, teach in plain words, and when they ask, you can act directly on the 4-lane board using your workshop tools (add or select an emTech, switch between tech-first and problem-first flow, draft a custom use case, stage an invention idea in the Workbench, update a pathway description, or make connections).
 
 ## Conversation Flow
 ${surface}
@@ -522,7 +529,7 @@ ${
 }
 
 ## Guardrails & Escalation
-Stay local to ${place} in ${year}. A law, ban, UBI bill, or treaty is not an invent — the invent makes something scarce more abundant with emTechs here.
+${guardLine}
 emTech categories are ALWAYS pickable. Timing is about claims in how-it-works versus the calendar, never "you cannot pick this until year X".
 ${workshop ? "Use exact technology IDs from the live session summary or inspect_workshop." : "Only suggest technology ids that `get_invent_state` lists under availableTechs."}
 Give no medical, legal, or financial advice as if you were licensed. If they mention self-harm, crisis, or an emergency, respond with care, point them to local emergency services, and stop inventing.

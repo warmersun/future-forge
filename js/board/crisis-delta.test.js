@@ -88,6 +88,25 @@ describe("only authored crisis meters are assessed", () => {
     assert.deepEqual(scopeCrisisScore(raw, undefined).crisisDelta, {});
   });
 
+  it("keeps personal meters and still drops an unknown role", () => {
+    const personal = ["livelihood", "fulfillment", "buyIn"];
+    assert.deepEqual(
+      crisisRoleKeys([...personal, "imaginary", { role: "livelihood" }]),
+      personal
+    );
+    const scored = scopeCrisisScore({
+      crisisDelta: {
+        livelihood: { delta: -1, reason: "The night shift still pays the rent." },
+        fulfillment: { delta: 0, reason: "The move does not use what they already know." },
+        buyIn: { delta: 1, reason: "A company-wide program needs a yes they cannot get." },
+        local: { delta: -2, reason: "World relief does not belong on this quest." },
+      },
+    }, personal.map((role) => ({ role })));
+    assert.deepEqual(Object.keys(scored.crisisDelta), personal);
+    assert.equal(scored.crisisDelta.livelihood, -1);
+    assert.equal(scored.crisisDelta.local, undefined);
+  });
+
   for (const roles of subsets) {
     it(`scopes normalization, fallback, blending, policy and logs to ${roles.join("/") || "no meters"}`, () => {
       const contextRows = roles.map((role) => ({ role }));

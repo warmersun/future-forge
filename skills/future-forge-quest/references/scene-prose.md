@@ -4,7 +4,7 @@
 
 Less is more. Every word costs the reader. People do not want to read. Cut a word, a line, or a paragraph unless the scene is unclear without it. Clarity, not texture. Plain words. Short sentences.
 
-The player should leave with two things:
+A personal quest (`focus: "personal"`) leaves the reader able to say who this person is, what is happening to their work, and what they can actually do. See `personal.md`. A world quest leaves two things:
 
 1. **An instance** of the global problem — one concrete place, and what is happening there now.
 2. **What the global problem is** — named in everyday words.

@@ -25,7 +25,12 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { worseLevel } from "./deploy.js";
 import { honestyNeeds } from "./policy-rules.js";
-import { scopeCrisisScore } from "../board/crisis-delta.js?v=crisis-role-3";
+import {
+  PERSONAL_CRISIS_ROLES,
+  WORLD_CRISIS_ROLES,
+  crisisRoleKeys,
+  scopeCrisisScore,
+} from "../board/crisis-delta.js?v=crisis-role-3";
 
 /** Techs that can eat shifts unless a share/bridge is in the how-text. */
 export const DISPLACEMENT_TECH_IDS = new Set([
@@ -202,6 +207,21 @@ function cloneReasons(reasons) {
 export function applyPolicyHonesty(opts = {}) {
   const how = String(opts.howText || "");
   const ids = techIdsOf(opts.techIds);
+  const listed = crisisRoleKeys(opts.crisisRoles || Object.keys(opts.crisisDelta || {}));
+  const personalOnly = listed.some((role) => PERSONAL_CRISIS_ROLES.includes(role))
+    && !listed.some((role) => WORLD_CRISIS_ROLES.includes(role));
+  if (personalOnly) {
+    const crisisDelta = { ...(opts.crisisDelta || {}) };
+    const crisisReasons = { ...(opts.crisisReasons || {}) };
+    if (isPurePolicyInvent(how)) {
+      for (const role of listed) {
+        crisisDelta[role] = Math.max(Number(crisisDelta[role]) || 0, 0);
+        crisisReasons[role] = "A law or benefits bill is not the move. Name what this person does with a capability this year.";
+      }
+      return { crisisDelta, crisisReasons, tag: "pure-policy" };
+    }
+    return { crisisDelta, crisisReasons, tag: null };
+  }
   const needs = honestyNeeds({
     globalId: opts.globalId,
     rules: opts.rules,
@@ -269,15 +289,16 @@ export function clampPathwayScore(score, inventions = [], opts = {}) {
     .map((n) => String(n?.howText || "").trim())
     .filter(Boolean)
     .join("\n");
+  const roles = opts.crisisRoles ?? opts.mission?.crisisRoles ?? Object.keys(score.crisisDelta || {});
   const applied = applyPolicyHonesty({
     globalId: resolveGlobalId(opts.globalId || opts.global, opts.mission),
     techIds: inventions,
     howText,
     rules: opts.rules || opts.mission?.rules,
+    crisisRoles: roles,
     crisisDelta: score.crisisDelta,
     crisisReasons: score.crisisReasons,
   });
-  const roles = opts.crisisRoles ?? opts.mission?.crisisRoles ?? Object.keys(score.crisisDelta || {});
   return scopeCrisisScore(applied.tag ? {
     ...score,
     crisisDelta: applied.crisisDelta,
