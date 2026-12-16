@@ -192,6 +192,29 @@ describe("questReadDecision", () => {
     assert.equal(questReadDecision(sponsored, inn, { entitled: false }).allow, true);
   });
 
+  it("catalog cards keep a personal focus and omit the person", () => {
+    const card = catalogCard({
+      id: "harbor-desk",
+      focus: "personal",
+      character: { name: "Amina Cole", role: "Night clerk" },
+      mission: {
+        id: "harbor-desk",
+        focus: "personal",
+        character: { name: "Amina Cole", role: "Night clerk" },
+        place: "Harbor desk",
+      },
+    });
+    assert.equal(card.focus, "personal");
+    assert.equal(card.mission, undefined);
+    assert.equal(card.character, undefined);
+    assert.equal(JSON.stringify(card).includes("Amina"), false);
+    assert.equal(catalogCard({ id: "world", mission: { id: "world" } }).focus, undefined);
+    assert.equal(
+      catalogCard({ id: "world-set", focus: "world", mission: { id: "world-set", focus: "world" } }).focus,
+      undefined
+    );
+  });
+
   it("catalog cards omit the mission body and tutor notes", () => {
     const card = catalogCard({
       ...learning,

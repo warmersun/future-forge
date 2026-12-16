@@ -323,6 +323,7 @@ import {
 import {
   isModuleEntry,
   isLearningEntry,
+  isPersonalEntry,
   isLibraryCatalogEntry,
   catalogNeedsAccount as catalogEntryNeedsAccount,
   partitionCatalogQuests as partitionCatalogBuckets,
@@ -7726,7 +7727,7 @@ function openQuestHub() {
   showScreen("quest-hub");
 }
 
-/** @typedef {"remote"|"learning"|"companions"|"sponsored"|"library"} CatalogView */
+/** @typedef {"remote"|"learning"|"companions"|"sponsored"|"personal"|"library"} CatalogView */
 
 /**
  * @param {CatalogView} kind
@@ -7922,6 +7923,11 @@ function catalogAccessMarksHtml(kinds) {
 function catalogBadgesHtml(entry, kind) {
   const m = entry.mission || entry;
   const parts = [sponsorBadgeHtml(m.sponsorName ? m : entry)];
+  if (isPersonalEntry(entry)) {
+    parts.push(
+      `<span class="scenario-tag crisis-tag" title="This quest is about one person's work">Personal</span>`
+    );
+  }
   if (entry.companion || m.companion) {
     parts.push(`<span class="scenario-tag companion-tag">Companion</span>`);
   }
@@ -8712,6 +8718,7 @@ function renderQuestCatalog() {
         : "Choose a single lesson or open a module to see its lessons in order.",
       companions: "Explore an idea from a podcast, video or article by inventing a solution.",
       sponsored: "These Quests are funded by the partners named on each card.",
+      personal: "Follow one person's work as emerging technology gets cheaper and more capable.",
       library: "Import a Quest or choose one from this installation’s quests/ folder.",
     };
     blurbEl.textContent = descriptions[kind];

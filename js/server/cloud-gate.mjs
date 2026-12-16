@@ -185,6 +185,10 @@ export function catalogCard(tile) {
     tile.companion || mission.companion || rawTile.companion
   );
   if (companion) card.companion = companion;
+  const nestedMission =
+    rawTile.mission && typeof rawTile.mission === "object" ? rawTile.mission : {};
+  const focus = tile.focus || mission.focus || rawTile.focus || nestedMission.focus;
+  if (focus === "personal") card.focus = "personal";
   return card;
 }
 

@@ -25,6 +25,7 @@ import {
   isModuleEntry,
   isLearningEntry,
   isSponsoredEntry,
+  isPersonalEntry,
   isLibraryCatalogSource,
   isLibraryCatalogEntry,
   catalogNeedsAccount,
@@ -568,6 +569,59 @@ describe("catalogNeedsAccount / Library source", () => {
     openRemote.mission.source = "remote";
     openRemote.mission.access = "open";
     assert.equal(catalogNeedsAccount(openRemote, { clerkReady: true }), false);
+  });
+});
+
+describe("personal partition", () => {
+  it("selects personal quests from the card, mission, or tile and leaves world quests out", () => {
+    const onCard = { id: "card", focus: "personal", title: "Night desk" };
+    const onMission = { id: "mission", mission: { id: "mission", focus: "personal" } };
+    const onTile = { id: "tile", tile: { focus: "personal", mission: { focus: "personal" } } };
+    const world = { id: "world", mission: { id: "world", focus: "world" } };
+    const omitted = { id: "plain", mission: { id: "plain" } };
+    const localPersonal = {
+      id: "local-personal",
+      source: "hosted",
+      mission: { id: "local-personal", focus: "personal" },
+    };
+    assert.equal(isPersonalEntry(onCard), true);
+    assert.equal(isPersonalEntry(onMission), true);
+    assert.equal(isPersonalEntry(onTile), true);
+    assert.equal(isPersonalEntry(world), false);
+    assert.equal(isPersonalEntry(omitted), false);
+    const parts = partitionCatalogQuests({
+      remote: [onCard, onMission, onTile, world, omitted],
+      local: [localPersonal],
+    });
+    assert.deepEqual(
+      parts.personal.map((e) => e.id),
+      ["card", "mission", "tile"]
+    );
+    assert.equal(parts.remote.some((e) => e.id === "world"), true);
+    assert.equal(parts.library.some((e) => e.id === "local-personal"), true);
+  });
+
+  it("keeps a personal flag on a gated card and does not pull in a world sibling", () => {
+    const personal = lockedCatalogHubEntry(
+      {
+        id: "harbor-desk",
+        title: "Harbor desk",
+        summary: "One person's night shift.",
+        access: "open",
+        focus: "personal",
+        source: "remote",
+        character: { name: "Secret Name" },
+        tile: { focus: "personal", character: { name: "Secret Name" } },
+      },
+      "remote"
+    );
+    assert.equal(personal.focus, "personal");
+    assert.equal(personal.mission, null);
+    assert.equal(JSON.stringify(personal).includes("Secret Name"), false);
+    const sibling = lesson({ id: "lesson-9", module: "Harbor desk" });
+    const parts = partitionCatalogQuests({ remote: [personal, sibling] });
+    assert.deepEqual(parts.personal.map((e) => e.id), ["harbor-desk"]);
+    assert.equal(parts.learning.some((e) => e.id === "lesson-9"), true);
   });
 });
 

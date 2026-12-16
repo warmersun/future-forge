@@ -85,6 +85,23 @@ export function isSponsoredEntry(e) {
 }
 
 /**
+ * A personal quest is one person's work (`focus: "personal"` on the card, tile, or mission).
+ * World quests omit `focus` or set `world`.
+ * @param {object|null|undefined} e
+ */
+export function isPersonalEntry(e) {
+  if (!e || typeof e !== "object") return false;
+  const tileMission =
+    e.tile?.mission && typeof e.tile.mission === "object" ? e.tile.mission.focus : "";
+  return (
+    e.focus === "personal" ||
+    e.mission?.focus === "personal" ||
+    e.tile?.focus === "personal" ||
+    tileMission === "personal"
+  );
+}
+
+/**
  * Disk Library (`hosted`) or browser Import (`imported`) — not the remote catalog.
  * @param {unknown} source
  */
@@ -204,7 +221,7 @@ export function groupIsSponsored(group) {
  * `all` is the cross-source lookup list, NOT the Warmer Sun All filter (`remote`).
  *
  * @param {{ remote?: object[], local?: object[], imported?: object[] }} buckets
- * @returns {{ all: object[], remote: object[], sponsored: object[], learning: object[], companions: object[], library: object[] }}
+ * @returns {{ all: object[], remote: object[], sponsored: object[], learning: object[], companions: object[], personal: object[], library: object[] }}
  */
 export function partitionCatalogQuests(buckets = {}) {
   const remote = Array.isArray(buckets.remote) ? buckets.remote : [];
@@ -225,6 +242,7 @@ export function partitionCatalogQuests(buckets = {}) {
     all: [...remote, ...library], remote, library, learning,
     sponsored: remote.filter((e) => sponsored.has(e)),
     companions: remote.filter((e) => companions.has(e)),
+    personal: remote.filter(isPersonalEntry),
   };
 }
 
@@ -305,6 +323,13 @@ export function lockedCatalogHubEntry(e, source, opts = {}) {
   if (access === "open" || access === "account" || access === "paid") entry.access = access;
   if (e.entitlement) entry.entitlement = e.entitlement;
   if (e.isLearningModule === true) entry.isLearningModule = true;
+  if (
+    e.focus === "personal" ||
+    e.tile?.focus === "personal" ||
+    e.tile?.mission?.focus === "personal"
+  ) {
+    entry.focus = "personal";
+  }
   if (typeof e.module === "string" && e.module.trim()) entry.module = e.module.trim();
   if (e.lesson != null && e.lesson !== "") entry.lesson = e.lesson;
   if (e.totalLessons != null && e.totalLessons !== "") entry.totalLessons = e.totalLessons;
