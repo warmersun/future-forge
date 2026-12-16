@@ -6915,7 +6915,12 @@ function catalogEntryFromApi(e, source, opts = {}) {
   if (!id) return null;
   const globalId = e.globalId || e.mission.globalId;
   const mission = normalizeMission(
-    { ...e.mission, source: source || e.mission.source || "hosted" },
+    {
+      ...e.mission,
+      focus: e.mission.focus || e.focus,
+      character: e.mission.character || e.character,
+      source: source || e.mission.source || "hosted",
+    },
     globalId
   );
   const access = e.access || e.mission.access || mission.access;
@@ -7147,7 +7152,12 @@ async function playCatalogEntry(entry, opts = {}) {
     return "missing";
   }
   const m = normalizeMission(
-    { ...src.mission, source: src.source || src.mission.source || "hosted" },
+    {
+      ...src.mission,
+      focus: src.mission.focus || src.focus,
+      character: src.mission.character || src.character,
+      source: src.source || src.mission.source || "hosted",
+    },
     src.mission.globalId || src.globalId
   );
   if (opts.clearPick !== false && !missionPickSession) {

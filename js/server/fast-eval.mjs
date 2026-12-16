@@ -27,7 +27,7 @@ import {
   sanitizeWorkbenchDrafts,
   localWorkbenchLensDrafts,
 } from "../board/workbench-methods.js";
-import { applyIndependentBuyInClamp, crisisRoleKeys, focusOf, parseStance, scopeCrisisScore } from "../board/crisis-delta.js";
+import { applyIndependentBuyInClamp, crisisRoleKeys, focusOf, parseStance, scopeCrisisScore, PERSONAL_CRISIS_ROLES } from "../board/crisis-delta.js";
 import { FILL_QUEST_SUMMARY_SYSTEM, clipSummary } from "../quest-summary.js";
 import { worldClockForYear } from "../sim/world-foresight.js";
 import {
@@ -890,7 +890,12 @@ export function buildFastPayload(mode, context = {}) {
  * @param {object} [context]
  */
 export function fastEvalSystem(mode, context = {}) {
-  const personal = focusOf(context) === "personal";
+  const roles = (Array.isArray(context?.crisisRoles) ? context.crisisRoles : [])
+    .map((row) => (typeof row === "string" ? row : row?.role))
+    .filter(Boolean);
+  const personalRoles = roles.length > 0 && roles.every((role) => PERSONAL_CRISIS_ROLES.includes(role));
+  const explicit = context?.focus || context?.mission?.focus;
+  const personal = explicit === "personal" || (explicit == null && personalRoles);
   const base = (personal && PERSONAL_FAST_EVAL_SYSTEMS[mode]) || FAST_EVAL_MODES[mode]?.system || "";
   const inquiry = sourceInquiryOf(context, mode);
   return `${base}${scenarioGrantSuffix(inquiry, mode)}`;

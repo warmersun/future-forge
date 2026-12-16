@@ -55,8 +55,10 @@ export function normalizeMission(raw, globalId) {
     String(raw.id || "").trim() ||
     `gen-${globalId}-${Math.random().toString(36).slice(2, 8)}`;
 
-  // Structured { local|global|support: { label, pressure, … } } or legacy flat maps
-  const meters = normalizeMissionPressure(raw.pressure, raw.pressureRise, raw.winMax);
+  const focus = raw.focus === "personal" ? "personal" : raw.focus === "world" ? "world" : "";
+  // Structured role maps, or legacy flat maps. Personal tiles must keep their focus
+  // or livelihood / fulfillment / buyIn are rejected and the score prompt stays world.
+  const meters = normalizeMissionPressure(raw.pressure, raw.pressureRise, raw.winMax, focus || "world");
   let pressure;
   let pressureRise;
   let winMax;
@@ -185,8 +187,13 @@ export function normalizeMission(raw, globalId) {
   const suggestedSafe = suggested.length ? suggested : ["ai", "iot", "networks"];
   const suggestedWhy = sanitizeSuggestedWhy(raw.suggestedWhy, new Set(suggestedSafe));
 
+  const character = raw.character && typeof raw.character === "object" && !Array.isArray(raw.character)
+    ? raw.character
+    : null;
   return {
     ...missionWorldFields(raw),
+    ...(focus === "personal" ? { focus: "personal" } : {}),
+    ...(focus === "personal" && character ? { character } : {}),
     ...(["open", "account", "paid"].includes(raw.access) ? { access: raw.access } : {}),
     id,
     globalId,
