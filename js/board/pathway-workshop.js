@@ -8139,7 +8139,8 @@ export function createPathwayWorkshop(api) {
       return;
     } else if (action === "tool-share") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
-      document.querySelector("[data-share-puzzle]")?.click();
+      if (typeof api.sharePuzzle === "function") api.sharePuzzle();
+      else document.querySelector("[data-share-puzzle]")?.click();
       return;
     } else {
       return;

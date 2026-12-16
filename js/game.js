@@ -2286,6 +2286,21 @@ function syncPuzzleShareButton() {
   return waiting;
 }
 
+function shareCurrentPuzzle() {
+  if (!state.mission) return flashToast('Start a Quest to share a puzzle.');
+  if (puzzleShareWaiting()) return flashToast('Wait for AI work and evaluations to finish before sharing.');
+  try {
+    openPuzzleShare(puzzleSnapshot({
+      mission: state.mission, board: state.pathwayBoard, pressure: state.pressure,
+      year: state.year, turn: state.turn, techById, lastFeasibilityLightLevel,
+      visionUrl: state.vision?.currentUrl || state.vision?.img?.getAttribute('src') || '',
+    }));
+  } catch (error) {
+    console.error("[share puzzle]", error);
+    flashToast(error?.message || "Could not open the puzzle share.");
+  }
+}
+
 async function trackPuzzleAi(work) {
   puzzleAiInFlight++;
   syncPuzzleShareButton();
@@ -2577,6 +2592,7 @@ function ensurePathwayWorkshop() {
     getPlace: () => state.mission?.place || "",
     getMissionTitle: () => state.mission?.title || "",
     getMission: () => state.mission || null,
+    sharePuzzle: () => shareCurrentPuzzle(),
     isTutorial: () => Boolean(state.tutorialRun),
     isWishFirstActive: () => isWishFirstActive(),
     canFocusDialogControl: (el) => tutorialCtl.canFocusDialogControl(el),
@@ -25075,15 +25091,7 @@ async function loadPredictionsFromServer() {
 
 export function init() {
   document.querySelectorAll('[data-share-puzzle]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!state.mission) return flashToast('Start a Quest to share a puzzle.');
-      if (syncPuzzleShareButton()) return flashToast('Wait for AI work and evaluations to finish before sharing.');
-      openPuzzleShare(puzzleSnapshot({
-        mission: state.mission, board: state.pathwayBoard, pressure: state.pressure,
-        year: state.year, turn: state.turn, techById, lastFeasibilityLightLevel,
-        visionUrl: state.vision?.currentUrl || state.vision?.img?.getAttribute('src') || '',
-      }));
-    });
+    button.addEventListener('click', () => shareCurrentPuzzle());
   });
   // Vision and conversation controllers own their async state. Keep the control
   // current between board renders; the click guard also checks synchronously.
