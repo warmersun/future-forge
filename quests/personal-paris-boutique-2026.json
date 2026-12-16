@@ -1,0 +1,132 @@
+{
+  "schema": "future-forge.quest-tile/v1",
+  "kind": "quest",
+  "id": "personal-paris-boutique-2026",
+  "version": 1,
+  "title": "Three Designs, One Sample",
+  "summary": "Camille Varenne owns a small dress boutique in Paris. She has three new designs and enough money to sew one sample. Now her customers can see how all three might look on a model before she cuts any cloth.",
+  "author": {
+    "name": "Future Forge",
+    "note": "Camille and her boutique are fictional. The briefing stills are AI-generated illustrations of the story."
+  },
+  "createdAt": "2026-12-15",
+  "tags": ["personal", "fashion", "ai"],
+  "globalId": "other",
+  "focus": "personal",
+  "character": {
+    "name": "Camille Varenne",
+    "role": "Fashion designer and boutique owner",
+    "standing": "manager",
+    "skills": "She sketches dresses, drafts patterns, fits garments, and knows what her regular customers come in for.",
+    "interests": "She wants to make clothes with a point of view and see what people do with them. She likes trying unfamiliar materials and working directly with customers.",
+    "situation": "Unsold dresses from last season tied up her cash. After rent and bills, she can pay for one new sample. She decides how to spend that money and her time. If new sales don't come in, she can't keep paying herself."
+  },
+  "spotlight": {
+    "techId": "ai",
+    "advanceTitle": "Show the dress before you sew it",
+    "advanceSummary": "Fashion image tools can turn an unsewn design into a picture on a virtual model. Newer tools can start with a dress already built in 3D, so designers can show a more faithful preview without sewing a sample or booking a shoot. A picture still can't tell you how the dress fits.",
+    "asOf": "2026-12",
+    "encourageCopy": "Find a way for Camille to earn a living from fashion and still do work she wants to keep doing."
+  },
+  "research": {
+    "topic": "How all eleven Future Forge emerging technology families intersect with fashion design and boutique work",
+    "bullets": [
+      "AI. Adobe Firefly generates clothing concept images from descriptions; CLO-SET’s 2026 paid beta generates fashion shots from 3D garments before a sample or shoot. CLO-SET distinguishes those exploratory images from renders that match the simulation exactly.[1][2]",
+      "Computing. CLO 2026.0 uses each fabric’s physical properties to calculate its strain map, which shows where the digital garment stretches. This is a simulation of the garment, separate from generating a styled picture.[7]",
+      "Clean energy. The Apparel Impact Institute’s Bangjie Knitting pilot in Viet Nam tests replacing fuel-fired steam with an electric heat pump for dyeing, using heat recovered from wastewater. This is a mill-level sourcing option, not an emissions claim for a particular dress.[8]",
+      "Crypto. Prada’s Timecapsule pairs a limited physical item bought with ordinary currency with a gifted token and access to experiences. That demonstrates one design for collector access, not a need to accept crypto payments or a resale forecast.[9]",
+      "Robots. Lectra’s single-ply automated cutters are designed for one-offs, made-to-measure garments and small batches. The equipment cuts pieces; it does not assemble or fit a dress.[10]",
+      "Networks. CLO-SET documents shared 3D annotations and web-based specifications for pattern, trim and sewing details. Chloé Vertical used online records linked to garments for material information, repair and resale.[5][14]",
+      "Transportation. Colissimo documents cargo-bike parcel service in Paris. Pickups and deliveries for Camille’s fittings and alterations are a proposed use, not an existing partnership or a claim about cost.[11]",
+      "VR/AR. Roblox documents layered avatar outfits and limited-quantity items on a platform with VR support. Vogue and Snap exhibited camera-based try-on effects for designer looks. Neither example establishes physical fit.[4][6][16]",
+      "IoT/sensors. Decathlon uses radio-frequency identification tags and readers for stock checks and tested fixed readers for automated counts. A boutique would have to check whether it has enough stock to save time.[12]",
+      "3D printing / fabrication / materials. Stratasys documents printing raised details onto fabric and printing separate fasteners. Circ supplied materials recovered from discarded textiles for a 2025 Paris Fashion Week collection, separate from the 3D printing use case.[3][13]",
+      "Synthetic biology / life tech. Goldwin documents protein fibres produced by fermentation, and a November 2025 J.L-A.L × Goldwin release used the fibre in a fleece jacket and T-shirt. Those products show an apparel use, not broad supply or an environmental guarantee.[15][17]"
+    ],
+    "sources": [
+      { "title": "CLO-SET AI Visualizer beta (2026)", "url": "https://style.clo-set.com/en/resources/article/new-in-clo-set-ai-visualizer-turns-your-3d-garments-into-photorealistic-8dd89b2905884b158034c62a9242f833", "accessed": "2026-12-15" },
+      { "title": "Adobe Firefly: Design clothes", "url": "https://www.adobe.com/products/firefly/features/ai-graphic-design-generator/design-clothes.html", "accessed": "2026-12-15" },
+      { "title": "Stratasys J850 TechStyle: 3D printing on fabric", "url": "https://www.stratasys.com/en/3d-printer-tech-style/", "accessed": "2026-12-15" },
+      { "title": "Roblox Creator Hub: Monetize avatar assets", "url": "https://create.roblox.com/docs/monetize-avatar", "accessed": "2026-12-15" },
+      { "title": "EON: Chloé Vertical digital IDs", "url": "https://www.eon.xyz/press/chloe-launches-instant-resale-using-digital-ids-on-vestiaire-collective", "accessed": "2026-12-15" },
+      { "title": "Roblox Creator Hub: VR guidelines", "url": "https://create.roblox.com/docs/production/publishing/vr-guidelines", "accessed": "2026-12-15" },
+      { "title": "CLO 2026.0: Fabric-Aware Strain Maps", "url": "https://www.clo3d.com/en/resources/notices/1374", "accessed": "2026-12-15" },
+      { "title": "Apparel Impact Institute: Steam heat pump electrification pilot", "url": "https://apparelimpact.org/resources/grant/heat-pump-electrification-project", "accessed": "2026-12-15" },
+      { "title": "Prada Crypted: About the Timecapsule NFT Collection", "url": "https://www.prada.com/prada-crypted/about", "accessed": "2026-12-15" },
+      { "title": "Lectra Virga Fashion: On-demand single-ply cutting", "url": "https://www.lectra.com/en/fashion/products/virga-fashion", "accessed": "2026-12-15" },
+      { "title": "Colissimo: Low-emission parcel delivery, including cargo bikes in Paris", "url": "https://www.colissimo.entreprise.laposte.fr/en/colissimo-about-us/our-environment-and-climate-commitments/carbon-free-delivery", "accessed": "2026-12-15" },
+      { "title": "Decathlon: RFID for stock checks and retail", "url": "https://www.decathlon-united.media/media/decathlon-united-rfid-en", "accessed": "2026-12-15" },
+      { "title": "Circ: Recycled textiles at Paris Fashion Week", "url": "https://circ.earth/niccolo-pasqualetti-debuts-circs-recycled-materials-at-paris-fashion-week", "accessed": "2026-12-15" },
+      { "title": "CLO-SET for manufacturers: Shared 3D assets and production notes", "url": "https://style.clo-set.com/en/solutions/manufacturers", "accessed": "2026-12-15" },
+      { "title": "Spiber: J.L-A.L × Goldwin collection released November 2025", "url": "https://spiber.inc/en/news/products-featuring-brewed-protein-fiber-released-as-part-of-the-j-l-a-l-x-goldwin-collaboration-collection", "accessed": "2026-12-15" },
+      { "title": "Snap and Vogue: Redefining the Body AR fashion exhibition", "url": "https://newsroom.snap.com/voguexsnap", "accessed": "2026-12-15" },
+      { "title": "Goldwin: Development and fermentation of Brewed Protein fibre", "url": "https://about.goldwin.co.jp/eng/about/future", "accessed": "2026-12-15" }
+    ]
+  },
+  "grounding": "## The work\n\nCamille designs, fits and sells dresses in Paris. Unsold stock leaves cash for one sample. Her next work must pay her and still use her eye for clothes.\n\n## Technologies\n\nAI. Show unsewn designs on virtual models without making samples or booking a preliminary shoot. A 2026 beta starts from a 3D garment. Show options at the intended price and sew only the winner if demand is there. Likes are not orders.\n\nComputing. Cloth simulation uses patterns, body sizes and measured stretch to check drape and strain. Camille could sell digital samples or test sizes before cutting. Results depend on the inputs.\n\nClean energy. Textile mills are piloting renewable-powered heat pumps for dye steam. Camille can ask mills how they heat dye baths and choose fabrics on documented energy use, not a green label.\n\nCrypto. Prada paired limited physical releases with blockchain tokens. Camille could link an edition to collector access; a token doesn't verify a dress on its own or guarantee resale value.\n\nRobots. Automated cutters handle single layers for made-to-order runs. Camille could send patterns to a partner to cut short runs; people still sew and fit the dresses.\n\nNetworks. Shared 3D files and production notes let a sewing partner review a design remotely. A scannable label can link owners to an online record and paid repair booking.\n\nTransportation. Cargo-bike parcel delivery already serves Paris. A local courier could take garments to fittings or pick up repairs. Serving enough nearby orders has to cover the trip cost.\n\nVR/AR. Design limited-run clothes avatars can wear in virtual worlds, or let shoppers see a style overlaid on themselves. An avatar item needs 3D geometry that moves with the body, not a flat image; sales depend on platform approval, fees and audience.\n\nIoT/sensors. Radio tags let a reader count tagged garments without scanning each label. Camille could track fitted samples and returns; the time saved must justify readers and tags at her scale.\n\n3D printing / fabrication / materials. A print partner can add raised details to cloth or make custom fasteners. Recycled fibres recovered from cotton-polyester blends give her new fabrics to cut; check price and availability.\n\nSynthetic biology / life tech. Fermentation-derived protein fibres have been used in apparel. Camille could source a blend for a small run; check drape, care, repeat supply and cost before committing.\n\n## Standing\n\nCamille controls the shop's spending and can partner or change jobs. Training spends time she could use for paid work.\n\n## Honest limits\n\nLabel concept images and use fictional or consented likenesses. Images can change seams, colour or drape; use a real fitting before promising fit. Test printed trims for bending, washing and attachment. No material or delivery method guarantees lower emissions; check the supplier and route. No pilot guarantees income.",
+  "mission": {
+    "id": "personal-paris-boutique-2026",
+    "globalId": "other",
+    "title": "Three Designs, One Sample",
+    "place": "Camille's boutique, Paris (fictional)",
+    "stakeholder": "Camille Varenne, fashion designer and boutique owner",
+    "startYear": 2026,
+    "collapseYear": 2032,
+    "yearsPerTurn": 1,
+    "scene": "Camille Varenne designs dresses at her own Paris boutique. Last season's unsold dresses are still on the rack. She can afford to sew just one of her three new designs, but a virtual model can show customers how each might look before Camille cuts any cloth.",
+    "briefMd": "## The person\n\nCamille Varenne designs dresses and runs her own small boutique in Paris. This season she has three new designs on paper.\n\n## The place\n\nLast season's unsold dresses are still on the rack. After rent and bills, Camille can afford to sew one sample. Customers usually want to see a dress on someone before they order.\n\n## What's changing\n\nCamille can now show how all three dresses might look on a virtual model. A regular points to her favorite on the screen. That tells Camille what caught her eye, but not whether she'd buy it.\n\n## Your job\n\nFind a way for Camille to earn a living from fashion and still do work she wants to keep doing. She can change what the boutique sells, try a new line of work, or do both.",
+    "suggested": ["ai", "print3d", "vr", "networks"],
+    "suggestedWhy": {
+      "ai": "Show unsewn dresses on a virtual model before paying to make samples — for Livelihood.",
+      "print3d": "Learn to print raised patterns on cloth and make custom fasteners — for Fulfillment.",
+      "vr": "Design clothes and collectible accessories that people can wear on their avatars — for Fulfillment.",
+      "networks": "Connect a sewn-in label to a page where customers can book paid repairs — for Livelihood."
+    },
+    "pressure": {
+      "livelihood": {
+        "label": "Livelihood",
+        "description": "Camille needs new sales to cover the shop bills and pay herself. Last season's dresses tied up most of the money she would normally spend on samples.",
+        "pressure": 3,
+        "pressureRise": 1,
+        "winMax": 1
+      },
+      "fulfillment": {
+        "label": "Fulfillment",
+        "description": "Camille wants work that uses her eye for clothes and gives her a say in what she makes. Keeping the shop open won't feel like a win if the work no longer suits her.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      }
+    }
+  },
+  "briefBeats": [
+    {
+      "id": "person",
+      "role": "person",
+      "title": "The person",
+      "bodyMd": "Camille designs dresses in her own small Paris boutique. She has three new designs on paper.",
+      "imageUrl": "assets/personal-paris-boutique-2026/person.webp"
+    },
+    {
+      "id": "place",
+      "role": "place",
+      "title": "The place",
+      "bodyMd": "Last season's unsold dresses are still on the rack. Camille can afford to sew one sample, but customers want to see how a dress looks on someone before they order.",
+      "imageUrl": "assets/personal-paris-boutique-2026/place.webp"
+    },
+    {
+      "id": "change",
+      "role": "change",
+      "title": "What's changing",
+      "bodyMd": "A regular picks her favorite of three dresses on a screen. None has been sewn. Now Camille knows what caught her eye, but not whether she'd buy it.",
+      "imageUrl": "assets/personal-paris-boutique-2026/change.webp"
+    },
+    {
+      "id": "job",
+      "role": "job",
+      "title": "Your job",
+      "bodyMd": "Find a way for Camille to earn a living from fashion and still do work she wants to keep doing.",
+      "imageUrl": "assets/personal-paris-boutique-2026/job.webp"
+    }
+  ]
+}
