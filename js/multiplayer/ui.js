@@ -412,17 +412,17 @@ export function initFriendsUi(api) {
     }
     beginMissionPick({
       onSelect: async (mission, global) => {
+        const safe = missionForFriendsPlay(mission);
+        if (!safe) {
+          flashToast("Personal quests are played solo.");
+          showScreen("room-lobby");
+          return;
+        }
         roomPick = {
-          globalId: global?.id || mission.globalId,
-          mission,
+          globalId: global?.id || safe.globalId,
+          mission: safe,
         };
         try {
-          const safe = missionForFriendsPlay(mission);
-          if (!safe) {
-            flashToast("Personal quests are played solo.");
-            showScreen("room-lobby");
-            return;
-          }
           await client.hostCmd("set_quest", {
             globalId: roomPick.globalId,
             mission: safe,
@@ -461,6 +461,11 @@ export function initFriendsUi(api) {
     const seatNames = names.length >= 2 ? names : ["Alex", "Bea"];
     beginMissionPick({
       onSelect: (mission, global) => {
+        if (!missionForFriendsPlay(mission)) {
+          flashToast("Personal quests are played solo.");
+          showScreen("friends");
+          return;
+        }
         if (typeof enterHotseatPlay === "function") {
           const ok = enterHotseatPlay(seatNames, mission, global);
           if (!ok) showScreen("friends");
@@ -1437,14 +1442,24 @@ export function initFriendsUi(api) {
         flashToast("Pick a theme and Quest card first");
         return;
       }
+      const safe = missionForFriendsPlay(cur.mission);
+      if (!safe) {
+        flashToast("Personal quests are played solo.");
+        return;
+      }
       await client.hostCmd("set_quest", {
         globalId: cur.globalId,
-        mission: missionForFriendsPlay(cur.mission),
+        mission: safe,
       });
       meta = {
         globalId: cur.globalId,
-        mission: missionForFriendsPlay(cur.mission),
+        mission: safe,
       };
+    }
+    const starting = missionForFriendsPlay(meta.mission);
+    if (!starting) {
+      flashToast("Personal quests are played solo.");
+      return;
     }
     try {
       setLobbyStatus("Starting Quest…");
@@ -1452,7 +1467,7 @@ export function initFriendsUi(api) {
       if (startBtn) startBtn.disabled = true;
       await client.hostCmd("start_quest", {
         globalId: meta.globalId,
-        mission: missionForFriendsPlay(meta.mission),
+        mission: starting,
       });
       // WS snapshot / quest_started will call tryEnterRoomPlayOnce — don't double-enter here
     } catch (e) {

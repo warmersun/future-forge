@@ -228,6 +228,35 @@ function clip(s, n) {
   return t ? t.slice(0, n) : "";
 }
 
+function isPersonalPayload(payload) {
+  return payload?.focus === "personal" || payload?.mission?.focus === "personal";
+}
+
+const PERSONAL_TIMING_SCOPE =
+  "Judge whether the mechanism exists this year. Do not answer livelihood, fit, or permission.";
+const PERSONAL_TIMING_LEAD = "Timing only. Ignore pay, fit, and whether a boss would agree. ";
+
+function personalTimingState(payload) {
+  if (!isPersonalPayload(payload)) return {};
+  return { questFocus: "personal", timingScope: PERSONAL_TIMING_SCOPE };
+}
+
+/** Person lives on mission.character in the fast payload, or on the payload itself. */
+function personOf(payload) {
+  const raw = payload?.character || payload?.mission?.character;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const caps = { name: 80, role: 80, skills: 280, interests: 280, situation: 500 };
+  const out = {};
+  for (const [key, max] of Object.entries(caps)) {
+    const text = clip(raw[key], max);
+    if (text) out[key] = text;
+  }
+  if (raw.standing === "worker" || raw.standing === "lead" || raw.standing === "manager") {
+    out.standing = raw.standing;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 function noulVal(answers, key) {
   const v = answers?.[key]?.noul;
   return typeof v === "number" && Number.isFinite(v) ? v : null;
@@ -666,9 +695,7 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     ...(grounding ? { questGrounding: grounding } : {}),
     ...(acceptedFacts ? { acceptedFacts } : {}),
     ...(backcastOptions ? { backcastOptions } : {}),
-    ...(payload.focus === "personal" || payload.mission?.focus === "personal"
-      ? { questFocus: "personal", timingScope: "Judge whether the mechanism exists this year. Do not answer livelihood, fit, or permission." }
-      : {}),
+    ...personalTimingState(payload),
   };
 
   /** @type {Record<string, object>} */
@@ -676,7 +703,7 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     is_concrete_mechanism: {
       type: "noul",
       instructions:
-        `${payload.focus === "personal" || payload.mission?.focus === "personal" ? "Timing only. Ignore pay, fit, and whether a boss would agree. " : ""}Does \`invention.howText\` name a recognizable technology, tool, or practical approach and what it does?`,
+        `${isPersonalPayload(payload) ? PERSONAL_TIMING_LEAD : ""}Does \`invention.howText\` name a recognizable technology, tool, or practical approach and what it does?`,
       criteria: {
         true: "Identifies a recognizable technology, device, method, or practical action and its purpose — even briefly in a short phrase or single sentence without engineering specs.",
         false: "Empty, gibberish, a bare buzzword or slogan, or only states a desired goal without naming any concrete tool, method, or action.",
@@ -1242,6 +1269,7 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
     ...(rules ? { questRules: rules } : {}),
     ...(grounding ? { questGrounding: grounding } : {}),
     ...(acceptedFacts ? { acceptedFacts } : {}),
+    ...personalTimingState(payload),
   };
 
   /** @type {Record<string, object>} */
@@ -1249,7 +1277,7 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
     parts_integrate_coherently: {
       type: "noul",
       instructions:
-        "Do the ideas in `pathway.parts` and `pathway.combinedMechanism` connect into a concrete, workable end-to-end process without unexplained gaps?",
+        `${isPersonalPayload(payload) ? PERSONAL_TIMING_LEAD : ""}Do the ideas in \`pathway.parts\` and \`pathway.combinedMechanism\` connect into a concrete, workable end-to-end process without unexplained gaps?`,
       criteria: {
         true: "The parts fit together and describe concrete steps showing how one part feeds, enables, or supports the rest of the pathway.",
         false: "The parts are unrelated, leave an unexplained leap between them, or `pathway.combinedMechanism` is too vague to tell how they operate together.",
@@ -1575,9 +1603,8 @@ export function buildScorePathwayRequest(payload = {}) {
   }
 
   const personalQuest = roles.some((role) => PERSONAL_CRISIS_ROLES.includes(role));
-  if (personalQuest && payload.character && typeof payload.character === "object") {
-    state.character = payload.character;
-  }
+  const person = personOf(payload);
+  if (personalQuest && person) state.character = person;
   for (const role of roles) {
     const meaning = personalQuest ? ` (${ROLE_DESCRIPTIONS[role] || role})` : "";
     questions[`role_${role}_effect`] = {

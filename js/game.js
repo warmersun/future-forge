@@ -14056,6 +14056,9 @@ function leanCoInventContext(mode, extra = {}) {
         : null,
       stakeholder: state.mission?.stakeholder || "",
       crisisMeters: crisisMetersForAi(),
+      ...(state.mission?.focus === "personal"
+        ? { focus: "personal", character: state.mission.character || null }
+        : {}),
     }
   );
 }
@@ -14111,6 +14114,9 @@ async function apiCoInventRequest(mode, userContent, extra = {}) {
         pressure: state.pressure,
         availableTechs: techsForCoInventMode(mode),
         grounding: state.mission?.grounding || null,
+        ...(state.mission?.focus === "personal"
+          ? { focus: "personal", character: state.mission.character || null }
+          : {}),
         ...sourceConstraintFields(mode, rest),
         isLearningModule: Boolean(coInventorLearningQuest()),
         aiTutorContext: coInventorAiTutorContext(),
@@ -19082,17 +19088,24 @@ function launchRoomNextChallengePick() {
   }
   beginMissionPick({
     onSelect: async (mission, global) => {
+      const safe = missionForFriendsPlay(mission);
+      if (!safe) {
+        flashToast("Personal quests are played solo.");
+        showScreen("outcome");
+        applyOutcomeNextChallengeChrome();
+        return;
+      }
       try {
         await client.hostCmd("set_quest", {
-          globalId: global?.id || mission.globalId,
-          mission: missionForFriendsPlay(mission),
+          globalId: global?.id || safe.globalId,
+          mission: safe,
         });
         await client.hostCmd("start_quest", {
-          globalId: global?.id || mission.globalId,
-          mission: missionForFriendsPlay(mission),
+          globalId: global?.id || safe.globalId,
+          mission: safe,
         });
         // Snapshot / next_quest_started will re-enter play (force when key changes)
-        flashToast(`Next race: ${mission.title}`);
+        flashToast(`Next race: ${safe.title}`);
         if (client.snapshot?.phase === "playing" || client.snapshot?.mp?.place) {
           setTimeout(() => enterRoomPlay(client, { force: true }), 0);
         }

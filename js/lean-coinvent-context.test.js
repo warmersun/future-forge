@@ -39,6 +39,46 @@ const leftoverSnap = {
   challenge: { title: "Payout", problem: "Mira dumps meltwater." },
 };
 
+describe("leanCoInventContext personal quests", () => {
+  const character = {
+    name: "Mara",
+    role: "Night clerk",
+    standing: "worker",
+    skills: "Closes the books.",
+    interests: "Wants the night shift to stay human.",
+    situation: "Two months of rent.",
+    extra: "do not send",
+  };
+
+  it("sends focus and the person on score, timing, and pose", () => {
+    const snap = { ...leftoverSnap, focus: "personal", character };
+    for (const mode of ["score-pathway", "assess-feasibility", "pose-challenge"]) {
+      const ctx = leanCoInventContext(
+        mode,
+        mode === "pose-challenge"
+          ? { challengeAngle: "stakeholder", pathway: { inventions: [] } }
+          : { inventionHow: "Keeps a night ledger." },
+        snap
+      );
+      assert.equal(ctx.focus, "personal");
+      assert.equal(ctx.character.name, "Mara");
+      assert.equal(ctx.character.standing, "worker");
+      assert.equal(ctx.character.situation, "Two months of rent.");
+      assert.equal(ctx.character.extra, undefined);
+    }
+  });
+
+  it("omits focus and character on a world quest", () => {
+    const ctx = leanCoInventContext(
+      "assess-feasibility",
+      { inventionHow: "A crane.", focus: "world", character },
+      leftoverSnap
+    );
+    assert.equal(Object.hasOwn(ctx, "focus"), false);
+    assert.equal(Object.hasOwn(ctx, "character"), false);
+  });
+});
+
 describe("leanCoInventContext assess-feasibility", () => {
   it("preserves compact package identity without sending a bank body", () => {
     const packageRef = { packageId: "dock", revision: `sha256:${"ab".repeat(32)}`, questId: "dock" };

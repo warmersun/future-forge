@@ -59,6 +59,11 @@ describe("missionForFriendsPlay", () => {
     assert.equal(cloned.aiTutorContext, "SECRET CURRICULUM — never broadcast");
     assert.equal(missionForFriendsPlay(cloned).aiTutorContext, undefined);
   });
+
+  it("refuses a personal quest so friends play stays on world tiles", () => {
+    assert.equal(missionForFriendsPlay({ ...learning, focus: "personal" }), null);
+    assert.equal(missionForFriendsPlay(null), null);
+  });
 });
 
 describe("cloudRunKind", () => {

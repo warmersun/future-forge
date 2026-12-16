@@ -862,6 +862,38 @@ describe("assumed premise fast payloads", () => {
     }, "ai", { focus: "world", crisisRoles: ["local"] });
     assert.equal(worldScore.stance, undefined);
     assert.equal(worldScore.crisisDelta.buyIn, undefined);
+    const person = {
+      name: "Mara",
+      role: "Night clerk",
+      standing: "worker",
+      skills: "Closes the books.",
+      interests: "Wants the night shift to stay human.",
+      situation: "Two months of rent.",
+    };
+    const timing = buildFastPayload("assess-feasibility", {
+      focus: "personal",
+      character: person,
+      inventionHow: "Keeps a night ledger.",
+      year: 2026,
+    });
+    assert.equal(timing.focus, "personal");
+    assert.equal(timing.character, undefined);
+    const score = buildFastPayload("score-pathway", {
+      focus: "personal",
+      character: person,
+      crisisRoles: ["livelihood", "buyIn"],
+      pathway: { inventions: [{ techId: "ai", howText: "A private ledger." }] },
+    });
+    assert.equal(score.mission.focus, "personal");
+    assert.equal(score.mission.character.name, "Mara");
+    assert.equal(score.mission.character.standing, "worker");
+    const pose = buildFastPayload("pose-challenge", {
+      focus: "personal",
+      character: person,
+      challengeAngle: "stakeholder",
+    });
+    assert.equal(pose.mission.focus, "personal");
+    assert.equal(pose.mission.character.skills, "Closes the books.");
   });
 
   it("score-pathway carries pressure criteria and the premise line", () => {

@@ -555,6 +555,87 @@ describe("jev-decisions: score-pathway", () => {
     assert.equal(policy.crisisDelta.support, 1);
     assert.equal(policy.crisisReasonCodes.support, SCORE_OPTIONS.raises_pressure.code);
   });
+
+  it("puts mission.character on the score state and zeroes buy-in for an independent move", () => {
+    const character = {
+      name: "Mara",
+      role: "Night clerk",
+      standing: "worker",
+      skills: "Closes the books.",
+      interests: "Wants the night shift to stay human.",
+      situation: "Two months of rent.",
+    };
+    const req = buildScorePathwayRequest({
+      year: 2026,
+      mission: { title: "Night desk", focus: "personal", character },
+      crisisRoles: [
+        { role: "livelihood", name: "Runway" },
+        { role: "fulfillment", name: "Fit" },
+        { role: "buyIn", name: "The company" },
+      ],
+      pathway: {
+        howText: "Opens her own night ledger.",
+        inventions: [{ techId: "ai", howText: "A private ledger.", timingLevel: "green" }],
+      },
+    });
+    assert.equal(req.state.character.name, "Mara");
+    assert.equal(req.state.character.standing, "worker");
+    assert.equal(req.state.character.skills, "Closes the books.");
+    assert.ok(req.questions.stance);
+
+    const independent = decideScorePathway(
+      {
+        is_policy_only: { noul: 0.05 },
+        has_concrete_mechanism: { noul: 0.9 },
+        role_livelihood_effect: { choice: "partial_relief" },
+        role_fulfillment_effect: { choice: "partial_relief" },
+        role_buyIn_effect: { choice: "strong_relief" },
+        stance: { choice: "independent" },
+      },
+      {},
+      req.meta
+    );
+    assert.equal(independent.stance, "independent");
+    assert.equal(independent.crisisDelta.buyIn, 0);
+  });
+});
+
+describe("jev-decisions: personal timing", () => {
+  it("tells timing to ignore pay, fit, and permission", () => {
+    const claim = buildAssessFeasibilityRequest({
+      year: 2026,
+      focus: "personal",
+      inventionHow: "Mara keeps a night ledger on her own phone.",
+    });
+    assert.equal(claim.state.questFocus, "personal");
+    assert.match(claim.state.timingScope, /Do not answer livelihood/);
+    assert.match(claim.questions.is_concrete_mechanism.instructions, /Ignore pay, fit/);
+
+    const fromMission = buildAssessFeasibilityRequest({
+      year: 2026,
+      inventionHow: "Mara keeps a night ledger on her own phone.",
+      mission: { focus: "personal" },
+    });
+    assert.equal(fromMission.state.questFocus, "personal");
+
+    const world = buildAssessFeasibilityRequest({
+      year: 2026,
+      focus: "world",
+      inventionHow: "A crane moves the crate.",
+    });
+    assert.equal(world.state.questFocus, undefined);
+
+    const pathway = buildAssessPathwayFeasibilityRequest({
+      year: 2026,
+      focus: "personal",
+      pathway: {
+        howText: "The night ledger and the phone reminder work as one move.",
+        ingredients: [{ howText: "A night ledger.", timingLevel: "green" }],
+      },
+    });
+    assert.equal(pathway.state.questFocus, "personal");
+    assert.match(pathway.questions.parts_integrate_coherently.instructions, /Ignore pay, fit/);
+  });
 });
 
 describe("jev-decisions: convergence, fact-check, contribution", () => {

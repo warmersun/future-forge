@@ -36,6 +36,40 @@ export function inventDraftFieldsForContext(ctx = {}) {
   };
 }
 
+const CHARACTER_CAPS = {
+  name: 80,
+  role: 80,
+  skills: 280,
+  interests: 280,
+  situation: 500,
+};
+
+function clipField(value, max) {
+  const text = String(value || "").trim();
+  return text ? text.slice(0, max) : "";
+}
+
+/** Bounded person for a personal quest. World quests send neither focus nor character. */
+function personalQuestFields(rest, snap) {
+  const focus = rest.focus ?? snap.focus;
+  const raw = rest.character !== undefined ? rest.character : snap.character;
+  if (focus !== "personal") return {};
+  const character = {};
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    for (const [key, max] of Object.entries(CHARACTER_CAPS)) {
+      const text = clipField(raw[key], max);
+      if (text) character[key] = text;
+    }
+    if (raw.standing === "worker" || raw.standing === "lead" || raw.standing === "manager") {
+      character.standing = raw.standing;
+    }
+  }
+  return {
+    focus: "personal",
+    ...(Object.keys(character).length ? { character } : {}),
+  };
+}
+
 /**
  * @param {string} mode
  * @param {object} [extra]
@@ -56,6 +90,9 @@ export function inventDraftFieldsForContext(ctx = {}) {
 export function leanCoInventContext(mode, extra = {}, snap = {}) {
   const rest = { ...extra };
   delete rest.inventionName;
+  const personal = personalQuestFields(rest, snap);
+  delete rest.focus;
+  delete rest.character;
   const grounding =
     rest.grounding !== undefined ? rest.grounding : snap.grounding ?? null;
   const sourceRaw =
@@ -105,6 +142,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     missionTitle: rest.missionTitle ?? (snap.missionTitle || ""),
     missionScene: rest.missionScene ?? scene,
     ...rest,
+    ...personal,
   };
 
   if (mode === "score-pathway") {
@@ -248,6 +286,8 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     if (Array.isArray(rest.acceptedArguments) && rest.acceptedArguments.length) {
       out.acceptedArguments = rest.acceptedArguments;
     }
+    if (personal.focus) out.focus = personal.focus;
+    if (personal.character) out.character = personal.character;
     if (
       rest.backcastCandidates &&
       typeof rest.backcastCandidates === "object" &&

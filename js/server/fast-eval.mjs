@@ -199,6 +199,20 @@ function acceptedArgumentsOf(context) {
   return out.length ? out : null;
 }
 
+function characterSlice(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const caps = { name: 80, role: 80, skills: 280, interests: 280, situation: 500 };
+  const out = {};
+  for (const [key, max] of Object.entries(caps)) {
+    const text = clip(raw[key], max);
+    if (text) out[key] = text;
+  }
+  if (raw.standing === "worker" || raw.standing === "lead" || raw.standing === "manager") {
+    out.standing = raw.standing;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 function missionSlice(context) {
   const ch = context?.challenge;
   const title =
@@ -231,7 +245,7 @@ function missionSlice(context) {
       }))
     : [];
   const focus = focusOf(context);
-  const character = context?.character || context?.mission?.character;
+  const character = characterSlice(context?.character || context?.mission?.character);
   return {
     title: title || null,
     scene: scene || null,
@@ -584,6 +598,7 @@ function buildAssessFeasibilityPayload(context) {
       : {}),
     ...(inquiry ? { sourceInquiry: inquiry } : {}),
     ...(worldClock ? { worldClock } : {}),
+    ...(focusOf(context) === "personal" ? { focus: "personal" } : {}),
   };
 }
 
@@ -679,6 +694,7 @@ function buildAssessPathwayFeasibilityPayload(context) {
     priorTiming: context?.priorTiming || null,
     ...(inquiry ? { sourceInquiry: inquiry } : {}),
     ...(worldClock ? { worldClock } : {}),
+    ...(focusOf(context) === "personal" ? { focus: "personal" } : {}),
   };
 }
 
