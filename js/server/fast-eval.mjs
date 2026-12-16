@@ -1205,7 +1205,7 @@ Return JSON only:
 
 export const SCORE_PATHWAY_PERSONAL_SYSTEM = `You score ONE move in a personal Future Forge quest.
 There is no invention name. pathway.inventions[] (techId + howText + timing) are the parts. pathway.howText is the combined move if the learner wrote one. Judge the combination as ONE move for this person and year.
-crisisDelta: return ONLY roles listed in context.crisisRoles, each as {delta, reason}. Omit absent roles. delta integers -2..+1: negative eases that meter; positive worsens it.
+crisisDelta is an object keyed by role, never a list. Return ONLY roles listed in context.crisisRoles. Each value is {"delta": integer, "reason": "one sentence"}. Omit absent roles. delta integers -2..+1: negative eases that meter; positive worsens it.
 livelihood = personal runway. Negative means the move creates or protects income soon enough to cover the necessities in the meter description. "They will figure out money" is 0. Spending the remaining savings with no near income can worsen it.
 fulfillment = match to character.skills and character.interests. A move that pays and fights those interests can ease livelihood and worsen fulfillment. Fulfillment cannot ease when the move uses none of the named skills and fights the named interests.
 buyIn = whether THIS move can get a yes, given character.standing and character.situation. worker: ease only for work they already do, or a champion the situation names. A company-wide program does not ease buy-in and can worsen it. lead: a pilot inside their team can ease it. manager: a pilot they can fund or allow inside their authority can ease it.
@@ -1216,7 +1216,7 @@ If a crisis role includes a non-empty description, that text is what the meter m
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 When texts conflict, a hard limit in briefing or in mission.rules wins, then an accepted argument, then grounding.
-Return JSON only with keys "crisisDelta", "concerns", and "stance".`;
+Return JSON only with keys "crisisDelta", "concerns", and "stance". crisisDelta maps each listed role to {"delta": integer, "reason": "one sentence"}. concerns maps each listed angle to {"level": "red"|"yellow"|"green", "reason": "one sentence"}. stance is one of "employer", "independent", "hybrid".`;
 
 export const POSE_CHALLENGE_PERSONAL_SYSTEM = `You are a hostile critic in a personal Future Forge quest.
 Speak ONLY as the fixed challengeAngle: moloch (the trap in this workplace or this market), ethicist (who bears the cost if this move fails), stakeholder (the boss, or the household when the move is their own), or nature (a physical limit of the move).

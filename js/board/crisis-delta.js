@@ -146,14 +146,37 @@ export function parseCrisisDeltaField(v) {
 }
 
 /**
- * Numeric deltas from a score or cache row (nested or flat).
- * @param {object|null|undefined} cd
+ * Role map, or a list of `{ role, delta, reason }` rows.
+ * A list is what the personal score prompt sometimes gets back.
+ * @param {unknown} cd
+ * @returns {Record<string, unknown>}
  */
-export function crisisDeltaValues(cd, roles = Object.keys(cd || {})) {
-  const out = emptyCrisisDelta(roles);
-  if (!cd || typeof cd !== "object") return out;
-  for (const role of crisisRoleKeys(roles)) {
-    out[role] = parseCrisisDeltaField(cd[role]).delta;
+export function asCrisisDeltaRecord(cd) {
+  if (Array.isArray(cd)) {
+    /** @type {Record<string, unknown>} */
+    const out = {};
+    for (const row of cd) {
+      if (!row || typeof row !== "object") continue;
+      const role = String(row.role || "").trim();
+      if (role) out[role] = row;
+    }
+    return out;
+  }
+  if (!cd || typeof cd !== "object") return {};
+  return cd;
+}
+
+/**
+ * Numeric deltas from a score or cache row (nested, flat, or a role list).
+ * @param {object|unknown[]|null|undefined} cd
+ * @param {string[]|object[]|undefined} [roles]
+ */
+export function crisisDeltaValues(cd, roles) {
+  const record = asCrisisDeltaRecord(cd);
+  const listed = roles === undefined ? Object.keys(record) : roles;
+  const out = emptyCrisisDelta(listed);
+  for (const role of crisisRoleKeys(listed)) {
+    out[role] = parseCrisisDeltaField(record[role]).delta;
   }
   return out;
 }
@@ -163,11 +186,13 @@ export function crisisDeltaValues(cd, roles = Object.keys(cd || {})) {
  * @param {object|null|undefined} cd
  * @param {object|null|undefined} sibling
  */
-export function crisisDeltaReasons(cd, sibling = null, roles = Object.keys(cd || {})) {
-  const out = emptyCrisisReasons(roles);
-  const extra = sibling && typeof sibling === "object" ? sibling : {};
-  for (const role of crisisRoleKeys(roles)) {
-    const nested = parseCrisisDeltaField(cd?.[role]).reason;
+export function crisisDeltaReasons(cd, sibling = null, roles) {
+  const record = asCrisisDeltaRecord(cd);
+  const listed = roles === undefined ? Object.keys(record) : roles;
+  const out = emptyCrisisReasons(listed);
+  const extra = sibling && typeof sibling === "object" && !Array.isArray(sibling) ? sibling : {};
+  for (const role of crisisRoleKeys(listed)) {
+    const nested = parseCrisisDeltaField(record[role]).reason;
     out[role] = nested || clipCrisisReason(extra[role]);
   }
   return out;

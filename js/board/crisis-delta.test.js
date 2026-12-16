@@ -88,6 +88,29 @@ describe("only authored crisis meters are assessed", () => {
     assert.deepEqual(scopeCrisisScore(raw, undefined).crisisDelta, {});
   });
 
+  it("reads a role list and keeps the model sentence", () => {
+    const captured = {
+      crisisDelta: [{
+        role: "fulfillment",
+        delta: 0,
+        reason: "Fulfillment stays at 0 because the unique clothes still use her eye.",
+      }],
+      stance: "independent",
+    };
+    const roles = ["livelihood", "fulfillment"];
+    const normalized = normalizePathwayScore(captured, roles);
+    assert.equal(normalized.crisisDelta.fulfillment, 0);
+    assert.match(normalized.crisisReasons.fulfillment, /unique clothes/);
+    const heur = heuristicPathwayScore(
+      [{ howText: "Sell VR copies of the same clothes to people who already want them.", techId: "ai", year: 2026, timingLevel: "green", feasibilityPct: 85 }],
+      2026,
+      { crisisRoles: roles }
+    );
+    const blended = blendPathwayScore(normalized, heur, roles);
+    assert.match(blended.crisisReasons.fulfillment, /unique clothes/);
+    assert.equal(blended.crisisReasons.fulfillment.includes("not checked offline"), false);
+  });
+
   it("keeps personal meters and still drops an unknown role", () => {
     const personal = ["livelihood", "fulfillment", "buyIn"];
     assert.deepEqual(
