@@ -4,13 +4,17 @@
   "id": "personal-severance-harbor-desk-2026",
   "version": 1,
   "title": "Six months on the table",
-  "summary": "Jonah Pell writes software at Microsoft. They offered him six months of pay to leave at the end of 2026. Robots, cars that drive themselves, aircraft with no pilot, and quantum computers are early fields, and they need engineers. Learning one has to fit in the six months.",
+  "summary": "Jonah used to solve software problems at Microsoft. Now he checks solutions AI comes up with. Microsoft has offered him six months’ pay to leave.",
   "author": {
     "name": "Future Forge",
-    "note": "Person and team are fictive. Six months of base pay is one offer inside Microsoft's public Oct 2026 range, not a flat company rate."
+    "note": "Jonah, his team and his individual offer are fictional."
   },
   "createdAt": "2026-12-15",
-  "tags": ["personal", "ai", "automation"],
+  "tags": [
+    "personal",
+    "ai",
+    "automation"
+  ],
   "license": "MIT",
   "globalId": "automation",
   "focus": "personal",
@@ -18,24 +22,24 @@
     "name": "Jonah Pell",
     "role": "senior software engineer",
     "standing": "worker",
-    "skills": "He can learn a system and build the software for it.",
-    "interests": "He wants work that is worth the years ahead, not only a paycheck.",
-    "situation": "Microsoft offered him six months of pay if he leaves at the end of 2026. A new field takes study, and the study spends those months. If he stays, his manager has to agree to the time. If he does nothing, the money runs out."
+    "skills": "Jonah can find out why software behaves unexpectedly, write a fix and test it.",
+    "interests": "He loves building things, solving unfamiliar problems and learning from other people.",
+    "situation": "Leaving at the end of 2026 gives Jonah enough money through June. Staying preserves his salary. His manager decides which projects he can take on at work."
   },
   "spotlight": {
     "techId": "ai",
-    "advanceTitle": "Tools that draft the change",
-    "advanceSummary": "Tools that draft a change are already on engineering teams. The day-to-day of the job is shifting. That does not, by itself, give him months to learn a new field.",
+    "advanceTitle": "AI can now write and test code",
+    "advanceSummary": "An engineer can describe a problem and ask AI to write and test a fix. The engineer still has to check that it solves the problem.",
     "asOf": "2026-12",
-    "encourageCopy": "Decide what Jonah should learn, or change, before the six months of pay run out."
+    "encourageCopy": "What could Jonah do next that he’d enjoy and that would pay the bills?"
   },
   "research": {
-    "topic": "Microsoft's 2026 buyout math, and how coding tools are changing software work",
+    "topic": "Software work across emerging fields and the time it takes to change careers",
     "bullets": [
-      "On 26 Oct 2026 Microsoft offered voluntary buyouts to about 60,000 employees. US terms match standard severance: a floor of about 60 days on payroll, then one week of base pay per six months of service at level 64 and below, two weeks per six months at levels 65 to 67, capped at 39 weeks for level 67 and below, plus six or twelve months of stock vesting. The decision window was early December, with an exit at year end.",
-      "Jonah's six months of base pay is one offer inside that cap (about 26 weeks), not the package every eligible person receives.",
-      "Raymond and Dillon (6 Nov 2026) found that firms pulled into GitHub Copilot cut quarterly technical hiring 29% after one year. Junior software-engineer hiring in the most code-heavy roles fell about 40%. Experienced-engineer hiring, systems hiring, separations, and total technical headcount did not show that drop. The share of junior hires going into code-heavy roles fell from 72% to 52%.",
-      "METR (July 2025) found experienced open-source engineers took 19% longer with early-2025 AI tools, while believing they were faster. METR (24 Feb 2026) says that slowdown is out of date and a speedup now looks likely, but the new estimate is unreliable because many engineers would not work without the tools."
+      "Public reporting describes offers varying by tenure and level. The six-month household budget is specific to the story.",
+      "Raymond and Dillon studied 5,414 firms. Among firms whose procurement cycles induced adoption, quarterly technical hiring fell 29% after a year, concentrated in junior coding roles. They found no effect on separations or total technical headcount.",
+      "METR (July 2025) found experienced open-source engineers took 19% longer with early-2025 AI tools, while believing they were faster. METR (24 Feb 2026) says that slowdown is out of date and a speedup now looks likely, but the new estimate is unreliable because many engineers would not work without the tools.",
+      "The project documentation shows what an engineer can try. It does not establish local vacancies, earnings or time to hire."
     ],
     "sources": [
       {
@@ -54,49 +58,74 @@
         "accessed": "2026-12-15"
       },
       {
-        "title": "We are changing our developer productivity experiment design",
-        "url": "https://metr.org/blog/2026-02-24-uplift-update",
-        "accessed": "2026-12-15"
+        "title": "GitHub Copilot on GitHub.com and GitHub Mobile - GitHub Docs",
+        "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent"
+      },
+      {
+        "title": "GitHub - ros2/rosbag2 · GitHub",
+        "url": "https://github.com/ros2/rosbag2"
+      },
+      {
+        "title": "Simulation | PX4 Guide (main)",
+        "url": "https://docs.px4.io/main/en/simulation/"
+      },
+      {
+        "title": "Recorder - CARLA Simulator",
+        "url": "https://carla.readthedocs.io/en/latest/adv_recorder/"
+      },
+      {
+        "title": "Local mode | IBM Quantum Documentation",
+        "url": "https://quantum.cloud.ibm.com/docs/en/guides/local-testing-mode"
+      },
+      {
+        "title": "We are Changing our Developer Productivity Experiment Design - METR",
+        "url": "https://metr.org/blog/2026-02-24-uplift-update/"
       }
     ]
   },
-  "grounding": "## The work\n\nJonah writes software and can learn a system and build it. If he leaves Microsoft at the end of 2026 he has about six months of base pay. That time is the runway. A new field takes study, and the study spends the runway. If he stays, his manager has to agree before the time goes to learning.\n\n## Technologies\n\nSoftware work is spreading into fields that are early or just turning steep. They need people who write software, and they have a future. Entering one is a career on the onramp. The price is learning, and it has to fit in the six months.\n\nAI. Assistants and agents draft a change from a clear ticket. That shift is already on his team, and the newer fields hire it too. A November 2026 Copilot study of 5,414 firms found quarterly technical hiring fell 29% a year after adoption was pulled forward, about 40% in junior coding roles. Experienced engineers, systems hiring, separations, and headcount did not drop. With early-2025 tools, experienced open-source engineers were 19% slower and thought they were faster. A February 2026 rerun says that is out of date; a speedup looks likely, but the size is weak.\n\nComputing. The machine he studies on, and the bill for running models. One person can study when the bill is small. The machine does not choose the field.\n\nRobots. Machines that sense, move, build, or inspect. Software makes the body useful. Steep, soft horizon around 2027. Entry means learning sensing, tests, and failure. Those months come out of the runway.\n\nDrones. Uncrewed aircraft already fly delivery, mapping, and inspection in places. Open in 2026, and still a domain to learn.\n\nSelf-driving. Vehicles with limited human control. Slow, because safety and liability are the work. Soft horizon around 2029. Six months starts the study. It is not the apprenticeship.\n\nQuantum computing. Early niches in simulation and hard optimization. Soft horizon around 2032, inside this quest's years. Software people are how the machines get used. Six months can start the study. They do not make him a quantum engineer.\n\nNetworks carry the other fields. They are not a separate exit. Brain-computer work is clinical and later.\n\n## Standing\n\nStudy on his own time and machine, without the company's code, customers, or name, needs no yes. Company time or the company name does. His manager can allow it. He cannot start a company-wide program. The pay is not the new career.\n\n## Honest limits\n\nSix months can start a field. It cannot finish a long apprenticeship, pay rent after it ends, or promise a job. Quantum and brain-computer work are early: study is rational, a finished practice in 2026 is not. Self-driving is a slow safety rollout, not a hire-everyone year. Robots and drones are closer, and still take learning he does not have. The hiring drop is at junior coding roles, in a paper about an assistant, not every later agent. The 2025 slowdown is not the current speed claim. The 2026 speedup estimate is weak. He cannot take Microsoft's code.\n",
+  "grounding": "## The work\n\nJonah diagnoses bugs in a calendar app, writes fixes and tests them. On his fictional team AI now proposes a diagnosis and fix before he sees most reports. Helping out at a meetup reminded him why he became an engineer: he loves building things. The meetup is not a job offer or a commitment to robotics. He can grow within software or apply his experience in another field. No particular industry is the answer.\n\n## Technologies\n\nAI changes who writes the first draft. A coding agent can propose a patch. A team still needs evidence that the original fault occurred before the patch and is gone after it. Jonah could learn to evaluate agents, build new products with them or use them while changing fields. Do not assume a fixed speedup or that his job will vanish.\n\nRobotics teams can record and replay messages from sensors and software with ROS 2. Jonah knows how to reconstruct an event. He needs to learn what the sensors measure and what a recording misses, such as a wheel catching on a sill.\n\nDrone mapping creates work in flight simulation and image processing. A survey crew might need to know why a strip of land is missing from its map. PX4 lets him test virtual flights while he learns how camera timing and position affect coverage.\n\nSelf-driving teams need software to test rare events. CARLA can replay a simulated drive. Jonah could build tools for comparing runs while learning how to judge a vehicle’s response. Replaying a recording alone does not test new behavior.\n\nQuantum teams need ordinary software for scheduling experiments, testing programs and comparing results. He can try small circuits locally with Qiskit while learning how to interpret results that vary from run to run. A tools job and a research career have different entry requirements.\n\nThese are examples, not a closed list. As more machines depend on software, new work can open up well before the machines are commonplace. Distinguish a capability he can try now from a forecast of hiring.\n\n## Standing\n\nStaying preserves salary. His manager can approve a new assignment if the team can still cover reviews. A transfer is not guaranteed. Independent work on personal time with public or original material needs no sponsorship. A paid bridge can support a longer change of field.\n\n## Honest limits\n\nLeaving gives him January through June for living costs, study and finding work together. Fees and equipment can shorten that window. A course, demo or friendly conversation is not income. Look for a plausible payer and timing, not a guaranteed offer. If training runs past June, what pays the bills meanwhile? Simulators support learning, not proof of real-world safety or hardware performance. Judge Purpose by the life the work makes possible, not the novelty of the field.",
   "mission": {
     "id": "personal-severance-harbor-desk-2026",
     "globalId": "automation",
     "title": "Six months on the table",
-    "place": "Harbor Desk at Microsoft (fictive team)",
+    "place": "Microsoft’s calendar team (fictional)",
     "startYear": 2026,
     "collapseYear": 2032,
     "yearsPerTurn": 2,
-    "scene": "Jonah can take six months of pay and leave Microsoft. New fields need people who write software. Those fields are just starting. Learning one of them has to fit in the six months.",
-    "briefMd": "## The person\n\nJonah Pell writes software at Microsoft. He can learn a new system and build it. He does not control the money.\n\n## The place\n\nHe works on a team called Harbor Desk. Microsoft will pay him for six months if he leaves at the end of 2026. If he stays, his manager decides what that time is for.\n\n## What's changing\n\nTools on his team now draft the work, and he checks it. Beyond the team, software is moving into robots, cars that drive themselves, aircraft with no pilot, and quantum computers. Those fields are early. They will need engineers. To enter one, he has to learn, and the learning has to fit in the six months.\n\n## Your job\n\nDecide what Jonah should do with the six months. He can learn a new field. He can change the job he has. He can do both.\n",
-    "suggested": ["ai", "robots", "drones", "self-driving", "quantum"],
+    "scene": "Jonah used to solve software problems at Microsoft. Now he checks solutions AI comes up with. Microsoft has offered him six months’ pay to leave.",
+    "briefMd": "## The person\n\nJonah Pell is a software engineer at Microsoft. He’s been offered six months’ pay to leave at the end of the year.\n\n## The place\n\nJonah works on a calendar app. When a meeting showed up twice, he’d figure out why and write the code to fix it. Solving puzzles like that was what he loved about the job.\n\n## What's changing\n\nNow, by the time Jonah sees a bug report, AI has usually found the cause and written a fix. He spends most of his day checking whether it works. He misses figuring it out himself.\n\nJonah started going to meetups to see what other people were building. One evening he went to watch and stayed to help. He’d forgotten how much fun it was to build something. That’s why he got into software engineering in the first place.\n\n## Your job\n\nIf Jonah stays, he keeps his salary. If he leaves, he has six months to learn new skills and find paid work. What could he do next that he’d enjoy and that would pay the bills?\n",
+    "suggested": [
+      "ai",
+      "robots",
+      "drones",
+      "self-driving",
+      "quantum"
+    ],
     "suggestedWhy": {
-      "ai": "Drafting tools are already changing what the job feels like all day — for Purpose.",
-      "robots": "Machines that move and build need software people, and that field is opening — for Purpose.",
-      "drones": "Aircraft with no pilot already fly real jobs. A company move needs a yes — for The company.",
-      "self-driving": "Cars that drive themselves are a slow field. The study spends his months — for Runway.",
-      "quantum": "Quantum jobs are early and still ahead. Starting the study spends the six months — for Runway."
+      "ai": "The company might back a new project if AI can handle more routine checks for the team.",
+      "robots": "Jonah could find Purpose working alongside a robot crew to explain why a machine suddenly stops.",
+      "drones": "He could stretch his Runway by testing drone mapping software in a simulator before renting equipment.",
+      "self-driving": "He could find Purpose helping a team understand why a simulated car missed a cyclist.",
+      "quantum": "He could stretch his Runway by learning to test quantum programs on his laptop before paying for machine time."
     },
     "pressure": {
       "livelihood": {
         "label": "Runway",
-        "description": "If he leaves, he has six months of pay. Learning a new field spends that time. Then he still has to make rent and buy food.",
+        "description": "If Jonah leaves, his severance covers his bills through June. He needs income by July.",
         "pressure": 3,
         "pressureRise": 1,
         "winMax": 1
       },
       "fulfillment": {
         "label": "Purpose",
-        "description": "The next work has to be worth the years ahead. A paycheck is not the same thing.",
+        "description": "Jonah wants to spend more of his week building things and less of it checking work that AI has done.",
         "pressure": 2,
         "pressureRise": 0,
         "winMax": 1
       },
       "buyIn": {
         "label": "The company",
-        "description": "If he stays, his manager has to agree before he can spend his time learning a new field.",
+        "description": "His manager still needs someone to check the fixes. Who will do that work if Jonah takes on a new project?",
         "pressure": 2,
         "pressureRise": 0,
         "winMax": 1
@@ -107,29 +136,36 @@
     {
       "id": "person",
       "role": "person",
-      "title": "The person",
-      "bodyMd": "Jonah Pell writes software at Microsoft. He can learn a new system and build it. He does not control the money.",
+      "title": "The offer",
+      "bodyMd": "Jonah Pell is a software engineer at Microsoft. He’s been offered six months’ pay to leave at the end of the year.",
       "imageUrl": "assets/personal-harbor-desk/person.png"
     },
     {
       "id": "place",
       "role": "place",
-      "title": "The place",
-      "bodyMd": "He works on a team called Harbor Desk. Microsoft will pay him for six months if he leaves at the end of 2026. If he stays, his manager decides what that time is for.",
+      "title": "What Jonah loved",
+      "bodyMd": "Jonah works on a calendar app. When a meeting showed up twice, he’d figure out why and write the code to fix it. Solving puzzles like that was what he loved about the job.",
       "imageUrl": "assets/personal-harbor-desk/place.png"
     },
     {
       "id": "change",
       "role": "change",
-      "title": "What's changing",
-      "bodyMd": "Tools on his team now draft the work, and he checks it. Beyond the team, software is moving into robots, cars that drive themselves, aircraft with no pilot, and quantum computers. Those fields are early. They will need engineers. To enter one, he has to learn, and the learning has to fit in the six months.",
+      "title": "What AI took over",
+      "bodyMd": "Now, by the time Jonah sees a bug report, AI has usually found the cause and written a fix. He spends most of his day checking whether it works. He misses figuring it out himself.",
       "imageUrl": "assets/personal-harbor-desk/change.png"
+    },
+    {
+      "id": "doorway",
+      "role": "change",
+      "title": "At a meetup",
+      "bodyMd": "Jonah started going to meetups to see what other people were building. One evening he went to watch and stayed to help. He’d forgotten how much fun it was to build something. That’s why he got into software engineering in the first place.",
+      "imageUrl": "assets/personal-harbor-desk/doorway.jpg"
     },
     {
       "id": "job",
       "role": "job",
       "title": "Your job",
-      "bodyMd": "Decide what Jonah should do with the six months. He can learn a new field. He can change the job he has. He can do both.",
+      "bodyMd": "If Jonah stays, he keeps his salary. If he leaves, he has six months to learn new skills and find paid work. What could he do next that he’d enjoy and that would pay the bills?",
       "imageUrl": "assets/personal-harbor-desk/job.png"
     }
   ]
