@@ -1,0 +1,136 @@
+{
+  "schema": "future-forge.quest-tile/v1",
+  "kind": "quest",
+  "id": "personal-severance-harbor-desk-2026",
+  "version": 1,
+  "title": "Six months on the table",
+  "summary": "Jonah Pell writes software at Microsoft. They offered him six months of pay to leave at the end of 2026. Robots, cars that drive themselves, aircraft with no pilot, and quantum computers are early fields, and they need engineers. Learning one has to fit in the six months.",
+  "author": {
+    "name": "Future Forge",
+    "note": "Person and team are fictive. Six months of base pay is one offer inside Microsoft's public Oct 2026 range, not a flat company rate."
+  },
+  "createdAt": "2026-12-15",
+  "tags": ["personal", "ai", "automation"],
+  "license": "MIT",
+  "globalId": "automation",
+  "focus": "personal",
+  "character": {
+    "name": "Jonah Pell",
+    "role": "senior software engineer",
+    "standing": "worker",
+    "skills": "He can learn a system and build the software for it.",
+    "interests": "He wants work that is worth the years ahead, not only a paycheck.",
+    "situation": "Microsoft offered him six months of pay if he leaves at the end of 2026. A new field takes study, and the study spends those months. If he stays, his manager has to agree to the time. If he does nothing, the money runs out."
+  },
+  "spotlight": {
+    "techId": "ai",
+    "advanceTitle": "Tools that draft the change",
+    "advanceSummary": "Tools that draft a change are already on engineering teams. The day-to-day of the job is shifting. That does not, by itself, give him months to learn a new field.",
+    "asOf": "2026-12",
+    "encourageCopy": "Decide what Jonah should learn, or change, before the six months of pay run out."
+  },
+  "research": {
+    "topic": "Microsoft's 2026 buyout math, and how coding tools are changing software work",
+    "bullets": [
+      "On 26 Oct 2026 Microsoft offered voluntary buyouts to about 60,000 employees. US terms match standard severance: a floor of about 60 days on payroll, then one week of base pay per six months of service at level 64 and below, two weeks per six months at levels 65 to 67, capped at 39 weeks for level 67 and below, plus six or twelve months of stock vesting. The decision window was early December, with an exit at year end.",
+      "Jonah's six months of base pay is one offer inside that cap (about 26 weeks), not the package every eligible person receives.",
+      "Raymond and Dillon (6 Nov 2026) found that firms pulled into GitHub Copilot cut quarterly technical hiring 29% after one year. Junior software-engineer hiring in the most code-heavy roles fell about 40%. Experienced-engineer hiring, systems hiring, separations, and total technical headcount did not show that drop. The share of junior hires going into code-heavy roles fell from 72% to 52%.",
+      "METR (July 2025) found experienced open-source engineers took 19% longer with early-2025 AI tools, while believing they were faster. METR (24 Feb 2026) says that slowdown is out of date and a speedup now looks likely, but the new estimate is unreliable because many engineers would not work without the tools."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft is offering buyouts to around 60,000 employees",
+        "url": "https://www.businessinsider.com/microsoft-is-offering-buyouts-read-the-memo-2026-10",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "AI-Assisted Programming and Labor Demand (Raymond and Dillon)",
+        "url": "https://economics.mit.edu/sites/default/files/2026-11/AILaborDemand_06Nov2026.pdf",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+        "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "accessed": "2026-12-15"
+      },
+      {
+        "title": "We are changing our developer productivity experiment design",
+        "url": "https://metr.org/blog/2026-02-24-uplift-update",
+        "accessed": "2026-12-15"
+      }
+    ]
+  },
+  "grounding": "## The work\n\nJonah writes software and can learn a system and build it. If he leaves Microsoft at the end of 2026 he has about six months of base pay. That time is the runway. A new field takes study, and the study spends the runway. If he stays, his manager has to agree before the time goes to learning.\n\n## Technologies\n\nSoftware work is spreading into fields that are early or just turning steep. They need people who write software, and they have a future. Entering one is a career on the onramp. The price is learning, and it has to fit in the six months.\n\nAI. Assistants and agents draft a change from a clear ticket. That shift is already on his team, and the newer fields hire it too. A November 2026 Copilot study of 5,414 firms found quarterly technical hiring fell 29% a year after adoption was pulled forward, about 40% in junior coding roles. Experienced engineers, systems hiring, separations, and headcount did not drop. With early-2025 tools, experienced open-source engineers were 19% slower and thought they were faster. A February 2026 rerun says that is out of date; a speedup looks likely, but the size is weak.\n\nComputing. The machine he studies on, and the bill for running models. One person can study when the bill is small. The machine does not choose the field.\n\nRobots. Machines that sense, move, build, or inspect. Software makes the body useful. Steep, soft horizon around 2027. Entry means learning sensing, tests, and failure. Those months come out of the runway.\n\nDrones. Uncrewed aircraft already fly delivery, mapping, and inspection in places. Open in 2026, and still a domain to learn.\n\nSelf-driving. Vehicles with limited human control. Slow, because safety and liability are the work. Soft horizon around 2029. Six months starts the study. It is not the apprenticeship.\n\nQuantum computing. Early niches in simulation and hard optimization. Soft horizon around 2032, inside this quest's years. Software people are how the machines get used. Six months can start the study. They do not make him a quantum engineer.\n\nNetworks carry the other fields. They are not a separate exit. Brain-computer work is clinical and later.\n\n## Standing\n\nStudy on his own time and machine, without the company's code, customers, or name, needs no yes. Company time or the company name does. His manager can allow it. He cannot start a company-wide program. The pay is not the new career.\n\n## Honest limits\n\nSix months can start a field. It cannot finish a long apprenticeship, pay rent after it ends, or promise a job. Quantum and brain-computer work are early: study is rational, a finished practice in 2026 is not. Self-driving is a slow safety rollout, not a hire-everyone year. Robots and drones are closer, and still take learning he does not have. The hiring drop is at junior coding roles, in a paper about an assistant, not every later agent. The 2025 slowdown is not the current speed claim. The 2026 speedup estimate is weak. He cannot take Microsoft's code.\n",
+  "mission": {
+    "id": "personal-severance-harbor-desk-2026",
+    "globalId": "automation",
+    "title": "Six months on the table",
+    "place": "Harbor Desk at Microsoft (fictive team)",
+    "startYear": 2026,
+    "collapseYear": 2032,
+    "yearsPerTurn": 2,
+    "scene": "Jonah can take six months of pay and leave Microsoft. New fields need people who write software. Those fields are just starting. Learning one of them has to fit in the six months.",
+    "briefMd": "## The person\n\nJonah Pell writes software at Microsoft. He can learn a new system and build it. He does not control the money.\n\n## The place\n\nHe works on a team called Harbor Desk. Microsoft will pay him for six months if he leaves at the end of 2026. If he stays, his manager decides what that time is for.\n\n## What's changing\n\nTools on his team now draft the work, and he checks it. Beyond the team, software is moving into robots, cars that drive themselves, aircraft with no pilot, and quantum computers. Those fields are early. They will need engineers. To enter one, he has to learn, and the learning has to fit in the six months.\n\n## Your job\n\nDecide what Jonah should do with the six months. He can learn a new field. He can change the job he has. He can do both.\n",
+    "suggested": ["ai", "robots", "drones", "self-driving", "quantum"],
+    "suggestedWhy": {
+      "ai": "Drafting tools are already changing what the job feels like all day — for Purpose.",
+      "robots": "Machines that move and build need software people, and that field is opening — for Purpose.",
+      "drones": "Aircraft with no pilot already fly real jobs. A company move needs a yes — for The company.",
+      "self-driving": "Cars that drive themselves are a slow field. The study spends his months — for Runway.",
+      "quantum": "Quantum jobs are early and still ahead. Starting the study spends the six months — for Runway."
+    },
+    "pressure": {
+      "livelihood": {
+        "label": "Runway",
+        "description": "If he leaves, he has six months of pay. Learning a new field spends that time. Then he still has to make rent and buy food.",
+        "pressure": 3,
+        "pressureRise": 1,
+        "winMax": 1
+      },
+      "fulfillment": {
+        "label": "Purpose",
+        "description": "The next work has to be worth the years ahead. A paycheck is not the same thing.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      },
+      "buyIn": {
+        "label": "The company",
+        "description": "If he stays, his manager has to agree before he can spend his time learning a new field.",
+        "pressure": 2,
+        "pressureRise": 0,
+        "winMax": 1
+      }
+    }
+  },
+  "briefBeats": [
+    {
+      "id": "person",
+      "role": "person",
+      "title": "The person",
+      "bodyMd": "Jonah Pell writes software at Microsoft. He can learn a new system and build it. He does not control the money.",
+      "imageUrl": "assets/personal-harbor-desk/person.png"
+    },
+    {
+      "id": "place",
+      "role": "place",
+      "title": "The place",
+      "bodyMd": "He works on a team called Harbor Desk. Microsoft will pay him for six months if he leaves at the end of 2026. If he stays, his manager decides what that time is for.",
+      "imageUrl": "assets/personal-harbor-desk/place.png"
+    },
+    {
+      "id": "change",
+      "role": "change",
+      "title": "What's changing",
+      "bodyMd": "Tools on his team now draft the work, and he checks it. Beyond the team, software is moving into robots, cars that drive themselves, aircraft with no pilot, and quantum computers. Those fields are early. They will need engineers. To enter one, he has to learn, and the learning has to fit in the six months.",
+      "imageUrl": "assets/personal-harbor-desk/change.png"
+    },
+    {
+      "id": "job",
+      "role": "job",
+      "title": "Your job",
+      "bodyMd": "Decide what Jonah should do with the six months. He can learn a new field. He can change the job he has. He can do both.",
+      "imageUrl": "assets/personal-harbor-desk/job.png"
+    }
+  ]
+}
