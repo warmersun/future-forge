@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "reproductive-midlands-women-s-pain-registry",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "faster-assays-still-wait-on-experts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Faster clinic lab runs could shrink wait times while diagnostic judgment stays scarce.",
+      "shift": "Equipped clinics can process biological samples faster than before, yet human specialists remain the honest bottleneck for interpreting complex findings and guiding high-stakes care decisions.",
+      "connection": "At the Midlands Women's Pain Registry in Birmingham, patients average seven years and ten doctor visits before endometriosis is confirmed. Quicker lab turnaround helps research clinics test candidate saliva or blood samples faster — yet primary doctors still struggle to read ambiguous results without clear specialist guidance.",
+      "question": "Once a clinic lab returns sample data in hours, who helps a busy GP decide whether pelvic pain warrants urgent referral?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "auto-triage-risks-burying-pain-notes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated referral sorting might speed routine bookings — or downgrade dismissed pain.",
+      "shift": "Narrow agentic workflows increasingly handle intake forms, scheduling, and exception routing in health systems, freeing clerical time while risking blind spots when messy symptoms fall outside rigid categories.",
+      "connection": "Birmingham patients routinely have severe pelvic pain labeled as ordinary cramps across early GP notes. If automated intake systems score referral urgency from those dismissive phrases, waitlists could speed up for textbook cases while complex deep-lesion sufferers slip quietly to the back of the queue.",
+      "question": "When automated triage reads seven years of downplayed notes, what stops it from repeating past medical dismissal?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "vr-pain-modules-bridge-long-waits",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Reimbursed virtual-reality therapy might offer relief while patients wait a year.",
+      "shift": "More insurers and health plans cover structured VR therapy programs for guided pain and stress management, separating clinical modules from consumer entertainment.",
+      "connection": "Surgical laparoscopy waitlists in Birmingham stretch past twelve months, leaving people losing work and enduring daily flares with few interim options. Covered home pain-support programs could give some patients practical coping tools during the wait — though without a firm diagnosis, many still fail eligibility rules.",
+      "question": "Could helpful interim pain therapy ease suffering during the twelve-month wait — or quietly soften urgency to diagnose?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "wearable-logs-build-early-credibility",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Structured wearable flare logs could make doctors take first-visit pain seriously.",
+      "shift": "Chronic-care wearables feed clinic escalation queues more routinely, while synthetic medical datasets expand research into under-studied conditions — though real patient validation cohorts remain essential.",
+      "connection": "Dr. Amira Patel sees young women dismissed ten times before anyone orders specialist scans. Bringing objective cycle, sleep, and flare timelines to an initial Birmingham appointment could shift conversations early — yet models trained mostly on synthetic examples still depend on real registry data to earn clinical trust.",
+      "question": "What makes a primary doctor trust a patient's own pain timeline enough to act at the first visit instead of the tenth?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "ward-robots-ease-logistics-not-waitlists",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Hospital assist robots may smooth ward turnover without unclogging keyhole surgery.",
+      "shift": "Supervised hospital robotics expand for moving supplies and assisting staff with lifting, freeing nurses for patient tasks, though complex care and surgical capacity remain capped by clinicians and theater rooms.",
+      "connection": "Operating rooms around Birmingham clog with diagnostic keyhole surgeries because scans miss small endometrial lesions. Helpful ward logistics robots keep theaters running slightly smoother — yet they cannot clear twelve-month surgical backlogs as long as surgery remains the only accepted proof of disease.",
+      "question": "How much of the Midlands surgical backlog reflects theater logistics, and how much stems from needing surgery just to diagnose?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "biomarker-candidates-outrace-trials",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Faster screening may flood journals with test leads before clinics can prove them.",
+      "shift": "AI-assisted discovery and materials screening shortlist candidate molecules, contrast agents, and assay surfaces far faster than wet labs and clinical trials can validate safety and real-world accuracy.",
+      "connection": "Decades of underfunded endometriosis research left Dr. Patel's clinics without simple non-invasive tests. A wave of promising lab-stage RNA markers and contrast particles creates real momentum — yet turning early hits into reliable NHS-ready tools still hits slow funding and trial bottlenecks.",
+      "question": "When dozens of promising biomarker leads appear at once, who funds the slow proof needed to pick the trustworthy one?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "private-flare-summaries-protect-jobs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "On-device summaries could prove flare severity without exposing raw cycle logs.",
+      "shift": "Privacy-preserving sensing and aggregation tools reduce raw personal data dumps while still delivering agreed summaries, though users must consent to how outputs are shared.",
+      "connection": "Birmingham patients stuck in a seven-year diagnosis gap often lose jobs or promotions because employers doubt unexplained absences. Sharing only verified monthly flare counts — rather than intimate cycle histories — could strengthen medical and workplace credibility while limiting leaks to advertisers or insurers.",
+      "question": "How much private health detail should a patient have to share just to prove severe pelvic pain is real at work?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "longevity-boom-pulls-specialist-focus",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Commercial wellness and longevity hype may siphon talent from pelvic-pain care.",
+      "shift": "High-visibility debates around healthspan therapies attract private funding and media attention toward frontier aging clinics, even though lasting clinical proof remains limited for general public care.",
+      "connection": "Endometriosis already suffers from decades of thin research funding despite affecting one in ten women. As affluent hormone and longevity clinics bid for scarce specialists and trial dollars, public registries like Dr. Patel's in the Midlands risk fighting harder just to keep diagnostic cohorts staffed.",
+      "question": "If private longevity clinics attract top researchers, what keeps chronic pelvic-pain patients on the public research agenda?",
+      "sourceIds": [
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    },
+    {
+      "id": "imaging-ai-clusters-at-major-hospitals",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Advanced scan analysis may stay inside big hospitals, missing early GP visits.",
+      "shift": "Even as inference grows cheaper, uneven bandwidth, IT integration, and specialist skills keep frontier clinical tools concentrated in better-resourced institutions rather than spread evenly.",
+      "connection": "Deep endometrial lesions routinely go unseen on standard scans across primary practices in the Midlands. Putting enhanced imaging models only inside Birmingham teaching hospitals helps patients who already fought past the seven-year referral barrier — leaving newcomers stuck in the same early dismissal loop.",
+      "question": "Where does enhanced ultrasound help more: at the specialist center after year seven, or in neighborhood clinics at year one?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "quantum-research-stays-distant-from-care",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cloud quantum simulations may aid drug labs long before they change clinic tests.",
+      "shift": "Quantum computing remains a hosted specialist tool for narrow materials and optimization studies via research partners, rather than general hospital infrastructure.",
+      "connection": "Breakthrough announcements about quantum molecular modeling may raise hope among endometriosis advocates seeking gentler non-hormonal treatments. In practice, Dr. Patel's registry sees benefits only years downstream — after academic partnerships prioritize women's pain and slow clinical trials finish.",
+      "question": "Who ensures under-studied conditions like endometriosis get a place in elite research queues built for profitable drugs?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "hospital-pickup-zones-ease-recovery",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Bounded hospital pickup zones could simplify rides home after outpatient surgery.",
+      "shift": "Autonomous ride fleets expand unevenly inside supported metro corridors, including bounded hospital pickup zones, while weather and outer-area gaps leave universal coverage out of reach.",
+      "connection": "Diagnostic laparoscopy under anesthesia leaves Birmingham patients unable to drive themselves home, turning family availability into a hidden barrier for surgery dates. Mapped autonomous transfers inside central corridors could soften that burden — though outer Midlands towns without coverage still lean on relatives.",
+      "question": "Which quiet logistics barriers after anesthesia decide who accepts a sudden surgery cancellation slot and who has to decline?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "nanobot-stories-strain-clinic-trust",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Stories of autonomous medical swarms risk making real diagnostic progress feel slow.",
+      "shift": "Nanoscale tools keep improving controlled sensors and lab materials, yet autonomous nanobot swarms that locate and clear disease internally remain speculative frontier claims.",
+      "connection": "After seven years of pain and organ-damage risk, Birmingham patients desperately want a single scan or non-invasive pill that fixes everything. Dramatic media coverage of futuristic nanobots can breed impatience with steady, imperfect tools like combined symptom logs, sharper ultrasounds, and validated biomarker tests.",
+      "question": "How do clinicians share honest hope about incremental diagnostic tests when headlines keep promising effortless cures?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

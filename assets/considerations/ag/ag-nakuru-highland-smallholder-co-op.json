@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "ag-nakuru-highland-smallholder-co-op",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-soil-guides-trim-nairobi-waits",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline handheld guides could let farmers check acidic plots without Nairobi delays.",
+      "shift": "Smaller on-device chips make narrow offline diagnostic assistants more realistic far from reliable networks, while leaving tricky readings to trained human staff. Sensor drift and messy samples remain real failure risks.",
+      "connection": "Three hundred Nakuru families currently buy generic fertilizer blindly because Nairobi lab tests cost too much and take weeks to return. Quick co-op shed screening could trim wasted lime and mineral spending on two-acre tomato and potato plots — though a poorly calibrated probe could steer whole hillsides wrong.",
+      "question": "When a two-acre household bets scarce cash on a quick soil screen at the co-op yard, who checks whether the reader was calibrated right?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "mesh-alerts-coordinate-feeder-road-pickups",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local radio-mesh notices could cut roadside waits on rough feeder tracks.",
+      "shift": "Clearer rules for community radio mesh and cheaper satellite uplinks make brief status messages realistic without broadband towers. Keeping relays charged and locally governed still decides whether messages survive year one.",
+      "connection": "Freshly picked kale and tomatoes wilt in roadside heat around Nakuru before erratic market trucks climb rough feeder roads. Simple off-grid ready-crate alerts between hillside growers and Samuel Kariuki's collection point could trim spoilage — unless opportunistic brokers read the same timing to push lower offers.",
+      "question": "Once hillside farms can broadcast when crates are picked, what stops a broker from using that same notice to lower the price on a hot road?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-turn-chilling-into-fee",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Affordable off-grid cold rooms could turn harvest freshness into a shared fee.",
+      "shift": "Sliding battery costs and grid-forming inverters let small solar microgrids carry evening cooling loads even where main power falters. Fire safety, upkeep, and replacement budgets still rest on local operators.",
+      "connection": "Without steady grid power, Nakuru's co-op cannot hold ripe vegetables overnight, forcing families into half-price fire sales before produce rots. Lower-cost solar chillers make pay-per-crate storage realistic — yet members stretched thin by debt may skip storage fees unless town buyers reliably pay more the next morning.",
+      "question": "Who gets priority space inside a shared Nakuru cold room on a warm Friday when every family's tomatoes ripen at once?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "buyer-ledgers-give-co-op-fair-price-proof",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Transparent batch logs could link co-op crates directly to town buyers.",
+      "shift": "Simple public ledgers and narrow booking assistants shift more institutional food buying onto timestamped quality and origin records. Small groups gain direct sales paths while facing stricter grading standards.",
+      "connection": "Brokers currently profit because Nakuru smallholders must dump softening crates roadside before sundown. Verified cooled-crate receipts could help Samuel Kariuki sell straight to town schools and supermarkets — though tough rejection grades risk stranding slightly bruised vegetables from steep, bumpy plots.",
+      "question": "Does strict digital grading raise income across all three hundred co-op families, or only for flatter plots closest to the main road?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "satellite-maps-flag-hillside-clearing-early",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Sharper satellite monitoring could close off nearby forest-edge clearing.",
+      "shift": "Denser constellations bring frequent land-cover monitoring within reach of agencies, lenders, and exporters that can pay and act. Boundary changes and tree clearing appear quickly in distant offices.",
+      "connection": "When acidic soils and spoiled crates wipe out profits, struggling Nakuru families face pressure to clear nearby forest strips just to feed children. Faster satellite scrutiny raises the risk of fines or lost aid — sharpening the pressure to revive tired two-acre plots before households run out of options.",
+      "question": "What happens to a hillside family whose soil stops producing once satellite patrols close off clearing another strip nearby?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "portable-id-opens-smallholder-credit-and-risks",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable co-op IDs could unlock fair input loans — or lock out phone-less members.",
+      "shift": "More regions trial portable digital identities for public services and credit histories. Exclusion risks mean sign-up rules, shared phones, and paper fallbacks remain sharp political choices rather than mere tech details.",
+      "connection": "Nakuru smallholders often settle for expensive generic fertilizer on informal credit because they lack formal records banks accept. Verified co-op delivery histories tied to portable IDs could open fairer loans for lime and cooling crates — while risking sidelining older growers or households sharing one basic handset.",
+      "question": "Who gets left outside the co-op's fairer credit line if a digital phone profile becomes the price of proving you farm two acres?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-language-tutors-train-youth-agronomy",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Self-paced farm courses could train local youth — until cities bid them away.",
+      "shift": "Hybrid human-and-AI tutoring widens access where specialist teachers are scarce, while unequal bandwidth and power keep advanced skills clustered in bigger hubs. Hands-on certification still requires mentors.",
+      "connection": "Waiting weeks for Nairobi agronomists leaves Samuel's co-op guessing at soil pH and vegetable care. Practical local-language modules could train hillside youth to run scanners and cold rooms right at the shed — yet once certified, those young technicians may chase steadier salaries in Nakuru town or Nairobi.",
+      "question": "What convinces a newly trained co-op technician to stay fixing hillside coolers instead of taking a city job?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "new-crate-liners-await-rough-road-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New cooling-crate liners could reach roadside markets before rough-road tests finish.",
+      "shift": "AI materials screening brings more breathable coatings, wraps, and evaporative-cooling concepts toward pilot runs, though factory consistency and messy outdoor testing lag behind lab promises.",
+      "connection": "Bumpy Nakuru feeder roads bruise ripe tomatoes and wilt greens before crates ever hit town stalls. Affordable evaporative liners could buy extra hours without grid power — yet brittle knockoffs sold by eager dealers could waste scarce family cash during the exact peak harvest they promise to save.",
+      "question": "How many bruised market runs can a smallholder co-op afford testing new crate liners before going back to plain wooden boxes?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-workshops-keep-coolers-and-probes-alive",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Town spare-part shops could keep donated coolers working past year two.",
+      "shift": "Small regional microfactories fabricating approved critical spares after supply disruptions shorten repair waits for everyday mechanical housings, brackets, and fittings. Food-safe specs and quality checks still apply.",
+      "connection": "Rural cooling units and handheld meters across Kenya often gather dust under tarps when one cracked latch or fan shroud requires costly Nairobi imports. Nearby spare production helps Samuel Kariuki turn short-lived co-op equipment into dependable hardware three hundred families trust each harvest.",
+      "question": "Which parts of a hillside cold room or soil scanner should a Nakuru town workshop be able to replace in one afternoon?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "regional-shock-funds-cushion-failed-rains",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared climate shock funds might soften debt after a spoiled highland season.",
+      "shift": "A few cooperating regions link patchy cross-border warning meshes to standing disaster funds with transparent payout rules. Access stays uneven and political rather than an automatic guarantee for every district.",
+      "connection": "Sudden dry spells or heatwaves turn Nakuru tomatoes and kale into unsellable waste fast, driving families deeper into seasonal debt. Earlier alerts paired with rapid relief payouts could protect seed money for the next planting — if smallholders without formal land titles can actually qualify.",
+      "question": "When erratic highland rains ruin a harvest, what proof does a two-acre grower need to unlock relief cash before selling off next season's seed?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "denser-batteries-skip-smallholder-budgets",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Longer-lived cooling batteries might stay priced for big buyers first.",
+      "shift": "As denser solid-state packs and multi-hour storage systems move beyond pilots, steep upfront capital keeps them in wealthier grids and commercial fleets while rural co-ops finance older, shorter-lived packs.",
+      "connection": "Samuel's co-op needs steady overnight chill through cloudy Nakuru weeks without trapping members in heavy loan payments. If commercial aggregators adopt longer-lasting cold trucks and warehouses first, smallholders stuck replacing cheaper batteries every few years could lose ground on shelf life and buyer terms again.",
+      "question": "When newer storage wins over a decade but costs too much this season, how does a smallholder co-op bridge the financing gap?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "low-power-sensors-ease-battery-swap-burden",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Tiny long-life sensors could track hillside acidity without sharing family debts.",
+      "shift": "Ultra-low-power sensing chips enter narrow field niches alongside on-device aggregation that shares summarized trends rather than raw continuous logs. Maintenance and community consent still shape rural adoption.",
+      "connection": "Across three hundred scattered two-acre plots in Nakuru, nobody can hike spare batteries up muddy tracks every fortnight. Long-lived sensors pooling co-op-level acidity and crate-heat summaries lighten upkeep — while keeping individual household harvest shortfalls out of brokers' hands.",
+      "question": "Who owns the soil and spoilage trends gathered across three hundred family plots — the co-op, the hardware vendor, or the buyers?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    }
+  ]
+}

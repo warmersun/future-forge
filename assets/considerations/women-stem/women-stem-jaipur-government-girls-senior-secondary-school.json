@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-stem-jaipur-government-girls-senior-secondary-school",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "drill-tutors-split-exam-prep",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Phone-based exam tutors might boost theory scores without fixing empty labs.",
+      "shift": "Where teachers are stretched thin, hybrid human-and-AI tutoring spreads for routine math and science drills while high-stakes certification and practical exams still rely on human graders and working equipment.",
+      "connection": "At Jaipur Government Girls' Senior Secondary School, eighty bright students already excel at math theory before forty girls share three aging PCs and cracked meters. Students whose families can afford evening phone data may pull ahead on problem sets, yet every girl in Kavita Sharma's class still walks into eleventh-grade practicals without enough hands-on bench time.",
+      "question": "When theory drills move onto home phones, who falls behind in a Jaipur classroom where families share one handset or ration evening data?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-notebooks-ease-pc-queues",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline study tools could give more girls coding practice despite slow school wifi.",
+      "shift": "Smaller on-device models and clearer local radio-mesh rules make narrow offline learning assistants more realistic for low-cost devices with limited bandwidth, though they still cover bounded exercises rather than open-ended mentoring.",
+      "connection": "Forty teenage girls waiting behind three slow desktops leaves almost no time to write or test real code before board exams. Offline exercises on shared classroom devices could turn dead periods into steady practice for Kavita's students—yet broken physics meters and unheated lab budgets remain untouched by better software alone.",
+      "question": "Once more students can practice code without waiting for one of three school PCs, which missing hands-on skills still push girls out of eleventh-grade science?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-steady-evening-study",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Lower battery prices might keep public school labs lit past late-afternoon cuts.",
+      "shift": "As battery pack costs continue sliding, backup storage becomes more realistic for small institutions and neighborhoods trying to carry power through hot afternoons and evening outages, though fire safety and upkeep still require local budgets.",
+      "connection": "At a public girls' school in Jaipur, flickering electricity interrupts computer periods and leaves corridors dim before late study clubs finish. Steadier backup power helps Kavita's room hold predictable hours—and makes parents less hesitant about keeping teenage daughters on campus past the regular bell.",
+      "question": "If backup power keeps a Jaipur lab lit past four o'clock, what else has to feel dependable before families let daughters stay for extra physics practice?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "mapped-shuttles-follow-main-roads-first",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Predictable corridor shuttles could widen lab access only along main avenues.",
+      "shift": "Fixed-route autonomous shuttles expand along mapped corridors before messy side streets, making travel steadier between major stations and hubs while leaving unmapped neighborhoods reliant on older transport options.",
+      "connection": "Jaipur parents steering daughters toward safer clerical tracks often worry as much about long, uncertain commutes to district science centers as about tuition. Reliable mapped transit along arterial roads could open city lab visits for some of Kavita's students while leaving girls from narrow outer lanes facing the same escort barrier.",
+      "question": "When predictable transit reaches main boulevards before older neighborhood lanes, which girls gain access to shared science labs first?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "transparent-stipend-rails-reassure-families",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Trackable public grant records might ease doubts about promised science stipends.",
+      "shift": "As simple civic-ledger rails become routine in public procurement and welfare disbursements, officials can publish clearer trails showing whether equipment funds and student stipends actually arrived as promised.",
+      "connection": "Families in Jaipur weigh daughters' education budgets carefully and hesitate to gamble on engineering tracks when school lab promises rarely materialize. Transparent records for Rajasthan science scholarships or bench upgrades could make families take engineering pathways more seriously—if local rules let parents read those trails easily.",
+      "question": "What proof would a cautious Jaipur family need before trusting that a promised science scholarship will actually pay twelfth-grade exam and lab fees?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-hardware-kits-outlast-broken-benches",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Repairable open robotics kits could keep school labs running after one part breaks.",
+      "shift": "Shared open-source robotics designs lower the cost of building and repairing simple classroom actuators and frames, though electrical safety checks and ongoing spare-part budgets still decide what stays in service.",
+      "connection": "Kavita's physics room is stalled by cracked meters and aging lab benches that nobody can afford to replace wholesale. Modular, repairable kits let teachers swap one worn part instead of shelving an entire bench for the semester—provided public school procurement allows small repeat orders rather than one-off donations.",
+      "question": "When a public girls' school receives repairable lab kits, who gets trained and paid to keep fixing them after the first donor year ends?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "remote-clinics-cut-missed-practical-days",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Remote doctor visits might protect study weeks—unless home signal drops.",
+      "shift": "As hybrid telemedicine and wearable follow-ups become standard where connectivity holds, routine family health checks take less daytime travel, though serious illnesses and power outages still pull relatives away from schedules.",
+      "connection": "Teenage daughters in Jaipur often cover household clinic visits and sibling care right when eleventh-grade physics syllabi get hardest. Shorter remote checkups could return precious afternoon study hours to Kavita's top math students, while families without stable data still lose full school days to waiting rooms.",
+      "question": "How many missed science periods in a Jaipur girls' school trace back to broken lab gear, and how many come from family clinic trips daughters could not skip?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "regional-solar-growth-creates-local-role-models",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Nearby solar-grid jobs could show families engineers work close to home.",
+      "shift": "As solar-and-storage buildouts scale toward regional demand and inverter controls spread, growing clean-energy corridors create more electrical, diagnostics, and maintenance engineering jobs outside distant software hubs.",
+      "connection": "Kavita's students rarely meet a working woman engineer, so families picture technical careers as far-away, risky moves rather than stable local professions. Visible women technicians and grid engineers working across Rajasthan's expanding solar belt could shift dinner-table conversations before students drop science in eleventh grade.",
+      "question": "Does a Jaipur family view engineering differently when a working woman engineer lives in the next district rather than in a distant metro?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "compute-gap-widens-entrance-exam-jump",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Unequal access to compute could widen the gap between public and private prep.",
+      "shift": "Even as inference gets cheaper, gaps in bandwidth, electricity, and guided skills keep unlimited computing out of reach for underfunded schools while wealthier programs integrate richer simulation and coding labs.",
+      "connection": "Kavita's eighty students compete for the same Indian engineering seats as private-school peers equipped with dedicated laptops and cloud simulation tools. If entrance tests and bridge programs quietly assume steady home compute access, talented girls sharing three aging school PCs face a steeper climb despite strong math scores.",
+      "question": "If college engineering prep quietly assumes steady compute access at home, how do bright public-school girls prove what they can build?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "city-heat-models-make-science-feel-local",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Municipal heat and drainage models might tie physics directly to Jaipur life.",
+      "shift": "Partial operational digital twins paired with routine satellite imagery become practical for mid-sized cities tracking flood spots, urban heat, and traffic bottlenecks, though politics still governs who gets to see or act on the data.",
+      "connection": "When families never meet a working woman engineer, physics looks like abstract board-exam memorizing detached from daily life. Local city planning teams modeling Jaipur's summer heat and monsoon drainage turn equations and sensors into visible civic careers that parents can immediately recognize and respect.",
+      "question": "Which kind of engineering convinces a hesitant parent faster: abstract coding exercises, or visible work cooling streets and clearing drains in Jaipur?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "low-power-sensors-run-full-school-terms",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny low-power sensors might keep classroom circuits running all term on one cell.",
+      "shift": "Ultra-low-power sensing chips enter specialized niches, letting simple detectors run far longer on tiny battery budgets—even though they remain narrow components rather than cheap all-purpose replacements for full lab computers.",
+      "connection": "Unreliable outlets and cracked test meters currently halt practical optics, temperature, and circuit lessons at Kavita's school. Long-running classroom sensors could let girls gather real physical measurements through outage-prone weeks—if curriculum guides and calibration routines catch up with the hardware.",
+      "question": "If a low-power sensor runs an entire term without an outlet, what teacher training and textbook updates still stop students from building with it?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "home-robots-wont-ease-teen-chores-yet",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Home robots still won't lift household chores off teenage science students.",
+      "shift": "By the mid-2030s, general household robots handle only narrow chores in carefully set-up homes; reliable help with messy, everyday domestic work remains out of reach for ordinary households.",
+      "connection": "Expecting domestic automation to free eleventh-grade girls in Jaipur for extra evening physics study would misread the decade ahead. As lab and coding expectations climb, how families share unpaid home responsibilities stays a human negotiation inside the household rather than a problem gadgets solve.",
+      "question": "When twelfth-grade physics homework collides with everyday chores in a Jaipur home, what actually decides which child gets quiet study time?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

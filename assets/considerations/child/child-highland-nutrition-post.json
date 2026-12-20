@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "child-highland-nutrition-post",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fermented-ingredients-hit-urban-shelves-first",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "New fermentation-made proteins might fill city shelves while village bowls stay plain.",
+      "shift": "Dairy proteins and specialty ingredients made by precision fermentation enter more commercial food supply chains, though early volumes flow to profitable brands and institutional buyers rather than full rural diets.",
+      "connection": "Lucia Morales already watches Huehuetenango families get priced out of imported fortified baby formulas while toddlers eat plain corn porridge. Seeing new protein ingredients spread in distant supermarkets does little for stunting unless local maize-and-bean diets stay affordable.",
+      "question": "When better protein ingredients enter regional factories, what decides whether they ever reach a farming village's kitchen?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "satellite-maps-flag-dry-spell-greens-early",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Satellite moisture maps could warn towns before dry spells wipe out greens.",
+      "shift": "Denser satellite constellations make near-real-time crop and drought monitoring routine for municipalities and agencies that can pay for data and act on alerts.",
+      "connection": "Around the Highland Nutrition Post, seasonal dry spells wipe out the fresh greens that supply iron and zinc alongside maize porridge. Earlier drought alerts could help Lucia Morales prepare preservation drives before harvests fade — if small Huehuetenango hamlets get the maps in time.",
+      "question": "Who in a highland farming town sees a satellite drought warning first — the district buyer or the mothers growing greens?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "clinic-kitchens-test-alt-protein-parity",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "School and clinic kitchens might afford fortified blends before families can.",
+      "shift": "Plant- and fermentation-based proteins reach price parity in more institutional kitchens ahead of everyday home groceries, shifting where children encounter denser protein first.",
+      "connection": "In Huehuetenango, parents pride themselves on feeding toddlers warm homemade maize, yet family earnings rarely stretch to store-bought fortified mixes. Lower wholesale prices could help nutrition posts and village schools stretch budgets — while testing whether caregivers trust unfamiliar blends.",
+      "question": "If school meals grow richer in protein before home bowls do, how does that change what families expect from a local nutrition post?",
+      "sourceIds": [
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "cheaper-solar-backs-village-food-drying",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Falling solar and battery costs could make off-grid harvest prep practical.",
+      "shift": "Expanding solar supply and cheaper battery packs lower the cost of daytime and evening off-grid power, though upfront financing and safe recycling still constrain poorer rural communities.",
+      "connection": "Fresh highland greens and legumes rot quickly after harvest in Huehuetenango because households lack cold storage. Affordable village-scale power could stretch seasonal crops into year-round toddler ingredients — provided women's groups and farmers can own the upkeep without taking on bad debt.",
+      "question": "When a village can finally power small food-prep gear off-grid, who owns the equipment and decides whose harvest goes in first?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "open-aid-ledgers-scrutinize-food-programs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent grant ledgers might trim lost rations while adding clinic paperwork.",
+      "shift": "Simple public ledgers become routine tools for municipal procurement and food-aid tracking, discouraging quiet diversion while requiring small local sites to document every delivery.",
+      "connection": "Lucia Morales operates a lean Highland Nutrition Post where time spent measuring toddlers competes with administrative forms. Open distribution records could reassure Huehuetenango families that nutrition funds actually buy local food — unless reporting burdens crowd out counseling at the post.",
+      "question": "What proof do farming families want that a food-aid budget reached their village rather than stalling in a distant office?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "maternal-checkins-start-nutrition-earlier",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Remote pregnancy checks could spot iron gaps months before a baby eats porridge.",
+      "shift": "Supervised maternal-monitoring programs and stronger open-weight local-language tools make it easier to flag nutrition risks earlier during pregnancy, though human care and validation remain essential.",
+      "connection": "Stunting tracked at Huehuetenango's nutrition post often begins well before a toddler's first bowl of plain maize. Earlier local-language guidance could help expectant mothers and community workers catch anemia sooner — yet alerts without affordable iron-rich food only deepen frustration.",
+      "question": "What changes for an expectant mother when a clinic flags poor nutrition early, yet the local market still sells mostly plain corn?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "shelf-stable-claims-outpace-kitchen-tests",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Lab-designed food films and mixes might promise more than village pots deliver.",
+      "shift": "Faster digital screening helps researchers shortlist food-safe packaging materials and new ingredient blends, yet wet-lab safety checks and real field validation still lag far behind model proposals.",
+      "connection": "Huehuetenango kitchens cook over humid highland hearths with local maize varieties and variable water, far from spotless lab counters. Outside nutrition vendors pitching untested shelf-stable powders risk another round of sour, rejected food that leaves families wary of Lucia Morales's advice.",
+      "question": "Who tests whether a promising new toddler food still tastes familiar and stays safe after three months in a damp highland pantry?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "early-drought-funds-shift-aid-timing",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Rare regional drought funds could deliver grain before lean months hit.",
+      "shift": "Patchy early-warning meshes and a few standing cross-border response funds begin releasing money ahead of severe weather shocks, though coverage stays uneven and political.",
+      "connection": "In Huehuetenango, the gap between a dry spell wiping out greens and emergency rations arriving can steal irreplaceable months of toddler brain growth. Earlier payouts could help families buy beans and eggs before stunting locks in — if rural highland communities clear national trigger rules.",
+      "question": "Does a highland community benefit more from a bigger emergency food truck after a drought, or a small timely payout before crops fail?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "portable-ids-test-remote-benefit-access",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Portable digital IDs could speed stipends — or lock out undocumented parents.",
+      "shift": "More regions trial portable digital identities to keep cash transfers and clinic records linked across moves, yet exclusion risks make design political as much as technical.",
+      "connection": "Farming families in Huehuetenango often travel seasonally for harvest work, interrupting clinic weigh-ins and nutrition vouchers for young children. Portable records could keep a toddler's iron supplements uninterrupted on the road — unless strict app or paper rules shut out families without phones.",
+      "question": "Who gets left off the voucher roll when a nutrition program trades paper village cards for a portable digital ID?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-parts-keep-village-mills-turning",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Small regional workshops could keep local grain mills running through harvest.",
+      "shift": "Town-scale microfactories for critical replacement parts help local food and repair systems recover faster after supply disruptions, without producing every consumer item locally.",
+      "connection": "When a small grinder, bean huller, or sealing clamp breaks in the Huehuetenango hills, families slip back to plain unfortified corn porridge while waiting weeks for parts. Faster local spares keep community food processing reliable — though food-contact metal and safety checks still matter.",
+      "question": "How much of a village's steady nutrition depends on keeping ordinary grinding and drying gear repaired between harvests?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "cultured-meat-stays-far-from-rural-tables",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Lab-grown meat headlines stay pricey while beans and grains do the real work.",
+      "shift": "High energy demands and narrow regulatory approvals keep cultured meat niche at scale, leaving plant and fermentation proteins to carry far more real food volume.",
+      "connection": "Even as global media spotlights futuristic meat reactors, Huehuetenango toddlers still need affordable iron, zinc, and complete protein from harvests growing outside Lucia Morales's door. Keeping attention on realistic maize-and-bean nutrition prevents rural communities from waiting on distant imports.",
+      "question": "What keeps village leaders focused on beans, greens, and local grains when distant headlines praise high-tech food factories?",
+      "sourceIds": [
+        "cultured-meat-scale-2032"
+      ]
+    },
+    {
+      "id": "adult-longevity-buzz-pulls-donor-gaze",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Wealthy-world longevity debates could pull attention away from toddler stunting.",
+      "shift": "Debates over frontier healthspan therapies attract heavy media and investor excitement despite highly uncertain evidence, competing for visibility against established basic health needs.",
+      "connection": "Lucia Morales watches children in Huehuetenango lose lifelong growth and learning potential over missing iron and protein during their first two years. A funding culture dazzled by extending wealthy adults' late decades risks leaving mundane village nutrition posts scrapping for modest budgets.",
+      "question": "How do community nutritionists keep early-childhood growth urgent when global headlines fixate on adding years to adult life?",
+      "sourceIds": [
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    }
+  ]
+}

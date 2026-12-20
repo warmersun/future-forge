@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "refugees-cox-s-bazar-ridge-field-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "same-day-tb-sequencing-cuts-guesswork",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Same-day lab checks could catch drug-resistant infections before regimens fail.",
+      "shift": "Sample-to-sequence turnaround is shrinking toward hours rather than days at equipped clinics, though sample transport and specialist human interpretation still decide whether fast results actually change bedside care.",
+      "connection": "Farhana Rahman sees displaced patients who arrive halfway through tuberculosis or antibiotic courses with no chart showing what they already took. Faster regional sequencing could flag resistant strains before a standard prescription quietly fails and spreads through crowded ridge shelters.",
+      "question": "If a regional lab returns results in hours, what still has to work on the muddy ridge so the right patient gets updated meds?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-van-charts-bridge-monsoon-cuts",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline clinic tools could keep allergy checks working through monsoon blackouts.",
+      "shift": "Smaller on-device models and clearer local mesh rules allow mobile teams to run narrow checklists and exchange brief summaries offline before syncing at base. Hardware failures and unclear data stewardship still pose real loss risks.",
+      "connection": "Mobile vans around Cox's Bazar Ridge Field Clinic keep incompatible paper notebooks and lose internet whenever storms roll in. Offline syncing could cut duplicate lab sticks and stop nurses from missing dangerous drug allergies during five-minute visits — if partner NGOs agree who safeguards backup copies.",
+      "question": "When two NGO vans share one offline summary, who decides how long it stays saved if a tablet gets lost or seized?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "prenatal-kits-flag-risk-between-visits",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Supervised prenatal kits could catch danger signs before monsoon paths wash out.",
+      "shift": "More health programs deploy supervised home maternal-monitoring kits that escalate warning signs to clinic teams, while keeping trained midwives and clinicians firmly responsible for care rather than automating delivery.",
+      "connection": "Expectant mothers along Cox's Bazar ridges often miss follow-ups when heat, rain, or long waits cut visits short. Simple escalation checks between clinic days could bring high-risk pregnancies in before an emergency — though alerts only help if Farhana's overwhelmed tent has staff free to act on them.",
+      "question": "When a remote alert reaches a tent clinic already treating two hundred patients a day, whose visit moves to make room?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "specialist-calls-still-yield-to-storms",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote specialists could back up five-minute visits — until heavy rain cuts the link.",
+      "shift": "Falling battery prices keep clinic tablets and lighting steadier into the evening, and hybrid telemedicine widens access to urban specialists. Yet last-mile consults still break during blackouts and signal drops unless designed for fallback.",
+      "connection": "At Cox's Bazar Ridge Field Clinic, steady evening power helps nurses review tricky diabetes and pediatric cases with distant doctors. Even so, heavy monsoon squalls can knock out mobile towers right when queues peak, pulling Farhana's team straight back to solo judgment and five-minute triage.",
+      "question": "Which bedside decisions can wait until signal returns after a squall, and which need local training to stand alone?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "dialect-voice-notes-need-local-checks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Dialect voice-to-chart tools could ease overload — if dose errors stay caught.",
+      "shift": "Stronger open-weight medical models expand local-language clinical drafting aids, yet local validation cohorts and clear liability rules remain mandatory before anyone trusts translated notes with dosing.",
+      "connection": "Language gaps slow every crowded visit at Farhana's clinic, where doctors try to capture past insulin doses and drug allergies in minutes. Well-tested dialect drafting could cut repeat questioning and charting fatigue — yet one quiet mistranslation of a medicine name risks harming a patient far faster than a slow notebook.",
+      "question": "Who tests a dialect translation tool against real local speech before it touches an allergy or insulin chart?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "shared-stock-ledgers-prevent-insulin-gaps",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared supply ledgers could stop insulin from stalling between rival NGO tents.",
+      "shift": "Plain civic-ledger tools in health procurement make it easier for donors and cooperating clinics to share verifiable inventory counts from central depots down to field sites, without relying on individual patient records.",
+      "connection": "Farhana Rahman's patients miss insulin, antibiotics, and prenatal refills when one tent runs dry while a neighboring NGO van carries spare stock nobody sees. Shared stock logs could balance shelves across the ridge faster — without adding a single personal health file that authorities could inspect.",
+      "question": "What keeps an overloaded tent clinic willing to share honest stock counts when every team fears running out first?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "chronic-trackers-reshape-clinic-triage",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Home chronic-care readings could move unstable patients ahead in clinic queues.",
+      "shift": "Continuous wearable loops and synthetic-assisted risk models help clinics spot drifting chronic illness between visits, though real patient cohorts and clinical judgment still decide care rather than automated diagnoses.",
+      "connection": "In Cox's Bazar, unmanaged diabetes and hypertension turn routine tent visits into sudden emergencies when history goes missing. Simple trend logs carried back to the ridge clinic could help nurses prioritize unstable patients sooner — provided humid monsoon heat and charging limits do not silently kill cheap sensors.",
+      "question": "When patients hold their own readings between visits, what makes them trust bringing those records back to the tent?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "digital-health-ids-trigger-border-fears",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable digital IDs might end repeat tests — or drive wary families away.",
+      "shift": "More cities and aid bodies pilot portable digital IDs to link records across services, yet exclusion and surveillance risks make governance political rather than purely technical.",
+      "connection": "A patient-unlocked health card promises continuity across every NGO tent on the ridge. Yet displaced families in Cox's Bazar already skip follow-up visits if they suspect medical records could be shared with border police — meaning the wrong governance policy could empty the clinic right when chronic care matters most.",
+      "question": "What hard wall separates a patient's portable medical key from any border or policing database?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "private-outbreak-counts-warn-vans-early",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous fever counts could warn camp clinics without naming sick households.",
+      "shift": "On-device privacy-preserving aggregation and patchy regional early-warning alerts let cooperating clinics share neighborhood outbreak trends without uploading raw individual identities or household locations.",
+      "connection": "Crowded ridge shelters turn one missed infection cluster into a camp-wide emergency during rainy months. Sharing aggregate diarrhea, fever, and cough counts across clinics lets Farhana shift rapid-test kits and antibiotics earlier — while assuring families their personal names stay off cross-agency networks.",
+      "question": "How early can summary trend counts guide medicine restocks before an outbreak overwhelms a five-minute clinic queue?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-keep-readers-alive",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional repair shops could keep clinic readers working while new batteries stay pricey.",
+      "shift": "Small town microfactories shorten waits for critical plastic housings and hardware spares after shocks, even while denser, safer solid-state battery packs remain capital-heavy for underfunded field programs.",
+      "connection": "Monsoon humidity and constant ridge travel crack diagnostic cases, charging clips, and tablet mounts long before internal sensors wear out. Local spares keep pocket meters in service without shipping delays — yet costly high-density packs stay out of reach, forcing vans to rotate older solar-charged batteries carefully.",
+      "question": "Which damaged clinic parts can a nearby workshop replace cheaply, and which still leave a mobile van grounded?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "low-power-meters-stretch-monsoon-charges",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power meters could run weeks of rapid checks on one solar pack.",
+      "shift": "Niche ultra-low-power sensing chips trim battery draw sharply on narrow field detectors, extending runtime in off-grid settings even though regular calibration against drift stays a human task.",
+      "connection": "Over two hundred daily visits in humid monsoon weather drain clinic power banks long before dusk. Lower-power oxygen, blood-sugar, and rapid-test readers that log straight onto patient cards trim repeat sticks and keep queues moving — as long as nurses still verify readings against heat-and-moisture drift.",
+      "question": "How does a hurried five-minute clinic catch a low-power meter that slowly drifts out of calibration in monsoon damp?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "miracle-cure-buzz-squeezes-basic-care",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic medical-swarm news could pull donor money off basic insulin and TB refills.",
+      "shift": "Even as nanoscale tools modestly improve lab sensors, autonomous medical swarms that promise effortless cures remain firmly speculative — tempting high-income sponsors toward flashy headlines instead of routine care.",
+      "connection": "Managing diabetes, prenatal risk, and tuberculosis across Cox's Bazar ridges takes dependable refills, patient trust, and steady outreach — not miracle hardware. Whenever global funding chases headline medicine, Farhana's clinic still risks running short of ordinary strips, antibiotics, and backup paper charts.",
+      "question": "When donor headlines promise futuristic cures, who keeps unglamorous insulin refills and prenatal visits funded this monsoon?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

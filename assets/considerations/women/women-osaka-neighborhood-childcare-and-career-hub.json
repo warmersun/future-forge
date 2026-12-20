@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-osaka-neighborhood-childcare-and-career-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "hybrid-tutoring-keeps-skills-warm-on-leave",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Flexible practice drills could keep mothers' technical skills sharp during daycare waits.",
+      "shift": "As hybrid human-and-AI tutoring spreads into adult retraining, learners can maintain routine math, language, or clinical-concept drills from home while high-stakes certifications still require human evaluators.",
+      "connection": "At Haruka Sato's Osaka hub, nurses and engineers wait a full year on municipal daycare lists while their professional confidence erodes. Bite-sized home refreshers could shorten the climb back — yet rigid hospital and firm rules still dictate whether leave gaps stall promotion.",
+      "question": "What keeps a returning engineer or nurse credible to hiring managers when her skills stay sharp but her resume shows a year-long pause?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "remote-pediatric-triage-cuts-panic-pickups",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Quick phone checks with doctors could calm sick-day alarms — or harden center rules.",
+      "shift": "As hybrid telemedicine becomes ordinary where connectivity holds, parents and staff can consult clinicians faster without hauling feverish children across town, though conservative escalation rules still trigger extra clinic trips.",
+      "connection": "One sudden sick-child pickup call gets Osaka mothers quietly sidelined from full-time shifts. Faster pediatric guidance could spare families unnecessary mid-afternoon dashes — unless liability-wary daycares use the slightest clinic caution to send toddlers home even earlier.",
+      "question": "When a daycare can reach a clinic screen in minutes, do sick-day pickups happen less often or just sooner in the morning?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "booking-agents-fill-last-minute-care-gaps",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated scheduling could match sudden sick-day openings before five o'clock.",
+      "shift": "Narrow workflow agents handle routine bookings, waitlists, and cancellation alerts faster, while keeping accountable human coordinators responsible for tricky exceptions and family trust.",
+      "connection": "Haruka's cooperative juggles exhausted parents, strict municipal closing hours, and last-minute openings across neighborhood care homes. Automated waitlist matching could cut frantic morning phone trees — yet deciding which vetted sitter fits an anxious toddler with allergies still takes human judgment.",
+      "question": "Which parts of a sick-day backup swap belong to fast automated matching, and which always need a coordinator who knows the family?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "care-assist-bots-ease-heavy-center-chores",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Supervised helper robots might lift meal trays so daycare teachers stay with kids.",
+      "shift": "As supervised logistics and lift-assist robots spread in hospitals and open repairable kits mature, small facilities may automate heavy cart runs and routine cleaning chores while keeping care itself firmly human.",
+      "connection": "Overstretched Osaka childcare workers face burnout and strict staff ratios that stop centers from staying open past five. Offloading repetitive lifting and cleanup could give small co-ops breathing room for late pickups — provided maintenance costs stay affordable for neighborhood budgets.",
+      "question": "If small machines take over trays and mopping, does a center add evening care hours or just finally keep its existing staff from burning out?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "reimbursed-vr-supports-return-transitions",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Insurer-covered VR therapy could help returning parents manage burnout from home.",
+      "shift": "As more health plans reimburse structured VR therapy modules — separate from consumer entertainment headsets — guided stress and anxiety support becomes easier to fit into narrow evening windows.",
+      "connection": "Mothers at Haruka's Osaka hub carry heavy guilt and exhaustion juggling career penalties beside year-long childcare waitlists. Home-based covered sessions could widen timely support — though generous health plans favor salaried corporate nurses and engineers over independent neighborhood shop owners.",
+      "question": "When structured recovery tools ride on employer insurance, which mothers in the neighborhood get quiet help and which go without?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "fermentation-meals-shorten-center-kitchen-prep",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "New institutional ingredients might simplify special-diet lunches during late hours.",
+      "shift": "As plant and fermentation-derived proteins reach price parity inside institutional kitchens, small food suppliers may offer steadier specialty staples without full diet overhaul.",
+      "connection": "Neighborhood Osaka daycares extending care past five o'clock face tight kitchen budgets and careful diet rules for every added child. Simpler ready-verified meal prep can trim staff overtime in the pantry — though parent acceptance and city nutrition rules still govern lunch menus.",
+      "question": "How much evening flexibility opens up for a tiny neighborhood daycare once safe dinner prep takes less kitchen staff time?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "wearable-checks-raise-sick-child-policy-debates",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Continuous home monitors could spark new clashes over when a child must stay home.",
+      "shift": "As wearable tracking pairs with local-language clinical review tools for chronic care, households spot mild symptom swings earlier even though automated alerts cannot replace medical diagnosis.",
+      "connection": "At Haruka's hub, one morning fever reading can force a mother to cancel a hospital rotation or client pitch on the spot. Clearer home trends could help parents arrange backup sitters overnight — or tighten daycare exclusions when worried staff treat every blip as contagious.",
+      "question": "When parents and centers both read early symptom trends, who decides the line between healthy caution and turning families away?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "portable-credentials-survive-cooperative-swaps",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable background checks could let neighborhood retirees cover emergency shifts faster.",
+      "shift": "Cities trialing portable digital IDs alongside ledger-backed civic verification rails make it easier to carry cleared credentials across public programs without repeating weeks of paper intake.",
+      "connection": "Haruka's working-parents cooperative relies on trusted retirees and part-time caregivers to bridge five-o'clock gaps and sick days. Reusable municipal clearances could enlarge that backup pool quickly — unless rigid city rules still block flexible home-based helpers from stepping in.",
+      "question": "How much extra backup care sits ready in Osaka retirees' schedules once clearance paperwork stops locking helpers to one building?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "local-compute-gap-tilts-remote-career-tracks",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Unequal access to heavy remote tools could split skilled mothers' career paths.",
+      "shift": "While basic inference gets cheaper, energy, bandwidth, and enterprise software costs leave full computing access unequal across workplaces and partial city digital twins.",
+      "connection": "Osaka engineers at big firms may keep advancing remotely during childcare crunches if employers cover high-grade home workstations. Meanwhile self-employed shop owners and bedside nurses in Haruka's hub cannot take hands-on work home — sharpening the wage gap across mothers in the same block.",
+      "question": "Which skilled careers in Osaka actually become more parent-friendly with better remote tools, and which still demand a body on site?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "robotaxi-pickups-hit-trust-and-liability-walls",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Driverless city rides still leave a five-o'clock curb where someone must meet a toddler.",
+      "shift": "Even as mapped robotaxi zones widen unevenly across major metros, weather, liability limits, and edge cases keep universal driverless service well short of everyday family errands.",
+      "connection": "Working parents in Osaka sometimes imagine automated rides solving sharp five-o'clock daycare closures. In practice, unaccompanied young children cannot be handed off to an empty car — leaving Haruka's hub still needing trusted neighborhood adults standing inside the gate.",
+      "question": "When automated rides handle adult commutes smoothly, what parts of getting a tired toddler safely home still require a human hand?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "home-chore-robots-help-less-than-ads-promise",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Better apartment robots might lighten dishes without lifting the mental load of care.",
+      "shift": "By the mid-2030s, home robots perform bounded chores inside tidy, pre-arranged rooms while unsupervised generalist help for messy everyday life remains marketing hype.",
+      "connection": "Returning Osaka nurses and engineers rarely quit solely over vacuuming; they leave because coordinating sick-day backups, clinic forms, and closing bells falls disproportionately on mothers. Even tidy home helpers cannot replace dependable neighborhood backup care during a sudden fever week.",
+      "question": "If gadgets trim an hour of tidying each evening, who still absorbs the unscheduled work when a child wakes up with a fever?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "privacy-first-center-alerts-ease-staff-burnout",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Low-power room checks could reassure parents without putting teachers under live cameras.",
+      "shift": "Niche ultra-low-power sensing chips and privacy-preserving on-device summaries make it practical to share airflow, heat, and noise alerts without streaming continuous footage to outside servers.",
+      "connection": "Overloaded Osaka daycare staff already quit under constant scrutiny, making waitlists even longer for Haruka's families. Discreet safety checks that skip constant livestreaming could reassure anxious parents while giving tired caregivers room to stay in the profession.",
+      "question": "How much transparency builds parents' trust in a neighborhood daycare before constant watching drives away the teachers they need?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    }
+  ]
+}

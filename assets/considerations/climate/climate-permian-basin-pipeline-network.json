@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "climate-permian-basin-pipeline-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "weekly-satellite-scans-expose-orphan-pads",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Frequent satellite maps could turn hidden West Texas plumes into public records.",
+      "shift": "As denser Earth-observation constellations put routine monitoring within reach of agencies, NGOs, and buyers that can pay and act, large methane plumes become harder to dismiss between rare site inspections.",
+      "connection": "Jordan Hale covers thousands of scattered Permian compressor stations and orphan wells where ground crews visit only twice a year. Weekly basin imagery could shrink the blind spot fast — while leaving small operators fiercely disputing blurry pixels until someone confirms which rusted valve leaked.",
+      "question": "When an overhead scan flags a plume over clustered small leases, what stops the blame game from delaying the wrench?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-field-tools-guide-truck-crews",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline tablet aids might speed leak checks across cell-dead scrubland.",
+      "shift": "Edge-inference chips bring narrow diagnostic tools directly to handheld devices with no live connection, keeping human inspectors responsible for formal compliance decisions and safety shutoffs.",
+      "connection": "Permian Basin audit teams drive hours between unmanned gathering lines far beyond reliable mobile towers. On-device helpers could let junior field techs check thermal clips and log faulty hatches immediately on site — though false flags still waste scarce truck miles if sensors fall out of calibration.",
+      "question": "How reliable does an offline field alert need to be before a crew drives ninety minutes down caliche road to inspect it?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-uplinks-watch-unmanned-valves",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote wellheads could send leak alerts without waiting on fiber or trucks.",
+      "shift": "Lower-cost satellite IoT uplinks and clearer community radio-mesh rules let isolated field instruments phone home short status alerts across empty regions, though subscription fees and hardware upkeep still decide longevity.",
+      "connection": "Invisible methane plumes in West Texas often pour uninterrupted for months because unmanned pads lack broadband links. Continuous fence-line reporting could close the six-month gap between Jordan's manual truck sweeps — if operators and orphan-well funds agree on who pays for upkeep.",
+      "question": "On an abandoned wellhead with no active owner, who keeps paying the data link bill after the first alert fires?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "export-ledgers-tie-gas-price-to-leak-proof",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Gas buyers might pay more for cargoes backed by tamper-evident leak logs.",
+      "shift": "Boring civic-rail ledgers expand into energy procurement, letting utilities and overseas LNG buyers demand timestamped emissions records rather than annual estimates before signing long contracts.",
+      "connection": "Across the Permian Basin, audit gaps widen whenever dozens of small operators dispute estimates and delay valve fixes. Buyer-verified leak histories could reward companies that seal super-emitters quickly — while pushing unmonitored gas into discounted spots that ask fewer questions.",
+      "question": "If clean-certified gas earns a premium with exporters, what happens to the leakiest old wells sold off to buyers who care less?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "mapped-corridors-routine-pad-inspections",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated patrol kits could sweep long pipeline roads between manned audits.",
+      "shift": "Mapped autonomy expands along predictable private corridors first while open robotics kits reduce the cost of repairable inspection rigs, though weather, gates, and safety certification still require human dispatch.",
+      "connection": "Jordan's small audit team stretches thin across miles of straight Permian lease roads connecting aging gathering pipes and storage tanks. Routine corridor sweeps could catch stuck relief valves months sooner — yet locked ranch gates, dust storms, and landowner rules still limit where unattended rigs can roll.",
+      "question": "Where does an automated patrol rig stop being a timesaver once every second ranch road sits behind a padlocked gate?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "privacy-aggregation-calms-small-operators",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Summary-only gas alerts might win access from secretive small leaseholders.",
+      "shift": "On-device aggregation tools let environmental sensors publish verified threshold warnings without broadcasting granular operational data, though landowners and operators still control physical site consent.",
+      "connection": "Small Permian producers often block fence-line monitors out of fear that rivals or litigants will glean exact output and maintenance schedules. Separating super-emitter leak alerts from proprietary production logs could narrow audit gaps — without forcing operators to hand over commercial secrets.",
+      "question": "What level of proof settles a methane violation while still keeping a small operator's daily production private?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "solar-batteries-power-isolated-sensors",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Cheaper solar-battery kits cut excuses for gas-powered pneumatic bleed valves.",
+      "shift": "Sliding pack prices and smarter grid-forming inverters make steady off-grid electricity cheaper and easier to restart after weather dips, reducing reliance on venting fossil pressure just to actuate remote equipment.",
+      "connection": "Thousands of West Texas wellheads sit miles from power lines, historically relying on pressurized natural gas valves designed to vent tiny puffs nonstop. Reliable off-grid packs cut both continuous routine emissions and sensor downtime during desert heat waves and winter freezes.",
+      "question": "Once electric actuators become affordable off-grid, what keeps older leaseholders from running leaking pneumatic gear until it breaks?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "regional-alert-mesh-tracks-basin-plumes",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared global methane scorecards could sharpen pressure to plug orphan wells.",
+      "shift": "Patchy global early-warning meshes and rare cross-border climate funds knit basin-level plume monitoring into shared international tracking, even though local enforcement and cleanup funding still depend on domestic politics.",
+      "connection": "Because methane traps over eighty times more heat than CO2 in twenty years, unchecked Permian super-emitters draw scrutiny far outside Texas. Transparent international tracking gives Jordan's office stronger leverage when pitching cleanup budgets — yet foreign shame rarely repairs an unowned rusted tank by itself.",
+      "question": "Who steps up with cleanup dollars when global trackers spotlight a leaking orphan well whose operator went bankrupt years ago?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "field-models-outpace-courtroom-proof",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Plume-rate models could flag fines faster than crews confirm broken hatches.",
+      "shift": "AI-assisted scientific workflows and partial operational twins generate emission-rate estimates faster than physical field teams can validate them, leaving courtroom proof tied to verified ground measurements.",
+      "connection": "Small West Texas operators already contest penalty bills when estimates lack rapid, site-specific proof. As wind-plume models estimate massive methane losses remotely, Jordan Hale risks seeing legal challenges freeze repairs whenever shifting desert gusts make model math disagree with handheld meters.",
+      "question": "When a wind model and a handheld sniffer disagree on leak size, how fast must repairs happen before lawyers settle the number?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "local-fabs-speed-rust-belt-valve-fixes",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "West Texas parts shops could end long waits for obsolete wellhead seals.",
+      "shift": "Distributed microfactories turn out reviewed replacement brackets, gaskets, and valve housings in short runs, keeping aging critical infrastructure serviceable without waiting on distant factory lines.",
+      "connection": "Aging Permian gathering lines and orphan wells frequently stay venting for weeks because small operators claim obsolete replacement parts are back-ordered. Nearby fabrication of certified clamps and hatch seals closes one of the easiest excuses for delaying simple super-emitter fixes.",
+      "question": "When a leaking valve has a replacement seal available down the highway, what still stops a neglected pad from getting repaired?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-sniffers-run-between-audits",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Heat-tough gas detectors might run unattended across scorching desert pads.",
+      "shift": "Ultra-low-power sensing chips and safer, denser battery packs push field monitors toward longer unattended runs in tight enclosures, though dust, corrosion, and unit costs still constrain tiny low-margin sites.",
+      "connection": "Permian scrubland subjects fence-line sensors to blistering summer glare and sudden dust storms that quickly drain ordinary batteries. Longer-lived detector packs could catch brief venting bursts between audits — while high upfront prices keep cash-strapped small operators clinging to twice-yearly truck visits.",
+      "question": "Who subsidizes rugged, continuous leak detectors on marginal wells whose daily oil revenue barely covers basic upkeep?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "plugging-crews-beat-offset-promises",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous rigs help plug old wells — offsets still fail to hide leaks.",
+      "shift": "Field plugging uses more semi-autonomous machines under human crew leads while engineered carbon removal remains niche and costly, leaving real abatement tied to physical sealing rather than offset accounting.",
+      "connection": "Stopping Permian methane leaks acts as humanity's fastest brake on near-term climate spikes, far quicker than waiting on scarce removal projects. Crew-led machines speed heavy cement plugging across scattered Texas pads, yet thousands of legacy orphan wells still hinge on landowner access and honest budgets.",
+      "question": "Why does sealing one known super-emitter valve today weigh differently than promising equal carbon removal ten years out?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    }
+  ]
+}

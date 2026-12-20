@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rural-roads-kigoma-uplands-feeder-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-damage-maps-favor-trunk-roads",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite washout maps might steer national road grants toward paved trunk lines.",
+      "shift": "As near-real-time Earth observation becomes routine for regional agencies that can pay and act, funders may lean on clear aerial damage logs when ranking repair requests — while smaller dirt roads hidden under cloud cover or tree canopy stay harder to prove.",
+      "connection": "Asha Mbwana already struggles to win road-repair money beyond basic dry-season grading for twenty kilometers of red clay serving eight villages. If national grants reward districts with crisp satellite evidence, Kigoma's highland feeder could lose out to visible paved highways even as ambulances stall axle-deep.",
+      "question": "How does a national road agency tell an undamaged dirt track from a washed-out clay road under wet-season clouds?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "maternal-monitors-warn-before-mud-traps",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Highland clinics might spot childbirth risks hours before the mud closes the track.",
+      "shift": "As supervised remote maternal monitoring kits and hybrid remote consults spread where mobile signal holds, midwives may catch warning signs earlier and advise hospital referrals sooner — though severe emergencies still stall when transport breaks down or power fails.",
+      "connection": "Three highland clinics along the Kigoma Uplands Feeder Corridor depend on a single clay road to reach the district hospital. Earlier clinical warnings could let expectant mothers travel while the surface is still passable — yet households lacking spare shillings for early rides still wait until rain cuts the track.",
+      "question": "When a clinic gains a day of warning before an obstetric emergency, who along the feeder road can afford to leave early?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "electric-freight-stops-at-paved-junction",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper electric hauling might lower freight costs only up to the paved junction.",
+      "shift": "Falling battery prices and mapped-route fleet scheduling could trim transport costs along reliable regional highways between depots and district towns, while rough, unmapped dirt feeders remain stuck with older diesel trucks.",
+      "connection": "Cassava growers across Kigoma's eight villages already absorb steep transport losses when heavy diesel trucks carve deep ruts through wet clay. Lower wholesale freight rates in town could sharpen the price gap between farms on asphalt and highland growers stuck behind twenty kilometers of mud.",
+      "question": "If electric haulers make the paved highway cheaper, what happens to crop prices at a farm gate twenty kilometers up a dirt road?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "mesh-warnings-save-trucks-from-blind-ruts",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Highland villages could warn downhill drivers before a washout traps the van.",
+      "shift": "Clearer community radio-mesh rules and lower-cost satellite uplinks make it easier for isolated sites to send short drainage or road-blockage notices without relying on fiber or strong cell towers. Local upkeep and airtime funding still decide whether alerts keep working.",
+      "connection": "Right now, ambulances and cassava trucks drive into Kigoma's red-clay track blind after overnight storms, turning routine trips into multi-day recoveries. Shared alerts from upper villages could spare light clinic vehicles from getting buried — provided someone along the ridge keeps the relay powered and trusted.",
+      "question": "When a driver receives a washout alert from an upland village, what determines whether they wait or push through anyway?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-ledgers-scrutinize-regrading-spend",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Open procurement ledgers could expose repeated spending on washed-out gravel.",
+      "shift": "As transparent public-ledger rails become routine in municipal procurement and donor programs, funders may require itemized records of roadworks and local payouts — cutting room for quiet skimming while creating heavier paperwork for small district offices.",
+      "connection": "Kigoma's budget cap bars imported hot-mix asphalt, leaving Asha's crews spending annual funds re-grading the same clay stretches after every rain. Open spending logs could help residents and donors see how fast dry-season gravel vanishes — while testing whether village laborers get paid reliably without delays.",
+      "question": "What would village leaders and donors each want visible in an open road ledger after one heavy rainy season?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "soil-binder-pitches-outrun-clay-trials",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "New soil-stabilizer pitches could outpace honest testing in wet tropical clay.",
+      "shift": "Faster AI-assisted materials screening is likely to flood procurement desks with claims about low-cost binders, enzymes, and aggregates, even though real field validation under heavy rain, traffic, and local soil chemistry still moves slowly.",
+      "connection": "Because Asha Mbwana cannot buy hot-mix asphalt, outside vendors often pitch miracle soil additives for unpaved district tracks. Adopting an unproven binder on Kigoma's acidic red clay could burn an entire year's maintenance allowance on a surface that dissolves in the first downpour.",
+      "question": "Who bears the cost if a promising new soil binder fails halfway through Kigoma's rainy season?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "solar-hubs-soften-cassava-fire-sales",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Steadier village solar hubs could give cassava growers leverage during road cutoffs.",
+      "shift": "As grid-forming inverters and falling solar-plus-storage costs spread, small off-grid collection points can keep milling, drying, and lighting running reliably through regional outages — shifting local storage options even when main grids lag.",
+      "connection": "When rain cuts the Kigoma feeder road for days, raw cassava rots at the farm gate and traders buy surviving loads at distress prices. Reliable local power lets farming cooperatives hold or process part of a harvest until trucks can pass, changing who captures the value during wet months.",
+      "question": "Once a highland village can store or process part of its crop during a storm, whose bargaining power changes at the roadhead?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "pre-rain-funds-unlock-drainage-cash",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Standing climate funds might pay for ditch clearing before the storm hits.",
+      "shift": "Where cooperating regions pair shared early-warning networks with standing disaster funds, emergency money can sometimes trigger around forecast heavy rain rather than waiting months for post-collapse paperwork — though coverage remains patchy and rules-bound.",
+      "connection": "In Kigoma, clogged culverts and ungraded side ditches turn ordinary seasonal rain into multi-day clinic cutoffs. Forecast-linked funds could let Asha hire local village crews ahead of the heaviest downpours — if the district can document basic upkeep to stay eligible.",
+      "question": "Which stretches of a district road qualify for pre-rain clearing money when budgets only stretch for part of the corridor?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "town-microfactories-keep-vans-rolling",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional workshops could keep battered clinic vans from idling over one broken part.",
+      "shift": "If more provincial towns operate small microfactories for critical replacement spares after supply shocks, rural fleets may source brackets, bushings, and simple steel hardware in days instead of waiting weeks for shipments from major ports.",
+      "connection": "Deep trenches along the Kigoma Uplands Feeder Corridor chew up axles and suspension mounts on light clinic vehicles far faster than on paved roads. Local spare fabrication trims how long one of three highland clinics stays stranded waiting on parts from faraway cities.",
+      "question": "How much of a rural clinic's transport outage comes from impassable mud, and how much comes from waiting on vehicle spares?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "premium-batteries-bypass-poor-districts",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Longer-life batteries might stay priced for wealthy fleets, not rural clinics.",
+      "shift": "Even as denser, safer solid-state and longer-duration storage packs scale beyond pilots, high upfront capital costs keep them concentrated in mines, major utilities, and rich metro fleets while poorer districts stay on older chemistries or diesel.",
+      "connection": "Asha's district operates under a tight per-kilometer budget that rules out even basic asphalt paving. If next-generation storage stays financially out of reach, highland clinics and rural haulers face recurring replacement bills on shorter-lived packs or rising fuel costs for aging vans.",
+      "question": "How does a rural district weigh low upfront equipment cost against keeping it running five rainy seasons later?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "low-power-culvert-nodes-last-all-season",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny culvert monitors could last a whole rainy season without big solar panels.",
+      "shift": "Niche ultra-low-power sensing chips could allow simple water-level and vibration monitors to run for months on compact batteries, lowering both installation costs and the footprint of equipment left unguarded outdoors.",
+      "connection": "Along twenty kilometers of remote Kigoma clay track, bulky solar boxes invite theft and frequent technician visits nobody has budget to staff. Longer-lived drainage monitors could give Asha's crews steadier warning of hidden culvert clogs — though a sensor buried in silt still needs someone nearby to clear the ditch.",
+      "question": "When a low-power culvert sensor flags rising water on a remote ridge, who is actually paid and nearby to shovel it clear?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "self-healing-road-hype-delays-ditch-work",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Stories of self-healing roads might stall funding for ordinary drainage crews.",
+      "shift": "Even as laboratory material samples grow more durable, roads that sense damage and rebuild themselves remain far from real streets. Still, sweeping headlines can tempt officials and donors to hold back cash while waiting for an effortless future surface.",
+      "connection": "Eight Kigoma villages depend today on side ditches, local soil compaction, and paid crews keeping ambulances out of waist-deep ruts. Postponing unglamorous wet-season maintenance in hopes of futuristic road materials costs another round of stranded childbirth referrals and rotted cassava.",
+      "question": "Who speaks up for the ordinary local crew budget when outside headlines promise a road that fixes itself?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

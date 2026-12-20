@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-stem-lagos-biotech-and-hardware-founder-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "edge-readouts-sharpen-demand-not-lab-access",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline phone readouts could boost diagnostic demand without opening wet labs.",
+      "shift": "Smaller on-device models make narrow offline clinic tools more realistic far from reliable broadband, though physical assays and clinical validation still depend on wet-lab benches and real samples.",
+      "connection": "Dr. Chidinma Okafor already has bench data for a low-cost sickle-cell screening strip in Lagos, and cheaper phone-based interpretation makes community clinics even likelier customers. Yet commercial incubators still lock out recent graduates with steep annual lease deposits—leaving verified prototype trials trapped on paper even as demand grows.",
+      "question": "When offline software makes a low-cost screening strip easier for clinics to use, why do wet-lab deposits still decide whether it gets built?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "milestone-ledgers-test-old-investor-circles",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Verified grant trails might open seed funding—if labs will sign the proof.",
+      "shift": "Simple public ledgers shift from hype into everyday procurement rails, letting grant programs tie disbursements to transparent milestones instead of backroom referrals.",
+      "connection": "Lagos deep-tech angel networks remain tight circles that disproportionately fund familiar male founders, forcing women inventors to shelve patents before trials. Milestone-verified funding could reduce reliance on personal introductions for Dr. Okafor—unless reviewers still accept test proofs only from costly accredited labs unaffordable to alumni.",
+      "question": "If seed grants stop rewarding personal referrals and pay out on verified test milestones, who gets to rent the bench that certifies the result?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "gene-therapy-headlines-split-sickle-cell-aid",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Faster genetics labs might draw attention away from frugal screening strips.",
+      "shift": "Sample-to-sequence times shrink to hours at equipped clinics while gene-therapy approvals widen slowly—still rare, expensive, and uneven in reach compared with basic public-health diagnostics.",
+      "connection": "Global health interest in sickle-cell disease could bring fresh funding attention to Lagos researchers like Dr. Okafor. At the same time, prestige grants chasing costly sequencing vans and headline therapies risk squeezing out practical low-cost screening tools that ordinary Nigerian clinics can afford at scale.",
+      "question": "When international donors celebrate breakthrough gene therapies for sickle cell, does funding get easier or harder for a frugal Lagos screening strip?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "maternal-networks-open-screening-channels",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote maternal kits could create ready buyers for local diagnostic strips.",
+      "shift": "More health programs deploy supervised home maternal-monitoring kits alongside hybrid telemedicine where connectivity holds, turning routine prenatal outreach into a steadier distribution channel.",
+      "connection": "As clinics around Lagos expand remote maternal and newborn checkups, ready-made screening bundles gain buyers fast. That creates a real institutional lane for Dr. Okafor's sickle-cell strip—provided independent women founders can clear validation trials before health systems standardize on imported test kits.",
+      "question": "If maternal health programs adopt new screening bundles within two years, who fills the shelf while local prototypes stay stuck behind lease deposits?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "battery-drops-cut-generator-lab-rent",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper solar batteries might shrink the power bill driving up lab deposits.",
+      "shift": "Falling battery pack costs and grid-forming inverters make solar-backed microgrids steadier for clinics and small commercial buildings, trimming diesel runtime and unplanned power resets.",
+      "connection": "In Lagos, commercial wet labs and cold-storage incubators bake volatile fuel and generator expenses straight into steep upfront rent. Lower clean-backup costs ease one real expense behind high lab deposits—though landlords and operators still decide whether savings open pay-per-run benches for early founders.",
+      "question": "When falling battery costs cut a Lagos incubator's diesel bill, do lower expenses turn into affordable bench slots—or wider margins for landlords?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "simulation-decks-crowd-real-bench-data",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Slick AI assay predictions could blur who actually ran a physical test.",
+      "shift": "AI shortlists candidate materials and experiments far faster than wet labs can verify them, making physical bench and field validation the real bottleneck for separating workable tools from promising models.",
+      "connection": "Lagos deep-tech investors already hesitate to fund women-led hardware teams without verified test results. A wave of polished, simulation-only pitch decks competing for scarce seed grants could push careful reviewers to demand even tougher wet-lab proofs—or distract impatient funders with virtual renders that never survived real blood samples.",
+      "question": "Once anyone can generate convincing assay renders overnight, how does an independent founder prove physical bench data without paying a full lab lease?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "open-medical-models-lower-analysis-costs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Open medical tools cut software bills—not the wait for hospital cohorts.",
+      "shift": "Stronger open-weight medical models and synthetic rare-condition datasets help teams build local-language aids more cheaply, yet regulators and buyers still require validation against real patient cohorts.",
+      "connection": "Lower software costs let Dr. Okafor analyze local screening patterns without pricey foreign licenses. Still, turning a Lagos university thesis into a trusted diagnostic hinges on ethical clearances and real hospital test cohorts—where independent women founders outside established medical circles often wait longest for institutional partners.",
+      "question": "Who controls access to local hospital validation cohorts in Lagos when researchers step outside university departments?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "regional-funds-bypass-local-angel-rooms",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Cross-border health funds could widen reach—while adding rigid ID hurdles.",
+      "shift": "Standing regional response funds with transparent payout rails and portable digital identity pilots expand in select areas, aiming to reduce local favoritism while introducing formal compliance thresholds.",
+      "connection": "If West African health and climate funders open direct digital grant rails, women inventors in Lagos could bypass insular local angel rooms that rarely back female hardware founders. Yet formal registration histories and identity checks can still trip up solo researchers bridging the gap right after graduation.",
+      "question": "When cross-border funds demand formal track records before releasing seed money, how does a first-time founder fresh from a thesis qualify?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-microfabs-speed-test-cassettes",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Short-run Lagos workshops could turn weeks of casing delays into days.",
+      "shift": "As town-scale microfactories expand to fabricate critical spares and short-run parts after supply disruptions, hardware teams wait less often on imported plastic housings and simple jigs.",
+      "connection": "Prototyping a sickle-cell screening cartridge in Lagos slows to a crawl whenever enclosures or test holders stall in import shipments and customs. Local fabrication trims iteration cost and time sharply—leaving sterile reagents, assay stability in tropical heat, and accredited wet-lab access as the hardest remaining hurdles.",
+      "question": "Once nearby shops can print test cassettes in days, what still traps a biomedical prototype between workbench idea and clinical trial?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "compute-gap-favors-foreign-backed-rivals",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Unequal cloud access could widen pitch polish gaps inside Lagos grant rooms.",
+      "shift": "Bandwidth, energy, and capital keep compute access uneven while specialist simulation workloads stay hosted by well-resourced cloud partners rather than everyday local labs.",
+      "connection": "Well-connected diaspora or foreign-funded startups pitching into Nigeria's health-tech market can rent heavy hosted simulations and polished validation reports that solo Lagos alumni cannot. Inside skeptical grant rooms, uneven access to computational polish can overshadow genuinely strong bench science from independent women founders.",
+      "question": "When outside startups arrive in Lagos with glossy hosted simulations, how do seed reviewers weigh a frugal local researcher's real bench data fairly?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "regional-alerts-grow-field-diagnostic-pull",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tighter health alert nets could create steadier buyers for rugged field strips.",
+      "shift": "Cooperating regions link patchy disease and climate alerts more tightly while niche ultra-low-power sensing chips shrink battery needs on portable detectors, though follow-through still stops at underfunded local labs.",
+      "connection": "As West African public-health networks push faster early detection across clinics far from central hospitals, low-power, heat-tolerant screening tools gain real procurement appeal. That pull could finally reward deep-tech inventors like Dr. Okafor—if promising local patents survive long enough between graduation and first public tenders.",
+      "question": "When regional health networks start buying rugged local diagnostics, will independent Lagos women founders still hold the patents—or have shelved them years earlier?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "nanobot-buzz-risks-starving-plain-strips",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Frontier nanotech hype might keep seed money chasing moonshots over plain strips.",
+      "shift": "Nanoscale tools sharpen industrial sensors and coatings in controlled settings, yet autonomous medical nanobot swarms stay firmly speculative through the mid-2030s.",
+      "connection": "Investors scanning global headlines for flashy breakthroughs may overlook frugal lateral-flow or rapid diagnostic strips built for Lagos clinics running on tight budgets. Sensational medical hype makes modest, high-impact hardware harder to pitch right when independent founders need patient bridge capital most.",
+      "question": "When deep-tech pitch rooms chase distant nanotech headlines, who backs the plain, reliable screening strip a Lagos clinic can run tomorrow?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

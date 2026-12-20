@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "genocide-mekong-river-relief-station",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-governance-shapes-river-radios",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clearer mesh rules could back rescue relays — or invite border scrutiny.",
+      "shift": "Spectrum and governance trials make short-range local mesh networks more practical for disaster relief, while clarifying which civic operators are authorized to run them without interference.",
+      "connection": "Somsak Chaiya's boat crews rely on quiet, short-range coordination along northern Thailand's dark Mekong crossings because open public chats draw spoofed ambush pins. Formal recognition could protect legitimate rescue relays, yet strict registration rules can also make it easier for hostile patrols to spot unauthorized equipment.",
+      "question": "In a tense border valley, does official permission for rescue radios buy safety from authorities or leave a clearer paper trail?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-checklists-leave-scouts-in-charge",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline aids ease dark-forest triage while scouts still read the banks.",
+      "shift": "Smaller on-device models make narrow offline assistants realistic for field triage and route logs, while keeping human operators accountable remains the sensible norm through the late 2020s.",
+      "connection": "Minority families hiding in riverside forests wait for trusted guides to lead them past mined footpaths to unlit landings. Simple offline tools can help Somsak's crews track boat seats, urgent medical needs, and confirmed signals without cell service — yet no screen replaces a local scout reading fresh footprints on mud banks.",
+      "question": "Which evacuation choices belong strictly to a local guide standing by the bank, even when an offline checklist feels faster?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "river-sensors-track-water-not-patrols",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Quiet river gauges warn of sudden surges without revealing hiding spots.",
+      "shift": "Cheaper battery packs and low-cost satellite uplinks make remote environmental gauges more reliable far from fiber — built for brief readings such as water level and rainfall rather than constant live tracking.",
+      "connection": "Night boat runs across the Mekong face fast currents, flash floods, and dark sandbars alongside hostile patrols. Low-power environmental gauges upstream can tell Somsak's station when rising water will strand families on a narrow bank — while carrying zero voice chatter or crowd data that could expose pickup sites if intercepted.",
+      "question": "How much safer does a night launch become when crews know the river's height — even while staying blind to who walks the ridge?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "supply-ledgers-protect-aid-not-landings",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Transparent aid proofs build donor trust if coordinates stay off-ledger.",
+      "shift": "Ledger-based procurement and supply proofs turn into ordinary civic tools, helping humanitarian agencies show where fuel, medicine, and rations actually went without hype.",
+      "connection": "Interceptions and lost supplies can quickly exhaust local clinics keeping Somsak's river boats running. Auditable delivery logs reassure hesitant donors that emergency kits reach displaced families rather than leaking away — provided teams keep active crossing times and landing banks strictly separated from public accountability records.",
+      "question": "How can a relief station prove medical supplies reached fleeing families without publishing the exact riverbank that needs protection?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "mapped-supply-runs-stop-at-forest-edge",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated road haulers speed depot runs while forest trails stay manual.",
+      "shift": "Autonomy grows reliable first on mapped, repeatable corridors and geofenced shuttles — shifting labor and cost savings to fixed hubs long before messy, unpaved environments.",
+      "connection": "Steady supply movement between northern Thailand clinics and official riverside depots could free paid staff during busy evacuation weeks. Past the paved road, however, mined footpaths and shifting night landings leave rescue operations entirely dependent on agile human guides and small boat crews.",
+      "question": "If automated hauling trims travel time to the paved depot, where do the real bottlenecks pile up on the final kilometer to the river?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "sky-views-map-sandbars-not-canopy-traps",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Daylight satellite passes clarify channels yet miss freshly mined paths.",
+      "shift": "Denser Earth observation and supervised vision-plus-language review tools help small agencies track visible terrain changes routinely, though open-world, real-time ground awareness stays out of reach.",
+      "connection": "Seasonal monsoon shifts reshape safe Mekong boat channels and wash out old bankside clearings every year. Faster daytime imagery helps Somsak's station chart flood-altered approaches before dusk — yet thick riverside canopy and darkness still hide freshly planted mines and waiting patrols along familiar footpaths.",
+      "question": "When daytime maps look crisp and clear, what keeps tired boat crews from trusting an old safe trail after nightfall?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "shelters-and-ids-shape-safe-landing",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Faster modular shelters welcome families whose ID status stays fragile.",
+      "shift": "Modular shelter systems scale faster in crises when funded, and more agencies trial portable digital IDs for services — though exclusion risk makes every registration rule deeply political.",
+      "connection": "Reaching the Thai bank ends only the first danger for minority villagers arriving from night sweeps with no papers. Rapid shelter kits can cut crowding and clinic strain near Somsak's station, yet strict digital ID checks risk turning away undocumented families or frightening them back toward unsafe crossings.",
+      "question": "What keeps an evacuation station welcoming at 2 a.m. when host-side aid programs ask for digital paperwork families do not carry?",
+      "sourceIds": [
+        "modular-shelter-2030",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "quiet-microgrids-replace-loud-generators",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Longer-lasting batteries keep clinics lit without noisy diesel engines.",
+      "shift": "Grid-forming inverters and multi-hour energy storage make renewable microgrids more capable of holding steady through outages without constant generator backups.",
+      "connection": "During tense Mekong night evacuations, rattling diesel generators near riverside aid posts draw unwanted attention across narrow water and burn scarce fuel. Quieter battery-backed clinics and charging sheds let Somsak's team keep radios, medical lights, and boat batteries ready through storm blackouts without broadcasting their location by sound.",
+      "question": "When a quiet clinic stays bright during a border blackout, how does the station protect that resource from both raids and overload?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "pooled-funds-replace-lost-boats-faster",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional response pools might restock lost boats if borders stay open.",
+      "shift": "A few regions build standing cross-border response funds and patchy shared alert networks — reducing delays between crises, though diplomatic friction still limits automatic cooperation.",
+      "connection": "Repeated interceptions force local clinics and volunteer boat crews along the Mekong to shut down rescue routes when confiscated gear cannot be replaced quickly. Standing pooled funds could restore medical boats and compensate crews sooner, yet quiet cross-border sensitivities can slow official payouts during acute sweeps.",
+      "question": "Who keeps a rescue corridor alive during the awkward weeks when neighboring officials agree on hunger relief but stall on safe passage?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-workshops-keep-rescue-boats-moving",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Provincial workshops could patch boat gear after costly interceptions.",
+      "shift": "Regional microfactories supply approved critical spares after disruptions, while open-source robotics designs lower barriers for small maintenance tools — still subject to safety checks and local skills.",
+      "connection": "When hostile patrols damage hulls, waterproof radio boxes, or medical crates, Somsak's station cannot wait weeks for specialty imports to clear customs. Local fabrication trims downtime so rescue corridors recover sooner — though night-safe motors, thermal optics, and dependable spare electronics still depend on wider supply lines.",
+      "question": "Which simple parts of a night evacuation kit should be repairable in a border town workshop before the next crossing season?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "frugal-beacons-risk-false-brush-triggers",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power trail markers spare batteries yet still trigger falsely.",
+      "shift": "Niche ultra-low-power chips pair with privacy-preserving on-device summaries to send sparse event flags without storing raw imagery or personal trails — though real-world clutter still causes errors.",
+      "connection": "Along dark Mekong footpaths, a seized beacon containing stored photos or route lists could endanger every guide who walked past it. Lean summary markers reduce exposure if patrols stumble across them, yet animals, windblown branches, or storm debris can still trigger false checks that waste risky boat launches.",
+      "question": "How much trust can a night boat crew place in a sparse anonymous ping when one mistaken launch risks an ambush?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "urban-transit-boom-skips-border-rivers",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Metro autonomous fleets will not solve dark border river crossings.",
+      "shift": "Electric air-medical corridors remain rare and metro robotaxis expand unevenly across well-mapped cities, leaving weather, liability, and rough terrain far outside routine commercial service.",
+      "connection": "Bright headlines about autonomous pickups and flying medical transfers can give distant funders the sense that evacuation logistics are becoming effortless. Along the northern Mekong, Somsak's network still relies on human boat crews, verified guides, and quiet local trust to bring trapped families safely to shore.",
+      "question": "When future transport breakthroughs serve mapped cities first, what guarantees rural rescue crews keep the boats and fuel they need?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

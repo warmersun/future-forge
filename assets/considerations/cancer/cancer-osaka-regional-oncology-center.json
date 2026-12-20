@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cancer-osaka-regional-oncology-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "dosing-aids-keep-signoff-on-oncologists",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Infusion wards might adopt dosing prompts while doctors still shoulder pause calls.",
+      "shift": "Through the late 2020s, software that drafts trend alerts while keeping human clinicians accountable remains more feasible than autonomous medical control. Liability rules and patient trust still center on the attending physician.",
+      "connection": "At Osaka Regional Oncology Center, Kenji Takahashi balances harsh systemic chemotherapy against tumor relapse whenever white blood cell counts dip or nerve pain spikes. Faster bedside prompts may organize lab trends before an emergency, yet Kenji still bears the human judgment of cutting a dose and risking regrowth.",
+      "question": "When an algorithm flags borderline toxicity mid-cycle, how much harder does it feel for an oncologist to push through or pause treatment?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "targeted-options-widen-unevenly",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Gentler targeted drugs may grow more common — yet miss most solid-tumor wards.",
+      "shift": "Targeted genetic and biologic therapies continue gaining approvals, yet they remain narrowly indicated and expensive. For many high-volume cancers, hospitals still depend on conventional drugs while waiting for broader, affordable options.",
+      "connection": "Kenji treats pancreatic and breast cancer patients whose bodies are worn down by systemic chemo that damages healthy nerves, marrow, and heart muscle. Even as headline approvals multiply for rare subtypes, uneven eligibility can leave most patients on his infusion floor facing familiar toxicity trade-offs.",
+      "question": "How do oncology teams explain to families why a gentler approved drug applies to the room next door but not their diagnosis?",
+      "sourceIds": [
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "vr-relief-covered-for-infusion-distress",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Insurers may cover calm VR modules to help patients endure painful infusions.",
+      "shift": "As more insurers reimburse structured virtual-reality therapy modules for pain and distress management, hospitals can offer non-drug relief options during long clinic visits. These tools improve comfort without altering the underlying biology of chemotherapy.",
+      "connection": "Exhaustion, pain, and nausea push families at Osaka Regional Oncology Center to abandon curative cycles before remission. Covered comfort sessions could help some patients tolerate scheduled infusions — though they cannot spare bone marrow, nerves, or heart tissue from systemic toxicity.",
+      "question": "When supportive care makes harsh treatment more bearable, how does a hospital tell resilience apart from pushing a body too far?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "home-wearables-catch-toxicity-sooner",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Home check-ins might spot chemo complications days before the next drip.",
+      "shift": "As hybrid remote consultations and continuous wearable care loops expand for chronic and outpatient care, hospital teams can watch vital signs and symptom trends between appointments. Programs still require human triage rather than automated diagnosis.",
+      "connection": "Osaka patients discharged between rounds of systemic chemotherapy often hide fatigue or wait too long before reporting fever, landing back in hospital beds mid-cycle. Earlier escalation could prevent severe crashes and keep schedules steadier — while shifting daily monitoring burdens onto tired families at home.",
+      "question": "When outpatient monitoring brings clinic alerts into a patient's living room, does recovery feel safer or more exhausting for the family?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "care-robots-free-nurses-for-toxic-reactions",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Supervised ward robots may lift supplies so nurses stay closer to fragile patients.",
+      "shift": "More hospitals are adopting supervised logistics and lift-assist robots to move linens, supplies, and equipment between wards while staff handle exceptions and bedside care. Unsupervised clinical generalists remain out of reach.",
+      "connection": "In aging Japan, stretched oncology nurses juggle heavy physical ward tasks alongside monitoring patients for sudden nerve pain, anemia, and organ strain. Offloading supply runs could give Osaka nurses more minutes at the chairside to spot dose-limiting toxicity early — before a patient drops out of treatment.",
+      "question": "When machines take over hauling carts down the oncology corridor, what human signs of exhaustion do nurses finally have time to notice?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "delivery-carriers-faster-on-screen-than-in-ward",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Promising delivery materials may look ready in labs years before hospital approval.",
+      "shift": "Faster AI screening shortlists novel polymers, responsive gels, and candidate carriers rapidly, yet wet-lab safety testing, pilot manufacturing, and human toxicity trials still move slowly behind digital predictions.",
+      "connection": "Kenji Takahashi's patients read eagerly about targeted delivery breakthroughs that keep strong drugs sealed until they reach a tumor. Digital speed creates hope — and friction — when exhausted families ask why Osaka's infusion ward still cannot offer a material stuck in years of real-world safety validation.",
+      "question": "How does an oncologist keep patients hopeful about safer delivery science without promising a timeline clinical trials cannot guarantee?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "healthspan-debates-raise-toxicity-bar",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Healthspan headlines may sharpen refusal of lifelong organ and nerve damage.",
+      "shift": "As frontier debates over extending healthy lifespan spill into public life, patients and insurers may weigh quality-of-life years more heavily alongside raw survival — even while clinical evidence for longevity claims stays uncertain.",
+      "connection": "Even patients who reach remission after harsh pancreatic or breast cancer regimens at Osaka Regional Oncology Center often carry permanent nerve damage and heart strain. Rising expectations for healthy aging could push families to question aggressive systemic doses sooner, forcing tougher trade-offs against tumor relapse.",
+      "question": "When patients measure success by healthy years ahead rather than remission alone, how does consent change before the first harsh cycle?",
+      "sourceIds": [
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    },
+    {
+      "id": "pharmacy-agents-speed-controlled-prep",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Supervised lab agents might cut waits for adjusted infusion bags.",
+      "shift": "Vision-and-language agents operating inside controlled lab and pharmacy rooms can assist with inventory checks, scheduling logs, and approved prep steps under human supervision, while open-ended clinical exceptions stay with pharmacists.",
+      "connection": "Dose cuts and emergency pauses force Kenji's team to recalculate infusion bags repeatedly, keeping sick patients waiting in hospital chairs for hours. Faster back-room prep trims tiring wait times during each visit — even though it cannot reduce the drug's systemic strain once the drip begins.",
+      "question": "If tailored doses reach the infusion chair faster, how much patient exhaustion actually comes from clinic waits versus the drug itself?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-spares-keep-infusion-pumps-moving",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional microfactories may prevent pump repairs from delaying chemo cycles.",
+      "shift": "As regional workshops produce limited inventories of approved critical spares after supply shocks, hospitals can replace broken clamps, stand brackets, and protective casings faster. Sterile, drug-contact components stay bound to certified manufacturers.",
+      "connection": "At Osaka Regional Oncology Center, even a brief infusion schedule delay gives surviving pancreatic tumor cells extra room to rebound. Local fabrication of ordinary mechanical parts cuts ward bottlenecks during disruptions, while preserving strict medical standards on anything touching a patient's bloodstream.",
+      "question": "Which pieces of an oncology ward's equipment can safely rely on local spare parts, and where must global medical certification never bend?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "quantum-drug-modeling-stays-far-from-bedside",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cloud quantum tools may aid pharma research long before regional wards feel relief.",
+      "shift": "Specialist quantum computing remains centered on cloud-hosted niches such as materials and molecular simulation for research partners — not general hospital computing or rapid bedside therapy design.",
+      "connection": "Patients watching national science coverage in Japan may expect fast breakthroughs in low-toxicity tumor drugs. In reality, hosted quantum modeling sits years upstream of clinical trials, leaving Kenji Takahashi and his current patients navigating today's systemic dosing compromises.",
+      "question": "When national research centers announce quantum-assisted drug leads, what does that actually change on a regional oncology ward this year?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "home-robots-ease-recovery-in-prepared-rooms",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Home-care robots may lighten fatigue only in apartments set up for them.",
+      "shift": "Better household robots can handle selected chores in controlled, pre-arranged rooms, yet broad unsupervised home assistance stays out of reach — especially for varied layouts and lower-income households.",
+      "connection": "Between painful infusions, Osaka patients and older spouses struggle with cooking, lifting, and cleaning while coping with anemia and nerve numbness. Controlled chore helpers could keep some households intact during treatment, yet compact urban flats and high prices may leave many families carrying that load alone.",
+      "question": "If home-care helpers work best in spacious, tidy rooms, which cancer patients get relief and which remain stretched thin at home?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "nanobot-hype-strains-trust-in-gradual-progress",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Stories of medical nanobots may erode patience with step-by-step safer dosing.",
+      "shift": "Nanoscale tools keep advancing sensors and manufacturing, yet claims of autonomous medical swarms circulating silently to erase disease remain speculative frontier talk rather than proven clinical care.",
+      "connection": "Families watching a loved one stop chemo over nerve pain naturally long for a clean, zero-toxicity breakthrough. Oversized promises about nanorobot swarms can breed frustration with Osaka's real, incremental work — lowering toxicity enough to finish curative cycles and prevent tumor relapse.",
+      "question": "How do clinicians protect public trust in modest, measurable drops in side effects when headlines keep promising flawless future machines?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

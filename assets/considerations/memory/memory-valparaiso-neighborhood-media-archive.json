@@ -1,0 +1,151 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "memory-valparaiso-neighborhood-media-archive",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "hillside-mesh-shares-rescued-reels",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clearer mesh rules could keep neighborhood videos moving offline after storms.",
+      "shift": "Spectrum and governance experiments make community mesh networks more practical for local disaster sharing, though they never guarantee free city-wide broadband. Neighbors still have to power relays and agree on stewardship.",
+      "connection": "In Valparaiso, storms and sudden hillside moves leave families carrying shoeboxes of scratched DVDs and cracked phones to Camila Rojas's library. Local offline links could let neighbors view or back up rescued clips without paying monthly mobile data fees — though steep hills, power dips, and volunteer upkeep still decide which blocks stay connected.",
+      "question": "When a coastal storm knocks out cell service across Valparaiso, which blocks can actually keep a shared local relay powered and dry?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-sorting-saves-cloud-bills",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline sorting could index shoebox photos without monthly cloud fees.",
+      "shift": "Smaller models and on-device chips make narrow offline assistants more practical on modest local hardware, trimming reliance on paid cloud subscriptions. Narrow tools still stumble on damaged files or obscure family context.",
+      "connection": "Even after Camila's volunteers copy data off dying memory cards, thousands of unlabeled weddings, murals, and street clips sit unsearchable in plain folders. Offline clustering on a modest library computer could cut recurring cloud bills and keep private faces off commercial servers — though older hardware still cannot coax files off corroded flash chips.",
+      "question": "When an offline desktop groups fifty unlabeled mural photos by street, who remembers the year and the painter before it fades for good?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "human-labeling-still-beats-auto-tags",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Auto-tagged albums still need neighbors to name the faces and dates.",
+      "shift": "Through the late 2020s, designs that keep people accountable and reviewing outputs remain more reliable than hands-off automation. Software can sort faster yet cannot guess private family history.",
+      "connection": "Valparaiso families drop off boxes after a death or move, often unsure which cousin appears in a peeling 1990s clip. Automated tagging can arrange dates and settings quickly, yet turning raw rescued folders into meaningful neighborhood history still depends on living relatives sitting beside volunteers to verify stories while they are still around.",
+      "question": "If volunteers speed through rescuing discs twice as fast, how does the library keep up with interviewing families before names are forgotten?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-tie-grants-to-custody",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "City culture grants may ask archives for auditable backup receipts.",
+      "shift": "As ledger-style tools move from speculation into routine public procurement, funders increasingly ask for verifiable accounting and clear custody logs. Stronger transparency can build public trust while adding reporting tasks for small teams.",
+      "connection": "Working-class neighborhoods in Valparaiso want proof that donated family tapes will not disappear into a forgotten city basement or a paid platform. Auditable custody logs could help Camila win municipal grants and neighbor confidence — yet extra paperwork takes precious volunteer hours away from rescuing fragile discs before they peel.",
+      "question": "What counts as reassuring proof to a Valparaiso family handing over its only wedding DVD — a digital receipt or a trusted neighbor's promise?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-guard-transfer-desks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper battery backup could stop blackouts from wrecking live copies.",
+      "shift": "Sliding battery pack costs make evening and backup power more affordable for clinics, libraries, and community sites, though recycling and fire safety still require care.",
+      "connection": "In Camila's coastal library, power blinks during winter squalls right in the middle of fragile multi-hour rips from scratched DVDs or dying phone batteries. Affordable backup packs keep transfer stations finishing safely without corrupting the last readable pass — turning erratic local grids from a steady archive killer into a manageable nuisance.",
+      "question": "How many irreplaceable family transfers fail quietly mid-copy before a small library budgets backup power ahead of extra hard drives?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "rigid-billing-bots-drop-unpaid-lockers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Automated billing workflows can speed library intake or lock out lapsed accounts.",
+      "shift": "Narrow multi-step agents handle routine forms, reminders, and logistics booking while escalating only unusual exceptions to humans. Everyday service runs faster yet leaves fewer patient clerks for messy payment slips.",
+      "connection": "Automated intake and scheduling could lighten the administrative load when post-storm shoeboxes pile up at Camila's desk. On the flip side, rigid automated renewal and expiry pipelines make it harder for working-class families juggling cash budgets to appeal to a human clerk before a cloud platform wipes an unpaid photo locker forever.",
+      "question": "When an automated reminder goes unanswered during a tight rent month, how many chances does a family get before twenty years of photos vanish?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "satellite-views-pair-with-street-clips",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Town satellite maps could turn old home videos into neighborhood evidence.",
+      "shift": "Near-real-time Earth observation becomes routine for smaller cities able to afford and act on imagery, showing roof, slope, and mural changes overhead. Overhead pictures miss ground-level voices and lived stories.",
+      "connection": "Valparaiso lives with steep hills, shifting murals, and memories of past fires and storms. Pairing official satellite timelines with residents' rescued phone clips lets Camila's archive document both what vanished from the skyline and what life sounded like on those corners — giving families civic memory as well as personal keepsakes.",
+      "question": "When city maps show where a hillside burned or rebuilt, whose street-level videos get saved alongside them to tell what actually happened?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "portable-ids-risk-new-lockouts",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable digital IDs could streamline family claims — or block older donors.",
+      "shift": "More cities trial portable digital IDs for accessing public and municipal services, where exclusion risk makes system design political rather than purely technical.",
+      "connection": "Locked cloud links already trap half a century of Valparaiso history behind dead passwords and phone numbers nobody keeps. If municipal archives begin requiring portable digital credentials to claim or restrict donated family albums, elders without current IDs or phones could find themselves locked out of their own shoeboxes all over again.",
+      "question": "If future access depends on a single digital ID, how does a grandmother with no smartphone unlock her late husband's rescued tapes?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "summary-tags-balance-access-and-privacy",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Privacy-first browsing could open local history without exposing private lives.",
+      "shift": "On-device aggregation and proofs reduce raw exposure of footage and audio while still letting systems surface agreed summaries. Family and community consent still decides what may be shared.",
+      "connection": "Cracked phones handed to Camila often mix priceless street murals and public parades with intimate kitchen videos and kids' birthdays. Keeping private frames shielded while sharing high-level tags of era, block, and event lets researchers and neighbors explore Valparaiso's history without forcing families to expose everything online.",
+      "question": "Who gets to draw the line inside a donated phone between Valparaiso's shared street history and a family's private living room?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "cheap-inference-hides-real-upkeep-bills",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper AI still will not erase ongoing bills to keep archives readable.",
+      "shift": "Even as inference grows less expensive, electricity, bandwidth, storage hardware, and skilled helpers keep truly free universal computing out of reach. Long-term upkeep still favors well-funded institutions.",
+      "connection": "Working-class families in Valparaiso turn to Camila precisely because endless monthly cloud subscriptions eat into grocery money. Lower software prices may help volunteers tag files more cheaply, yet paying for replacement drives, dehumidified shelves, and electricity decade after decade still determines which neighborhoods keep their history alive.",
+      "question": "If every family cannot afford perpetual hosting bills, who quietly ends up deciding which Valparaiso blocks deserve permanent memory?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "microfactories-revive-dead-disc-readers",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Local fabrication shops could replace brittle gears in old camcorders.",
+      "shift": "More towns may run agile microfactories for small runs of approved replacement spares after supply disruptions, though electronics themselves stay harder to recreate than mechanical parts.",
+      "connection": "Shoeboxes of old discs, camcorders, and memory-card readers pile up at Valparaiso's library when one snapped plastic tray or obsolete shell halts rescue work. Regional fabrication could print replacement housings and gears to keep legacy readers turning — even though dead flash memory cells and lost cables still need other fixes.",
+      "question": "Which rescue delays come from broken plastic parts a local shop could print, and which come from dead chips nobody can rebuild?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "space-clouds-stay-marketing-hype",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Off-planet cloud promises still leave archive decay as a ground-level job.",
+      "shift": "Most computing and storage infrastructure is expected to stay on Earth, with space-based data centers remaining marketing talk rather than reliable municipal service. Everyday local maintenance still carries the real risk.",
+      "connection": "Big promises about indestructible clouds floating above Earth can distract small donors from the unglamorous realities inside Valparaiso's coastal air: humidity warping discs, cracked flash drives, and expired subscriptions. Waiting for a futuristic vault risks losing another decade of weddings and murals right here on the hillside.",
+      "question": "How do you persuade donors to fund ordinary local backup care today when slick headlines promise eternal vaults far off the ground?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

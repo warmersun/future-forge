@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "poverty-dharavi-leather-and-recycling-guild",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "human-signoff-still-gates-export-batches",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Export buyers keeping human inspectors in charge still leave pooled lots waiting.",
+      "shift": "Through the late 2020s, supply-chain teams are expected to keep humans accountable for quality exceptions rather than trusting fully automated clearance. That protects buyers against costly errors while keeping small suppliers dependent on scarce human sign-offs.",
+      "connection": "At Mumbai's Dharavi Leather & Recycling Guild, Ramesh Solanki represents skilled family workshops whose bags and sorted plastics meet export grades daily. Without a trusted local reviewer willing to sign off on dye lots and seam tolerances before pickup, large retailers still route orders through brokers who capture most of the price.",
+      "question": "When an export buyer refuses automated sign-off on leather bags, who near Dharavi holds enough trust to vouch for twenty small rooms?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-phone-checks-catch-bad-stitches",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Ordinary handsets could spot mixed plastics or uneven seams inside noisy rooms.",
+      "shift": "Smaller on-device models make narrow offline visual checks realistic on modest phones without relying on steady broadband. They cannot certify full export compliance alone, yet they can flag obvious defects right on the workbench before goods leave the floor.",
+      "connection": "Dharavi's cramped multi-story family workshops deal with flaky indoor signal and tight margins where one rejected trial order wipes out weeks of rent. Catching a miscut strap or wrong resin grade before pickup shifts power slightly away from brokers who currently mark down entire sacks over a handful of flawed pieces.",
+      "question": "Who gains more when quality checks happen on the workshop floor: the artisan avoiding unfair markdowns, or the buyer tightening specs?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "automated-intake-filters-informal-shops",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated buyer portals might screen out unregistered workshops before anyone looks.",
+      "shift": "As narrow multi-step software takes over routine procurement tasks like vendor onboarding, tax-form validation, and order booking, suppliers missing standard digital fields risk automatic rejection before a human sourcing manager ever sees sample work.",
+      "connection": "Ramesh's guild pools family workshops that often lack formal tax addresses or audited invoices even while supplying major global brands indirectly. Faster buyer automation could quietly harden market exclusion — rewarding formal middlemen who possess the right paperwork rather than the artisans actually stitching the leather.",
+      "question": "When software rejects a workshop for a missing tax field, how can skilled family makers prove their craft still belongs on the bid list?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "shared-delivery-proof-cuts-payment-wait",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Transparent delivery logs could shrink the gap between finishing bags and pay.",
+      "shift": "Simple shared ledgers are moving away from hype toward ordinary procurement rails that record verified handoffs and split payouts across multiple suppliers automatically once deliveries clear.",
+      "connection": "Delayed cash payments and layered broker markups keep Dharavi's leather stitchers and plastic sorters living close to rent day despite steady export demand. Direct split invoicing tied to delivery proof could let pooled micro-workshops collect earnings promptly instead of borrowing against thin piece-rates while brokers hold the buyer's money.",
+      "question": "Once a bulk order arrives at the buyer's dock, what slows a guild's payout more: missing proof of delivery or broker control of the invoice?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-sorting-rigs-pressure-hand-grades",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Lower-cost sorting gear could help industrial yards undercut hand-sorted plastics.",
+      "shift": "Maturing open robotics designs lower the cost of building narrow, repairable sorting and light-assembly machines, though safety rules and floor space still constrain deployment. Larger warehouses can adopt them faster than cramped family units.",
+      "connection": "Ramesh's recycling workshops compete on speed and accuracy inside narrow Dharavi lanes where big machinery simply cannot fit. Cheaper automated sorting rigs in suburban Mumbai parks could compress piece-rates paid for manual sorting — unless guild members can pool space or specialize in high-grade materials machines still miss.",
+      "question": "If mid-sized recycling yards get cheaper sorting machines, which parts of Dharavi's plastic work stay valuable and which lose margin first?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "faster-material-specs-shift-scrap-value",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "New polymer blends could change what export buyers pay for recycled plastic.",
+      "shift": "Faster AI-assisted materials screening is bringing new alloys, coatings, and polymer blends into trials more rapidly, even though factory scale-up and real-world durability tests still lag behind model predictions.",
+      "connection": "Dharavi recyclers already lose revenue whenever buyers doubt the consistency of mixed plastic bales. Faster shifts in retail packaging and coated textiles could raise value for cleanly documented single-grade feedstock — while turning unsorted mixed scrap harder to move if local sorters lack timely word on new resin specs.",
+      "question": "Who tells an informal sorting room in Mumbai when a global brand quietly changes the plastic blend it will pay for next season?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "packing-hubs-hold-new-bargaining-power",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Supervised packing hubs could turn tiny family batches into export-ready orders.",
+      "shift": "Vision-and-language assistants working inside controlled warehouse spaces are expected to assist with routine counting, sizing checks, and label verification under human supervisors, lowering the effort needed to consolidate small lots accurately.",
+      "connection": "Large retailers cancel trial contracts when pooled Dharavi micro-workshops miss consistent sizing or delivery counts. Shared packing rooms equipped for fast batch verification could cut order rejections dramatically — yet whoever owns that hub, whether a guild cooperative or a new contractor, gains real power over what artisans earn.",
+      "question": "When twenty family workshops depend on one packing room to clear export checks, who keeps the hub operator from becoming the new broker?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-split-longtime-and-new-makers",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable city IDs might formalize established rooms while skipping migrant hands.",
+      "shift": "More cities are piloting portable digital identities so informal residents can reach public services and formal contracts. Because access rules remain political, verification schemes often recognize settled households sooner than temporary workers.",
+      "connection": "Many Dharavi workshops operate out of long-standing family spaces staffed alongside seasonal migrant stitchers. A portable credential could help Ramesh's guild prove stable workshop capacity to formal buyers and insurers without a commercial lease — or split the lane if newcomers cannot qualify to join the verified pool.",
+      "question": "If direct buyer contracts require portable worker IDs, what happens to skilled seasonal stitchers working beside family owners?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-jigs-keep-export-tolerances",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Shared local pattern jigs could help small rooms hit tight export measurements.",
+      "shift": "Regional microfactories producing reviewed short-run components make it easier for small workshops to order custom dies, fixtures, and replacement machine parts without investing in costly factory-scale tooling.",
+      "connection": "Order rejection hits Dharavi's leather guild hardest when five family workshops cut the same bag panel slightly differently by hand. Affordable local cutting jigs and spare machine brackets help tiny rooms match retail tolerances consistently — though someone still has to maintain shared patterns and replace worn pieces on time.",
+      "question": "What keeps twenty independent workshops willing to use the same cutting pattern when each family guards its own speed and habits?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "private-batch-proofs-protect-family-rooms",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Summary-only batch proofs could answer buyers without filming family homes.",
+      "shift": "Privacy-preserving sensing tools that aggregate counts and conditions on the device allow organizations to confirm agreed metrics without streaming raw video feeds from workplaces. Community consent still determines whether firms accept less invasive proof.",
+      "connection": "In Dharavi, workrooms double as family living spaces, and residents have sharp reasons to fear eviction drives or surprise inspections if raw footage leaves the lane. On-device counts confirming clean sorting or batch output let workshops satisfy ethical-sourcing audits without turning homes into live surveillance desks for distant buyers.",
+      "question": "Where does a global brand's right to verify fair conditions end when the workshop table sits inside a family's home?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "mapped-arteries-tighten-pickup-windows",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Automated dispatch on wide roads might penalize handcarts from tight lanes.",
+      "shift": "As fixed-route autonomy normalizes first and selected metro ride-fleet zones expand unevenly, urban logistics may concentrate timed drop-offs along mapped arterial roads where predictable traffic lets fleets run tighter schedules.",
+      "connection": "Dharavi's workshops sit off crowded lanes too narrow for vans, moving finished leather goods and sorted plastic sacks outward by handcart to main roads. Tighter arterial pickup slots could force extra waiting fees or rushed penalties on pooled orders — leaving well-placed highway consolidators with a built-in scheduling advantage.",
+      "question": "If main-road trucks wait only ten minutes for a pooled load, who pays when a handcart stalls in narrow lane traffic?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "digital-broker-risk-from-unequal-compute",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Unequal bandwidth and power risk replacing cash brokers with digital ones.",
+      "shift": "Even as digital tools get cheaper and longer-duration backup storage expands, gaps in reliable electricity, bandwidth, and software skills keep high-end digital access uneven across urban districts.",
+      "connection": "Ramesh's guild could break free of traditional piece-rate middlemen only to watch tech-savvy compliance agencies take a new cut for uploading batch files, managing buyer portals, and holding backup power during Mumbai monsoon outages. True direct selling depends on keeping everyday tools light enough for family rooms to own directly.",
+      "question": "If small workshops still need an outsider to run software and buyer portals, how much of the old broker markup actually disappears?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    }
+  ]
+}

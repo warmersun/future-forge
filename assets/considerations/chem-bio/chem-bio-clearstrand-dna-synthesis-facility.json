@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "chem-bio-clearstrand-dna-synthesis-facility",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "boston-review-queue-keeps-human-liability",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated flags still leave ClearStrand staff legally holding the final call.",
+      "shift": "Through the late 2020s, designs that keep humans accountable remain the realistic default over hands-off automation slogans. Biosecurity insurers and regulators may still expect a named reviewer to sign off whenever an unusual order is cleared or refused.",
+      "connection": "At ClearStrand DNA Synthesis in Boston, Dr. Hannah Cho faces pressure to speed past manual review queues without letting a rewritten toxin slip out. If accountability stays glued to human biosecurity analysts, rising order volumes could push more fatigue onto the exact desk meant to catch disguised threats.",
+      "question": "When every cleared flag still needs a human signature, what breaks first during a week of record biotech orders?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "procurement-bots-split-gene-orders",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Buying assistants could scatter related DNA orders across competing vendors.",
+      "shift": "As narrow workflow agents begin handling routine lab procurement and logistics booking automatically with humans only on exceptions, research groups may route gene fragments across whichever suppliers promise the lowest price or shortest turnaround.",
+      "connection": "ClearStrand relies on order patterns to notice when an unverified buyer pieces together something risky. If ordinary university and startup purchasing software starts splitting harmless orders across Boston vendors by default, Hannah's desk faces noisier traffic that hides deliberate evasion inside normal commerce.",
+      "question": "How does a compliance team tell a suspiciously split order apart from routine automated bargain-hunting?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "hospital-turnaround-raises-speed-bar",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Same-day hospital labs may lose patience with multi-day synthesis holds.",
+      "shift": "Equipped clinics can increasingly run pathogen sequencing in hours rather than days, while rare gene-therapy approvals slowly expand. Faster clinical workflows raise expectations across every upstream supplier even as expert interpretation remains scarce.",
+      "connection": "Boston hospitals and university researchers are ClearStrand's core honest customers, and they already threaten to leave for unscreened suppliers if screening adds multi-day waits. Faster verification reads could help Hannah confirm printed vials sooner, yet external impatience with holds could still drive up Research Delays.",
+      "question": "Once nearby hospitals expect results in hours, how long will a medical team wait for a safety hold before switching vendors?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "wet-lab-lag-swamps-novel-orders",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Novel protein orders could outpace anyone's ability to test them safely.",
+      "shift": "AI-assisted discovery proposes candidate designs and experiments far faster than wet labs and field teams can verify them. That gap leaves an expanding pile of plausible biological shapes with no experimental safety record behind them.",
+      "connection": "Hannah's standard pathogen list already missed an unfamiliar order that folded into a regulated toxin. If legitimate Boston researchers submit far more AI-rewritten sequences that look brand new on paper, ClearStrand's analysts face more ambiguous calls with no wet-lab truth to anchor them.",
+      "question": "Who should absorb the wait when a brand-new gene design has no real-world safety evidence yet?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "grant-buyers-demand-screening-proofs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Major research funders could start paying only for verified-screened DNA.",
+      "shift": "As tamper-evident ledgers settle into ordinary civic and institutional procurement, grant agencies and hospital purchasing offices may move toward transparent supply proofs showing every order passed agreed compliance checks.",
+      "connection": "Right now, ClearStrand risks losing price-sensitive clients to unscreened competitors if thorough vetting slows shipping. Standard procurement rules requiring verifiable screening receipts could turn rigorous biosecurity from a commercial penalty into an advantage — provided audit trails do not leak proprietary drug sequences.",
+      "question": "Which buyers around Boston could move the whole gene-printing market simply by demanding proof of screening on every invoice?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "uneven-compute-splits-vendor-rigor",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Unequal compute budgets could divide careful printers from cheap ones.",
+      "shift": "Even as inference gets cheaper, energy, bandwidth, and specialist staffing keep heavy computing unequal across organizations. Larger well-funded sites can afford deeper automated analysis while smaller operators cut corners to keep margins intact.",
+      "connection": "ClearStrand's threat grows whenever outdated screening persists anywhere in the commercial gene-printing market. If big Boston hubs adopt costly function-level checks while budget labs stay stuck on cheap text matching, Screening Lag simply migrates to whichever vendor refuses to pay the compute bill.",
+      "question": "When thorough safety screening costs more to run than text matching, who stops customers from choosing the cheaper door?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "lab-agents-multiply-weekly-order-volume",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Supervised lab agents could flood synthesis queues with far more variants.",
+      "shift": "Multimodal agents operating approved tools inside controlled labs expand through the end of the decade, while debate intensifies over broadly capable systems that still face strict safety and governance limits. Controlled research teams gain faster iteration cycles without fully unsupervised freedom.",
+      "connection": "More automated bench loops across Kendall Square startups mean each small team can design and request dozens of modified gene variants where it once ordered one. ClearStrand could gain steady new revenue, yet a steeper jump in daily order complexity strains both Hannah's screening capacity and Missed Threats.",
+      "question": "How does a biosecurity review team scale up when a ten-person startup starts ordering like a hundred-person lab?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "shared-alerts-leave-offshore-gaps",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional alert sharing could close local blind spots yet leave offshore exits.",
+      "shift": "Better shared early-warning networks and rare standing response funds with transparent rules help cooperating regions swap warnings faster, though coordination stays patchy and never becomes automatic worldwide.",
+      "connection": "If ClearStrand catches a disguised toxin order in Boston and flags it across cooperating partners, other domestic labs stop duplicating the risk. Still, buyers determined to bypass strict screens can look toward vendors outside the participating alert network, shifting the threat without erasing it.",
+      "question": "How much safer does a strict Boston screening standard make everyone if a buyer can still order outside the alert network?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "privacy-proofs-ease-pharma-ip-fears",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Zero-exposure checks could help cautious drugmakers stay with screened labs.",
+      "shift": "Improved on-device aggregation and cryptographic proofs make it easier for organizations to share agreed pass-or-fail summaries without handing over raw proprietary records. Participants still have to consent to what leaves their walls.",
+      "connection": "ClearStrand's strictest rule is confidential fast turnaround: pharma clients walk away if biosecurity screening risks leaking valuable drug IP. Wider comfort with summary-only verification could lower corporate resistance to deeper threat checks — letting Hannah raise safety bars without losing mainstream customers.",
+      "question": "What exact proof would a pharmaceutical lawyer accept before trusting an outside threat check with an unpatented sequence?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "quantum-pilots-distract-from-routine-budgets",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Quantum research hype could skew biotech boards away from today's screens.",
+      "shift": "Early point-to-point quantum link trials leave labs and cloud-hosted quantum specialists tackle narrow molecular optimization problems. Both remain specialized tools rather than general workplace infrastructure.",
+      "connection": "Around Boston's research corridor, executive excitement over future quantum links or molecular simulation could tempt ClearStrand leadership to wait for next-decade breakthroughs instead of funding messy screening upgrades, reviewer hires, and threat-list maintenance right now.",
+      "question": "When future computing headlines sound effortless, who defends the unglamorous budget needed to stop today's rewritten orders?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "local-fabrication-shifts-small-batch-demand",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Stronger local lab tooling could pull some small jobs out of central hubs.",
+      "shift": "Regional microfactories make critical mechanical spares easier to source after supply shocks, while nanoscale manufacturing improves selected industrial sensors — even as autonomous medical nanobot swarms stay firmly speculative.",
+      "connection": "ClearStrand improves its own quality checks with better precision sensors, yet easier local upkeep of specialized lab hardware also lets some institutions handle more small workflows in-house. Every shift away from big centralized facilities narrows how much order traffic passes under Hannah's screened roof.",
+      "question": "If fewer routine orders pass through big commercial synthesis centers, where does community oversight live next?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    },
+    {
+      "id": "terrestrial-limits-bind-screening-growth",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Screening centers still face earthly power bills, not effortless space clouds.",
+      "shift": "Despite loud marketing around orbital data centers, most serious computing stays on the ground, and ultra-low-power neuromorphic chips fit only narrow sensing niches rather than replacing heavy server racks.",
+      "connection": "As AI-assisted biology keeps pushing harder screening workloads onto ClearStrand, Boston electricity prices, local cooling, and data-governance rules stay the real constraints on Hannah's facility. Betting on frictionless off-world compute would leave ordinary terrestrial budgets unprepared.",
+      "question": "If compute stays firmly anchored on Earth, how should a city hub balance screening power demand against fast customer turnaround?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

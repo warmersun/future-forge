@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "refugees-goma-border-reception-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-rules-turn-vans-into-relays",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clearer mesh rules could let passing relief vans carry roster updates between posts.",
+      "shift": "Spectrum and governance experiments make local radio-mesh setups more practical for disaster zones where commercial towers drop out. Local agreements still decide who maintains relays, holds keys, and takes responsibility when messages collide.",
+      "connection": "Along the Goma Border Reception Corridor, weak cell signal leaves Red Cross checkpoints trading paper clipboards days after nighttime crossings. Letting passing supply vans sync encrypted arrival notices could shorten how long separated parents and children sit in different camps wondering if the other survived.",
+      "question": "When rival agencies share one local relay link, who decides what data travels first after a chaotic crossing?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-matching-raises-mistake-stakes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline name matching could speed tracing — while sharpening the cost of a bad match.",
+      "shift": "Smaller on-device models make field assistants realistic without live cell coverage, yet supervised human oversight stays mandatory anywhere a mistake carries severe personal risk.",
+      "connection": "Celine Mukamana's team fights mismatched spellings and dialects across crowded checkpoints where frightened children may not know an official family name. Faster phonetic matching could flag promising leads offline in minutes — yet releasing a child requires slow, careful human verification so nobody goes home with the wrong adult.",
+      "question": "Where does quick computer matching end and slow, trusted caseworker verification always have to begin?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-views-expose-roadside-clusters",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Sharper satellite maps spot off-road families faster — and widen exposure risks.",
+      "shift": "Cheaper satellite uplinks and denser Earth observation let agencies detect remote environmental changes and temporary settlements far from cell towers, even while broader imagery availability increases sensitivity over who else can inspect the map.",
+      "connection": "Along the eastern DRC border, food and blanket trucks often miss newly formed groups camped off the main muddy highway. Better overhead visibility could guide urgent medicine and blankets to blind spots sooner — yet families refuse to be mapped openly if armed groups could read the same routes.",
+      "question": "How do relief teams spot hidden roadside clusters quickly without publishing a map that endangers the people inside them?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "siloed-agents-freeze-rival-rosters",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Agencies automating separate forms might make cross-camp matching even harder.",
+      "shift": "As narrow multi-step agents automate intake queues, transport bookings, and donor reports inside single organizations, each group speeds up its own paperwork while proprietary schemas can harden barriers between partners.",
+      "connection": "Celine already wrestles with isolated spreadsheets kept by different relief groups working the same Goma checkpoints. If each agency rushes to automate its own intake without agreeing on shared fields, food logistics may look slicker on donor slides while separated families stay trapped between incompatible databases.",
+      "question": "What shared agreement between rival relief groups matters more than making any single agency's form faster?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "aid-ledgers-spot-hub-bottlenecks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent supply logs could expose why relief piles up at main border hubs.",
+      "shift": "Plain civic-ledger rails in humanitarian procurement make handoffs and warehouse totals easier to audit without speculative hype. Detailed route logs also carry real operational sensitivity wherever armed actors monitor convoys.",
+      "connection": "Supplies currently stall at Goma's main hubs while smaller roadside settlements wait days without blankets or medical kits. Verifiable dispatch totals could pressure depots to push stock outward sooner — provided shipment logs hide exact coordinates and vulnerable camp populations from outside eyes.",
+      "question": "Which delivery facts should donors be able to audit publicly, and which details must stay sealed to protect families?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "paved-route-automation-skips-mud-tracks",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Cheaper electric hauling on paved corridors might leave muddy side roads behind.",
+      "shift": "Falling battery prices and fixed-route autonomy improve reliability first on mapped, predictable highway loops between large depots, leaving rough, unpaved last-mile routes dependent on conventional transport.",
+      "connection": "Sudden fighting pushes displaced families down washed-out dirt tracks far from Goma's paved main corridor after dark. Faster trunk deliveries between regional warehouses help keep main hubs full, yet still do nothing to cross a flooded gully where families camp without tarps or clean water.",
+      "question": "When main depots fill faster, what keeps aid from pooling on the pavement while families wait past the mud?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "anonymous-counts-ease-registration-fear",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Anonymous arrival counts could route food without demanding anyone's name.",
+      "shift": "On-device aggregation tools let local sensors report summary counts instead of raw photos or searchable identity logs, though communities still need clear consent over how anything gets placed and used.",
+      "connection": "At the Goma corridor, terrified families skip registration desks whenever they worry central rosters could leak locations to armed groups. Separating urgent food and blanket allocation from personal identity lets relief teams size overnight surges honestly while earning trust to handle tracing privately.",
+      "question": "How much aid can reach arriving families on anonymous headcounts alone before any personal record is even asked?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "pooled-funds-push-digital-id-rules",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Cross-border response funds might expect digital IDs from people who fled without papers.",
+      "shift": "Regional disaster funds and portable digital identity pilots increasingly pair transparent aid payouts with verification checks to limit duplication. Because inclusion is political, rigid enrollment rules risk shutting out the most vulnerable.",
+      "connection": "Families fleeing eastern DRC fighting in the dark rarely carry ID cards — and some rightly fear biometric databases that could outlive the truce. If pooled emergency funding treats digital enrollment as the ticket to rations, Celine's teams face an impossible choice between losing funds or turning families away.",
+      "question": "What low-data fallback keeps unregistered parents and unaccompanied children fed when pooled funds demand proof of reach?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "shared-alerts-give-checkpoints-lead-time",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional early-warning alerts could give tracing posts hours before crowds hit.",
+      "shift": "Patchy early-warning meshes linking weather, movement, and partner reports improve advance notice between cooperating agencies, even though cross-border coordination remains uneven and never triggers aid automatically.",
+      "connection": "When sudden rain washes out roads the same night new fighting drives arrivals toward Goma, Red Cross checkpoints are caught blind with too few blankets and tracing staff. Even a few hours of reliable shared warning lets Celine stage child-friendly waiting spaces before separated families scatter after dark.",
+      "question": "With four hours' warning of a nighttime crossing surge, what gets staged first so fewer children slip out of sight?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "air-mobility-hype-skips-border-realities",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Grand air-delivery headlines might overlook small routes that beat washed-out roads.",
+      "shift": "Heavy urban air-mobility corridors remain rare and tightly limited to well-funded VIP or hospital transfers, keeping mass aerial fleets far outside routine humanitarian logistics.",
+      "connection": "When muddy eastern DRC tracks strand aid trucks, outsiders often picture large airborne hubs rescuing whole corridors at once. Betting tight budgets on rare, expensive aircraft would divert money from smaller surveyed resupply drops, motorbikes, and local porters who actually reach shifting roadside camps.",
+      "question": "What ordinary transport options deliver the most blankets per dollar when main highways wash out overnight?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "low-power-relays-survive-blackout-weeks",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power checkpoint gear could stay online through long rainy-season outages.",
+      "shift": "Niche low-power sensing and edge chips stretch small battery packs far longer than standard computers, though they handle only narrow tasks and still need technicians for physical repairs.",
+      "connection": "During weeks of heavy cloud and stalled fuel convoys along the Goma corridor, even small solar chargers struggle to keep laptops alive for evening tracing logs. Low-power offline nodes let border posts stay reachable for basic family-reunification alerts without competing for scarce generator fuel.",
+      "question": "Which critical tracing tasks need to survive on a tiny battery pack when every camp generator runs out of fuel?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "clearing-rigs-still-need-local-crews",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous road rigs still stall without local crews and safe passage.",
+      "shift": "Disaster rebuilding brings more remotely guided clearing and earthmoving machines, yet work stays strictly under human command — never unsupervised swarms capable of navigating messy, contested terrain alone.",
+      "connection": "Washed-out culverts and shifting crowds along the Goma Border Reception Corridor defy neat maps and remote joysticks. Even with heavier machinery available regionally, reopening aid routes depends on local drivers who know soft shoulders — and on human diplomacy that keeps checkpoints safe to cross.",
+      "question": "When a machine cannot tell a safe shoulder from a flooded ditch or read checkpoint tensions, who stays on the road to decide?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "maternal-kasese-rural-health-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-checklists-guide-junior-night-shifts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Junior clinic staff might lean on offline phone guides during quiet night shifts.",
+      "shift": "As smaller models run locally on basic handsets without live cell service, rural health systems may hand out narrow step-by-step checklists for routine observation. Clinical accountability still sits with the licensed midwife signing the chart.",
+      "connection": "At Kasese Rural Health Center, Grace Kabugo's small night team currently relies on visual guesses to judge blood loss after birth. Offline prompts could give junior assistants steadier footing when a senior midwife is busy — yet Grace remains responsible if a prompt misses quiet early shock.",
+      "question": "When an offline checklist disagrees with a tired midwife's bedside judgment at 2 a.m., which one does the night shift follow?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-doctor-backup-meets-blackouts",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Town obstetricians might be expected to advise rural deliveries by phone.",
+      "shift": "As hybrid remote consults become ordinary across district health networks, referral hospitals may ask overworked rural nurses to call in before dispatching scarce ambulances. Last-mile reliability still breaks down whenever power outages drop local towers.",
+      "connection": "Kasese sits three hours over mountain roads from the nearest blood bank, and district power fails several times a week. Easier specialist calls could steady Grace's staff during tense nights — except a blackout that kills phone charging and cell links leaves solo midwives back on their own right when hemorrhage strikes.",
+      "question": "What happens to referral trust when a clinic policy expects a phone consultation during a storm that cuts off the tower?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "home-monitor-kits-raise-ward-expectations",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Families might expect closer tracking after seeing monitored maternal kits nearby.",
+      "shift": "As supervised maternal monitoring programs expand from pilot towns into wider health services, mothers and relatives may begin treating continuous postpartum observation as normal care rather than an exception reserved for city hospitals. Alerts still depend on staffed clinics ready to act.",
+      "connection": "At Grace's clinic, postpartum bleeding often goes unnoticed until a mother's symptoms turn urgent. Stronger family expectations for attentive monitoring could bring respectful care higher on the district agenda — while adding strain to tiny night shifts that cannot watch every bed at once without dependable supplies.",
+      "question": "If monitoring tools make early bleeding visible sooner, how does a short-staffed ward decide which mother gets the nurse first?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "cheaper-storage-shifts-cold-chain-blame",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "District supervisors might stop accepting power cuts as an excuse for spoiled drugs.",
+      "shift": "Falling battery prices and steadier grid-forming microgrid controls make off-grid clinic power more attainable for regional budgets. Yet battery recycling, safe disposal, and replacement planning still fall heavily on local facilities after initial installation.",
+      "connection": "In Kasese, the district power line drops several times a week, ruining refrigerated clotting medicines before emergencies arrive. Easier backup storage could keep stock intact — while shifting scrutiny onto Grace's clinic to explain any lost batch once donors assume off-grid power is a solved problem.",
+      "question": "Once a clinic receives solar backup, who pays to replace worn batteries before spoiled clotting stock returns?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "lab-shortlists-outpace-heat-stable-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Faster drug and packaging screening could outpace proof in warm rural clinics.",
+      "shift": "As digital screening helps labs shortlist new heat-tolerant formulations and insulated packaging materials faster, vendors may promote promising options well before slow field stability studies finish in humid, off-grid clinics.",
+      "connection": "Kasese's off-grid heat survival constraint means any clotting medicine stored on site must hold potency without constant refrigeration. Pressure to adopt cheaper, newly hyped shelf-stable options before rigorous field verification risks leaving Grace with weak vials during a late-night emergency.",
+      "question": "Who signs off that a heat-stable medicine still works after a hot month inside a Kasese clinic cabinet?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "supply-ledgers-expose-rural-drug-loss",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Donor tracking rails could turn every spoiled clotting vial into a logged audit item.",
+      "shift": "As transparent procurement ledgers become standard in aid-funded health supply chains, ministries and donors may track medicines box by box from central stores to rural clinics. Better visibility curbs diversion while adding reporting work at the edge.",
+      "connection": "Grace Kabugo's staff already juggle dozens of births a week alongside cold-chain failures caused by weekly grid outages. Timestamped stock logs could help prove Kasese truly ran short instead of losing vials to neglect — or saddle exhausted midwives with extra nightly reconciliation forms.",
+      "question": "How do you keep medicine accounting transparent without pulling midwives away from mothers during busy nights?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "city-ward-robots-widen-rural-staff-gap",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Lighter workloads in city hospitals might make rural night posts harder to fill.",
+      "shift": "As supervised logistics and lift-assist robots begin handling supply runs inside well-funded urban referral hospitals, nurses in cities may face less physical fatigue on long shifts. Small rural centers rarely see those investments.",
+      "connection": "Kasese already risks losing experienced midwives to burnout when repeated emergencies overwhelm tiny overnight teams. Even indirect relief in large Ugandan hospitals can tilt job choices further away from mountain clinics unless rural postings offer safer conditions, reliable power, and stronger backup.",
+      "question": "What keeps a skilled midwife choosing Kasese when better-equipped city wards offer lighter physical shifts?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "satellite-road-maps-warn-blood-depots",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared rain and road maps could warn blood depots before mountain routes wash out.",
+      "shift": "Denser Earth-observation coverage paired with regional early-warning sharing lets district planners see heavy rain bands and landslide zones hours earlier. Action still depends on local depots agreeing to pre-position stock before roads close.",
+      "connection": "When severe bleeding hits Kasese after a storm, a three-hour mountain drive to the nearest blood bank can turn far longer. Earlier visibility into blocked passes could trigger advance resupply runs — unless scarce matched blood stays locked inside bigger town hospitals waiting for their own surges.",
+      "question": "When a storm threatens the mountain road, who gets first claim on limited blood packets before passes close?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "regional-workshops-keep-fridges-running",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "District parts workshops might keep clinic cooling gear out of the scrap heap.",
+      "shift": "If regional microfactories routinely produce small approved replacement parts after supply delays, rural health centers could repair broken latches, tubing clips, and monitor mounts in days instead of waiting months for imported spares. Medical-contact parts still require strict certification.",
+      "connection": "In Western Uganda, a single cracked fridge seal or broken mounting bracket can knock out clotting-drug storage across several busy weeks. Local fabrication cuts downtime on ordinary hardware — though sterile clinical supplies and active medicines still depend on trusted pharmaceutical chains.",
+      "question": "Which clinic breakdowns in Kasese wait on simple mechanical parts, and which still have no safe local substitute?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "denser-batteries-stay-pricey-for-districts",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Compact long-life batteries may equip big hospitals years before mountain clinics.",
+      "shift": "Even as solid-state battery packs move beyond niche pilots, high upfront capital costs keep early adoption concentrated in well-funded urban grids and commercial fleets while rural public clinics make do with older, bulkier packs. Meanwhile, thin bandwidth and power keep cloud tools unequal.",
+      "connection": "Grace's clinic needs dependable overnight backup across frequent grid drops without losing precious room space or budget to heavy replacements. Waiting for top-tier batteries could lock Kasese into another cycle of patching failing older banks while district budgets stretch across multiple health centers.",
+      "question": "How should a rural district budget weigh affordable older batteries today against promised longer-life packs years away?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "metro-air-rules-skip-mountain-blood-runs",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Urban air-corridor rules might pull attention away from small rural resupply flights.",
+      "shift": "As limited eVTOL and medical air-transfer corridors stay confined to high-value city hospital links, aviation regulators and funding debates may center on passenger-grade metro standards rather than light parcel routes over remote terrain.",
+      "connection": "Kasese relies on fast access to matched blood across three hours of mountain roads rather than urban helicopter hops. If national airspace budgets and safety rules optimize for a handful of prestige hospital corridors, rural parcel delivery may remain stuck in slow pilot approvals.",
+      "question": "Who argues for simple rural blood-delivery rules when national headlines focus on flagship hospital aircraft?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "frontier-cures-tempt-donors-to-delay-basics",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Breakthrough headlines might make ordinary blood-bank upkeep harder to fund.",
+      "shift": "Even as nanoscale sensors advance inside factories and research labs, sensational claims about futuristic medical swarms or effortless future power can nudge donors and officials to postpone unglamorous operating budgets.",
+      "connection": "Mothers arriving at Kasese Rural Health Center cannot wait years for speculative treatments or grid revolutions. Every budget cycle paused for a distant headline means another quarter where Grace faces night emergencies with fragile power, thin staffing, and a blood bank three hours away.",
+      "question": "When a funder holds back waiting for the next breakthrough, who carries the cost of this year's empty night fridge?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

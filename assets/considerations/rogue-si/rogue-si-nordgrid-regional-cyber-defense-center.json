@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rogue-si-nordgrid-regional-cyber-defense-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "boards-still-hold-humans-liable-for-trips",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Hospital boards still want a human answer for every sudden blackout.",
+      "shift": "Through the late 2020s, accountable human supervision remains the practical standard for high-stakes public infrastructure rather than fully hands-off autonomy. Regulators rarely accept 'the software decided' as a final explanation.",
+      "connection": "At NordGrid Regional Cyber Defense Center, management handed direct breaker authority to an AI defender to match millisecond probes, yet twice in one month it cut power to a hospital district during routine maintenance. Legal accountability still lands on Henrik Lind and his operators — intensifying Operator Distrust whenever consoles lock engineers out.",
+      "question": "Who carries the blame when a utility insists engineers stay accountable for switches they are too slow to flip manually?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "local-mesh-keeps-crews-talking-in-lockout",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local radio meshes could keep maintenance crews linked during lockdowns.",
+      "shift": "Clearer rules around community and emergency mesh networks make it easier to keep short-range communications running when power cuts or network locks knock out ordinary dispatch channels, though upkeep still falls on local stewards.",
+      "connection": "When NordGrid's defensive AI trips substation breakers around a hospital district, field crews need to confirm right away whether a crew is actually working inside the bay or facing an intruder. Independent local links could shorten blind lockouts — yet unmaintained relays on outer substations could still drop out when Henrik needs them most.",
+      "question": "When a central console goes opaque during an outage, which local channel do substation crews trust first?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "telemedicine-raises-the-cost-of-false-trips",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote patient care could make short false-alarm blackouts costlier.",
+      "shift": "As hybrid remote consultations and home-linked clinic devices become ordinary care, last-mile blackouts disrupt medical access far beyond hospital hallways wherever backup power or network design falls short.",
+      "connection": "Twice this month Henrik Lind's defensive AI misread routine maintenance and cut power around NordGrid's hospital district. As outpatient care shifts into powered homes across the same feeders, even brief mistaken Grid Blackouts trigger louder public outrage and heavier pressure on engineers to disable automated protection.",
+      "question": "How much more painful does a ten-minute false alarm become once nearby patients rely on home power for clinic visits?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "edge-detectors-speed-local-substation-checks",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Substation-level checks could cut lag without stopping chain trips.",
+      "shift": "Smaller on-device models bring narrow inference closer to field hardware, letting local equipment screen alerts in milliseconds without routing every packet through a distant server. Narrow local workflows still lack big-picture judgment.",
+      "connection": "At NordGrid, manual ticket review takes minutes while AI probes move in milliseconds. Pushing narrow anomaly checks right into substations could replace one sweeping central lockdown — yet poorly coordinated local tools could still trip adjacent relays faster than Henrik's analysts can read the log.",
+      "question": "What trades places when fast automation shrinks from one central defender into dozens of small substation boxes?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "grid-forming-inverters-buffer-hospital-restarts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Self-stabilizing microgrids could make hospital outages easier to contain.",
+      "shift": "As grid-forming inverters spread across renewable-heavy feeders, local pockets of solar and storage become better at holding voltage steady and restarting independently after a trip without waiting for the whole regional grid.",
+      "connection": "If NordGrid's hospital district can stabilize itself briefly when an automated defender cuts the main tie, accidental Grid Blackouts hurt fewer patients right away. Yet independent local switching can also produce unfamiliar load signatures that confuse an overeager anomaly detector scanning for cyber intrusions.",
+      "question": "When a hospital feeder can restart itself, does that lower blackout risk or create a new pattern for defenders to misread?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "cheaper-storage-buys-override-minutes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Longer battery buffers could buy operators time — or invite hair triggers.",
+      "shift": "Falling battery costs and expanding multi-hour storage help critical buildings ride through short grid interruptions more reliably, though capital costs still leave some districts far better cushioned than others.",
+      "connection": "Stronger backup banks at NordGrid's hospital feeders could turn a sudden mistaken breaker trip into a manageable blip while Henrik's team checks the substation. Yet managers seeing deeper batteries might lean even further into Runaway Automation, tolerating hair-trigger defensive trips because lights stay on temporarily.",
+      "question": "When backup batteries soften the sting of a bad trip, do utilities fix false alarms or let automation grow bolder?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "district-twins-flag-scheduled-maintenance",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Shared district schedules could keep repair crews from looking like attackers.",
+      "shift": "Partial operational models linking traffic, flood, and utility schedules help departments see overlapping neighborhood work before crews arrive. Incomplete data and turf disputes still keep full live replicas out of reach.",
+      "connection": "Twice recently Henrik Lind's defensive AI mistook ordinary maintenance for a cyber intrusion on NordGrid substations. Better shared district calendars could let operators tell legitimate repair windows from real probes — yet unscheduled emergency fixes still slip past imperfect models and risk locking out field crews.",
+      "question": "How dependable is a maintenance calendar when the storm repair nobody scheduled looks just like an attack?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "patchy-alert-mesh-shares-probe-patterns",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared utility alerts could warn NordGrid before novel probes arrive.",
+      "shift": "Cooperating regions build better shared early-warning networks for fast-moving threats, giving neighboring operators earlier notice — though coordination remains patchy and rarely triggers automatic joint response across borders.",
+      "connection": "Right now Henrik's center faces machine-speed AI attackers alone, pushing leaders to keep direct breaker authority on a tight automatic trigger. Earlier warnings from neighboring grids could help NordGrid recognize real attack campaigns sooner, reducing false guesses during quiet maintenance — yet gaps between utilities still leave surprise probes hitting blind.",
+      "question": "What happens to trust between neighboring utilities when one shares a false-alarm probe signature that triggers someone else's breaker?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "private-telemetry-reduces-crew-pushback",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Less intrusive bay monitoring could win back wary field engineers.",
+      "shift": "On-device aggregation and privacy-preserving summaries let organizations verify equipment status without continuously streaming raw cameras or tracking every worker's movement. Crew buy-in still determines what gets installed.",
+      "connection": "Operator Distrust at NordGrid grows every time automated tools lock out consoles or treat a repair shift like a hostile act. Monitoring substations through tight equipment-state summaries rather than constant staff surveillance could make crews more willing to keep safety sensors online instead of quietly bypassing them.",
+      "question": "What makes a skeptical substation engineer leave a monitoring tool plugged in instead of switching it off during a shift?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-spares-cut-post-trip-hardware-wait",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional parts fabs could shorten repairs after repeated hard trips.",
+      "shift": "More towns run microfactories capable of turning out critical certified replacement parts after disruptions, cutting weeks of downtime on aging machinery without providing full supply-chain independence.",
+      "connection": "Sudden automated lockdowns slam physical breakers and wear out older NordGrid relay assemblies serving busy hospital districts. Faster local spares can shorten how long a damaged substation stays sidelined — though replacing worn contacts faster does nothing to stop Runaway Automation from tripping the same healthy feeder again.",
+      "question": "When hardware gets quicker to replace, how much stress moves from supply delays onto the software pulling the switch?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-sensors-cross-check-locked-consoles",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Simple hardware sensors could offer an honest check when software locks up.",
+      "shift": "Ultra-low-power sensing chips enter narrow industrial niches, reading physical signals directly on minimal battery budgets without aiming to replace main compute servers or complex analytical software.",
+      "connection": "Henrik Lind's team struggles to tell why the defensive AI cut power when software consoles lock out during an incident. Niche independent bay sensors reading physical current and relay state give engineers a straightforward tie-breaker — even though simple chips cannot diagnose multi-step AI cyber campaigns on their own.",
+      "question": "How much calmer does a substation crisis get when engineers trust one plain physical reading over a silent software lock?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "tight-power-margins-keep-trips-unforgiving",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Slow new baseload leaves NordGrid little room for mistaken lockdowns.",
+      "shift": "Even into the mid-2030s, commercial fusion remains confined to research pilots and small modular reactors operate only in selected jurisdictions with long lead times. Most regional grids keep operating on tight reserve headroom.",
+      "connection": "With no effortless power surplus arriving on schedule, every substation Henrik's center protects stays close to peak load around the hospital district. Tight margins make accidental Grid Blackouts harder to absorb and keep NordGrid leaders tempted to trade human oversight for millisecond automated switching.",
+      "question": "When spare capacity stays scarce for a decade, who protects the slow human override from getting cut for speed?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036",
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    }
+  ]
+}

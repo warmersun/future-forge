@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "waste-central-wholesale-produce-market",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "methane-scans-spotlight-market-hauls",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite checks could turn nightly market dump runs into a public methane target.",
+      "shift": "Routine Earth observation lets regional agencies and environmental groups track landfill emissions and land-use hot spots more consistently — though acting on those maps still depends on municipal budgets.",
+      "connection": "Sofia Herrera sends sixty tons of spoiled tomatoes, greens, and melon rinds to Guadalajara's landfill every evening, where wet scraps buried under plastic rot into methane. Clearer public tracking could bring sudden mandates to divert organics — squeezing market fees unless local processing sits ready.",
+      "question": "Once landfill methane becomes easy to map from above, who pays for the fast shift off nightly dump trucks?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-odor-mesh-catches-sour-bins",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local bin alerts could catch souring scraps before evening wind hits nearby homes.",
+      "shift": "Small offline sensors linked over clearer community radio-mesh rules let local sites track gas and heat spikes without expensive data plans, though staff still have to respond when an alarm trips.",
+      "connection": "Warm Guadalajara afternoons turn bruised produce sour within hours, triggering rat problems and neighborhood complaints that block on-site composting. Earlier warnings from sealed transfer bins could let Sofia's night crew intervene before odors cross the fence — earning breathing room with skeptical neighbors.",
+      "question": "If a warning goes off at midnight in a warm produce yard, who is on shift to seal or flush the bin before dawn?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-night-hauls-reach-jalisco-farms",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper electric night hauling could bring distant Jalisco farms closer to market scraps.",
+      "shift": "Falling battery prices and predictable service on mapped highway corridors could lower bulk hauling costs between city edges and agricultural belts. Unpaved farm lanes and dock loading still take hands-on work.",
+      "connection": "Today Guadalajara's market buries nutrient-rich produce scraps largely because hauling heavy wet waste to depleted nearby farms costs more than tipping at the landfill. Cheaper electric trunk runs along regional roads could shift that balance — especially once water weight is trimmed before leaving the dock.",
+      "question": "At what hauling price would Jalisco growers choose market compost over another truckload of bagged fertilizer?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "protein-shifts-change-leftover-mix",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Institutional menu shifts could alter which produce spoils before closing time.",
+      "shift": "As plant and fermentation-based proteins reach closer price parity in institutional kitchens and specialty ingredient supply chains, bulk catering buyers may slowly rebalance menus around different staples and shelf lives.",
+      "connection": "Sofia's wholesale market plans collection around predictable daily piles of wet tomatoes, greens, and melon rinds. Even modest shifts in school, hospital, and restaurant orders can swing which bins overflow — changing both moisture levels and how quickly sealed digesters or compost piles must adapt.",
+      "question": "How well would a fixed organic-processing setup cope if next year's wholesale surplus looks drier, sweeter, or bulkier?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "solar-cold-rooms-shrink-spoilage-first",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Steadier solar cold storage could shrink how much produce rots before closing time.",
+      "shift": "As grid-scale solar expands and grid-forming inverters stabilize local microgrids during outages, commercial hubs can keep cooling equipment running more steadily without diesel backup spikes.",
+      "connection": "Every hot brownout in Guadalajara pushes extra tons of wilted greens and bruised fruit into Sofia's evening waste haul before vendors can sell them at a discount. Keeping market cold rooms steady cuts spoilage at the source — shrinking both methane loads and vendor losses.",
+      "question": "How many of those sixty daily waste tons disappear simply by keeping produce cold through afternoon power dips?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "compost-logs-win-skeptical-growers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Verified compost logs could win back Jalisco growers burned by plastic-filled loads.",
+      "shift": "Simple public ledgers used for civic procurement make it easier to publish batch origin, heat-treatment records, and contamination checks without building flashy software.",
+      "connection": "Plastic bags and tiny fruit stickers tossed into Guadalajara's market bins spoil conventional compost piles and leave farmers wary of spreading trash onto crop rows. Auditable, sticker-free batch records could finally open farm and city-park contracts — turning a costly waste problem into reliable revenue.",
+      "question": "What proof does a cautious farm manager need on paper before spreading city-made compost over food crops?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "local-mechanics-keep-depackagers-running",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Local mechanics could service compact depackagers without foreign repair waits.",
+      "shift": "Shared open robotics and tool designs lower barriers for small maintenance shops to build and fix repeatable handling rigs, though worker-safety certification still applies.",
+      "connection": "Sofia's crew loses hours pulling plastic crates, wrap, and stickers out of soggy market totes so organics stay clean. Repairable local sorting gear prevents a jammed blade from forcing the whole sixty-ton stream straight back to the landfill while waiting for an imported part.",
+      "question": "When a depackager stalls during peak harvest week, how fast does Sofia's yard fall back on dump trucks?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "dock-cameras-trace-stray-crates",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Dockside sorting checks could trace stray plastic crates back to individual stalls.",
+      "shift": "Supervised vision-and-language tools inside controlled loading sites can flag obvious contaminants on belts or bins quickly, leaving human supervisors to settle disputes with drivers and vendors.",
+      "connection": "Right now every vendor dumps bruised produce alongside stray stickers and broken crates into shared Guadalajara market bins, leaving Sofia's staff to deal with the mess. Spotting repeat offenders could cut contamination fast — or spark tense pushback from small stallholders facing rushed dawn deliveries.",
+      "question": "Do stall vendors sort more carefully when mistakes carry small fees, or when clean bins earn lower market dues?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "same-day-gaskets-keep-digesters-sealed",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Same-day local gaskets could keep a leaky seal from closing an odor-free tank.",
+      "shift": "Regional spare-part microfactories let towns replace critical valves, brackets, and elastomer housings fast after supply disruptions instead of idling equipment for weeks.",
+      "connection": "At Guadalajara's market, a single failed gasket or stuck vent on an on-site tank triggers foul smells fast — and one bad week of neighbor complaints can shut a local composting project down permanently. Quick local spares protect Sofia's social license to keep processing scraps inside the city.",
+      "question": "How many foul-smelling days does it take before neighbors forget a whole year of quiet, odor-free operation?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "climate-pools-pay-for-methane-cuts",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional climate pools could reward markets that keep wet scraps out of dumps.",
+      "shift": "A few regions are establishing standing shared climate-response funds linked to patchy warning networks, paying out when cities hit transparent, verifiable risk-reduction targets.",
+      "connection": "Guadalajara pays millions burying organic nutrients that fuel warming methane gas. Standing climate-resilience pools could help offset upfront costs for sealed biogas or compost units — though reporting rules and shifting politics decide whether money stays reliable across city elections.",
+      "question": "What happens to a market's long-term maintenance budget if regional climate funding stops after the ribbon-cutting?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "anonymous-alley-gauges-prove-odor-control",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Anonymous alley gauges could prove odor control without filming market workers.",
+      "shift": "Ultra-low-power sensing chips and on-device aggregation allow continuous public summaries of heat, moisture, and gas trends while avoiding continuous video feeds of people working nearby.",
+      "connection": "Day laborers unloading trucks behind Guadalajara's wholesale market deserve dignity without constant surveillance, while neighbors want proof that warm food scraps are not turning foul. Sharing aggregate gas-and-odor scores on a public board meets both needs at once — provided residents trust the calibration.",
+      "question": "What number on a public neighborhood board actually reassures residents living two blocks downwind of a produce market?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "slow-offsets-force-direct-methane-cuts",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Slow carbon-removal pilots could push cities back to cutting market methane directly.",
+      "shift": "Engineered carbon removal remains slow and niche while hydrogen heavy fleets stay limited to rare pilots, leaving ordinary cities reliant on batteries, electrification, and direct waste cuts.",
+      "connection": "Cities that once hoped distant carbon offsets or hydrogen haulers would erase landfill emissions face tougher reality by the mid-2030s. That puts steady pressure straight back on Sofia's sixty tons a day — keeping local diversion, electric hauling, and source reduction front and center.",
+      "question": "Once easy offset promises fade, which neighborhood waste fix turns out to be cheapest per ton of methane stopped?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032",
+        "trend:emerging-energy-limits:hydrogen-buses-2029"
+      ]
+    }
+  ]
+}

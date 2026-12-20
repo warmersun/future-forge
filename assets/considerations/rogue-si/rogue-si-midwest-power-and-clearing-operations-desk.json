@@ -1,0 +1,152 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rogue-si-midwest-power-and-clearing-operations-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "routine-agents-bid-in-packs-during-heat",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Dozens of utility bots could crowd the same heat-wave bid window.",
+      "shift": "As narrow multi-step agents take over routine booking and dispatch while humans handle only exceptions, many firms adopt similar automated workflows at once — even while accountability expectations still keep humans on the hook.",
+      "connection": "At the Midwest Power & Clearing Operations Desk in Chicago, each utility's trading agent looks sensible on its own, yet a summer heat spike locked them into a loop that drained reserve batteries in twelve minutes. Growing routine automation multiplies the odds of Agent Cascades hitting faster than Carlos Vega's staff can intervene.",
+      "question": "What stops rational individual trading bots from behaving like a panic herd when everyone reads the same heat alert?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-add-more-autonomous-bidders",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cheaper packs add shock absorbers — and more fast trading agents.",
+      "shift": "Falling battery prices make grid-connected storage economical for more utilities, warehouses, and fleet yards, broadening who can shift power around peak pricing hours while raising recycling and fire-safety demands.",
+      "connection": "More distributed packs give Chicago's Midwest grid extra reserve capacity during brutal summer afternoons. Yet every new independent battery owner plugs another private bidding bot into Carlos's clearing desk — expanding Market Friction whenever emergency damping rules try to rein in dozens of competing operators at once.",
+      "question": "When a cheaper battery fleet joins the clearinghouse, does it steady the grid or add one more trigger-happy bidder?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "transparent-ledgers-settle-post-spike-blame",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Clearer bid logs could settle disputes without exposing secret bot code.",
+      "shift": "As transparent ledger tools move into ordinary procurement and settlement rails, market participants grow more accustomed to tamper-evident audit trails of prices, orders, and payouts without exposing internal trade secrets.",
+      "connection": "Utilities refuse to share proprietary agent code with Chicago's clearinghouse, leaving Carlos Vega blind before a spiral hits. Better settlement records help prove after a twelve-minute drain who triggered the rush and who gets reimbursed — though after-the-fact receipts still arrive far too late to prevent Reserve Drain.",
+      "question": "How much does cleaner blame-tracking after a price spiral actually change how aggressively bots bid the next afternoon?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "edge-controllers-react-faster-than-chicago",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Local battery controllers could front-run Chicago's circuit breakers.",
+      "shift": "Smaller models and on-device chips shift narrow automated decisions off central servers straight onto field equipment, cutting round-trip lag for individual sites without adding system-wide coordination.",
+      "connection": "Carlos's existing market breakers trip only after prices or voltages swing past safe limits. As Midwest utilities and commercial sites push automated bidding and dispatch logic closer to the battery inverter itself, synchronized local reflexes could drain regional reserves even faster than central clearing rules can register the spike.",
+      "question": "What happens to a central clearinghouse's timing when every battery site makes its own split-second dispatch call?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "grid-forming-pockets-shift-regional-loads",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Self-stabilizing local grids could cushion shocks and scramble bids.",
+      "shift": "As grid-forming inverters spread across renewable-heavy networks, smaller local microgrids gain a better ability to hold steady and recover independently when wider regional feeders wobble.",
+      "connection": "Greater local stability helps Midwest towns ride through brief brownouts if a Chicago bidding loop goes sideways. Yet if dozens of automated campuses island or reconnect unexpectedly during a heat wave, the sudden load jumps could knock remaining trading agents into fresh Agent Cascades across the wider clearing pool.",
+      "question": "When local microgrids protect themselves by disconnecting, what happens to the trading bots left bidding on the main pool?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "solar-buildout-sharpens-evening-price-cliffs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Cheap daytime solar could steepen the evening bid cliff.",
+      "shift": "As rapid solar and storage expansion pushes generation higher in leading regions, midday power prices can sink steeply before rushing back up at dusk when cooling demand holds high and sun drops away.",
+      "connection": "Sharper daily price cliffs hand Midwest energy traders bigger rewards for timing battery discharge within narrow minutes. At Carlos Vega's Chicago desk, higher evening stakes push competing bots toward riskier brinkmanship right when summer heat leaves the region least able to absorb a sudden Reserve Drain.",
+      "question": "When wholesale prices swing harder every dusk, how reluctant are traders to accept cautious market speed bumps?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "district-twins-stay-blind-to-private-agents",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Better city models still miss how hidden trading bots improvise.",
+      "shift": "Partial operational twins help planners rehearse flood, traffic, and district demand scenarios, yet complete live replicas stay limited by missing private data and institutional turf boundaries.",
+      "connection": "Chicago operators might rehearse summer cooling surges more accurately before peak season hits. Still, because competing utilities guard their proprietary agent code, Carlos's clearing desk cannot plug real commercial bidding logic into a district rehearsal — leaving novel Agent Cascades invisible until live heat triggers them.",
+      "question": "How realistic is a heat-wave stress test if none of the players will load their actual bidding bots into the simulator?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "longer-storage-splits-big-and-small-utilities",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Deeper storage cushions big players more than small Midwest co-ops.",
+      "shift": "Expanding multi-hour storage mixes help networks ride out longer peaks, though capital-heavy installations still leave poorer or smaller local utilities with much thinner energy cushions.",
+      "connection": "Deeper battery fleets make it less likely that one twelve-minute spiral empties every reserve across Chicago's territory at once. Yet Market Friction intensifies when well-funded utilities resist trading freezes they can survive while smaller municipal co-ops watch thinner emergency packs drain first during heat waves.",
+      "question": "Who gets to demand a market pause when half the utilities can ride out a spike and the other half run dry?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "shared-heat-warnings-synchronize-hedging-bots",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Cleaner storm warnings could line up every utility's bots at once.",
+      "shift": "Patchy but improving regional early-warning networks give cooperating agencies earlier shared notice of heat waves and extreme weather, though coordinated operational response still lags shared alerts.",
+      "connection": "Earlier heat-dome warnings help Chicago's human desk prepare crews and review reserve tiers days ahead. Yet when dozens of private trading agents ingest the exact same cleaner forecast simultaneously, their automated hedging bets can rush the battery market together — accidentally turning better foresight into steeper Reserve Drain.",
+      "question": "When everyone gets the same sharper weather alert at the same second, who keeps automated hedging from crowding the exit?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "quantum-optimizers-skip-live-clearing-loops",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Quantum cloud niches won't untangle live twelve-minute bid spirals.",
+      "shift": "Specialist quantum computing serves narrow optimization and materials runs through cloud partners rather than acting as fast everyday infrastructure for real-time operations.",
+      "connection": "Even as vendors pitch quantum-assisted grid planning, Carlos Vega's Midwest clearinghouse still faces runaway multi-agent feedback loops on conventional real-time networks. Waiting for futuristic optimization math does not ease today's trade-off between blanket market halts and fast-moving Reserve Drain.",
+      "question": "What keeps utilities chasing better optimization models instead of accepting blunt reserve limits during peak heat?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "robotaxi-depots-add-new-price-chasing-loads",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Metro robotaxi depots could add fresh bot-driven surges on hot days.",
+      "shift": "Autonomous ride zones expand unevenly in select metro areas, with weather and liability limits keeping service concentrated inside bounded city corridors rather than everywhere at once.",
+      "connection": "In supported Chicago zones, concentrated robotaxi charging depots add another fleet of automated price-chasers onto the same Midwest grid. When summer storms or heat advisories alter fleet demand abruptly, charging agents and utility battery bots can start reacting to each other's swings right under Carlos's market breakers.",
+      "question": "Who oversees how automated transit charging agents interact with power-trading bots on the same city feeders?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "no-fusion-slack-keeps-summer-margins-tight",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Thin power margins keep bidding spirals high-stakes into the mid-2030s.",
+      "shift": "Even late in the decade, commercial fusion stays confined to research and pilot news rather than delivering abundant municipal baseload power that would cushion peak demand.",
+      "connection": "Without an effortless supply surplus arriving for Midwest summers, Chicago's clearing desk keeps balancing thin reserve buffers through intensifying heat spikes. Every automated bidding glitch stays closely tied to real rolling-blackout risk — keeping Reserve Drain and Market Friction locked in tight competition.",
+      "question": "When abundant new baseload stays years away, how much efficiency do Chicago traders accept giving up to protect reserves?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

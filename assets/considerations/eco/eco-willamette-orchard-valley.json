@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "eco-willamette-orchard-valley",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "bloom-maps-help-big-orchards-first",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Fast spring bloom maps could favor large orchards during cold snaps.",
+      "shift": "Near-real-time Earth observation becomes routine for regional agencies and paying customers, letting better-funded operators track local stress pockets across landscapes season by season.",
+      "connection": "Across Oregon's Willamette Orchard Valley, erratic warm-then-freezing springs scramble cherry, pear, and berry bloom windows across adjacent hills. Large estates with paid imagery can shift rented hives toward the warmest blocks first, while smaller family growers still spot quiet rows too late.",
+      "question": "If larger orchards can track peak bloom block by block, who gets first claim on scarce rented honeybee hives during a cold spring?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-hive-checks-catch-stress-early",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline hive alerts could spot weak bee flight before harvest fails.",
+      "shift": "Smaller on-device models make narrow offline field assistants more realistic outside reliable networks, while keeping human staff accountable for operational judgment stays the honest default.",
+      "connection": "Growers in Owen Gallagher's valley rarely notice missing pollination until bare cherry branches already seal a weak harvest. Simple offline flight-count and scale readings inside remote hill blocks could warn growers days earlier — while leaving urgent spray delays and hive moves to orchard managers.",
+      "question": "What does an orchard manager actually do during a rainy bloom week once a hive monitor shows flight activity falling in half?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "rapid-bee-lab-tests-cut-blame-fights",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Same-day lab sequencing could tell mite viruses from spray kills.",
+      "shift": "Equipped clinics and labs shorten sample-to-sequence turnaround from days to hours, speeding identification of biological outbreaks — though expert interpretation still takes trained people.",
+      "connection": "When rented honeybee hives suffer forty-percent winter losses before arriving in Willamette orchards, spray friction between growers and beekeepers boils over quickly. Faster pathogen tests could settle whether a spring die-off came from parasitic mites or fungicide drift before another block gets sprayed.",
+      "question": "How would spring negotiations change if growers and beekeepers could trace a hive die-off to its real cause before peak bloom ends?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "mesh-alerts-warn-apiaries-before-sprays",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Local radio-mesh alerts could warn nearby hives hours before spraying.",
+      "shift": "Clearer community mesh rules and cheaper satellite uplinks for remote sensors let rural sites share brief status warnings without relying on continuous cell bars, though recurring upkeep still falls on users.",
+      "connection": "During Oregon's short two-week bloom window, fruit-fly emergencies push growers to spray right beside migratory bee yards parked along orchard edges. Reliable local warning relays could give beekeepers a window to move or shield hives — if every neighboring block agrees to broadcast before rolling out rigs.",
+      "question": "What convinces a stressed fruit grower to send an early spray alert when neighbors might complain before the crew even starts?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "spray-ledgers-shift-orchard-liability",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Timestamped spray logs could turn drift disputes into hard claims.",
+      "shift": "As simple public ledgers enter procurement and narrow workflow tools automate compliance logging, insurers and produce buyers may expect verifiable chemical-use timelines rather than handwritten shed notes.",
+      "connection": "In the Willamette Valley, arguments over overlapping fungicides and weak bee colonies rarely carry clean proof of who sprayed when wind shifted. Shared records could reward careful growers and protect beekeepers — while raising insurance pressure on small orchards scrambling against sudden pest outbreaks.",
+      "question": "When wind carries spray across a fence line, does a permanent digital record encourage earlier honesty or tighter legal secrecy?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "brewed-flavors-cap-short-harvest-prices",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Fermentation flavors could blunt price spikes after thin berry seasons.",
+      "shift": "As precision-fermentation specialty ingredients scale in food supply chains and alternative proteins hit wider parity in institutional kitchens, large processors gain non-farm hedges against erratic agricultural yields.",
+      "connection": "Willamette growers already pay double for trucked honeybee hives to protect cherry, pear, and berry crops. If jam and flavor buyers turn toward steadier brewed extracts during thin pollination years, smaller orchards could absorb rising hive bills without getting higher fruit prices to offset them.",
+      "question": "How do fresh-market orchards stay viable if rising pollination costs hit at the same time processors hedge away scarcity prices?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "bee-safe-inputs-lag-fast-lab-claims",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Promised mite-safe treatments could outpace real Oregon bloom testing.",
+      "shift": "AI materials screening and lab copilots propose new targeted treatments, coatings, and feeds faster than wet labs and multi-season field trials can prove they work safely.",
+      "connection": "Beekeepers desperate to stop varroa mites and forty-percent winter losses make an eager market for next-generation feeds and selective fungicides. Yet rolling out an unvalidated treatment across mixed native bumblebees and mason bees risks quiet harm that shows up only in next year's empty orchard rows.",
+      "question": "How many Oregon winters must a new mite treatment survive before growers trust it beside wild native bees?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "private-alerts-ease-spray-data-fears",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Anonymous valley alerts could share spray timing without exposing farm secrets.",
+      "shift": "On-device aggregation tools let local sensors share narrow area summaries instead of streaming raw logs of every operation, though neighbors still have to consent to what gets deployed.",
+      "connection": "Some Willamette growers resist shared monitoring platforms because they fear competitors or regulators will mine block-by-block yield and pesticide schedules. Valley tools that announce active spray risk along a road segment without exposing proprietary farm data could cool friction with local beekeepers.",
+      "question": "Does keeping farm-by-farm records private build enough trust to share spray alerts, or do beekeepers still need exact lot lines?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "regional-shock-funds-buffer-late-frosts",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Shared weather-shock pools might soften the gamble of holding a spray.",
+      "shift": "Where cooperating regions tie patchy early-warning meshes to standing response funds with transparent rules, producers gain partial buffers against extreme swings — though participation remains uneven.",
+      "connection": "Orchard spray friction turns fierce partly because one missed pest pass or surprise spring frost can wipe out a family's whole annual income. Regional warning alerts backed by a modest compensation pool could give Owen's growers breathing room to spare peak-bloom bees without betting the farm.",
+      "question": "How much harvest risk would a standing county buffer have to cover before growers pause a fruit-fly spray for visiting bees?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-fabs-keep-bloom-gear-running",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Valley repair shops could stop one broken part from costing a bloom week.",
+      "shift": "Microfactories making critical replacement spares locally alongside longer-duration battery storage mixes shorten recovery time after supply hiccups or regional outages.",
+      "connection": "With cherries and pears opening for barely two weeks each spring, a broken nozzle, sensor housing, or dead cold-room backup can erase a whole season's prep in Willamette orchards. Local spares and steadier battery power protect both delicate pollen stores and bee-safe equipment when storms hit mid-bloom.",
+      "question": "During a fourteen-day Oregon bloom window, which single broken part causes more loss than a week of cold rain?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "wingbeat-sensors-track-wild-bee-reality",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Long-life sensors could show if wild bees truly rebound or stay masked.",
+      "shift": "Ultra-low-power sensing chips paired with maturing open-source hardware let small programs track narrow acoustic or environmental events across entire seasons on modest budgets.",
+      "connection": "If mechanical pollination or rented hives keep Willamette fruit loads high, valley communities can easily stop noticing that wild bumblebees and mason bees are still disappearing from nearby meadows. Quiet hedgerow monitors offer honest ground truth on whether real ecosystems are recovering — not just orchard output.",
+      "question": "If fruit yields stay full without wild bees, who keeps funding habitat for the native pollinators along valley hedgerows?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "wet-springs-limit-autonomous-backups",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Automated backup rigs still stall in Oregon's wet, gusty spring blooms.",
+      "shift": "Even into the mid-2030s, restricted air corridors remain limited and semi-autonomous field machines still rely on human crew leads rather than unsupervised swarms.",
+      "connection": "Willamette pollination happens through cold drizzle, gusty valley winds, and tight tree canopies where autonomous air fleets remain strictly regulated and fragile. Growers who neglect living bee habitat while counting on effortless future robot swarms risk facing bare branches when erratic spring weather hits.",
+      "question": "What keeps orchard planners honest about living pollinators when headlines promise driverless and flying backup crews?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    }
+  ]
+}

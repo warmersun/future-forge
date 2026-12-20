@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "weather-khulna-coastal-shelter-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "shelter-mesh-keeps-rescue-counts-moving",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Radio meshes could relay boat requests when cyclone gusts snap towers.",
+      "shift": "Clearer community-mesh rules and small offline phone guides make local relay networks more reliable during regional outages, even without global coverage. Local volunteers still decide who keeps relays dry and charged before landfall.",
+      "connection": "When Bay of Bengal surges knock out coastal cell towers around Khulna, shelter captains lose their link to district rescue teams and medical boats. Roof-to-roof relays could keep headcounts and urgent medical needs moving through the night — if communities agree on a simple backup channel first.",
+      "question": "Who in a crowded Khulna shelter takes charge of the backup radio once the cell bars vanish and storm winds rise?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "rapid-tests-triage-post-surge-diarrhea",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Same-day pathogen checks could steer medical boats to worst-hit deltas.",
+      "shift": "Hours-not-days sequencing at equipped clinics can speed outbreak confirmation after flooding, while sample transport and expert interpretation still determine whether remote wards benefit in time.",
+      "connection": "Dead water pumps and brackish surges turn packed Khulna shelters into fast breeding grounds for diarrheal disease once winds drop. Faster identification at district hospitals could direct scarce oral-rehydration boats toward genuine cholera clusters instead of guesswork — if samples survive the flooded trip.",
+      "question": "When a shelter stays cut off by floodwater for two days, how does a clinic sample even reach a district lab fast enough to matter?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "telehealth-dependence-sharpens-cyclone-blackouts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Shifts toward remote care raise the stakes when coastal links fail.",
+      "shift": "Hybrid remote consultations and supervised maternal-monitoring kits become normal wherever mobile networks hold, yet blackout resilience lags unless local clinics plan offline fallback care.",
+      "connection": "Farhana Rahman's elevated Khulna shelters double as emergency clinics holding pregnant women, elders, and diabetic patients through multi-day storms. If coastal health routines grow more dependent on distant online doctors, snapping a utility pole or tower cuts families off from care they counted on.",
+      "question": "What basic clinic guidance still has to live inside a cyclone shelter on paper or offline when remote doctors go unreachable?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "satellite-pings-report-shelter-health-early",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Small satellite links could ping fridge heat and pump status from roofs.",
+      "shift": "Lower-cost satellite IoT uplinks let remote environmental and facility sensors report from places far beyond fiber or stable cell grids. Salt-air wear and recurring service fees still threaten reliability between storms.",
+      "connection": "Swamped ground-level diesel generators in Khulna stop insulin refrigerators and drinking-water pumps hours before the eye passes, often unseen by district offices. Brief automated status pings from raised shelter roofs could guide rescue boats straight to failing clinics — if funds keep links active all year.",
+      "question": "When a storm knocks out ten coastal shelters at once, which status reading helps district rescuers choose their first boat route?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "elevated-storage-replaces-flooded-diesel",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper batteries and smart inverters could outlast ground-level diesel.",
+      "shift": "Sliding pack prices and grid-forming inverters make local solar microgrids capable of restarting cleanly after feeder blackouts. Salt-air corrosion, fire precautions, and replacement budgets remain ongoing local duties.",
+      "connection": "Bay of Bengal storm surges swamp Khulna's ground-floor diesel generators right when packed upper floors need lighting, water pumps, and cold vaccines most. Elevated battery-backed systems remove the soggy fuel bottleneck — yet humid coastal salt still tests every seal and circuit year after year.",
+      "question": "If a shelter moves off diesel generators to batteries, who pays to replace salt-worn packs before a major cyclone tests them?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "open-supply-rails-tighten-pre-storm-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent aid ledgers could prove supplies reached each delta shelter.",
+      "shift": "Simpler ledger rails are moving into civic procurement and relief distribution to document funds, water tablets, and medicine stocks. Reporting obligations can cut diversion while adding desk work for thin local teams.",
+      "connection": "Preparedness officers in Khulna rely on donors and coastal unions trusting that pre-positioned fuel, oral rehydration salts, and insulin actually sit upstairs before cyclone warnings sound. Public inventory proofs could unlock steadier pre-storm funding — unless connectivity lapses trap captains in paperwork.",
+      "question": "What keeps relief-tracking rules from slowing down a shelter captain trying to hand out water tablets during landfall?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "modular-kits-test-id-limits-for-landless",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "New shelter kits with digital IDs could exclude storm-soaked families.",
+      "shift": "Modular shelter packages and portable digital ID pilots spread in crises where funding and governance align, aiming to organize rations and health records. Exclusion risk makes enrollment design sharply political.",
+      "connection": "Thousands of coastal villagers crowd onto raised Khulna concrete floors during severe cyclones, many carrying no waterproof papers or surviving phones. Faster digital triage could sort insulin and baby-formula needs cleanly — yet rigid ID checks risk shutting out the poorest landless households.",
+      "question": "How can a packed cyclone shelter track urgent medicine needs without turning away a soaked family lacking proof of identity?",
+      "sourceIds": [
+        "modular-shelter-2030",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "solar-brackish-templates-meet-brine-limits",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Solar brackish water units spread alongside tighter brine rules.",
+      "shift": "More coastal towns move solar-linked brackish treatment from pilot to program scale, offering proven hardware patterns even though energy sizing, membrane upkeep, and salty brine discharge still constrain every site.",
+      "connection": "Saltwater storm surges ruin ordinary shallow wells across the Khulna delta, pushing shelter families toward contaminated floodwater once pumps halt. Shared regional experience could win shelter grants for clean-water filtration, yet concentrated brine runoff still has to avoid neighboring shrimp ponds and paddies.",
+      "question": "Where does leftover salty concentrate go around a Khulna shelter surrounded by flooded fields and aquaculture ponds?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030"
+      ]
+    },
+    {
+      "id": "delta-workshops-cut-corroded-pump-waits",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Town workshops could replace salt-eaten pump fittings within days.",
+      "shift": "Regional microfactories focused on critical spares reduce wait times after disasters and supply bottlenecks. Specialized filtration membranes and medical-grade seals still require trusted outside suppliers.",
+      "connection": "Brackish surge water corrodes ordinary metal fittings inside Khulna shelters long after winds die down, stalling clean-water pumps during peak diarrheal risk. Nearby spare-parts fabrication could shorten downtime between storms — provided shelter crews keep clean drawings and stock food-safe seals.",
+      "question": "Which corroded shelter parts can a Khulna market-town workshop safely make, and which still halt water if imports stall?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "bay-warning-pools-release-pre-storm-cash",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared cyclone funds might pay for boat fuel and vaccines before landfall.",
+      "shift": "A few cooperating regions pair standing disaster funds with improving early-warning meshes, releasing money before impacts peak. Cross-border rules and funding politics keep coverage patchy.",
+      "connection": "Coastal blackouts in Khulna turn surviving a cyclone into a secondary health emergency when empty boats, warm fridges, and broken pumps drag on for days. Forecast-triggered cash could let Farhana pre-position medical boats and elevated power packs — though disputes can still stall releases at the worst hour.",
+      "question": "If regional funds unlock on a cyclone track forecast, how do coastal teams decide when to spend early on a storm that might veer away?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "marine-energy-hype-misses-silted-delta",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Wave and tidal headlines might distract sponsors from shelter roofs.",
+      "shift": "Successful marine-energy pilots tend to stay limited to sheltered rocky harbors and steep-tide islands, while storm loads and harsh maintenance block universal coastal rollout.",
+      "connection": "When outside donors hunt for dramatic climate solutions along the Bay of Bengal, ocean-turbine pitches can sound tempting. Yet Khulna's flat, silt-heavy delta channels and violent cyclone surges punish exposed underwater gear far harder than flush-mounted solar panels on raised concrete roofs.",
+      "question": "When outside sponsors pitch coastal ocean power, what practical shelter roof upgrade gets delayed for another cyclone season?",
+      "sourceIds": [
+        "trend:tidal-island-power:marine-energy-2033",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    },
+    {
+      "id": "self-healing-walls-hype-vs-salt-upkeep",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Self-healing concrete headlines might overshadow ordinary shelter upkeep.",
+      "shift": "Even as faster materials screening shortlists stronger alloys and coatings, buildings that repair themselves on coastal streets remain far outside real-world timelines and municipal budgets.",
+      "connection": "Farhana Rahman's raised concrete shelters fight relentless Khulna salt air every month, not just during named cyclones. Waiting on miracle corrosion-proof walls makes routine plaster sealing, stainless bolt swaps, and raised generator mounts harder to fund in today's delta maintenance cycle.",
+      "question": "When donors prefer funding novel future materials, who pays to reseal and repaint the concrete floors families actually climb onto next storm?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    }
+  ]
+}

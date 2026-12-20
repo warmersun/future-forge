@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cancer-midlands-cancer-trial-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "chart-readers-flag-candidates-doctors-decide",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Note-reading aids may surface trial candidates while doctors still sign the referral.",
+      "shift": "Assistive tools that keep human clinicians responsible for final judgment remain the workable default through the late 2020s, especially in high-stakes healthcare where legal accountability cannot pass to software.",
+      "connection": "Community oncologists across the Midlands Cancer Trial Network get fifteen minutes per appointment and no time to read fifty pages of fine-print trial rules. Faster prompts could highlight promising matches during clinic prep, yet skeptical doctors still carry responsibility for verifying eligibility before raising a patient's hopes.",
+      "question": "When a doctor only has fifteen minutes with a patient, what makes a trial alert trustworthy enough to act on instead of dismissing?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "booking-agents-trim-admin-not-exceptions",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Workflow agents may fill routine trial forms while complex charts stall on desks.",
+      "shift": "Narrow agentic workflows increasingly complete multi-step administrative bookings and standardized forms in production, routing ambiguous cases and clinical exceptions straight back to human coordinators.",
+      "connection": "Hannah Reid oversees forty active immunotherapy trials across Midlands district hospitals that regularly fall half short of recruitment targets. Automating routine screening packets and slot booking could free hours each week, yet patients with tangled treatment histories or unusual lab results still depend on Hannah's personal follow-up.",
+      "question": "Which eligible Midlands patients risk getting stuck in the exception pile once routine referrals move automatically?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "audit-ledgers-ease-trust-privacy-friction",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Boring audit ledgers could help district trusts track who checked a record.",
+      "shift": "Distributed ledgers are settling into quiet civic and procurement infrastructure — providing transparent audit trails and supply proofs without speculative hype.",
+      "connection": "District hospitals in the Midlands refuse to hand raw patient charts to outside trial centers over legal and data-leak fears. Tamper-evident query logs could show compliance officers exactly what was checked and under which approval, trimming suspicion even while formal privacy reviews remain necessary.",
+      "question": "If every eligibility check leaves a permanent audit trail, does that reassure nervous hospital lawyers or make them slower to approve queries?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "remote-consent-widens-district-reach",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Video consent visits might open regional trials to towns without specialist hubs.",
+      "shift": "As hybrid remote consultations become ordinary where connectivity holds, follow-up checks and initial discussions no longer demand constant clinic travel — though poor connections and offline households still drop out.",
+      "connection": "Cancer patients in smaller Midlands towns often run out of standard options without ever hearing an immunotherapy trial sits two towns away. Remote screening and consent talks could cut travel barriers for older or weak patients, yet hands-on infusions and households lacking private broadband still limit who actually enrolls.",
+      "question": "Once initial trial consent moves online, which patients in smaller Midlands towns still find the journey impossible?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "open-models-run-inside-trust-walls",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Open medical models let district hospitals screen locally without exporting files.",
+      "shift": "Stronger open-weight medical models make it easier for public hospitals to run assistive language tools inside their own firewalls, though local validation and liability design remain mandatory.",
+      "connection": "Strict privacy laws and incompatible hospital systems keep Midlands patient records locked inside separate district trusts. Hosting open-weight screening tools behind each trust's own wall could ease data-dump fears — yet smaller IT departments must still verify accuracy so subtle exclusion rules do not silently hide eligible patients.",
+      "question": "Who takes responsibility when a locally hosted model misreads one messy pathology note and leaves an eligible patient out of a trial?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "synthetic-charts-rehearse-matching-safely",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Synthetic medical charts let trial teams test rules without touching live records.",
+      "shift": "Improving synthetic datasets let developers build and stress-test healthcare models for complex or rare criteria, while final deployment still requires validation against real local patient cohorts.",
+      "connection": "Before letting new screening software near NHS records, Midlands hospitals demand proof that it respects privacy and parses dense eligibility fine print reliably. Rehearsing on synthetic charts speeds procurement talks — yet real cohorts from diverse district towns remain essential to catch blind spots biased toward wealthier urban centers.",
+      "question": "How closely can synthetic hospital records capture the messy, incomplete charts sitting in an overstretched district clinic?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "aggregate-counts-protect-reluctant-hospitals",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Anonymous headcounts may show trial demand before any patient name moves.",
+      "shift": "Better on-device aggregation and cryptographic proof tools let organizations share verified summary counts without exposing raw underlying records, though formal consent rules still apply.",
+      "connection": "Hannah's team often struggles to convince busy district trusts to join a new immunotherapy trial without knowing whether enough local patients qualify. Sharing verified anonymous counts answers whether a study is worth opening — lowering legal friction while leaving patient opt-in strictly separate.",
+      "question": "When a district hospital sees twelve anonymous matches inside its own walls, what still slows opening the door for those patients to hear about it?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "portable-health-ids-risk-new-exclusions",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable digital IDs could speed trial handoffs — or filter out offline patients.",
+      "shift": "More cities and public systems are piloting portable digital identities to ease access across services, yet unequal access means exclusion risk turns design into a political choice rather than a purely technical one.",
+      "connection": "Incompatible charts across Midlands hospitals slow down referrals when an eligible patient moves from a district clinic to a regional trial center. Portable verified records and consent cards could shorten intake weeks, yet elderly patients or lower-income households without smartphones risk slipping even further behind in trial recruitment.",
+      "question": "If portable digital records speed referrals for connected patients, what stops trial cohorts from skewing even more heavily toward the digitally comfortable?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "more-drug-trials-squeeze-recruitment-pools",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "AI-proposed therapies may spawn more trials than regional networks can fill.",
+      "shift": "As AI lab copilots shortlist candidate experiments faster than real-world studies can validate them, human recruitment capacity tightens — even where rare cross-border funding pools back shared study coordination.",
+      "connection": "Hannah Reid already watches forty immunotherapy trials miss enrollment targets by half because fewer than one in ten adult cancer patients enrolls. A surge of newly proposed candidates backed by regional funds could intensify competition between trials for the same narrow pool of connected Midlands patients.",
+      "question": "When more promising studies compete for the same eligible patients, how should regional networks keep promising drugs from stalling half-enrolled?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "teaching-hubs-get-live-capacity-maps-first",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Wealthier teaching hospitals may forecast open trial slots ahead of district clinics.",
+      "shift": "Partial operational digital twins are helping equipped hubs track throughput and capacity, while uneven compute, energy, and specialist skills keep live modeling concentrated in major centers.",
+      "connection": "Trial results already skew toward wealthy urban centers while Midlands district hospitals run blind on spreadsheets and weekly calls. Live chair-and-slot forecasting at flagship trusts could widen that gap unless smaller clinics receive matching alerts when nearby seats open up for their patients.",
+      "question": "When urban teaching hubs know their open trial capacity in real time, who makes sure district clinics hear about empty chairs first?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "patchy-networks-share-alerts-not-rules",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional trial networks may trade early signals long before unified privacy rules.",
+      "shift": "Shared monitoring and warning meshes are growing between cooperating regions, yet fragmented governance still stops automatic cross-border action.",
+      "connection": "Even across cooperating UK and European oncology groups, mismatched privacy agreements and hospital software slow down cross-site recruitment for uncommon tumor profiles. Better shared safety and slot alerts can surface opportunities sooner, while Hannah's network still negotiates legal access one trust at a time.",
+      "question": "How much faster can alerts travel across regional cancer networks when every hospital still enforces its own legal gate?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "quantum-link-demos-stay-far-from-trusts",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Quantum security demos remain lab projects, not fixes for NHS privacy friction.",
+      "shift": "Early quantum networking links are beginning limited point-to-point trials between prepared research endpoints, while broad regional backbones remain far from everyday public infrastructure.",
+      "connection": "Headlines about unhackable links may tempt sponsors to treat privacy friction at the Midlands Cancer Trial Network as a hardware problem waiting for next-decade cables. In practice, district trusts withhold charts over everyday legal accountability, messy consent forms, and data-leak liability — issues no research link settles on its own.",
+      "question": "When futuristic security headlines promise zero-risk transfers later, what mundane legal trust still has to be built between district hospitals today?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

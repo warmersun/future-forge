@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "misinfo-lahore-community-immunization-clinics",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "faster-lab-turnaround-shifts-outbreak-timing",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Same-day lab confirmations could shorten rumor windows — or sharpen fear.",
+      "shift": "Equipped clinics and regional labs can shorten pathogen sequencing from days to hours, though human experts are still required to interpret results before acting.",
+      "connection": "During Lahore's measles surge, stiff official denials land weeks after doctored videos have already emptied Dr. Bilal Qureshi's waiting room. Faster local outbreak confirmation could give neighborhood clinics timely facts to share with elders — unless blunt lab alerts sound alarming and reinforce family fears about visiting clinics at all.",
+      "question": "When a regional lab confirms local measles cases in hours instead of weeks, how do clinic teams share that news without sparking fresh panic?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-urdu-helpers-aid-clinic-counselors",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline clinic prompts could help junior staff answer questions more steadily.",
+      "shift": "Smaller on-device chips make narrow offline field assistants more realistic, while hybrid human-plus-AI tutoring spreads where staff are scarce — though high-stakes guidance stays human.",
+      "connection": "Dr. Bilal's overworked nurses cannot rebut hundreds of distinct family-chat myths one doorway at a time across Lahore neighborhoods. Compact offline Urdu helpers could let junior vaccinators rehearse calm, accurate replies even during data drops, yet a stiff scripted answer handed to a worried grandmother risks sounding like an outsider's sales pitch.",
+      "question": "When a neighborhood midwife borrows an automated prompt to answer a hesitant parent, which part of the talk must stay unmistakably personal?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "routine-maternal-checkins-keep-clinics-familiar",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Home maternal check-ins could keep trusted nurses connected before shots are due.",
+      "shift": "More health programs pair supervised home maternal-monitoring kits with clinic escalation, and hybrid telemedicine grows routine where connectivity holds — still fragile in blackouts.",
+      "connection": "Lahore parents who skip routine measles clinics after seeing sterility hoax clips often still welcome calm check-ins during pregnancy and early infancy. Regular remote nurse contact with expectant mothers could keep a familiar clinical voice inside the household before immunization decisions hit family group chats — though low-income lanes with weak coverage still miss out.",
+      "question": "Which trusted ties between mothers and clinic nurses grow stronger — or fade — when routine follow-ups move partly onto home phones?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "supply-proofs-address-fake-vial-rumors",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Verifiable batch logs could answer worries about spoiled or counterfeit vials.",
+      "shift": "Public procurement and health supply chains adopt boring ledger-style audit trails to confirm origin and handling without speculative hype.",
+      "connection": "Vaccine hesitancy in Lahore blends sterility hoaxes with real anxiety that a neighborhood clinic received expired, warm, or counterfeit stock. Simple, tamper-evident cold-chain and vial provenance records let hesitant fathers and local elders check batch authenticity at the table — though a verified scan rarely calms an emotional video forwarded by a close cousin.",
+      "question": "When a parent already doubts official claims, how much reassurance does a verified vial code carry beside a respected elder's word?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-medical-models-lower-urdu-draft-costs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Open medical models could speed local Urdu replies — and raise review stakes.",
+      "shift": "Stronger open-weight medical models improve local-language clinical drafting aids, while local medical validation and clear liability rules remain mandatory.",
+      "connection": "Formal health bulletins often arrive in stiff translated prose weeks after a fabricated clip spreads through Lahore family chats in Urdu or Punjabi. Open local-language models could help Dr. Bilal's team draft warmer, clearer explanations in hours — yet a single sloppy mistranslation of side-effect risk could be screenshotted as fresh proof of harm.",
+      "question": "Who signs off on a locally translated health reply when waiting for central approval hands the whole week to a viral hoax?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "visual-health-modules-compete-with-short-clips",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Paid visual health tools in rich clinics could raise parents' expectations elsewhere.",
+      "shift": "More insurers reimburse structured VR therapy modules in better-funded health systems, while everyday public-health outreach stays separate and relies on human supervision.",
+      "connection": "Dense printed brochures lose badly inside Lahore waiting rooms against dramatic thirty-second clips passed around private family chats. Even if visual therapy modules normalize elsewhere, neighborhood immunization clinics rarely get that budget — raising expectations for slick visual care while staff still rely on calm, plain-language talks and simple pictures.",
+      "question": "What helps a simple visual explanation feel trustworthy to parents who mostly rely on stories told by relatives and neighbors?",
+      "sourceIds": [
+        "vr-therapy-covered-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "synthetic-study-headlines-fuel-parent-suspicion",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "News about synthetic medical data could look like proof of rushed shots.",
+      "shift": "Researchers lean more on synthetic data and AI-assisted study shortlisting, even though real patient cohorts and field validation remain the bottleneck for truth.",
+      "connection": "Hoax makers targeting Lahore clinics already splice half-understood lab clips to tell parents routine vaccines are untested experiments on local children. If mainstream headlines hype 'AI-generated medical data' or rapid drug shortlists, nervous relatives in group chats may easily misread legitimate research aids as proof that real safety checks disappeared.",
+      "question": "When health headlines talk openly about synthetic data, how can a community pediatrician explain real safety testing in plain Urdu?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "digital-health-ids-sharpen-clinic-hostility",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Centralized health IDs could hand angry rumors a fresh target at the doorstep.",
+      "shift": "Cities pilot portable digital identities for public services, raising political tensions over exclusion risk and who controls linked resident records.",
+      "connection": "Outreach nurses in Lahore already face hostility from rumors framing door-to-door vaccinators as outside agents. Tying child immunization cards to centralized digital ID databases could help families keep records across moves — yet it also feeds fears of tracking or benefit lockouts that make hesitant households shut the door before Dr. Bilal's team can speak.",
+      "question": "When a child's shot card connects to a broader city ID, which families feel better protected and which stop answering the door?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "aggregate-rumor-signals-walk-a-privacy-line",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Opt-in rumor trends could spot myths early without reading private chats.",
+      "shift": "On-device aggregation and privacy-preserving proofs reduce raw personal data collection, though meaningful community consent remains mandatory.",
+      "connection": "Scanning private Lahore family group chats directly would destroy trust and deepen hostility toward local vaccinators. Aggregate, opt-in myth summaries gathered through midwives, teachers, and pharmacists could warn Dr. Bilal when sterility rumors surge again without naming who shared a clip — provided households believe no tool is quietly listening to them.",
+      "question": "What proof would a neighborhood elder expect before trusting that an early-warning rumor log never reads private family messages?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "reliable-cold-chains-diverge-from-digital-tools",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Public clinics may keep fridges cold while lagging on digital counseling tools.",
+      "shift": "Longer-duration storage helps clinics hold power through outages, even as bandwidth, energy costs, and skills keep advanced compute access unequal.",
+      "connection": "Stronger battery backup can keep vaccine fridges and waiting-room screens steady during hot Lahore grid cuts. Yet uneven bandwidth and cloud costs still favor upscale private hospitals over crowded neighborhood immunization clinics — widening the gap between families who get calm digital answers and families left inside viral rumor loops.",
+      "question": "If wealthier hospitals upgrade their parent counseling first, how do public neighborhood clinics keep standing as trusted care hubs?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "cross-border-outbreak-alerts-carry-foreign-labels",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared regional rumor alerts can arrive fast — yet still look like outsider scripts.",
+      "shift": "Cooperating regions build patchy early-warning meshes and occasional pooled response funds, improving shared alerts without ensuring local acceptance.",
+      "connection": "Medical hoax videos often travel between South Asian cities almost unchanged within days. Regional alert sharing could warn Lahore clinics when a recycled sterility clip crosses the border — yet visible foreign-funded warning banners can backfire in neighborhood chats where conspiracies already cast vaccination campaigns as outside agendas.",
+      "question": "When an early hoax warning originates from a regional health desk, who carries it down a Lahore lane so parents actually listen?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "frontier-biotech-rumors-recycle-old-fears",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Sci-fi biotech headlines keep handing medical hoax editors fresh scare material.",
+      "shift": "Speculative headlines around medical nanobot swarms and dramatic longevity breakthroughs keep circulating well ahead of ordinary neighborhood clinic care.",
+      "connection": "Every wave of breathless stories about injectable nanotech or experimental life-extension therapies gives rumor makers fresh imagery to splice onto routine measles shots. Even in the mid-2030s, Dr. Bilal's team may spend as much effort untangling sci-fi headlines from ordinary childhood drops as answering the older sterility videos.",
+      "question": "How does a local pediatrician keep proven childhood vaccines distinct when social feeds blur them with sensational biotech headlines?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    }
+  ]
+}

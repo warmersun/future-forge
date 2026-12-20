@@ -1,0 +1,162 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "amr-st-mercy-emergency-outpatient-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "same-day-referral-labs-pressure-walk-in-visits",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Nearby hospitals might run bacterial checks in hours while walk-in queues still run in minutes.",
+      "shift": "As faster pathogen sequencing and mobile lab vans cut turnaround from days to hours at equipped centers, regulators and patients may grow less tolerant of blind antibiotic prescribing. Even so, expert interpretation and sample transport still slow clinics without in-house labs.",
+      "connection": "Dr. Chidi Okafor sees eighty fever and cough patients a shift at St. Mercy in Lagos and must decide before each ten-minute visit ends. Faster results at referral hospitals raise expectations to test first, yet an afternoon lab report still arrives too late for worried parents waiting in the morning hall.",
+      "question": "When referral hospitals publish same-day bacterial results, how does that change a parent's patience during a ten-minute walk-in visit?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "offline-triage-aids-screen-clear-fevers",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline intake aids could help triage nurses sort routine fevers without network bars.",
+      "shift": "Smaller on-device models make narrow offline clinic checklists workable even when power and mobile data drop out. Health systems still keep clinicians legally responsible for exceptions and final prescribing decisions.",
+      "connection": "At St. Mercy Emergency Outpatient Clinic, crowded shifts and patchy connectivity force doctors to rely on quick judgment alone. An offline checklist could help nurses prepare sharper notes before a patient enters Chidi's room — though a shaky shortcut could also miss a quiet early sepsis case.",
+      "question": "Who carries the risk inside a crowded Lagos clinic when a fast intake checklist suggests waiting on an antibiotic?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-follow-ups-ease-parent-fear",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Phone follow-ups might make parents less afraid of leaving a clinic without antibiotics.",
+      "shift": "As hybrid remote consultations and clearer local community-mesh rules expand where signal holds, outpatient teams can check back with families the next day without demanding a second trip across traffic. Blackouts and lost airtime still cut off the lowest-income households.",
+      "connection": "Many families leave St. Mercy unsure whether a child's cough can wait, so doctors hand out broad-spectrum drugs partly to avoid a dangerous gap if parents cannot afford to return. A next-day phone check could take some fear out of watchful waiting — if families can actually answer when the clinic calls.",
+      "question": "Which households at St. Mercy would still push hardest for antibiotics today because they cannot count on a follow-up call tomorrow?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "hybrid-drills-sharpen-intern-stewardship",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Digital practice tools could coach rotating interns before they pick up the prescription pad.",
+      "shift": "Where teachers and senior doctors are stretched thin, hybrid human-and-AI tutoring spreads into routine clinical drills and patient-counseling practice. High-stakes certification and real bedside supervision still depend on experienced physicians.",
+      "connection": "High patient volume at St. Mercy leaves Dr. Okafor little time to coach rotating junior doctors and nurses on explaining why half of fever cases do not need antibiotics. Better off-shift training could make antibiotic discipline more consistent across shifts — unless busy senior staff still overrule careful interns to clear the hall.",
+      "question": "When a waiting room holds eighty patients, what matters more to a junior doctor: last month's training drill or keeping the line moving?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "backup-power-stabilizes-clinic-benches",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Steadier battery power could stop evening outages from shutting down clinic tests.",
+      "shift": "Falling battery prices and grid-forming inverters make solar-backed local power more dependable for clinics riding out frequent feeder drops. Maintenance, safe battery disposal, and upfront capital remain ongoing hurdles.",
+      "connection": "An outpatient analyzer or chilled test reagent does St. Mercy little good if Lagos power fails halfway through an evening rush and forces doctors straight back to blind prescribing. More reliable backup power widens the hours a clinic can run rapid checks — though extra load competes with lights, fans, and vaccine fridges.",
+      "question": "During a hot evening outage at St. Mercy, which clinic load loses power first if everyone shares the same battery bank?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "home-monitors-catch-early-sepsis-drift",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Supervised home monitors might flag worsening patients before blind pills feel necessary.",
+      "shift": "As remote maternal kits and chronic-care wearable loops grow more routine, outpatient clinics gain ways to track rising risk between visits with human escalation. Device cost, false alarms, and uneven connectivity still narrow who gets covered.",
+      "connection": "Dr. Okafor worries that sending a truly septic patient home without broad-spectrum drugs can turn dangerous long before three-day lab cultures return. Home warning loops could give clinics a safety net for fragile patients — while piling new triage alerts onto an already stretched outpatient desk.",
+      "question": "If remote alerts arrive during an eighty-patient shift, who pauses seeing the queue in front of them to call the family at home?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "open-medical-models-miss-local-bug-patterns",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Free clinical models might give confident advice trained on the wrong city's bacteria.",
+      "shift": "Open-weight medical models and synthetic training sets widen access to local-language clinical tools and rare-condition studies. Without real local validation cohorts and clear liability rules, performance can drift badly across regions.",
+      "connection": "Antibiotic resistance patterns in Lagos outpatient halls do not match the textbook datasets compiled in European or North American hospitals. If clinics rely on off-the-shelf software that reflects someone else's resistance profile, narrow-drug recommendations could quietly fail local patients and push Chidi back toward last-resort drugs.",
+      "question": "How would a busy outpatient doctor tell when a helpful-sounding clinical tool is actually reflecting another country's bacteria?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "tertiary-automation-widens-clinic-gap",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Automated big-hospital labs might widen the gap with neighborhood walk-in halls.",
+      "shift": "Larger hospitals begin adopting supervised logistics robots and multimodal assistants inside controlled lab rooms to move samples and log routine runs faster. Smaller clinics without capital budgets or sterile rooms keep handling samples by hand.",
+      "connection": "St. Mercy serves everyday fever visits where delays drive blind broad-spectrum use across Lagos, not just rare surgical cases at flagship hospitals. If automation speeds work mainly inside major referral centers, patients may still grab quick prescriptions at walk-in clinics before ever reaching a faster lab.",
+      "question": "When flagship hospitals speed up inside their own walls, does that relieve pressure on St. Mercy's hall or pull staff away from it?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-spares-keep-benchtop-readers-alive",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Nearby parts workshops might keep clinic diagnostic readers out of the repair closet.",
+      "shift": "As regional microfactories turn out reviewed replacement casings, clips, and trays, clinics wait days instead of months for broken mechanical spares. Specialized chemical reagents and affordable computing power still remain unevenly distributed.",
+      "connection": "Many clinics in West Africa lose donated testing gear not because the core science fails, but because one cracked drawer or cable shroud sits on backorder for half a year. Local spares keep St. Mercy's thirty-minute workflow reliable — yet steady reagent supplies and upkeep budgets still decide whether the machine runs every shift.",
+      "question": "Which breakdown at St. Mercy would halt rapid testing first: a cracked plastic part or a week without reagent cartridges?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "regional-resistance-bulletins-guide-narrow-choice",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared district counts could show which common antibiotics stopped working last month.",
+      "shift": "Patchy global early-warning meshes and privacy-preserving on-device summaries make it easier for cooperating districts to pool local resistance counts without dumping raw patient files. Coverage still breaks down wherever clinics lack funding or trust to share data.",
+      "connection": "Dr. Okafor prescribes against shifting Lagos bacteria while working largely from memory and older national guidelines. Aggregate neighborhood resistance bulletins could tell St. Mercy which narrow drugs still work reliably — if neighboring clinics report honestly without fearing bad publicity or penalties.",
+      "question": "What keeps an outpatient clinic honest when publishing its own rates of resistant infections?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "low-power-chips-beat-pricey-air-couriers",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power analyzers look likelier for walk-in clinics than flying sample couriers.",
+      "shift": "Specialized low-power sensing chips enter narrow battery-limited niches, while urban air-mobility corridors stay rare and priced for critical hospital transfers rather than routine outpatient loads.",
+      "connection": "Every visit inside St. Mercy's hall still closes inside a single thirty-minute window, leaving little room for headline-grabbing courier schemes between clinics and labs. Tiny-battery local electronics fit Lagos power realities far better than expensive air routes — though they still handle only narrow, validated test panels.",
+      "question": "Why do flashy citywide transport projects attract headlines more easily than quiet low-power tools inside a walk-in clinic?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "miracle-cure-talk-strains-daily-stewardship",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Talk of futuristic cures could weaken patience for ordinary clinic testing.",
+      "shift": "Even as nanoscale sensors mature and lab networking trials widen between research sites, sensational claims about self-guided medical nanobots and instant breakthroughs remain years outside routine clinic care.",
+      "connection": "St. Mercy faces rising drug-resistant infections right now because patients and providers trade three days of waiting for a fast broad-spectrum script. Headlines promising effortless future fixes can sap hospital budgets and public patience for the plain discipline of testing before prescribing on every Lagos shift.",
+      "question": "When families hear rumors of next-decade wonder cures, how does a doctor defend refusing an unnecessary pill today?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

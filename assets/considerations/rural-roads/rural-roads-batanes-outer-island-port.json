@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rural-roads-batanes-outer-island-port",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "cheaper-packs-backstop-clinic-fridges",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Cheaper battery packs could keep island vaccine fridges cold through longer outages.",
+      "shift": "Falling battery prices make evening and multi-day backup storage more practical for small clinics and off-grid fleets, though salt-air corrosion, fire safety, and safe recycling still shape local upkeep.",
+      "connection": "On Batanes' outer island, pharmacist Elena Bautista juggles scarce fuel and typhoon blackouts while protecting temperature-sensitive medicines for two thousand residents. Longer-lasting clinic backup trims the risk that surviving insulin spoils on-island after a rough crossing finally delivers it.",
+      "question": "When an island clinic can store power more cheaply, who pays to protect and safely replace salt-worn battery packs years later?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "remote-care-spots-insulin-gaps-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote health tracking could flag shrinking insulin reserves before storms close the port.",
+      "shift": "As continuous wearable monitoring and hybrid telemedicine become ordinary for chronic care, mainland doctors can spot patient trends and medication needs between visits — though outages still break live connections during severe weather.",
+      "connection": "Three-week ferry cancellations leave Elena Bautista guessing which island patients face the sharpest danger first as clinic shelves empty. Better remote tracking could sharpen mainland prioritization before rough swells lock the harbor — while making shortages even harder to hide from anxious families.",
+      "question": "When mainland doctors can see who is running low on insulin during a typhoon cutoff, who decides which crate moves first?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "routing-agents-skip-half-empty-runs",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated freight booking might cut wasted diesel runs — or skip tiny island stops.",
+      "shift": "As narrow logistics agents automate cargo booking and vessel consolidation with human oversight, regional carriers can trim half-empty trips and cut wasted fuel on busy routes while flagging low-margin stops for review.",
+      "connection": "Diesel cargo boats serving Batanes Outer Island Port already burn costly fuel on small loads, driving triple markups on everyday staples. Smarter consolidation could steady freight costs when boats run together — or push tiny outer islands down the schedule unless public-service contracts guard their slots.",
+      "question": "If automated dispatch prioritizes full cargo boats, what guarantees an outer island of two thousand still gets a weekly sailing?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "solar-microgrids-trim-diesel-markups",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Self-restarting solar grids could loosen diesel's grip on island living costs.",
+      "shift": "As grid-forming inverters and larger solar-storage deployments spread, small local grids can stabilize themselves and restart independently after outages rather than waiting for fuel barges and distant grid crews.",
+      "connection": "Every liter of diesel shipped to Batanes carries a punishing isolation tax when rough surf halts ferries for weeks. More self-reliant island electricity lowers fuel exposure for clinic cold rooms and harbor freezers — even if household staples still ride in by boat.",
+      "question": "Which island prices drop once power stops depending on fuel barges, and which stay trapped by rough-sea freight?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "cold-box-claims-need-pier-delay-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "New cold-chain insulation claims could outpace humid mainland-pier testing.",
+      "shift": "Faster AI-assisted materials screening is shortlisting more phase-change foams, coatings, and passive coolers, yet real-world durability under tropical humidity, salt spray, and multi-day uncooled delays still lags lab claims.",
+      "connection": "Elena Bautista watches vaccines spoil sitting on mainland docks long before calm water lets ferries sail. Unverified claims about multi-day passive coolers could lure island clinics into skipping active refrigeration checks — risking quiet potency loss across an entire shipment.",
+      "question": "How do outer-island pharmacists verify whether a passive cold box actually held temperature across a week of typhoon delays?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "microfactories-and-proof-cut-part-waits",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Verified part files could end triple-freight markups on small clinic repairs.",
+      "shift": "Where town-scale microfactories pair with boring, transparent provenance ledgers, communities can fabricate approved small replacement spares locally after supply disruptions — while sterile drugs and precision parts still rely on central factories.",
+      "connection": "On Batanes' outer island, one cracked clinic valve or harbor-pump seal currently waits on weather-delayed boats and triple shipping markups. Local spare-part records cut downtime on ordinary hardware — though Elena's insulin and antibiotics still need physical transit across rough straits.",
+      "question": "Which critical island breakdowns can be handled with approved local spares, and which still leave residents waiting on the sea?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-shape-storm-rationing",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could tie emergency medicine rations to connected checks.",
+      "shift": "As more regions trial portable digital identity systems for public benefits and emergency aid, distribution rules become sharper and faster to audit — yet people missing records or stuck offline risk quiet exclusion.",
+      "connection": "During three-week ferry cancellations, Elena Bautista manages tiny stocks of insulin and staples for two thousand neighbors who know each other by name. If national relief rules shift to digital verification during storm blackouts, older residents or visiting relatives could be locked out right when shelves run bare.",
+      "question": "What happens to emergency rationing on an outer island when the power drops during a digital ID check?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "storm-pools-prepay-pier-cold-storage",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Standing typhoon funds might prepay cold storage on the mainland pier before swells hit.",
+      "shift": "Where cooperating agencies link patchy early-warning networks with standing disaster funds, money can begin staging urgent supplies ahead of major storms rather than arriving only after shortages turn acute.",
+      "connection": "Batanes' cold-chain vaccines spoil on uncooled mainland docks when rough water cancels boats three weeks in a row. Pre-positioned response funding tied to storm tracks could reserve backup dock refrigeration and emergency charters early — easing Elena's scramble between calm windows.",
+      "question": "Who gets blamed — or praised — when a storm reserve spends money staging supplies on the pier for a typhoon that veers away?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "marine-power-pilots-test-typhoon-limits",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Strong strait currents could draw marine-power pilots — until typhoon bills hit.",
+      "shift": "A few islands with predictable tides and sheltered harbors are building meaningful marine-energy mixes with storage, though brutal storm loads keep wave and tidal hardware far from universal default power.",
+      "connection": "Wind-whipped Batanes waters make marine energy tempting on paper for cutting diesel dependence, yet typhoons regularly batter docks that cannot even receive cargo boats. Outside sponsors pitching ocean turbines could bring useful investment — or tie up scarce port land with equipment built for calmer seas.",
+      "question": "How many typhoon seasons does an island marine-power pilot need to survive before residents stop keeping full diesel backup?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    },
+    {
+      "id": "air-taxis-wont-lower-rice-freight",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Medical air-corridor buzz won't lower ferry markups on rice, fuel, or staples.",
+      "shift": "Even as restricted eVTOL corridors run rare VIP and hospital transfers elsewhere, passenger-scale air mobility remains expensive and limited — keeping everyday bulk goods tied to ships, barges, and roads.",
+      "connection": "Small urgent vials might ride a light aerial link across rough Batanes straits, yet two thousand residents still face triple markups on bulk fuel, rice, and building supplies when cargo ferries stall. Confusing emergency air headlines with affordable island supply leaves everyday poverty untouched.",
+      "question": "If urgent medicine flies in above rough surf, what still fixes the isolation tax on heavy food and fuel?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "tiny-loggers-prove-crate-spoilage",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Battery-sipping crate monitors could prove whether stalled vaccines actually spoiled.",
+      "shift": "Ultra-low-power sensing chips are entering narrow industrial niches, making it practical to track temperature and shock inside small packages for weeks without bulky batteries or constant charging.",
+      "connection": "Elena Bautista currently faces agonizing guesses after vaccines and insulin bake on mainland piers or bounce across rough waves. Low-power crate histories could save good doses from cautious dumping — while also sparking sharp disputes over whether mainland docks or shippers pay for ruined loads.",
+      "question": "Once a tiny crate monitor proves a shipment overheated on the mainland dock, who reimburses an outer-island clinic for the loss?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "fusion-headlines-wont-run-harbor-coolers",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Distant fusion headlines won't replace today's island fuel and cooler budgets.",
+      "shift": "Even late in the decade, commercial fusion stays confined to research and pilot facilities rather than local clinics or municipal grids, leaving communities reliant on real generation, storage, and freight logistics.",
+      "connection": "Isolated archipelagos like Batanes frequently hear that abundant future power will erase isolation costs overnight. Waiting on distant breakthroughs instead of funding dependable port cold rooms, batteries, and storm-resilient ferry schedules leaves two thousand residents paying triple through another decade of typhoons.",
+      "question": "When future energy promises sound effortless, what keeps an island council focused on next typhoon season's backup budget?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

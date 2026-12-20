@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cities-lagos-mainland-transit-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mapped-routes-shift-minibus-spillover",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Priority lanes on main roads might push informal buses deeper into side streets.",
+      "shift": "When corridor automation and supervised dispatch roll out on mapped main roads first, regulated vehicles can hold tighter schedules while unmapped cross-streets absorb displaced stops and detours.",
+      "connection": "Chidi Okonkwo cannot widen Lagos Mainland roads lined with dense shops and homes. If mapped priority favors organized fleets along the main spine, uncoordinated private minibuses could jam adjacent market alleys even harder while riders scramble farther to transfer.",
+      "question": "Who loses curb access first when a narrow corridor starts running strictly by the map?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-junctions-hold-during-outages",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Intersection gear could keep counting queues when mobile networks drop.",
+      "shift": "Smaller on-device chips and clearer local radio-mesh rules make it realistic for roadside equipment to track local flows without constant cloud links. Keeping neighboring nodes synchronized across a storm or outage still requires steady maintenance.",
+      "connection": "Along the Lagos Mainland Transit Corridor, crawling traffic worsens fast whenever fixed signals go dark or lose coordination. Local sensing could keep individual junctions responsive during outages — yet isolated timing at each corner can still dump queues onto the next bottleneck.",
+      "question": "What happens two blocks downstream when one jammed junction starts clearing cars on its own?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-clear-sidewalk-fumes",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Falling battery prices could lift fumes off crowded sidewalk markets.",
+      "shift": "Cheaper battery packs bring electric minibuses and small commercial fleets closer to daily cost parity with fuel engines, though tight depot land, fire-safety rules, and evening charging power still govern how fast private operators switch.",
+      "connection": "Stop-and-go exhaust blankets dense roadside stalls and bus stops along Lagos Mainland all day. Lower pack costs could open an earlier shift to quieter electric buses — unless small independent operators cannot finance upfront packs or find safe overnight charging off narrow streets.",
+      "question": "Which minibus owners along the corridor could afford an electric switch, and which would be priced off the road?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "geofenced-shuttles-squeeze-curb-bays",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Estate shuttles might compete with public buses for scarce narrow curb bays.",
+      "shift": "As fixed-route driverless shuttles become routine on mapped loops, wealthier gated estates and business parks may lobby for dedicated drop-off bays and protected lanes linking them to major arterials.",
+      "connection": "Under Lagos Mainland's no-widening constraint, every meter of asphalt is already fought over by public buses, delivery vans, ambulances, and storefront traders. New private shuttle loops could ease car trips for a few while sharpening crowding and backlash along public bus stops.",
+      "question": "When street width cannot grow, whose riders deserve the limited space beside the curb?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "hydrogen-hype-misses-narrow-depots",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Fuel-cell bus pitches could stall where land and grid backups stay scarce.",
+      "shift": "While a few heavy-fleet routes test hydrogen, most dense urban corridors still lean on batteries where local power holds. Grid-forming inverters make depot backup microgrids more practical for electric fleets riding through feeder trips.",
+      "connection": "Chidi's transit agency faces pressure from growing outer suburbs to move far more riders without demolishing storefronts for giant refueling yards. Betting scarce depot space on niche hydrogen infrastructure risks stranding buses, while battery reliability still hinges on resilient overnight power.",
+      "question": "What keeps an electric bus corridor honest when the city grid still browns out on hot evenings?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:hydrogen-buses-2029",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "fare-ledgers-test-minibus-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent fare ledgers could unite bus groups — or spark cash backlash.",
+      "shift": "Boring civic ledger tools and narrow automated clearing workflows make it easier to audit pooled transit revenue and procurement contracts, yet shifting daily collections out of informal cash hands changes who holds leverage along a route.",
+      "connection": "Uncoordinated private minibuses cause bunching and hour-long waits across Lagos Mainland because operators race for the same cash fares. Shared, auditable payout rules could calm distrust between the city and driver associations — or provoke resistance from conductors who rely on daily cash.",
+      "question": "What would private minibus drivers need to see before letting a shared ledger divide the day's fares?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "private-counts-avoid-stall-surveillance",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Anonymous flow counts could ease vendor fears of corridor cameras.",
+      "shift": "On-device aggregation and privacy-preserving tools allow sensors to report vehicle density and wait times without saving raw street video. Public consent still decides where municipalities may mount hardware.",
+      "connection": "Storefront owners and sidewalk traders line every narrow stretch of Lagos Mainland and quickly distrust cameras that look like enforcement traps for informal vending or fines. Separating bus-spacing counts from identifiable footage could win neighborhood cooperation before backlash halts installations.",
+      "question": "What proof would roadside market traders ask for to believe a corridor sensor only counts buses?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-reshape-outer-transfers",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable transit IDs could smooth transfers — and shut out unregistered riders.",
+      "shift": "As cities trial portable digital IDs for municipal services and fares, regular commuters can link feeder trips and discounts more easily. Yet political and design gaps still leave cash-only or unverified newcomers at risk of exclusion.",
+      "connection": "Fast-growing outer districts pour low-income workers into Lagos Mainland every dawn for four-hour journeys to jobs. Seamless digital transfers could trim wait times and double fares for connected riders while accidentally trapping informal workers without smartphones or official IDs.",
+      "question": "Who gets left waiting at the turnstile if faster transfers only work for riders with verified digital IDs?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-spares-keep-buses-on-route",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare workshops could cut fleet downtime faster than new bus orders.",
+      "shift": "Small agile microfactories make critical replacement brackets, housings, and fittings available locally within days after supply shocks. Meanwhile, denser solid-state battery packs move beyond pilots but remain capital-heavy for stretched municipal budgets.",
+      "connection": "When a high-capacity bus sits sidelined on Lagos Mainland awaiting one imported part, bunching ripples across crowded stops all week. Local fabrication keeps existing buses moving inside narrow streets — forcing Chidi to weigh steady upkeep against costly next-generation fleet upgrades.",
+      "question": "Does a congested corridor gain more reliable trips from fewer cutting-edge buses or from every older bus staying fixed?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "district-twins-spark-green-wave-fights",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "District traffic models might turn signal timing into a political fight.",
+      "shift": "Partial district operational twins help planners rehearse bottlenecks and closures, yet full-city live replicas remain incomplete and political — especially where computing access and analyst staffing stay uneven across agencies.",
+      "connection": "Giving loaded buses a continuous green wave down Lagos Mainland inevitably holds up cross-traffic from neighboring wards and ambulances turning off side streets. Once model outputs become public, communities can argue with real data over whose daily commute is being sacrificed.",
+      "question": "When a district model can predict whose wait gets longer, who gets the vote on green-wave timing?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "robotaxis-and-vip-air-split-the-corridor",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Uneven autonomous rides could add empty cars to crowded bus lanes.",
+      "shift": "Open-road robotaxi zones grow unevenly where liability and weather allow, while urban air corridors stay limited to rare VIP or medical flights. Neither replaces mass surface transit for millions of daily workers.",
+      "connection": "Lagos Mainland streets have zero extra width for fleets cruising empty between paid rides. If private investors focus on premium point-to-point cars and niche hospital hops overhead, low-income bus riders could face thicker congestion and slower ambulances right below them.",
+      "question": "How does a megacity keep premium point-to-point rides from eating the road space needed by crowded buses?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "rain-alerts-catch-flooded-underpasses",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Low-power sensors and storm alerts could warn buses before underpasses flood.",
+      "shift": "Patchy regional early-warning networks and ultra-low-power sensing chips allow agencies to leave unattended water and queue monitors at pinch points for longer stretches. Local coordination still decides whether alerts become timely reroutes.",
+      "connection": "A single flooded junction during heavy rain locks up the Lagos Mainland Transit Corridor for half a day, stranding commuters and ambulances alike. Earlier block-level warnings could give Chidi a chance to divert flows — if outer feeder streets have anywhere dry left to turn.",
+      "question": "When a low-power monitor flags a flooding junction an hour early, where can a full bus actually go inside dense streets?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "global-early-warning-mesh-2032"
+      ]
+    }
+  ]
+}

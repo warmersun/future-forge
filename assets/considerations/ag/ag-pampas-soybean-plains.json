@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "ag-pampas-soybean-plains",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "dust-maps-put-erosion-on-lease-contracts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Bare-soil satellite scans could rewrite short-term farmland leases.",
+      "shift": "As denser satellite constellations bring routine environmental monitoring to agencies and agribusinesses that can pay, landlords, lenders, and insurers may track seasonal wind-blown dust and bare fields alongside harvest totals.",
+      "connection": "Many Pampas Soybean Plains operators rent wide tracts on short seasonal leases that reward fast harvest speed over keeping living roots in the dirt. If absentee owners watch bare-field erosion data year by year, lease renewals could suddenly reward cover crops — or drop tenants already fighting crusted soil.",
+      "question": "What happens to topsoil care on a rented Pampas tract when the tenant holds the field for only one harvest at a time?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-clinics-link-drift-to-village-complaints",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote health records could turn spray-drift complaints into clinic patterns.",
+      "shift": "Hybrid remote consultations and supervised home maternal monitoring spread where mobile coverage holds, helping provincial doctors compare seasonal symptoms across scattered rural towns faster than paper clinic ledgers.",
+      "connection": "Heavier chemical passes against herbicide-resistant weeds already spark health complaints in villages bordering Sofia Benitez's soybean blocks. Clearer medical records linking respiratory or pregnancy concerns to spray weeks could speed up tougher local buffer rules before farms feel ready to switch away from spraying.",
+      "question": "When nearby clinics start logging spray-week symptoms consistently, who gets brought into the argument first — growers, regulators, or applicators?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "open-weeders-spur-local-metal-shops",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Open-design field weeders could let Argentine metal shops challenge imports.",
+      "shift": "Shared open robotics blueprints and more reliable fixed-route guidance on mapped ground lower the cost of building repairable mechanical helpers. Dust, mud, and safety rules still constrain unattended operation on wide open plains.",
+      "connection": "Indebted Pampas growers cannot easily buy fleets of expensive imported weeding robots while massive single-crop combines dominate every acre. Local workshops adapting open designs into lighter row weeders could ease compaction and pesticide bills — if crews can keep them welded and rolling through peak season.",
+      "question": "What counts for more on a windy Pampas plain: a sleeker imported weeder, or one a town mechanic can weld back together by morning?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "export-ledgers-track-drift-and-wind",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Overseas buyers might demand wind-stamped spray logs on soybean shipments.",
+      "shift": "Simple public ledgers and cheaper remote weather uplinks turn export compliance into timestamped records of application dates, wind speed, and field origin, pushing paperwork upstream to farms and contractors.",
+      "connection": "Pampas soybeans ship into global markets that scrutinize chemical residues and land care. Automated wind-and-spray logs could help careful growers calm village drift disputes and keep export lanes open — while squeezing indebted estates whose older spray rigs cannot capture clean records.",
+      "question": "If international buyers get timestamped wind-and-spray logs from soybean estates, do neighboring Argentine villages get to read them too?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "fast-lab-typing-catches-blight-early",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Faster lab screening could flag mutating soybean blights before blind spraying.",
+      "shift": "If hours-not-days sample sequencing already entering clinics spreads into regional agricultural labs alongside supervised intake assistants, specialists may identify new fungal strains sooner. Field decisions still depend on local experts.",
+      "connection": "Uniform Pampas soybean rows let unfamiliar fungal blights sweep rapidly before growers know which active ingredient still works. Earlier strain identification lets Sofia Benitez warn farms away from wasted blanket sprays — though farmers under heavy pest pressure may still panic-spray first.",
+      "question": "When a regional lab flags a resistant blight strain three towns upwind, which Pampas growers can afford to pause or switch plans in time?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "trait-discovery-outpaces-seed-approvals",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Lab promises of blight-proof crops could stall behind multi-year field trials.",
+      "shift": "AI-assisted research helps breeders shortlist candidate pest-resistant and deep-rooted traits faster, yet wet-lab proof, multi-season plots, and regulatory approvals still set how slowly new varieties reach growers.",
+      "connection": "Pampas growers watch resistant weeds and fungal blights outpace chemical sprays across uniform monoculture fields. Waiting for miracle seed traits still in early validation can keep farms locked into heavier pesticide budgets — especially when export markets approve new genetic varieties unevenly.",
+      "question": "Who decides when a blight-resistant, deep-rooted variety actually reaches an indebted Pampas farm — the breeder or the overseas importer?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "alt-protein-parity-reshapes-soy-buyers",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Alternative-protein buyers could soften demand for single-grade bulk soy.",
+      "shift": "As plant and fermentation-based proteins reach cost parity in more institutional kitchens and specialty chains, food buyers rely less purely on uniform bulk feed contracts and widen interest in tailored protein grades.",
+      "connection": "Single-crop combine grids tie Pampas plains to giant uniform soybean deliveries prized for speed and volume. Shifting buyer appetites could open a stronger commercial case for Sofia's mixed rotations and cover crops — yet retooling planters and grain elevators remains steep for squeezed growers.",
+      "question": "What would persuade Pampas grain elevators to buy mixed-crop harvests instead of penalizing every truckload that is not pure soy?",
+      "sourceIds": [
+        "alt-protein-parity-2029",
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "micro-fab-parts-keep-mixed-planters-going",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Local parts workshops could make retrofitting wide combines less risky.",
+      "shift": "Faster material screening shortlists tougher alloys and polymers for regional microfactories producing short runs of replacement brackets and custom adapters. Safety testing still governs high-load moving components.",
+      "connection": "Large Argentine combines and seed drills lock growers into uniform soybean spacing, making mixed cover crops hard to sow and harvest at scale. Local workshops turning out sturdy planter adapters and wear parts let farmers test diverse strips without waiting months on costly imported kits.",
+      "question": "If local shops could adapt big combines for mixed crops cheaply, what still stops a Pampas estate from sowing two crops side by side?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "agronomy-ai-leaves-small-farms-behind",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Unequal access to field models could widen the gap between estates and families.",
+      "shift": "Even as inference grows cheaper and hybrid training tools expand for local technicians, power, bandwidth, and specialist skills keep the sharpest modeling inside well-funded organizations rather than evenly shared across rural towns.",
+      "connection": "Sofia Benitez works alongside both vast commercial farming pools and smaller family operators fighting eroded, compacted soil. If advanced blight detection and rotation modeling stay inside private corporate teams, smaller neighboring growers could remain stuck paying higher chemical bills for slower answers.",
+      "question": "How do smaller Pampas farms keep competing when the sharpest pest forecasts live inside private corporate agronomy groups?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "early-warning-mesh-tracks-wind-and-pests",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared wind and pest alerts could change when open-plain spraying stops.",
+      "shift": "Patchy cross-border early-warning meshes and partial district operational models connect weather observations with local advisories across cooperating regions. Agency coordination remains uneven, yet multi-day wind alerts improve.",
+      "connection": "Across flat, treeless Pampas stretches, spring gusts lift dark topsoil off freshly plowed ground and carry herbicide drift straight toward nearby villages. Earlier regional wind-corridor warnings give Sofia's growers notice to skip late tillage or hold sprayers — unless tight schedules push crews out before dusk anyway.",
+      "question": "When a two-day wind warning crosses provincial lines, what makes a spray contractor park the rig instead of rushing one more block?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "anonymous-pest-maps-pool-neighbor-alerts",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Anonymous spore alerts might convince rival estates to share weed resistance early.",
+      "shift": "Ultra-low-power field chips and on-device data aggregation allow regional detectors to publish grouped pest warnings without broadcasting individual farm ownership or spray logs. Neighbors still negotiate where sensors sit.",
+      "connection": "Commercial Pampas operators often stay quiet about herbicide-resistant weeds or aggressive fungal outbreaks to avoid spooking landlords or attracting tighter scrutiny. Township-level pooled warnings could help Sofia catch spreading resistance sooner — before uniform soybean plains suffer synchronized crop losses.",
+      "question": "What convinces a grower to warn neighbors about a new resistant weed early instead of quietly spraying it alone?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "carbon-buyers-test-soil-permanence-claims",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Strict carbon permanence rules could stall bridge money for soil rebuilding.",
+      "shift": "Engineered carbon-removal pilots expand slowly as buyers demand tougher permanence proof before paying out credits. Early offset promises stay smaller and more fragile than marketing brochures suggest.",
+      "connection": "Rebuilding living earthworm-rich Pampas soil takes seasons that indebted farms struggle to survive, and brokers sometimes pitch soil-carbon payments as an easy bridge. If buyers claw back or freeze payouts after one windy season disturbs thin crust, growers may abandon regenerative shifts right when erosion peaks.",
+      "question": "When rebuilding living topsoil takes four seasons but farm debt falls due in one, what bridge stops a Pampas grower from plowing bare again?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    }
+  ]
+}

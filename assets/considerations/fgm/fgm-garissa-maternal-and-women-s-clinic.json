@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "fgm-garissa-maternal-and-women-s-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "private-telehealth-shifts-clinic-trust",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Private phone consults could shorten referral trips — if walls stay quiet.",
+      "shift": "As hybrid remote consultations become ordinary where signal holds, county referral obstetricians could offer scheduled phone advice to rural posts. Even then, weak northern Kenya coverage and crowded exam rooms can expose sensitive calls before a midwife finishes asking her question.",
+      "connection": "At Garissa Maternal & Women's Clinic, young mothers already avoid asking openly about lifelong pain or childbirth complications linked to FGM. Reaching a specialist by phone could spare families long, costly travel — yet a single overheard call would break Halima Abdi's zero-shaming promise overnight.",
+      "question": "What keeps a mother from trusting a remote specialist call even when it saves a full day's travel?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "home-monitors-reach-remote-pregnancies",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Home monitoring kits could flag risky pregnancies before labor turns urgent.",
+      "shift": "More maternal-health programs may ship supervised home monitoring kits linked to clinic escalation, though they do not replace skilled midwives. Whether families welcome them depends on local privacy habits and trust in the clinic team.",
+      "connection": "Midwives in Garissa often meet women with FGM-related scarring only after obstructed labor has already begun at home. Earlier remote alerts could bring mothers in while safe care is still straightforward, yet some households may see home monitoring as unwanted scrutiny by outsiders.",
+      "question": "When does a home pregnancy check feel like quiet protection to a family, and when does it feel like intrusion?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "same-day-infection-checks-change-referrals",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Same-day lab answers could rebuild trust around chronic infection care.",
+      "shift": "Equipped regional clinics may be able to turn pathogen sequencing results around in hours rather than days, though trained staff are still needed to interpret results and explain next steps clearly to patients.",
+      "connection": "Halima Abdi treats women living with recurring urinary and postpartum infections who often leave public lectures feeling blamed rather than helped. Faster, more accurate diagnoses could let Garissa's clinic offer concrete relief right away, easing the medical silence that keeps mothers away.",
+      "question": "How differently might families speak about clinic visits if chronic infections stopped taking weeks to diagnose?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-local-language-drafts-stay-on-device",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Offline health explainers could keep sensitive questions off distant servers.",
+      "shift": "Smaller on-device chips and stronger open medical models may let clinics offer narrow local-language guidance without live cloud links. Still, open models require careful local validation and clear accountability before anyone relies on their wording.",
+      "connection": "Mothers visiting Garissa's rural posts speak softly about pain they have hidden for years and hesitate to type personal questions into cloud apps. Local-dialect offline answers could widen private access — yet one clumsy or shaming phrase could undo months of patient-by-patient trust.",
+      "question": "Who in Garissa would need to review local-language health guidance before mothers felt safe hearing it?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "mesh-keeps-rural-referral-links-alive",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Local mesh rules could keep rural midwives linked during tower outages.",
+      "shift": "Clearer spectrum and governance rules may make local community mesh networks more practical for backup alerts between nearby posts, though they do not provide free global coverage and still need someone to maintain relays.",
+      "connection": "Outlying Garissa clinics lose mobile coverage during storms and network dips just when midwives need quick peer backup on a difficult delivery. Short local links could shorten dangerous waits — provided clinic staff and local leaders agree on who holds access to the relay hardware.",
+      "question": "Which voices in a rural post should set the privacy rules for a shared local communication relay?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "evening-battery-power-opens-private-hours",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Quieter evening clinic power could let mothers seek care with less visibility.",
+      "shift": "Sliding battery prices and wider solar expansion make steady evening clinic lighting and power more attainable beyond diesel generators, though recycling, upkeep, and fire safety still fall on local budgets.",
+      "connection": "At Halima Abdi's clinic, midday lines and crowded courtyards make women uneasy about being seen entering a room linked to restorative care. Reliable, quiet evening power could open discreet after-dusk appointments — helping mothers avoid neighborhood gossip without shaming families.",
+      "question": "If Garissa posts stay quietly lit after dark, who gets easier access and who still cannot travel at night?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "covered-vr-therapy-reaches-cities-first",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Reimbursed trauma therapy may reach city hospitals long before Garissa.",
+      "shift": "More insurers may begin covering structured VR therapy modules for trauma and pain care, separate from consumer headsets. New reimbursed benefits tend to land in major urban hospitals years before rural public clinics.",
+      "connection": "Survivors cared for at Garissa Maternal & Women's Clinic carry both physical injuries and quiet emotional strain from childhood cutting. Expanding urban coverage raises hopes for gentler restorative care, yet county families unable to travel far could see another tier of care appear just out of reach.",
+      "question": "How does a rural clinic talk honestly about new trauma care when only city patients can reach it?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "synthetic-data-still-misses-garissa-patients",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Health models trained on synthetic data may still miss Garissa's mothers.",
+      "shift": "Synthetic medical datasets may speed up research on less-documented conditions, yet they still require validation against real patient cohorts before guiding actual care.",
+      "connection": "Complications linked to FGM are uneven across regions and often go under-recorded in clinics facing community defensiveness. Outside funders may trust sleek risk tools built elsewhere, even when local midwives like Halima Abdi know the training records rarely reflect northern Kenya's mothers.",
+      "question": "What happens to clinical trust when an automated guideline sounds confident about cases it never learned from?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "open-supply-ledgers-protect-clinic-kits",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Open clinic supply logs could expose why Garissa runs short of sterile kits.",
+      "shift": "Plain civic-ledger procurement records and small regional spare-parts workshops may shorten waits for routine clinic fittings and make stock allocations easier to audit, though specialized medical consumables still depend on vetted suppliers.",
+      "connection": "Rural Garissa posts depend on reliable sterile delivery and hygiene kits to treat chronic tears and prevent infections safely. More transparent dispatch logs could protect supplies from quiet diversion — yet exposing shortfalls without fixing funding can also inflame local resentment toward clinic staff.",
+      "question": "If supply records become public across northern Kenya, who gets blamed when a rural post still runs short?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "portable-id-tests-anonymous-care-promise",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Portable health IDs could ease transfers — or frighten cautious mothers away.",
+      "shift": "Portable digital ID pilots and privacy-preserving aggregate counts may make it easier to carry records across facilities without exposing raw logs, yet ID rollouts always carry political and exclusion risks.",
+      "connection": "Women moving between rural Garissa posts and county referral hospitals lose continuity whenever paper notes go missing. Portable records could spare survivors from repeating painful histories — unless linking visits to a persistent identity scares families who rely on quiet, low-profile care.",
+      "question": "Where is the line between a record that protects continuity of care and one that makes a mother stay home?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "compute-gaps-keep-specialist-tools-in-cities",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Cheaper AI may widen the gulf between city wards and Garissa posts.",
+      "shift": "Even as inference costs drop and multimodal tools expand inside controlled labs and warehouses, unequal power, bandwidth, and trained staff keep advanced systems concentrated in well-funded hubs.",
+      "connection": "Halima Abdi's midwives balance crowded maternity wards with limited specialist backup. As national health policies begin assuming clinics run modern digital workflows, rural northern Kenya posts risk falling behind on paper compliance while still doing core compassionate care with basic phones.",
+      "question": "What gets neglected in a maternity ward when distant benchmarks assume bandwidth and staff Garissa lacks?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "air-transfer-headlines-skip-rural-roads",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Air-transfer headlines will not replace a ready road ambulance in Garissa.",
+      "shift": "Medical air corridors are expected to stay rare and costly, while open-road autonomous vehicles remain uneven across weather, edge cases, and unpaved terrain.",
+      "connection": "When obstructed labor turns critical outside Garissa town, families judge clinic safety by how quickly a mother actually reaches an operating room. Talk of futuristic transfers can distract budgets from practical road referrals, night-ready transport, and well-prepared midwives already at the post.",
+      "question": "When budgets favor showcase transfer pilots, which quiet everyday safeguards in Garissa wait another year?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

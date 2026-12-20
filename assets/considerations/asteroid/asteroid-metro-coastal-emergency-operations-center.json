@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "asteroid-metro-coastal-emergency-operations-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-rules-test-neighborhood-alerts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Local mesh nets could carry shelter orders when Osaka cell towers jam.",
+      "shift": "Clearer spectrum and local governance experiments are making community mesh networks more realistic as backup disaster links, though they still cannot promise free, universal coverage without local upkeep.",
+      "connection": "During a 72-hour airburst warning over Osaka Bay, Alert Confusion spikes the moment jammed cell networks let rumors outrun official shelter-in-place orders. Neighborhood mesh relays run through ward halls and apartment associations could keep block-level updates moving after impact — if residents already know which relay to trust and keep batteries charged.",
+      "question": "When main mobile networks choke in the final hour, whose neighborhood relay would Osaka families trust enough to obey?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "fixed-route-shuttles-clear-key-lanes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Mapped shuttles could ferry residents calmly—unless private cars block the lane.",
+      "shift": "Driverless autonomy is normalizing first along fixed, geofenced routes between stations, clinics, and campuses with human dispatch oversight, well before open-road driving everywhere.",
+      "connection": "Director Kenji Takahashi knows ordering millions out of Osaka by private car will gridlock bayfront expressways right before the shockwave shatters glass. Pre-mapped shuttle loops could quietly move elderly and mobility-limited residents from waterfront wards to reinforced inland halls — yet one wave of panicked drivers merging into transit lanes can paralyze the entire loop.",
+      "question": "What gives automated shuttle lanes priority when anxious drivers decide to ignore road cones and flee anyway?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-extend-shelter-backup",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper batteries could keep ward shelters lit if the bay grid drops.",
+      "shift": "Sliding battery prices and grid-forming inverters are letting local microgrids restart and stay online independently during outages, though recycling, maintenance, and fire-safety rules still govern indoor installations.",
+      "connection": "A 35-meter airburst over Osaka Bay can knock out transformers and plunge crowded high-rise districts into darkness right as flying glass injuries hit. Better backup storage helps schools, subway mezzanines, and community clinics keep radios, fans, and medical lighting running — turning shelter-in-place orders into something families will actually stay inside for.",
+      "question": "Which neighborhood buildings get dependable backup power first, and which older walk-ups get left dark after the shockwave?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "telemedicine-holds-only-with-power",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote triage could ease clinic surges until blackouts knock out the link.",
+      "shift": "Hybrid remote consultations paired with narrow offline on-device assistants are becoming ordinary tools where power and signal hold, though last-mile gaps still cut users off during severe outages.",
+      "connection": "After a shockwave shatters windows across metro Osaka, thousands of residents with minor cuts could swamp emergency rooms needed for trauma cases and block ambulances. Remote triage and offline first-aid tools could keep calmer injuries home during the first chaotic hours — yet neighborhoods hit by power loss fall silent unless local radio clinics bridge the gap.",
+      "question": "How do you keep a remote triage plan from leaving the hardest-hit blackout wards waiting in silence?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "hospital-robots-free-nurses-for-cuts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Ward-supply robots could free nurses for mass glass-injury care.",
+      "shift": "More hospitals are adopting supervised logistics and lift-assist robots to haul supplies and support heavy moves between wards, while staff remain firmly responsible for clinical decisions and messy exceptions.",
+      "connection": "Blast Injuries from shattered office facades and storefronts arrive all at once inside a narrow window after an airburst. Offloading routine cart runs and heavy transfers inside Osaka hospitals lets scarce nurses stay focused on suturing, triage, and anxious families — provided hospital backup power keeps corridors and elevators running.",
+      "question": "When corridors fill with glass-cut patients and stunned relatives, how well do supervised hospital carts keep moving without slowing people down?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "portable-ids-reshape-shelter-access",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Digital shelter check-ins could speed lines while locking out some residents.",
+      "shift": "Cities are piloting portable digital identities and modular crisis shelters together, promising faster service delivery where funding and trust hold. Yet design choices carry real risk of excluding people without phones, papers, or connectivity.",
+      "connection": "Osaka Bay pulls in millions of daily commuters, elderly residents, international tourists, and shift workers who may be miles from home when a 72-hour warning drops. Faster digital registration at temporary shelters helps reunite families and route supplies — unless rigid phone checks slow down panicked crowds or shut out older residents carrying dead handsets.",
+      "question": "Who gets pushed to the back of a shelter line when entry speeds up for people with charged phones and digital IDs?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "district-twins-rehearse-bridge-closures",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Partial traffic twins aid drills, yet ward politics still steer road closures.",
+      "shift": "District-scale operational twins are becoming useful for rehearsing flood and traffic choke points, though full-city live replicas stay incomplete and shaped by political bargaining.",
+      "connection": "On paper, a live model of Osaka Bay bridges, rail hubs, and expressways helps Kenji pinpoint which ramps must stay open for fire crews instead of clogging with fleeing commuters. In practice, rival port operators, highway authorities, and ward offices still fight over whose business corridor gets closed first during a 72-hour countdown.",
+      "question": "When a traffic drill names one ward's bridge as a mandatory ambulance lane, who explains the shutdown to the drivers living right beside it?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "privacy-proof-crowds-map-safe-halls",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Anonymous crowd counts could flag full shelters without filming commuters.",
+      "shift": "On-device sensor aggregation is shrinking the need to store raw camera feeds centrally, giving cities rougher occupancy and movement counts with less surveillance — though community consent still governs installation.",
+      "connection": "Knowing which subway concourses and concrete school gyms in Osaka are packed to capacity helps prevent outdoor crush crowds in the final ten minutes before the blast wave. Publishing anonymous shelter-space counts lets families redirect one block earlier without making residents fear emergency feeds double as permanent tracking.",
+      "question": "What reassurance turns a suspicious neighborhood association into a willing host for shelter-count sensors?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "microfactories-speed-post-blast-repairs",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare shops could replace busted shelter gear days after a blast.",
+      "shift": "Local microfactories built for critical post-shock spares and a few transparent standing regional disaster funds are shortening recovery waits for essential mechanical parts, though coverage varies widely.",
+      "connection": "Once an Osaka Bay airburst blows out storefronts, rooftop antennas, and backup-generator latches, waiting weeks on distant supply chains drags recovery into a secondary health crisis. Having standing ward funds tied to local short-run shops could restore clinic pumps, radio mounts, and temporary window bracing faster — if pre-approved specs sit ready before impact.",
+      "question": "Which post-blast repairs stall for lack of spare parts, and which stall because emergency budgets unlock too slowly?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "medical-air-routes-stay-limited",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Limited medical air routes won't lift millions off jammed bay expressways.",
+      "shift": "Urban air mobility corridors are projected to stay rare VIP and medical transfers rather than turning into mass airborne transit, leaving everyday mobility tied firmly to streets and rail.",
+      "connection": "Public optimism about flying taxis can mislead residents and officials alike into assuming aerial evacuations will bypass Osaka gridlock during a short airburst warning. Kenji's operations center can count on narrow medical drone hops after the blast clears — never on airlifting neighborhoods out of the glass zone before impact.",
+      "question": "How do civil-defense drills keep residents focused on walking to nearby concrete shelter instead of waiting for high-tech rescues?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "robotaxis-complicate-final-hour-traffic",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Driverless ride fleets may stall on glass-strewn streets during an alert.",
+      "shift": "Open-road robotaxis are expanding unevenly across select metro zones, while unusual hazards, weather, and unsettled liability rules keep universal unsupervised driving out of reach.",
+      "connection": "If driverless fleets operate across parts of Osaka when a 72-hour airburst warning hits, sudden surge bookings and post-blast shattered glass could trigger defensive stops along tight downtown arteries — jamming ambulances behind leaderless cars waiting for remote operators whose cell links just dropped.",
+      "question": "Before impact hits, who gets authority to pull private driverless fleets off crowded streets—and where do they park them?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "commanded-rigs-clear-debris-safely",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Crew-led rigs speed cleanup, while self-healing towers stay fiction.",
+      "shift": "Disaster recovery uses more semi-autonomous clearance machines under human command, while city-scale self-healing or programmable building materials remain far beyond street-level reality.",
+      "connection": "Hours after a bay airburst, broken roofing and jagged glass block clinic entrances and fire-station aprons across Osaka. Commanded clearance rigs can spare rescue crews from cutting hazards and speed ambulance access — yet preventing mass Blast Injuries beforehand still comes down to reinforced windows, clear indoor drills, and honest building prep.",
+      "question": "How do cities keep promises of robotic cleanup from weakening public pressure to reinforce fragile storefront glass before an impact?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

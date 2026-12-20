@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "short-termism-machakos-dryland-farmers-cooperative",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "eo-triggers-faster-drought-verification",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite checks could speed drought payouts to groups that can pay for maps.",
+      "shift": "As denser Earth observation constellations make near-real-time environmental monitoring routine for local bodies that can pay and act, insurers and county offices may verify dry-spell pasture loss much faster than traveling adjusters once could.",
+      "connection": "Joseph Mutua's four hundred Machakos families currently wait months for traditional drought insurance payouts, forcing them to sell breeding goats and clear mature acacia shade trees for charcoal to cover this week's food and school fees. Faster satellite verification could shorten that cash gap — unless smaller cooperatives without subscription budgets stay last on the map.",
+      "question": "If remote monitoring verifies droughts in days, who covers the subscription fee so the poorest Machakos shambas get counted first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-field-tools-guide-herd-records",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone records might verify surviving goats and trees far from towers.",
+      "shift": "Smaller on-device processors allow narrow offline assistants to run in the field with poor connectivity while keeping trained humans accountable for exceptions. Local clerks could keep cleaner asset logs without needing live mobile data.",
+      "connection": "Machakos dryland plots sit across patchy reception where paper co-op ledgers easily go missing or trigger disputes. Clear offline records of breeding herds and standing acacia trees could help families prove stewardship to cautious lenders — though a human committee still has to settle shared-grazing claims before digital logs freeze anyone out.",
+      "question": "When dry-season records decide who qualifies for cooperative support, who vouches for families grazing goats on shared land?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "radio-mesh-and-sat-links-carry-rain-alerts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote rain gauges could warn dryland hillsides without building cell towers.",
+      "shift": "Cheaper satellite uplinks and clearer rules for community radio-mesh networks make it realistic for distant environmental sensors to report moisture and rainfall far from fiber. Ongoing upkeep still decides whether stations keep broadcasting after year one.",
+      "connection": "Late warnings leave Machakos farmers surprised by sudden dry spells, turning emergency goat sales into a county-wide rush that crashes livestock prices. Shared local soil and rain alerts could give Joseph Mutua's members earlier notice before markets flood — provided the co-op can afford replacement batteries and uplink fees once outside pilots end.",
+      "question": "What keeps a shared dryland weather network alive during the quiet year when no emergency grant is paying attention?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "remote-triage-cuts-school-fee-health-shocks",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote clinic visits could spare some families an emergency goat sale.",
+      "shift": "Hybrid telemedicine and narrow routine-booking assistants are becoming normal where connectivity holds, trimming lost travel days and paperwork waits — though last-mile blackouts still cut off households without backup power.",
+      "connection": "In Machakos, one sudden illness during a dry month forces families to borrow from informal lenders at ruinous interest or haul a breeding doe straight to market. Reliable remote triage could save cash and a day's walk to town, yet off-grid homesteads still risk absorbing the worst shocks in cash.",
+      "question": "Which Machakos households save a day of travel through remote care, and which ones still sell livestock whenever the power drops?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "civic-ledgers-shift-aid-toward-proof-of-keeping",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent disaster funds might bypass slow middlemen during bad seasons.",
+      "shift": "Simple public ledgers used for procurement and a small number of standing regional response funds make it possible to release emergency money with clear audit trails, though global coordination remains uneven.",
+      "connection": "Machakos families cannot wait months for traditional aid or five-year tree credits when maize flour and school fees are due this Friday. Auditable payout rails could bring cash to Joseph's cooperative much faster during a dry spell — yet strict digital documentation rules could stall help for families whose informal livestock and charcoal trades leave no receipts.",
+      "question": "How can a transparent relief fund reach families fast without shutting out households that still run on cash and handshake trades?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "cheaper-packs-shift-village-power-and-fees",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Falling battery prices could free a slice of dry-season household cash.",
+      "shift": "Lower pack costs and large solar-plus-storage buildouts in leading regions make evening power more affordable where grids and financing keep pace, though deployment stays uneven between wealthy and poorer areas.",
+      "connection": "Families across Machakos County stretch every shilling between fuel, phone charging, water pumping, and term fees when rains fail. Cheaper local solar-battery kiosks could trim weekly energy spending and slow charcoal demand for cooking — unless high-interest rental contracts on solar kits add one more weekly bill to default on.",
+      "question": "When cheaper solar and batteries arrive through credit plans, do they loosen the dry-season cash squeeze or add another payment deadline?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-reshape-who-draws-relief-cash",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could speed relief — or lock out undocumented kin.",
+      "shift": "More cities and relief agencies are piloting portable digital identities to deliver targeted benefits directly to residents. Because exclusion risks are political as much as technical, small enrollment gaps can keep vulnerable groups outside the gate.",
+      "connection": "If county relief and cooperative savings shift onto portable digital IDs, named recipients in Machakos could collect drought cash directly without losing cuts to informal brokers. At the same time, elderly caretakers or women-headed households tending inherited plots without formal land titles risk missing payouts during the exact week school fees come due.",
+      "question": "Who loses their claim to drought cash when a cooperative aid list starts requiring a formal digital ID?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "ai-tutoring-lowers-pressure-on-term-fees",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared study tools could cushion missed lessons, though term fees remain.",
+      "shift": "Where teachers are scarce, hybrid human-and-AI tutoring fills routine practice drills, even though high-stakes certification still requires human schools and unequal energy, bandwidth, and skills limit broad access.",
+      "connection": "In Machakos, school fee deadlines — not just hunger — are what push parents to dump prize breeding goats at fire-sale prices or cut mature acacias for charcoal. Free study drills might keep children from falling behind if a bad season pauses attendance, yet formal exam and tuition bills still trigger immediate liquidation unless payment schedules bend too.",
+      "question": "If remote tutoring softens a missed month of class, what still forces parents to liquidate livestock on term-fee week?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "carbon-offset-hype-meets-slow-permanence-rules",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Stricter carbon buyers could keep five-year tree credits out of reach today.",
+      "shift": "Engineered carbon removal stays niche and slow to prove permanence, while field validation consistently lags behind software modeling. Offset buyers facing scrutiny are likely to demand tighter multi-year survival checks before paying out.",
+      "connection": "Tree-planting credits that pay out in five years already fail Joseph Mutua's members when children need meals this week. Stricter permanence audits could reward larger ranches that can wait years for verified payouts while leaving small Machakos farms stuck choosing between promised future credits and instant cash from a charcoal kiln.",
+      "question": "Who absorbs the wait when climate buyers demand five years of verified shade-tree survival from families budgeting one week at a time?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "patchy-warning-mesh-splits-regional-dry-spells",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Earlier regional drought warnings might move grain prices before aid arrives.",
+      "shift": "Shared early-warning alerts are improving between cooperating regions, yet coordinated response remains patchy rather than automatic. Traders and lenders often read climate forecasts faster than public relief offices can disburse funds.",
+      "connection": "An earlier warning could help Joseph's cooperative pool fodder and negotiate fair terms before Machakos pastures dry up. Yet the same public alert can also prompt local grain sellers to raise maize prices and livestock buyers to slash goat bids weeks earlier — tightening the cash trap before emergency assistance ever hits the road.",
+      "question": "When a regional drought alert reaches traders and farmers on the same morning, who actually gains bargaining power?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "protein-shifts-test-distant-dairy-demand",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Cheaper alternative proteins could nudge regional dairy prices sideways.",
+      "shift": "Plant and fermentation-based proteins are reaching price parity in more institutional kitchens, while cultured meat stays costly and niche. Broad diet replacement remains limited, yet specialty ingredient shifts still ripple through wholesale dairy pricing.",
+      "connection": "Local goat meat and milk remain central to Machakos diets and savings, far from urban lab-grown food aisles. Still, if regional processors blend cheaper fermentation milk proteins into commercial products, soft wholesale dairy prices could shave off the thin dry-season margin that keeps smallholders from borrowing at predatory interest.",
+      "question": "How exposed are Machakos goat-keepers' cash savings to ingredient shifts inside city food factories far from the county?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029",
+        "cultured-meat-scale-2032"
+      ]
+    },
+    {
+      "id": "local-spares-and-power-gap-widens",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Better spares and dense batteries may favor richer farms during long droughts.",
+      "shift": "Town microfactories shorten waits for critical replacement parts after shocks, and denser solid-state battery packs move beyond niche pilots — yet both remain capital-heavy for poorer grids and cash-strapped rural districts.",
+      "connection": "Well-funded commercial estates near urban roads could keep borehole pumps, cooling units, and fodder mills running through prolonged dry spells using stocked spares and upgraded packs. Meanwhile, Machakos's four hundred smallholders still risk losing a season waiting on one broken pump seal or emergency loan, widening the gap between those who hold assets and those forced to sell them.",
+      "question": "What happens to land and goat prices in Machakos when neighboring estates stay running through droughts that break smallholder equipment?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    }
+  ]
+}

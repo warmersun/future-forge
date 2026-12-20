@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "ageing-suncrest-community-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "familiar-protein-staples-reach-senior-kitchens",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Easy-to-digest protein staples could reach senior meal halls at everyday prices.",
+      "shift": "Fermentation-derived dairy proteins and plant-based specialty ingredients are expanding across food supply chains and nearing price parity in institutional kitchens, though full diet replacement remains hype.",
+      "connection": "Older retirees at Suncrest Community Clinic in Seoul often eat light, soft meals while absorbing less protein from ordinary portions, speeding silent muscle loss. Affordable protein-enriched staples in neighborhood markets and welfare kitchens could close daily gaps gently — though familiar taste and fixed pensions still decide what gets finished.",
+      "question": "When protein-fortified staples arrive at Seoul senior meal centers, who ensures they taste familiar enough that retirees finish the bowl?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "remote-check-ins-replace-rare-scan-waits",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Routine home checks might catch weakening muscles years before a bone scan.",
+      "shift": "Hybrid remote consultations and continuous wearable care loops are becoming normal between hospital visits, routing gradual trend shifts to clinic teams rather than waiting for rare inpatient assessments.",
+      "connection": "Because muscle and bone wasting progress with zero pain, Dr. Min-ji Park's patients rarely seek care until apartment stairs and grocery bags feel impossible. Gentle monthly home check-ins could spot thinning stamina years ahead of hospital bone scans — though alert fatigue could still leave the quietest solo retirees waiting.",
+      "question": "If a home check-in spots fading grip strength two years early, who follows up with a Seoul retiree who lives alone without nearby family?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "offline-clinic-aids-fit-neighborhood-centers",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Neighborhood welfare halls could run quiet frailty checks without hospital queues.",
+      "shift": "Smaller on-device chips make narrow offline assistants practical for local clinics and field stations, leaving formal judgment and clinical escalation firmly with trained human staff.",
+      "connection": "Many older Seoul residents visit neighborhood senior centers long before booking a musculoskeletal specialist at Suncrest Community Clinic. Simple offline screening prompts could help local aides notice silent wasting early where residents already gather — provided workers know clearly when a borderline score needs Dr. Park's review.",
+      "question": "What keeps a quick neighborhood-hall check from either alarming healthy retirees or missing someone losing strength fast?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "tailored-home-exercise-gains-insurer-support",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Guided strength routines at home might start earning insurer coverage.",
+      "shift": "More insurers are expected to reimburse structured VR therapy modules while hybrid coaching tools fill practice gaps where specialists are scarce; formal assessment and certification stay human-led.",
+      "connection": "Standard group workouts often fail older Suncrest patients whose aging muscle fibers respond unevenly to ordinary plans after seventy. Reimbursed, adaptive home sessions could rebuild leg and back strength between checkups — yet retirees living in small Seoul apartments may abandon headsets that feel awkward without a trusted coach nearby.",
+      "question": "What makes a strength routine stick inside a compact Seoul apartment once the novelty of the first two weeks fades?",
+      "sourceIds": [
+        "vr-therapy-covered-2028",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "gene-therapy-headlines-outpace-ordinary-bone-care",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Bold longevity promises could make steady protein and exercise feel outdated.",
+      "shift": "Gene-based therapies are winning more approvals yet remain rare and expensive, while fierce debate over dramatic healthspan breakthroughs runs far ahead of routine clinic guarantees.",
+      "connection": "Dr. Min-ji Park watches families read sweeping promises of regenerative muscle and bone shots that remain costly frontier research rather than community medicine. Waiting on dramatic cures can tempt patients and budgets away from everyday protein, light resistance work, and early checks across the three winters that decide independence.",
+      "question": "When a miracle-sounding longevity study grabs headlines, what keeps families committed to the slower strength habits that work this winter?",
+      "sourceIds": [
+        "gene-therapy-access-2028",
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    },
+    {
+      "id": "home-care-shuttles-keep-grocery-loops-alive",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Predictable local shuttles may ease errands without solving heavy doorstep loads.",
+      "shift": "Geofenced driverless shuttles normalize along mapped corridors and supervised assist robots spread inside hospitals and controlled sites, while general home-helper robots stay far out.",
+      "connection": "Weakening retirees around Suncrest Community Clinic often skip full protein-rich meals once carrying groceries up hilly Seoul streets and steps grows tiring. Steady neighborhood shuttles could keep market trips viable longer — yet bags of tofu, rice, and milk still have to clear the final ten meters across the front threshold.",
+      "question": "Once local transport handles the street loop, how does a weakening retiree safely get heavy groceries past the front step?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028",
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "local-language-guidance-widens-nutrition-literacy",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Clearer Korean nutrition guides might cut through costly supplement hype.",
+      "shift": "Stronger open medical models improve local-language clinical drafts, while AI speeds up research candidate shortlists even as real lab and human validation cohorts stay slow.",
+      "connection": "Plain Korean-language explanations grounded in clinic evidence could help Suncrest retirees tell proven protein-rich meals apart from expensive fad powders sold to worried older shoppers. At the same time, promising repair peptides flagged by lab software still face years of slow human testing before Dr. Park can endorse them.",
+      "question": "Who turns fast-moving nutrition science into plain supermarket advice that a seventy-five-year-old shopper can actually trust?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "privacy-safe-home-signals-respect-solo-retirees",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Discreet strength summaries could alert clinics without watching solo seniors.",
+      "shift": "Privacy-preserving sensing tools aggregate readings on the device so only agreed summaries leave the home, though resident consent still governs placement and sharing.",
+      "connection": "More older adults in Seoul live alone and hesitate to burden busy adult children when standing up from a chair starts taking two tries. Summary-only strength trends could invite quiet support from Suncrest Community Clinic without feeling intrusive — provided the resident chooses who sees the message first.",
+      "question": "Should a slow drop in standing speed go straight to a clinic nurse, or ask the retiree first before notifying their children?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "microfactories-supply-gentle-home-strength-gear",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local workshops could make home exercise grips that actually fit older hands.",
+      "shift": "Small urban fabrication workshops can turn out approved replacement parts and short-run custom hardware quickly after supply disruptions, while leaving structural safety checks mandatory.",
+      "connection": "Patients with thinning bones and sore wrists often abandon resistance exercises when stiff gym grips or awkward home monitor mounts pinch or crack mid-season. Nearby Seoul microfactories could supply softer, custom-sized handles and spare parts fast — if load limits remain properly tested.",
+      "question": "Which pieces of home strength gear end up abandoned because they broke, and which because they never fit an older wrist comfortably?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "cultured-protein-stays-pricey-for-pension-budgets",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Lab-grown meats may stay a luxury while fermented staples feed daily pensions.",
+      "shift": "Limited approvals and high energy demand keep cultured meat niche and pricey, leaving plant and fermentation proteins to carry institutional volume, while cheaper batteries ease cold-chain power costs.",
+      "connection": "Splashy stories about engineered meats can obscure what actually reaches Suncrest retirees on fixed pensions. Steady plant and fermentation staples—backed by cheaper, reliable refrigeration at community meal halls—are far likelier to defend muscle mass across ordinary Seoul neighborhoods this decade.",
+      "question": "When public nutrition budgets tighten, should subsidies chase futuristic engineered meats or quietly double down on affordable fermented staples?",
+      "sourceIds": [
+        "cultured-meat-scale-2032",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "extreme-weather-alerts-protect-winter-strength-routines",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Earlier cold-snap warnings could keep indoor walking groups active all winter.",
+      "shift": "Patchy but improving regional warning networks give clearer notice of extreme weather, while ultra-low-power chips enable months-long niche sensors without heavy battery upkeep.",
+      "connection": "Dr. Park sees active Seoul retirees lose striking strength across just three harsh winters when icy sidewalks keep them indoors for weeks. Earlier cold-snap alerts paired with quiet home activity checks could help community halls pivot to indoor strength sessions before prolonged stillness locks in frailty.",
+      "question": "What happens to a retiree's hard-won muscle strength during a three-week icy spell if no indoor gathering space sits within easy reach?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "helper-robot-dreams-mask-shrinking-care-pools",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Hopes for home helper robots cannot cover shrinking pools of human caregivers.",
+      "shift": "General household robots remain bounded to controlled homes, and autonomous medical nanobot swarms stay speculative even as nanoscale sensors improve in industry.",
+      "connection": "As South Korea's pool of family and paid caregivers shrinks, policymakers may be tempted to count on promised household robots or microscopic repair therapies to shoulder daily frailty care. For Suncrest patients losing strength quietly now, autonomy still depends on early checks, daily nutrition, and paying real human helpers.",
+      "question": "If general home robots remain years away, how do smaller Seoul families plan honestly for the extra hands frail neighbors need this decade?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

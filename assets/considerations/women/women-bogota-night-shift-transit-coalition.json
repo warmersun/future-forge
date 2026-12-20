@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-bogota-night-shift-transit-coalition",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "night-shift-autonomy-skips-outer-stops",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Mapped night shuttles might brighten main avenues while leaving outer stops dark.",
+      "shift": "As fixed-route automated shuttles expand along well-mapped corridors first, central hospital hubs and trunk avenues may gain steadier late-night pickups before uneven residential streets see any change.",
+      "connection": "Camila Torres walks outer Bogota transfer stops where cleaners and hospitality workers wait after midnight between trunk buses and side streets. Better service on main avenues could shorten part of the commute — while leaving the final unlit transfer just as isolated.",
+      "question": "If late-night riders get smoother rides on main trunks, who still bears the loneliest wait on the outer feeder blocks?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "mesh-alerts-survive-dead-call-boxes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Neighborhood radio links could pass help alerts when broken stop boxes stay silent.",
+      "shift": "Clearer rules for community mesh networks paired with small offline phone tools could let verified riders and nearby late-night shops relay brief warnings even where cell towers drop. Someone local still has to keep relays powered and agree on who hears each alert.",
+      "connection": "Dead emergency call boxes and twenty-minute police delays leave solo night-shift nurses exposed on dark Bogota walkways. Local relay signals could cut the silence — yet riders still worry whether alerts reach trusted responders instead of curious onlookers.",
+      "question": "When a rider triggers a silent alert outside a dead call box, who in the neighborhood should actually receive it first?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-keep-corridor-lamps-lit",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Falling battery prices could keep outer bus shelters lit through grid flickers.",
+      "shift": "Lower pack costs make small evening lighting banks more realistic for streets and transit stops that depend on daytime charging rather than flaky grid lines. Theft, fire safety, and battery replacement budgets still decide which corridors stay bright past year one.",
+      "connection": "Hospital cleaners commuting after midnight across Bogota rely on broken streetlights that leave entire transfer walks pitched in shadow. Steadier off-grid lighting could win back trust on dark approaches — unless maintenance budgets only protect wealthy downtown stations.",
+      "question": "Which stops along a night shift route lose lighting first when replacement batteries run short?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "night-shift-telehealth-thins-commuter-crowds",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote daytime clinics could leave fewer coworkers sharing the ride home at midnight.",
+      "shift": "As hybrid remote consultations absorb more routine outpatient visits and continuous home checks handle follow-ups, hospitals may trim certain daytime desks while keeping full in-person night crews for cleaning, beds, and urgent wards.",
+      "connection": "Safety on Bogota's midnight buses depends heavily on strength in numbers. If fewer administrative peers overlap around late shift changes, hospital cleaners and nurses in Camila's coalition may walk long outer transfer paths with smaller groups than before.",
+      "question": "What changes on a midnight bus platform when half of a clinic's daytime coworkers never commute into the building?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "hydrogen-pilot-budgets-bypass-outer-bus-loops",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Showcase clean-bus pilots might absorb transit cash meant for outer night stops.",
+      "shift": "Heavy-fleet hydrogen trials may draw municipal headlines and capital budgets along a few flagship avenues, even as most local transit reliability still hinges on electric lines, batteries, and ordinary stop upkeep.",
+      "connection": "Camila Torres organizes riders who need bright shelters and faster dispatch tonight, not an experimental depot years away. If Bogota earmarks upgrade funds for niche showcase fleets on central trunks, outer transfer loops could stay dark through another hiring cycle.",
+      "question": "How do outer-district night workers stay on a city transit budget when flagship fleet pilots grab the headlines?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:hydrogen-buses-2029"
+      ]
+    },
+    {
+      "id": "privacy-sensing-replaces-raw-camera-feeds",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "On-device crowd counts might flag lonely stops without filming anyone's face.",
+      "shift": "Privacy-preserving sensing tools that aggregate counts locally reduce the need to ship raw camera video to central servers, though residents still need enforceable proof of what gets logged or shared.",
+      "connection": "Bogota's night-shift coalition refuses heavy facial-recognition cameras because riders fear police or stalkers could abuse stored movement logs. Aggregate wait-time alerts could show which dark stops leave women stranded longest — if commuters actually trust the sensor box overhead.",
+      "question": "What proof would convince skeptical Bogota riders that a box above a bus shelter counts waits without recording faces?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "microgrid-inverters-hold-corridor-power",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Local microgrids might keep clinic hubs glowing during neighborhood blackouts.",
+      "shift": "As grid-forming inverters and larger solar buildouts spread, renewable-heavy pockets can ride through feeder outages and restart independently. Scattered street fixtures outside those pockets still wait on utility crews.",
+      "connection": "When outer Bogota power drops, nurses leave brightly lit hospital doors only to step straight into blacked-out bus transfers two blocks away. Uneven blackout recovery could widen the gap between safe workplace zones and the dark streets workers actually cross.",
+      "question": "Where does a hospital's responsibility for night-shift safety end once its own lights stay on during a blackout?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "digital-id-gates-change-who-boards-late",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable transit passes could speed boarding while leaving a traceable night trail.",
+      "shift": "Cities trialing portable digital IDs and ledger-backed fare subsidies may let employers top up transit cards automatically and cut cash fumbling at gates. Identity-linked travel logs also raise sharp exclusion and stalking risks when poorly governed.",
+      "connection": "For Camila's coalition, faster tap-in gates help women escape dark curbs sooner after midnight shifts. Yet a pass that ties every outer transfer timestamp to a real name collides directly with riders' refusal to create searchable tracks of when and where women travel alone.",
+      "question": "Who gets to keep night-shift fare subsidies if declining identity tracking means losing an automated pass?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "district-twins-spot-dark-transfer-bottlenecks",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Partial city traffic models might finally reveal where night transfers strand women.",
+      "shift": "District operational twins that stitch together bus schedules and local sensors can highlight recurring bottlenecks for supervised dispatch review. Full-city live replicas stay incomplete, and political priorities still decide which routes get retimed.",
+      "connection": "Workers in Bogota's coalition lose well-paid shifts partly because missed connections trap them alone for twenty minutes at outer stops. Clear delay maps could back riders' case for synchronized night transfers — unless planners only optimize daytime office corridors.",
+      "question": "Whose late-night wait counts as a transit delay once planners begin trusting a partial district model?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "local-workshops-speed-call-box-repairs",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Neighborhood parts shops could put broken stop call boxes back in service in days.",
+      "shift": "Small local microfactories producing reviewed mechanical spares after disruptions can replace cracked weatherproof housings, buttons, and mounting brackets without waiting months on imported vendor assemblies.",
+      "connection": "Across Bogota's outer transfer loops, dead panic buttons teach women not to bother checking the box at all. Faster local spares can cut physical downtime — though reliable power, working wiring, and an actual response line still decide whether pressing the button helps.",
+      "question": "How long does it take riders to trust a repaired call box after years of finding dead ones on their stop?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "robotaxis-pull-night-passengers-off-buses",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Paid driverless rides could empty late-night buses for those who cannot afford them.",
+      "shift": "As metro robotaxi zones expand unevenly across wealthier districts, riders who can pay extra fares may skip public transfers entirely after midnight while lower-wage workers stay on conventional buses.",
+      "connection": "Hospital cleaners and factory workers in Camila's coalition depend on shared public ridership to keep night bus platforms populated and politically hard to cut. Fewer paying passengers on late trunks can thin frequencies and leave outer waiting areas even emptier.",
+      "question": "What happens to the safety of a shared night bus once higher-paid commuters ride door to door inside private fleets?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "low-power-sensors-stretch-patrol-budgets",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Long-life stop sensors might spot dead streetlamps before riders walk into the dark.",
+      "shift": "Ultra-low-power event chips paired with longer-duration backup packs could keep basic outage monitors working across remote corners for full seasons with fewer battery swaps. Human dispatch still governs whether a crew shows up before midnight.",
+      "connection": "Camila's coalition hears the same complaint week after week: broken lights stay dark for months until someone gets hurt. Quiet hardware health checks could let Bogota fix dead outer fixtures sooner — without turning transfer platforms into round-the-clock video checkpoints.",
+      "question": "When a stop sensor flags a dark walkway hours before midnight, what forces a repair crew to go out before the next shift ends?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    }
+  ]
+}

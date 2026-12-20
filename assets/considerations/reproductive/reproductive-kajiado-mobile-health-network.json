@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "reproductive-kajiado-mobile-health-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-aids-back-up-midwife-rounds",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline phone checklists might handle routine refill questions far from cell towers.",
+      "shift": "Smaller on-device models make narrow, offline health assistants more realistic in areas with patchy coverage, while supervised human oversight remains the honest standard for personal counseling and medical exceptions.",
+      "connection": "Midwife Esther Njoroge serves scattered Kajiado settlements where women walk three hours only to leave empty-handed or uneasy. Offline guides could help village aides handle routine spacing questions and refill reminders privately — though side effects, coercion concerns, and method switches still rely on Esther's trusted judgment.",
+      "question": "Which family-planning questions can a basic offline helper safely clarify, and which still require a live midwife?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "local-mesh-carries-stock-alerts",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Community radio networks could flag empty clinic shelves before women start walking.",
+      "shift": "Clearer rules around spectrum and local governance make neighborhood mesh relays more workable where commercial cell coverage drops out, though local volunteers still have to maintain gear and agree on who uses the channel.",
+      "connection": "Across Kajiado, rough roads break supply deliveries and mothers spend half a day walking to a clinic only to find preferred contraceptives gone. Simple local alerts could save wasted trips — yet shared relay networks also raise quiet questions about who sees stock requests and whether gossip follows messages home.",
+      "question": "What keeps a clinic stock alert helpful for rural women without drawing neighborhood attention to who plans to visit?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "remote-consults-skip-open-bench",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Phone consults might let some rural women avoid the open clinic waiting bench.",
+      "shift": "Hybrid remote consultations are becoming routine wherever signal and power hold up, shifting routine check-ins away from crowded clinics. Households without steady connectivity or private phones still lose out during outages.",
+      "connection": "Fear of neighbors watching the single open waiting bench keeps many Kajiado women from returning for three-month injections or pill refills. Remote nurse calls could lower that social cost for callers with their own phone — while mothers sharing one family handset or living beyond coverage still face the walk.",
+      "question": "In households that share one basic phone, who actually gets to place a private call to a midwife?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "open-supply-logs-spot-stalled-crates",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Transparent procurement records could show where county refills stall before shelves go dry.",
+      "shift": "Public-sector procurement increasingly adopts plain digital ledgers and narrow workflow tools that flag delayed orders automatically. Staff still have to resolve broken roads, late paperwork, and funding shortfalls.",
+      "connection": "Esther's Kajiado network runs out of preferred contraceptives half the time, forcing women onto less suitable methods or long gaps. Automated order checks and visible shipment proofs could pinpoint whether shortages begin at the depot or along rural tracks — though clinics slow to file tallies might still drop off automatic restocks.",
+      "question": "When a depot ledger shows plenty of stock on paper, what stops those packs from reaching the village clinic?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "battery-microgrids-open-quiet-hours",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper clinic batteries could open quiet early-evening hours away from daytime crowds.",
+      "shift": "Falling battery prices and steadier grid-forming solar inverters let small clinics stay lit and keep refrigerated stock steady through evening hours and main-grid outages. Upkeep and safe battery disposal still fall on local budgets.",
+      "connection": "Midday visits to a Kajiado clinic put mothers and partners in full view of neighbors on the market path. Reliable lighting and cold storage after dusk could widen discreet access and protect temperature-sensitive supplies — provided staff safety, transport, and midwife hours match the extended schedule.",
+      "question": "If a rural clinic can stay open after dark, who feels safe walking there and who needs a closer handoff?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "open-language-models-aid-counseling",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Better open medical models could widen local-language counseling — if vetted by midwives.",
+      "shift": "Stronger open-weight clinical models improve local-language draft explanations for health workers, though accuracy, cultural nuance, and liability still demand local review before patients rely on them.",
+      "connection": "Women and partners in Kajiado ask personal questions about side effects, timing, and partner safety in languages that major health apps often ignore or mistranslate. Locally adapted voice scripts could ease pressure on Esther's limited visit time — yet a clumsy or judgmental phrase could scare hesitant callers away for months.",
+      "question": "Who gets to check the wording when a health app explains contraception in a community's everyday language?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "portable-ids-clash-with-quiet-visits",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable digital health IDs could help traveling mothers — or deter discreet visits.",
+      "shift": "More regions trial portable digital IDs so residents can carry benefits and records across jurisdictions, yet linking services to verified identity turns access into a political and privacy trade-off for groups fearing exposure.",
+      "connection": "Mobile Kajiado households sometimes visit different dispensaries when grazing herds or visiting kin, losing track of refill dates. Portable records could keep contraception plans unbroken across clinics — yet requiring an ID check at the bench could push stigma-wary women or adolescents away from care altogether.",
+      "question": "Can a mobile clinic honor a patient's refill history across counties without creating a trail she never wanted?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "new-formulations-lag-lab-headlines",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Headlines about longer-acting materials may outpace what clinics can actually stock.",
+      "shift": "Faster computational screening proposes more candidate polymers, patches, and heat-stable formulations each year, yet pilot manufacturing, safety trials, and regulatory approvals continue to lag lab promises.",
+      "connection": "Kajiado mothers stuck with daily pills and three-month injections naturally welcome rumors of effortless six-month home options. Premature expectations could frustrate patients or stall budgets for existing implants and injectables while newer products remain years away from county procurement.",
+      "question": "How do clinics keep women supplied with proven choices today while waiting years for simpler options to clear safety trials?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-workshops-keep-rounds-moving",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional parts workshops might stop small breakdowns from grounding midwife rounds.",
+      "shift": "Small town microfactories for approved critical spares help clinics replace broken brackets, seals, and storage latches quickly after disruptions instead of waiting weeks for distant imports, though regulated medical consumables still need certified suppliers.",
+      "connection": "Esther's mobile health network crosses rough rural roads where one cracked fridge hinge or motorbike fixture can pause village visits for weeks. Local spares shrink downtime for transport and storage gear — keeping promised refill dates reliable enough that women trust making the walk.",
+      "question": "When a mobile midwife misses a visit over one broken part, how many months of trust does it take to rebuild attendance?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "anonymous-counts-protect-refill-data",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Anonymous clinic counts could predict stockouts without recording patient names.",
+      "shift": "On-device aggregation tools help health systems track demand totals without dumping raw personal records, though uneven bandwidth, energy, and technical staff leave smaller sites lagging behind wealthier hubs.",
+      "connection": "District stores serving Kajiado need steady demand signals weeks before shelves empty, yet women fear personal details leaking into community hands. Aggregate counts could guide restocks privately — provided remote outposts have the training and power to report regularly instead of falling off the dashboard.",
+      "question": "Whose villages disappear from county restock plans when only well-connected clinics send steady digital counts?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "low-power-monitors-stretch-checkups",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Long-life clinic monitors could watch stock and cooling through whole dry seasons.",
+      "shift": "Ultra-low-power sensing chips and longer-duration storage packs let remote equipment run for months with fewer maintenance visits, though high upfront cost and gradual sensor drift still require human checks.",
+      "connection": "Sparse Kajiado routes leave Esther's team unable to check distant cold boxes and dispenser units every week. Longer-running monitors reduce surprise spoilage after heat waves — yet a drifting temperature probe that stays green can quietly ruin a batch of injectables meant for mothers walking hours to arrive.",
+      "question": "How often does a human still need to verify a distant cold box before trusting it with a village's contraceptive supply?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "hub-delivery-widens-road-divide",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Automated deliveries may cluster around paved towns, skipping rough village tracks.",
+      "shift": "Commercial aerial corridors remain focused on rare emergency routes and driverless parcel zones stay uneven on messy roads, leaving remote unpaved areas outside standard automated logistics.",
+      "connection": "Kajiado settlements sit beyond smooth highways where rain and ruts still dictate when resupply trucks get through. If routine parcel innovation favors dense paved centers while aerial routes carry only dramatic hospital emergencies, everyday family-planning packs for rural women still depend on local midwives and rough-road couriers.",
+      "question": "What keeps routine, quiet contraception refills from losing out to high-profile emergency routes when budgets get tight?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

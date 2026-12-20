@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "eco-palawan-outer-reef-lagoon",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "bleaching-maps-favor-resort-coves",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Resort towns could get bleaching maps before fishing villages do.",
+      "shift": "As near-real-time coastal observation becomes routine for municipalities that can pay and act, dive-tourism operators and marine agencies may cite fresh maps to close outer reefs quickly — leaving smaller barangays without local analysts less leverage over which zones stay open.",
+      "connection": "In the Palawan Outer Reef Lagoon, coastal villages rely on daily catch for food, so rotating fishing coves must stay open alongside conservation work. If outside agencies draw closure lines from maps local captains never helped read, fisher pushback could flare even before coral heat stress peaks.",
+      "question": "Who gets to help interpret a satellite bleaching map when closing the wrong cove costs a village tonight's dinner?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "outer-buoys-warn-captains-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote reef buoys could warn island captains before summer heat spikes.",
+      "shift": "Cheaper satellite uplinks and clearer community radio-mesh rules make it realistic for outer marine buoys to send brief temperature alerts far from cell towers. Recurring link fees and keeping salt-fouled probes clean still decide whether signals last past year one.",
+      "connection": "Marisol Santos watches back-to-back marine heat waves bleach seventy percent of shallow staghorn coral while volunteer divers work just one cove per season. Earlier warnings from outer Palawan walls could give dive crews and fisher captains a head start shifting effort away from the hottest shallows.",
+      "question": "Once an outer buoy flags warming water three weeks early, who decides which coves pause fishing and who pays to clean the probe?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "island-shops-repair-simple-reef-gear",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Local boat shops could maintain simple underwater gear on the island.",
+      "shift": "As shared open-source robotics designs mature, small coastal workshops can build and repair narrowly scoped inspection or seeding gear instead of waiting on costly proprietary rigs. Safety checks and salt-water wear still limit how hard those machines can run.",
+      "connection": "Right now, Marisol's team loses precious calm-weather days when hand-gluing tools or imported research gear break far from Manila suppliers. Repairable equipment serviced beside Palawan fishing boats could keep seasonal work moving — and let local mechanics earn steady shore income.",
+      "question": "What keeps a shared open-design reef tool running in salty lagoon surf after outside researchers pack up and leave?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-tools-train-coastal-youth",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Island youth could learn coral surveying at home instead of moving away.",
+      "shift": "Offline phone assistants and hybrid human-and-AI tutoring let coastal residents practice species ID, bleaching logs, and basic marine monitoring where signal drops out. Certified dive safety and hands-on field judgment still require experienced instructors.",
+      "connection": "Volunteer divers outplanting nursery polyps by hand cannot cover kilometers of Palawan outer walls on their own. Wider local training could turn fishing-family teenagers into paid reef stewards who know every tide channel — provided certificates actually lead to steady village pay.",
+      "question": "What keeps a newly trained Palawan reef monitor working beside local boats rather than leaving for tourist resorts elsewhere?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "open-catch-ledgers-shift-buyer-terms",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent catch logs might reshape which villages get fair fish prices.",
+      "shift": "As simple public ledgers become boring procurement rails for food buyers and conservation grants, seafood exporters and agencies may tie payouts to timestamped proof of where fish were caught and whether a cove was resting.",
+      "connection": "In Palawan, enforcing rotating fishing coves depends on villagers trusting that sacrificed catch days are rewarded fairly instead of pocketed by middlemen. Open ledgers could speed direct compensation payments — or shut out small wooden boats whose crews lack reliable phones or paperwork.",
+      "question": "If buyers demand digital proof from every legal catch, what happens to the oldest wooden boats that fish without smartphones?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "coastal-desal-brine-stresses-nurseries",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Growing island desalination could add salt stress beside fragile reef beds.",
+      "shift": "As solar-linked desalination pilots and stable island microgrids expand along drying coasts, more resorts and towns may install brackish or seawater plants. While cleaner microgrids steady shore power, concentrated leftover brine still demands careful disposal.",
+      "connection": "Palawan's shallow staghorn nurseries already sit on the edge during warm summers, leaving little margin for extra heat or salty outfall plumes. Reliable solar power could help shore tanks survive blackouts, yet poorly placed resort brine pipes could quietly undercut the coves Marisol tries to save.",
+      "question": "When a coastal town adds solar desalination to beat drought, who checks where the leftover brine drifts at low tide?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "unproven-reef-tiles-outpace-field-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Lab-designed reef tiles could attract funders before real surf testing finishes.",
+      "shift": "AI-accelerated materials screening and lab copilots shortlist novel porous ceramics and mineral coatings far faster than field teams can test them across real seasons of wave action, algae, and warming water.",
+      "connection": "When shallow Palawan corals crumble into bare algae-covered rubble, desperate coastal officials can be tempted by shiny new substrates promised to regrow reefs overnight. Placing unvalidated materials across active fishing coves risks growing more slime than coral larvae — wasting years the reef does not have.",
+      "question": "How many warm seasons should a new reef tile survive in Palawan surf before agencies swap out proven limestone methods?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "regional-heat-funds-ease-cove-pauses",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared marine-heat funds could pay families through short cove closures.",
+      "shift": "A few cooperating regions may pair patchy early-warning meshes with standing response funds that release cash on transparent triggers instead of slow ad-hoc relief. Coverage stays uneven and depends on lasting cross-agency agreements.",
+      "connection": "Fishery Decline and Fisher Backlash reinforce each other when Palawan boats return half-empty yet villagers cannot afford a single week off the water. Triggered payouts tied to regional heat alerts could give rotating coves breathing room — though delays or missed payouts would burn local trust fast.",
+      "question": "How quick and predictable would a regional heat payout need to be before village captains agree to pause an active cove?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "tidal-channel-pilots-crowd-larvae-passes",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Island tidal-power pilots might compete for the same passes coral larvae use.",
+      "shift": "Strong predictable tides make a handful of island channels attractive for marine-energy pilots paired with storage, even though marine power remains site-limited rather than a universal coastal default.",
+      "connection": "Outer reef passes in Palawan funnel both fishing boats and the drifting coral larvae that reseed bleached inner coves. Even a small, well-meaning tidal pilot could shift boat lanes, noise, or sediment right where Marisol needs undisturbed migration.",
+      "question": "When an island chases steady tidal power in a narrow pass, who speaks for the fish and larvae moving through that water?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:tidal-island-power:marine-energy-2033"
+      ]
+    },
+    {
+      "id": "local-fabs-protect-shore-nursery-tanks",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Provincial workshops could keep shore coral tanks alive after typhoons.",
+      "shift": "When regional towns operate small microfactories for critical replacement parts alongside longer-duration storage mixes, coastal teams wait days instead of months for broken valves, fittings, and pump mounts after storms. Specialized sensors still rely on wider supply chains.",
+      "connection": "Heat-hardy coral polyps grown ashore before outplanting depend on uninterrupted seawater circulation through hot, storm-prone Philippine summers. Faster local spares paired with steadier battery backup reduce the risk that one broken pipe wipes out an entire season of Marisol's nursery stock.",
+      "question": "Which spare parts can a Palawan workshop fabricate after a typhoon, and which single broken component still shuts the whole nursery down?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "quiet-sensors-count-fish-without-watching-boats",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Season-long acoustic sensors could track fish without filming village boats.",
+      "shift": "Niche ultra-low-power sensing chips paired with on-device summary tools let monitors run for months on tiny batteries and publish reef-activity counts without dumping raw video or constant location logs.",
+      "connection": "In active Palawan fishing coves, villagers often suspect cameras on the reef exist to catch neighbors fishing rather than to measure coral recovery. Quiet hydrophones that report returning parrotfish and snapping shrimp without identifying boats could rebuild trust between divers and fishers.",
+      "question": "When reef monitors hide boat identities to keep village peace, what still catches illegal blast fishing inside a resting cove?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "offset-hype-delays-boring-cove-upkeep",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Bold ocean-carbon and self-healing pitches could starve ordinary reef upkeep.",
+      "shift": "Even as engineered carbon removal stays niche and self-healing programmable matter remains frontier fiction, dramatic climate headlines can tempt distant donors to hold out for effortless breakthroughs instead of funding slow habitat care.",
+      "connection": "Full recovery on Palawan's outer lagoon takes decades of steady diver stipends, water monitoring, and village cooperation — not one splashy coastal experiment. Chasing speculative ocean-offset promises leaves active fishing villages facing another round of bare rubble and thin nets.",
+      "question": "Who defends multi-year pay for ordinary Palawan cove stewards when outside sponsors want a dramatic breakthrough headline?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    }
+  ]
+}

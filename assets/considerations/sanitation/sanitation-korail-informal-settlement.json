@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "sanitation-korail-informal-settlement",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "canal-images-spark-night-dump-crackdowns",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite canal imagery could bring fines before safe transfer hubs arrive.",
+      "shift": "As near-real-time Earth observation becomes cheaper for cities and watchdog groups, sewage plumes entering urban waterways grow harder to hide. Visible evidence often draws enforcement pressure faster than capital budgets for underserved neighborhoods.",
+      "connection": "In Korail, landlords hire illegal night dumping into nearby canals because safe haulage past one-meter alleys and gridlocked Dhaka traffic costs too much. Sharper satellite scrutiny could trigger crackdowns on night emptiers — pushing raw waste deeper into hidden drains unless affordable transfer stations actually open nearby.",
+      "question": "If inspectors can see canal pollution from space before legal disposal gets cheaper, who absorbs the fines along Korail's lanes?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "mobile-labs-trace-alley-cholera-faster",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Mobile outbreak vans could trace cholera clusters straight to spilled lanes.",
+      "shift": "Shorter sample-to-sequence turnaround and wider use of mobile sequencing vans make it possible for equipped health teams to tie urban outbreak spikes back to contaminated drainage points within hours rather than days, while experts still interpret the spread.",
+      "connection": "Farhana Islam sees raw sludge spill across Korail's one-meter footpaths where barefoot children walk, fueling recurring cholera clusters. Faster outbreak tracing could force city authorities to take informal-lane sanitation seriously — or deepen stigma against residents and manual pit emptiers living next to the worst blocks.",
+      "question": "How differently does Dhaka respond when an outbreak van traces cholera straight to one unemptied alley within a day?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "booking-agents-skip-informal-landlords",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Digital emptying queues could speed legal pickups while landlords dodge records.",
+      "shift": "Narrow workflow assistants increasingly handle routine dispatch, pickup booking, and manifest tracking with humans on exceptions. Automated coordination still works best where buildings, addresses, and payers are already formally registered.",
+      "connection": "Vacuum tankers cannot enter Korail's one-meter interior paths, leaving forty thousand tenants reliant on shared latrines and informal night workers. Smarter booking software at formal treatment plants could cut waiting times on main roads — yet landlords preferring cheap, off-book night dumping have little reason to enter their pits into a digital log.",
+      "question": "What gives a landlord inside Korail a reason to book a logged legal pickup instead of paying for a quiet bucket at midnight?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-kits-enable-narrow-alley-pumps",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Open tool designs and cheaper packs could help local shops build alley pumps.",
+      "shift": "As shared robotics kits mature and battery pack prices slide, small fabrication workshops can assemble and maintain narrowly scoped electric tools without paying for locked foreign rigs. Safety certification and hands-on training still apply.",
+      "connection": "Conventional tanker trucks are physically barred from Korail's one-meter lanes, forcing manual emptiers to bail raw sewage by hand amid toxic fumes. More affordable, repairable electric pump kits built locally could open safer work options — provided crews are trained and thick, trash-filled pit sludge does not jam fragile hardware.",
+      "question": "Who tests whether a locally built electric pit pump stays safe around toxic fumes inside a crowded one-meter alley?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "dumping-receipts-shift-emptier-pay",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Verified disposal receipts could reward legal hauling — or squeeze informal workers.",
+      "shift": "Simple public-ledger rails are shifting municipal sanitation and aid contracts from lump-sum payments toward verifiable delivery proofs at approved sites. Workers without formal IDs or mobile banking can struggle to qualify for transparent payouts.",
+      "connection": "In Dhaka, hauling sealed drums from Korail to distant treatment plants costs far more than dumping into the nearest canal after dark. Pay-on-delivery receipts could flip landlord and hauler incentives toward legal treatment — while shutting out stigmatized manual emptiers unless cooperatives help them register and share formal equipment.",
+      "question": "If subsidies only pay for verified treatment-plant drop-offs, who brings Korail's informal night workers into the system?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-sort-access-to-safe-blocks",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable city IDs could widen worker protections while leaving newcomers out.",
+      "shift": "More cities are piloting portable digital IDs and modular crisis infrastructure to deliver services across shifting populations. Because eligibility rules are political rather than technical, documentation upgrades can either include marginalized workers or sharpen exclusion.",
+      "connection": "Farhana's organizer network serves dense informal alleys where land tenure is shaky and manual pit workers carry heavy social stigma. Portable IDs linked to health checks and formal waste cooperatives could unlock safer protective gear and credit — yet undocumented migrants arriving in Korail could lose access to newly managed shared toilets.",
+      "question": "When a city ties cleaner shared latrines to portable IDs, what happens to the newest families sleeping along the footpath?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "fixed-route-haulers-stop-at-korail-edge",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Automated trunk haulers could speed main roads while leaving alley bottlenecks.",
+      "shift": "Driverless electric shuttles and cargo runners expand along mapped, repeatable city corridors before tackling chaotic side streets. Efficiency gains concentrate on paved arterial routes, leaving dense unmapped interiors unchanged.",
+      "connection": "Korail's strict one-meter alley clearance means no truck — human-driven or autonomous — can reach interior shared pits. Even if automated trunk haulers trim the costly commute across Dhaka gridlock to treatment plants, every drum still has to be moved safely from narrow footpaths out to an agreed perimeter transfer dock.",
+      "question": "Where along Korail's busy outer edge can sealed sludge carts safely meet main-road haulers without angering neighbors?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "premium-packs-and-liners-price-out-crews",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "High-grade sealed bladders and dense batteries may hit rich fleets first.",
+      "shift": "Next-generation denser batteries and lab-screened chemical-resistant polymers scale beyond pilots first in capital-heavy commercial fleets, keeping upfront prices high for small low-margin service crews working in harsh environments.",
+      "connection": "Korail's emptying teams navigate tight alleys where leaky buckets spread dysentery straight onto footpaths, making odor-tight collapsible bladders and compact battery packs tempting upgrades. Yet high replacement prices force organizers like Farhana to weigh longer-lasting gear against simple, locally patchable seals teams can afford to replace.",
+      "question": "How durable does a sealed alley haulage pack need to be to beat the cost of cheap buckets without trapping crews in debt?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "microfactories-cut-sealed-coupler-waits",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare-part shops could keep sealed hose gear off the scrap heap.",
+      "shift": "When urban districts run small flexible workshops for critical mechanical spares, frontline sanitation teams stop waiting weeks for imported gaskets, valve stems, and wheel brackets after breakdowns. Consistent safety tolerances still depend on reviewed designs.",
+      "connection": "A single snapped hose clamp or torn seal ring on a compact pit pump sends Korail crews straight back to open hand buckets overnight, reviving cholera risk across crowded lanes. Reliable Dhaka spare-part workshops cut downtime sharply — keeping protective gear dependable during monsoon peaks.",
+      "question": "Which seal or coupler on narrow-alley emptying gear cannot fail once without spilling raw sludge along a footpath?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "anonymous-alley-alerts-ease-camera-fears",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Privacy-safe spill alerts could flag cholera risk without filming toilet doors.",
+      "shift": "On-device aggregation lets environmental sensors publish lane-level overflow summaries without streaming raw video of residents, while patchy global warning meshes widen coordination on infectious outbreaks. Community consent still governs local sensor placement.",
+      "connection": "Shared latrines in Korail serve forty thousand residents with almost no private space, making cameras near stalls politically unacceptable and invasive. Anonymous overflow and outbreak alerts could direct Farhana's emptying teams before footpaths flood — provided tenants trust the data will trigger cleanup rather than eviction sweeps.",
+      "question": "What reassurance do informal tenants need before agreeing to any overflow sensor mounted outside a shared toilet?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "sensors-without-emptying-stay-theater",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power pit monitors could run nonstop without emptying one pit.",
+      "shift": "Niche ultra-low-power sensing chips stretch battery life in harsh urban sites so toxic-gas and fill-level beacons survive frequent power cuts. Hardware durability in sensing still moves much faster than municipal funding for physical waste removal.",
+      "connection": "In Korail's tight lanes, manual pit emptiers face toxic fumes and chronic overflows whenever formal treatment stays too costly or distant. Cheap all-season sensors flashing red on full latrines become empty theater if Dhaka still fails to fund safe sealed transport, PPE, and legal dumping stations.",
+      "question": "At what point does installing another fill sensor inside Korail distract funding from actually moving sludge out of the alleys?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "alley-robots-still-rely-on-human-crews",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Mid-2030s machines still need skilled hands inside crowded one-meter lanes.",
+      "shift": "Even as semi-autonomous clearing machines expand under command in controlled or disaster zones, messy real-world chores inside unpredictable tight spaces remain firmly human-led rather than fully unattended.",
+      "connection": "Korail's narrow footpaths stay packed with foot traffic, low cables, shifting stalls, and unmapped pit debris — conditions no hands-off autonomous machine handles safely on its own. Waiting for fully driverless alley robots would leave today's sanitation workers exposed to fumes and stigma for another decade.",
+      "question": "What protections and pay do Korail's human emptying teams deserve if machines stay helper tools rather than replacements?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

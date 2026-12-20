@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "alzheimer-st-jude-memory-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-intake-frees-fifteen-minute-slot",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Short primary visits might start with offline intake before the doctor walks in.",
+      "shift": "As smaller on-device models make narrow offline clinic assistants practical while keeping clinicians accountable, routine intake checklists could shift into waiting rooms without relying on slow cloud links or handing judgment over to software.",
+      "connection": "Dr. Elena Morales relies on Columbus primary doctors who only get fifteen minutes per routine visit to catch early decline. Even two recovered minutes of calm conversation could help families mention subtle word-finding slips — unless a rushed checklist turns a personal worry into a ticked box.",
+      "question": "When a routine clinic checkup gets faster at paperwork, what happens to the unhurried minute where a spouse finally voices a quiet worry?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-visits-surface-quiet-cases-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Suburban families might book first memory checks from home instead of waiting months.",
+      "shift": "As hybrid remote consultations paired with simple home tools become normal where connectivity holds, older adults may take an initial conversation with a clinician without arranging rides, parking, or a full afternoon off work for an adult child.",
+      "connection": "Many families reaching St. Jude Memory Clinic delayed seeking answers for years while silent Alzheimer's changes progressed. Easier remote first steps across outer Columbus neighborhoods could bring patients in earlier — while widening the specialist referral backlog waiting on Dr. Morales's clinic.",
+      "question": "If remote visits make asking for a memory check twice as easy, who handles the extra wave of families waiting on a specialist confirm?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "automated-triage-favors-documented-families",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated referral sorting might bump quiet older adults further down the queue.",
+      "shift": "As narrow multi-step agents take over routine appointment intake and form routing while leaving ambiguous cases to staff, clinics may prioritize referrals whose paperwork arrives complete, clear, and flagged with familiar wording.",
+      "connection": "St. Jude already faces months-long hospital scan waitlists and buried specialist queues. An older Columbus resident attending checkups alone with sparse notes could sit behind patients whose adult children track every symptom and push complete packets through automated clinic triage.",
+      "question": "When clinic software sorts who looks urgent, whose quiet struggle is easiest to miss?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-models-expand-local-language-checklists",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Neighborhood clinics could offer plain-language memory screenings beyond English.",
+      "shift": "Stronger open medical models could improve local-language clinical drafts and explanations for small practices, though outside validation and clear liability rules still decide what clinics can safely use with real patients.",
+      "connection": "Columbus primary practices serve diverse older households where an awkward translation or cultural idiom can easily mimic cognitive decline during a fifteen-minute visit. Locally reviewed materials could spare families frightening false referrals — provided someone checks the wording before a nurse prints it.",
+      "question": "Who decides whether a translated memory checklist feels respectful and accurate to the older adults asked to complete it?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "reimbursed-vr-leaves-undiagnosed-seniors-waiting",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Insurers might cover structured cognitive support only after a formal diagnosis.",
+      "shift": "As more insurers begin reimbursing structured VR therapy modules separately from consumer headsets, patients with documented early diagnoses could gain guided therapy options at home while coverage gates remain tied to specialist sign-off.",
+      "connection": "At St. Jude Memory Clinic, formal confirmation still hinges on costly PET scans and lumbar punctures with months of waiting. New covered therapies could reward families who clear Columbus's diagnostic bottleneck early while leaving equally affected patients outside the early-care window.",
+      "question": "When helpful early programs require a specialist stamp, how much does a six-month scan queue cost a family?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "wearable-drift-alerts-fill-primary-inboxes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Year-round wearable trends could bring new alerts into brief checkups.",
+      "shift": "Chronic-care programs are likely to pair wearables with clinic escalation queues more often, while synthetic datasets help refine models for less common patterns — though real cohort validation still governs accuracy.",
+      "connection": "Primary doctors in Columbus currently lack reliable low-cost ways to separate normal aging from subtle early Alzheimer's during one short visit. Multi-month sleep or routine trends could sharpen referrals to Dr. Morales — or flood overworked primary inboxes with noisy flags from worried healthy adults.",
+      "question": "What turns a year of ordinary wearable data into a useful clue instead of another reason for a family to panic?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "hospital-intake-agents-trim-paper-not-specialists",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Imaging partners might process records faster without adding one neurologist.",
+      "shift": "Vision and language agents working inside supervised hospital departments can organize files, check imaging paperwork, and prepare packets for review, speeding back-office handoffs while scarce specialist time stays the hard limit.",
+      "connection": "Even if Columbus hospital systems clear administrative delays around PET scans and lab sheets, Dr. Elena Morales's team still has finite clinic hours to deliver sensitive news gently and explain options. Faster sorting shifts pressure straight onto the human conversation room.",
+      "question": "If paperwork stops slowing down referrals, which part of a compassionate diagnosis still cannot be rushed?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "rapid-test-pitches-outpace-real-clinic-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New blood-strip claims could reach clinics years before long-term proof arrives.",
+      "shift": "Faster AI screening of materials and lab candidates can shortlist promising sensor coatings and biomarker tests rapidly, yet wet-lab replication and multi-year field validation still lag far behind conference announcements.",
+      "connection": "St. Jude patients and local clinics are desperate for a cheap, fast alternative to thousand-dollar hospital scans and spinal fluid tests. Unproven commercial strips pitched to worried Columbus families could create costly false scares or false reassurance right when early therapies depend on timing.",
+      "question": "When a clinic hears bold promises about a fast new test, who checks how well it actually separates early Alzheimer's from normal aging?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "healthspan-headlines-crowd-memory-waiting-rooms",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Bold longevity headlines might pack memory clinics with worried healthy adults.",
+      "shift": "Even as approved gene and targeted therapies widen slowly and stay rare and expensive, high-profile debates over extending healthy lifespan can raise expectations far ahead of what local clinics can honestly offer.",
+      "connection": "At St. Jude Memory Clinic, Dr. Morales already juggles limited specialist slots for patients losing work and daily independence. A surge of demand from insured, symptom-free Columbus adults seeking early screening or costly experimental options could lengthen queues for people whose window is closing now.",
+      "question": "How should a community clinic balance preventive curiosity from healthy adults against urgent families already missing early care?",
+      "sourceIds": [
+        "trend:healthspan-research:longevity-escape-velocity-2030",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "compute-gap-splits-suburban-and-safety-net-clinics",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Well-funded hospital networks may catch decline years before neighborhood clinics.",
+      "shift": "Although inference costs keep falling, power, bandwidth, software licensing, and specialist IT staffing remain uneven — keeping advanced decision tools far easier for major systems to run than for small community practices.",
+      "connection": "Catching silent brain changes before damage spreads relies on routine Columbus checkups, not just flagship medical centers. If only affluent suburban clinics can afford validated digital triage, lower-income patients end up arriving at St. Jude after late-stage care costs have already locked in.",
+      "question": "What keeps an early-detection tool from only moving the diagnostic window forward for patients who already had the shortest waits?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "robotaxi-zones-ease-missed-scan-appointments",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Driverless pickup zones could shrink missed memory appointments — only in some areas.",
+      "shift": "Open-road robotaxi service may expand across selected metro neighborhoods while weather, liability, and uneven rollout keep coverage patchy elsewhere, changing who gets effortless door-to-door hospital rides.",
+      "connection": "Older Columbus residents facing possible early decline often postpone follow-up evaluations at St. Jude simply because highway driving feels overwhelming and relatives work daytime shifts. Reliable pickup zones could cut missed appointments in central wards while outer-ring families stay harder to reach.",
+      "question": "How many delayed Alzheimer's diagnoses in Columbus begin not with a missing test, but with a hard ride across town?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "nanobot-cure-hype-tempts-families-to-wait",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic cure rumors might tempt families to put off ordinary early checks.",
+      "shift": "While nanoscale engineering steadily improves real lab sensors and materials, sensational stories about autonomous medical swarms reversing disease remain speculative fiction well beyond routine clinical care.",
+      "connection": "St. Jude Memory Clinic sees families wait years before facing an Alzheimer's diagnosis, partly out of fear that nothing can help anyway. Headlines promising effortless future cures can either breed quiet denial or lure desperate Columbus households toward expensive unproven detours during their narrow window.",
+      "question": "When future-tech stories promise an easy fix someday, what helps a family still show up for steady, honest care today?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

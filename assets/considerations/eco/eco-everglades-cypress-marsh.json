@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "eco-everglades-cypress-marsh",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "same-day-sequencing-maps-hidden-snakes",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Equipped labs could read marsh water DNA in hours instead of days.",
+      "shift": "As sample-to-sequence turnaround shrinks toward hours at equipped labs, field teams may trace trace genetic sheddings much closer to when water samples were pulled — though expert interpretation still governs every alert.",
+      "connection": "In Florida's Everglades Cypress Marsh, Keisha Grant's foot patrols find fewer than one Burmese python in twenty across knee-deep water and dense roots. Faster DNA reads could tell crews which canal holds breeding females before juveniles spill toward coastal parks, while lab bottlenecks still govern how many channels get checked.",
+      "question": "When a fast water test detects trace python DNA in a remote cypress slough, how much search crew time does that signal justify?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-detectors-protect-native-birds",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Field cameras could screen invaders offline while humans confirm traps.",
+      "shift": "Smaller on-device models make narrow offline detectors practical far from cell towers, while supervised designs that keep humans accountable remain the honest default where mistakes carry serious consequences.",
+      "connection": "Because the Everglades marsh shelters endangered native birds and supplies drinking-water recharge, Keisha cannot afford blunt traps that catch native turtles, snakes, or wading birds. On-board screening could cut false triggers in remote sawgrass — provided trained staff still review ambiguous hits.",
+      "question": "How rare does a false trigger on a native wading bird need to be before regulators approve automated smart traps in a protected marsh?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-kits-help-counties-build-weed-gear",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "County workshops could build repairable weed skimmers on smaller budgets.",
+      "shift": "Maturing open-source robotics designs paired with falling battery prices lower the entry barrier for regional teams to assemble and repair narrowly scoped field machines. Safety review and strict habitat rules still apply.",
+      "connection": "Aggressive aquatic weeds choke miles of cypress waterways alongside invasive snakes, blocking airboats and shading out native marsh plants. Shared, electric designs serviced in South Florida county shops could reduce reliance on noisy, pricey custom rigs — if mud and sawgrass wear stay manageable.",
+      "question": "What keeps a locally built marsh skimmer from tearing up delicate native roots while pulling out thick invasive weed mats?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "satellite-views-track-weeds-not-snakes",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Frequent marsh scans could catch weed mats fast while pythons stay hidden.",
+      "shift": "Denser Earth-observation satellites and cheaper uplinks for remote gauges make regular environmental mapping routine for districts that can pay and act — though overhead views still struggle beneath thick tree cover.",
+      "connection": "Satellite imagery could show Florida water managers where choking weeds seal open sawgrass channels weeks sooner than boat surveys. Yet beneath the dense cypress roots where Keisha's native marsh rabbits vanish, camouflaged constrictors stay invisible from space, splitting invasive control into two very different jobs.",
+      "question": "If funding flows toward what overhead maps can easily measure, could visible weeds pull attention away from hidden predators?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "audit-ledgers-tighten-python-bounties",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated public audits could slow casual python hunters chasing bounties.",
+      "shift": "As transparent procurement ledgers and narrow workflow assistants handle civic payouts, wildlife agencies may require timestamped GPS, capture proof, and compliance records before issuing contractor payments.",
+      "connection": "Florida's fight against Burmese pythons relies partly on contracted hunters working lonely levee roads at night alongside state biologists. Tighter digital proof stops fraudulent claims and tracks exact removal zones — yet extra reporting friction could push away experienced informal trackers who keep costs low.",
+      "question": "How strict can capture paperwork get before the best local snake trackers stop driving the levees after midnight?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "biotech-debates-clash-with-toxin-ban",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Mobile sequencing and lab AI may spark sharper debates over biological control.",
+      "shift": "Mobile sequencing vans become more common for outbreak response while AI copilots help researchers shortlist experiments faster — yet targeted genetic interventions remain rare, expensive, and bottled up by wet-lab proof and public scrutiny.",
+      "connection": "Because broad poisons and herbicides are strictly banned in Everglades drinking-water recharge marshes, frustration over losing ninety percent of marsh rabbits could fuel public pressure for bold genetic tools. Still, strict zero-harm rules and fear of unintended wildlife spillover keep any release far from settled.",
+      "question": "Who earns the public's trust to decide whether a biological intervention counts as safer than letting pythons empty the marsh?",
+      "sourceIds": [
+        "gene-therapy-access-2028",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "private-edge-cams-win-hunting-camp-access",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Summary-only cameras could open private marsh fringes to tracking.",
+      "shift": "Privacy-preserving sensing tools aggregate counts on-device instead of dumping raw video, though landowners and neighboring communities still have to consent to what gets mounted on their property.",
+      "connection": "Invasive spread pushes pythons and weeds out of core Everglades reserves past private hunting camps, airboat outfits, and neighboring estates. Cameras that release only verified snake detections — without filming anglers or trespassers — could unlock key bottleneck levees that currently refuse state monitoring.",
+      "question": "What proof would a private Florida camp owner need before trusting that a levee camera discards human faces on the spot?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "non-toxic-lures-lag-lab-shortlists",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Promising non-toxic lures and trap coatings still wait years for marsh proof.",
+      "shift": "AI materials screening accelerates candidate alloys, coatings, and attractant designs, while multimodal agents organize controlled lab workflows — yet real-world pilot production and field safety checks still lag behind the models.",
+      "connection": "Keisha needs selective control methods that never leach toxins into municipal drinking water or snag endangered birds. Even if labs shortlist clever biodegradable lures or corrosion-proof trap meshes, proving zero collateral harm in humid Florida water takes multi-year regulatory review.",
+      "question": "How should Everglades restoration balance waiting for spotless new materials against watching native nesting colonies vanish now?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "flood-twins-reveal-canal-invader-paths",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Drainage models could expose which flood gates steer pythons to estuaries.",
+      "shift": "Partial district operational twins help urban and regional water agencies model flood and flow decisions, paired with patchy shared warning meshes — though full live replicas remain political.",
+      "connection": "Everglades restoration shares South Florida plumbing with storm-drainage gates built to protect coastal cities and farms. Linking flow schedules to invasive-spread maps could reveal how gate releases carry choking weed mats or predators into clean coastal parks — sparking fresh fights over who turns the valves.",
+      "question": "When a storm-drainage gate shields dry neighborhoods yet opens a corridor for invasive weeds, which agency gets the final call?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-and-denser-packs-face-budgets",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Storm-proof trap gear improves faster than public wetland budgets can buy it.",
+      "shift": "Regional microfactories speed replacement of critical mechanical spares after storms, while denser, safer solid-state batteries leave niches — yet high upfront capital costs keep premium packs selective.",
+      "connection": "Summer lightning, heat, and hurricanes chew through gear stationed deep inside the cypress swamp. Local shops can replace snapped trap latches quickly, yet tighter state budgets could leave Keisha choosing between a handful of premium long-range marsh bots and dozens of ordinary hand-checked traps.",
+      "question": "In a hurricane-prone marsh, is coverage stronger with a few expensive high-tech rigs or many cheap repairable traps?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "long-life-monitors-still-need-crew-leads",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Months-long marsh sensors expand, yet clearing work still needs human leads.",
+      "shift": "Ultra-low-power sensing chips stretch battery life in narrow field niches, while semi-autonomous clearing machines remain bound to human crew supervision rather than unsupervised swarms.",
+      "connection": "Sending crews deep into cypress mudflats carries alligator, heat, and terrain hazards that make low-power remote sensors genuinely valuable for Keisha's team. Still, removing tangled weeds beside active wading-bird nests takes experienced biologists on the water deciding when to halt a machine.",
+      "question": "Which parts of Everglades restoration are safe to automate during nesting season, and which demand human eyes right at the bow?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    },
+    {
+      "id": "nanotech-hype-cannot-waive-water-rules",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic swarm pitches will not bypass zero-toxin marsh protections.",
+      "shift": "Even into the mid-2030s, autonomous nanoscale swarms and self-adapting programmable matter stay speculative frontier concepts rather than safe, deployable public-works tools.",
+      "connection": "South Florida families drink the aquifer recharged directly beneath the Everglades Cypress Marsh. Glossy promises of microscopic targeted hunters or self-clearing barriers cannot replace patient manual removal, habitat recovery, and strict toxin-free enforcement until real long-term proof exists.",
+      "question": "What keeps anxious policymakers from chasing unproven futuristic fixes when native species continue shrinking each dry season?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

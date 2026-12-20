@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "reproductive-recife-youth-health-drop-in-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "school-tutors-cover-basics-not-trust",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Hybrid school tutors could cover basic biology faster than awkward teen questions.",
+      "shift": "Where teachers are stretched thin, hybrid human-and-AI tutoring tools take on more routine drills and explanations, while sensitive guidance and official certification still depend on trained adults.",
+      "connection": "At the Recife Youth Health Drop-In Center, Lucas Almeida sees sixteen-year-olds following viral video myths because schools lag behind short-form feeds. Guided classroom tools could tighten baseline biology facts — yet anxious teens of all genders still need a judgment-free counselor to ask personal questions safely.",
+      "question": "If school bots handle textbook biology better, what questions will teenagers still hold back until they meet a trusted adult?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-guides-save-data-not-screens",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline youth guides could skip mobile data tracking — yet stay visible on shared phones.",
+      "shift": "Local community-mesh rules and compact on-device models let narrow information tools run without live cloud queries, reducing network reliance while leaving physical device sharing unmanaged.",
+      "connection": "Recife's strict adolescent-privacy rule forbids logging identities or leaking search histories into ad trackers or family devices. Offline guides cut off network profiling and save scarce prepaid data — yet if two siblings share one phone at home, a leftover screen or icon can still expose a private question.",
+      "question": "When privacy moves off the internet and onto a shared handset, what makes a teen feel safe opening a health guide?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "after-school-calls-skip-scolding-desks",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote nurse links could skip scolding receptionists — if teens find a quiet corner.",
+      "shift": "Hybrid telemedicine becomes an ordinary option where signal holds, moving routine counseling away from clinic waiting rooms while household space and power outages still govern who can talk freely.",
+      "connection": "Teens in Recife avoid public clinics that operate only during school hours and lecture them loudly in crowded halls. After-school phone or chat links dodge judgmental reception desks — yet teenagers sharing crowded bedrooms or thin-walled homes still struggle to speak openly about STIs or contraception.",
+      "question": "Where in a busy neighborhood does a teenager actually go to take a private fifteen-minute health call?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "ledger-vouchers-cut-counter-names",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Civic voucher systems could let teens pick up test kits without giving a name.",
+      "shift": "Plain ledger rails and narrow automated workflows spread through municipal procurement, letting agencies verify stock and anonymous vouchers reliably without heavy paperwork.",
+      "connection": "Embarrassment at public counters stops Recife adolescents from asking for basic STI tests or contraception until crises arrive. Verifiable anonymous tokens could satisfy clinic supply audits without tying a kit to a teen's real name — provided participating pharmacies drop awkward ID questions too.",
+      "question": "What keeps a pharmacy clerk from asking a teenager for extra proof even when an anonymous voucher already covers the cost?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-chat-guides-compete-with-slop",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Fluent local chat models raise both better youth guides and slicker viral myths.",
+      "shift": "Stronger open medical models improve local-language health drafts, while noisy lab debates around broadly capable agents fuel persuasive automated content that still lacks clinical judgment.",
+      "connection": "Lucas already counters viral social-media rumors promoting risky home remedies faster than schools can correct them. Open models let vetted youth centers speak naturally in everyday Recife slang — yet equally slick, unvetted bots can flood teen feeds with confident-sounding misinformation.",
+      "question": "How does a sixteen-year-old scrolling at midnight tell a clinician-vetted chat guide apart from an entertaining rumor bot?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "vr-counseling-hits-clinic-budget-gap",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Funded counseling modules may grow in private clinics before public drop-in centers.",
+      "shift": "Insurers expand reimbursement for structured virtual-reality therapy tools, building polished youth anxiety and health-education modules that public community clinics rarely afford upfront.",
+      "connection": "Embarrassment keeps Recife teens out of clinics even when infections or unintended pregnancies are already underway. Polished immersive rehearsal tools might help insured teens practice awkward clinic visits privately — while public drop-in rooms like Lucas's keep relying on warm human counselors and basic mobile chat.",
+      "question": "When better youth-friendly tools roll out to private plans first, how do public drop-in centers avoid feeling second-class?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "city-digital-ids-clash-with-privacy",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable city IDs could streamline youth benefits — or scare walk-in teens away.",
+      "shift": "More cities pilot portable digital identity cards to connect residents with services, yet tying public access to traceable profiles raises real exclusion risks when privacy norms disagree.",
+      "connection": "Recife's confidentiality rule exists precisely because adolescents refuse to visit clinics if parents or databases might log what they asked. Requiring a city digital ID app to check into a drop-in center or claim supplies could simplify budgets while quietly driving fearful teens right back to viral rumors.",
+      "question": "What happens to drop-in attendance the day a well-meaning city portal asks teens to verify their identity first?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "aggregate-alerts-spot-myths-privately",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Aggregate neighborhood trends could spot rising myths without tracking any teen.",
+      "shift": "Privacy-preserving sensing and on-device aggregation let programs measure broad patterns without retaining raw personal logs, though communities still expect clear consent rules.",
+      "connection": "Lucas needs to know which fake birth-control rumors are spiking across Recife schools without collecting personal histories that violate teen privacy rules. Anonymous topic counts let counselors update outreach scripts quickly — giving funders honest proof of demand without ever recording who asked.",
+      "question": "What proof of impact satisfies public funders without putting a single teenager's search history at risk?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "data-limits-split-teen-access",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Uneven phone and data access could widen the gap between informed and misled teens.",
+      "shift": "Cheaper AI inference does not deliver unlimited free access when bandwidth, power, hardware quality, and digital literacy stay unevenly distributed across neighborhoods.",
+      "connection": "Even accurate clinician-vetted chat guides help Recife adolescents only if they can load them privately without draining family data plans. Teens with newer personal phones reach honest answers instantly, while peers sharing aging household devices or relying on short video caches stay exposed to rumors.",
+      "question": "Which teenagers in Recife still rely on public drop-in rooms because they cannot keep private digital tools on their own phone?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "local-fabs-keep-pickup-lockers-open",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local parts workshops could keep after-hours pickup lockers working through heavy wear.",
+      "shift": "Small municipal microfactories produce small runs of durable replacement latches, hinges, and enclosures rapidly after supply delays, reducing downtime for everyday neighborhood equipment.",
+      "connection": "After-hours pharmacy lockers and discreet kiosks give Recife teens a way to pick up self-test kits and contraception without facing crowded waiting halls. One broken door latch or humid keypad can leave a locker dark for weeks — pushing anxious adolescents away during the exact week they gather courage to visit.",
+      "question": "When a discreet pickup point breaks down, how quickly do hesitant teens stop trusting it and give up on coming back?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-kiosks-drop-cloud-links",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power offline kiosks could answer questions with zero cloud trace.",
+      "shift": "Niche ultra-low-power chips run narrow local tools on minimal power budgets, helping standalone devices answer fixed tasks reliably without constant network uplinks.",
+      "connection": "Standalone info kiosks placed inside youth centers, transit stops, or pharmacies could let Recife teens check vetted STI and contraception answers with zero account login, ad tracker, or phone history left behind. Their value hinges on keeping content up to date locally rather than letting myths outpace static boxes.",
+      "question": "How do staff keep an offline, zero-tracking youth kiosk fresh enough to beat fast-moving rumors on teen feeds?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "quantum-privacy-hype-misses-real-leaks",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headlines about quantum-safe networks ignore where teen privacy actually breaks.",
+      "shift": "Limited quantum-networking trials leave research labs for point-to-point links, while city-scale backbones stay frontier infrastructure far from everyday consumer apps.",
+      "connection": "Reports about unhackable future networks can reassure officials that digital privacy is handled automatically. Inside Recife, real leaks still happen on ordinary shared family devices, commercial ad trackers, and loud clinic check-in desks — long before exotic encryption ever touches a teenager's health question.",
+      "question": "When future network security dominates policy talk, who keeps guarding the ordinary everyday places where teen privacy actually leaks?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "air-san-pedro-port-freight-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "booking-agents-favor-big-port-fleets",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated booking might hand smooth gate slots to big fleets while small drivers wait.",
+      "shift": "As narrow software agents take over routine logistics booking and container forms with staff supervising exceptions, large trucking companies can claim off-peak terminal windows faster than individual drivers juggling phones between trips.",
+      "connection": "Along the San Pedro Port Freight Corridor, independent drivers hauling older diesel rigs already lose paid runs whenever tight gate slots back up onto neighborhood streets. If automated tools lock up the cleanest schedules for national carriers, owner-operators could be left idling longest two blocks from Carmen Ortiz's schoolyard.",
+      "question": "When booking software fills the fastest terminal windows first, whose trucks end up parked outside classroom vents?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-bypass-street-parked-drivers",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Lower battery costs could clean big depots faster than independent neighborhood rigs.",
+      "shift": "Sliding pack prices narrow the purchase gap for short-haul electric fleets, though depot grid upgrades, charging space, and fire-safety permitting still lag vehicle sales.",
+      "connection": "Nearly one in five students at Carmen Ortiz's Los Angeles elementary school keeps an inhaler in the nurse's office as heavy diesel soot coats the playground. Cheaper packs could speed upgrades for large port fleets—while independent drivers without private yards remain stuck running aging diesels past nearby homes.",
+      "question": "What happens to recess air when major fleets switch over, if drivers who own one truck still have nowhere to plug in?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "corridor-shuttles-shift-queues-inland",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Dedicated dock shuttles might clear one school block by moving truck queues elsewhere.",
+      "shift": "Road autonomy grows first on mapped sites and fixed transfer corridors with human dispatchers, well ahead of messy open residential streets.",
+      "connection": "Stop-and-go queues along the San Pedro corridor currently trap diesel engines two blocks from Carmen's students. Geofenced freight loops carrying boxes straight off docks could ease local street idling—yet pushing transfer points inland risks parking the same older diesel pickups beside a different neighborhood's playground.",
+      "question": "If a mapped freight corridor pulls idling rigs away from one elementary school, which nearby street inherits the new handoff queue?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "container-ledgers-expose-idling-legs",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Transparent cargo logs might let retail buyers see which gates trap idling trucks.",
+      "shift": "As simple public ledgers enter routine supply-chain procurement, shippers and port authorities may keep timestamped records of handoffs and emissions proofs across container legs.",
+      "connection": "Families living along the San Pedro Port Freight Corridor carry the asthma burden of global goods passing beside their homes while distant buyers rarely see street-level delays. Verifiable gate logs could give parent groups sharper leverage over major retailers—or push added reporting costs onto small independent haulers.",
+      "question": "If shoppers and retailers can finally see which terminal gate forces trucks to idle beside a school, does pressure shift toward the port?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "wearable-flares-turn-recess-into-data",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Home breathing logs could tie student asthma days directly to morning diesel peaks.",
+      "shift": "Continuous wearable care loops paired with hybrid telemedicine let families and clinics spot worsening asthma trends between doctor visits, though human clinicians remain responsible for diagnosis.",
+      "connection": "Carmen Ortiz already watches the schoolyard air monitor before canceling outdoor recess while inhalers sit ready in the nurse's office. When parents share timestamped flare-ups matching peak morning truck lines, indoor-recess routines become harder for city leaders to dismiss—even as worried families push for tighter school protections.",
+      "question": "How does a principal's conversation with the city change when parents match missed school days directly to morning truck peaks?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "hydrogen-stays-niche-as-grid-lags",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Hydrogen pilots might stay rare while local yards wait on upgraded power lines.",
+      "shift": "Heavy hydrogen fleets remain confined to a handful of niche routes while most local transport shifts toward batteries paired with grid-forming local controls where distribution lines allow.",
+      "connection": "Debates around the San Pedro corridor often pause truck replacements while operators weigh hydrogen against battery rigs. If hydrogen fueling stays sparse and most fleets chase electric yards, neighborhood asthma relief depends heavily on how fast local substations keep pace with charging demand.",
+      "question": "When a freight transition waits on utility upgrades versus niche fueling hubs, which aging diesel trucks stay on school routes longest?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:hydrogen-buses-2029",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "shared-corridor-twins-test-who-yields",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Shared traffic models could link dock delays to school smog—without settling authority.",
+      "shift": "Partial district-scale operational twins help agencies rehearse closures and traffic spillover from connected sensors, though full live replicas stay incomplete and politically contested.",
+      "connection": "San Pedro terminal gates, freeway ramps, and residential avenues fall under different agencies, leaving Carmen's school squeezed whenever a yard backs up. A shared corridor model could show how one delayed vessel sparks idling two blocks from recess—unless cargo-revenue priorities keep final say over street detours.",
+      "question": "Once port managers and school officials stare at the same live congestion map, who holds power to slow cargo for clean recess air?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "faster-yard-turns-risk-surge-waves",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Faster supervised dock sorting might speed boxes—and send bigger waves of trucks outside.",
+      "shift": "Multimodal agents operating under supervision inside controlled warehouses and yards streamline load checks and sorting, while open-road pickups still depend on street capacity and drivers.",
+      "connection": "Long gate queues trap smoky trucks outside San Pedro neighborhoods today, so quicker container handoffs sound like instant relief. Yet if terminals release twice as many loads inside the same peak shift window, residential streets beside Carmen's school could face sharper bursts of exhaust at arrival and dismissal hours.",
+      "question": "When cargo clears faster inside the terminal fence, do outside queues shrink or just surge all at once around bell times?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "anonymous-counts-calm-driver-pushback",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Aggregate street counts might earn driver trust—while hiding repeat offenders.",
+      "shift": "On-device aggregation lets cities publish neighborhood traffic and air totals without storing raw video or tracking individuals, though communities and workers still negotiate consent over sensor placement.",
+      "connection": "Independent San Pedro truckers worry street monitors will bring surprise tickets and tracking, while parents near Carmen's school demand hard proof of idling spikes. Summarized counts can lower resistance enough to map worst blocks—yet totals alone cannot stop one poorly maintained rig parked right beside classroom vents.",
+      "question": "Can anonymous street counts cut diesel idling near a school, or do parents and drivers eventually clash over plate-level rules?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "denser-packs-squeeze-crowded-port-land",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Smaller high-density packs might fit tight port yards—at prices small haulers cannot pay.",
+      "shift": "Solid-state battery packs and multi-hour stationary storage expand beyond pilots for space-constrained fleets, yet remain capital-heavy for smaller operators and weaker local grids.",
+      "connection": "Land beside the San Pedro Port Freight Corridor is tightly wedged between homes, schools, and container yards, leaving scarce acreage for big charging lots. Denser packs and buffered depot storage could let large carriers fit more electric rigs onto tight footprints—widening the cost cliff for independent drivers already struggling to upgrade.",
+      "question": "When electric depots compete for scarce acres beside a busy port, who gets squeezed out: housing buffers, storage yards, or small drivers?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "mixed-robotaxi-traffic-slows-school-corners",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Uneven autonomous fleets could create fresh stop-and-go pockets at school crossings.",
+      "shift": "Open-road autonomous ride fleets expand selectively across metro zones, while weather, liability disputes, and messy street edge cases keep universal reliability out of reach.",
+      "connection": "Busy corners near Carmen Ortiz's school already mix heavy port trucks with morning parent drop-offs. Cautious driverless passenger fleets navigating fog, cones, and crossing guards alongside older diesels could slow turns along narrow residential streets—adding surprise idling pockets just blocks from the playground.",
+      "question": "When cautious driverless cars share a port-corridor corner with heavy freight and crossing guards, whose hesitation turns into longer exhaust queues?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "power-siting-fights-test-port-neighbors",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Big industrial power plans might spark fresh trust fights beside port neighborhoods.",
+      "shift": "Early modular reactors enter commercial service only where licensing and public trust align after long lead times, while commercial fusion remains stuck in research pilots rather than municipal supply.",
+      "connection": "Powering zero-emission freight across Los Angeles's San Pedro corridor requires heavy local energy infrastructure near dense residential blocks. After decades of carrying global port exhaust and childhood asthma, nearby families may resist any major power-supply proposal asking their neighborhood to absorb another siting gamble.",
+      "question": "After years of breathing port diesel, what local guarantee would families expect before backing a major power upgrade near their homes?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

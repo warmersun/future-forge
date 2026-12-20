@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "automation-toledo-auto-and-logistics-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "hybrid-drills-leave-paycheck-gap",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Self-paced study tools could cut classroom time without closing the hiring gate.",
+      "shift": "As hybrid human-and-AI tutoring spreads into adult training, displaced workers may complete diagnostic drills on nights or weekends instead of enrolling in two-year courses. High-stakes safety certification and hiring still require supervised human sign-off on live equipment.",
+      "connection": "Marcus Reid supports Toledo warehouse operators in their forties carrying mortgages who cannot sit unpaid in community-college lectures. Faster remote drills might shrink classroom hours, yet industrial-park employers still distrust unverified certificates when live robotic arms share aisles with workers.",
+      "question": "If online drills cut months off classroom study, what still stands between a laid-off forklift operator and a paid maintenance shift?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-bay-guides-speed-onboarding",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline bay assistants could help newer techs troubleshoot beside live racking.",
+      "shift": "Smaller on-device models make narrow troubleshooting assistants practical inside noisy facilities with spotty Wi-Fi. Workers can query error codes and wiring steps locally, though equipment vendors still decide which manuals stay open or locked behind paid plans.",
+      "connection": "Along the Toledo corridor, newly displaced pick-and-pack operators often hesitate to apply for robotics-repair openings because modern multi-vendor bays look intimidating. Local offline job aids could shorten on-the-floor ramp-up for mid-career workers — unless suppliers lock diagnostics strictly to factory-certified crews.",
+      "question": "When a machine breaks inside a dead-zone aisle, does a smart bay guide open repair work to promoted warehouse staff or reserve it for outside vendors?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "fixed-route-yards-expand-first",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Fenced industrial lots could automate yard moves years before city streets change.",
+      "shift": "Autonomy matures fastest on mapped, private corridors and geofenced loops with predictable traffic and weather limits. Closed distribution yards and auto-supplier campuses can adopt driverless shuttles and tuggers well ahead of messy open-road driving.",
+      "connection": "Toledo's forty-percent shift cuts started with indoor sorting arms and autonomous forklifts. If neighboring industrial parks automate outdoor trailer spotting and inter-building shuttles next, experienced yard drivers who thought their outdoor roles were safer could hit the same sudden layoff cliff.",
+      "question": "Which jobs along the Toledo corridor look safe today only because they sit outside the warehouse door?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "open-kits-open-non-oem-repair-work",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Open robotics designs could widen repair work beyond giant warehouse chains.",
+      "shift": "If shared, repairable robotics kits mature beyond research labs, smaller regional machine shops and local integrators could build and maintain narrow-purpose bots without proprietary markups. Safety inspection and liability rules still govern what enters an active floor.",
+      "connection": "Right now Toledo's unfilled technician jobs sit mostly inside major logistics operators using locked vendor fleets. Lower-cost modular hardware could spark smaller maintenance shops and apprenticeships closer to workers' homes — giving Marcus's corridor more than one kind of employer willing to hire mid-career hands.",
+      "question": "How would local bargaining power shift if displaced Toledo workers could certify on open gear instead of one warehouse chain's proprietary fleet?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "vr-protocols-gain-insurer-familiarity",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Reimbursed virtual modules could soften skepticism toward simulated practice hours.",
+      "shift": "As insurers grow comfortable covering structured VR therapy protocols — and automated booking agents track session records — safety boards and human-resources teams outside healthcare may also view logged virtual training hours as more credible than informal classroom slides.",
+      "connection": "Toledo employers want proof before letting newly retrained workers near expensive robotic arms, while laid-off families also carry stress and strain from sudden job loss. More familiar standards for tracked VR modules could help virtual practice count toward pre-hire screening — though real lockout-tagout safety still demands physical checks.",
+      "question": "What kind of documented simulator hour would actually convince a Toledo plant manager to pay an apprentice from day one?",
+      "sourceIds": [
+        "vr-therapy-covered-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "ledger-backed-badges-cut-hiring-friction",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable verified work records could keep laid-off techs from starting at zero.",
+      "shift": "As simple public ledgers and portable digital ID pilots spread through municipal programs and hiring platforms, workers may carry tamper-resistant records of completed hours and safety sign-offs across employers — though poor registry rules can lock out people with messy paperwork.",
+      "connection": "Experienced Toledo auto and warehouse operators often lose credit for decades of mechanical judgment whenever a shift closes and they apply across the industrial park. Shared, employer-verified skill records could cut repeat probation periods — yet older workers from shuttered subcontractors without digital files risk being filtered out.",
+      "question": "Who gets to verify a worker's real floor competence when their previous Toledo warehouse has already shut its doors?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "care-robots-draw-techs-to-hospitals",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Hospital delivery robots could compete with warehouses for the same repair hands.",
+      "shift": "As more hospitals run supervised supply-moving and lift-assist robots powered by cheaper battery packs, healthcare facilities begin recruiting electro-mechanical technicians alongside industrial plants rather than relying solely on distant vendor visits.",
+      "connection": "Marcus Reid focuses on filling empty robotics-maintenance bays inside Toledo's logistics parks. A parallel hiring wave in northwest Ohio hospitals could give displaced forty-something operators a wider choice of stable daytime shifts — while leaving warehouse employers forced to raise apprentice wages to keep trainees.",
+      "question": "If Toledo hospitals and logistics parks chase the same robot-repair skills, which employer offers a mid-career family a steadier career?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "warehouse-multimodal-tools-trim-floor-staff",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Vision-guided tools could squeeze the lead-operator jobs workers moved up into.",
+      "shift": "Once vision-and-language agents begin operating approved software and equipment tools inside controlled sites, automation may expand past heavy lifting into damaged-parcel triage, inventory audits, and shift scheduling — with fewer humans handling exceptions.",
+      "connection": "Even inside automated Toledo warehouses, many veteran operators survived earlier cuts by moving into floor-lead, quality-check, and dock-coordination desks. If controlled-site agents take over part of that supervision work, the remaining ladder inside the building narrows further and pushes deeper household-debt risk onto higher-paid veterans.",
+      "question": "When automation climbs from moving pallets to sorting exceptions, which steady floor jobs remain left to climb into?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "regional-spares-hubs-need-machinists",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local parts microfactories could open side-step roles for mechanical veterans.",
+      "shift": "If regional industrial corridors stand up small microfactories to produce urgent brackets, grippers, and replacement spares after supply shocks, demand grows for hands-on setup, quality checks, and machine upkeep alongside pure software work.",
+      "connection": "Not every laid-off Toledo forklift operator wants to become a sensor programmer. Short-run fabrication shops serving northwest Ohio's auto and logistics parks could give workers who already read tolerances and wear patterns a faster paid bridge without forcing a leap into four-year engineering.",
+      "question": "How many displaced shift workers along the corridor would land sooner in hands-on parts making than in software-heavy robot repair?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "compute-costs-split-big-and-small-parks",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Uneven simulation access could widen the gap between giant parks and tier-two shops.",
+      "shift": "Even as inference gets cheaper, power, bandwidth, and trained staff still keep advanced simulation and partial district operational twins concentrated inside well-funded corporate hubs rather than evenly spread across smaller suppliers.",
+      "connection": "Along the Toledo Auto & Logistics Corridor, major distribution campuses can afford realistic rehearsal twins to cross-train their own staff, while smaller family-owned machine and trucking firms fall behind on older manuals. Workers at smaller suppliers risk losing both pay parity and access to modern repair credentials.",
+      "question": "Who keeps smaller Toledo suppliers' staff trainable when high-end simulation tools stay priced for flagship industrial campuses?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "grid-and-smr-builds-pull-same-trades",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional power and storage builds could pull newly trained Toledo techs out of town.",
+      "shift": "Where utilities scale longer-duration grid storage — and where politics and financing allow early small modular reactor sites — demand surges for instrumentation, control, and high-voltage maintenance technicians across long-lead regional projects.",
+      "connection": "If Marcus's corridor finally trains a cohort of automation-repair technicians, higher-paying utility and storage projects elsewhere in the Great Lakes could recruit them away. That is a win for individual families escaping debt, yet Toledo's own industrial parks could still face empty technician benches.",
+      "question": "If regional energy projects outbid local warehouses for Toledo graduates, what keeps employers from pulling back on paid training?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "commanded-crews-reward-floor-judgment",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Imperfect fleets could raise the value of veterans who know when to stop the line.",
+      "shift": "Late in the decade, weather, liability, and unexpected jams still keep full autonomy uneven on open roads and in semi-autonomous heavy work. Operations continue to rely on human crew leads who can command several imperfect machines safely under pressure.",
+      "connection": "Toledo industrial parks betting that layoffs will eliminate human oversight may hit a wall whenever winter storms, warped pallets, or misread sensors stall automated yards. Seasoned shift workers who survive the unpaid-transition crunch could carry real bargaining power again — if they have not already left the trade.",
+      "question": "What happens to a highly automated Toledo yard if the last veteran crew lead who knows how to clear a deadlocked shift has already moved on?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "air-indo-gangetic-basin-air-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "daily-fire-maps-harden-village-defiance",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Sharper satellite fire maps might draw city anger toward villages before harvest ends.",
+      "shift": "Denser Earth-observation constellations make near-real-time environmental monitoring routine for cities and regional desks able to pay and act on daily imagery.",
+      "connection": "From the Indo-Gangetic Basin Air Desk in Chandigarh, Rajesh Verma already watches hundreds of red dots ignite across plains pinched by a ten-day rice-to-wheat window. Faster public dashboards can speed enforcement—yet naming individual districts before affordable balers reach them can harden farmer pushback rather than clear straw.",
+      "question": "When satellite dots turn every evening field burn into public news, does that mobilize clearing crews or push growers to hide the smoke?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-triage-eases-smog-ward-crushes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote checkups might keep mild smog cases home—except in homes without signal or power.",
+      "shift": "Smaller offline clinic tools and hybrid telemedicine expand routine triage and checklists where connections hold, while severe cases and outages still force families through hospital doors.",
+      "connection": "When cold winter inversions pin harvest smoke and coal haze across cities near Chandigarh, schools close and emergency wards pack with wheezing children and older residents. Earlier home triage could ease crowding at overwhelmed clinics—yet families without spare phones or reliable power still bear the longest waits.",
+      "question": "Who gets kept safely home during a hazardous smog week once routine breathing checks shift onto phones?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "battery-farm-gear-faces-ten-day-clock",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper battery tools might help small plots—if charging does not eat the planting window.",
+      "shift": "Lower pack prices make smaller electric equipment and shared power storage more practical, though heat safety, recycling, and upfront financing still slow adoption.",
+      "connection": "Small farmers feeding Chandigarh's airshed cannot afford heavy diesel straw-clearing tractors during the frantic ten-day pause before wheat sowing. Less-expensive electric cutters or village packs could trim rental fuel costs—yet any rig that stalls for hours waiting to recharge risks costing growers their winter wheat yield.",
+      "question": "Inside a ten-day harvest crunch, what makes a small grower trust a rechargeable rig over an almost-free match?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "open-kits-shrink-rental-baler-barriers",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Shared robotics designs could let town shops build lighter straw-clearing rigs.",
+      "shift": "Maturing open-source robotics kits lower barriers for local maintenance and narrow field machines under human supervision, though safety certification and durability rules still apply.",
+      "connection": "Tiny fragmented rice fields across the Indo-Gangetic plains wait days for bulky, pricey rental balers during peak autumn clearing. Simpler repairable machines assembled in regional workshops could put overnight help closer to villages—if dusty, tough rice straw does not chew through light parts faster than crews can mend them.",
+      "question": "Who covers repairs and field safety when a rural co-op runs a locally built straw machine overnight?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "digital-no-burn-payouts-miss-tenants",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent subsidy rails might speed farmer payouts—yet skip growers without land titles.",
+      "shift": "As boring civic ledgers spread through public aid and procurement, agencies may tie direct relief payments to timestamped digital proofs rather than slow paper claims.",
+      "connection": "Growers around Chandigarh shrug off burning bans whenever promised straw subsidies arrive months late or vanish along middlemen chains. Fast verified payouts could change the math inside the ten-day planting window—yet tying money strictly to registered deeds risks shutting out tenant farmers who actually hold the matches.",
+      "question": "When no-burn cash flows through verified digital land logs, how do tenant growers get paid to leave the matches alone?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "off-grid-links-schedule-shared-crews",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Simple off-grid relays might guide mobile balers straight to ready fields.",
+      "shift": "Cheaper satellite uplinks and clearer community radio-mesh rules let rural networks pass status updates far from fiber or strong mobile bars, though local maintenance still decides uptime.",
+      "connection": "During the ten-day turnaround across the Indo-Gangetic Basin, shared balers lose precious hours hunting small plots ready for clearing across patchy rural coverage. Basic hamlet-level readiness signals could cut dead travel and guide crews to smoke hotspots before inversion peaks—raising sharp disputes over which village gets cleared on day three versus day eight.",
+      "question": "When ten neighboring villages enter their ten-day window together, what rule settles which plots get the shared baler first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "hospital-automation-absorbs-smoke-waves",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Smoother hospital wards might dull urgency to fix autumn fires outside town.",
+      "shift": "Continuous chronic-care wearables and supervised hospital logistics robots help stretched clinics flag distress earlier and move supplies inside wards, though bed capacity and diagnosis remain human limits.",
+      "connection": "Acute winter smog around Chandigarh floods emergency wards with elderly patients and children gasping for air. Better internal supply movement and early distress flags could save lives during peak haze—yet coping slightly better indoors can also ease political pressure to solve farmers' ten-day field crunch before next October.",
+      "question": "If regional hospitals get better at absorbing each autumn haze wave, does pressure on field-fire prevention grow weaker or steadier?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "screened-straw-materials-lag-cool-soils",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Lab-screened straw uses could outpace real field proof inside the ten-day crunch.",
+      "shift": "AI-accelerated materials screening and lab copilots propose candidate binders, packaging boards, and field treatments far faster than pilot manufacturing and outdoor validation can confirm them.",
+      "connection": "Farmers across Rajesh Verma's region cannot gamble winter wheat yields on a promising residue treatment or straw-board buyer that only worked in small warm lab trials. If officials champion unverified shortcuts before cool autumn air sets in, a single botched harvest turns neighboring villages skeptical for years.",
+      "question": "Who takes the income hit if a fast-promoted straw treatment works slower than promised in cool October fields?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "basin-funds-tie-crews-to-state-bargains",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Pooled smog funds might position crews early—if downwind cities pay before haze hits.",
+      "shift": "A few cooperating regions establish standing disaster response funds linked to shared early-warning networks, though coverage stays uneven and shaped by political bargains.",
+      "connection": "Winter smog pinned across the Indo-Gangetic Basin ignores state lines between rural rice belts and downwind metros. A shared regional pool tied to plume alerts could finance mobile clearing crews ahead of harvest—or stall in blame games whenever cities refuse to co-fund rural equipment before emergency masks run out.",
+      "question": "Would downwind cities help fund rural clearing gear before autumn harvest, or only pay for emergency wards once smoke arrives?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "town-fabs-keep-balers-rolling-overnight",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spare-part shops could save shared rigs when a pin snaps on day four.",
+      "shift": "Regional microfactories making limited runs of approved critical spares cut downtime after breakdowns or supply shocks, though heavy wear alloys still depend on qualified suppliers.",
+      "connection": "Inside a ten-day rice-to-wheat window around Chandigarh, one broken coupler or collar sidelines a rental baler and sends waiting plots straight to matches. Faster district-level spares could keep tight machine schedules intact all harvest—provided parts fit the mismatched brands villagers rent.",
+      "question": "How many autumn field burns start not from defiance, but because a rented baler broke on day four with no spare nearby?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "carbon-credit-rules-lag-harvest-deadlines",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Slow carbon-credit checks might stall cash growers need inside ten days.",
+      "shift": "Engineered carbon removal expands slowly as permanence rules and verification volume keep early credit programs niche rather than fast, mass payouts.",
+      "connection": "Outside programs increasingly pitch future carbon-offset revenue to encourage locking up crop residue rather than burning it across the Indo-Gangetic plains. If slow permanence audits delay farmer payments past sowing season, Rajesh Verma still faces hazardous winter haze while climate spreadsheets wait for verified tons.",
+      "question": "When residue cleanup gets tied to slow carbon verification, do farmers receive faster cash or just a second waiting line?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    },
+    {
+      "id": "inversion-models-stay-inside-city-desks",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Sharper winter smog models might reach city agencies days before rural growers.",
+      "shift": "Even as district operational models mature, energy, bandwidth, and specialist staffing keep advanced computing unequal across major hubs and rural blocks.",
+      "connection": "Rajesh Verma's air desk in Chandigarh could gain sharper multi-day forecasts showing exactly when cold inversions will lock toxic haze over millions. Yet if schedules stay locked inside urban offices, village co-ops hauling straw remain last to learn when wind shifts create a safe window—or when emergency bans snap shut.",
+      "question": "When an air desk spots a severe inversion five days out, who gets the first usable warning: city traffic, factories, or small farmers?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    }
+  ]
+}

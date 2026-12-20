@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "nuclear-indo-pacific-maritime-de-confliction-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fixed-route-habits-reshape-strait-expectations",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Mapped automated lanes could make unannounced patrol drones stand out more sharply.",
+      "shift": "As autonomous vehicles prove reliable on fixed, mapped corridors with human dispatch first, operators grow used to predictable unmanned paths — while messy, unmarked environments remain harder to trust.",
+      "connection": "In Singapore's crowded shipping straits, Captain Arjun Mehta watches merchant fleets adjust to predictable routing while silent underwater patrol drones still wander outside clear lanes. Stronger habits around mapped corridors make an unannounced drone pass feel stranger and more suspicious to a nervous night watch.",
+      "question": "When bridge crews expect uncrewed craft to stay in mapped lanes, how do they read one that slips across at night?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "mesh-rules-inspire-neutral-fallback-hail",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local disaster-mesh agreements offer a template for simple neutral radio hails.",
+      "shift": "Clearer spectrum and governance rules around community disaster meshes show neighboring groups can share narrow emergency channels without giving up control of their everyday networks.",
+      "connection": "Rival fleets passing Singapore rely on incompatible encrypted radios that keep captains from clarifying harmless maneuvers during rough-weather near-misses. Everyday disaster-mesh norms cannot solve naval rivalries directly, yet they normalize the idea of agreeing on one narrow, stripped-down distress channel before a bump occurs.",
+      "question": "What keeps an agreed neutral emergency channel simple enough for crews speaking different languages at night?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "human-command-stays-on-the-hook-at-sea",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Accountable officers still own the tense pause after an unexplained sonar ping.",
+      "shift": "Through the late 2020s, designs keeping humans responsible for exceptions remain more realistic than hands-off autonomy, even as sensors and tools multiply across complex operations.",
+      "connection": "At the Indo-Pacific Maritime De-Confliction Center, Arjun Mehta deals with commanders who still answer personally for a brush near a nuclear-capable submarine. Keeping humans in charge prevents blind automated retaliation — yet leaves tired bridge crews wrestling with mismatched codes and language delays before calm heads connect.",
+      "question": "When two captains both stay formally in charge with incompatible radios, what buys them an extra five minutes to check intent?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-uplinks-reach-remote-buoys",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote relay buoys could flag storm blind spots earlier across narrow straits.",
+      "shift": "Cheap satellite uplinks paired with small edge chips bring basic environmental and traffic reporting to remote stations far beyond coastal fiber, though narrow sensors never capture every hazard.",
+      "connection": "Rough monsoon weather and night glare turn tight Indo-Pacific straits into blind corners where vessels pass within minutes of each other. Earlier sea-state and congestion updates from offshore buoys give Singapore's de-confliction officers better warning before mismatched fleets funnel into the same dark choke point.",
+      "question": "Which stretches of the strait stay darkest in heavy squalls even after new surface buoys go online?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "cheaper-robotics-kits-crowd-the-straits",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper open robotics kits could fill busy straits with smaller uncrewed craft.",
+      "shift": "Shared robotics designs lower the barrier to building repairable maintenance and survey machines, spreading uncrewed craft to smaller agencies and firms — though safety certification lags rapid adoption.",
+      "connection": "As coastal ports, researchers, and minor patrols deploy low-cost survey drones alongside major navies, Singapore's waters grow much busier below and along the surface. More harmless uncrewed hulls create welcome inspection capacity for ports, while raising the odds a nuclear-capable crew misreads an unmarked drone brush.",
+      "question": "Who tracks small civilian and research drones in a narrow strait once anyone with a kit budget can launch one?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "digital-twins-guide-commercial-chokepoints",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Harbor traffic models help route cargo while leaving silent patrols off the map.",
+      "shift": "Partial operational twins help districts model floods and busy transport choke points from shared data, though complete live replicas stay limited by missing inputs and politics.",
+      "connection": "Better predictive traffic pictures around Singapore could clear heavy container-ship bottlenecks before dusk, giving all vessels more sea room. Yet dual-use naval vessels and silent underwater drones refuse to broadcast inside civic models — meaning Arjun's desk sees a clearer commercial crowd beside the exact same military blind spots.",
+      "question": "Does smoother commercial routing ease collision risk overall, or draw higher speeds near unmapped patrol lanes?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "signed-incident-logs-cool-blame-disputes",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Neutral timestamped logs could cool rival blame games after a near-miss.",
+      "shift": "Tamper-evident ledger records and narrow exception-routing workflows are becoming ordinary civic tools, helping agencies preserve agreed chronologies of routine requests and handoffs.",
+      "connection": "After a tense brush in Singapore's straits, conflicting domestic accounts can drive strategic alerts higher long after ships pull apart. Faster, neutrally logged records of radio hails and acknowledged warnings give Arjun Mehta stronger ground for calming diplomats — provided rival crews agree in advance to log basic hail timestamps.",
+      "question": "What tiny slice of encounter data would rival navies share to settle blame without exposing fleet tactics?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "shared-alert-mesh-bridges-willing-fleets",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional warning ties grow stronger among partners, uneven across rivals.",
+      "shift": "Patchier global early-warning networks widen shared alerts for storms and hazards among cooperating states while leaving universal participation politically out of reach.",
+      "connection": "Closer maritime coordination through Singapore speeds typhoon advisories, drifting-debris alerts, and search-and-rescue handoffs across friendly coast guards. Still, strategic rivals often stay outside joint alert desks, leaving Captain Mehta balancing fast partner channels beside slow bilateral phones when tense fleets overlap.",
+      "question": "Which shared hazard alerts stay uncontroversial enough to keep rival navies listening even when tensions rise?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "summary-proofs-protect-secret-patrol-tracks",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Digest proofs could confirm safe distance without giving away patrol routes.",
+      "shift": "On-device aggregation and cryptographic summaries let operators prove agreed thresholds were met without dumping raw location logs or imagery. Trust still depends on mutual consent.",
+      "connection": "Submarine and warship commanders refuse to share secret patrol paths, even when proving they stayed clear of a restricted lane would calm an incident fast. Non-revealing threshold proofs give Arjun's office a more politically realistic path to confirm harmless intent after a sudden brush — without forcing fleets to expose routes.",
+      "question": "How much trust does a summary confirmation earn if a rival suspects the sensor box aboard the other hull?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "harbor-power-pilots-shift-coastal-patrol-patterns",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Site-limited harbor energy rigs could add new clutter to tight coastal approaches.",
+      "shift": "Wave and tidal energy stay confined to strong-resource islands and sheltered harbors, yet those selected sites add moored turbines, export cables, and steady repair boats.",
+      "connection": "Where Indo-Pacific straits and islands pilot marine-energy projects, shifting acoustic noise and moored gear complicate already crowded lanes outside Singapore. Arjun's officers have one more source of harmless hums, charted exclusions, and service boats to separate from silent drones or off-course patrol craft at night.",
+      "question": "Who updates regional collision charts fast enough when new coastal gear changes both sea lanes and underwater noise?",
+      "sourceIds": [
+        "trend:tidal-island-power:marine-energy-2033",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    },
+    {
+      "id": "regional-spares-keep-shared-buoys-online",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spare-part shops could keep storm-hit channel markers working steadily.",
+      "shift": "Regional microfactories making limited runs of approved critical spares cut downtime after supply shocks, helping local authorities maintain physical infrastructure between major imports.",
+      "connection": "Monsoon squalls and salty wear knock out hazard beacons and neutral relay buoys along busy Indo-Pacific choke points, opening brief blind spots in narrow channels. Faster replacement housings from nearby port workshops help Singapore keep baseline markers lit so rival ships navigate by the same shared landmarks.",
+      "question": "Which neutral channel beacons matter most to keep lit continuously after a heavy monsoon storm hits the strait?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "unequal-compute-splits-regional-bridge-tools",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Mismatched fleet budgets could widen reaction-speed gaps during night brushes.",
+      "shift": "Cheaper inference and niche ultra-low-power sensing chips still leave deep gaps in bandwidth, upkeep, and operator training across differently funded organizations.",
+      "connection": "Inside Singapore's straits, top-tier fleets running automated acoustic classifiers pass right alongside smaller regional vessels leaning on manual radio watches. Unequal bridge tools raise protocol confusion during sudden convergence — when one crew reacts seconds earlier to a screen alert the other crew has not even seen.",
+      "question": "What happens to collision etiquette when one vessel moves off an early sensor warning before its neighbor spots the hazard?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

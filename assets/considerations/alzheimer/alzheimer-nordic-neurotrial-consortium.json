@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "alzheimer-nordic-neurotrial-consortium",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fixed-route-shuttles-cut-study-visit-fatigue",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Predictable shuttle loops could ease tiring trips to Gothenburg scan days.",
+      "shift": "As mapped fixed-route autonomy and geofenced clinic shuttles normalize on repeatable roads with human dispatch backup, hospitals can link stations and suburbs more smoothly — though weather and open-road edge cases still limit reach.",
+      "connection": "Older volunteers in Dr. Astrid Lindholm's Alzheimer's trials already drop out when repeated hospital travel wears down both patients and accompanying families. Smoother mapped rides to imaging centers could shave off exhausting logistics, even when painful spinal taps remain hard to tolerate.",
+      "question": "How much study dropout in Gothenburg happens during the test itself, and how much happens simply getting to the hospital door?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "hybrid-telehealth-replaces-some-check-in-trips",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Home video check-ins could replace half of routine study visits for enrolled seniors.",
+      "shift": "With hybrid remote consultations and local devices becoming ordinary care where networks stay steady, multi-year studies can move routine safety talks out of hospital waiting rooms — while still guarding against home outages and uneven digital access.",
+      "connection": "Nordic NeuroTrial Consortium studies sit eighteen months behind schedule because seniors leave early rather than cross Gothenburg every month. Moving routine check-ins home could preserve volunteer energy for the rare scans that truly matter, keeping fragile datasets intact longer.",
+      "question": "Which moments of a memory drug trial genuinely require a hospital room, and which ones work better around a volunteer's kitchen table?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "automated-screening-speeds-trial-matching-paperwork",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Routine booking agents could fill empty trial slots faster — with tighter filters.",
+      "shift": "Narrow agentic workflows begin handling forms, intake checks, and scheduling while routing ambiguous cases to human coordinators, keeping staff accountable for who enters a study.",
+      "connection": "Half of Dr. Lindholm's early-Alzheimer's study slots sit unfilled while slow recruitment stretches trials toward five years. Faster intake coordination could trim empty months — unless rigid digital filters quietly exclude older Gothenburg residents whose clinic histories are messier than textbook profiles.",
+      "question": "When automated intake speeds up trial matching, who looks twice at a good candidate whose paperwork looks slightly unusual?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "transparent-ledgers-rebuild-donor-and-cohort-trust",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Auditable funding rails could steady impatient public donors across slow trials.",
+      "shift": "As shared civic ledgers settle into routine procurement and milestone tracking without speculative hype, funders and multi-hospital consortia can verify spending and enrollment progress more transparently.",
+      "connection": "Public agencies and donors pull back from brain research when multi-year Gothenburg trials run behind schedule with patchy signals. Clear, verifiable tracking of study sites and budgets could protect funding long enough for real results to mature — even while patient privacy stays strictly governed.",
+      "question": "What proof do public funders need during year two of a five-year trial to stay patient until the real signal arrives?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "synthetic-controls-trim-placebo-burden-with-limits",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Synthetic patient models could sharpen study planning without replacing real cohorts.",
+      "shift": "Improving synthetic clinical data helps researchers test rare-condition models and refine trial assumptions earlier, yet regulators and clinicians still insist on real human validation cohorts before approving drugs.",
+      "connection": "Slow, noisy cognitive scores leave the Nordic NeuroTrial Consortium spending billions to tell which subgroup actually benefits from a drug. Smarter pre-trial modeling could keep smaller studies tighter and cut wasted volunteer effort — while real older Nordic adults remain irreplaceable for honest proof.",
+      "question": "Where does synthetic modeling genuinely spare volunteers extra tests, and where does it risk masking real biological surprises?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "wearable-loops-catch-day-to-day-shifts-between-visits",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Quiet home trends could capture daily shifts missed by quarterly clinic tests.",
+      "shift": "Continuous wearable monitoring paired with privacy-preserving on-device summaries lets care and research teams follow subtle trends between visits without collecting raw home recordings — provided participants consent and staff handle alerts calmly.",
+      "connection": "Sparse quarterly clinic exams force Dr. Lindholm's team to rely on a single good or bad morning for each volunteer, muddying drug signals. Respectful, low-burden daily streams gathered at home could steady noisy data and cut exhausting hospital checkups — keeping both dignity and statistical power intact.",
+      "question": "If daily home readings capture more honest ups and downs than a clinic test, how do volunteers avoid feeling constantly graded?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "ai-lab-copilots-outpace-slow-human-trials",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Faster drug proposals could widen the bottleneck around willing human volunteers.",
+      "shift": "AI copilots increasingly organize evidence and propose candidate experiments faster than wet labs or clinical sites can run them, leaving real-world human validation as the decisive constraint.",
+      "connection": "At the Nordic NeuroTrial Consortium, promising Alzheimer's candidates already stall because recruiting and retaining older patients takes years. A growing flood of AI-shortlisted drugs could intensify competition for the same limited pool of Gothenburg volunteers — raising the stakes on making participation genuinely humane.",
+      "question": "When labs can propose ten times as many drug candidates, who protects older volunteers from study fatigue?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "clinical-bci-shifts-volunteer-expectations",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "News of clinical brain implants may change how families view study headgear.",
+      "shift": "As restorative speech and motor brain implants become more routine for narrow clinical groups, public awareness rises — mixing genuine medical progress with understandable hesitation around any device touching the head.",
+      "connection": "Gothenburg researchers hope gentle, noninvasive home tracking replaces painful lumbar punctures, yet volunteers and relatives hearing implant headlines may conflate soft sleep headbands with surgical brain chips. Clear, respectful consent explanations become essential so hesitant seniors do not drop out before starting.",
+      "question": "What words help an older volunteer and their family tell the difference between a gentle sleep sensor and an invasive brain implant?",
+      "sourceIds": [
+        "trend:restorative-bci:bci-clinical-routine-2030"
+      ]
+    },
+    {
+      "id": "local-language-models-broaden-nordic-recruitment",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Plain-language tools could reach wider cohorts — if smaller clinics keep up.",
+      "shift": "Stronger open medical models lower barriers for local-language consent drafts and check-ins, yet unequal compute, bandwidth, and staffing keep flagship research hubs far better equipped than smaller regional clinics.",
+      "connection": "Dr. Lindholm's consortium depends on recruiting diverse early-stage volunteers across Nordic communities, not only well-connected urban households near Gothenburg. Local-language study aids could widen participation — unless smaller county clinics lack the tech support to keep pace with the main hospital.",
+      "question": "Who gets left out of future Alzheimer's drug approvals if smaller regional clinics cannot easily join modern trial networks?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "specialist-quantum-partners-stay-upstream-in-labs",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Hosted quantum chemistry may speed early discovery without shortening trials.",
+      "shift": "Cloud-hosted quantum tools settle into specialized materials and optimization niches via research partners, remaining far from everyday hospital operations or general clinical computing.",
+      "connection": "Headlines about quantum-assisted drug design can tempt consortium sponsors to expect sudden shortcuts to Alzheimer's approvals. Yet in Gothenburg, faster upstream molecular modeling still hits the exact same slow human wall of enrollment, consent, and multi-year brain tracking.",
+      "question": "When upstream science speeds up sharply, why do funders still underestimate the slow human months needed to prove a drug helps?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "quantum-links-raise-talk-of-secure-hospital-sharing",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Early quantum links may excite consortium boards before fixing ethics hurdles.",
+      "shift": "Limited point-to-point quantum networking trials leave the lab between carefully prepared endpoints, while city-scale or broad multi-hospital backbones stay frontier experiments.",
+      "connection": "Nordic Alzheimer's trials need bigger shared cohorts across countries without leaking private health histories. Talk of unbreakable quantum channels may sound like an instant fix, yet Dr. Lindholm's real pooling bottlenecks are ethics-board approvals, consent wording, and legal trust between hospitals.",
+      "question": "Between encrypted lines and agreed hospital rules, which hurdle actually slows cross-border dementia trials down more?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    },
+    {
+      "id": "memory-upload-hype-erodes-patience-for-slow-science",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Sci-fi memory headlines can make modest real trial wins look disappointing.",
+      "shift": "Even late in the decade, whole-brain uploading and digital immortality stay science fiction far removed from real medicine, while real neurological gains remain careful, incremental, and hard-won.",
+      "connection": "Dr. Astrid Lindholm's Gothenburg trials already struggle to hold donor confidence across five-year timelines. Wild media promises about preserving minds digitally can distort what families and funders expect — risking lost support for practical drugs that genuinely give older adults extra independent years.",
+      "question": "How can dementia researchers keep public enthusiasm grounded when real medical progress wins months or years, not immortality?",
+      "sourceIds": [
+        "trend:restorative-bci:brain-upload-never-2036"
+      ]
+    }
+  ]
+}

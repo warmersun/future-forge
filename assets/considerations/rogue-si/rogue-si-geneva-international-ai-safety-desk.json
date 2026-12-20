@@ -1,0 +1,152 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rogue-si-geneva-international-ai-safety-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "public-oversight-norms-press-past-self-reports",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Governments could grow less patient with voluntary lab self-reports.",
+      "shift": "Through the late 2020s, keeping humans visibly accountable remains the practical baseline for high-stakes systems rather than accepting unverified automation slogans. Officials face growing pressure to move past handshake assurances.",
+      "connection": "At the Geneva International AI Safety Desk, Dr. Priya Nair currently sees delayed inspections and voluntary self-reports from massive compute clusters citing the no-raw-weights rule. Stronger accountability expectations back her mandate to close Audit Blindness — even as major labs dig in over trade secrets and competitive leaks.",
+      "question": "When does a self-report stop reassuring nervous governments enough to prevent an open racing spiral?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-normalize-summary-audits",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Ordinary audit ledgers could make narrow proof reports politically routine.",
+      "shift": "As tamper-evident ledger rails shift away from hype into routine public procurement and supply-chain verification, ministries and corporate counsel grow more familiar with auditing threshold records instead of demanding every underlying document.",
+      "connection": "Lab Pushback at Geneva stalls inspections whenever companies fear copying proprietary model weights or customer data out of the host center. More familiar summary-proof practices could lower resistance to sharing bounded compliance logs — though an unverified ledger still fails if operators control what gets fed into it.",
+      "question": "What keeps an international summary ledger credible when the lab under review controls the servers writing to it?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "agi-lab-headlines-heighten-treaty-anxiety",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Rival capability claims could accelerate both audits and stonewalling.",
+      "shift": "If frontier labs begin claiming broadly capable systems around the late 2020s, governments face sharper anxiety over what competitors might already be training behind closed doors, even when public claims remain uncertain.",
+      "connection": "Unchecked Racing at Dr. Priya Nair's Geneva desk thrives on guesswork: when one major cluster delays inspection for months, rival states assume corners are being cut. Loud capability headlines raise urgency for real verification — yet they also sharpen Lab Pushback as firms guard what they treat as crown-jewel weights.",
+      "question": "Does a bold capability announcement push competing nations toward faster verification or faster secret training?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "satellites-watch-cluster-growth-from-outside",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Outside satellites could spot cluster buildouts without entering server halls.",
+      "shift": "Denser Earth-observation constellations and affordable satellite sensor uplinks make physical infrastructure changes — construction, power tie-ins, and cooling signatures — easier to track far from cooperative ground networks.",
+      "connection": "Even without touching proprietary weights under Geneva's trade-secret boundary, outside monitoring makes it harder for a giant data center to quietly double in physical scale while delaying Dr. Priya Nair's inspectors. Still, satellite images cannot distinguish an approved commercial workload from a covert runaway-capability run.",
+      "question": "What can outside monitoring prove about a mega-cluster, and what still stays invisible behind closed walls?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "coalition-funds-model-partial-verification",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Small treaty coalitions could fund audits even without global buy-in.",
+      "shift": "A few cooperating regions establish standing shared response funds with transparent rules, showing that practical cross-border oversight can operate among willing partners even while global automatic coordination remains out of reach.",
+      "connection": "Geneva's safety desk does not need every country's signature to start backing credible hardware verification among willing host states. Pooled inspection funding could help Priya audit participating data centers fairly — yet holdout jurisdictions outside the club keep feeding fears of Unchecked Racing.",
+      "question": "Does partial verification among willing nations calm the global race or just make holdout clusters look more suspicious?",
+      "sourceIds": [
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "unequal-compute-keeps-audit-list-concentrated",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Heavy compute barriers keep giant training runs in a few watchable hubs.",
+      "shift": "Even as inference gets cheaper, energy, bandwidth, and specialist talent keep unlimited frontier compute out of reach for most regions. The largest training concentrations remain clustered in a small set of well-funded jurisdictions.",
+      "connection": "High barriers mean Dr. Priya Nair's Geneva desk does not have to inspect millions of garages to track frontier capability thresholds — Audit Blindness centers on a manageable roster of giant clusters. That concentration helps feasibility, yet it also gives a handful of host capitals outsized power to stall or shape inspection terms.",
+      "question": "When only a few countries host frontier clusters, who holds enough leverage to insist inspections stay independent?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "mixed-science-runs-blur-threshold-audits",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "AI science workloads could blur approved research from risky training.",
+      "shift": "As research labs use AI copilots to propose experiments and accelerate discovery, giant clusters spend growing shares of time mixing commercial services, materials screening, and frontier model development on the same hardware.",
+      "connection": "Under Geneva's no-raw-weights rule, inspectors must verify limits without peeking inside private customer datasets. When one massive facility toggles smoothly between benign scientific runs and capability-threshold jobs, Audit Blindness grows trickier and Lab Pushback rises against sweeping shutdowns that interrupt paying science clients.",
+      "question": "How do inspectors keep track of risky frontier training when it shares the same hall as legitimate scientific research?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "patchy-warning-mesh-leaves-blind-regions",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Uneven alert sharing could still leave dark spots around rival clusters.",
+      "shift": "Cooperating regions connect better shared early-warning networks for cross-border risks, yet participation remains patchy and rarely guarantees automatic coordinated action when an anomaly appears outside friendly jurisdictions.",
+      "connection": "Allied safety desks connected to Geneva might share suspicious compute-spike alerts quickly, easing Audit Blindness inside one bloc. Yet non-participating states remain dark spots where rumors fill the silence — making it harder for Dr. Priya Nair to calm Unchecked Racing between rival blocs.",
+      "question": "How stable is a global verification regime when real-time alerts travel only between countries that already trust each other?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "privacy-proofs-narrow-trade-secret-excuse",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local aggregation proofs could test claims that audits expose secrets.",
+      "shift": "Improving on-device aggregation and privacy-preserving proof tools make it easier to confirm agreed thresholds without exporting raw recordings or private source files. Consent over what gets measured remains contentious.",
+      "connection": "Labs at the Geneva desk currently refuse full server access citing billions in exposed model weights and customer data. As narrow summary proofs become more ordinary in industry, Lab Pushback over raw disclosure loses some force — shifting diplomatic fights toward who certifies the enclave or probe sitting inside the rack.",
+      "question": "Once labs can prove limits without copying weights, what remaining objection keeps delayed inspections frozen?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "smr-clusters-tie-compute-to-licensed-sites",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Modular nuclear tie-ins could put giant clusters inside audited zones.",
+      "shift": "Early small modular reactor fleets begin commercial operation only where licensing, financing, and public trust align. Nuclear-powered industrial campuses naturally draw tight physical, safety, and regulatory scrutiny.",
+      "connection": "If frontier AI labs colocate mega-clusters next to licensed modular reactors to lock in firm power, Dr. Priya Nair's Geneva team may find new institutional anchors around energy metering and site access — though nuclear licensing battles and slow build times also deepen gaps between energy-rich hubs and slower peers.",
+      "question": "Could existing nuclear-site oversight habits give Geneva a practical foothold inside giant AI power campuses?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "compute-stays-on-land-blocking-orbit-loophole",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Earthbound compute keeps frontier clusters under national jurisdiction.",
+      "shift": "Although orbital data centers attract speculative marketing, most serious computing stays terrestrial into the mid-2030s because cooling, launch, and power economics keep ground facilities dominant.",
+      "connection": "At Geneva, no major lab can credibly shrug off terrestrial inspection treaties by claiming frontier training is slipping off-planet. Massive clusters stay anchored to national grids, cables, and host regulators — preserving Dr. Priya Nair's core leverage as long as diplomats agree on rules that protect trade secrets.",
+      "question": "With giant clusters staying firmly on national soil, how much of Audit Blindness is technical and how much is political will?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    },
+    {
+      "id": "quantum-links-reach-only-elite-capitals",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Early quantum links could split top treaty labs from smaller inspectors.",
+      "shift": "Limited point-to-point quantum networking trials leave the lab only between carefully prepared endpoints, while wide city-scale or global entanglement backbones remain beyond practical reach.",
+      "connection": "Wealthy host capitals could test specialized remote-attestation channels linking Geneva's desk to a few flagship clusters, softening Lab Pushback over wiretapped weights. Yet smaller nations without prepared endpoints stay stuck on conventional encrypted links — risking a two-tier safety desk where only major powers verify each other directly.",
+      "question": "Who loses trust in Geneva's verification verdicts if only the richest host capitals can afford direct high-assurance links?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

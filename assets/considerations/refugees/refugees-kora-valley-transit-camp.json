@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "refugees-kora-valley-transit-camp",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-maps-test-lease-lines",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Neighboring towns' satellite maps might flag camp growth before tents feel settled.",
+      "shift": "As near-real-time Earth observation becomes routine for smaller municipalities that can afford monitoring, local councils may track camp sprawl, shade cover, and tanker tracks season by season instead of relying on occasional site visits.",
+      "connection": "Kora Valley's population doubled in six weeks on leased northern Jordan land where rules strictly forbid permanent foundations. When surrounding towns can watch tent rows and gravel tracks expand from above, pushback over whether the site still looks temporary can arrive before Nadia Haddad's team clears the latest intake queue.",
+      "question": "Who in the neighboring towns gets to decide when a crowded temporary layout starts looking permanent?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-loosen-diesel-hold",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cheaper battery packs could loosen diesel contractors' hold on camp evenings.",
+      "shift": "Falling battery pack prices make shifting daytime solar into evening clinic and lighting loads far more realistic than hauling liquid fuel every week. Fire safety, heat wear, and safe pack disposal still require steady local oversight.",
+      "connection": "Diesel bills currently eat Kora Valley's entire operating budget while generators still stall every evening, leaving clinics dark across the valley. Less reliance on daily fuel deliveries could save money and quiet the camp at night — though local tanker contractors and drivers who count on those runs would lose predictable income.",
+      "question": "When fuel deliveries shrink, what new local jobs and safety rules replace them inside and beside the camp?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "remote-tank-alerts-beat-convoy-delays",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote tank alerts could flag dry washrooms when valley cell bars disappear.",
+      "shift": "Clearer community mesh rules and lower-cost satellite uplinks allow outlying sensors to send brief tank-level alerts far from fixed fiber lines. Someone still has to keep relays powered, pay recurring fees, and decide which call gets answered first.",
+      "connection": "When water tankers fall days behind schedule in Kora Valley, Nadia's staff often learn a sector went dry only after families walk across camp carrying empty jugs. Faster remote alerts could send scarce trucks where water is lowest — unless two crowded sectors run out on the same afternoon and force painful triage.",
+      "question": "When three tank alerts arrive during a delayed convoy week, which sector gets water first and who explains the choice?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "steady-microgrids-spark-permanence-fears",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Quiet, steady camp power could trigger sharper fights over the land lease.",
+      "shift": "As grid-forming inverters and lower-cost solar scale, small off-grid microgrids can recover from outages and run reliably without burying mains or tying into national grids. Reliability itself begins to blur the line between emergency gear and lasting infrastructure.",
+      "connection": "Even without pouring a single slab of concrete, reliable solar canopies and evening lighting make Kora Valley far safer for newly arrived families. Yet host communities already uneasy about a long-term camp may read steadier utilities as a sign the lease will never end — pushing officials to tighten site limits.",
+      "question": "How can a camp stay visibly removable under host rules without forcing families to live in the dark?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "removable-shelter-kits-await-approvals",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Bolt-together shelter kits might clear engineering tests before politics allows them.",
+      "shift": "Better modular shelter systems are expected to scale in crises only where funding and local legitimacy line up; improved design alone does not override land-lease rules or cautious municipal approvals.",
+      "connection": "Families packed into thin Kora Valley tents face scorching summer heat and sharp northern Jordan winter chill while concrete remains banned. Removable wall panels and modular units could give residents safer, dignified shelter — yet wary landlords and donors worried about backlash may still default to short-life canvas.",
+      "question": "What evidence convinces a skeptical valley landlord that a sturdier shelter can genuinely be packed up when a lease ends?",
+      "sourceIds": [
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "auditable-water-logs-calm-well-disputes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open tanker logs could ease host-town rumors about drained local wells.",
+      "shift": "Plain civic-ledger tools in public procurement and occasional cross-border response funds make it easier to publish verifiable delivery counts and spending totals. Added documentation can restore trust while slowing nimble local adjustments during surges.",
+      "connection": "Host backlash around Kora Valley spikes whenever nearby Jordanian towns suspect camp water trucks are quietly depleting shared wells. Sharing auditable route and volume logs alongside pooled donor funding could calm disputes over who takes what — though sudden arrivals can still overwhelm rigid paperwork.",
+      "question": "What numbers would nearby towns need to see in an open water log before trusting that shared wells are protected?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "solar-desal-pilots-raise-brine-questions",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Regional solar water pilots might raise expectations — and new disposal rules.",
+      "shift": "As more water-scarce towns run solar-linked brackish water treatment at pilot-to-program scale, national agencies may look more favorably on off-grid water systems while tightening scrutiny over energy demands and leftover concentrated brine.",
+      "connection": "In northern Jordan, hauling fresh water by tanker is fragile and costly, so news of successful regional brackish pilots may tempt donors to ask why Kora Valley still relies on trucks. On leased valley ground with no buried pipes, however, handling leftover salty brine without upsetting neighboring farms could stall adoption.",
+      "question": "If off-grid water treatment arrives on leased land, where does the salty leftover go without hurting the towns next door?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030"
+      ]
+    },
+    {
+      "id": "tent-liner-claims-outpace-desert-wear",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Promising insulated liners could reach aid catalogs before desert weather tests them.",
+      "shift": "Faster materials screening shortlists lighter, flame-resistant, and reflective fabrics far quicker than labs can prove them. Field validation in harsh real conditions remains the slower bottleneck before procurement teams know what lasts.",
+      "connection": "Kora Valley shelters endure abrasive dust, fierce summer UV, winter rain, and crowded indoor stoves. If aid buyers rush unseasoned fabrics into bulk orders to cut summer heat, torn or brittle liners six months later could drain Nadia's maintenance budget and erode families' trust in upgrades.",
+      "question": "Who bears the cost when a promising new shelter fabric fails halfway through its first northern Jordan winter?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-spares-workshops-hire-camp-mechanics",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Nearby spare-part shops could let displaced mechanics fix pumps in days.",
+      "shift": "If regional towns operate small microfactories for critical replacement spares after supply shocks, remote sites may stop waiting weeks for imported gaskets, valve clips, and lamp brackets. Exact specs and quality checks still limit what can be fabricated locally.",
+      "connection": "At Kora Valley, one broken coupling or dark fixture waits on the same delayed supply convoys that haul water and fuel. Pairing local workshops with skilled displaced plumbers and electricians keeps washrooms running faster — and turns camp maintenance from outside rescue into paid, dignified craft.",
+      "question": "Which water and power parts can safely be made in a nearby workshop, and who certifies them before they go live?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "safer-long-packs-miss-aid-budgets",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Safer long-life batteries might serve rich grids years before reaching transit camps.",
+      "shift": "Even as denser, fire-safer solid-state packs and longer-duration storage expand beyond pilots, high upfront capital keeps them concentrated in wealthy industrial sites and municipal grids rather than stretched humanitarian budgets.",
+      "connection": "Nadia's team needs compact, fire-safe evening storage tucked between densely packed shelters where a single thermal fault endangers whole rows. If donor budgets can only buy older, bulkier packs, Kora Valley keeps juggling stricter fire spacing and tighter night-hour rationing for clinics and paths.",
+      "question": "When safer storage costs more upfront, how do camp budgets weigh today's fire risk against covering fewer tents?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "anonymous-counts-protect-resident-privacy",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Low-power sensors could map dark paths and queues without filming families.",
+      "shift": "On-device aggregation and niche ultra-low-power chips let field monitors publish summary counts rather than raw video feeds while sipping tiny batteries. Resident consent still governs where sensors sit in shared living spaces.",
+      "connection": "In an overcrowded camp where privacy is already scarce, families pushed for safety lighting may still reject cameras mounted outside washrooms and clinics. Summary alerts that track heat stress, water draws, and unlit lanes help Nadia fix blind spots without turning daily life into a watched archive.",
+      "question": "What keeps an anonymous foot-traffic count helpful for night safety without making families feel monitored at their own taps?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "future-kit-hype-delays-routine-upkeep",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Flashy disaster-robot news might distract donors from ordinary tanker and pump bills.",
+      "shift": "Even late in the decade, semi-autonomous disaster machines still require human crews and physical transport stays strictly bound to roads and trucks. Headline-chasing programs can tempt funders to pause boring maintenance while waiting for effortless drops.",
+      "connection": "Kora Valley families do not wait for next-generation gear when diesel runs dry or washrooms back up tonight. If outside sponsors delay unglamorous spare parts, water hauling, and staff stipends to fund pilot showcases, Nadia's team absorbs another cycle of avoidable outages on the ground.",
+      "question": "When donors chase a headline-friendly camp pilot, who defends the quiet budget that keeps tonight's lights and pumps working?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:specialist-quantum:teleport-never-2036"
+      ]
+    }
+  ]
+}

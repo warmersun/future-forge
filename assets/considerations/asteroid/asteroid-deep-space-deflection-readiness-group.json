@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "asteroid-deep-space-deflection-readiness-group",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "materials-lists-outrun-flight-testing",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "New material candidates may arrive faster than factories can flight-test them.",
+      "shift": "Digital screening is shortlisting promising alloys and structural composites far faster than pilot factories and qualification benches can prove them under real loads. Validation lag stays the practical bottleneck.",
+      "connection": "At the Deep-Space Deflection Readiness Group in Noordwijk, Lukas Weber faces a four-year clock for a 200-meter rubble-pile rock — half the usual build time for custom probes. A flood of promising lightweight composite specs can tempt teams to redesign midstream when proven, off-the-shelf hardware is the only way to hit launch readiness.",
+      "question": "When a four-year impact clock is ticking, who decides to freeze an older material instead of waiting on a lighter, unflown one?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "procurement-ledgers-build-mission-trust",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Open supply proofs could ease distrust across multinational deflection builds.",
+      "shift": "Transparent digital ledgers are settling into ordinary public procurement and supply-chain verification, making it easier for auditors across borders to inspect component origins and test sign-offs without relying on private assurances.",
+      "connection": "Mission Distrust stalls Noordwijk plans whenever partner states worry a rushed rocket or untested thruster could push a 200-meter rock onto their own coastline instead. Shared, auditable build and test records across European and allied contractors could make launch approval easier to defend in nervous parliaments.",
+      "question": "How much transparency into parts and test logs do partner nations need before trusting another country's deflection launch?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-robotics-speed-scout-prototyping",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Shared robot designs may speed scout mockups without skipping flight checks.",
+      "shift": "Open robotics designs are lowering barriers for local engineering teams building narrow maintenance and inspection rigs, while human-supervised operation remains the realistic default. Strict safety certification still governs deployment.",
+      "connection": "Lukas's team cannot safely nudge a fragile rubble pile blind, so rapid close-range scout hardware is crucial for mapping spin and cohesion before impact. Shared modular architectures could let smaller university labs build ground testbeds and spare assemblies faster — though flight-rating every part for deep space still eats scarce months.",
+      "question": "Which scout components benefit from open collaboration, and which still demand slow, single-vendor aerospace certification?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "standing-funds-change-readiness-politics",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Standing crisis pools could make idle launch-ready gear easier to justify.",
+      "shift": "A few regions are testing standing, transparently governed emergency funds meant to act before chaos starts. Coverage stays uneven and political, far short of automatic global coordination.",
+      "connection": "Closing the Launch Readiness Gap means paying to maintain modular frames, test stands, and launch reservations that might sit unused for decades. Regional standing pools could give Noordwijk steadier cover to keep hardware warm between scares — while leaving non-contributing nations debating who gets a seat when a deflection corridor crosses their border.",
+      "question": "Who gets a vote on deflection timing when only a handful of nations pay to keep the ready craft parked in storage?",
+      "sourceIds": [
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "multimodal-tools-speed-lab-assembly",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Supervised lab agents might shave months off cleanroom inspection checks.",
+      "shift": "Vision-and-language agents are moving into controlled warehouses and lab settings to operate tools and assist inspection under human oversight. Open-world autonomy in harsh, unpredictable environments stays a stretch.",
+      "connection": "Custom deep-space missions usually burn years on repetitive assembly documentation and cleanroom quality verification before launch. Supervised inspection helpers in Noordwijk partner facilities could compress integration paperwork inside controlled bays, freeing Lukas's engineers to focus on the unpredictable rubble-pile physics waiting far from Earth.",
+      "question": "If cleanroom inspection gets faster, which safety sign-off still refuses to move quicker than human nerves allow?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "field-verification-blocks-blind-strikes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Fast impact modeling still stalls without physical proof of the rock's makeup.",
+      "shift": "Digital discovery tools generate candidate plans and simulations faster than physical labs and field missions can test them. Ground-truth validation remains the decisive bottleneck.",
+      "connection": "Under Noordwijk's strict rule against shattering the target, simulating a hundred deflection pushes on a screen cannot prove a loose gravel-pile asteroid will hold together. Pressure from governments to launch early could collide directly with engineers insisting on close-up reconnaissance before committing energy to the rock.",
+      "question": "When four years are shrinking to three, how much uncertainty about internal rock structure can leaders tolerate before authorizing a push?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "microfactories-trim-long-lead-spares",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Short-run workshops could keep standardized frames off supplier waitlists.",
+      "shift": "More regions are operating agile microfactories to fabricate critical reviewed spare parts after supply shocks, shrinking lead times for small-batch industrial hardware without turning towns into self-sufficient makers of everything.",
+      "connection": "A single specialty bracket or thruster valve stuck on a nine-month export queue can break Lukas's rapid-deflection schedule completely. Distributed European workshops capable of turning out reviewed metal and polymer fittings quickly could keep modular scout and deflector frames moving toward the pad — provided digital specs and alloys stay pre-qualified.",
+      "question": "Which mission bottlenecks come from scarce specialty factories, and which come from export rules between allied countries?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "denser-packs-reshape-scout-mass-budgets",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Denser batteries ease weight limits, though certified flight packs lag behind.",
+      "shift": "Battery costs keep sliding and denser, safer solid-state packs are beginning to move past niche pilots, though high capital requirements still slow rollout across budget-strained infrastructure.",
+      "connection": "Every kilogram shaved off a scout probe's power pack gives Noordwijk engineers more room for imaging gear or gentle station-keeping propellant to examine a loose asteroid closely. Yet even as commercial packs improve rapidly, aerospace teams face tight recertification timelines before putting newer chemistries inside a stored, launch-ready craft.",
+      "question": "How long can a readiness group keep replacing stored batteries before maintenance costs rival a fresh mission build?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "quantum-clouds-aid-rubble-modeling",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Cloud quantum trials may aid niche materials work, not flight computers.",
+      "shift": "Quantum computing remains a specialist cloud resource focused on narrow materials and optimization problems rather than replacing general-purpose servers or embedded hardware.",
+      "connection": "Lukas's group could send select impact-material or multi-burn trajectory optimization checks to partner quantum labs on the side, looking for small efficiency gains. Still, day-to-day rubble-pile navigation, telemetry checks, and launch-readiness certification remain grounded on conventional flight-proven computers.",
+      "question": "When partner labs offer experimental compute shortcuts, how do mission leads keep them from crowding out plain, auditable flight code?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "nuclear-trust-fights-spill-over",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Earth-bound nuclear licensing fights may raise the bar for space options.",
+      "shift": "Early commercial small modular fission reactors may come online in jurisdictions where licensing, financing, and public acceptance line up, yet long lead times and intense trust disputes remain the norm.",
+      "connection": "Even though ground power plants are separate from spacecraft, heated public arguments over terrestrial nuclear licensing shape how European parliaments react to any nuclear-related concept on Noordwijk's contingency table. If domestic approvals stay polarized, Mission Distrust could stall treaty talks over high-energy backup options long before a short-warning threat appears.",
+      "question": "How does public comfort with everyday nuclear licensing on Earth shape what diplomats will even discuss for a last-resort asteroid push?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "semi-autonomous-crews-cut-handling-risk",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Commanded heavy rigs could speed launch prep, not replace mission crews.",
+      "shift": "Field engineering and disaster response are adopting more semi-autonomous heavy machines under direct human command, while unsupervised robot swarms remain fiction.",
+      "connection": "Pulling stored modular deflectors out of warehouses, moving tanks, and running accelerated vibration checks under a tight four-year deadline invites costly human fatigue and accidents. Commanded robotic handling rigs could speed turnaround at integration bays and launch pads — while experienced engineers keep final call over every risky lift.",
+      "question": "When turnaround drills run faster with robotic handling, where do veteran technicians still catch the mistakes a machine misses?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    },
+    {
+      "id": "no-shortcuts-for-physical-payloads",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Breakthrough headlines won't lift physical launch limits off a four-year clock.",
+      "shift": "Even into the mid-2030s, commercial fusion stays at the research-and-pilot stage rather than everyday utility power, and quantum advances do not eliminate physical transport and mass limits.",
+      "connection": "Public fascination with futuristic energy or quantum breakthroughs can tempt hesitant ministries to delay paying for dull, stored deflection craft in hopes of a miracle rescue arriving later. For Lukas's team in Noordwijk, every kilogram pushed toward a 200-meter rubble pile still demands physical rockets, proven propulsion, and early political agreement.",
+      "question": "How do mission planners counter the quiet temptation to wait for tomorrow's headline tech instead of funding today's ready hardware?",
+      "sourceIds": [
+        "trend:specialist-quantum:teleport-never-2036",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

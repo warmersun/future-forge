@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "genocide-darfur-corridor-early-warning-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "paid-sky-monitoring-widens-gap",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Faster sky imagery might reach wealthy desks while border watches wait.",
+      "shift": "Denser constellations make near-real-time Earth observation routine for municipalities and agencies that can pay and act quickly. Tightly funded humanitarian groups may still depend on delayed or donated passes.",
+      "connection": "Ibrahim Musa's desk near the Chad border already waits days for commercial imagery under seasonal dust and cloud cover while remote settlements stay cut off. If frequent access prices out small watch teams, the gap widens between who sees a burning roof promptly and who receives the picture weeks later.",
+      "question": "When faster satellite views depend on steady subscription budgets, which cut-off border districts stay blind longest?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-beacons-gain-uplinks-and-risk",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Low-cost satellite pings could pierce blackouts if beacons survive patrols.",
+      "shift": "Cheaper satellite links for remote sensors and clearer local mesh rules make brief status pings viable far from fixed broadband — though subscription upkeep, power, and physical security still decide whether alerts hold up.",
+      "connection": "Destroyed telecom towers and militia roadblocks isolate farming settlements along the Darfur corridor from Chad-based relief teams. Silent environmental or status pings from remote wells could shorten Ibrahim's blind window during blackouts, yet any visible beacon risks confiscation or retaliation against the nearest village.",
+      "question": "What happens to a remote settlement if an armed patrol discovers a silent distress beacon beside its only working well?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "edge-triage-still-needs-skeptical-eyes",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline triage could ease map scans while false alarms stay a human call.",
+      "shift": "Smaller on-device models bring narrow field assistance closer to disconnected desks, yet designs that keep human analysts accountable remain the realistic default through the late 2020s.",
+      "connection": "Small teams at the Darfur Corridor Early-Warning Desk scan raw maps by hand while unverified rumor spikes erode trust with regional partners. Local offline screening could help Ibrahim sort routine dust haze from possible fire clusters during outages — but calling an urgent alert still carries his team's credibility.",
+      "question": "How many mistaken fire alerts can a small Chad-border desk send before regional partners stop answering overnight calls?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "workflow-aids-clear-border-desk-clutter",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Routine office agents might free analysts from forms during raid spikes.",
+      "shift": "Multi-step agents can increasingly handle narrow administrative work — intake forms, task queues, and logistics booking — while routing ambiguous or sensitive exceptions straight to human staff.",
+      "connection": "During fast-moving sweeps along washed-out roads, Ibrahim's cramped desk loses precious hours logging duplicate sightings and forwarding imagery requests across agencies. Offloading routine paperwork could return attention to checking urgent ground reports, provided staff never let automated queues bury an odd signal from an unfamiliar hamlet.",
+      "question": "When routine logging speeds up at a busy crisis desk, which quiet, messy reports are easiest for a queue to overlook?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "steadier-desk-power-protects-night-watch",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper storage and smarter inverters could keep border desks lit overnight.",
+      "shift": "Falling battery prices and grid-forming inverters make independent local restart more reliable for small solar microgrids serving clinics and field offices far from steady national grids.",
+      "connection": "Early-warning work near the Chad border depends on keeping map workstations, charging banks, and radios alive through heatwaves and fuel shortages. Steadier overnight power lets Ibrahim's analysts act on night-time updates immediately instead of waiting until morning to reboot stalled gear while families flee.",
+      "question": "If the early-warning desk stays powered when neighboring clinics go dark, how does it share that margin during a border emergency?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "standing-aid-funds-demand-cleaner-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent response funds might move faster yet ask for stricter evidence.",
+      "shift": "A few regions may launch standing cross-border disaster funds backed by transparent audit ledgers — cutting emergency fundraising lag while requiring clearer verification rules before funds unlock.",
+      "connection": "Skeptical regional partners already hesitate to send aid across the Darfur corridor when alerts lean on scattered rumors. Auditable trigger rules could speed border relief once an attack is confirmed, yet communities hidden under dust storms or communication blackouts may struggle to meet high evidentiary thresholds in time.",
+      "question": "Who bridges the gap when a formal aid trigger demands clear proof from a district deliberately kept in an information blackout?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "summary-alerts-protect-people-test-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Privacy-safe summaries may shield witnesses while slowing partner buy-in.",
+      "shift": "Better on-device aggregation lets distributed sensors share summarized warnings without dumping raw photos or full location trails, though community consent and institutional acceptance still lag technical readiness.",
+      "connection": "Sharing raw imagery or source details from isolated farming settlements can reveal where survivors gathered after fleeing raids. Compact summary alerts protect vulnerable villagers along the Chad border, yet diplomatic and relief partners accustomed to inspecting raw before-and-after pictures may demand extra proof before acting.",
+      "question": "How can an early-warning desk convince cautious diplomats to act promptly without exposing the exact trail survivors took?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "patchy-warning-mesh-still-needs-shelters",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Better shared alerts save lives only when border shelters are ready to receive.",
+      "shift": "Shared early-warning meshes improve information flow between cooperating regions and modular shelter systems scale faster when funded — yet neither automatically produces timely political will or border capacity.",
+      "connection": "When whole districts empty into Chad, faster detection from Ibrahim's desk still meets crowded border crossings with scarce water, tents, and medical care. Stronger regional alert links paired with pre-positioned shelter kits can soften the shock of sudden displacement — if host districts keep legitimacy and funding intact.",
+      "question": "When an early warning works two days sooner than usual, what changes on the Chad side of the border if shelter funding is still empty?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "district-models-lag-shifting-checkpoints",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Operational corridor maps might help aid routing until roadblocks move.",
+      "shift": "Partial district digital twins and supervised multimodal tools help agencies rehearse flood detours and logistics from mixed feeds, though live replicas remain incomplete and shaped by local politics.",
+      "connection": "Washed-out seasonal roads and sudden militia checkpoints constantly reshape which paths remain passable between Darfur settlements and Chad clinics. Rehearsal models can speed relief-truck rerouting after a storm, yet an out-of-date map that misses a fresh checkpoint can steer drivers and evacuees straight into danger.",
+      "question": "Who keeps a shared corridor map honest when access changes faster than any analyst team can update it?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "more-flags-still-wait-on-ground-truth",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Faster candidate alerts outrun the human work needed to confirm them.",
+      "shift": "Even as software flags patterns and proposes hypotheses faster, unequal bandwidth, skills, and electricity keep real-world validation the stubborn bottleneck for trustworthy local truth.",
+      "connection": "Ibrahim Musa already juggles rumor spikes that exhaust his desk and breed false-alarm fatigue among regional partners. Cheaper automated analysis could easily multiply the list of suspect smoke plumes every morning — without adding a single trusted ground contact able to confirm which fires are seasonal brush and which are arson.",
+      "question": "When software doubles the number of suspect sites on a screen, where does the extra human confirmation capacity come from?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "air-mobility-hype-skips-border-corridors",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Electric air-corridor news focuses on rich hubs, not dusty borderlands.",
+      "shift": "Even as denser solid-state batteries scale past pilots, electric air-mobility corridors stay limited to rare medical and VIP routes in well-funded cities — capital-heavy options that rarely reach remote crisis zones.",
+      "connection": "Humanitarian desks along the Chad border often face outside hopes that next-generation aircraft will cheaply close cloud-covered blind spots over Darfur. In practice, high costs and tight operating limits leave isolated districts waiting on basic satellite passes, local scouts, and affordable ground gear.",
+      "question": "Which practical warning upgrades stay underfunded while partners wait for expensive aircraft built for wealthy metro corridors?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "niche-chips-extend-watch-not-access",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Long-life chips and local spares help sensors last when roads stay shut.",
+      "shift": "Ultra-low-power sensing chips appear in narrow niches, while regional microfactories produce approved critical spares after supply shocks — extending device uptime where shipping stays fragile.",
+      "connection": "Seasonal washouts and militia blockades stop repair crews from revisiting remote Darfur border beacons for months at a time. Tougher local housings and frugal chips could stretch how long a well-side monitor survives unattended, though blown probes and dust buildup still erode reliability without periodic human checks.",
+      "question": "How long can a remote border beacon sit unserviced in seasonal dust before silence and false calm look identical on the desk?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    }
+  ]
+}

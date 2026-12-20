@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "refugees-thessaloniki-migrant-intake-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "intake-clerks-keep-final-signoff",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Faster case drafting might speed intake interviews without unlocking job licenses.",
+      "shift": "Supervised assistive tools help caseworkers summarize work histories and assemble equivalence files faster, yet legal accountability for high-stakes hiring and licensing decisions stays firmly with human assessors and regulators.",
+      "connection": "At the Thessaloniki Migrant Intake Hub, Tariq Al-Mansoor can prepare thorough files for displaced nurses and electricians far sooner than before. Even so, local hospitals and licensing boards still hesitate to approve hires without a recognized Greek official stamping liability — keeping qualified adults stuck waiting.",
+      "question": "If paperwork stops being the slowest step, what still keeps a local licensing board from signing off on a qualified applicant?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "multilingual-drills-bridge-code-terms",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Self-paced tutors could teach local trade terms without replacing practical exams.",
+      "shift": "Where qualified teachers are stretched thin, hybrid human-and-AI tutoring lets learners drill technical vocabulary and safety regulations independently, though formal certifications still depend on accredited human examiners.",
+      "connection": "Displaced welders, teachers, and nurses arriving in Thessaloniki often master their craft yet trip over Greek electrical codes, drug names, or classroom standards. Self-paced drills help them prepare outside crowded hub hours — giving skilled workers a fair shot when scarce exam slots finally open.",
+      "question": "Who loses out if exam preparation shifts toward self-study tools while formal testing seats remain tightly rationed?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-desks-shield-sensitive-stories",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline intake tools could protect family names during local network outages.",
+      "shift": "Smaller on-device models and clearer local mesh rules allow intake offices to run narrow translation and checklist tasks without relying on distant cloud links or continuous internet access.",
+      "connection": "Under Thessaloniki's strict ban on contacting home-country registries, even a stray cloud upload or third-party lookup feels risky to asylum seekers with relatives still abroad. Keeping initial skills interviews local and offline lets Tariq's hub keep moving through outages while reassuring wary applicants.",
+      "question": "What reassures a newly arrived worker that an intake desk interview stays inside the room and never reaches home?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "automated-hr-screens-skip-blank-fields",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated hiring filters might reject skilled workers whose diploma box stays empty.",
+      "shift": "As narrow multi-step agents take over routine HR intake, form checking, and interview scheduling, employers may rely more heavily on exact document matches and registry numbers while sending only flagged exceptions to human recruiters.",
+      "connection": "In a city short on labor, Thessaloniki clinics and contractors say they want experienced hands, yet paperless refugees fleeing war rarely carry sealed graduation dates or active license numbers. Automated screening can silently bury Tariq's strongest candidates before a manager ever reads an alternative skills note.",
+      "question": "When software screens out missing paper certificates automatically, who gets to decide what counts as an exception worth reading?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "shared-host-records-cut-repeat-checks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "One Thessaloniki skills check might finally count with employers across Greece.",
+      "shift": "As plain civic-ledger rails move into municipal procurement and public registries, cooperating agencies can share tamper-proof records of local assessments without asking applicants to start from scratch in every jurisdiction.",
+      "connection": "Right now, a displaced electrician who proves her wiring skills in northern Greece can face a brand-new round of fees and delays if a job opens in Athens or Crete. Portable host-issued verification cuts repeat bureaucracy — shifting bargaining power toward skilled newcomers who can follow real labor shortages.",
+      "question": "What convinces a licensing board in another city to trust an assessment conducted at Tariq's hub without re-testing?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-open-banks-or-lock-out",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "City digital IDs could speed banking access — or harden barriers for undocumented arrivals.",
+      "shift": "More cities are piloting portable digital IDs to tie housing, transit, and public services together. Because who gets enrolled and who is excluded are political choices, new digital rails can either widen access or sharpen legal divides.",
+      "connection": "Displaced families in Thessaloniki lose legal standing and banking eligibility whenever paper documents vanish in transit. A well-governed portable ID could let workers receive legal payroll and sign leases safely; poorly designed rules that tie everyday life to active status can lock pending applicants out even further.",
+      "question": "Who should still be able to prove basic identity for a bank account or lease while an asylum claim sits pending?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "ai-agent-debates-stiffen-guild-caution",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Headlines about AI judgment might make cautious trade boards cling tighter to paper.",
+      "shift": "When labs debate broadly capable agents and critics warn about automated mistakes, regulators and professional associations often tighten liability rules around any non-traditional assessment rather than loosening old procedures.",
+      "connection": "Hospital boards and electrical guilds in Thessaloniki already refuse verbal resumes because they fear fraud or negligence lawsuits. Sweeping claims about automated vetting could backfire — convincing risk-averse boards to demand even slower paper-based reviews instead of fair, supervised practical trials.",
+      "question": "How can an employment hub separate honest human-supervised testing from inflated claims about automated vetting?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "hybrid-clinics-open-supervised-nursing-roles",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Hybrid clinics could let displaced nurses assist under Greek doctors sooner.",
+      "shift": "As remote consultations pair with stronger open, local-language medical tools under clinician supervision, stretched health systems gain safer ways to divide routine triage and patient follow-up between senior doctors and support staff.",
+      "connection": "Northern Greece struggles to staff clinics while trained refugee nurses sit stuck in informal work because home-country nursing boards cannot be queried safely. Supervised hybrid roles could create an accountable bridge — letting nurses earn legal wages and prove competence locally before full licensure.",
+      "question": "If supervised bridge roles open up, how do they lead to full licensure rather than trapping skilled refugees in lower pay forever?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "device-gaps-split-digital-job-queues",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Online skills checks might favor applicants who own newer phones and steady data.",
+      "shift": "Even as inference and study tools get cheaper, uneven bandwidth, hardware access, and digital familiarity keep access far from equal — quietly sorting applicants by equipment rather than trade mastery.",
+      "connection": "Tariq meets seasoned welders, mechanics, and teachers who know their craft inside out yet share a single worn phone across a family apartment. Shifting intake portfolios and test prep entirely online could leave equally skilled workers stalled at the back of Thessaloniki's hiring line.",
+      "question": "Which practical assessment steps belong in a physical workshop or hub kiosk so nobody is screened out by a weak phone?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "recorded-workshop-demos-build-employer-trust",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Supervised workshop demos could prove trade skill without touching home ministries.",
+      "shift": "Multimodal assistants working inside controlled test bays help log checklists, safety steps, and visual evidence during supervised demonstrations, making repeatable skills records easier for outside employers to audit.",
+      "connection": "Local contractors in Thessaloniki distrust unverified resumes, yet contacting a displaced worker's old university or employer can endanger relatives left behind. Documented hands-on demonstrations conducted safely inside Greek training bays turn current ability — not unreachable foreign paper — into proof employers can inspect.",
+      "question": "What makes a recorded practical test convincing to a skeptical shop foreman who has never hired a refugee before?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "integration-funds-seek-private-proof",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional funds might demand placement proof without tracking workers' daily lives.",
+      "shift": "Standing cross-border response funds increasingly tie renewals to auditable outcomes, while privacy-preserving aggregation lets programs share group statistics without exposing personal location trails or raw records.",
+      "connection": "Keeping Tariq's hub open depends on proving to European and Greek funders that credential alternatives actually move people into legal jobs. Aggregate reporting lets the hub show wage and retention gains while honoring its promise never to assemble searchable files that put asylum seekers at risk.",
+      "question": "What summary numbers satisfy public funders while keeping individual job seekers' identities shielded?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "quantum-link-buzz-misses-today-risk",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Ultra-secure network trials stay in labs while ordinary outreach still exposes families.",
+      "shift": "Early point-to-point quantum networking trials move only cautiously outside research labs, leaving city-scale secure backbones far beyond ordinary municipal hiring desks or intake centers.",
+      "connection": "Years from now, headlines about unbreakable links may sound tailor-made for refugee privacy. Yet the real threat at the Thessaloniki Migrant Intake Hub stays painfully ordinary: a rushed email, phone call, or unredacted PDF querying a hostile home registry that puts a worker's relatives in danger today.",
+      "question": "What simple human habits protect families right now, long before futuristic security networks ever reach an intake desk?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

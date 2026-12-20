@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mental-kobe-hillside-senior-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "flat-route-shuttles-skip-steep-stairways",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Driverless neighborhood shuttles might reach valley stations but stop short of the hills.",
+      "shift": "Autonomy expands fastest on clean, mapped trunk roads where weather and geometry stay predictable, leaving tight stairways, blind alleys, and sloped residential lanes dependent on human transit or foot trips.",
+      "connection": "In Kobe's Hillside Senior District, thousands of residents over seventy-five live behind quiet sliding doors along steep stairways far above main avenues. Even if automated shuttles connect lower bus stops to clinics, frail elders on upper slopes could remain just as isolated while flatter wards celebrate easier rides.",
+      "question": "Who bridges the last two hundred stone steps between a shiny flat-road shuttle and an elder's front sliding door?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "offline-voice-helpers-ease-tiny-screen-burden",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Simple offline voice prompts could replace menus elders cannot read or tap.",
+      "shift": "Smaller on-device models make narrow offline voice assistants practical for routine reminders and spoken prompts, while keeping humans responsible for judgment and follow-up whenever someone stops responding.",
+      "connection": "Haruka Sato watches proud Kobe elders abandon complex smartphone apps because failing eyesight and shaky hands make tiny buttons frustrating. Plain voice reminders for water, tea, and evening pills could protect daily routines — though automated voice chats cannot notice the quiet grief that turns withdrawal into severe depression.",
+      "question": "What kind of daily check-in feels helpful to a proud elder instead of making them feel scolded by a machine?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "home-video-saves-stairs-not-loneliness",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote doctor visits could spare steep climbs while shrinking weekly human contact.",
+      "shift": "As hybrid remote consultations become the clinic default wherever connectivity holds, routine checkups move out of crowded waiting rooms and into residents' homes — cutting travel strain while quietly removing a familiar outing.",
+      "connection": "For some housebound Kobe seniors, a doctor visit or pharmacy walk down the hill is the only conversation they have all week. Remote check-ins reduce physical falls and missed prescriptions, yet they can leave Haruka's volunteer team facing deeper silence once residents have fewer reasons to open the sliding door.",
+      "question": "When a doctor visit moves onto a screen, what replaces the brief chat with neighbors along the way down the hill?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "slope-carts-lighten-volunteer-load",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Small supervised delivery carts could take heavy grocery runs off tired volunteers.",
+      "shift": "Open maintenance robotics designs and geofenced local shuttles lower the barrier for cities to run bounded supply deliveries along mapped neighborhood loops under safety certification and human dispatch.",
+      "connection": "With fewer younger workers living nearby, Haruka's small team of nurses and neighbors burns out carrying rice, prescriptions, and heavy supplies across miles of Kobe hillside. Sharing physical loads with simple mapped carts could let volunteers save their energy for actual face-to-face visits rather than rushing past the door.",
+      "question": "If small carts carry the groceries uphill, do volunteers actually get more time for tea — or just longer home lists?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "covered-vr-tea-rooms-widen-social-reach",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public coverage for VR care could fund shared tea rooms for housebound neighbors.",
+      "shift": "As insurers and health programs begin covering structured VR therapy modules, shared social and cognitive-engagement sessions gain steadier funding alongside clinical uses — distinct from consumer entertainment hype.",
+      "connection": "During rainy weeks or cold snaps, Kobe's steep stairs trap thousands of older residents indoors where weeks slip by without a visitor. Funded virtual neighborhood gatherings could give housebound seniors a lively place to recognize familiar faces — if equipment stays light, comfortable, and effortless to start without family tech support.",
+      "question": "Who helps an eighty-year-old put on a headset gently and make sure a virtual visit feels like neighbors, not a screen gimmick?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "ward-robots-advance-faster-than-hillside-homes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Care robots could ease hospital strain while solo hillside homes stay manual.",
+      "shift": "Supervised lift-assist and logistics robots become common inside flat, predictable hospitals and nursing facilities, whereas cluttered older private homes with narrow halls and steep entry steps remain much harder for machines to navigate safely.",
+      "connection": "Shrinking younger generations mean Kobe's day-care centers and visiting nurses feel constant pressure. Hospital robots could ease burnout for institutional staff and keep care wards steadier, yet thousands of elders choosing to stay alone on steep hillsides still depend on human neighbors checking in.",
+      "question": "As institutions automate inside flat wards, who gets left carrying the unglamorous work inside steep, narrow homes?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "family-wearables-clash-with-elder-pride",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Distant family monitoring could trigger quiet resistance from proud elders.",
+      "shift": "Continuous wearable health loops make it easy for adult children and clinics to track sleep dips, step counts, and routine shifts from afar, turning daily life into a steady stream of remote notifications.",
+      "connection": "Haruka knows many Kobe seniors refuse to ask strangers for help because independence and dignity matter deeply. If out-of-town relatives push constant wristbands or pushy alert apps, elders who resent feeling supervised may tuck devices in a drawer — cutting off the early signal right when depression deepens.",
+      "question": "Where does caring concern from a distant child cross the line into surveillance that pushes an elder further inward?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "speech-aids-and-longevity-hype-pull-focus",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Anti-aging headlines might overshadow the daily work of keeping elders connected.",
+      "shift": "Clinical speech interfaces genuinely restore communication for selected patients with motor or stroke loss, even as speculative longevity headlines tempt families and funders to expect sweeping breakthroughs that remain distant frontier science.",
+      "connection": "In Kobe's Hillside district, isolation and missed routines drive cognitive decline faster than any clinic gap alone. Narrow speech aids could restore priceless conversation for residents who lost words after a stroke, yet chasing bold longevity hype risks distracting local budgets from everyday volunteer visits and simple community hubs.",
+      "question": "When headlines promise extra healthy decades, who pays attention to whether a lonely neighbor gets a conversation this Tuesday?",
+      "sourceIds": [
+        "trend:restorative-bci:bci-clinical-routine-2030",
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    },
+    {
+      "id": "discreet-routine-nudges-skip-home-cameras",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Privacy-safe home summaries could spot quiet emergencies without indoor cameras.",
+      "shift": "On-device sensor aggregation allows neighborhoods to send simple summary nudges — flagging a sudden routine break — without recording video or shipping intimate household habits to central servers, provided residents agree to the setup.",
+      "connection": "Proud elders behind Kobe's sliding doors rarely welcome cameras inside private rooms. Discreet, non-camera activity checks — like noticing a kettle has stayed cold all morning — give Haruka's stretched volunteers an early, respectful cue to knock before severe depression or missed medication turns into a hospital admission.",
+      "question": "Who chooses the exact signal that says an elder wants a polite knock rather than being left alone in peace?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-workshops-keep-elder-aids-running",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops could fix broken intercoms and mobility aids in days, not months.",
+      "shift": "Small local microfactories and falling battery costs let municipal districts replace worn casings, switches, and power packs for essential devices quickly rather than scrapping whole systems over one discontinued button.",
+      "connection": "A senior living alone on a Kobe hillside loses a lifeline the week a simple one-button communicator or mobility battery fails and waits weeks for factory repair. Reliable local parts keep familiar, trusted home tools working smoothly without forcing frustrated elders to learn a brand-new gadget every two years.",
+      "question": "What matters more to an eighty-five-year-old: a newer model with extra features, or keeping the familiar button working?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "home-robots-and-taxis-stay-patchy-on-hills",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Delayed home robots could leave hillside districts short on real human hands.",
+      "shift": "Even into the mid-2030s, general household robots remain limited to pre-tidied, controlled spaces and open-road robotaxis stay uneven in tight weather and complex street layouts.",
+      "connection": "Long-term municipal plans across aging Japan often hint that robotics will fill shrinking caregiver ranks. For Kobe's steep stairways and older wooden homes, relying on general-purpose machines that still cannot climb wet stone steps safely risks leaving Haruka's volunteers exhausted and thousands of seniors waiting for real company.",
+      "question": "If general home helpers are still years away on steep hillsides, how should a district keep younger volunteers showing up now?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "long-life-chips-outlast-nanobot-promises",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power reminders outshine futuristic cures for everyday home routines.",
+      "shift": "Niche ultra-low-power sensing chips allow small home reminders to run for months on tiny batteries, even as dramatic predictions of medical nanobot swarms reversing decline remain speculative frontier research.",
+      "connection": "Shaky hands and failing memory make daily battery charging a quiet failure point for homebound Kobe seniors. Boring devices that sit faithfully by the sliding door for a full season do more to steady routines and ease volunteer burnout than waiting on distant medical breakthroughs that never knock to say hello.",
+      "question": "What keeps a quiet neighborhood care network warm and human as tiny background devices handle more of the forgetting?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

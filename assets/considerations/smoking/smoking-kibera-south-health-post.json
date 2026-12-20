@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "smoking-kibera-south-health-post",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "local-mesh-keeps-daily-quit-tips-offline",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Neighborhood radio links could pass clinic alerts around when mobile data runs dry.",
+      "shift": "Clearer local rules for community mesh networks make low-cost offline relays more practical for sharing neighborhood health updates and emergency notices without constant airtime spending. Someone local still has to keep relays powered and trusted.",
+      "connection": "Around Kibera South Health Post, daily-wage workers often run out of mobile bundles long before the end of the week, cutting off text-based reminders while street kiosks stay open steps away. Neighborhood relays could keep Grace Otieno's quit notices moving — though steady power and kiosk rumors still shape who listens.",
+      "question": "When airtime runs out midweek, which trusted voice in Kibera keeps a smoker connected to the health post's advice?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-phone-checks-shorten-clinic-waits",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Quick phone-based screenings could spare informal workers a lost morning's wage.",
+      "shift": "Smaller on-device models paired with hybrid remote consultations make narrow offline screening and nurse callbacks more realistic where connectivity drops. Power outages and scarce follow-up supplies still limit what clinics can actually resolve.",
+      "connection": "Every hour spent waiting outside Kibera South Health Post means lost pocket money for young adults living day to day. Faster local cough checks and scheduled callbacks could lower clinic dropout — yet a clear warning about lung strain still competes with coins-only loose sticks sold across the lane.",
+      "question": "If a health check takes ten minutes instead of half a day, what still keeps daily earners from returning for follow-up support?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "digital-excise-logs-stop-at-open-packs",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Tamper-evident tax codes could verify sealed cartons without catching loose sticks.",
+      "shift": "As public-ledger rails settle into ordinary procurement and tax-stamp verification, inspectors may spot counterfeit cartons and diverted wholesale shipments much faster. Enforcement still weakens once goods break into tiny informal resale units.",
+      "connection": "Outside Grace Otieno's post, counterfeit packs dodge excise taxes while kiosks sell untaxed single cigarettes for pocket change. Cleaner digital records could help Nairobi authorities trace upstream leaks — yet inspectors scanning sealed cartons rarely touch the single-stick trade that keeps daily smoking cheaper than quitting.",
+      "question": "What closes the gap between proving a wholesale carton is genuine and changing what gets sold loose outside a Kibera kiosk?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "same-day-sequencing-clarifies-persistent-cough",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Faster clinic lab results could separate infectious coughs from smoke damage sooner.",
+      "shift": "As equipped urban clinics shrink pathogen sample-to-sequence turnaround from days to hours, doctors can distinguish bacterial or viral lung illness from chronic irritation much earlier. Specialist review and transport from small posts remain the bottleneck.",
+      "connection": "Patients visiting Kibera South Health Post often fear a nagging cough means tuberculosis, delaying checkups until symptoms grow severe. Faster referrals from Nairobi partner labs could ease uncertainty and flag early airway damage — giving Grace a calmer opening to discuss affordable daily quit steps.",
+      "question": "How differently do young adults respond to quit advice once a clinic rules out infection and points clearly to daily smoke harm?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "solar-backup-keeps-health-posts-open-late",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper solar batteries could keep neighborhood quit desks lit after dusk.",
+      "shift": "Falling battery prices and grid-forming inverters make independent evening power more feasible for clinics coping with shaky urban feeders. Staff coverage, security, and recurring maintenance budgets still decide whether doors actually stay open late.",
+      "connection": "Informal workers in Kibera return home after dark when daytime clinics have already closed, leaving street stalls as the only active counter offering quick stress relief. Steadier evening power at Grace Otieno's health post removes one practical dropout hurdle — as long as tiny daily-priced remedies stay stocked on the table.",
+      "question": "If the clinic stays brightly lit at 7 p.m., what daily price and wait time would convince a tired worker to stop there instead of a kiosk?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "fermentation-inputs-still-miss-daily-budgets",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Lower-cost lab ingredients could take years to beat the price of two loose cigarettes.",
+      "shift": "As precision fermentation scales specialty molecules and faster materials screening shortlists alternatives, regional manufacturers may trim bulk input costs. Factory build-out, safety approval, and distribution markups still keep small retail packs pricey early on.",
+      "connection": "Kibera's price ceiling is unforgiving: imported nicotine patches cost more than a week's groceries, forcing daily earners away from upfront quit kits. Cheaper bulk plant-alkaloid ingredients could eventually help local Kenyan suppliers hit daily-coin pricing — unless export contracts and box sizes keep affordable single-day doses off neighborhood shelves.",
+      "question": "Even when a quit ingredient gets cheaper at the factory gate, what keeps its retail dose above the price of two loose street sticks?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "portable-id-vouchers-risk-leaving-some-out",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Digital ID vouchers could target daily quit subsidies while shutting out undocumented neighbors.",
+      "shift": "More cities are piloting portable digital identities to deliver targeted public services and small health subsidies efficiently. Because enrollment rules reflect local politics, residents without formal papers, steady phones, or literacy support face real exclusion risks.",
+      "connection": "A subsidized micro-voucher tied to mobile identity could help Grace Otieno's clinic offer single-day craving relief below street-cigarette prices. Yet in a dense informal settlement like Kibera, tying care strictly to digital IDs risks pushing the poorest newcomers straight back to unverified kiosks that ask zero questions.",
+      "question": "How can a city keep subsidized daily quit doses from leaking out without turning away neighbors who lack formal digital papers?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "open-models-draft-swahili-and-sheng-guidance",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Stronger open medical models could tailor quit messages to everyday local speech.",
+      "shift": "Better open-weight medical models lower the barrier for drafting plain local-language explanations in underserved clinics. Human validation and clear accountability still stay mandatory before any clinical script reaches patients.",
+      "connection": "Stiff imported pamphlets rarely resonate with young adults buying single sticks outside Kibera South Health Post. Reviewed drafts in natural Swahili or Sheng could help community health volunteers explain cravings and small daily steps with dignity — replacing shame-only posters that push smokers past the clinic door.",
+      "question": "Who gets to review local-language quit scripts so they feel grounded in Kibera street life rather than copied from a distant health campaign?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "local-workshops-repair-clinic-breath-monitors",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Urban spare-part shops could keep free lung-checkup gear running year-round.",
+      "shift": "As small microfactories scale locally for critical approved spares after supply shocks, district health programs can replace cracked mouthpieces, latches, and instrument housings faster without stalling on overseas shipments.",
+      "connection": "Grace Otieno's free lung checkups are often the only tangible proof a smoker sees before deciding whether quitting matters. Faster local parts keep clinic screening tools working across Kibera — though keeping consumable daily quit doses cheaper than untaxed sticks remains a separate battle.",
+      "question": "When clinic hardware stops breaking down for months, what else must stay affordable so checkups actually turn into quit attempts?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "compute-gap-widens-private-vs-public-clinics",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper global AI could still cluster advanced lung tools in wealthier Nairobi wards.",
+      "shift": "Even as inference costs drop, reliable electricity, bandwidth, and trained staff keep stronger digital health and analytics tools unevenly distributed. Talk of universal free compute often hides the local maintenance bills poor districts still face.",
+      "connection": "Tobacco illnesses increasingly concentrate in low-income neighborhoods like Kibera where families can least afford hospital bills. If newer cough-screening and illicit-trade dashboards stay concentrated in well-funded central clinics, community posts like Grace's risk bearing the heaviest epidemic with the thinnest tools.",
+      "question": "What basic support matters more to Kibera South Health Post than flashy hospital software when budgets can only stretch so far?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "patchy-border-alerts-leave-smuggling-routes-open",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional alert networks may flag some smuggling routes while leaving thin borders open.",
+      "shift": "Cooperating agencies are building better shared early-warning meshes across borders, yet enforcement stays patchy wherever customs incentives, shared budgets, or trust fall short. Illicit flows adapt quickly toward whichever corridor has weaker checks.",
+      "connection": "Kibera's illicit tobacco flood depends on regional supply leaks that undercut local excise gains long before cartons reach Nairobi kiosks. Partial cross-border sharing could slow certain brands briefly — while cheaper untaxed substitutes quietly step into the same street stalls outside Grace Otieno's clinic.",
+      "question": "When cross-border enforcement catches one illicit brand, what stops a cheaper untaxed pack from filling the same Kibera kiosk overnight?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "frontier-health-hype-pulls-donors-from-basics",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headline breakthroughs in wealthy hospitals could overshadow low-cost daily cessation.",
+      "shift": "Intense debate around healthspan therapies and nanoscale medicine draws donor prestige and media attention toward frontier treatments that remain years away from broad affordability. Ordinary preventive care competes in the same finite global health budgets.",
+      "connection": "Preventable smoking harms already hit Kibera families who cannot afford upfront month-long patches or private hospital bills. If international funding drifts toward high-tech longevity headlines, Grace Otieno's fight for tiny, affordable daily quit relief risks losing backing right when local demand is highest.",
+      "question": "How can community clinics keep donor focus on coin-priced daily quit support while headlines celebrate expensive future medicine?",
+      "sourceIds": [
+        "trend:healthspan-research:longevity-escape-velocity-2030",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

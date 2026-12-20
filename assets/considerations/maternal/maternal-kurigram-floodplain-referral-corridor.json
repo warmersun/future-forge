@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "maternal-kurigram-floodplain-referral-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-flood-maps-skip-small-unions",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Live flood maps might clarify district closures while small river islands wait on calls.",
+      "shift": "Near-real-time satellite mapping makes submerged roads and swollen river bends visible sooner for offices that can afford and staff map tools. Smaller rural unions still rely on informal phone updates to learn which landings remain safe.",
+      "connection": "Along Kurigram's floodplain, mothers in obstructed labor already lose hours moving between rickshaws and delayed river ferries. Sharper district maps could help dispatchers avoid flooded tracks — yet if river-island unions are slow to hear which bank is passable, families still set out blind after dark.",
+      "question": "Who turns a satellite flood map into a clear go-or-detour message for a boatman leaving a dark river island?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "ward-assistants-update-bed-boards-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated intake clerks might keep hospital bed counts fresher — if staff confirm shifts.",
+      "shift": "Narrow workflow agents begin taking over routine roster logs, admissions forms, and referral bookings inside clinics, keeping human staff on exceptions. Accuracy still collapses when busy teams skip quick confirmation during emergencies.",
+      "connection": "Dr. Farhana Begum receives ambulances diverted from facilities whose sole surgeon or operating room turned out to be unavailable. Faster administrative updates could cut wasted handoffs along the corridor — yet a stale green slot during a monsoon surge deepens family distrust worse than no board at all.",
+      "question": "When an emergency ward hits capacity at midnight, whose single quick action keeps the live surgical board honest?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "mapped-shuttles-stay-on-dry-highways",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Easier highway transfers could leave submerged floodplain lanes even further behind.",
+      "shift": "Automated and geofenced shuttle services expand first along dry, paved, predictable corridors between larger towns. Unmapped seasonal tracks and night river crossings remain far outside early autonomous routes.",
+      "connection": "Monsoon water splits Kurigram's villages from surgical care, and ferries stop after dark. Faster, more reliable transport on raised regional highways helps town families reach hospitals quickly — while sharpening the contrast for floodplain households still relying on bouncing rickshaws to reach the river.",
+      "question": "If dry-road transfers grow faster every year, how do rural river corridors avoid falling off the priority list?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-favor-small-local-boats",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Electric boat and trike packs could beat fuel spikes while hydrogen stays distant.",
+      "shift": "Falling battery prices make smaller electric boats and local transport more practical during fuel disruptions, whereas hydrogen fleets stay niche for heavy routes. Overnight charging access and battery upkeep still decide who actually converts.",
+      "connection": "In Kurigram, local boatmen and rickshaw drivers carry the real last-mile burden when conventional ambulances stall on flooded dirt roads. Affordable battery retrofits could help independent operators run through diesel shortages — if riverside landings gain safe dry charging before monsoon nights hit.",
+      "question": "What keeps a small electric rescue boat running all night on a floodplain where power itself floods out?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:emerging-energy-limits:hydrogen-buses-2029"
+      ]
+    },
+    {
+      "id": "open-vouchers-curb-referral-gate-fees",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent referral payouts could lower quiet disputes between drivers and clinics.",
+      "shift": "As plain ledger tools become routine for public funds and procurement, health programs can log emergency transport vouchers and fuel reimbursements openly. Better audit trails reduce unofficial markups while exposing slow payout bottlenecks.",
+      "connection": "Families around Kurigram hesitate to travel for emergency care after watching neighbors turned away or stuck negotiating unexpected fees along the river route. Clearer reimbursement records could reassure both mothers and private boat operators that an overnight emergency trip will actually be honored.",
+      "question": "What helps a river boatman trust an official emergency voucher enough to launch at 1 a.m.?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "pooled-monsoon-funds-back-waiting-shelters",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared monsoon funds might let high-risk mothers move closer before floods rise.",
+      "shift": "Standing regional disaster funds and modular shelter systems scale where local funding and trust align, letting authorities stage temporary housing ahead of predictable seasonal crises. Technology alone does not guarantee dignified living conditions.",
+      "connection": "Waiting until labor starts on a flooded Kurigram char forces desperate four-hour journeys after night ferries stop. Pooled seasonal funding for safe, welcoming waiting shelters near Dr. Farhana's hospital could spare families risky midnight crossings — if mothers feel respected and safe leaving home early.",
+      "question": "What makes a temporary shelter near the hospital feel welcoming enough for a family to leave their village days early?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "flood-twins-test-closures-before-monsoon",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "District flood models could show which hospital approaches cut off first.",
+      "shift": "Partial operational twins help local agencies rehearse flood closures and reroute traffic before storms arrive. Full coordination remains partial and political whenever road, river, and health departments protect separate budgets.",
+      "connection": "Dr. Farhana's emergency ward absorbs the human cost when uncoordinated closures trap obstructed-labor transfers between river crossings. Shared district rehearsals could line up alternate night landings ahead of July rains — unless agency turf fights delay publishing who covers overtime shifts.",
+      "question": "When a model warns that a key ferry ramp will flood tomorrow, which local office has authority to move crews tonight?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "river-warning-mesh-lengthens-hospital-prep",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared upstream surge alerts might buy emergency wards an extra day to staff up.",
+      "shift": "Better cross-border and multi-district warning networks give downstream regions earlier notice of heavy monsoon waves. Even with sharper alerts, automatic coordinated response still varies sharply across local offices.",
+      "connection": "Kurigram lies downstream on shifting rivers where sudden surges erase road detours and halt ferries overnight. Earlier surge warnings could help district hospitals hold surgical teams and blood ready before villages are marooned — though a quiet forecast gap upstream can still leave wards scrambling.",
+      "question": "If an upstream alert gives Kurigram eighteen hours of lead time, what is the first surgical resource that needs repositioning?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "bangla-dispatch-aids-read-handwritten-slips",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local-language triage tools might cut referral phone tag without replacing doctors.",
+      "shift": "Supervised vision-and-language tools paired with stronger open medical models begin helping intake desks read photographed clinic notes and organize booking queues. Final clinical judgment and family reassurance remain firmly human.",
+      "connection": "Mothers arriving at Dr. Farhana's ward often carry crumpled paper referral slips through rain and dark ferry crossings. Faster note handling could trim minutes wasted re-explaining symptoms — yet frightened families turned away before will still demand a real voice confirming an operating room is waiting.",
+      "question": "What keeps an anxious family willing to follow a redirected referral when a software desk suggests a farther hospital?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "marine-power-pilots-bypass-silted-deltas",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Coastal wave and tidal headlines might distract from simple river-landing power.",
+      "shift": "Successful tidal and sheltered-harbor wave pilots cluster on steep rocky sites and calm breakwaters, not flat silt-heavy estuaries. Outside sponsors sometimes pitch mismatched marine schemes regardless of local river physics.",
+      "connection": "Kurigram's shifting monsoon channels move heavy mud and debris every summer, making delicate current turbines hard to keep alive. Chasing grand water-power grants could stall modest solar lights and charging posts at dark ferry landings that night emergency transfers actually need.",
+      "question": "When outside donors favor dramatic river-power projects, who keeps funding plain lighting at night boat landings?",
+      "sourceIds": [
+        "trend:tidal-island-power:marine-energy-2033",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    },
+    {
+      "id": "storm-limits-keep-metro-fleets-away",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Weather and liability limits keep automated transit out of monsoon nights.",
+      "shift": "Even as metro robotaxis and rare medical air corridors expand in select cities, heavy rain, fog, low visibility, and liability rules keep broad autonomy uneven. Harsh-weather corridors continue relying on skilled local operators.",
+      "connection": "Overnight monsoon cutoffs define Kurigram's referral crisis. Growing headlines about effortless driverless transfers elsewhere can mislead planners into underinvesting in trained night boat crews, safe lighting, and waterproof rescue gear that actually work when rain blinds cameras and ferries stop.",
+      "question": "During a blinding monsoon night, what makes an experienced local crew irreplaceable along the floodplain?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "crewed-clearing-machines-reopen-ramps-sooner",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous clearing gear could reopen hospital approach roads days earlier.",
+      "shift": "After severe floods, disaster crews increasingly deploy semi-autonomous earthmovers and clearing machines under human crew leads to restore critical links faster. Unsupervised rebuild swarms remain fiction.",
+      "connection": "Weeks after a Kurigram peak flood subsides, washed-out embankments still force expectant mothers onto painful rickshaw detours to reach Dr. Farhana's ward. Faster crew-led road clearing shortens the tail of seasonal isolation — though river islands stay dependent on boats until crossings are safe again.",
+      "question": "After a big flood drops, which blocked link should local clearing crews reopen first to shorten obstetric delays most?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

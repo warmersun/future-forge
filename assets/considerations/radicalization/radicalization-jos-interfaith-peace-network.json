@@ -1,0 +1,151 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "radicalization-jos-interfaith-peace-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "local-mesh-relays-bridge-congested-towers",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Neighborhood mesh rules could keep peace alerts moving when cell towers jam.",
+      "shift": "Clearer spectrum and governance rules make short-range community mesh relays more practical during emergencies — though local upkeep and clear posting rules decide whether people trust them, never automatic global coverage.",
+      "connection": "In Jos, Ruth Danjuma watches false WhatsApp voice notes mobilize angry crowds at two junctions in under twenty minutes, often while frantic calls choke nearby towers. Neighbor-run relays could carry calm ward updates faster across market streets — or amplify a hoax even quicker if one relay account is misused.",
+      "question": "During a twenty-minute panic scare, who inside a mixed Jos ward holds the right to approve or pause a local relay message?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-phone-checks-flag-recycled-clips",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone tools might catch recycled riot audio before mobile data connects.",
+      "shift": "Smaller on-device models allow narrow offline helpers to compare incoming clips against saved libraries of old known hoaxes without steady internet — though unfamiliar local dialects and brand-new incidents still outpace them.",
+      "connection": "Forwarded audio and recycled market-burning clips spread faster through Jos chat groups than Ruth's volunteers can drive across town to check. Quick offline checks on elders' phones could trim vital minutes from false-alarm hunts — yet a mistaken 'all clear' on a dialect clip could wreck neighborhood trust.",
+      "question": "What happens to a Jos elder's credibility the afternoon an offline checker wrongly flags a real warning or misses a recycled clip?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "human-signoff-keeps-elders-on-call",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Keeping humans accountable means weary peace elders still own every calm call.",
+      "shift": "Because designs that keep humans responsible remain more credible than 'no-human' automation promises, sensitive community alerts still require a real trusted reviewer to take the blame if a rumor turns violent.",
+      "connection": "Ruth's interfaith volunteers already suffer elder overload from chasing false alarms day and night across mixed Jos neighborhoods. Keeping respected Christian and Muslim elders in the loop protects fragile legitimacy — yet guarantees burnout unless younger ward deputies share the twenty-minute watch.",
+      "question": "How much routine sorting can a Jos peace network hand to software before residents stop trusting the elder's calming word?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-stretch-evening-reach",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Lower battery prices could keep market phones and peace hubs alive after dark.",
+      "shift": "Falling pack costs make evening backup power more practical for clinics, shops, and small community desks — though safe recycling and fire precautions still shape where packs can safely sit.",
+      "connection": "Rumor scares in Jos do not wait for steady grid power, and dead phones cut off paired elders across town right inside the twenty-minute riot window. Cheaper backup packs keep peace hubs and market charging points reachable at night — while also keeping rumor-forwarding phones humming past midnight.",
+      "question": "When evening blackouts stop silencing phones in Jos, does calm verification speed up faster than panic forwards?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "satellite-pings-confirm-quiet-markets",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Low-bandwidth satellite pings could verify calm streets during cellular outages.",
+      "shift": "Lower-cost satellite uplinks make simple remote status signals workable far from fixed broadband — though ongoing subscription fees and local upkeep determine which stations keep transmitting past year one.",
+      "connection": "When a voice note falsely claims a Jos market is burning, elders currently spend precious minutes driving across town just to look down the street. Minimal status links from opted-in market junctions could confirm ordinary activity quickly even when mobile networks stall — without waiting on city fiber.",
+      "question": "Would a tense crowd gathering at a Jos junction trust a green status ping if they have not yet heard a familiar elder's voice with it?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "signed-updates-separate-elders-from-forgeries",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Tamper-evident civic seals could help chat admins spot real elder updates.",
+      "shift": "As straightforward ledgers become boring civic rails for provenance and transparent public records, local groups gain simpler ways to prove a message truly came from a named source — without curing offline mistrust overnight.",
+      "connection": "Jos rumors spread because forwarded voice notes borrow urgent, familiar phrasing to sound like warnings from neighboring wards. Signed calm bulletins from paired interfaith elders give WhatsApp admins an authentic stamp to share rapidly — provided residents recognize the mark under sudden fear.",
+      "question": "During a panicked first twenty minutes, what makes a Jos trader believe a verified seal over a breathless cousin's voice note?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "satellite-imagery-helps-after-the-first-hour",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Frequent satellite views could debunk big fire rumors, just not in twenty minutes.",
+      "shift": "As denser Earth-observation constellations make local imagery routine for cities that can afford subscriptions and act on it, civic offices can verify major smoke plumes or blocked arteries — while cost and cloud cover still leave gaps.",
+      "connection": "False claims of a burning market ignite retaliatory crowds in Jos long before an afternoon satellite pass finishes processing. Updated aerial imagery could still settle lingering ward disputes and show markets intact the next morning — if cash-strapped peace groups can actually afford access.",
+      "question": "How much calm can a clear aerial image bring to Jos hours after a morning rumor already pushed crowds to two junctions?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "summary-beacons-win-market-consent",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Market status beacons might survive only if they discard faces and voices.",
+      "shift": "On-device aggregation tools reduce raw camera dumps by releasing only agreed summary counts — though community consent remains the deciding factor before installing any sensor on shared streets.",
+      "connection": "In Jos, traders and young commuters on both sides of neighborhood boundaries may fear raw video feeds could be handed to rival factions or security raids. Privacy-preserving junction beacons could prove whether a street is quiet right now without recording individuals — earning cooperation instead of sabotage.",
+      "question": "What proof would traders on both sides of a Jos ward boundary need before allowing a calm-status sensor to stay mounted overnight?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "id-rules-risk-sidelining-informal-eyewitnesses",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Verified-sender ID pilots could curb hoaxes while silencing informal scouts.",
+      "shift": "As cities trial portable digital IDs to anchor trusted access and reduce anonymous abuse, political fights over exclusion show that residents without current paperwork can quickly get shut out of official channels.",
+      "connection": "Ruth Danjuma's peace network depends on informal market vendors, motorcycle riders, and youth volunteers across Jos who phone in real ground truth fast. Tying trusted alert status to formal digital IDs could block spoofed senders — while accidentally locking out the very neighbors standing at the junctions.",
+      "question": "If a peace channel restricts eyewitness updates to formally verified IDs, whose street eyes quietly disappear during a crisis?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "language-gaps-outlast-cheaper-compute",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper AI won't ease elder overload if local dialects stay under-served.",
+      "shift": "Although inference costs keep falling, uneven energy, bandwidth, and training data keep broad equal access a stretch claim — leaving major platforms tuned for global languages while smaller communities fill the gap by hand.",
+      "connection": "Panic rumors in Jos travel through mixed local phrasing and code-switched audio that off-the-shelf moderation rarely grasps. Lower headline software prices won't shrink Ruth's twenty-minute blind window if volunteers still spend their own airtime translating ambiguous clips during tense evenings.",
+      "question": "Who covers the airtime, batteries, and local-language review that keep a Jos rumor check accurate when software prices drop?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "regional-alerts-flag-spillover-clashes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Patchy regional alert links could warn Jos before spillover rumors arrive.",
+      "shift": "As cooperating regions build shared early-warning meshes, civic teams may spot nearby unrest or coordinated alarm waves earlier — yet incomplete coverage means neighboring trust and response never happen automatically.",
+      "connection": "Clashes in neighboring districts frequently set off copycat voice notes claiming attacks are moving into Jos wards. Early regional heads-ups could give Ruth's paired interfaith elders precious lead time to issue joint calm statements — unless rumor groups jump ahead of official bulletins.",
+      "question": "When a verified alert reports unrest in a neighboring district, how do elders prepare Jos neighborhoods without sparking early panic?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "tiny-junction-chips-still-miss-intent",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power junction sensors can count crowds, never read a neighborhood's mood.",
+      "shift": "Niche low-power sensing chips run narrow event detectors on tight battery budgets for long stretches — yet stay strictly limited counters, far from understanding human emotion or street-level tension.",
+      "connection": "Volunteer elders across Jos cannot camp at every flashpoint crossing twenty-four hours a day. Long-lived flow sensors might flag sudden unusual crowding or abrupt market silence during the critical twenty-minute window — still needing a local human voice to tell a busy celebration from a forming mob.",
+      "question": "At a crowded Jos market junction, what separates an ordinary evening rush from the first signs of a retaliatory gathering?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

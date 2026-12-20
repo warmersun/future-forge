@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "reproductive-cusco-highland-women-s-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "faster-lab-turnaround-hits-staff-cap",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Same-day pathogen checks could reach regional hubs while specialists stay scarce.",
+      "shift": "Equipped clinics can increasingly shrink sample-to-sequence turnaround from days to hours, yet reading tricky results and guiding follow-up care still depend on trained clinical staff.",
+      "connection": "At Cusco Highland Women's Clinic, Dr. Rosa Quispe mails HPV and STI swabs out for a six-week round trip because pathology lives in distant cities. Faster testing inside regional hubs narrows the wait for some towns — yet until interpretation works locally during a single visit, valley patients still leave town before hearing answers.",
+      "question": "If a swab can yield data in hours, who in a mountain clinic is trained to turn that readout into same-day care?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-chips-support-mountain-checks",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline clinic tools might help nurses review screenings when highland signal drops.",
+      "shift": "More narrow inference runs directly on local chips without live internet, making offline clinical aides more feasible while keeping human doctors responsible for diagnosis and treatment exceptions.",
+      "connection": "Because Cusco patients travel hours from mountain valleys and rarely return for a second trip, Dr. Quispe cannot rely on cloud uploads that stall during bad weather. On-device image or strip aides could keep single-visit checks moving — provided nurses know when to hold back and double-check uncertain findings.",
+      "question": "When a screening tool runs offline with no pathologist on call, how should a clinic handle borderline results?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "mobile-vans-compete-for-valley-stops",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Outbreak sequencing vans might raise hopes for mobile cancer and STI screening.",
+      "shift": "While advanced gene therapies stay rare and costly, mobile sequencing vans grow more common for outbreak response, widening expectations of what portable labs can bring outside capital cities.",
+      "connection": "Dr. Quispe screens hundreds of Andean women monthly without a single local microscope. If regional vans roll through highlands only during dramatic outbreaks, patients may wonder why routine HPV and treatable STI screening still requires a six-week wait — or push local leaders to share van schedules for preventive visits.",
+      "question": "Who decides whether a mobile lab van visits Cusco valleys for routine prevention or only during declared outbreaks?",
+      "sourceIds": [
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "satellite-consults-shrink-review-gap",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Satellite links could let city pathologists review urgent swabs before patients leave.",
+      "shift": "Hybrid telemedicine paired with lower-cost satellite uplinks brings specialist eyes closer to clinics far from fiber, though recurring fees and weather outages still disrupt reliable coverage.",
+      "connection": "In Cusco, losing half of positive patients after they return to distant valleys turns preventable cervical lesions and STIs into lasting harm. Faster remote review during market-day visits could catch high-risk cases before buses depart — if clinic budgets cover satellite uptime and city doctors reserve same-day slots.",
+      "question": "If a remote specialist answers four hours too late for the afternoon valley bus, did the link solve follow-up loss?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-models-need-andean-validation",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "New clinical models could read rare lesions better — but still need local proof.",
+      "shift": "Open medical models and synthetic training examples widen tool development for under-represented conditions and local languages, yet real validation cohorts remain mandatory before clinical use.",
+      "connection": "Screening tools built mainly on urban hospital datasets may misread cervical changes or miss local patterns seen in Dr. Quispe's Andean patients. Synthetic data can help speed early research — yet same-day treat-or-reassure decisions in Cusco still depend on confirming accuracy with real rural patients.",
+      "question": "What happens to patient trust in gentle self-screening if a poorly validated tool triggers too many false alarms?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "solar-batteries-protect-market-days",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Steadier clinic power could stop afternoon outages from ruining single-visit screens.",
+      "shift": "Falling battery prices and grid-forming inverters help renewable microgrids ride through regional brownouts and restart locally, making off-grid evening and clinic-day power far more dependable.",
+      "connection": "When mountain clinics promise same-day answers so women avoid a second long journey, a single power cut can halt diagnostic readers and force patients home empty-handed. Steadier solar-and-battery backup protects refrigerated reagents and full market-day schedules — turning single-visit care into something families can count on.",
+      "question": "When clinic electricity finally stays steady, what else limits how many valley patients can be screened and treated in one day?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "city-lab-agents-leave-roads-unchanged",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Faster city pathology labs may shave days off queues without fixing valley transport.",
+      "shift": "Supervised vision-and-workflow agents speed slide intake, logging, and paperwork inside equipped labs, trimming internal delays while physical courier routes continue to set turnaround for distant sites.",
+      "connection": "Dr. Quispe's patients wait six weeks for mailed Pap and STI results, disappearing long before paper slips return. Lab automation inside Lima or Cusco city hospitals could shave internal backlogs — yet a box waiting on weekly mountain mail still misses the single-visit window rural women depend on.",
+      "question": "How much of the six-week delay actually happens under a city microscope, and how much sits on the mountain road?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "portable-records-ease-partner-care",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Private portable records could reach distant patients — and partners — discreetly.",
+      "shift": "Portable digital ID pilots and privacy-preserving data tools let patients carry health records across towns with less exposure, though identity rules remain sensitive and require community consent.",
+      "connection": "Delayed STI results in Cusco leave treatable infections causing chronic pain and infertility, especially when partners living or working across valleys never get tested. Discreet, consent-based digital follow-up could connect mobile patients to partner care without naming them aloud in a village — if privacy rules hold firm.",
+      "question": "What safeguards make a valley patient willing to link a discreet follow-up alert without fearing village gossip?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-spares-keep-readers-alive",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional workshops could fix broken test gear before screening weeks go dark.",
+      "shift": "Short-run town microfactories produce approved non-sterile spares such as housings, clips, and trays faster after disruptions, reducing wait times for imported replacements while core medical reagents stay centralized.",
+      "connection": "Cold highland trips and bumpy roads take a steady toll on portable clinic devices brought into Cusco's rural posts. Faster local fabrication keeps trays, mounts, and enclosures working instead of sidelining Dr. Quispe's room for a month — though sensitive DNA cartridges and test strips still ride distant supply chains.",
+      "question": "If hardware breaks less often, what happens when a single delayed shipment of test cartridges stops the same-day clinic?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "cheap-software-leaves-supply-gaps",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Screening software gets cheaper faster than highland labs get trained hands.",
+      "shift": "Lower compute costs and AI research copilots widen what digital tools can shortlist, yet uneven power, connectivity, staff training, and lab validation keep real diagnostic capacity concentrated in major centers.",
+      "connection": "Avoidable cervical cancer deaths remain highest where clinics lack trained personnel and reliable confirmation supplies, not just screening ideas. Even if diagnostic camera software becomes nearly free, Dr. Quispe's clinic still risks widening gaps with city hospitals unless budgets fund nurses, gentle self-swabs, and same-day treatment rooms.",
+      "question": "When software tools arrive cheaply in a rural clinic, which unglamorous budget line still decides whether lives are saved?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "low-power-readers-last-all-day",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power test readers could run full outreach days on tiny battery packs.",
+      "shift": "Niche low-power sensing chips let field detectors operate longer on tight battery budgets without bulky generators, though specialized hardware still lags broad consumer adoption and needs routine calibration.",
+      "connection": "High-altitude cold drains ordinary batteries quickly during outreach trips outside Cusco town. Longer-running handheld readers could let clinic teams carry gentle screening closer to fearful valley households who skip clinic exams — though calibration drift in mountain air could quietly undermine trust if missed.",
+      "question": "What keeps portable outreach testing accurate enough to justify same-day treatment outside the clinic walls?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "nanobot-hype-shadows-simple-strips",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic medical-swarm news could steal focus from ordinary screening strips.",
+      "shift": "While nanoscale engineering steadily improves practical sensors and test surfaces, autonomous medical swarms that cure disease on their own remain speculative frontier stories well beyond clinic budgets.",
+      "connection": "Preventable cervical cancer and untreated STIs continue harming Andean women for lack of fast, gentle, low-cost point-of-care checks today. Chasing dramatic next-generation cures in policy meetings could stall funding for modest paper strips, self-swab supplies, and nurse training that already close the six-week gap.",
+      "question": "When donors chase futuristic medical headlines, who defends the budget for plain screening strips that catch lesions today?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

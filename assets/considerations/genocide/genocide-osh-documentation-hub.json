@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "genocide-osh-documentation-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "human-signoff-anchors-trial-weight",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Courts may still ask a named archivist to vouch for every flagged clip.",
+      "shift": "Through the late 2020s, accountable human oversight remains the accepted norm for high-stakes decisions, keeping named reviewers — not automated labels — responsible for contested claims.",
+      "connection": "Aizada Karimova's hub in Osh collects witness footage meant to convince skeptical mediators to open safe corridors. If international lawyers still require a human custodian to stand behind every authenticity call, accountability strengthens — while putting heavier legal pressure and retaliation risk on the few archivists signing files.",
+      "question": "Who bears the personal risk when courts trust a named local archivist's signature more than an automated verification score?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-normalize-custody-logs",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Everyday audit ledgers might make judges more receptive to timestamped proof.",
+      "shift": "As tamper-evident ledgers move from hype into routine procurement and supply-chain verification, courts and officials grow more accustomed to inspecting timestamped audit trails as boring civic evidence.",
+      "connection": "Deleted clips and stripped metadata stall legal cases across the Fergana Valley while armed factions dismiss genuine eyewitness footage as fabricated. Wider comfort with ledger-backed records could help mediators accept verifiable capture chains faster — even as legal debates continue over who gets to run the trusted registry.",
+      "question": "Once mediators accept timestamped records as routine, who controls the ledger keys that hostile factions might try to discredit?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "offline-storage-clashes-with-checkpoints",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline tools help in blackouts yet raise danger during phone searches.",
+      "shift": "Smaller on-device models and clearer local mesh rules make offline data handling more practical when cell networks fail, shifting more processing onto personal handsets.",
+      "connection": "Fleeing residents in the Fergana Valley pass armed roadblocks where guards inspect phones manually for hidden clips or unusual apps. While offline queuing and short-range relays can save evidence during internet shutdowns, keeping any unuploaded trace on a device heightens witness retaliation the moment a guard unlocks the screen.",
+      "question": "When a blackout traps raw footage on a fleeing family's phone, which matters more first: preserving the clip or protecting the carrier?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "intake-agents-trim-archive-backlog",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Routine filing tools could free archivists to focus on witness safety.",
+      "shift": "Narrow multi-step agents handle repetitive intake forms, file tagging, and catalog booking while handing ambiguous or high-risk exceptions to experienced staff.",
+      "connection": "Aizada's small Osh hub handles surges of duplicate clips, stripped files, and urgent mediator requests whenever sweeps intensify. Automating routine sorting could shrink hours of manual indexing — freeing trained staff for trauma-aware witness intake and careful safety checks before a clip ever reaches public feeds.",
+      "question": "If automated sorting moves faster than human safety review, what stops an identifying clue from leaking inside a hurried brief?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "agi-debates-feed-universal-fake-doubt",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Talk of hyper-capable agents makes it easier to brush off real footage.",
+      "shift": "Uncertain lab claims about broadly capable agents fuel public skepticism about whether any digital media can be trusted, even while reliable verification standards lag behind the headlines.",
+      "connection": "Armed factions in the Fergana Valley already flood social channels with recycled and altered clips to muddle real abuses. Rising public cynicism makes it cheaper for perpetrators to label every genuine neighborhood video a synthetic fake, raising the evidentiary burden on Aizada's hub before talks move forward.",
+      "question": "How does a small documentation hub keep ordinary neighbors believing real witness clips when every side shouts 'fake'?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "overhead-imagery-corroborates-street-clips",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Independent sky records could back up street videos without extra phones.",
+      "shift": "More frequent Earth observation and supervised vision-plus-language tools let trained center staff cross-check timing, weather, and physical damage from separate sources inside controlled workflows.",
+      "connection": "Corroborating a Fergana Valley witness clip against independent overhead dates and shadow patterns helps Aizada counter impunity drift even when metadata is missing. Independent sky checks also let hubs confirm some claims without asking fleeing residents to risk a second recording past armed patrols.",
+      "question": "When overhead imagery can confirm a sweep happened, how much fewer high-risk street videos must witnesses carry through checkpoints?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-expand-checkpoint-reach",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could tie seized handsets faster to state registries.",
+      "shift": "As more cities and regional agencies trial portable digital IDs for public services, identity verification grows tighter — and political design choices decide who stays protected or gets tracked.",
+      "connection": "Families fleeing targeted sweeps in the Fergana Valley rely on ordinary phones that patrols already search at roadblocks. If daily travel and relief require registered digital identities, linking a handset to a verified citizen record narrows the space for anonymous witness submissions and raises stakes if a device is confiscated.",
+      "question": "If portable IDs speed access to emergency relief after displacement, how can witnesses still pass proof safely without naming themselves?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "privacy-proofs-still-face-court-habits",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Summary proofs shield identities yet still test traditional courtroom norms.",
+      "shift": "On-device aggregation reduces raw camera dumps and automated tools propose links faster, yet real-world validation and institutional acceptance remain the bottleneck for settling disputed facts.",
+      "connection": "Revealing unblurred faces, accents, or street landmarks in Osh documentation risks retaliation against neighbors who stayed behind. Privacy-preserving verification proofs let Aizada show a pattern of targeted sweeps without circulating raw clips — though judges trained on full video exhibits may hesitate before trusting distilled proofs.",
+      "question": "Will mediators and courts accept a privacy-shielded proof quickly enough to halt ongoing sweeps, or demand exposed witnesses first?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "compute-gaps-split-valley-and-capital",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local training grows faster than equal access to bandwidth and safe gear.",
+      "shift": "Cheaper inference and hybrid tutoring widen who can learn digital skills, yet electricity, connectivity, and funding gaps keep advanced verification tools unevenly concentrated in major hubs.",
+      "connection": "Volunteers around Osh can study safer capture habits and chain-of-custody hygiene from home more easily than before, strengthening resilience against evidence loss. Yet poorer valley neighborhoods still face slower uploads, older handsets, and thinner backup power than international courts examining their files.",
+      "question": "What happens to a legal record when the witnesses least protected at checkpoints also have the slowest connections to back files up?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "cross-border-funds-back-offsite-vaults",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared response pools might fund offsite archives if states cooperate.",
+      "shift": "Standing regional response funds and patchy cross-border warning meshes give cooperating actors steadier channels for crisis support, though political friction limits where automatic help applies.",
+      "connection": "Keeping verified Fergana Valley archives strictly inside one pressured town exposes staff and families to raids or legal harassment. Pooled cross-border backing could sustain neutral offsite mirrors and emergency relocation for threatened archivists — yet neighboring governments wary of diplomatic fallout may slow shared commitments.",
+      "question": "Who holds stewardship over a displaced community's memory when regional politics stall cross-border archive agreements?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "quantum-anxiety-distracts-from-roadblocks",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Lab quantum trials stir encryption fears while roadblocks cause real loss.",
+      "shift": "Specialized quantum computing stays limited to cloud niches and quantum links remain early point-to-point lab trials — far from routine civic networks or mass decryption tools.",
+      "connection": "News of quantum advances can prompt distant donors to obsess over future mathematical attacks on encrypted archives. At Aizada's hub, however, the urgent threat to evidence and witness lives remains painfully ordinary: manual phone searches at roadblocks, confiscated handsets, and deleted clips before upload.",
+      "question": "When distant tech worries reshape donor security checklists, who keeps the focus on an ordinary guard unlocking a phone at dusk?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "archives-stay-terrestrial-not-in-orbit",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Off-world vault claims fade against earthly power and custody limits.",
+      "shift": "Even in the mid-2030s, almost all computing and storage remain firmly terrestrial while longer-duration local batteries expand modest backup options at the site level.",
+      "connection": "Pitching orbital data clouds as a seizure-proof haven for Fergana Valley evidence misses where files actually live and travel. Protecting Aizada's archive still depends on grounded essentials: reliable backup power during local outages, discreet cross-border transfers, and trustworthy custodians who cannot easily be coerced.",
+      "question": "If every supposedly untouchable archive still rests on earthly power and people, which single point of custody needs shielding first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    }
+  ]
+}

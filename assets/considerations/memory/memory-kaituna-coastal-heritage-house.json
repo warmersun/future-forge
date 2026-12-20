@@ -1,0 +1,151 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "memory-kaituna-coastal-heritage-house",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-field-tools-fit-coastal-rules",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline field devices could keep elder recordings off public cloud servers.",
+      "shift": "Smaller models and on-device chips make narrow offline assistants more realistic far from cell towers, allowing transcription or sorting without live internet uploads. Accuracy on specialized local speech still remains narrow and needs human review.",
+      "connection": "At Kaituna Coastal Heritage House in Northland, elders remember fishing calendars and weaving knots best while walking the shore, yet tribal governance bans sending recordings to open public AI datasets. Local offline processing could help Wiremu Tane tag field notes on the beach without breaking trust — though fluent locals still have to fix misheard words.",
+      "question": "When rare local phrases get processed completely offline, who has the time and fluency to catch the mistakes a small model makes?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "hybrid-tutoring-leaves-craft-with-elders",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Practice tools might stretch scarce elder time without replacing mastery.",
+      "shift": "Where teachers are few, hybrid human-and-AI tutoring increasingly covers repetitive drills like vocabulary and recall while keeping high-stakes judgment and certification with human instructors. Cultural authority stays outside what software can verify.",
+      "connection": "Three Kaituna elders have passed away in two years, leaving twelve to carry centuries of weaving, coastal names, and herbal lore for younger learners. Recorded drills could free scarce gathering hours for deeper hands-on lessons — yet deciding when a learner truly understands a fiber knot or sacred plant rule still belongs strictly to the elders.",
+      "question": "Which parts of Northland craft learning can wait safely in a practice drill, and which lose their meaning without an elder watching?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "local-mesh-keeps-archives-in-community",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Clearer mesh rules could let coastal families share clips off the open web.",
+      "shift": "Spectrum and governance experiments make local community mesh networks more practical for storm resilience and neighborhood sharing, though they never substitute for free global coverage. Local hosts still have to power relays and agree on access rules.",
+      "connection": "Right now Wiremu's unindexed video piles up on hard drives where young learners cannot easily practice it, while open internet hosting risks unauthorized scraping. A small Northland coastal network could circulate approved weaving clips between community sites without public clouds — provided families agree on who keeps the relays running and locked down.",
+      "question": "Who in Kaituna would be trusted to hold the physical relay box when community recordings travel strictly off the public internet?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "transparent-grants-demand-custody-proof",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Heritage funders may ask for auditable proof of archive spending and control.",
+      "shift": "As ledger-style rails shift from speculation into ordinary public procurement, grant bodies may expect verifiable spending trails and clear provenance records. That transparency can deter quiet misuse while adding documentation chores for tiny teams.",
+      "connection": "Small community archives like Kaituna survive on patchwork grants while guarding sacred stories from outside ownership. Stronger custody and funding logs could prove to skeptical elders and funders alike that tribal rights are honored — yet extra reporting cycles could pull Wiremu away from recording sessions with the remaining twelve elders.",
+      "question": "When a grant asks for open proof of progress, how do you show accountability without exposing stories meant to stay private?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-extend-shore-sessions",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Lighter, cheaper battery packs could move recording camps onto the beach.",
+      "shift": "Falling battery prices make portable evening power and backup storage more practical away from grid outlets, though salt air, fire safety, and battery recycling still require local care.",
+      "connection": "Studio desks cut Kaituna's elders off from the plants, tools, and tide lines that trigger their clearest memories. Quiet, affordable battery packs could keep local microphones, backup drives, and evening lighting running on remote stretches of Northland coast without noisy generators — letting Wiremu follow the elders' own pace and weather.",
+      "question": "Once power is no longer tied to the heritage house wall socket, which coastal sites can finally be visited before another season passes?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "satellite-maps-meet-old-tide-calendars",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Routine coastal maps could echo elder fishing calendars — or expose them.",
+      "shift": "Denser Earth-observation constellations make frequent local shoreline and environmental imagery routine for towns able to buy and interpret it. Satellite passes record visible change quickly while missing local names and ecological meaning.",
+      "connection": "Pairing shifting Northland shoreline imagery with Kaituna's spoken fishing calendars could reveal where old markers, plant beds, and spawning tides are moving faster than printed charts show. Yet turning local ecological wisdom into public map layers risks handing sensitive harvesting spots to outside visitors if access controls lag behind the maps.",
+      "question": "Where is the line between using satellite maps to confirm changing tides and revealing coastal places elders prefer to keep quiet?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "broad-ai-hype-sharpens-sovereignty-fights",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Bigger AI promises could heighten outside pressure to pool rare archives.",
+      "shift": "Debates over broadly capable AI systems remain uncertain and face steep governance hurdles, yet excitement around bigger models fuels demand for diverse language and cultural datasets from research labs and grant partners.",
+      "connection": "Elder distrust at Kaituna spikes whenever outsiders treat living heritage as raw training material. Even well-meaning university partners may lobby for looser sharing clauses to fold coastal recordings into regional language projects, forcing Wiremu's board to defend its tribal-ownership rule harder just as funding grows competitive.",
+      "question": "What makes a tempting research partnership feel safe to elders when public pressure keeps pushing every archive to open up?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "multimodal-sorting-cuts-video-backlog",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Supervised visual tagging might untangle years of unindexed field video.",
+      "shift": "Vision-and-language assistants operating under human oversight inside controlled rooms grow more reliable at sorting mixed media and flagging repeated objects or steps. Open-world interpretation without local supervision remains unreliable.",
+      "connection": "Hours of Kaituna field footage already sit unlabeled on hard drives where younger learners cannot search for a single weaving knot or plant name. Running supervised tagging inside the heritage house could help Wiremu surface key moments far faster — though a tool unfamiliar with local fiber craft will still miss quiet gestures only elders notice.",
+      "question": "If software flags fifty clips of a plant name in minutes, who decides which moment actually explains how to respect and harvest it?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "privacy-summaries-protect-sacred-moments",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "On-device summaries could let elders share lessons without raw footage.",
+      "shift": "Privacy-preserving sensing and local aggregation tools reduce the pressure to store raw video everywhere, turning captures into agreed summaries. Community consent still determines whether any recording happens at all.",
+      "connection": "Some Kaituna elders hesitate to be filmed during medicinal-plant walks or restricted ceremonies, worried faces and sacred spots could leak out years later. Separating searchable gesture or step notes from raw identity could bring more wary elders into sessions — provided tribal leaders control who unlocks full recordings behind the scenes.",
+      "question": "When a young learner only sees a stripped-down summary instead of an elder's full story, what richness is kept and what is lost?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "self-hosted-compute-costs-hit-small-halls",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Running private tribal models could still outpace a small hall's budget.",
+      "shift": "Even as inference gets cheaper, energy, bandwidth, hardware upkeep, and skilled staff keep truly equal computing out of reach. Self-hosting independent systems remains harder for small community groups than for national institutions.",
+      "connection": "Kaituna's rule requiring local governance over both recordings and language models protects sovereignty, yet it also means keeping local machines patched, cool, and staffed without national museum budgets. As tools evolve rapidly, smaller coastal archives risk depending on outside consultants just to keep their locked-down servers readable.",
+      "question": "Who trains the next generation in Northland to maintain a private archive server so sovereignty does not depend on one archivist?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "storm-warnings-protect-physical-drives",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Earlier regional storm warnings could give coastal archives time to move.",
+      "shift": "Patchy global and regional early-warning networks increasingly share weather and hazard alerts between cooperating agencies, though alerts never produce automatic local protection on their own.",
+      "connection": "Stronger coastal storms threaten both outdoor field sessions and the physical hard drives packed inside Kaituna Coastal Heritage House. Better regional alerts give Wiremu and families earlier notice to relocate backups inland or pause shore trips safely — provided local contingency plans are ready before roads flood.",
+      "question": "If a storm warning arrives two days early, where do Kaituna's irreplaceable physical drives sleep so they stay both safe and community-owned?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "no-mind-upload-keeps-clock-urgent",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Talk of mind uploading still will not rescue unspoken elder knowledge.",
+      "shift": "Even late in the decade, whole-brain uploading and digital immortality remain science fiction rather than practical tools. No software shortcut exists to extract lived skill or memory without human teaching and consented recording.",
+      "connection": "Flashy headlines about preserving minds forever can tempt impatient funders or distant relatives to expect effortless rescues later. For Kaituna, that hype changes nothing on the ground: every season spent waiting risks losing the remaining elders' voices, weaving hands, and coastal names permanently before they can be shared on their own terms.",
+      "question": "How do you keep funders focused on patient, elder-led recording today when headlines keep promising effortless recall tomorrow?",
+      "sourceIds": [
+        "trend:restorative-bci:brain-upload-never-2036"
+      ]
+    }
+  ]
+}

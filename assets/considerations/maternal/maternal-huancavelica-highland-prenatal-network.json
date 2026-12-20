@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "maternal-huancavelica-highland-prenatal-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "radio-mesh-rules-link-ridge-posts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Mountain village posts might pass early alerts along without paying for mobile data.",
+      "shift": "Clearer community-mesh rules and compact offline phone tools could let neighboring hamlets share brief warning notes across ridges without steady cell towers or paid data plans. Someone local still has to keep relay boxes charged and maintained.",
+      "connection": "Lucía Quispe reaches twelve scattered Huancavelica villages by motorbike only once a month, leaving long silent stretches when blood pressure can spike suddenly. Local relay links could move warning flags toward town days sooner — if village stewards agree on who checks and charges the shared box.",
+      "question": "Between Lucía's monthly visits, who in a small Andean village takes responsibility for keeping a shared relay alive?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "satellite-uplinks-reach-valley-dead-zones",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Isolated mountain posts could send readings past dead cell valleys.",
+      "shift": "Cheaper satellite uplinks make small status transmitters practical far beyond fiber lines or hilltop towers. Ongoing subscription fees and basic hardware care still decide whether a remote link survives past its launch grant.",
+      "connection": "Families across Huancavelica walk hours for a single prenatal check because valley terrain blocks both roads and steady phone signal. Direct satellite check-ins could shorten dangerous blind windows late in pregnancy — unless recurring airtime fees stall once a pilot year closes.",
+      "question": "If a village post can finally message town from a dead zone, who budgets for the monthly link fee next year?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "home-kits-shift-tracking-to-families",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Routine prenatal checks could move from the monthly clinic visit onto the kitchen table.",
+      "shift": "As supervised maternal home-monitoring kits enter public health programs, nurses may delegate regular blood-pressure checks to expectant mothers and relatives between visits. Training, calm explanations, and reliable escalation still separate helpful tracking from confusion.",
+      "connection": "Highland mothers often feel perfectly fine as pre-eclampsia quietly builds between Lucía's motorbike stops. Home checks could save half-day walks that cost farm income and bus fare — while quietly placing new responsibility on busy households to spot and act on unfamiliar numbers.",
+      "question": "When routine checks shift into the home, what support does a mother need so a rising number feels manageable rather than frightening?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "remote-calls-cannot-replace-missing-cuffs",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "A phone visit might save a bus fare while still missing silent warning signs.",
+      "shift": "As hybrid remote consultations become standard where mobile signal holds, rural health systems may substitute phone check-ins for some in-person trips. Remote advice works poorly when households lack calibrated instruments or when power fails.",
+      "connection": "Huancavelica village posts routinely run out of urine protein strips and working blood-pressure cuffs. More phone consults could reassure expectant mothers without pulling them off farm work — yet feeling heard on a call can create false comfort if nobody actually measured pressure that week.",
+      "question": "When does a convenient remote checkup genuinely save a mother a hard walk, and when does it mask a missing lab test?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "local-language-aids-build-trust-slowly",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Quechua-ready clinical tools might make prenatal warnings easier to trust.",
+      "shift": "Stronger open medical models lower barriers to drafting plain local-language explanations for clinic staff. Careful local review and clear accountability remain essential so awkward phrasing does not downplay serious risks.",
+      "connection": "Expectant mothers across Lucía's twelve mountain villages navigate long distances and busy farm weeks; clear, respectful explanations in the language families speak at home shape whether an early warning triggers a trip to town. Better translation tools could strengthen trust — if village nurses verify every message.",
+      "question": "Who decides whether a translated warning sounds respectful and urgent enough for a family to leave the fields for town?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "lowland-data-may-misfit-highland-norms",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "City-tuned wearable alerts might misfire at Andean altitude.",
+      "shift": "As continuous wearable monitoring programs and synthetic training sets widen for rare conditions, vendors may roll out risk thresholds tested mostly in coastal or urban cohorts. Real-world validation in distinct populations still lags behind deployment.",
+      "connection": "Huancavelica communities live and farm at high altitude, where normal baseline readings can differ from lowland hospital charts. If Lucía's phone suddenly receives risk scores tuned elsewhere, false alarms could waste scarce bus fares while real pre-eclampsia spikes risk blending into noise.",
+      "question": "What proof would a highland nurse need before trusting an alert threshold trained mostly on lowland patients?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "private-summaries-ease-village-gossip-fears",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Summary-only health reports could help mothers join monitoring without losing privacy.",
+      "shift": "Privacy-preserving sensing and on-device aggregation let clinics share regional trends without publishing raw personal logs across group phones. Community consent still determines what information gets gathered in the first place.",
+      "connection": "In tight-knit Andean villages, shared household phones and close neighbors can make expectant mothers wary of sending sensitive pregnancy readings over village relays. Keeping individual results private between mother and nurse could raise participation across Lucía's route.",
+      "question": "On a family phone shared by three generations, who should be able to see a mother's prenatal alert?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-follow-market-day-travel",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable health IDs could let traveling mothers pick up care in any market town.",
+      "shift": "As more cities and provinces trial portable digital identity systems for public services, mobile residents may carry records across jurisdictions instead of starting fresh at each desk. Rigid enrollment rules still carry a risk of excluding people without updated documents.",
+      "connection": "Families from Huancavelica's outer villages travel down to provincial towns for market days and seasonal work during late pregnancy. Seamless clinic records could let a mother get checked while already in town — unless an ID glitch turns away the exact families who rarely visit.",
+      "question": "What happens to a mother who arrives in town for an urgent checkup without her digital record working?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "rugged-strip-claims-outpace-mountain-tests",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "New weatherproof test strips might ship before highland storage trials finish.",
+      "shift": "Faster materials screening shortlists promising paper diagnostics and moisture barriers more rapidly, yet real field stability under cold nights, dust, and humidity still demands slow validation beyond lab benches.",
+      "connection": "Village posts across Huancavelica already struggle when urine protein strips run out or spoil before Lucía returns. Buying flashy new strips on lab promises alone risks repeating the same blind spot — leaving nurses confident in readings that degraded inside an unheated mountain cabinet.",
+      "question": "How long should a provincial health office test a new diagnostic strip in mountain dampness before trusting it in rural posts?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "regional-workshops-fix-cuffs-and-mounts",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Provincial workshops could keep scarce blood-pressure gear in service year-round.",
+      "shift": "If regional towns operate small microfactories for critical spares, health networks can replace cracked valve connectors, tubing clips, and motorbike carrier brackets within days instead of shelving gear over one broken part. Calibrated sensors still require certified sourcing.",
+      "connection": "Lucía Quispe's prenatal coverage shrinks every time a village post drops its only working cuff or a rough mountain trail breaks carrying hardware. Faster local spares keep screening tools circulating across all twelve villages without long import waits.",
+      "question": "Which parts of a highland screening kit break from mountain travel, and which must always come calibrated from a factory?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "season-long-monitors-hide-calibration-drift",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power cuffs and readers might run all season — and drift quietly.",
+      "shift": "Niche low-power sensing chips paired with cheaper batteries could stretch device life for months in remote locations with limited charging. Less frequent battery swaps also reduce the chance someone notices sensor drift.",
+      "connection": "Across Huancavelica's twelve scattered posts, cutting constant recharging trips makes routine monitoring far easier on families and village aides. Yet a blood-pressure reader that quietly drifts low over five months is riskier than one that simply refuses to turn on.",
+      "question": "When a device lasts an entire season without a battery swap, what routine reminds someone to double-check its accuracy?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "regional-models-leave-villages-last-to-know",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "District referral dashboards might sharpen town planning while leaving ridges guessing.",
+      "shift": "As partial operational models help regional planners track demand and transit corridors, gaps in bandwidth, power, and trained analysts keep live visibility concentrated inside provincial offices rather than rural outposts.",
+      "connection": "Knowing which mountain households face rising third-trimester risk determines whether a hospital bed and transport team wait ready in Huancavelica. If predictive planning stays centralized in town offices, Lucía's monthly route still turns into the last link carrying urgent news down the valley.",
+      "question": "When a provincial office holds a clearer map of highland risk than the villages themselves, who gets to act on it first?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    }
+  ]
+}

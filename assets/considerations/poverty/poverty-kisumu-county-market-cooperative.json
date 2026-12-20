@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "poverty-kisumu-county-market-cooperative",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "human-review-bottleneck-cash-vendors",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Cautious bank scoring might still stall steady tailors in exception queues.",
+      "shift": "As formal lenders keep human reviewers accountable for automated loan decisions rather than handing approval over to black-box scores, borderline applications may sit in slow manual queues. Vendors whose earnings mix cash and mobile money look thin on standard checklists.",
+      "connection": "At the Kisumu County Market Cooperative, Grace Otieno represents profitable women-run tailoring stalls that still lack land deeds or salaried paystubs. Even when banks promise fairer digital checks, a human-review backlog can push a vendor needing restock cash back to informal street lenders charging steep weekly interest.",
+      "question": "Who gets to speak for a steady stallkeeper's daily sales when an automated loan file drops into a human review queue?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-records-survive-signal-drops",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Market stalls could log group savings and sales even when cell bars vanish.",
+      "shift": "Clearer rules for community wireless networks and small offline phone assistants make it realistic for market groups to capture daily deposits and receipts without constant airtime or a live tower. Device upkeep and shared trust still decide whether logs stay accurate.",
+      "connection": "Kisumu's market vendors build creditworthiness from years of honest trade rather than property deeds, yet dropped connections or costly data bundles leave gaps in digital histories. Offline cooperative records could keep every tailoring sale and repayment counted during dead zones — without forcing vendors to buy pricey smartphones.",
+      "question": "When a market lane loses mobile signal all afternoon, what makes group members trust an offline ledger entry at dusk?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "phone-triage-spares-a-market-day",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote clinic calls could stop one minor illness from shutting a stall all day.",
+      "shift": "As hybrid remote consultations become ordinary where mobile coverage holds, parents and shopkeepers may get routine triage advice by phone instead of losing hours queuing at county clinics. Power cuts and weak signal still leave the poorest wards relying on walk-in travel.",
+      "connection": "For Grace's cooperative, a single medical bill or closed market day can wipe out months of careful savings and force a vendor into high-interest street debt. Earlier remote care could blunt smaller health shocks before they empty a stall's cash box — though serious emergencies still drain household reserves fast.",
+      "question": "How much borrowing at Kisumu's market starts with stock shortages, and how much starts with an unscheduled trip to a clinic?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "cheaper-solar-packs-trim-fuel-drain",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Falling battery prices could let evening stalls keep more cash after dusk.",
+      "shift": "Lower battery pack costs make small pay-as-you-go solar units and evening backup power more attainable for small shops and clinics than relying on kerosene lamps or hired generators. Fire safety, recycling, and upfront financing terms still limit who benefits first.",
+      "connection": "Tailors and solar kiosk owners in Grace's cooperative lose steady margin every week to lighting and charging expenses, leaving thinner cushions when sales dip. Cheaper storage could ease that recurring cash drain — unless high interest on the hardware itself quietly acts like another weekly debt trap.",
+      "question": "When does financing a stall's solar battery build equity, and when does it simply trade fuel costs for a new weekly fee?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "portable-repayment-receipts-shift-leverage",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Verified repayment histories might let steady vendors walk away from steep lenders.",
+      "shift": "As simple transparent ledgers enter ordinary procurement and narrow workflow tools automate routine loan intake, borrowers could carry portable proof of on-time repayments from one institution to another instead of being locked inside a single lender's private file.",
+      "connection": "Right now, a Kisumu produce seller who repays every loan cleanly still starts from zero at a new bank because she holds no land title. Portable records could break a street lender's quiet monopoly over repeat borrowers — provided rival lenders agree to honor cooperative records without tacking on hidden onboarding fees.",
+      "question": "If a vendor can prove five years of honest repayments anywhere, which local lender loses bargaining power first?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "bookkeeping-tutors-split-by-airtime",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Phone-based business practice might widen gaps between vendors with spare power.",
+      "shift": "Hybrid human-and-AI tutoring spreads practical bookkeeping and pricing drills where formal training is scarce, yet unequal bandwidth, electricity, and free time ensure not every adult learner can keep up with digital tools at the same pace.",
+      "connection": "Women running busy Kisumu tailoring and produce stalls often juggle family care and long market hours with basic phones. If formal lenders start expecting tidy digital cash-flow summaries, vendors who can afford airtime and quiet evening study may win cheaper working capital while equally skilled peers stay shut out.",
+      "question": "What happens to an experienced tailor's credit standing if fair loans start rewarding digital fluency over steady sales?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "early-health-alerts-test-thin-cushions",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Clinic monitoring could catch crises sooner while asking solo vendors to rest.",
+      "shift": "More maternal and chronic-care programs are pairing home monitors with clinic escalation, helping health workers intervene before emergencies strike. Even with early warnings, following a doctor's instruction to rest remains hardest for self-employed adults without paid leave.",
+      "connection": "Grace's cooperative supports solo women traders whose stalls earn nothing on days they stay home. Catching high blood pressure or pregnancy strain before a hospital bill hits protects long-term savings — yet a week of prescribed rest can still send a careful borrower straight to a street lender to keep the stall rent paid.",
+      "question": "What good is an earlier health warning for a solo stall owner if taking two days off costs her regular customers?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "portable-id-pilots-new-gate",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable city IDs might unlock credit without deeds — or raise a fresh barrier.",
+      "shift": "More cities are trialing portable digital identity programs to connect informal residents to services and finance. Because enrollment rules reflect local politics, a system built to end exclusion can just as easily leave unregistered households stuck outside.",
+      "connection": "Kisumu's rule forbids demanding land-deed collateral from cooperative borrowers. A portable municipal ID could finally give stall renters formal standing with lenders — yet if county enrollment ties cards to permanent street addresses or up-to-date licenses, mobile produce sellers could swap one paper barrier for another.",
+      "question": "If portable IDs replace land deeds at the loan counter, who in Kisumu's open-air markets risks failing the new check?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "private-sales-summaries-limit-data-extraction",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Vendors might prove steady sales without exposing every private phone transfer.",
+      "shift": "On-device aggregation and privacy-preserving tools make it easier to share verified summary totals instead of handing over raw transaction logs, contacts, or personal histories. Community consent still decides whether lenders ask for invasive extras anyway.",
+      "connection": "Credit scoring on mobile-money histories could open formal loans to Grace's members, but invasive apps can also harvest family messages, health payments, and supplier lists under the banner of financial inclusion. Summary-only proofs could keep a tailor's customers private while still proving she can repay a working-capital loan.",
+      "question": "How much of a shopkeeper's personal mobile life should a lender be allowed to see just to verify she sells dresses every day?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "regional-shock-pools-buffer-bad-weeks",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional weather funds could soften a flooded market week before debt spirals.",
+      "shift": "Where cooperating regions pair stronger early-warning networks with standing disaster-response funds, small transparent payouts may cushion sudden climate losses. Coverage stays uneven and politically contested rather than automatic for every town.",
+      "connection": "Heavy Lake Victoria downpours can cut foot traffic and spoil fresh stock across Kisumu produce stands in a single week. A modest cooperative shock buffer triggered by regional warnings could keep vendors from liquidating sewing machines or taking steep emergency loans — though slow verification still leaves families covering the gap alone.",
+      "question": "When heavy rain shuts a market for three days, who decides which stalls lost enough to deserve relief before next Monday?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-keep-kiosks-repaying",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Nearby parts workshops could keep broken sewing stalls from missing loan weeks.",
+      "shift": "More regional towns are running small fabrication microfactories for critical replacement spares after supply disruptions. Access to approved small gears, brackets, and housings cuts downtime, even though specialized electronics still depend on outside suppliers.",
+      "connection": "Grace's cooperative relies on tailoring stalls and repair kiosks whose earnings stop the hour a machine snaps a plastic gear or switch housing. Faster local parts shorten unpaid downtime so a mechanical hiccup does not snowball into missed cooperative payments or a panic loan from a street lender.",
+      "question": "How many late repayments at the market happen because business slowed, and how many because a broken tool waited weeks for one part?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "premium-battery-gap-for-solar-kiosks",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Longer-lived batteries might reach bigger chains years before small solar kiosks.",
+      "shift": "As denser, safer battery packs and longer-duration storage expand beyond early pilots, high upfront capital costs steer them toward well-funded commercial sites first while smaller rural enterprises keep financing shorter-lived older packs.",
+      "connection": "Kisumu's solar kiosk operators compete for charging and evening lighting customers against better-capitalized retail chains. Lower-tier packs keep startup costs reachable today, yet replacing worn batteries every few years can quietly absorb profits meant to lift a vendor permanently out of short-term debt.",
+      "question": "How does a small cooperative weigh cheaper battery packs vendors can afford today against sturdier ones that outlast a loan term?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    }
+  ]
+}

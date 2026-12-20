@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "infectious-gulu-district-health-outpost",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fast-labs-still-wait-on-rural-roads",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Reference labs might sequence fevers in hours while rural samples still ride for days.",
+      "shift": "As equipped clinics and regional labs shrink sample-to-sequence turnaround from days to hours, the main delay shifts from benchwork to physical transport and specialist interpretation. Better equipment at hubs can widen the wait gap for distant posts.",
+      "connection": "Grace Achieng sends blood swabs from Gulu District Health Outpost by motorcycle courier over rough roads, waiting four days for central lab answers. Faster processing at distant hubs barely helps crowded morning benches if fever patients still head home before the motorbike gets back.",
+      "question": "When central lab turnaround shrinks to hours, how much of a rural patient's four-day wait actually happens on the road?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-triage-aids-risk-false-confidence",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone checklists might guide triage when cell bars drop every afternoon.",
+      "shift": "Smaller on-device models make narrow offline clinic assistants more realistic for field settings without live internet, though human judgment stays essential for unusual cases and high-stakes calls.",
+      "connection": "At Gulu District Health Outpost, malaria, typhoid, and early viral fevers look alike while cell service fades every afternoon. An offline aid could help nurses keep consistent screening notes through blackouts — yet a confident screen paired with heat-damaged strips could send a contagious patient home reassured.",
+      "question": "What keeps a nurse trusting her own clinical doubt when an offline tool gives a tidy answer during a blackout?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "mesh-relays-send-fever-spikes-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Rural clinics could flag unusual fever clusters before the motorbike courier leaves.",
+      "shift": "Clearer rules for community radio-mesh networks and lower-cost satellite uplinks make brief status alerts realistic far from cell towers. Ongoing subscription fees and local maintenance still determine whether links stay alive.",
+      "connection": "Unidentified viral fevers can cross Gulu's district markets days before health ministries notice anything on paper. Passing anonymized daily counts over mesh or satellite links gives district teams an earlier pulse — if someone keeps the relay charged and decides who can act on a sudden spike.",
+      "question": "Once a district office gets an early fever count from Gulu, what follow-up actually arrives before market day?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "roving-sequencing-vans-arrive-after-clusters",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Mobile sequencing vans might reach district outbreaks — usually after cases climb.",
+      "shift": "While advanced gene therapies widen slowly and stay costly, regional health systems are putting more mobile sequencing vans on the road for outbreak response. Scarce vans still get dispatched where alarms are already loudest.",
+      "connection": "Northern Uganda's rural outposts depend on distant central labs that take days to distinguish routine malaria from an emerging hemorrhagic virus. A visiting van could give Grace's team confirmed answers locally, though competing alerts across the region mean early single cases still wait.",
+      "question": "Who gets the mobile sequencing van when two rural districts report unexplained fevers in the same week?",
+      "sourceIds": [
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-steady-afternoon-benches",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Lower battery prices could keep rural clinic readers alive past afternoon blackouts.",
+      "shift": "Falling battery pack costs make dependable evening power more achievable for small clinics and off-grid sites, though safe disposal, heat wear, and replacement budgets still shape how long systems last.",
+      "connection": "Power at Gulu District Health Outpost cuts out every afternoon while fever patients still wait outside. Affordable storage helps battery-backed readers finish the last bench of tests reliably — unless tropical heat shortens pack life and nobody budgets for replacements three years later.",
+      "question": "When an off-grid outpost finally keeps power through the afternoon, who pays when those battery packs wear out in the heat?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "remote-consults-cut-blind-antibiotics",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Faster second opinions might ease pressure to prescribe antibiotics blindly.",
+      "shift": "Hybrid remote consultations and stronger open medical models in local languages help frontline staff check ambiguous cases without waiting for visiting doctors, though blackouts and liability rules still limit rural reach.",
+      "connection": "Without fast local answers, nurses at Gulu hand out scarce broad antibiotics just in case, draining stock and fueling resistant strains. A quick remote consult with a district doctor could give Grace cover to hold back unnecessary doses — whenever cell signal actually holds long enough to connect.",
+      "question": "What does a rural nurse need before she feels safe withholding antibiotics from a scared parent with a feverish child?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "rare-virus-models-need-real-rural-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Training tools built on synthetic cases might misfire on local fever patterns.",
+      "shift": "Synthetic medical datasets help researchers build models for rare conditions where real samples are scarce, yet outside validation against actual local patient cohorts remains mandatory before clinical trust.",
+      "connection": "In Gulu, a false alarm over a contagious hemorrhagic virus can empty the outpost overnight if terrified families stop trusting the clinic. Models validated far from northern Uganda risk misreading everyday malaria or typhoid symptoms — unless local staff verify performance on real regional cases first.",
+      "question": "If a warning tool gets a rare fever wrong once in a small market town, how long does it take to win families back?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "open-stock-ledgers-expose-empty-shelves",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Transparent supply logs could protect clinic antibiotic stocks — and reveal waste.",
+      "shift": "Simpler ledger-based procurement rails are spreading as unglamorous civic tools for tracking public funds and clinic deliveries, lowering quiet diversion while creating strict records of every dispensed box.",
+      "connection": "Grace's outpost runs thin on essential antibiotics partly because guesswork prescriptions chew through supply before lab results return. Open batch logs could guard rural deliveries against diversion uphill — while also exposing which under-equipped clinics burn through medicine just to cope with slow diagnostics.",
+      "question": "Would strict open stock tracking help Gulu win better diagnostic supplies, or just punish nurses making hard calls with no lab?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "shared-outbreak-funds-favor-connected-borders",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional response pools might unlock surge help only when neighbors share alerts.",
+      "shift": "A few regions are establishing standing disaster-response funds and patchy early-warning meshes between cooperating agencies. Funding tends to move faster where data sharing is already formalized rather than across quiet rural gaps.",
+      "connection": "Contagious fevers in Gulu can cross market roads and district borders long before a capital ministry declares an emergency. Pooled regional backing could send rapid supplies sooner — yet strict reporting conditions could keep funding out of off-grid posts that struggle to file clean daily logs.",
+      "question": "How could a shared regional outbreak fund reach an offline clinic before its alerts look neat enough on a dashboard?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-keep-clinic-readers-in-service",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops could stop one cracked casing from idling a clinic reader.",
+      "shift": "More provincial towns are running small microfactories for approved critical spares after supply shocks, while longer-duration battery storage widens backup options for field equipment. Consumable reagents still come from certified plants.",
+      "connection": "Grace's outpost cannot afford to ship a broken diagnostic reader back to a capital vendor and wait months while fevers keep arriving. Local fabrication of rugged housings, latch clips, and mounts keeps battery-powered gear working on site — though freeze-dried strips still hinge on reliable regional supply.",
+      "question": "Which parts of a rural testing setup can a district workshop keep running, and which still create a fragile single link?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "tiny-heat-chips-guard-uncooled-test-kits",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Low-power sensors might track heat damage on clinic shelves without touching patient data.",
+      "shift": "Ultra-low-power sensing chips and on-device aggregation allow small monitors to watch room heat and humidity across months while publishing only summary flags rather than streaming sensitive raw logs.",
+      "connection": "Gulu's off-grid rules forbid diagnostic kits that depend on refrigeration in tropical heat. Quiet shelf monitors that log whether a crate cooked in transit protect nurses from unknowingly running spoiled tests — without forcing patients to share personal details or loading an already fragile cell link.",
+      "question": "When a shelf sensor flags that heat spoiled half a clinic's test strips, who covers the rush replacement before the next surge?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "digital-id-rules-risk-shutting-out-travelers",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Digital ID checks could leave unregistered fever patients outside the clinic gate.",
+      "shift": "As portable digital identity pilots expand alongside uneven access to compute, bandwidth, and training, aid and health programs sometimes tie free tests and medicines to verified digital records — raising sharp exclusion risks.",
+      "connection": "Grace's morning bench draws market traders, displaced families, and rural neighbors who may carry no smartphone or updated ID. If funders require digital verification before releasing scarce on-site diagnostics, worried patients with contagious fevers could skip the outpost and spread outbreaks unchecked.",
+      "question": "What happens to outbreak detection in a border district the day a free fever test requires a digital ID first?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

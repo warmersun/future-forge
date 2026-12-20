@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "homeless-downtown-outreach-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-intake-works-when-phones-die",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline field tools could keep intake moving when downtown connections drop.",
+      "shift": "Smaller on-device models make narrow offline checklists and form assistants practical on modest tablets without streaming sensitive data over public Wi-Fi. Unusual medical, legal, or identity exceptions still require a trained staffer to verify.",
+      "connection": "At Toronto's Downtown Outreach Hub, Nadia Patel sees residents arrive with dead phones and spotty signal while moving between shelters, clinics, and benefits offices. Offline intake helpers could keep housing paperwork from stalling during outages — yet a rigid checklist can still stumble on a veteran's missing discharge papers.",
+      "question": "Which intake steps belong on an offline desk tool, and which still need a caseworker who knows the person's full story?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "local-mesh-relays-ease-missed-calls",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Neighborhood radio relays could pass alerts without paid cell plans.",
+      "shift": "Clearer spectrum and governance rules make community mesh networks more realistic for short-range local messaging during disruptions, though they never substitute for citywide broadband. Operators still have to agree on power, maintenance, and privacy boundaries.",
+      "connection": "Unhoused Toronto clients silently drop off active housing waitlists the moment a stolen phone or unpaid plan cuts them off from agency callbacks. Small local relays linking nearby drop-in desks could keep basic appointment reminders alive — yet strict rules still decide what may cross a shared node outside a shelter door.",
+      "question": "When a client has no working phone plan, how much coordination can a shared local relay carry without risking their privacy?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "consent-receipts-expose-every-agency-peek",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Auditable permission logs could show clients exactly who viewed a file.",
+      "shift": "Boring public-ledger rails become more common in civic procurement and recordkeeping, making tamper-evident access receipts cheaper for cities to run. Transparent trails deter silent misuse while leaving the harder question of how much data agencies should collect untouched.",
+      "connection": "Under Toronto's strict client consent rules, shelters, hospitals, and benefits desks keep disconnected silos that force clients to repeat painful intake forms six times. Revocable permission logs could prove when a client withdraws consent — yet a receipt alone does not win trust if agencies still ask for overly broad health histories.",
+      "question": "If every agency lookup leaves a permanent receipt, do unhoused residents feel safer sharing their file or more closely watched?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "routine-renewals-run-while-edges-stall",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated intake tools might clear simple renewals while dropping odd files.",
+      "shift": "Narrow multi-step workflow agents move into production for routine forms, deadline reminders, and bookings while routing ambiguous cases to human staff. Designs that keep someone accountable for exceptions remain far safer than hands-off automation.",
+      "connection": "Nadia Patel spends four hours helping one unhoused veteran replace a stolen ID instead of moving people indoors, driving burnout across Toronto outreach teams. Automated checks could catch expiring housing applications before they vanish — unless an unmatched spelling or missing stamp silently pushes a vulnerable client to the bottom of the queue.",
+      "question": "When automated tools handle routine housing renewals, who catches the resident whose paperwork does not fit the standard box?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-clinic-portals-add-access-hurdles",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Default telehealth might speed care while locking out phone-less residents.",
+      "shift": "As hybrid remote consultations become the standard first step in clinic systems where connectivity holds, in-person walk-in slots can shrink in quieter downtown offices. Patients without steady devices, minutes, or quiet rooms face extra friction right at the front door.",
+      "connection": "Downtown Toronto outreach clients already juggle unlinked hospital and housing databases to prove eligibility for disability aid and supportive rooms. Remote visits could save exhausting transit trips from a drop-in hub — yet a stolen backpack could suddenly cut a resident off from the clinic note that holds their housing voucher.",
+      "question": "When medical assessments move onto remote portals, who keeps an easy in-person door open for a Toronto resident with no phone?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "portable-id-pilots-carry-exclusion-risk",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could outrun stolen wallets yet leave some behind.",
+      "shift": "More cities pilot portable digital credentials so residents can prove eligibility across public programs without paper folders. Because exclusion risk turns identity design into a political choice, recovery rules and non-digital fallbacks decide who actually benefits.",
+      "connection": "A single stolen wallet wipes out months of waiting at Toronto's Downtown Outreach Hub when paper IDs disappear before a voucher clears. Portable credentials could let veterans keep active housing spots across ten agencies — yet tying benefits to new digital checks risks excluding residents who lose recovery access or refuse biometric tracking.",
+      "question": "If Toronto adopts portable digital IDs for housing waitlists, what protects the person who opts out or loses their recovery key?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "open-language-aids-lighten-intake-forms",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Better open translation models could ease intake across dozens of languages.",
+      "shift": "Stronger open-weight medical and civic language models expand local-language drafting for intake summaries and clinic notes. Because accuracy varies across dialects and rare terms, human review and clear liability rules remain mandatory before records enter official files.",
+      "connection": "Toronto's downtown shelters serve unhoused residents speaking many first languages while trying to document complex health and housing needs. Clearer draft explanations could cut painful repeated interviews at Nadia's desk — provided staff check every detail so a subtle translation slip never stalls a disability claim or voucher.",
+      "question": "Who carries responsibility if a translated intake summary leaves out a key detail on a resident's housing eligibility file?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "vr-therapy-plans-create-another-silo",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New covered remote therapies could add an eleventh portal to chase.",
+      "shift": "As more insurers and public health plans reimburse structured virtual-reality therapy modules, clinics open new referral streams with their own logins, consent forms, and compliance checks. Expanded access often arrives bundled with fresh administrative walls.",
+      "connection": "Caseworker Nadia Patel already coordinates across ten disconnected Toronto databases that drop clients when one form expires. Covered trauma or anxiety therapy could offer real relief without months on a clinic waitlist — yet without linked records, each new program risks becoming another separate paperwork hurdle for exhausted outreach staff.",
+      "question": "When a new mental health benefit launches with its own portal, does it lighten a caseworker's load or become another silo to manage?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "anonymous-counts-prove-need-privately",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous demand counts could fund outreach without naming residents.",
+      "shift": "Improved on-device aggregation and cryptographic summaries let public spaces report service volume without storing raw camera footage or identifiable visit logs. Community consent still governs where any counting tool gets placed.",
+      "connection": "Toronto funders want clear numbers showing why outreach desks stay overwhelmed, yet privacy rules and client trust firmly block pooled spreadsheets of sensitive shelter histories. Aggregate demand summaries could defend staffing budgets at the Downtown Outreach Hub while keeping individual health and shelter stories out of central files.",
+      "question": "How much proof of demand can Toronto funders accept from anonymous totals before asking for named client histories again?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "compute-gap-splits-agency-speeds",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Better-funded hospitals may automate years before small drop-in desks.",
+      "shift": "Even as inference grows cheaper, uneven bandwidth, power, and IT staffing mean major institutions adopt modern case systems long before small nonprofits. That mismatch leaves community workers translating between digital portals and paper files.",
+      "connection": "Major Toronto hospitals and provincial ministries can upgrade encrypted case platforms far faster than stretched downtown shelters. When large clinics move to automated digital referrals while grassroots desks still chase printed forms, Nadia Patel's hub gets caught bridging two incompatible speeds — risking fresh dropoffs between desks.",
+      "question": "What happens to a client's housing waitlist spot when the hospital automates referrals years before the shelter down the street can?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "shared-alerts-flag-expiring-files-sooner",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Cooperating agencies could catch expiring files before waitlists close.",
+      "shift": "Patchy regional alert meshes show that separate agencies can exchange narrow status flags when cooperation agreements exist, even though automatic coordination never arrives by itself. Shared governance still decides who must act on a warning.",
+      "connection": "Today a bounced call or lapsed certificate silently cancels a Toronto housing voucher inside one isolated database while nine other desks stay blind. Narrow opt-in expiry alerts could warn Nadia Patel before a client loses their spot — if clinics, shelters, and benefits offices actually agree on who owns the follow-up call.",
+      "question": "When an alert flags that a resident's housing file is about to expire, which Toronto agency holds the duty to make the saving call?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "quantum-privacy-hype-misses-daily-gaps",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic encryption news does little for stolen wallets or missed calls.",
+      "shift": "Limited point-to-point quantum links begin leaving research labs for specialized trials, yet city-scale entanglement backbones remain far from ordinary municipal services. Practical privacy still rides on plain consent rules, backups, and access controls.",
+      "connection": "At Toronto's Downtown Outreach Hub, residents lose housing spots over mundane breaks — stolen backpacks, clunky paper renewals, and agencies that refuse to talk — not exotic eavesdroppers. Chasing headlines about unbreakable future networks distracts from the everyday revocable consent promise Nadia makes across her desk.",
+      "question": "When headlines spotlight exotic encryption, who keeps attention on the ordinary consent promise a resident relies on today?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    }
+  ]
+}

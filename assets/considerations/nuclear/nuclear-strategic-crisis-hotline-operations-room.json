@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "nuclear-strategic-crisis-hotline-operations-room",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "backup-mesh-norms-open-fallback-paths",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clearer disaster-mesh rules could normalize backup channels before cables drop.",
+      "shift": "Experiments with spectrum rules and local governance make community and disaster mesh networks more realistic as secondary communications during outages — though they never replace broad high-capacity global trunks.",
+      "connection": "In Washington's Strategic Crisis Hotline Operations Room, Evelyn Park guards links riding shared commercial fiber and satellite hops. Watching local emergency agencies rehearse low-bandwidth fallback rules reinforces a hard lesson: a backup path only calms a crisis if rival desks pre-agree how to reach it when primary lines go quiet.",
+      "question": "What keeps a rarely used fallback channel credible enough that commanders trust it in the first minutes of an outage?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-checks-reduce-cloud-trust-surface",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Stronger local chips could keep routine hotline checks inside closed rooms.",
+      "shift": "On-device processors allow narrow screening and verification routines to run offline right inside field or office hardware, reducing dependence on live external networks for routine tasks.",
+      "connection": "Every external cloud hop between Washington and a rival capital widens Evelyn's worry about silent cyber tampering or severed trunks. Keeping narrow integrity checks inside air-gapped terminal rooms trims outside exposure during an alert — though isolated terminals also take longer to patch when new threats emerge.",
+      "question": "How do security teams keep an isolated terminal trustworthy once routine external updates are cut off?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "human-signoff-stays-mandatory-on-calls",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Human operators still own the hardest judgment when a crisis line sounds wrong.",
+      "shift": "Designs that leave named humans accountable for exceptions remain the honest default through the late 2020s, ahead of claims about fully autonomous high-stakes systems.",
+      "connection": "During a tense standoff, an automated filter alone cannot convince heads of state whether an urgent message truly came from the other capital. Evelyn's operators and translators carry the human burden of vouching for authenticity — which protects against blind automation while exposing tired crews to escalating doubt.",
+      "question": "What cues help a human duty officer verify a counterpart's intent when stress makes even familiar voices sound rushed?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "routine-link-checks-shift-to-workflows",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated tests could catch quiet hotline faults sooner — and add new targets.",
+      "shift": "Narrow multi-step software agents increasingly automate routine checks, forms, and exception routing in production workplaces, leaving humans to handle unusual breaks.",
+      "connection": "Evelyn Park's team audits redundant fiber, cable, and satellite hops continuously so a silent outage never greets leaders mid-crisis. Automating routine line-health tests cuts human drudgery and spots dead relays earlier, yet centralizes privileges inside scripts that would draw intense attention from hostile intruders.",
+      "question": "When routine link audits run automatically, how do operators avoid trusting a quiet green light that missed a subtle tap?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "audit-rails-normalize-message-provenance",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Signed provenance logs could make routine hotline checks harder to forge quietly.",
+      "shift": "Cryptographic ledgers are maturing into unglamorous civic and procurement rails, giving institutions ordinary habits for tracking who approved, sent, and received critical records.",
+      "connection": "Even minor misunderstandings between rival nuclear capitals can spiral if either side suspects message tampering. As signed audit logs become standard elsewhere in government, Washington and its counterparts face lower cultural friction adopting verifiable sender trails for routine crisis-desk drills — before an emergency forces the issue.",
+      "question": "Would publishing proof that a routine test message passed unaltered build trust, or invite fights over log formats?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "battery-backups-carry-cable-landing-posts",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Better backup power could cut routine blackouts that mimic deliberate jamming.",
+      "shift": "Cheaper battery packs and grid-forming inverters make longer local ride-through and independent microgrid restarts realistic for essential infrastructure tied to volatile utility grids.",
+      "connection": "Washington's hotline hops cross commercial cable landings and relay huts exposed to ordinary storm outages as well as sabotage. Stronger local power backup keeps routine brownouts from severing crisis lines — sparing Evelyn's room from wasting tense minutes guessing whether a dark link is weather or an opening strike.",
+      "question": "During a sudden blackout at a commercial relay site, who confirms it is only weather before alerts climb?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "portable-id-habits-split-ally-standards",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Clashing digital ID systems could turn sender checks into political standoffs.",
+      "shift": "Countries and cities piloting portable digital identities face steep political fights over governance, interoperability, and who gets excluded when credentials depend on a single issuer.",
+      "connection": "Authentication on Evelyn's direct links only calms an escalation spiral if both capitals accept the authority behind each sender badge. If major powers harden separate domestic identity regimes during the late 2020s, verifying whether an emergency aide truly speaks for leadership grows as political as it is technical.",
+      "question": "Whose signature would a skeptical rival capital actually accept when every government trusts a different authority?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "lab-hype-shakes-faith-in-every-voice-line",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Loud AI capability claims could breed distrust even on clean crisis calls.",
+      "shift": "Debates over broadly capable agents amplify public and official uncertainty about what software can imitate or steer, outrunning verified standards for distinguishing authentic human communication.",
+      "connection": "For Evelyn Park, the danger is not only a real intrusion into Washington's hotline — it is doubt itself. When commanders absorb headlines about startling AI breakthroughs, a clean de-escalation call from a rival capital may still face hesitation long enough to harden alert levels during a fast-moving crisis.",
+      "question": "How can two wary capitals prove a real crisis message is genuine once doubt spreads faster than technical checks?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "shared-alert-channels-miss-non-allies",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional alert habits could grow smoother while rival capitals stay siloed.",
+      "shift": "Cooperating regions are expanding shared early-warning networks for disasters and shocks, yet seamless global coordination stays elusive where political distrust runs deep.",
+      "connection": "Shared emergency drills between friendly nations build muscle memory for quick plain-text verification and calm handoffs. Still, Washington's highest-stakes nuclear hotlines bridge wary rivals outside those cooperative circles — meaning Evelyn's team cannot borrow off-the-shelf regional trust protocols unchanged.",
+      "question": "Which verification habits from calm disaster-alert sharing still hold up between rivals who assume bad faith?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "custom-terminal-parts-survive-supply-shocks",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare-part shops could shield hotline consoles from supply bottlenecks.",
+      "shift": "Small regional microfactories produce limited inventories of approved critical spares after disruptions, shrinking repair waits for specialized gear without ending dependence on complex chip supply chains.",
+      "connection": "Hardened consoles inside Washington's operations room depend on aging brackets, connectors, and housings that cannot simply be swapped for retail hardware. Faster domestic fabrication of vetted mechanical spares reduces repair downtime while letting Evelyn avoid risky off-the-shelf imports inside sensitive command spaces.",
+      "question": "Which console failures come from scarce physical spares versus fragile specialized components no local shop can make?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "unequal-compute-leaves-smaller-capitals-behind",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Uneven resources could leave one end of a crisis hotline far weaker.",
+      "shift": "Even as basic computing grows cheaper, hardened energy, bandwidth, long-duration backup power, and skilled security teams remain sharply unequal across institutions and regions.",
+      "connection": "A hotline is only as steady as its weaker terminal. While Washington upgrades redundant power and endpoint verification, a smaller or cash-strapped nuclear capital may still run older relays on shakier grids — raising the chance of one-sided outages or spoof doubts right when Evelyn's room needs clear replies.",
+      "question": "How much does upgrading Washington's side help if the counterpart room still drops offline during a grid dip?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "quantum-link-trials-cover-only-short-hops",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Long-haul crisis lines still rely on earthly cables despite quantum and space pitches.",
+      "shift": "Early quantum links work only between tightly prepared short-range endpoints, while space-based data centers remain speculative marketing rather than dependable operational clouds.",
+      "connection": "Bold vendor decks may claim quantum backbones or orbital compute will soon replace exposed commercial cables. For Evelyn Park, intercontinental hotlines into the mid-2030s still depend on physical undersea trunks, terrestrial relays, and disciplined human verification — keeping outage and tampering resilience grounded right here on Earth.",
+      "question": "When flagship promises stay lab-bound, which unglamorous maintenance gaps on today's hotline routes carry the biggest risk?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

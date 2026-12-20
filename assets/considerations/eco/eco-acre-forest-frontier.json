@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "eco-acre-forest-frontier",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-field-tools-aid-canopy-patrols",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Ranger tablets could screen chainsaw alerts without cell service.",
+      "shift": "Smaller on-device models make narrow offline field assistants more realistic deep outside wireless networks, while designs that keep human staff accountable for high-stakes calls remain the honest default.",
+      "connection": "Rafael Costa's thirty rangers patrol millions of roadless acres along the Acre Forest Frontier where dead radio zones leave crews blind. Offline triage could help field teams separate real bulldozer rumbles from tropical storms faster — while leaving risky night-intercept decisions firmly with experienced officers.",
+      "question": "When an offline screen flags a possible chainsaw deep inside Acre's rainy-season canopy, how sure does a ranger crew need to be before moving in?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-uplinks-break-canopy-silence",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Tree-mounted sensors could send clearing alerts far past cell towers.",
+      "shift": "Cheaper satellite uplinks for remote sensors and clearer community radio-mesh rules let isolated environmental posts relay short status alerts beyond fiber or mobile coverage. Humidity, vandalism, and recurring data bills still decide what survives past year one.",
+      "connection": "Illegal logging crews in western Brazil push secret dirt tracks under thick cloud cover, hauling hardwood out before rangers hear a word. Faster uplinks could shrink the weeks-long blind window between a fresh cut and a patrol tablet alert — if Acre budgets keep paying for airtime.",
+      "question": "When remote sensors reveal ten illegal clearings at once across an area the size of Belgium, which block do thirty rangers reach first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "denser-satellites-arm-both-sides",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Sharper forest maps could guide timber syndicates as well as rangers.",
+      "shift": "As denser Earth-observation constellations make near-real-time monitoring routine for buyers who can pay and act, wealthier commercial interests gain rapid visibility into remote terrain alongside public agencies.",
+      "connection": "Enforcement in Acre already lags behind night-moving logging trucks operating under rainy-season clouds. If well-funded illegal syndicates buy fast imagery to watch where roadblocks or patrols thin out, better overhead eyes could shift cutting deeper into intact wildlife corridors instead of halting it.",
+      "question": "How does patrol work change once illegal crews can monitor clearing gaps and dry-season edges just as closely as public agencies do?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "automated-mill-audits-squeeze-laundering",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Digital mill checks could expose poached logs — and tangle small co-ops.",
+      "shift": "As narrow workflow agents begin cross-checking permits and shipping records against transparent public ledgers, export buyers and regulators can spot mismatched timber volumes much faster than manual paper audits.",
+      "connection": "In Acre, night trucks launder illegal hardwood straight into legal sawmills before Rafael's team can trace where a trunk fell. Automated permit checks could narrow that loophole — yet slow paperwork or connectivity gaps could freeze shipments from legitimate community forest co-ops too.",
+      "question": "Who helps a small legal sawmill along the Acre frontier stay certified when export buyers automate away paper exceptions?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-drone-kits-stretch-ranger-reach",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper batteries and open drone kits could multiply eyes above the canopy.",
+      "shift": "Falling battery pack costs and maturing open-source robotics designs lower the barrier for local agencies to assemble and maintain narrowly scoped inspection machines. Aviation safety rules and rough weather still constrain flights.",
+      "connection": "Sending helicopters over roadless western Brazil burns scarce budgets and risks ambushes over active logging blocks. Repairable solar-and-battery drones maintained by local technicians could verify canopy alerts without putting pilots in immediate harm's way.",
+      "question": "What happens to enforcement credibility once illegal crews learn how to spot, jam, or shoot down an unmanned verification drone?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "alt-proteins-cool-pasture-demand",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Alternative proteins might ease the ranching push behind forest roads.",
+      "shift": "As plant and fermentation proteins approach price parity in more institutional kitchens, slower growth in commodity beef demand could gradually soften one economic incentive driving forest conversion, even though global diets stay mixed.",
+      "connection": "Along the Acre frontier, illegal logging tracks rarely stop at timber; fires and cattle ranching follow rapidly once a canopy block splits open. Softer outside appetite for frontier beef could give Rafael's rangers a rare tailwind — unless local land speculation keeps clearing ahead of real markets.",
+      "question": "If global food buyers trim beef orders, what prevents speculators from clearing Acre forest anyway just to claim land title?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "community-consent-governs-canopy-audio",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Border communities might reject sensors that record daily forest life.",
+      "shift": "On-device aggregation tools reduce raw audio and camera dumps so environmental monitors can share narrow event counts instead of continuous footage, yet community consent still decides whether gear stays untouched.",
+      "connection": "Protected blocks in Acre border river villages and Indigenous territories whose residents rely on the forest without wanting distant servers capturing their voices or movements. Privacy-first sensors that report only verified chainsaws or bulldozers may survive where raw surveillance traps get dismantled.",
+      "question": "Who should audit what a tree-mounted microphone actually keeps and deletes before placing it near a forest village?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "cross-border-funds-back-fire-alerts",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional warning pacts could speed joint responses along Acre's borders.",
+      "shift": "Where cooperating regions link early-warning meshes with standing shared response funds, emergency payouts and smoke alerts can move across borders faster, though coordination stays patchy rather than automatic.",
+      "connection": "Fragmented blocks in western Brazil sit close to international timber and cattle routes where one state's fire or road spills rapidly next door. Shared border alerts could help Rafael's crew anticipate cross-border clearing spikes — if neighboring agencies actually act on the same signals.",
+      "question": "When an illegal road crosses a remote border line, what determines whether neighboring response teams share intelligence or wait?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "slow-carbon-removal-raises-forest-stakes",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Slow engineered carbon removal could heighten offset pressure on Acre.",
+      "shift": "Because engineered carbon removal scales slowly and stays niche, corporate and national buyers facing climate deadlines may lean even harder on standing tropical forests as supposed offsets — attracting both genuine funding and dubious land deals.",
+      "connection": "Intact Acre canopy locks away vast carbon and steadies regional rainfall cycles, making it a prime target for distant offset brokers. Without honest ground verification, greenwashed projects could claim credit for saving forest blocks that illegal crews are quietly fragmenting along unseen dirt roads.",
+      "question": "How can western Brazil prove a funded forest block is truly intact rather than losing wildlife beneath an unbroken paper promise?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    },
+    {
+      "id": "spares-reach-frontier-faster-than-compute",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Outposts may get spare parts locally while cloud processing stays in cities.",
+      "shift": "Microfactories let regional towns produce critical mechanical spares after shocks, while energy, bandwidth, and skilled staff keep heavy compute access unequal between major hubs and remote districts.",
+      "connection": "Acre field stations can gain faster replacement brackets, antenna mounts, and waterproof housings for humid patrol gear. Yet heavy radar analysis that sees through rainy-season clouds may still depend on distant city servers, leaving local rangers waiting when satellite links throttle.",
+      "question": "When radar processing stays locked inside distant capital offices, how quickly do frontline Acre rangers get usable coordinates on the ground?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "low-power-listeners-last-rainy-season",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power listeners could guard reserves through overcast months.",
+      "shift": "Niche ultra-low-power sensing chips paired with longer-duration battery storage allow remote monitors to stay active through prolonged low-light stretches with much smaller solar panels.",
+      "connection": "Thick rainy-season clouds leave Acre forest-floor panels barely charging just when hidden logging crews push deepest under cover. Longer-lived acoustic nodes shrink how often Rafael's thirty rangers must hike into remote blocks — though silent damage still hides until a patrol checks the tree.",
+      "question": "Which poses the bigger blind spot in rainy-season Acre: fewer sensors overall, or stealthy posts nobody visits for half a year?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "air-taxi-and-space-hype-skip-dirt-roads",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Flashy air-corridor and orbital-compute news won't replace frontier rangers.",
+      "shift": "Even into the mid-2030s, eVTOL corridors remain rare VIP or medical routes and orbital data centers stay speculative marketing rather than practical public infrastructure.",
+      "connection": "Stopping poached hardwood and follow-on fires in western Brazil still comes down to thirty trained officers, functioning trucks, clear legal backing, and community trust along muddy frontier tracks. Betting budgets on distant sky-high promises risks leaving intact rainforest blocks unguarded today.",
+      "question": "When ministries celebrate futuristic satellite clouds, who keeps paying salaries and maintenance for the rangers on Acre's dirt tracks?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

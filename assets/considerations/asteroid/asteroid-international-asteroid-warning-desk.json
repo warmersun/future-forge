@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "asteroid-international-asteroid-warning-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "automated-booking-eases-triage-load",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Booking assistants could clear paperwork faster than observatories yield time.",
+      "shift": "Multi-step workflow tools are taking over routine forms and scheduling requests while routing ambiguous or disputed calls to human staff. They speed up coordination paperwork without giving software authority to override competing institutional priorities.",
+      "connection": "At the International Asteroid Warning Desk in Pasadena, Dr. Claire Bennett loses precious days chasing follow-up slots before a newly spotted 140-meter rock fades for eight months. Automated scheduling could trim email lag, yet rival research teams booked on giant telescopes and radar dishes still resist giving up their nights.",
+      "question": "When booking forms take seconds instead of days, what becomes the real reason a follow-up request waits in line?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-relays-back-up-field-tracks",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Smaller remote stations could stay in the tracking loop during outages.",
+      "shift": "Clearer local mesh-network rules and cheaper satellite uplinks make remote environmental and field reporting more dependable where fiber is absent or disrupted. Wider participation still requires agreed standards and someone to maintain the hardware.",
+      "connection": "Sparse early sightings leave Claire's Pasadena desk staring at impact corridors thousands of miles wide. Bringing more rural university domes and remote stations into live reporting during a ten-day fade window adds extra angles on a dim rock — while testing how fast analysts can separate accurate astrometry from messy amateur uploads.",
+      "question": "How much noisy timing data from small stations can an orbit desk absorb before quality checks slow down confirmation?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-audit-trails-calm-market-rumors",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Verifiable update logs could steady trust—or spotlight every early odds swing.",
+      "shift": "As public-ledger rails become ordinary tools for procurement and tamper-evident records, governments and insurers may expect timestamped provenance trails behind high-stakes advisories rather than terse summary press releases.",
+      "connection": "When a 2% impact chance goes public before a rock fades behind the sun, markets and coastal residents fixate on every decimal shift. Publishing signed, transparent revision logs from Pasadena could curb conspiracy theories about hidden edits — yet also lock raw, scary early probability swings into the permanent public record.",
+      "question": "Does showing every noisy step of an orbit calculation calm fearful markets, or invite armchair panic at each update?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "training-aids-grow-volunteer-spotters",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Practice tutors could widen spotter ranks without replacing certified analysts.",
+      "shift": "Hybrid human-and-AI tutoring is spreading where instructors are scarce, drilling learners on repeatable technical procedures. Even so, high-stakes certification and official sign-off stay firmly in human hands.",
+      "connection": "Follow-Up Backlog at Pasadena gets worse whenever trained mid-sized observatory observers are in short supply during a sudden discovery spike. Guided training tools could rapidly prepare student teams and regional clubs to log clean asteroid tracks — though governments still demand certified analysts before altering civil-defense advisories.",
+      "question": "Where does faster observer training help clear a backlog, and where does public trust still require years of credentialed judgment?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "broad-agent-claims-test-warning-credibility",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public AI tools might broadcast rival impact odds during silent months.",
+      "shift": "Labs are debating broadly capable agents by the late 2020s, even though municipal and official use under full autonomy remains an unresolved governance and safety stretch. Unofficial bots face far fewer restraints than public agencies.",
+      "connection": "Once Claire's 140-meter asteroid drops below ground-telescope visibility for eight months, official odds freeze while the public grows restless. Polished third-party AI apps could scrape old star charts and publish confident, rival impact maps online — forcing Pasadena to debunk alarming guesses without fresh sky data to point to.",
+      "question": "Who holds credibility during an eight-month data silence when unofficial apps sound more certain than careful scientists?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "field-validation-lags-model-predictions",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Sharp models could sharpen demand for proof that dishes cannot yet deliver.",
+      "shift": "AI-assisted scientific workflows propose hypotheses and model runs faster than physical instruments, labs, or field measurements can confirm them. Reality checks stay the choke point for reliable truth.",
+      "connection": "In Pasadena, fast Monte Carlo models can spin up crisp risk maps from archival sky frames in minutes, narrowing where telescopes should look next. Yet if governments treat a polished model output as settled fact before booked radar dishes verify the true orbit, the warning desk gets pushed into premature evacuation debates or costly false alarms.",
+      "question": "When computer odds look crystal clear on screen, what keeps impatient leaders waiting for actual telescope confirmation?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "compute-gaps-split-global-corridors",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Unequal compute access may leave threatened nations verifying odds secondhand.",
+      "shift": "Lower inference prices do not erase gaps in power, bandwidth, and specialist talent, keeping 'equal compute everywhere' unrealistic. Well-resourced institutions still rerun heavy simulations far more often than smaller national offices.",
+      "connection": "A wide uncertainty corridor for a 140-meter rock crosses multiple coastlines and jurisdictions. If Pasadena and major space agencies rerun orbit updates hourly while smaller coastal ministries lack the compute or analysts to reproduce the math themselves, Public Panic spreads faster along the gap between 'we calculated this' and 'trust us.'",
+      "question": "How willing is a coastal government to stay calm if it has to take another nation's orbit math on faith?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "shared-alert-mesh-still-has-politics",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Cooperating alert hubs speed bulletins while uneven access sparks rumors.",
+      "shift": "Regional early-warning networks are sharing alerts faster among cooperating countries, though coordination stays patchy and never guarantees automatic global response.",
+      "connection": "When an impact chance jumps to 2% right before a rock disappears, staggered release times across partner ministries can be lethal to public trust. Faster sharing among cooperating hubs helps Claire align scientists quickly — yet leaks reaching outside regions before official briefings turn a routine risk update into conflicting headlines.",
+      "question": "Is it safer to hold an orbit bulletin until every country gets it together, or release it fast and live with uneven reactions?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "district-twins-react-to-vague-odds",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "City risk models might turn wide uncertainty bands into early local fights.",
+      "shift": "Cities are beginning to run partial operational twins to rehearse traffic, flood, and zoning choices, though complete city-wide live replicas stay limited by incomplete data and local politics.",
+      "connection": "A 2% corridor painted loosely across a coast is only an early statistical estimate at Pasadena. Once local agencies drop that wide band straight into district risk models, developers, insurers, and transit planners could freeze permits or jack up premiums years before follow-up observations rule the coastline completely safe.",
+      "question": "At what odds should a preliminary sky corridor even be allowed to enter a city's land-use or insurance model?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "privacy-first-rooftop-sky-logs",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Privacy-first summaries could unlock rooftop cameras without spying on neighbors.",
+      "shift": "On-device aggregation and summary proofs are cutting back the need to dump raw video streams into central servers, though community consent over where sensors point remains essential.",
+      "connection": "During a sudden Follow-Up Backlog, universities, schools, and municipal rooftops could add extra eyes on bright skies if operators trusted they were not handing over continuous footage of surrounding streets. Stripping raw imagery down to simple star-and-streak coordinates makes wider sky-watch participation easier to negotiate.",
+      "question": "What assurances would local campuses need before letting planetary-defense networks pool data from rooftop cameras?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "orbital-cloud-hype-meets-ground-reality",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Space-cloud promises won't replace terrestrial servers during a tracking crunch.",
+      "shift": "Most heavy computing is projected to remain on Earth through the mid-2030s, with orbital data centers looking more like promotional pitches than dependable civic or agency infrastructure.",
+      "connection": "Impatient officials watching a rock slide behind the sun may hear glossy sales talk promising off-planet data centers will eliminate orbit-processing delays. Claire's team in Pasadena still has to defend funding for plain terrestrial compute clusters, reliable links, and booked observing hours — the work that actually shrinks uncertainty corridors.",
+      "question": "What happens to boring ground-based warning infrastructure when headlines keep promising effortless computing in orbit?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    },
+    {
+      "id": "quantum-link-trials-bypass-public-comms",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Hardened lab links could secure orbit data while feeding secrecy suspicions.",
+      "shift": "Point-to-point quantum networking trials are moving out of pure labs between tightly prepared endpoints, while hosted specialist quantum clouds stay limited to niche materials and optimization problems.",
+      "connection": "Linking Pasadena with a partner space agency over an experimental encrypted line might protect unconfirmed asteroid positions from spoofing or premature leaks. Yet shifting technical handoffs onto closed, ultra-specialized channels risks convincing an anxious public that insiders are hiding bad odds before markets close.",
+      "question": "Where does hardening warning channels against rumors cross the line into looking like a cover-up?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    }
+  ]
+}

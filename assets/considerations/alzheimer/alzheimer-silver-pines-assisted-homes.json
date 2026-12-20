@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "alzheimer-silver-pines-assisted-homes",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "reimbursed-vr-rehearsal-supports-familiar-routines",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Health plans might start covering calm guided rehearsal for daily home tasks.",
+      "shift": "As more insurers reimburse structured VR therapy modules separately from entertainment headsets, occupational therapists gain funded tools for rehearsing familiar routes and routines — though comfort varies widely among older adults.",
+      "connection": "At Silver Pines Assisted Homes in Bristol, Hannah Osei works with residents who still know their neighbors and want to stay in their own flats. Covered visual cueing could boost confidence around morning kitchens — though any headset that feels heavy or disorienting quickly ends up untouched in a drawer.",
+      "question": "Which daily kitchen or hallway routines feel safer to practice ahead of time, and which only work through familiar real-world touch?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "offline-voice-aids-stop-freezing-mid-prompt",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Simple home prompts might stay steady without Wi-Fi drops or popup menus.",
+      "shift": "Smaller on-device models make offline narrow assistants more dependable in everyday rooms while keeping staff accountable for exceptions, cutting out the spinning screens and network stalls that break user trust.",
+      "connection": "Silver Pines residents already abandon smart-home tablets the moment an app freezes, locks, or beeps unexpectedly. Calm single-step voice reminders running locally inside a Bristol flat could guide meals and morning pills reliably — provided staff handle updates silently behind the scenes.",
+      "question": "What happens to a resident's confidence the first time a helpful voice prompt cuts out halfway through a morning routine?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "hybrid-telehealth-checks-missed-doses-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote nurse checks could spot skipped pills before a flat turns into an ER visit.",
+      "shift": "Hybrid telemedicine paired with simple local devices becomes routine where connectivity holds, letting clinicians verify small shifts early while still struggling whenever home screens confuse users or power flickers.",
+      "connection": "Double-dosed or skipped blood-pressure pills send independent Silver Pines residents to urgent care every week. Gentle remote check-ins could buy Hannah Osei's team an earlier warning — yet shifting video menus risk recreating the very screen clutter that pushes Bristol seniors to switch gadgets off.",
+      "question": "How can a clinic check in from afar without asking an older resident to master a phone menu every Tuesday?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "open-helper-kits-bring-tactile-aids-to-small-budgets",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Open-source designs could lower the cost of single-purpose countertop helpers.",
+      "shift": "Maturing open robotics kits let local workshops assemble and repair narrowly scoped helpers with replaceable parts, though formal safety reviews still apply to any device dispensing pills or moving near kitchens.",
+      "connection": "Independent Bristol flats rarely have budgets for expensive proprietary care gadgets, and complex multi-function appliances confuse residents fast. Affordable single-task dispensers — built to hand out one timed dose with zero clutter — could stretch Silver Pines budgets while keeping daily life calm and legible.",
+      "question": "Why does a quiet object built for one clear job often stay in use longer than a clever machine that tries to do ten?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "home-care-robots-favor-institutions-over-flats",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Nursing wards may adopt care robots long before independent flats get help.",
+      "shift": "Supervised logistics and lift-assist robots scale inside staffed hospitals and large care institutions first, leaving small, personal apartments far harder to automate economically.",
+      "connection": "Hannah Osei sees older Bristol adults forced into nursing wards years ahead of need simply because ordinary mornings turn tricky. If public money favors shiny robotics inside big institutions, cities may quietly underfund the modest kitchen supports that keep residents home in their own Silver Pines flats.",
+      "question": "If nursing homes grow more efficient, do older adults gain more choices — or feel nudged out of their own flats even earlier?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "wearable-checks-flag-dehydration-before-urgent-care",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Quiet daily trends could alert staff when a resident skips meals or water.",
+      "shift": "Chronic-care wearables feeding clinic review queues pair with stronger open local-language medical tools to flag subtle shifts early, though human staff still weigh context and consent before stepping in.",
+      "connection": "At Silver Pines, spoiled food and forgotten meals often stay invisible until a neighbor notices or urgent care calls. Discreet trend checks could give Hannah's team a gentle cue to knock with tea — yet too many reminders can make an independent adult feel supervised rather than respected.",
+      "question": "When a quiet check shows a resident skipped lunch, what feels like caring support and what feels like losing privacy?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "privacy-first-kitchen-checks-preserve-dignity",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Camera-free kitchen summaries could catch risks without watching residents live.",
+      "shift": "Better on-device aggregation lets home sensors report agreed-upon summaries — such as a fridge door left ajar — without storing raw indoor video, though residents still choose what enters their home.",
+      "connection": "Many Silver Pines residents are fiercely proud of keeping their own keys and bristle at cameras tracking every trip to the kettle. Summary-only alerts could let Hannah Osei spot spoiled food risks or stalled mornings discreetly, protecting residents' dignity alongside their safety.",
+      "question": "Would knowing there is no live video inside their flat make more older adults welcome gentle support at home?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-workshops-replace-worn-tactile-controls",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Local print shops could keep familiar dials and latches working for years.",
+      "shift": "As small towns run agile microfactories for approved critical spares, workshops can produce custom housings, easy-grip latches, and simple cover plates without forcing whole appliances to be replaced.",
+      "connection": "Nothing triggers routine confusion in early Alzheimer's faster than swapping a familiar kettle or pillbox for a brand-new model covered in tiny icons. Local Bristol spares could repair worn switches and mask distracting extra buttons so Silver Pines kitchens stay comfortably recognizable.",
+      "question": "How much daily confusion could be avoided simply by keeping a familiar dial working instead of upgrading to a touch panel?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "digital-id-pilots-complicate-everyday-services",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Portable digital IDs could lock forgetful seniors out of ordinary errands.",
+      "shift": "As more cities trial portable digital identities for public services, refills, and benefits, design choices determine who stays included — turning forgotten logins or lost devices into quiet exclusion risks.",
+      "connection": "Silver Pines residents already lose patience when ordinary tools demand unlocked phones and pop-up confirmations. If Bristol pharmacy refills, bus passes, or housing checks drift behind mandatory digital ID apps, independent seniors who cope fine with paper slips and familiar clerks could lose autonomy overnight.",
+      "question": "What low-tech paper or face-to-face backup keeps a digital city service usable on a foggy morning?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-storage-keeps-evening-routines-calm-in-outages",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Better building batteries could keep hallways bright and quiet during winter cuts.",
+      "shift": "Lower pack prices and expanding multi-hour storage make steadier evening backup power realistic for community sites, though upfront capital costs still leave older buildings upgrading unevenly.",
+      "connection": "Darkened rooms and beeping battery backups throw early-Alzheimer's routines straight into confusion during Bristol winter outages. Keeping flat lighting, fridges, and silent dose cues steady through the evening prevents spoiled food and anxious wandering inside Silver Pines corridors.",
+      "question": "During a two-hour evening power cut, what small home cue keeps a resident calm until the lights return?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "unsupervised-kitchen-helpers-stay-harder-than-ads-claim",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "General kitchen robots still struggle in ordinary, lived-in flats.",
+      "shift": "Even mid-decade, home robots handle chores reliably mostly in pre-arranged, tidy spaces — leaving messy everyday meal prep and clutter tidying beyond safe unsupervised automation.",
+      "connection": "Families and housing boards looking at Bristol's nursing-bed shortage may hope an all-purpose helper robot will soon take over tricky mornings at Silver Pines. Holding out for that promise risks starving the simple, proven adaptations — clear labels, quiet timers, human drop-ins — that prevent displacement today.",
+      "question": "How many older adults would lose their flat waiting for a robot flexible enough to tidy a real morning teacup?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "tiny-low-power-tags-outlast-frequent-charging",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power reminders could run for months without cables or chirps.",
+      "shift": "Niche ultra-low-power sensing chips allow narrow detectors to operate on tiny battery budgets, cutting down on nightly charging cords and low-battery warnings that disrupt household calm.",
+      "connection": "Asking an adult with early Alzheimer's at Silver Pines to plug in a reminder box every night guarantees it ends up dead on the counter within a week. Quiet, cord-free sensors built into cupboards and pill caps shrink routine confusion — as long as Hannah's team gently tracks swaps before power runs dry.",
+      "question": "What makes a home helper trustworthy enough that a senior never has to remember to charge or fix it?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

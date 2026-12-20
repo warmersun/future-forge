@@ -1,0 +1,151 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "memory-cedarbrook-geriatric-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "hybrid-visits-reshape-follow-up",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Short phone check-ins could replace long waits between clinic visits.",
+      "shift": "As hybrid remote consultations paired with basic home tools become routine where internet holds, insurers and primary-care clinics may add brief mid-quarter video or phone check-ins. Poor connections and power interruptions still leave some homes harder to reach.",
+      "connection": "At Cedarbrook Geriatric Clinic in Ohio, Hannah Brooks currently sees older patients for one fifteen-minute snapshot every three months. Extra remote touchpoints could catch dizzy spells or skipped heart pills weeks sooner — unless rushed phone calls make flustered patients underreport problems even more than they do in person.",
+      "question": "Which Cedarbrook patients would speak more freely on a short call from home, and which would leave vital symptoms unsaid?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "human-sign-off-keeps-charts-slow",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Nurses may still have to double-check every automated symptom summary.",
+      "shift": "Through the late 2020s, healthcare rules and malpractice insurers are expected to favor supervised tools that keep licensed staff accountable rather than hands-off automation. Draft summaries may arrive faster, yet final responsibility stays with a human.",
+      "connection": "Doctors at Cedarbrook already adjust six daily heart, blood-sugar, and nerve drugs off hazy recollections and crumpled pill bottles. Even if voice notes or intake tools organize what happened at home, Hannah still has to verify each flagged side effect inside a crowded schedule that leaves little room for extra review.",
+      "question": "When an automated summary saves writing time but still needs a nurse's sign-off, where does the extra checking minute come from?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "chronic-care-wearables-add-alert-noise",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Chronic-care wearables could trade blank notebooks for constant clinic alerts.",
+      "shift": "More chronic-care programs may pair home wearables with nurse escalation queues, catching overnight heart or activity shifts earlier without claiming to diagnose every condition automatically. Patients and clinics still have to tolerate daily charging, fit issues, and false alarms.",
+      "connection": "Hannah's patients already abandon smartphone trackers that feel intrusive or confusing, yet blank notebooks leave dangerous blind spots between quarterly visits. Covered wearable programs could reveal trends patients forget to mention — or deepen patient fatigue when straps itch, chargers go missing, and minor blips spark anxious calls.",
+      "question": "At what point does an extra stream of home readings help a Cedarbrook patient feel safer rather than watched and worn out?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "offline-home-tools-ease-cloud-worries",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Bedside voice helpers might work without home Wi-Fi or cloud accounts.",
+      "shift": "Smaller models and dedicated chips make narrow offline assistants more practical in homes and clinics with patchy service. Sensitive speech or symptom logs can stay on a local device instead of streaming through commercial cloud accounts, though someone still has to maintain the hardware.",
+      "connection": "Cedarbrook's no-complex-setup rule rules out daily logins and password resets for older patients managing mild memory gaps. Offline devices could make a quiet two-minute check-in feel more like a kitchen radio than an account-heavy app — yet a frozen unit still sits idle unless a nurse or relative drops by to swap it.",
+      "question": "When a simple home device stops talking to the cloud, who notices first if it quietly quits recording for a week?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "automated-refills-flag-missed-doses",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated pharmacy workflows could call out late refills before doctors do.",
+      "shift": "As narrow multi-step workflow agents take over routine clinic forms, scheduling, and pharmacy refill tracking while escalating odd cases to staff, mismatches between written prescriptions and pickup dates may trigger automated outreach much earlier than before.",
+      "connection": "When a Cedarbrook patient forgets doses for a week, leftover pills pile up quietly until the next visit. Automated refill nudges could alert Hannah to hidden gaps before an emergency-room trip — or bury older adults in confusing robocalls when a caregiver working across town cannot answer the phone during the day.",
+      "question": "Who gets the first automated call when a patient's pill pickups drift off schedule — the patient, the nurse, or a busy relative?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-medical-models-aid-small-clinics",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Small geriatric clinics could afford sharper language tools on modest budgets.",
+      "shift": "Stronger open-weight medical models may lower software costs for local-language drafting and plain-spoken visit explanations, narrowing the gap with big hospital networks. Clinics still face local validation, privacy review, and liability decisions before relying on them.",
+      "connection": "Unlike major academic medical centers, an independent clinic like Cedarbrook cannot pay steep enterprise fees for custom intake software. Affordable open models could turn messy patient descriptions of dizzy spells into clearer handouts for family caregivers — provided Hannah's practice has time to test where summaries misstate drug interactions.",
+      "question": "What proof would make a small Ohio clinic trust a low-cost summary tool with patients juggling six prescriptions at once?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "hospital-robots-widen-home-care-gap",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Hospital support could grow smoother while home routines stay stretched thin.",
+      "shift": "As hospitals adopt more supervised delivery and lift-assist robots for indoor logistics, staffing strain may ease slightly inside wards even as general-purpose helpers inside ordinary homes remain far off. Families continue carrying day-to-day care.",
+      "connection": "At Cedarbrook, older adults leave hospital stays with changed heart or nerve prescriptions only to return to homes where working caregivers commute across town. Better ward automation may shorten discharges without improving what happens at the kitchen table, leaving nurses like Hannah bridging an even wider gap between inpatient support and home memory.",
+      "question": "If hospital stays get shorter and smoother, whose week absorbs the tricky first month of a new pill schedule at home?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "portable-ids-test-zero-app-access",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable digital IDs could ease clinic transfers or lock out older patients.",
+      "shift": "More cities and health systems may trial portable digital identity credentials to move records smoothly between clinics, pharmacies, and emergency departments. Whether those systems include people without smartphones depends on policy choices, not software alone.",
+      "connection": "When a Cedarbrook patient lands in the emergency room after a dizzy fall, doctors often cannot see what Hannah changed last month. A portable record pass could close dangerous blind spots across Ohio providers — unless losing a PIN or skipping a phone setup leaves low-tech elders stuck outside the very front door meant to help them.",
+      "question": "If records travel on a portable digital pass, what happens to the Cedarbrook patient who prefers a paper card and a landline?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "summary-only-logs-soften-privacy-fears",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Privacy-first home summaries could lower resistance without solving consent.",
+      "shift": "Improved on-device aggregation and proofs can share simple status summaries instead of streaming raw audio or video out of a living room. Even with less exposure, households still have to decide together what gets logged and who is allowed to read it.",
+      "connection": "Many older Ohio patients tolerate blank notebooks over cameras because losing dignity feels worse than a nurse guessing a dose. Turning raw home activity into stripped-down clinic summaries could win over reluctant households — yet adult children working long shifts and fiercely independent parents may still disagree over where helpful updates stop.",
+      "question": "Who should hold the veto at home when an older patient wants privacy from family, yet their nurse needs early warning signs?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "unequal-home-tech-splits-patient-records",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper AI still may not give every older adult an equal health timeline.",
+      "shift": "Even as inference costs fall, home broadband, electricity reliability, device upkeep, and tech confidence keep effortless digital tools unevenly spread. Unlimited free computing for every household remains unlikely without local support.",
+      "connection": "Cedarbrook serves both patients with attentive, connected relatives and older adults living alone on fixed pensions with bare-bones phone plans. As clinics grow accustomed to crisp home timelines from better-equipped households, patients arriving with crumpled pill bottles could look even harder to treat inside a fifteen-minute slot.",
+      "question": "What happens to care expectations when half of Hannah's waiting room brings clean weekly timelines and half brings empty notebooks?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "low-power-chips-cut-charging-chores",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny low-power sensors might run months without nightly charging cables.",
+      "shift": "Ultra-low-power sensing chips are projected to appear in narrow niches where tight battery budgets matter most, rather than replacing everyday computers. Devices built around them can run far longer on small cells, though niche parts can stay pricier.",
+      "connection": "Every extra charger on a bedside table is another chore that pushes tired Cedarbrook patients to abandon health tracking altogether. Longer-running pill-cap or motion sensors could remove dead-battery blind spots between quarterly visits — yet if Ohio clinics cannot replace specialized units cheaply, benefits may stay limited to a handful of patients.",
+      "question": "How much patient fatigue disappears when a home sensor lasts a whole season, and how much comes from having a sensor at all?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "home-robots-still-skip-messy-realities",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Household robots may stay too fussy for lived-in homes of aging patients.",
+      "shift": "Even by the mid-2030s, home robots are expected to manage routine chores reliably only in tidy, pre-arranged spaces; unsupervised general helpers remain a stretch. Families expecting an all-in-one machine to shoulder daily routines may be waiting far longer.",
+      "connection": "Real homes around Cedarbrook hold throw rugs, kitchen clutter, loose pill bottles, and pets that trip up tidy showroom demos. Families hoping a future robot will soon handle medication check-ins may put off simpler habits and local check-in networks while Hannah's clinic keeps absorbing preventable ER visits.",
+      "question": "What practical support gets delayed when families count on a future home helper that still cannot handle a cluttered kitchen table?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

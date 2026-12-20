@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "automation-interstate-80-freight-stop-council",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "highway-lanes-automate-before-town-streets",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Straight interstate stretches could go driverless years before town streets do.",
+      "shift": "Automated driving advances fastest on mapped, repeatable corridors before messy local roads. Long-haul freight operators can route unstaffed convoys down major interstate segments while nearby county highways and downtown crossings still require human drivers.",
+      "connection": "Brenda Kowalski's rural Nebraska towns sit directly beside flat, predictable Interstate 80 lanes where overnight convoys already skip exit ramps. Residents may feel the tax-base hole from empty motels and diners long before they see an autonomous truck turn onto Main Street.",
+      "question": "How fast does county support for schools and clinics erode when automation bypasses a town without ever entering it?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "offline-diagnostics-help-rural-diesel-bays",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline repair guides could keep small Nebraska bays working on smarter rigs.",
+      "shift": "Smaller on-device models make field-level diagnostic assistants viable far from strong cell towers, though complex software resets and liability decisions still keep human engineers and equipment makers in control of final approval.",
+      "connection": "Independent diesel garages along Interstate 80 already lost routine oil-and-break-room stops from passing truckers. Guided offline troubleshooting could let experienced rural mechanics inspect sensor faults and hybrid drivetrains on the spot — provided manufacturers share codes instead of towing every rig to Omaha or Denver.",
+      "question": "When a high-tech rig throws a fault outside a rural Nebraska town, who gets the right to read the code and fix it?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "battery-drop-shifts-stops-from-diesel-to-kw",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper battery packs shift roadside trade from overnight beds to power drops.",
+      "shift": "Falling battery prices strengthen the economics of electric freight pilots along mapped highway corridors, paired with geofenced transfer loops near hubs. Stops shift away from fuel taxes and driver sleepovers toward fast charging pads and staging yards.",
+      "connection": "Small I-80 towns built sixty years of livelihoods around drivers sleeping in motels, eating in diners, and buying diesel. Electrified autonomous stops can still bring freight revenue onto exit lots — yet a high-voltage charger rarely replaces the ten waitress and desk-clerk shifts a busy truck stop once supported.",
+      "question": "If an interstate stop trades diesel pumps and motel rooms for automated power pads, which local jobs vanish and which new ones pay the county tax bill?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "satellite-links-keep-prairie-yards-connected",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Satellite uplinks could let small exits host monitored yards without fiber.",
+      "shift": "Lower-cost satellite IoT links and clearer rules for local radio-mesh networks allow remote stretches to transmit weather, fence, and bay-status readings far from fixed broadband — though recurring subscription fees and upkeep still test tiny budgets.",
+      "connection": "Brenda's Interstate 80 council flags weak broadband as a major barrier to attracting modern freight work. Satellite-backed yard sensors could let rural exits prove they can monitor unattended drop lots and calibration bays years before fiber trenching arrives — if counties can afford the monthly service bill.",
+      "question": "How much remote freight work can a small Nebraska exit win over satellite links alone before slow fiber holds it back again?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "telehealth-buys-time-for-shrinking-clinics",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Remote checkups could cushion rural clinics — not replace ambulance crews.",
+      "shift": "As hybrid telemedicine becomes standard where connections hold, rural residents can reach city doctors without long highway drives. Still, emergency trauma, physical exams, and blackout resilience depend on staffed local sites and reliable backup power.",
+      "connection": "Shrinking fuel and lodging taxes along Interstate 80 threaten the county clinics and ambulance squads Nebraska families rely on. Video consultations may keep routine prescriptions flowing if a local clinic shrinks hours, yet a winter pileup on I-80 still demands EMTs stationed ten minutes away, not a doctor on a screen.",
+      "question": "When falling truck-stop taxes squeeze a rural county, what medical care can move onto a screen and what dies if it leaves town?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "hydrogen-stays-rare-along-most-i80-exits",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Electrons could beat hydrogen on the interstate, sparing towns stranded bets.",
+      "shift": "Outside a small number of specialized heavy-fleet pilots, hydrogen infrastructure stays niche while renewable electricity paired with grid-forming inverters makes stable local microgrids and black-start power sites easier to engineer.",
+      "connection": "Cash-strapped Nebraska counties along I-80 cannot afford to gamble bonding capacity on the wrong roadside fueling format. Betting on flexible electric power and local backup stability serves homes, grain dryers, and charging bays alike — even if heavy-freight hydrogen corridors emerge only between major coastal ports.",
+      "question": "What keeps a small freight-stop council from spending scarce capital on a headline fueling trend that convoys rarely stop for?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:hydrogen-buses-2029",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "solar-buildout-turns-pasture-edges-into-revenue",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Highway-edge solar builds could replace lost fuel taxes — or spark land fights.",
+      "shift": "As solar-and-storage buildouts surge in leading regions and deeper geothermal pilots test new ground where geology allows, rural land near major power corridors draws large developers. Long transmission waits and local politics still dictate who collects the upside.",
+      "connection": "For Interstate 80 towns watching diners board up, utility-scale arrays tucked beside highway ramps offer a tangible property-tax cushion to keep schools open. Yet if outside developers pipe electrons straight to distant cities while tying up local farmland, small-town resentment can grow faster than tax checks.",
+      "question": "Who negotiates how much revenue stays in a Nebraska county when outside energy builders plug into land beside its empty truck stops?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:deeper-geothermal:geothermal-drill-2029"
+      ]
+    },
+    {
+      "id": "open-parts-and-kits-keep-exit-bays-relevant",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Local spares shops could serve both passing freight rigs and nearby farms.",
+      "shift": "As small-town microfactories for critical replacement parts mature alongside open robotics kits, rural workshops gain practical tools to fabricate brackets, sensor mounts, and mechanical housings locally instead of waiting days on regional depots.",
+      "connection": "Former diesel bays along I-80 sit surrounded by both interstate traffic and Nebraska agricultural machinery that breaks during narrow planting and harvest windows. Pairing emergency parts fabrication with sensor-bay maintenance could turn stranded mechanics into a dual-market rural workshop anchored in Main Street.",
+      "question": "Could urgent farm-and-freight repairs together keep a rural Nebraska garage busy through both quiet winters and harvest weeks?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "denser-packs-skip-smaller-counties",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Longer-range batteries could let electric convoys leapfrog smaller I-80 exits.",
+      "shift": "As denser solid-state packs exit niche pilots and multi-hour grid storage expands, wealthier freight plazas can install deep power buffers while range gains reduce how often trucks must pull off the highway — concentrating stops at fewer major junctions.",
+      "connection": "Brenda Kowalski represents a council of smaller towns competing along one highway strip. If denser truck batteries stretch stops from every hour to every four, only a handful of exits may stay busy as megawatt hubs, leaving intermediate towns with dark charging pads and steeper rural hollowing.",
+      "question": "Along a string of neighboring Nebraska exits, what happens to the towns left in the gap between major charging hubs?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "shared-disaster-pools-favor-ready-corridors",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Pooled storm funds could pay prepared exits to shelter stranded freight.",
+      "shift": "Where cooperating regions tie shared early-warning alerts to standing disaster-response funds, designated towns can receive predictable standby funding to prepare for severe weather — though coverage stays patchy and political across jurisdictions.",
+      "connection": "Prairie blizzards regularly shut down stretches of Interstate 80, stranding cargo and emergency travelers for days. Towns enrolled in transparent corridor recovery pools could earn steady income for heated bays, backup power, and snow clearing, while unincorporated exits absorb emergency costs from shrinking reserves.",
+      "question": "If states pay selected towns to act as winter corridor shelters, what decides which Nebraska exit wins that lifeline?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "weather-limits-keep-human-crews-essential",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Severe weather still breaks open-road autonomy where roadside crews live.",
+      "shift": "Even late in the decade, weather, liability, and weird edge cases keep open-road autonomy uneven, while mass air-mobility taxis stay scarce and expensive. Ground fleets still depend on physical rescue and local judgment when conditions turn rough.",
+      "connection": "Nebraska winters bring whiteouts, black ice, and crosswinds that blind cameras and lidar far outside sunny test cities. When autonomous convoys park themselves on I-80 shoulders, local towing, snow-clearing, and sensor-cleaning crews regain urgent value — if the town has not already lost the families who staff them.",
+      "question": "Who clears an iced-over sensor or pulls a stalled convoy off I-80 in January if empty schools drove the mechanics away?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "remote-crews-still-need-local-eyes",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Low-power highway sensors cut routine checks without replacing nearby hands.",
+      "shift": "Ultra-low-power sensing chips and semi-autonomous clearance rigs let distant dispatch desks watch long stretches of infrastructure with fewer patrols. Even so, every crash, downed pole, or derailed trailer still requires a human crew lead on the ground.",
+      "connection": "Even if diners and motels along Interstate 80 never return to 1990s foot traffic, automated freight corridors cannot run blindly across empty counties. Smaller towns could hold durable roles as human recovery posts and regional equipment yards — if local wages stay high enough to keep working families in town.",
+      "question": "How many families does it take to keep a Nebraska school and clinic open if a highway stop runs mainly as a high-tech recovery post?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

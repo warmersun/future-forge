@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "nuclear-joint-missile-warning-fusion-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "crowded-eo-sky-adds-launch-clutter",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Busier commercial orbits could flood polar watch screens with routine glints.",
+      "shift": "As denser Earth-observation constellations make frequent launches and orbital passes routine, more rocket plumes and sunlit reflections may cross northern skies. Commercial tracking feeds widen public awareness of space traffic, yet smaller launch operators still leave uneven notice.",
+      "connection": "At the Joint Missile-Warning Fusion Desk in Colorado Springs, Commander Rachel Vance already checks routine space launches and cloud glare inside a six-minute verification ceiling. Busier orbits add helpful cross-check data from outside observers while giving duty officers more stray heat blooms to rule out fast.",
+      "question": "Which commercial launch notices reach the polar watch floor late enough to mimic a real track?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "human-on-hook-under-six-minute-clock",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Accountable officers still carry the final call when alerts flash ambiguous.",
+      "shift": "Through the late 2020s, designs that keep a named human responsible for high-stakes exceptions remain more realistic than hands-off automation. That slows reckless machine triggers, though it concentrates heavy legal and personal pressure on the person on shift.",
+      "connection": "When an Arctic infrared flare overlaps a solar storm, Colorado Springs doctrine gives Rachel's desk under six minutes to confirm physical reality before leaders face launch-on-warning pressure. Keeping humans formally accountable preserves skeptical judgment, yet puts extraordinary weight on a single fatigued watch team.",
+      "question": "What helps a junior duty officer pause an escalating alert when every screen demands a quick answer?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-edge-checks-trim-relay-lag",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Smarter edge hardware could trim lag along aging Arctic radar links.",
+      "shift": "Smaller on-device processors allow narrow screening tasks to run directly at remote field stations instead of hauling every raw signal to a central hub. Coverage remains strictly bounded to routine filters, never broad strategic judgment.",
+      "connection": "Aging polar radar links currently lag precious seconds behind infrared warnings reaching Rachel Vance's desk. Local pre-filtering at northern stations could cut routine chatter and free bandwidth during geomagnetic storms, though a subtle bug at an edge post could also hide a weak track before Colorado Springs sees it.",
+      "question": "How much screening should happen at a remote Arctic station before duty officers see the raw feed?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "workflow-bots-sort-routine-launch-notices",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated queues could pull scattered launch filings together before shifts begin.",
+      "shift": "As narrow workflow agents and cheap satellite uplinks from remote sensors become ordinary operational tools, staff may spend less time manually reconciling schedules, notices, and beacon pings. Unusual or unannounced events still fall straight back onto human desks.",
+      "connection": "Watchstanders at Colorado Springs lose valuable seconds cross-checking weather-rocket permits and distant sensor status during a noisy polar alert. Cleaner pre-shift assembly gives Rachel's crew faster baseline context for routine traffic, yet risks dulling suspicion when an adversary launches without filing notice.",
+      "question": "When routine filings arrive pre-sorted on screen, what keeps a crew sharp for the event left off the list?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "cheaper-backup-packs-shield-polar-posts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Stronger site batteries could keep northern relays awake through grid swings.",
+      "shift": "Falling battery prices and grid-forming inverters make steady local backup power and independent restarts more practical for remote facilities tied to fragile lines. Fire safety, cold-weather upkeep, and replacement budgets still limit where sites upgrade.",
+      "connection": "Solar storms and harsh Arctic weather already degrade the aging links Rachel Vance counts on to confirm an infrared bloom against ground radar. Longer, cleaner backup power at isolated northern stations reduces the odds of sudden sensor blindness right when the six-minute clock starts ticking.",
+      "question": "Which northern relay sites would lose power first if a geomagnetic storm hit during winter peak load?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "audit-logs-change-near-miss-reviews",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Tamper-evident logs could reshape how near-miss reviews judge watch officers.",
+      "shift": "As auditable digital ledgers become mundane public-sector rails for procurement and oversight, review boards may increasingly expect immutable timestamps showing every data check and sign-off. Clearer records deter quiet cover-ups while making informal dissent harder to erase.",
+      "connection": "Humanity's past nuclear near-misses leaned heavily on watch officers trusting their instincts over flawed readouts. At the Joint Missile-Warning Fusion Desk, tighter permanent audit trails could help investigators pinpoint bad sensor software faster — or tempt cautious officers to follow procedures literally rather than question an odd flare.",
+      "question": "Do permanent timestamped records encourage honest doubt on the watch floor, or safer deference to the checklist?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "agi-claims-test-command-skepticism",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Hype over broadly capable AI could squeeze patience for human verification.",
+      "shift": "By the late 2020s, loud lab claims about general agents may encourage executives and officials outside technical rooms to expect fast, authoritative machine answers. Governance, safety proof, and edge-case reliability still trail those headlines badly.",
+      "connection": "Senior leaders briefed on optimistic AI forecasts may grow less patient with a six-minute warning floor in Colorado Springs that still pauses for human cross-checks. If political expectations outrun actual sensor reliability, Rachel's watchstanders face sharper pressure to treat uncertain model labels as settled fact.",
+      "question": "Who pushes back in a crisis room when leadership trusts a confident screen score more than a cautious officer?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "regional-warning-mesh-stays-patchy",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared warning links could widen blind-spot checks among allies, not rivals.",
+      "shift": "Cooperating nations are building patchier shared early-warning networks that speed alerts between aligned centers while leaving automatic global coordination out of reach. Coverage grows strongest where trust and budgets already exist.",
+      "connection": "Extra perspectives from allied warning posts could give Colorado Springs faster independent physics confirmation when a single infrared satellite flares over the Arctic. Yet the most dangerous miscalculation windows sit across tense polar corridors where rival desks still lack reliable shared checks.",
+      "question": "Where does adding more allied eyes sharpen certainty, and where does it simply mirror the same blind spot?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-extend-aging-radar-life",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare-part shops could keep aging polar radar gear running longer.",
+      "shift": "More regional workshops can fabricate small batches of approved mechanical spares after supply shocks, shortening waits for discontinued brackets and housings. Complex electronics and strict safety certification remain outside quick local runs.",
+      "connection": "Rachel's fusion desk relies on legacy polar radars originally built decades ago, where one backordered mounting or cooling part can leave a backup dish offline for months. Faster certified spares help keep redundant angles active inside the six-minute ceiling while full fleet replacements stall in budgets.",
+      "question": "Which gaps in northern radar uptime stem from missing simple hardware versus aging core electronics?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "summary-alerts-shape-allied-sharing",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Summary-only sharing could give partners warnings without exposing raw radar feeds.",
+      "shift": "As privacy-preserving aggregation matures and high-end compute, power, and bandwidth stay unequally distributed, partner facilities often choose to publish agreed digests rather than full raw streams. That protects sensitive capabilities while leaving gaps in how outsiders verify an outlier.",
+      "connection": "Foreign warning posts linked to Colorado Springs guard details about their radar sensitivity and exact blind arcs. Sharing digested alerts lets smaller or more guarded partners contribute to false-alarm checks without giving away secrets, yet leaves Rachel's team debating how much trust to place in an uninspected summary.",
+      "question": "What proof does an officer need to trust a partner's summary alert when the underlying reading stays hidden?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "quantum-links-stay-short-range-trials",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Early quantum links may guard select posts while polar relays stay conventional.",
+      "shift": "Limited quantum-networking trials are leaving the lab between carefully prepared endpoints, yet broad, long-distance entanglement backbones remain frontier engineering. Most operational networks stay tied to classical cables and relays.",
+      "connection": "High-profile quantum trials could tempt planners to assume spoof-proof links will soon connect distant Arctic posts straight into Colorado Springs. In practice, Rachel Vance's desk may gain tamper-evident verification only across short domestic hops while legacy polar paths still carry the risk of dropouts and noise.",
+      "question": "Which warning hops between sensor posts create the highest stakes if classical relays remain the realistic backbone?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    },
+    {
+      "id": "terrestrial-rooms-keep-the-fusion-load",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Heavy sensor-fusion computing still stays on Earth rather than moving into orbit.",
+      "shift": "Despite promotional talk of space-based clouds, orbital data centers remain speculative and most heavy computation stays terrestrial. Ultra-low-power neuromorphic chips appear only in narrow sensing niches rather than replacing full compute halls.",
+      "connection": "Even as orbital traffic grows noisier, the hard cross-checking work behind Rachel's six-minute ceiling remains anchored in ground rooms like Colorado Springs — tied to terrestrial power, cooling, and uplink latency. Tiny low-power chips may assist narrow detectors, not eliminate the vulnerability of the ground desk.",
+      "question": "When heavy verification stays on the ground, which physical bottlenecks matter most during a fast alert?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

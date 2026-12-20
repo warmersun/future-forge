@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "education-sylhet-river-delta-school-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "audio-drills-bridge-dropped-towers",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Village radio loops might keep lessons moving after cell towers go dark.",
+      "shift": "Hybrid tutoring spreads for routine practice while clearer community mesh rules make local offline networks more realistic for storm disruptions, even without free global coverage.",
+      "connection": "In Farhana Akter's Sylhet district, monsoon floods sever cell towers and power lines across 28 village schools for six to eight weeks each year. Short shared audio drills and local relay check-ins could preserve reading habits when boats cannot run — though damp homes and crowded dry rooms still limit quiet study time.",
+      "question": "Who keeps a village radio or mesh relay charged and protected once floodwaters surround the schoolyard?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-light-evening-delta-study",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cheaper battery packs could give flooded households dry evening light.",
+      "shift": "Sliding battery prices make evening power and portable packs more attainable for clinics and off-grid communities, though safe storage, humidity damage, and recycling still demand local care.",
+      "connection": "When monsoon storms knock out Sylhet's overhead lines and paper homework dissolves in damp huts, teens fall rapidly behind and lose motivation to return. More affordable sealed battery packs could keep shared evening study lamps and audio kits running through dark overcast weeks — if parents do not have to choose between charging units and boat fare.",
+      "question": "When a family faces weeks of flood costs, what makes keeping a study battery alive feel worth the price?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "satellite-maps-give-head-start-on-floods",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Sharper flood maps could warn larger towns days before river islands.",
+      "shift": "Cheaper satellite uplinks and denser Earth observation make near-real-time environmental mapping routine for municipalities that can pay and act, leaving less-connected hamlets behind.",
+      "connection": "Farhana's district loses two months of class when roads disappear fast beneath rising monsoon rivers. Earlier satellite-informed closures could let teachers send dry lesson packs home before the water peaks — unless district headquarters prioritizes main-town schools over outer islands with fewer phones.",
+      "question": "When a flood forecast gives three days' notice, which Sylhet schools get dry packs moved in time and which get left waiting?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "clinic-links-trim-family-care-absences",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Faster flood-season health advice might keep older siblings in school.",
+      "shift": "Offline field assistants and hybrid remote consults shorten basic triage trips where connections hold, though blackouts and severe cases still test last-mile access.",
+      "connection": "During Sylhet's monsoon, dirty standing water brings fevers and stomach illness at the same time roads vanish. When younger children fall sick, older teenagers often miss extra weeks providing care at home — and once teens lose a full term, families pull them permanently into wage labor.",
+      "question": "How many monsoon school dropouts begin with a sick younger sibling and no boat to reach the clinic?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "transparent-stipends-compete-with-wages",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Verified storm stipends could keep teens from leaving for monsoon wage work.",
+      "shift": "Civic ledgers spread for transparent fund tracking while narrow workflow agents automate routine disbursement paperwork, routing flagged edge cases to staff.",
+      "connection": "Flooded families in Sylhet struggle to pay for transport or mobile data, pushing older teens out of 28 cut-off schools into informal work permanently. Faster, auditable attendance stipends tied to check-ins could offset that lost income — unless dead phones or misspelled names freeze payments in automated queues right when families need cash most.",
+      "question": "What keeps a family from accepting informal wages for a fifteen-year-old if a storm stipend arrives two weeks late?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "black-start-schools-become-storm-anchors",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Solar microgrids could turn dry-ground schools into neighborhood power anchors.",
+      "shift": "Grid-forming inverters and expanding solar-plus-storage buildouts let local microgrids restart on their own after regional grid failures, though uneven siting keeps access patchy.",
+      "connection": "If higher-ground schools in Farhana's district keep running lights and communication radios when flooded Sylhet feeders collapse, neighbors will gather there to charge phones, radios, and flashlights. Shared power can cement community loyalty to keeping schools open — while stretching teacher energy and outlet queues every rainy evening.",
+      "question": "When a dry-ground school becomes the only powered building in a flooded delta, how do residents split outlets between learning and survival?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "elevated-modular-hubs-protect-full-terms",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Pooled storm funds could back elevated rooms that stay dry through monsoons.",
+      "shift": "Standing cross-border response funds and modular shelter systems expand in climate-exposed regions where governance and funding legitimacy line up, though global coverage stays partial.",
+      "connection": "Schooling in Sylhet fails whenever dry buildings vanish underwater for six to eight weeks at a time. Multi-purpose elevated modular rooms paid by standing regional disaster pools could let teaching continue alongside emergency shelter — yet crowded family refuge can still stall formal classes unless privacy and upkeep rules are agreed in advance.",
+      "question": "Who gets priority inside an elevated modular building when rising water demands both a shelter floor and a dry classroom?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "district-flood-models-favor-big-towns",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional flood models might steer scarce boats toward denser towns first.",
+      "shift": "Partial district operational twins and patchy cross-region early-warning meshes improve flood rehearsal and routing, even though politics still governs whose streets get help first.",
+      "connection": "Farhana oversees 28 dispersed village schools where flooded roads isolate poorer river-island families longest. Better district flood rehearsals could help align school calendar breaks with peak crests — yet shared regional dispatch dashboards may still send limited rescue boats and generators to bigger market towns ahead of outer villages.",
+      "question": "If a district flood model predicts rising crests across thirty zones, what stops the smallest village schools from always ranking last?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-fabs-replace-soaked-kit-parts",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Delta workshops could mend storm-worn seals and mounts before next season.",
+      "shift": "Agile microfactories in regional towns begin producing critical replacement spares after supply shocks, shortening wait times without eliminating reliance on imported core electronics.",
+      "connection": "Constant dampness destroys paper packets and cracks latches on classroom audio kits across Sylhet's 28 village schools every single monsoon. Quick local fabrication of waterproof latches, solar brackets, and protective shells could keep shared units rotating between wet seasons instead of retiring them after one flood.",
+      "question": "Which pieces of a flood-ready study kit can a local delta workshop rebuild each dry season, and which still fail for good when water gets inside?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "main-roads-clear-while-islands-wait",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Semi-autonomous crews could reopen highways weeks ahead of island footpaths.",
+      "shift": "Heavy disaster clearance grows more semi-autonomous under human crews and longer-duration storage stabilizes larger grids, while isolated zones still wait on basic physical access.",
+      "connection": "Major trade roads and town centers in Sylhet bounce back faster when national agencies deploy modern rebuild machinery and town battery reserves. Meanwhile, narrow village embankments and submerged footbridges serving Farhana's 28 schools can remain impassable, leaving older students drifting further into informal work long after town headlines declare recovery done.",
+      "question": "When national headlines announce the highway is clear, how do district heads keep attention on the river islands still underwater?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "air-drops-cannot-replace-local-coaching",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Rare supply flights might land dry packets without holding teens in class.",
+      "shift": "Aerial corridors remain narrow and mostly medical or VIP, while uneven power, bandwidth, and coaching costs keep abundant computing out of reach for low-income areas.",
+      "connection": "Sealed lesson bundles dropped onto cut-off Sylhet river islands solve a paper problem for a week, not the underlying economic strain. Older students who cannot afford mobile data or dry transport still face strong pressure from household budgets to take informal monsoon wages unless steady human check-ins keep them anchored to school.",
+      "question": "When a waterproof packet lands on an island dock, what else has to be waiting there so a teenager actually opens it?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "miracle-building-talk-delays-mundane-repairs",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Talk of self-healing walls or space clouds could stall ordinary flood proofing.",
+      "shift": "Programmable city-scale materials and orbital data centers remain speculative marketing rather than practical infrastructure, even while real construction materials and terrestrial networks improve gradually.",
+      "connection": "Farhana's 28 village schools lose six to eight weeks every monsoon to soaked supplies, knocked-out towers, and rising family debt. Chasing dazzling stories about futuristic self-healing classrooms or space-based cloud computing delays ordinary elevated floors, waterproof cases, and teacher check-in budgets that save real terms today.",
+      "question": "What gets postponed along the Sylhet delta whenever planners hold out for a breakthrough material instead of funding raised floors now?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

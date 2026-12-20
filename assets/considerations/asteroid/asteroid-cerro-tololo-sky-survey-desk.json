@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "asteroid-cerro-tololo-sky-survey-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "off-grid-desert-uplinks",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Remote desert stations might flood the survey desk with twilight sightings.",
+      "shift": "As cheap satellite uplinks make remote environmental sensors practical far from fiber lines, small regional outposts and university cameras across dry interiors could start streaming raw twilight sky alerts automatically instead of uploading batches days later.",
+      "connection": "Dr. Mateo Rojas depends on scarce night-capable domes at Cerro Tololo to spot fast-moving rocks that briefly clear the sun's glare. A wave of remote alerts could widen who watches the horizon, while loading his small desk with uncalibrated streaks to check before dawn.",
+      "question": "What happens when small outposts can send alerts faster than a senior astronomer can verify them?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-ledgers-for-survey-budgets",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Funders might demand open scorecards before renewing quiet sky surveys.",
+      "shift": "As transparent ledger tools settle into routine public procurement and grant reporting, science ministries may tie multi-year equipment renewals to auditable spending and output logs rather than closed annual reviews.",
+      "connection": "Survey Budget Strain already shadows Cerro Tololo whenever years pass without a dramatic close pass to wake up parliaments. Open cataloging metrics could help prove steady value to skeptical taxpayers — yet long-odds searches for dim 60-meter sunward rocks may look slow beside flashy counts of easy outer-belt finds.",
+      "question": "Which sky-survey wins stay easy to explain on a public ledger, and which quiet risks look like wasted money?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "solar-power-shifts-mountain-costs",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper desert storage could trim power bills at mountaintop observatories.",
+      "shift": "Falling battery prices and grid-forming inverters are making local renewable microgrids steadier after outages, cutting diesel reliance at remote high-altitude sites. Battery maintenance, fire-safety rules, and disposal still land on the host station.",
+      "connection": "Chile's high-altitude ridges carry intense daytime sunshine alongside steep logistics costs for keeping dome systems alive overnight. Lower power bills could free modest operating funds at Cerro Tololo for extra twilight watch shifts, though staff salaries and hardware upgrades still compete for the same budget.",
+      "question": "If electricity stops eating as much of the ridge budget, who decides whether the savings buy more uptime or stay with the ministry?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "human-signoff-on-daytime-alerts",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "A named astronomer may still have to sign off on every faint alert.",
+      "shift": "Through the late 2020s, automated tools can handle routine sorting, image staging, and scheduling forms while keeping humans accountable for exceptions. Agencies overseeing rare-hazard claims still hesitate to hand high-stakes declarations over to unsupervised software.",
+      "connection": "When a 60-meter rock skims in from Earth's daytime blind spot, Cerro Tololo gets only brief twilight windows before it whips past. Automated pipelines can flag faint movers buried in glare, yet Mateo's team still shoulders the reputation risk whenever a borderline detection gets escalated internationally.",
+      "question": "How thin can a night-and-twilight team stretch before mandatory human sign-off becomes the new delay?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "shared-funds-for-unmapped-risks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Regional hazard pools might steady survey funding between close calls.",
+      "shift": "A few regions may establish standing shared disaster funds backed by transparent payout rules, moving away from scrambling for emergency appropriations after every shock. Coverage remains selective and never automatic worldwide.",
+      "connection": "Right now, funding for filling blind spots in Chile's near-Earth catalog rises after a Chelyabinsk-style headline and fades once the sky feels calm again. Even partial standing co-funding across cooperating states could keep Mateo's crew staffed through quiet years — while leaving non-member countries outside the safety net.",
+      "question": "Does a shared hazard pool protect slow prevention work, or does it still favor disasters people can picture easily?",
+      "sourceIds": [
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "screening-outruns-telescope-time",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Candidate alerts could outgrow the team's hours to confirm them.",
+      "shift": "Automated hypothesis and data-screening tools are speeding up how labs generate leads faster than field equipment and physical instruments can validate them. The practical bottleneck shifts from finding possibilities to picking which ones merit real test time.",
+      "connection": "Cerro Tololo's wide-field cameras already fight glare and crowded starfields to keep thousands of unmapped near-Earth asteroids from slipping by. If software spits out ten times more faint twilight candidates than astronomers can re-image, genuinely dangerous sunward passers-by risk sitting in a backlog beside noise.",
+      "question": "Who loses out when automated screening hands a small Chilean desk more plausible leads than clear skies allow it to check?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "compute-bills-reshape-data-sharing",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Cheaper processing might still widen the gap between partner observatories.",
+      "shift": "While raw inference costs keep falling, electricity, high-speed bandwidth, and scarce software specialists mean 'free unlimited compute for all' stays out of reach. Well-funded institutes pull ahead in how much noisy data they can reprocess quickly.",
+      "connection": "Planetary defense relies on pairing Cerro Tololo's southern-hemisphere views with university partners across the Americas. If wealthier northern centers run deep glare-removal sweeps every night while smaller Chilean collaborators ration cloud credits, local astronomers risk becoming raw-data collectors rather than equal analysts.",
+      "question": "Who ends up owning discovery credit when the telescope sits in Chile but the heaviest computing sits abroad?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "regional-warning-alliances-stay-patchy",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Better alert pacts could speed handoffs while leaving blind-spot regions out.",
+      "shift": "Shared early-warning networks are growing stronger between cooperating regions, speeding routine bulletins across borders. Still, political friction and uneven funding mean coverage stays patchy rather than forming one seamless global grid.",
+      "connection": "Sunward asteroids that rise past twilight in Chile often shift out of view quickly, requiring fast handoffs to stations in other time zones. Tighter alliances could close half of Mateo's longitude gap — yet silent stretches over unpartnered regions still leave city-killer rocks slipping through uncataloged.",
+      "question": "How much warning value does a faster regional network lose when a key stretch of sky sits outside the pact?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "low-power-sensors-stretch-outpost-budgets",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Small low-power detectors could let modest ridges watch the horizon longer.",
+      "shift": "Ultra-low-power edge chips and niche neuromorphic sensors may handle narrow event detection on tiny battery budgets without replacing main data centers. They open doors for simple field hardware that used to need grid power and heavy cooling.",
+      "connection": "Adding extra twilight watch sites along the Andes usually stalls over generator upkeep and remote bandwidth bills rather than camera glass alone. Low-power event detectors could help modest university teams keep basic sky-edge monitors humming through winter — though deep catalog confirmation still requires major telescopes.",
+      "question": "Could a dozen modest low-power watchposts change what Mateo catches, or only widen the pool of alerts he has to filter?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "local-workshops-shorten-instrument-downtime",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spare-part shops could keep twilight cameras running after breakdowns.",
+      "shift": "As regional microfactories and open maintenance-bot designs spread for reviewed critical parts, remote operators wait days instead of months for discontinued brackets, housings, and actuator spares. Safety certification and exact design files still apply.",
+      "connection": "At Cerro Tololo, losing a shutter mount or filter wheel for six weeks can wipe out an entire seasonal viewing geometry toward the sunward sky. Local fabrication in Chilean university cities could turn a blown season into a brief pause, keeping catalog momentum steadier on a tight budget.",
+      "question": "Which observatory failures come from waiting on imported hardware, and which come from losing the technician who knows how to fit it?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "terrestrial-clouds-beat-orbital-hype",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Off-planet cloud pitches could distract funders from ground computing needs.",
+      "shift": "Space-based data centers remain speculative marketing rather than practical infrastructure, with serious computing capacity projected to stay overwhelmingly on Earth through the mid-2030s because of terrestrial power, maintenance, and cost realities.",
+      "connection": "When Survey Budget Strain bites at Cerro Tololo, ministries may be tempted by glossy vendor pitches claiming orbital compute clouds will erase downlink bottlenecks and ground server bills. Counting on unproven space-based computing could starve the ordinary Earth-bound clusters and fiber lines Mateo's catalog actually runs on.",
+      "question": "How does a budget-pressed observatory turn down glamorous off-planet compute promises without sounding unambitious?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    },
+    {
+      "id": "quantum-niches-target-specialty-gear",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Quantum partnerships may aid niche lab gear while leaving daily surveys ordinary.",
+      "shift": "Quantum systems remain specialist cloud tools for narrow materials and optimization problems, while early quantum networking trials connect only tightly prepared lab endpoints rather than carrying general city or institutional traffic.",
+      "connection": "Flagship astronomy consortiums collaborating with Cerro Tololo could tap partner quantum labs for occasional specialty simulations or timing links between research sites. Meanwhile, Mateo's day-to-day battle against Blind-Spot Rocks and Unmapped Threats still hinges on funded staff, clear observing nights, and reliable conventional servers.",
+      "question": "When flagship partners chase frontier lab partnerships, who keeps paying for the unglamorous work of cataloging ordinary skies?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

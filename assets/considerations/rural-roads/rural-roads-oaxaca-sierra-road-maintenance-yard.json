@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rural-roads-oaxaca-sierra-road-maintenance-yard",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-scans-favor-richer-districts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite slope scans might put richer districts ahead of rural Sierra yards.",
+      "shift": "As near-real-time Earth observation becomes routine for towns that can pay for subscriptions and analysts, better-funded municipalities may document hillside slippage early while cash-strapped rural districts stay stuck with lagging records.",
+      "connection": "Mateo Morales oversees four hundred kilometers of Oaxaca Sierra mountain lanes with two patch trucks, hand-drawn maps, and no budget for survey vans. If state maintenance funds follow sleek satellite reports first, quiet mountain communities could fall even further behind on culvert budgets.",
+      "question": "How does a state roads agency keep satellite-ready cities from crowding out rural mountain yards with paper maps?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-bus-cams-flag-mountain-cracks",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline dashcams on mail vans could spot cracked culverts beyond cell towers.",
+      "shift": "Smaller on-device chips make narrow visual detectors feasible far from live networks, while operator oversight remains essential for sorting genuine hazards from false alarms like shadows, mud splatters, or fallen leaves.",
+      "connection": "Because Oaxaca's policy bars dedicated inspection trucks, condition tracking has to ride along on everyday buses and vans crossing signal-dead Sierra ridges. Offline detection could catch shoulder erosion weeks before a lane collapses — though noisy alerts can still waste Mateo's tiny crew if nobody filters them.",
+      "question": "What keeps a two-truck maintenance yard from chasing false alarms once everyday vans start flagging cracks automatically?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-links-report-remote-culverts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper satellite uplinks could let distant Sierra culverts warn before washouts.",
+      "shift": "Lower-cost satellite IoT links and clearer community radio-mesh rules make it easier for remote environmental sensors to send tiny status alerts far from fiber lines — though ongoing upkeep and fees decide whether signals stay alive.",
+      "connection": "At the Oaxaca Sierra Road Maintenance Yard, crews currently hear about clogged mountain drainage only when drivers phone in after a landslide blocks traffic. Sparse off-grid alerts across four hundred kilometers could shrink Mateo's blind window — if rural committees protect and clear the relays.",
+      "question": "When a remote ridge culvert sends a blockage alert forty kilometers from the yard, who decides whether a patch truck diverts?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "ticket-queues-swamp-two-truck-crew",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated damage logs could bury a two-truck yard in more tickets than it can patch.",
+      "shift": "As narrow workflow agents sort driver calls, photos, and sensor notices into structured maintenance queues automatically, agencies can suddenly see far more deferred defects than legacy paper ledgers ever recorded.",
+      "connection": "Right now, gaps in reporting mask how fast Oaxaca's mountain lanes are eroding behind Mateo's two trucks. Turning every pothole and cracked ditch into a timestamped public backlog could help win bigger budgets — or burn out tired local crews facing angry villages whose logged defects still wait months.",
+      "question": "What changes politically inside a rural district the month its hidden road backlog becomes a live numbered list?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "private-dashcams-win-driver-consent",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "On-device summaries could ease rural drivers' fears of dashcam surveillance.",
+      "shift": "Privacy-preserving sensing tools that count cracks or roughness locally without storing raw passenger video make community consent more attainable — though residents still need proof of what actually leaves the vehicle.",
+      "connection": "Mateo's yard relies on everyday rural bus and mail-van drivers because the district cannot buy survey fleets. Drivers and passengers in tight-knit Sierra towns may refuse cameras that record faces, plates, or private yards — unless devices prove they drop raw footage before sending a single road note.",
+      "question": "What would rural bus drivers and village councils need to verify before letting road-monitoring cameras ride daily routes?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "open-ledgers-expose-deferred-patching",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent repair ledgers could shift which Sierra village gets patched first.",
+      "shift": "As civic procurement ledgers spread across public works, state auditors and citizens can inspect itemized repair spending and completion proof — curbing quiet favors while narrowing managers' room to improvise during sudden emergencies.",
+      "connection": "When a landslide wipes out one mountain lane, Mateo's two patch trucks drop routine preventive checks across dozens of other villages. Public ledgers could build trust that scarce money is spent fairly — yet rigid line items can make it harder to pull crews off schedule before a storm hits.",
+      "question": "How does a rural road yard balance transparent annual schedules against sudden mountain washouts that break the plan?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cold-patch-claims-need-sierra-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Rapid-cure patch compounds could outrun proof on steep wet mountain grades.",
+      "shift": "Faster AI-assisted materials screening puts more polymer and cold-apply repair mixes on vendor lists, while wet-lab and multi-season outdoor validation under heavy loads still lag the hype.",
+      "connection": "Tiny crews covering four hundred kilometers of Oaxaca Sierra cannot haul heated asphalt plants up winding climbs. Yet buying untested cold-patch drums that crumble under heavy rain and logging trucks turns quick fixes into twice the crew labor and an even deeper backlog.",
+      "question": "Who tests whether a new cold-apply patch survives a wet Sierra winter before a district commits its whole drum budget?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "partial-twins-guide-pre-storm-clearing",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Partial district slope models could shift crews from landslides to early clearing.",
+      "shift": "As partial operational twins link weather alerts, terrain maps, and sparse sensor feeds — alongside patchy regional warning networks — agencies can rehearse likely washout points before heavy rain arrives.",
+      "connection": "Currently Mateo's yard loses weekends digging out collapsed hillsides because nobody flags weak culverts ahead of storm bands. Even an imperfect Sierra drainage map could guide two trucks toward the riskiest passes before runoff turns small cracks into lost lanes — provided the data stays simple to read.",
+      "question": "Which mountain passes deserve a truck before the rain starts when a forecast model shows five risky spots and the yard only has two crews?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "town-spares-keep-two-trucks-running",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional parts workshops could stop one broken truck from halving Sierra capacity.",
+      "shift": "If more provincial towns run agile microfactories for critical replacement spares after supply disruptions, public yards can source hydraulic mounts, pins, and brackets in days instead of waiting weeks on city distributors.",
+      "connection": "With only two patch trucks covering four hundred kilometers of rough Oaxaca mountain roads, a single snapped part wipes out half the district's response force. Faster regional spares keep crews ahead of small potholes — before downtime lets minor cracks turn into costly lane collapses.",
+      "question": "How many small culverts wash out during one week when half a rural maintenance yard sits parked waiting on truck parts?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "compute-and-skill-gap-stays-rural",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper analysis tools still won't close Oaxaca's rural technician and signal gap.",
+      "shift": "Although AI inference gets cheaper and hybrid tutoring tools broaden training access, uneven bandwidth, electricity, and local pay mean specialized staff still cluster in major cities rather than rural maintenance yards.",
+      "connection": "Even if satellite radar and bus-mounted sensors generate rich maps of Oaxaca's Sierra, Mateo's small yard needs people who can interpret slope warnings without moving to Oaxaca City. Without steady local training and fair pay, analytical tools can end up locked inside distant contractor offices.",
+      "question": "Who interprets a mountain road dataset if trained local staff keep leaving rural yards for better-paid jobs in the city?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "tiny-tilt-gauges-watch-quiet-culverts",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Battery-sipping tilt sensors could watch remote Sierra culverts all wet season.",
+      "shift": "Niche ultra-low-power sensing chips allow compact vibration and tilt detectors to run for months on tiny batteries, trimming maintenance visits for agencies stretched across rough geography.",
+      "connection": "Four hundred kilometers of mountain lanes leave Mateo's district physically unable to send eyes to every aging culvert between storms. Long-lived miniature gauges on chronic washout slopes could buy vital lead time without needing a dedicated survey truck — though silent drift still calls for periodic human checks.",
+      "question": "Which fails worse on a mountain curve: a slope gauge that goes dark, or one that drifts and stays quiet before a collapse?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "clearing-machines-need-veteran-eyes",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous clearing rigs still need veterans who know which slope shifts.",
+      "shift": "As disaster recovery deploys more semi-autonomous earthmoving machines under human command, fully unsupervised rebuild fleets stay fiction — keeping local judgment central to safe, prioritized work.",
+      "connection": "Much of the real knowledge at Oaxaca Sierra Road Maintenance Yard lives in supervisors like Mateo who recognize which harmless ditch hides a slipping hillside. Even faster recovery machinery only clears what already fell unless experienced eyes still decide where to dig before the next cloudburst.",
+      "question": "What walks out of a rural maintenance yard when veteran supervisors retire before their hillside memory is written down?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

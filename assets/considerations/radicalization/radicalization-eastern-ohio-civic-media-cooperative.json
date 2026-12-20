@@ -1,0 +1,151 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "radicalization-eastern-ohio-civic-media-cooperative",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "library-recaps-still-need-a-local-editor",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Fast meeting summaries could restore coverage — or spark fresh accusations of spin.",
+      "shift": "Assistive tools can condense long civic recordings into plain drafts quickly, while human accountability stays the honest default for publishing sensitive local facts.",
+      "connection": "After Youngstown's county newspaper folded, Brenda Kowalski's library became one of the last shared rooms residents still visit. Faster recaps of school-board and council votes could fill the local news vacuum — yet one clumsily summarized tax debate could pull library staff into the crossfire.",
+      "question": "How visibly must a civic recap link back to the original council recording before angry neighbors trust the library didn't slant it?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "local-tools-keep-town-comments-off-ad-feeds",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local-first publishing tools keep neighborhood debates off outrage-driven servers.",
+      "shift": "Smaller on-device models let libraries and small civic groups transcribe public meetings and organize local questions on modest hardware, keeping resident feedback away from commercial platforms built around ad engagement.",
+      "connection": "Brenda watches long-time Youngstown neighbors repeat national culture-war clips pumped out by viral video feeds. Processing town input locally lets the cooperative host calmer discussion without feeding resident frustrations straight back into engagement algorithms — though tight hardware budgets slow the work.",
+      "question": "Does keeping Youngstown forum notes off commercial social networks calm skeptical residents enough to speak candidly with neighbors?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "budget-primers-compete-with-viral-clips",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Self-paced civic primers could explain local budgets — for those willing to look.",
+      "shift": "Hybrid human-and-AI tutoring spreads into libraries and adult learning, letting residents walk through dense topics like property taxes or school funding at their own pace while keeping human discussion central.",
+      "connection": "Youngstown school-board meetings routinely erupt over rumors disconnected from actual local budgets. Short interactive explainers at library stations could arm curious residents with real numbers before a vote — yet neighbors hooked on outraged video feeds rarely click a calm primer that contradicts their clip.",
+      "question": "What pulls a frustrated Youngstown taxpayer to spend ten minutes checking real school-budget math before stepping up to the mic?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "scripted-comments-crowd-real-town-voices",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated filings clarify agendas while making fake public comments easy to flood.",
+      "shift": "As narrow workflow agents streamline routine records requests and agenda packets for under-staffed towns, outside advocacy groups also gain effortless ways to submit polished, repetitive feedback across local hearings.",
+      "connection": "Youngstown council debates already echo scripted national talking points that never happened locally. Faster agenda digests could help Brenda's cooperative keep eyes on roads and budgets, while automated comment waves risk drowning out quiet Mahoning Valley neighbors who simply wrote a paragraph from home.",
+      "question": "When anyone can send dozens of polished comments to a town agenda overnight, how do clerks spot which letters come from down the street?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "verifiable-transcripts-challenge-sliced-clips",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Publicly signed town records can undercut thirty-second outrage cuts.",
+      "shift": "As simple ledgers move into boring civic rails for public bids, budgets, and records, residents gain timestamped proof of what was actually proposed and voted on — shifting fights away from whether a transcript was altered.",
+      "connection": "Viral video feeds gain momentum in Eastern Ohio by slicing half a minute out of an ordinary two-hour Youngstown meeting. Verifiable municipal records give Brenda's cooperative unedited receipts to print and post — though dry transcripts still struggle to outrun an angry clip made for quick scrolling.",
+      "question": "If anyone can check the exact unedited vote in two clicks, why do thirty-second outrage cuts still pull larger crowds to meetings?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "aerial-updates-anchor-blight-and-road-debates",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Routine town imagery could settle rumors over which wards actually got repaved.",
+      "shift": "As denser Earth-observation constellations make local imagery routine for municipalities that can pay and act, civic groups can track drainage, vacant lots, and repair progress with dated overhead evidence.",
+      "connection": "With the county paper gone, Youngstown neighbors trade rumors about stalled demolitions, ignored potholes, and favoritism across wards. Shared visual timelines at the public library could anchor heated debates in visible facts — though tight city budgets may leave poorer towns watching richer suburbs buy proof first.",
+      "question": "Would dated overhead photos of finished paving projects lower shouting at Youngstown council meetings, or sharpen fights over who is next?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "media-cynicism-gives-paper-bulletins-new-weight",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Rising distrust of everything online might revive modest printed town bulletins.",
+      "shift": "As headline debates over broadly capable agents intensify worries about automated persuasion, ordinary residents may grow weary of trusting anything on a video feed — pulling some back toward familiar offline sources while pushing others out of civic life.",
+      "connection": "In Youngstown, residents already inhabit competing realities shaped by hostile algorithms. Deepening cynicism could burn out forum attendance even further — or unexpectedly turn a plain paper recap picked up at Brenda's library desk into the last artifact neighbors across the aisle both accept.",
+      "question": "When residents assume any online video might be manipulated, how much quiet trust returns to a printed flyer stamped by the local library?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "anonymous-counters-back-local-service-facts",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Privacy-safe turnout and road counts could calm guesses without filming residents.",
+      "shift": "As on-device aggregation reduces raw camera dumps, towns can publish agreed summary counts — like street traffic or room usage — while community consent still governs what gets installed.",
+      "connection": "Youngstown debates frequently spiral because nobody trusts estimates of how many families actually use a park, bus stop, or library branch. Anonymous summary counters could bring neutral ground truth into budget fights without putting neighbors' faces on municipal servers — if residents approve the rules upfront.",
+      "question": "Which neighborhood metric would Youngstown residents gladly measure anonymously, and which would they immediately reject at the library?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "residency-ids-pit-local-focus-against-access",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Residency checks could quiet outside noise while shutting out wary seniors.",
+      "shift": "As cities trial portable digital IDs for civic participation, forums gain tools to separate actual residents from distant agitators — yet exclusion and privacy fears turn sign-in design into a fierce local argument.",
+      "connection": "Brenda Kowalski sees town-hall evenings hijacked by national culture-war talking points imported from outside Mahoning Valley. Verifying residency for digital forum input could pull attention back to local schools and roads, yet risks silencing critics who fear retaliation or older neighbors who prefer paper ballots.",
+      "question": "How do you keep distant outrage accounts out of a Youngstown forum without locking out an older neighbor who distrusts digital logins?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "cheap-publishing-still-misses-human-legwork",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper AI tools won't pay a reporter to sit through Tuesday council nights.",
+      "shift": "Even as software inference grows cheaper, uneven energy, bandwidth, skills, and funding leave big outlets far ahead of small community cooperatives trying to sustain independent coverage.",
+      "connection": "Youngstown's county paper folded because steady local reporting stopped paying the bills, not because printing cost too much. Affordable tools let Brenda's cooperative package facts neatly — yet someone still has to attend long board meetings, knock on doors, and verify rumors when outrage videos travel for free.",
+      "question": "When publishing tools become almost free, what keeps honest, unglamorous reporting of one Youngstown budget alive month after month?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "district-models-turn-arguments-into-tradeoffs",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Partial neighborhood models could shift yelling matches into visible trade-offs.",
+      "shift": "As district-scale operational twins become practical for flood, traffic, and street projects, small cities can let residents compare options before a vote — though every chosen assumption remains partial and politically contested.",
+      "connection": "Routine Youngstown road and school-zone votes currently ignite into partisan screaming matches fueled by online clips. Sitting neighbors around a simple corridor model inside the library could redirect frustration toward tangible questions of bus turns, budgets, and timelines — if all sides trust the inputs.",
+      "question": "When a town lays out its street-repair trade-offs on a shared screen, who gets to challenge which assumptions were left out?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "regional-alerts-steady-crises-not-rumors",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Patchy regional hazard alerts still need trusted local voices to calm rumors.",
+      "shift": "As cooperating regions connect shared early-warning meshes for severe weather and cross-border disruptions, civic hubs gain steadier official bulletins — yet coverage stays uneven and public calm never arrives automatically.",
+      "connection": "Without a county newspaper, Youngstown residents scramble through sensational social feeds during sudden storms, water advisories, or closures. Regional alerts give Brenda's cooperative verified Mahoning Valley updates to post promptly — though anxious neighbors still look to familiar local faces to explain what applies on their block.",
+      "question": "During a sudden storm or water advisory in Eastern Ohio, why do residents sometimes trust a frantic livestream over a verified county bulletin?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    }
+  ]
+}

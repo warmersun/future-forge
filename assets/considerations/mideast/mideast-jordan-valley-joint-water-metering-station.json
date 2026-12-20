@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mideast-jordan-valley-joint-water-metering-station",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "donor-loans-require-shared-water-logs",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Drought-repair lenders could start demanding jointly signed meter logs.",
+      "shift": "As transparent ledger rails shift into ordinary infrastructure procurement and supply proofs, regional banks and drought-aid donors may tie repair grants to verifiable delivery records rather than single-utility spreadsheets.",
+      "connection": "Tariq Al-Mansoor's station sits between two utilities that each trust only their own private gauges. Shared audit rails could unlock stalled funding for aging Jordan Valley trunk mains — yet agreeing on the starting baseline before money flows may stir a fresh round of utility distrust.",
+      "question": "If outside lenders require one shared record before releasing pipe-repair funds, who agrees to certify day-one readings?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "offline-field-checks-during-brownouts",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Pump crews could log pressure drops offline during summer blackouts.",
+      "shift": "Smaller on-device assistants and clearer community radio-mesh governance make offline fault checks practical in rural corridors where fiber lines cut out or peak heat strains local power grids.",
+      "connection": "When summer pressure falls across Jordan Valley farming towns, silence from a darkened booster station quickly turns into accusations of quiet siphoning. Faster offline field notes could help technicians trace real breaks sooner — unless competing sides doubt logs entered while stations were disconnected.",
+      "question": "What keeps an offline pressure report credible to both banks once a pumping station comes back online?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "public-satellite-views-spot-dry-orchards",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Satellite crop maps could pull farm disputes online before engineers inspect valves.",
+      "shift": "Denser Earth-observation constellations make near-real-time land and moisture imagery affordable for municipalities, journalists, and grower associations that can pay for routine passes.",
+      "connection": "Orchard growers on both sides of the Jordan Valley share interconnected aquifers and already blame neighboring towns whenever irrigation turns shorten. Public moisture maps could reveal genuine trunk-line leaks sooner — or turn ordinary soil differences into viral theft claims before Tariq's crews open a single pit.",
+      "question": "Whose version of a dry orchard gets believed first when satellite images circulate faster than joint valve checks?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-uplinks-reach-buffer-junctions",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Battery-powered satellite uplinks could monitor blind stretches between valley towns.",
+      "shift": "Lower-cost satellite sensor uplinks and sliding battery prices make it realistic to track pressure and flow far from terrestrial fiber without trenching new cables across sensitive corridors.",
+      "connection": "Long rural stretches of Jordan Valley aqueduct run between pumping stations with sparse cell coverage, where ordinary leaks mimic cross-border drawdowns on downstream meters. Remote reporting narrows Tariq's blind zone — though shared maintenance agreements still govern who enters a restricted strip to swap an aging battery pack.",
+      "question": "When a remote sensor stops reporting inside a tense buffer zone, who is cleared to travel out and service it?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "solar-desal-expands-supply-and-brine-fights",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Solar desalination pilots could ease rationing while reopening brine debates.",
+      "shift": "Utility-scale solar growth paired with pilot-to-program brackish and coastal desalination expands daytime water production in sunny regions, though energy transmission and brine disposal still constrain full buildout.",
+      "connection": "Multi-year droughts have pushed Jordan Valley reservoirs to historic lows, sharpening every quarrel over summer allocations. Added solar-backed supply could give Tariq's station extra headroom for stressed farming towns — yet inland brine handling and pumping power costs may spark new bargaining between upstream and downstream communities.",
+      "question": "If solar desalination adds summer water to the shared mains, how do neighboring towns divide both the extra liters and the brine?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "steadier-microgrids-prevent-false-shutoffs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Self-restarting booster stations could stop grid trips from looking like sabotage.",
+      "shift": "Spreading grid-forming inverters and improving multi-hour storage make renewable-heavy local microgrids better at recovering cleanly after sudden regional voltage drops.",
+      "connection": "In peak valley heat, an ordinary substation trip can halt pumping and send downstream pressure plunging — a drop that looks indistinguishable from a deliberate cutoff on unverified gauges. Steadier booster restarts directly lower border friction by reducing how often power glitches trigger emergency standoffs.",
+      "question": "How many past theft accusations at the metering station actually began as routine power interruptions miles away?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "standing-funds-speed-emergency-pipe-repairs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Standing regional drought funds could pay for urgent repairs without fresh votes.",
+      "shift": "A few regions pilot shared disaster-response funds with transparent rails and narrow automated forms that release pre-agreed tranches once verified triggers are met, leaving exceptions to human boards.",
+      "connection": "Right now, a routine main leak stalls while competing Jordan Valley authorities freeze repair permits and argue over who pays first. Pre-funded shared accounts could let joint crews roll out while crops are still salvageable — provided both utilities agree upfront which pressure signals count as an eligible break.",
+      "question": "What kind of leak evidence would both ministries trust enough to trigger an automatic joint repair payout?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "new-membranes-outpace-brackish-field-tests",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Promised desalination membranes could outrun real-world valley testing.",
+      "shift": "AI-assisted screening shortlists candidate membranes and pipe alloys faster than lab teams and pilot plants can validate durability under harsh heat, mineral scaling, and continuous service.",
+      "connection": "Hot, mineral-rich Jordan Valley groundwater wears down valves and brackish filters faster than coastal lab benches predict. Political pressure to jump straight to headline-grabbing materials could leave Tariq's joint station dealing with unexpected fouling shutdowns right during August irrigation peaks.",
+      "question": "Who takes responsibility when a promising new membrane fouls halfway through a dry valley summer?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "summary-sharing-protects-local-pump-schedules",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Aggregated flow summaries could satisfy both sides without exposing village details.",
+      "shift": "Better on-device aggregation and partial district operational models let cooperating utilities share verified net balances without dumping raw feeds or complete live infrastructure replicas.",
+      "connection": "Tariq's station works under a strict rule against single-party control over valve logs, yet neither authority wants to expose sensitive local water-grid maps. Sharing agreed segment summaries could unlock routine coordination — though farming towns may still question summarized numbers whenever summer rationing tightens.",
+      "question": "Where is the line between protecting sensitive grid details and withholding facts a dry village needs to trust the meter?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "local-spares-cut-cross-border-repair-waits",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local workshops could supply custom pipe fittings without waiting on closed crossings.",
+      "shift": "Small regional microfactories and open-design maintenance robotics reduce dependence on distant sole-source vendors for urgent spares and routine inspections, though safety certification still applies.",
+      "connection": "When an odd-sized coupling or pressure valve fails on a shared Jordan Valley main, waiting for imported spares or border cargo clearance leaves crops drying on both banks. Local certified fabrication gives engineers on each side practical repair options — if both utilities honor each other's material safety stamps.",
+      "question": "Would each utility let a locally printed valve part enter a shared pressurized main without re-testing it from scratch?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "regional-alerts-warn-before-heat-spikes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared climate alerts could flag severe heatwaves before pumps fall behind.",
+      "shift": "Cooperating regions connect patchy early-warning meshes while niche ultra-low-power sensing chips stretch battery life in isolated wadi and culvert installations.",
+      "connection": "Earlier cross-watershed warnings about multi-week heatwaves or rare winter flash floods give Jordan Valley operators extra days to fill storage tanks and inspect fragile mains. Better shared forecasts narrow surprise shocks — yet warnings alone never settle how scarce water gets rationed when every bank peaks at once.",
+      "question": "If both sides receive the same heatwave alert ten days early, what still stops them from agreeing on pre-drought storage?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "distant-power-headlines-delay-plain-pipe-fixes",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Future reactor headlines could tempt ministries to put off ordinary aqueduct upkeep.",
+      "shift": "Even as first small modular reactors enter service in select jurisdictions, long lead times and public trust fights persist, while commercial municipal fusion remains confined to research pilots.",
+      "connection": "Grand announcements about abundant future electricity for desalination can draw attention away from the cracked joints, mismatched meters, and slow permit desks draining the Jordan Valley today. For Tariq's towns, waiting on distant baseload breakthroughs risks deepening another decade of drought tension over existing mains.",
+      "question": "How does a valley engineer defend budgets for dull meter calibration when headlines promise limitless future desalination?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

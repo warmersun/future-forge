@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "smoking-gdansk-shipyard-fabrication-hall",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "supervised-line-schedules-squeeze-weld-breaks",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Tighter automated shift tracking could compress informal 2 a.m. crew resets.",
+      "shift": "As operator-supervised software takes over more exception routing and handoff logging on industrial floors, supervisors remain accountable for output targets while brief pauses between tasks get measured more closely than before.",
+      "connection": "Inside the Gdańsk Shipyard Fabrication Hall, three hundred welders and crane operators rely on ten-minute night breaks as their only quick stress reset during noisy ten-hour shifts. If tighter pacing squeezes those pauses without offering another release, Tomasz Nowak may see even more workers reaching straight for the outdoor smoking cage.",
+      "question": "When night-shift scheduling gets tighter on paper, what replaces the short mental reset a welder currently takes outside?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "night-shift-telehealth-opens-after-hours-doors",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Hybrid remote clinics could finally reach shipyard crews working overnight.",
+      "shift": "As hybrid telemedicine becomes an ordinary care default where mobile coverage holds, occupational and public clinics can offer brief voice or video check-ins outside nine-to-five office hours. Loud floors and weak indoor reception still block easy calls during breaks.",
+      "connection": "Most daytime quit clinics in Gdańsk close hours before Tomasz Nowak's night welders even clock off, fueling a relapse rate above seventy percent within a month. Evening and late-night nurse check-ins could bridge that scheduling wall — provided workers have a quiet, private corner inside the steel yard to take the call.",
+      "question": "If a quit counselor becomes available at 2 a.m., where in a noisy fabrication hall can a welder actually speak privately?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "offline-polish-audio-works-inside-steel-hulls",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline phone coaches could guide quick craving resets without shipyard Wi-Fi.",
+      "shift": "Smaller on-device models make narrow offline assistants realistic for noisy field sites with spotty signals, letting users run brief voice or text routines without routing personal logs through workplace networks.",
+      "connection": "Welders wearing heavy gloves inside Gdańsk's steel hulls rarely have clean reception or patience for tapping tiny app menus during a ten-minute break. Short offline Polish breathing cues could help workers ride out acute 2 a.m. cravings privately — though workers who want human solidarity may still miss crewmate talk.",
+      "question": "How useful is a two-minute offline craving guide when the smoking cage is still where a crew's friends gather?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "open-yard-bots-shift-fatigue-from-back-to-mind",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper yard robots might cut heavy lifting while raising overnight watchfulness.",
+      "shift": "As open robotics kits and falling battery costs lower the price of repairable, supervised maintenance machines, industrial yards may hand off repeatable prep jobs while keeping skilled crews on hand to monitor and fix exceptions under safety rules.",
+      "connection": "Gdańsk welders and crane operators already carry steep lung and heart risks compounded by exhausting ten-hour night shifts. Supervised helper rigs could ease physical strain across the hall, yet staying alert while babysitting automated gear at 2 a.m. brings a different kind of tension that still invites smoke-break habits.",
+      "question": "When machines take over repetitive yard lifting, does overnight stress drop — or turn into the quiet vigilance that triggers cravings?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "reimbursed-vr-helps-off-shift-craving-prep",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Health plans might start funding structured VR quit practice outside the hall.",
+      "shift": "As more insurers reimburse clinical VR therapy modules, adult cessation programs may add realistic cue-exposure and stress-management sessions before high-risk situations hit. Access still hinges on employer contracts and home time.",
+      "connection": "Many shipyard workers in Gdańsk genuinely want to quit for their kids' sake, yet repeated failed attempts leave them convinced they cannot stop. Practicing high-stress weld-break routines before a night shift could boost confidence — though tired parents coming off ten hours on the floor may struggle to fit extra sessions in.",
+      "question": "Would exhausted night-shift parents spend scarce daytime hours practicing quit routines before returning to the hall?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "wearables-turn-quit-wins-into-visible-heart-data",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Continuous wearable loops could show crews faster heart gains — or raise boss fears.",
+      "shift": "As chronic-care programs connect wearable heart and stress readings to clinic review queues, patients and nurses can spot early recovery gains and late-night strain patterns between office visits. Governance still determines who else gets to inspect those logs.",
+      "connection": "Tomasz Nowak fights quit burnout among veteran welders who see little day-to-day proof that skipping cigarettes protects their hearts. Personal recovery trends could encourage crews to push through week two — unless workers worry shipyard management might link stress spikes to fitness-for-duty decisions.",
+      "question": "What proof would a Gdańsk welder need that heart-and-stress data stays solely with Tomasz rather than reaching shift supervisors?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "new-patch-films-still-face-hot-weld-sweat",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Lab promises of steadier quit patches may stumble under heavy welding heat.",
+      "shift": "Even as AI-assisted materials screening and lab copilots shortlist promising polymer films and controlled-release coatings faster, real-world validation under heat, moisture, and long-shift movement still lags well behind early announcements.",
+      "connection": "At the Gdańsk yard, standard nicotine patches get tossed aside during sweaty ten-hour shifts while gum wears off unevenly right before sudden 2 a.m. cravings hit. Next-generation films could smooth delivery eventually — yet unverified claims risk another round of disillusionment for workers already close to giving up on quitting.",
+      "question": "Who tests whether a smoother nicotine patch actually stays stuck inside heavy welding leathers through a humid night shift?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "open-medical-aids-support-mixed-language-crews",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Open medical models could widen plain-language quit guides for visiting crews.",
+      "shift": "As stronger open-weight medical models and supervised workflow tools spread, clinics can prepare tailored local-language health drafts faster for diverse teams. Qualified nurses still have to review dosing guidance and night-shift sleep interactions.",
+      "connection": "Large fabrication halls across the Baltic increasingly pair Polish regulars with international contractors and rotating specialists. Faster reviewed explanations help Tomasz Nowak extend voluntary quit coaching beyond one language — reducing the isolation of workers who otherwise treat the smoking cage as their main break community.",
+      "question": "How does a voluntary quit program keep its camaraderie alive when half the night crew speaks a different language at home?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "private-air-counts-separate-fumes-from-smoke",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous break-area monitors might highlight cleaner air without naming smokers.",
+      "shift": "On-device sensor aggregation allows industrial sites to summarize air-quality patterns locally without streaming camera footage or worker badge traces. Consent and honest sensor placement remain essential so crews accept what gets measured.",
+      "connection": "In Gdańsk's fabrication hall, heavy welding fumes already complicate how workers feel about tobacco smoke harm during long shifts. Aggregate air checks around rest zones could celebrate smoke-free crew milestones without singling out individuals who slip — avoiding the resentment that drives workers away from Tomasz's clinic.",
+      "question": "When welding dust hangs in the hall all night, how credible are air-quality updates focused only on the smoking cage?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "regional-workshops-keep-respirator-gear-fitting",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spare-part shops could keep protective gear comfortable through hard shifts.",
+      "shift": "If port cities run small microfactories for critical approved spares, industrial clinics and safety desks can replace worn respirator clips, valve housings, and break-room fixtures quickly instead of stalling on import delays.",
+      "connection": "Welders trying to quit already fight throat irritation and heavy fatigue across ten-hour nights, making ill-fitting gear a constant excuse to step outside for a break. Faster local replacements improve daily lung comfort in the Gdańsk yard — though physical comfort alone does not calm nicotine withdrawal at 2 a.m.",
+      "question": "How much workplace breathing stress comes from worn safety gear versus the nicotine habit workers bring to the hall?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "power-prices-keep-heavy-welding-overnight",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Clean-power pricing shifts could lock energy-heavy welding onto night rosters.",
+      "shift": "As regional grids absorb larger shares of variable solar alongside early commercial modular reactors, industrial power contracts may keep steering high-load fabrication toward off-peak windows whenever electricity rates dip or steady baseload stays tight.",
+      "connection": "Even as Poland updates industrial power supply around Baltic hubs, night-shift schedules remain stubbornly entrenched in heavy shipbuilding. If off-peak tariffs keep welding bays busy overnight, Tomasz Nowak's shift-relapse challenge stays a permanent feature of shipyard life rather than a passing scheduling quirk.",
+      "question": "If cleaner energy contracts still reward running welding bays overnight, who budgets for round-the-clock quit support alongside the power bill?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "semi-autonomous-rigs-raise-quiet-job-worry",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Talk of semi-autonomous yard machines could deepen veteran stress on shift.",
+      "shift": "Even as heavy industrial rebuilds and yard operations keep human crew leads in command of semi-autonomous machines, visible pilots often fuel rumors about leaner staffing and reshaped trade roles long before rosters actually change.",
+      "connection": "Experienced Gdańsk welders and crane operators already carry decades of nicotine habit and repeated quit fatigue. Quiet anxiety about future crew cuts can pull nervous workers straight back to familiar smoking-cage circles — right when family pride and steady morale are what keep quit attempts alive.",
+      "question": "How do you keep long-term smokers engaged in quitting when talk of yard automation leaves them unsure about next year's roster?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

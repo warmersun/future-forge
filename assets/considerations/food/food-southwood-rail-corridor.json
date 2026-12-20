@@ -1,0 +1,162 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "food-southwood-rail-corridor",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fixed-route-shuttles-change-bus-trips",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Mapped shuttles might shorten trips to suburban stores — and drain local shops.",
+      "shift": "As cities roll out geofenced fixed-route shuttles linking transit hubs to retail strips, residents along mapped avenues may reach full-service supermarkets faster than older two-bus transfers allowed.",
+      "connection": "Fifteen thousand Southwood Rail Corridor residents currently take two buses past empty storefronts just to buy apples or lettuce. Faster shuttle hops could ease weekly errands for working families — while draining foot traffic and produce sales from Darnell Brooks's corner market.",
+      "question": "If a shuttle makes suburban supermarkets easier to reach, what keeps fresh food available inside Southwood for neighbors who still walk?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "pooled-orders-cut-wholesale-minimums",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Small corner stores could pool daily produce orders without hiring a buyer.",
+      "shift": "Narrow workflow assistants handling routine forms and logistics booking let independent businesses combine small orders automatically, keeping owners responsible only for shortages, price jumps, and spoiled crates.",
+      "connection": "Regional wholesalers force Darnell Brooks to buy huge minimums of already-aging greens that wilt before selling. Automated pooled ordering across several Detroit corridor markets could split fresher pallets into manageable drops — if tiny stores agree on shared pickup stops.",
+      "question": "Who takes the hit when one corner store in a shared order refuses a bruised box of lettuce on delivery morning?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "maternal-monitors-spotlight-corridor-gaps",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Clinic tracking might turn Southwood's missing produce into an insurer cost item.",
+      "shift": "As remote maternal monitoring kits and hybrid telehealth become routine, neighborhood clinics document diet-related pregnancy and blood-sugar risks more steadily instead of waiting for emergency visits.",
+      "connection": "Families along the Southwood Rail Corridor rely heavily on shelf-stable snacks, fueling diabetes and heart disease years before supermarkets consider returning. Sharper clinic records could push local health plans to fund fresh-produce vouchers redeemable at neighborhood stores like Darnell's.",
+      "question": "What happens to a corner store's produce aisle when neighborhood doctors start writing prescriptions for greens?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "battery-and-solar-soften-cooler-bills",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper solar and storage could cut cooler bills — if landlords allow them.",
+      "shift": "Sliding battery prices and growing solar buildouts make daytime generation and evening storage practical for small commercial roofs, though lease rules and electrical upgrades decide who sees the savings.",
+      "connection": "High refrigeration and lighting bills already erase Darnell's thin margins and push independent Detroit grocers to drop produce sections altogether. Lower power costs could keep fresh greens affordable — yet commercial landlords holding vacant or aging corridor leases capture incentives unless tenants negotiate upgrades.",
+      "question": "When rooftop energy gets cheaper, who keeps the savings in a leased corner market — the landlord or the shopper buying apples?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "open-robotics-kits-lower-grow-rack-costs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Repairable indoor-farm gear might bring small growers to empty storefronts.",
+      "shift": "Maturing open robotics designs lower equipment costs for small, modular seeding and harvesting setups, though local safety certification, zoning, and trained technicians still determine what runs inside city blocks.",
+      "connection": "Vacant buildings sit unused blocks from Darnell's market while fresh greens arrive days old from regional hubs. Lower-cost modular racks could turn idle Southwood storefronts into local supply partners — unless Detroit permitting and water bills price out small community operators first.",
+      "question": "What separates a flashy storefront farm grant from one that still sells $2 lettuce three winters later?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "alt-protein-parity-reshapes-shelf-choices",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Lower-cost alternative proteins might change what fills corner-store coolers.",
+      "shift": "As plant and fermentation ingredients reach price parity inside schools and institutional kitchens, cheaper shelf-stable protein foods expand into retail supply chains alongside ultra-processed snacks.",
+      "connection": "Working households on the Southwood Rail Corridor stretch tight grocery budgets between costly fresh food and cheap convenience staples. Better-priced nutritious staples could widen Darnell's shelf options — or pull shoppers toward branded chain discounters that buy in far higher volume.",
+      "question": "Does cheaper alternative protein help a neighborhood corner store compete, or just reward the biggest dollar chains?",
+      "sourceIds": [
+        "alt-protein-parity-2029",
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "continuous-care-pushes-food-stipends",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Wearable health loops could keep fresh-food coaching inside everyday routines.",
+      "shift": "Continuous chronic-care monitoring paired with stronger open local-language medical tools lets clinics track nutrition-linked blood sugar and blood pressure between visits rather than twice a year.",
+      "connection": "In Southwood, clinic advice to eat daily fruit and greens rings hollow when the nearest supermarket sits two bus rides away. Closer patient follow-up could steer sustained food-as-medicine funding toward Darnell's counter — provided small markets can clear clinic billing paperwork.",
+      "question": "How easy must a health-plan food stipend be at checkout before a busy corner grocer actually accepts it?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "portable-benefits-reshape-checkout-privacy",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Digital benefit IDs could speed up produce discounts — or lock out elders.",
+      "shift": "As cities trial portable digital IDs and transparent public-procurement rails for assistance programs, paper coupons and slow reimbursements can shift toward instant mobile payouts, carrying real exclusion risks for less-connected residents.",
+      "connection": "Independent grocers like Darnell Brooks wait weeks on clunky reimbursements while older Southwood neighbors still rely on cash or physical cards. Streamlined digital payouts could stabilize corner-store cash flow — yet residents without smartphones risk losing fresh-produce discounts overnight.",
+      "question": "Who gets left behind when a neighborhood food discount moves faster on a phone than on paper?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "multimodal-backrooms-favor-big-chains",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Smarter warehouse tools might widen the price gap between chains and corner shops.",
+      "shift": "Vision-and-language agents working inside supervised warehouses cut sorting mistakes and labor costs for large operators first, while unequal compute, bandwidth, and training keep small businesses lagging.",
+      "connection": "Darnell already fights regional wholesalers whose shrink markups make Southwood apples unaffordable. Faster automation inside big-box depots could shave pennies off suburban supermarket prices while leaving tiny corner stores absorbing higher unit costs and tighter survival margins.",
+      "question": "When warehouse automation lowers prices mainly for big chains, what keeps a single neighborhood market from shutting down?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "district-twins-guide-corridor-rebuilds",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared city models could steer vacant buildings toward cold hubs, not warehouses.",
+      "shift": "Partial district operational twins help planners map traffic, utility capacity, and vacant parcels together, while local spare-part microfactories speed replacement of commercial fittings after breakdowns.",
+      "connection": "Detroit's Southwood Rail Corridor pairs empty industrial and retail parcels with families starved for fresh food. Better district modeling could align rail access, power lines, and local cooler-repair parts around neighborhood food hubs — if city agencies invite residents into the planning debate.",
+      "question": "Who decides whether a vacant Southwood building becomes a community food hub or another pass-through shipping depot?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "privacy-sensing-replaces-raw-cameras",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shopper-free cooler sensors could cut shrink without watching neighbors.",
+      "shift": "Privacy-preserving sensing tools aggregate foot-traffic counts and equipment alerts on-device instead of streaming raw camera footage, while longer-duration battery storage cushions local power dips.",
+      "connection": "Southwood residents care about dignity inside neighborhood stores already wary of heavy street surveillance. Anonymous alerts that catch a warming lettuce case overnight — backed by longer battery ride-through during winter outages — protect Darnell's inventory without filming every family walking in.",
+      "question": "Where is the line between helpful store sensors and monitoring that makes neighbors uncomfortable shopping nearby?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "winter-streets-keep-corner-stores-vital",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Driverless vans might still skip snowy Detroit side streets on hard days.",
+      "shift": "Even as robotaxi zones widen in fair-weather hubs and chore robots handle tidy rooms, bad winter weather, liability, and messy drop-offs leave last-mile home automation uneven.",
+      "connection": "Elderly and car-free households along the Southwood Rail Corridor cannot depend on delivery apps vanishing whenever Michigan ice coats rail crossings. Reliable home delivery may still stall when storms hit, underlining why a walkable, staffed corner market matters most in harsh weeks.",
+      "question": "When automated deliveries pause during a January storm, who carries fresh food the last two blocks on Southwood?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

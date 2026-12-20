@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mental-metro-trauma-center-er",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "chart-drafting-saves-evenings-not-ratios",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Faster shift notes could return evenings home — or tempt tighter nurse loads.",
+      "shift": "Assistive drafting tools that keep clinicians accountable for final sign-off become ordinary in high-stress workplaces, trimming repetitive typing without guaranteeing that saved minutes turn into genuine rest time.",
+      "connection": "At Boston's Metro Trauma Center ER, endless chart-clicking steals evenings after brutal twelve-hour shifts. Cutting documentation could slow the burnout driving three veteran nurses out every month — unless hospital finance teams treat faster charting as permission to pack even more hallway-boarding cases onto each shift.",
+      "question": "When charting takes half as long, who gets those extra minutes: exhausted ER nurses or a longer patient queue?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-pocket-tools-bypass-hospital-logs",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline recovery tools could calm nerves without touching the hospital network.",
+      "shift": "Smaller on-device models allow narrow voice, journaling, and stress-reset tools to run entirely locally with no cloud account, no employer single sign-on, and no central server trail.",
+      "connection": "Devon Carter watches seasoned ER clinicians skip employer counseling altogether because they fear licensing boards or managers could see a record. Off-network pocket aids make a five-minute reset after a hard resuscitation genuinely private — though solo tools still cannot substitute for trusted human peers when grief turns heavy.",
+      "question": "Why does an emergency nurse trust a tool with no Wi-Fi icon more than a counseling line paid for by the hospital?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "vr-coverage-collides-with-insurance-trails",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Covered VR trauma care still leaves a claim trail on employer health plans.",
+      "shift": "As insurers reimburse structured VR therapy modules more broadly, structured recovery sessions become affordable outside hospital walls — yet traditional insurance billing still generates coded claims tied to subscriber records.",
+      "connection": "Even affordable, evidence-based decompression loses appeal in Boston's trauma bay if clinicians worry an employer-sponsored plan or credentialing renewal form might surface a behavioral-health code. Wider coverage expands options on paper while testing whether anonymous firewalls actually hold across billing systems.",
+      "question": "What keeps a responder from trusting a covered therapy option when their hospital also pays for their insurance card?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "smart-scheduling-spreads-heavy-trauma-calls",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated shift tools could balance brutal calls more fairly across crews.",
+      "shift": "Narrow workflow assistants begin coordinating complex shift swaps, acuity rotation, and rest spacing automatically while routing exceptions to human charge nurses.",
+      "connection": "Back-to-back twelve-hour shifts and clusters of severe resuscitation calls leave Devon's veteran nurses sleepless and numb. Fairer automated rotation could spread secondary-trauma load off the most dependable veterans — though software cannot invent missing nurses when three leave in a single month.",
+      "question": "When an algorithm assigns fewer brutal calls to exhausted veterans, who absorbs the extra weight on a short-staffed floor?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "logistics-bots-trim-physical-floor-strain",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Supply robots could take heavy hallway hauling off tired trauma nurses.",
+      "shift": "Supervised hospital logistics and lift-assist robots become routine for moving lab samples, linens, and heavy gear between wards while clinicians handle care and unexpected events.",
+      "connection": "Crowded hallway boarding turns every Boston trauma shift into a marathon of lifting, fetching, and chasing missing trays. Offloading routine hauling frees physical stamina and cuts friction between overworked nurses and paramedics — even though machines still cannot carry the emotional weight of losing a patient.",
+      "question": "Once robots handle heavy trays and supply runs, what quiet space actually exists on the floor to catch your breath?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "anonymous-passes-separate-care-from-hr",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Anonymous digital passes could prove clinician access without revealing names.",
+      "shift": "Civic audit ledgers and portable digital identity pilots make it easier to separate proof of eligibility from personal identity — showing a funder that an authorized worker used a service without logging who walked in.",
+      "connection": "Metro Trauma Center's firewall rule forbids HR managers and licensing boards from ever seeing who seeks mental health support. Verifiable anonymous access lets independent responder funds pay outside counselors honestly while reassuring skeptical Boston nurses and paramedics that asking for help cannot stall a medical credential.",
+      "question": "Who has to audit an anonymous access pass before a veteran trauma nurse believes no manager can trace it back?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "fatigue-wearables-spark-licensing-fear",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Hospital fatigue wearables might look like safety gear to managers and risk to staff.",
+      "shift": "As continuous wearable monitoring expands into workplace wellness and chronic-care programs, hospitals face pressure to spot exhaustion trends early before clinical errors occur.",
+      "connection": "Devon's ER lives with high stigma fear: staff already hide insomnia and flashbacks to protect their licenses. If administrators introduce employer-linked fatigue trackers, veteran responders could read every sleep alert as a paper trail against their fitness for duty — pushing the best staff to quit faster.",
+      "question": "At what point does tracking exhaustion to protect patients make experienced responders feel too watched to stay?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "bay-assistants-speed-turnover-and-intensity",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Smart trauma bays could cut cleanup time while packing losses closer together.",
+      "shift": "Multimodal assistants in controlled clinical sites take over equipment counts, barcode checks, and room-readiness tracking, accelerating how quickly physical bays turn over between urgent cases.",
+      "connection": "Faster room turnover helps crowded Boston emergency departments clear hallway boarding and save incoming lives. Yet the brief quiet minute spent restocking a trauma bay after a tough call sometimes doubles as the only pause nurses get to reset before the next ambulance arrives.",
+      "question": "When automated rooms reset in half the time, what happens to the unwritten pause after a team loses a patient?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "shift-level-aggregates-protect-individuals",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous shift load counts could justify relief floaters without naming anyone.",
+      "shift": "On-device aggregation lets safety teams track group workload spikes — like sustained high-acuity surges or skipped meal breaks — while discarding individual biometric traces and personal logs.",
+      "connection": "Devon needs hard proof to win extra relief staff before veteran clinicians walk out, yet individual surveillance violates the center's strict firewall rule. Shift-wide strain snapshots let teams demand safer staffing after brutal trauma weekends without exposing a single nurse's sleep score or private stress level.",
+      "question": "What number would persuade a hospital board to send relief nurses after a brutal weekend without outing anyone on shift?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "regional-air-transfers-concentrate-hard-cases",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Faster medical transfers could route more critical trauma to flagship ER crews.",
+      "shift": "Denser battery packs and restricted medical air corridors gradually widen rapid hospital-to-hospital transfers for severe emergencies, even while mass urban air travel remains rare.",
+      "connection": "Flagship hubs like Boston's Metro Trauma Center sit at the receiving end of regional rescue networks. More seamless critical transfers save lives across smaller towns, yet they also concentrate the hardest, most emotionally draining cases onto fewer veteran teams already fighting chronic turnover.",
+      "question": "When regional medicine routes the toughest cases to one hub, how does that city protect the responders absorbing every wave?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "surge-alerts-and-quiet-headbands-buy-buffer",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Earlier disaster warnings could let trauma crews stage backup before shifts break.",
+      "shift": "Patchy regional early-warning networks give cooperating hospitals slightly longer notice of heatwaves and multi-incident surges, while ultra-low-power chips run small offline calm-state devices with zero network tether.",
+      "connection": "When Boston crews know a severe heat or respiratory wave is coming two days ahead, Devon can rotate extra floaters and quiet decompression rooms into place before exhaustion tips into flashbacks. Truly offline breakroom gear lets clinicians reset quickly without leaving a single byte on hospital servers.",
+      "question": "How much notice before a rough weekend does an ER team actually need to protect veteran nurses from breaking down?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "neuro-tech-hype-tests-stigma-firewalls",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headlines about instant brain resets could erode trust in anonymous staff care.",
+      "shift": "Even late in the decade, mind-reading and autonomous medical nanobot claims remain frontier hype, yet aggressive workplace neuro-tech marketing can still blur the line between voluntary recovery aids and intrusive monitoring.",
+      "connection": "In an ER where three clinicians leave each month and licensing fear runs deep, pitches for brain-wave dashboards or instant stress-erasing gadgets threaten to backfire sharply. Real retention at Metro Trauma Center depends less on futuristic promises than on protected hours, fair caseloads, and strictly private peer recovery.",
+      "question": "When outside vendors pitch bold neural tools for frontline stress, how do staff tell real support apart from a new compliance check?",
+      "sourceIds": [
+        "trend:restorative-bci:brain-upload-never-2036",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

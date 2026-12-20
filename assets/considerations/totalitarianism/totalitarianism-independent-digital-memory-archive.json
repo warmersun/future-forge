@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "totalitarianism-independent-digital-memory-archive",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "ai-tutors-smooth-over-rewritten-textbooks",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Study tutors could repeat rewritten textbooks in a friendly voice.",
+      "shift": "Where teachers are stretched thin, hybrid human-and-AI tutoring tools take on more routine practice and homework explanations. High-stakes certification still relies on human graders, yet daily lessons absorb whatever text feeds the tool.",
+      "connection": "Students in Olena Savchenko's Eastern European region already receive quietly altered digital textbooks after state orders wiped domestic news archives. When classroom tutors turn those updated texts into conversational answers, young readers may absorb History Distortion effortlessly without ever seeing a blank page or a crossed-out paragraph.",
+      "question": "How does a student notice a deleted chapter when an automated tutor explains the revised version cleanly on the first try?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "bounded-crawlers-spot-silent-page-edits",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Small archive teams could catch more silent edits before pages vanish.",
+      "shift": "Narrow multi-step software workflows take over repetitive monitoring tasks—checking portals, logging changes, and queuing anomalies for human review—without promising unsupervised judgment.",
+      "connection": "Olena's archive woke up one morning to forty years of independent reporting and public court records replaced by blank errors. Automated watchers could flag subtle wording changes on municipal sites earlier, though a shortage of human archivists still limits how fast staff can confirm whether a changed filing is routine correction or erasure.",
+      "question": "When an automated monitor flags hundreds of subtle portal edits a week, who has the judgment to tell censorship from housekeeping?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-chips-let-families-search-archives",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline search tools could unlock pocket archives without alerting firewalls.",
+      "shift": "Smaller models and on-device processors make narrow offline assistants practical on modest laptops and handheld hardware, cutting the need to send every question to a monitored online server.",
+      "connection": "Ordinary students and families blocked by Firewall Cutoff can already struggle to reach diaspora mirrors of Olena's wiped newspapers. Being able to search decades of local journalism stored offline on ordinary micro-SD cards lets residents check what actually happened yesterday without leaving a flagged lookup trail.",
+      "question": "What changes in a family's dinner-table conversation when checking a disputed news event no longer leaves a search query on a monitored network?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "local-mesh-swaps-editions-and-risks-fakes",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Neighborhood sharing could keep old articles moving—without outside checks.",
+      "shift": "Clearer governance experiments for local wireless meshes make short-range community exchange more dependable for offline notices, though they do not guarantee broad, reliable global access.",
+      "connection": "When diaspora archive sites sit behind a national firewall, dorms and neighborhood reading circles may pass deleted editions person to person over local links. That keeps Record Erasure from winning completely, yet it also leaves readers vulnerable to doctored copies whenever nobody can verify the original against an external mirror.",
+      "question": "When an archived newspaper article arrives offline from a neighbor's phone, what makes a skeptical reader believe it was never altered?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "public-ledgers-anchor-dates-not-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Timestamped civic ledgers could prove old records existed—if people trust them.",
+      "shift": "Public-ledger tools are settling into unglamorous procurement and audit work, making it easier for institutions to publish verifiable timestamps and supply proofs without speculative hype.",
+      "connection": "Olena Savchenko wants independent court rulings and newspaper backfiles preserved in a form that cannot be quietly rewritten overnight. Shared timestamping rails across foreign libraries give archivists firmer proof of when an original existed, yet ordinary parents checking a disputed textbook still tend to trust familiar librarians over technical hashes.",
+      "question": "What bridges the gap between a mathematical proof that an article is authentic and a grandparent believing it over evening news?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "standing-funds-steady-diaspora-mirrors",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared emergency funds could rescue wiped archives faster—but unevenly.",
+      "shift": "A few cooperating regions are building standing disaster and response funds with transparent payout rules, though coordination stays regional and political rather than globally automatic.",
+      "connection": "When domestic servers go dark overnight across Olena's region, diaspora groups scramble to pay foreign hosting bills and rescue backups before domains expire. Predictable cross-border response funds could keep mirrors online through sudden crackdowns—yet smaller local histories risk losing out when donor attention moves to the next crisis.",
+      "question": "Which local newspapers and town court archives survive the longest when emergency preservation funding depends on distant priorities?",
+      "sourceIds": [
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "synthesis-tools-outpace-human-verification",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Automated research tools could flood archives faster than staff can check.",
+      "shift": "Broadly capable AI systems spark intense debate in labs, while evidence workflows show that software generates candidates and summaries far faster than humans can verify truth in the field or physical records.",
+      "connection": "As Olena's collective reconstructs wiped court databases and municipal histories from scattered screenshots and diaspora copies, rapid drafting tools help compare claims quickly. Still, verification stays stubbornly human: one misattributed clipping can weaken an entire independent archive's credibility against state History Distortion.",
+      "question": "How does an archive keep its reputation spotless when software can produce plausible summaries ten times faster than staff can check original sources?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "satellite-imagery-backs-up-physical-events",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Routine satellite imagery could keep an outside trace of erased local events.",
+      "shift": "Denser constellations make near-real-time Earth observation ordinary for towns that can pay and act on it, creating external environmental and land-use records far beyond any single domestic server.",
+      "connection": "When state orders delete news stories about damaged bridges, illegal clearings, or flood losses, domestic registries leave no trace behind. External satellite archives help Olena's readers corroborate physical changes on the ground—though imagery still cannot recover courtroom arguments, council votes, or spoken testimony wiped offline.",
+      "question": "Which chapters of a town's recent history stay provable from orbit, and which disappear completely the moment domestic servers are erased?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "id-gates-and-compute-fees-close-open-reading",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Digital ID gates could shrink anonymous access to diaspora libraries.",
+      "shift": "As portable digital IDs expand and computing access stays unequal across bandwidth and budgets, more online portals replace open browsing with verified logins and paid tiers to manage cost and abuse.",
+      "connection": "Olena Savchenko's readers already risk Firewall Cutoff just to double-check a deleted court ruling. If international university archives and news mirrors add mandatory login or identity checks to fend off heavy scraping, ordinary citizens at home lose safe anonymous ways to verify history while well-funded state offices stay logged in.",
+      "question": "When an open foreign library locks its doors behind verified logins to cut bot traffic, who silently loses the ability to read safely?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "local-workshops-keep-offline-readers-running",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local fabrication shops could stretch the life of offline reading hardware.",
+      "shift": "More towns operate agile microfactories for reviewed small spare parts after supply shocks, reducing waits for mechanical housings and mounts though leaving chips and semiconductors tied to global chains.",
+      "connection": "Independent libraries and volunteer reading rooms keeping offline copies of Olena's newspapers rely on aging laptops, drives, and protective cases that grow scarce under trade restrictions. Local shops printing durable enclosures and cooling mounts can keep physical archive kits serviceable longer—even if replacement memory cards still have to slip across borders.",
+      "question": "How long can a community keep an offline archive readable once physical enclosures are easy to mend but memory chips stay scarce?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "regional-alerts-prompt-faster-snapshots",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional warning habits could help librarians snapshot portals before purges.",
+      "shift": "Patchy global early-warning meshes show cooperating regions sharing faster alerts across borders, though action remains strictly voluntary and uneven between states.",
+      "connection": "Domestic media crackdowns across Eastern Europe often arrive in waves, hitting one court portal or newspaper shortly after a neighbor's goes dark. Informal early-warning habits among cooperating foreign libraries could trigger rapid archival snapshots before domestic servers are wiped—yet archives without cross-border peers stay caught off guard overnight.",
+      "question": "When neighboring archives warn each other of a sudden takedown, what decides which local sites get saved before the clock runs out?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "quantum-and-space-hype-leave-vaults-earthbound",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Specialist quantum and orbital clouds won't rescue erased town records.",
+      "shift": "Quantum computing stays confined to narrow cloud-partner niches, and orbital data centers remain speculative marketing rather than municipal infrastructure. Durable public memory remains a practical Earth-bound job.",
+      "connection": "Faced with sweeping Record Erasure, residents sometimes hope futuristic vaults in orbit or quantum networks will place history beyond any regime's reach. In reality, Olena Savchenko's forty years of local newspapers and court filings will survive only through mundane terrestrial drives, paper backups, and cross-border stewards willing to maintain them.",
+      "question": "If no futuristic cloud keeps history permanently out of reach, who carries the quiet daily burden of keeping ordinary copies alive?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cities-old-harbor-infrastructure-bureau",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "subsidence-maps-reorder-bridge-queues",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Public ground-shift maps could push vocal wards ahead in repair queues.",
+      "shift": "As near-real-time satellite monitoring becomes routine for cities that can pay and act, insurers and civic groups gain clearer views of road settling and bridge-approach shifts before street cracks widen.",
+      "connection": "Claire Dubois prioritizes Montreal's Old Harbor repairs across corroded buried mains and frost-cracked overpasses where emergency fixes cost five times more than early patches. Public visibility could unlock preventive funding — or pull crews toward wealthy commuter arteries while quieter corroded mains wait another winter.",
+      "question": "Which Montreal streets win early repairs once hidden ground shifts turn into a public map?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "cold-edge-sensors-keep-human-liability",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Under-bridge sensors could flag frost cracks offline — leaving engineers on the hook.",
+      "shift": "Smaller on-device chips let field monitors filter routine truck vibration from structural anomalies even when ice drops cellular links, while supervised autonomy keeps human professionals accountable for high-stakes calls.",
+      "connection": "Visual inspections in Montreal happen only every few years and miss internal rust hidden inside concrete overpasses. Continuous local alerts could cut inspection blindness — yet every ambiguous amber flag still puts Claire's signature on the line when deciding whether to shut a winter commuter bridge.",
+      "question": "When an overpass sensor cries warning during January rush hour, how much certainty does an engineer need to close the lane?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-crawlers-widen-winter-pipe-bids",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Open-source inspection kits could let smaller Quebec crews bid on buried mains.",
+      "shift": "Shared, repairable robotics designs lower the entry barrier for narrow maintenance and inspection bots, though safety certification still controls who can deploy equipment inside live municipal conduits.",
+      "connection": "Old Harbor's corroded pipes open street sinkholes faster than a tiny inspection team can cover them with costly proprietary rigs. A broader pool of local contractors could cut backlog wait times — while handing Claire fresh oversight work verifying which robots survive freezing brine and silt.",
+      "question": "What keeps a cheaper local pipe-crawling bid reliable inside a century-old harbor main during a spring thaw?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "mapped-shuttles-tighten-overpass-windows",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated transit corridors could shrink overnight windows for bridge checks.",
+      "shift": "As fixed-route autonomy and geofenced shuttles normalize on mapped metro corridors, traffic bureaus grow reluctant to detour sensitive routes for unscheduled lane closures.",
+      "connection": "Harsh freeze-thaw winters chew through Montreal overpasses faster than crews can inspect them by hand. If commuter shuttles depend on uninterrupted mapped approaches over Old Harbor bridges, closing a span for manual concrete sounding may trigger steeper pushback and tighter midnight repair curfews.",
+      "question": "What happens to a cracking overpass when the automated transit lane across it becomes too busy to close?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "civic-ledgers-back-preventive-budgets",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent work logs could defend preventive patches — or slow winter triage.",
+      "shift": "Boring civic ledgers and narrow automated work-order workflows make municipal spending and completion records easier to audit, shifting funders toward milestone proof rather than broad annual lump sums.",
+      "connection": "Emergency repairs after a sudden sinkhole or bridge closure drain Montreal budgets five times faster than catching wear early. Auditable patch records could convince council to protect preventive funds — yet rigid approval steps can bottleneck crews who open an old trench and hit worse rust than planned.",
+      "question": "When auditors pay only for documented patches, how do crews adapt when hidden concrete decay turns out deeper?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-and-scan-review-cut-queues",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Better drone batteries and desk review tools could clear scan backlogs faster.",
+      "shift": "Falling battery costs widen electric inspection flights while supervised multimodal agents organize thermal and imagery logs inside controlled depot workflows. Final field judgment still rests with inspectors.",
+      "connection": "Cold harbor winds drain older drone packs quickly, forcing Montreal inspectors to spend weeks gathering partial overpass scans. Faster cold-weather shifts paired with automated image sorting could expose early rust months sooner — yet blurry salt-crusted concrete still requires a trained eye before crews chip away a deck.",
+      "question": "If desk software flags three hundred minor concrete cracks overnight, which ones get a crew before the next freeze?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "salt-proof-coatings-lag-field-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Promising anti-rust coatings could arrive faster than harsh winter proof.",
+      "shift": "AI-assisted materials screening accelerates shortlists for new sealants and corrosion barriers, while manufacturing scale-up and multi-winter outdoor validation remain slow bottlenecks.",
+      "connection": "Montreal road salt and endless freeze-thaw cycles destroy ordinary concrete patches inside years. Budget committees hungry to slash emergency costs may pressure Claire to bet on lab-touted coatings — risking premature spalling and a costlier redo if real-world ice tests lag behind model claims.",
+      "question": "How many Montreal winters must a new bridge sealant endure before a city bets an overpass on it?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-shorten-sinkhole-barricades",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional workshops could keep discontinued pipe couplings from stalling fixes.",
+      "shift": "Agile microfactories producing limited runs of approved critical spares cut multi-week import delays after disruptions, though structural certification still governs load-bearing bridge parts.",
+      "connection": "Old Harbor inherits buried conduits and harbor-edge joints installed decades apart, where one obsolete fitting can keep a winter sinkhole fenced off for weeks. Faster certified replacements shrink traffic pain and emergency contractor overtime — even when main concrete beams still need standard foundries.",
+      "question": "Which stalled Montreal road closures come from slow digging, and which come from waiting on one obsolete valve or joint?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "private-stress-scans-avoid-plate-tracking",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "On-device structural counts could check busy bridges without tracking drivers.",
+      "shift": "Privacy-preserving sensing aggregates counts and strain signatures on the device instead of archiving continuous raw video, helping agencies separate infrastructure monitoring from routine surveillance — once communities consent.",
+      "connection": "Monitoring Old Harbor overpasses with continuous roadway cameras can quickly draw council backlash from commuters wary of license-plate tracking and automated ticketing. Publishing only aggregate axle loads and deck-vibration summaries lets Claire track hidden bridge fatigue without turning upkeep into surveillance.",
+      "question": "Where does a city draw the line between listening for a cracking bridge and watching the people driving across it?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "district-twins-expose-repair-debt",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Joint thaw warnings and street twins could put hidden repair debt on stage.",
+      "shift": "Partial district operational twins paired with patchy regional early-warning networks let cooperating agencies rehearse flood and thaw impacts ahead of storms, though full-city models stay incomplete and political.",
+      "connection": "Montreal's worst pipe bursts and overpass spalls hit when rapid spring thaws meet decades of unseen rust. Putting combined vulnerability layers on one council map helps defend early fixes — yet it also turns buried engineering debt into a public fight over property values and election priorities.",
+      "question": "Once a combined district model highlights the ten riskiest streets, what happens to businesses along them before repairs start?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "robotaxi-detours-shift-bridge-fatigue",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Autonomous detours around one closure could wear down the next old bridge.",
+      "shift": "Open-road robotaxi zones grow unevenly while ultra-low-power sensing chips appear in narrow industrial niches — leaving unmonitored older spans exposed to shifting traffic patterns.",
+      "connection": "When a hidden corroded main or frost-cracked overpass shuts an Old Harbor artery, software-routed ride fleets can push steady overnight loads onto adjacent aging bridges and side streets never fitted with strain monitors. Low-power chips help extend coverage only where budgets place them before failure hits.",
+      "question": "Who spots accelerated fatigue on a detour bridge once automated fleets quietly double its overnight traffic?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "repair-machines-still-need-veteran-ears",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous patch crews still lean on inspectors who know old concrete.",
+      "shift": "Semi-autonomous rebuild machines expand under human command, while self-healing programmable street materials stay outside real municipal use.",
+      "connection": "Even with mechanized concrete cutters and robotic crawlers working under harsh Montreal winters, half the clues to failing harbor conduits live in the judgment of seasoned engineers who recognize hollow hammer-taps and eccentric legacy blueprints. Retirements leave a blind spot faster than machines fill it.",
+      "question": "What walks out of the Old Harbor bureau when the last engineer who remembers the buried 1960s joints retires?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

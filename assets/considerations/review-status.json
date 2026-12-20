@@ -1,0 +1,9 @@
+{
+  "schema": "future-forge.considerations-review/v1",
+  "themes": {
+    "water": {
+      "status": "approved",
+      "notes": "Phase B pilot approved as Phase C benchmark (4 Quests, 48 Considerations)."
+    }
+  }
+}

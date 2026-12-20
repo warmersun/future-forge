@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "misinfo-sacramento-public-comment-and-local-news-portal",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "legitimate-residents-adopt-ai-drafting-too",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Ordinary neighbors may start using drafting tools that make them sound like bots.",
+      "shift": "Assistive drafting and narrow workflow agents become ordinary tools for households and small businesses, while humans remain accountable for what gets submitted.",
+      "connection": "On California's rural solar and transmission docket, Hannah Cho cannot treat every fluent essay as a paid swarm. Busy homeowners, farmworkers, and retirees may soon use everyday writing aids to polish genuine local worries — meaning blunt AI-style filters risk silencing the exact residents Sacramento hearings are meant to hear.",
+      "question": "Once real neighbors borrow writing helpers to file public comments, what still separates a polished local voice from a fake crowd?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "on-device-checks-reduce-central-tracking",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local device checks could trim bot spam without pooling names in Sacramento.",
+      "shift": "Compact on-device chips make narrow offline and local checks more practical without uploading raw personal records to a central cloud server.",
+      "connection": "Public hearing rules in California forbid forcing workers and whistleblowers onto a public ID registry. Lighter local checks at county libraries or submission browsers could filter basic floods without collecting home addresses and employer ties in one targetable state database — though well-funded swarms can still rent devices to mimic ordinary traffic.",
+      "question": "What can a civic portal confirm right at a resident's device without leaving a trail back to their employer?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "fluent-comment-swarms-outpace-docket-rules",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "More adaptive writing tools may break copy-paste rules and CAPTCHAs alike.",
+      "shift": "Labs debate broadly capable agents while real governance and safety rules lag well behind the pace of everyday automated content creation.",
+      "connection": "Forty thousand distinct, fluent essays hit Sacramento's energy docket in six hours and defeated simple duplicate filters. As automated writing grows even more varied, adding stricter grammar hurdles or endless CAPTCHAs drives away tired working-class voters far more reliably than it slows a rented astroturf campaign.",
+      "question": "When fluent prose stops proving human effort, what civic friction slows down paid swarms without locking out busy residents?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "tamper-evident-dockets-expose-timing-bursts",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Public arrival logs could let local reporters audit swarms without outing speakers.",
+      "shift": "Public offices increasingly adopt ledger-backed administrative rails for ordinary timestamped transparency and audit trails rather than speculative hype.",
+      "connection": "Reporters covering California utility hearings struggle to show whether a sudden wave of opposition came steadily from rural neighborhoods or dropped in coordinated overnight bursts. Tamper-evident docket logs — recording timestamps and verification class without legal names — let Hannah's newsroom publish reproducible audits while keeping whistleblowers anonymous.",
+      "question": "Which docket clues can a public portal publish openly so journalists catch a coordinated burst without exposing any individual resident?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "bigger-grid-buildouts-raise-astroturf-stakes",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Bigger solar buildouts multiply the dollar incentive to fake local support.",
+      "shift": "Utility-scale solar paired with storage scales toward major shares of electricity demand in leading regions, shifting fierce fights onto siting, lines, and permits.",
+      "connection": "Sacramento's rural solar and transmission rule already drew massive synthetic lobbying because major land and grid contracts hang in the balance. Faster regional clean-power buildouts mean more contested county dockets every year — giving well-funded opponents and developers stronger reasons to swamp small local comment portals.",
+      "question": "When clean-energy buildouts scale faster than town-hall budgets, what keeps rural siting dockets from turning into rented echo chambers?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "state-id-pilots-collide-with-anonymous-speech",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable state IDs could tempt officials to drop anonymous public comment.",
+      "shift": "More governments trial portable digital IDs for public services, sharpening political arguments over exclusion risk and state visibility into ordinary citizens.",
+      "connection": "Every fresh bot swarm tempts California lawmakers to demand verified legal IDs before anyone can post on a hearing docket. Yet utility and labor rules rely on farmworkers, linemen, and whistleblowers who risk retaliation if employers link testimony to a home address — putting regulatory neatness squarely against the no-public-ID rule.",
+      "question": "Could a digital credential meant to block fake crowds quietly shrink how many real workers dare speak at a public hearing?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "aggregate-district-summaries-replace-headcounts",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Grouped issue summaries could mute rare local warnings from small canyons.",
+      "shift": "Privacy-preserving aggregation tools let agencies track broad patterns without dumping raw personal data, provided residents consent to the grouping rules.",
+      "connection": "Swamped by forty thousand essays, Sacramento hearing desks may stop counting raw submissions and publish grouped summaries sorted by broad concern. That lowers the payoff of volume flooding and shields speakers' identities, yet clumsy summary buckets can blur away a unique irrigation or wildfire warning raised by just three neighboring ranches.",
+      "question": "When a hearing portal groups thousands of comments by theme, what stops a rare rural hazard from getting rounded down to zero?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-land-maps-anchor-rural-testimony",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Current satellite views could let reporters spot generic, placeless claims.",
+      "shift": "Near-real-time Earth observation serves smaller jurisdictions that can pay, while supervised multimodal tools assist comparison inside controlled review workflows.",
+      "connection": "Paid synthetic comments on Sacramento's transmission rule often recycle vague slogans untethered to real roads, firebreaks, or crop lines. Public satellite imagery lets Hannah Cho's civic newsroom check whether disputed physical claims match actual California parcels — giving genuine local details more weight without demanding anyone's legal name.",
+      "question": "Does tying credibility to map-verifiable details favor longtime landowners over renters and seasonal workers with fewer visible ties?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "cheap-bot-volume-vs-scarce-newsroom-compute",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Cheap cloud floods widen the gap against understaffed civic oversight desks.",
+      "shift": "Inference costs drop overall, yet energy, bandwidth, and specialist staff keep unlimited compute out of reach for smaller public institutions.",
+      "connection": "Campaign contractors can rent bursts of compute overnight to tailor forty thousand essays before Sacramento regulators open their inbox. Meanwhile, local civic newsrooms and public-comment teams run on modest budgets and stretched editors — leaving defenders permanently outnumbered unless public funding matches the cost of reading real testimony.",
+      "question": "When manufacturing fake consensus costs pocket change, who pays for the civic capacity required to read the genuine public record?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "agency-models-reshape-what-comments-count",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Technical grid models could quietly replace messy open public hearings.",
+      "shift": "Partial district operational twins and grid-forming renewable controls improve local planning, though live models remain partial and deeply political.",
+      "connection": "Exhausted by bot-swamped dockets, California utility regulators may lean harder on technical transmission and microgrid models instead of open public testimony. That cuts exposure to synthetic astroturfing, yet risks elevating neat engineering metrics over lived rural stories of smoke, noise, or crop shading that never show up on a grid simulation.",
+      "question": "If an engineering model starts outweighing a flooded comment box, where do neighbors bring concerns the simulation leaves blank?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "nuclear-siting-fights-multiply-docket-pressure",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "New power-plant siting fights could draw even bigger comment floods.",
+      "shift": "First commercial small modular reactors come online only where politics allow, bringing long lead times and intense local trust fights wherever siting dockets open.",
+      "connection": "If California utility dockets expand from rural solar lines into long-horizon power-plant siting battles, the stakes behind public comment portals climb sharply. Each multi-year trust fight invites well-funded national campaigns to flood Sacramento hearings with synthetic essays — drowning out nearby residents worried about water, land, and local safety.",
+      "question": "When a local energy docket turns into a national politics battle, who still keeps space for the families living beside the site?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "exotic-compute-hype-skips-governance-fights",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "New computing hype cannot settle who gets anonymous speech in a hearing.",
+      "shift": "Quantum computing stays confined to specialist cloud niches and orbital data centers remain marketing hype rather than everyday municipal infrastructure.",
+      "connection": "Vendors pitching futuristic hardware breakthroughs still cannot resolve Sacramento's core civic trade-off: welcoming anonymous workers and whistleblowers while blocking rented bot swarms. Even faster terrestrial systems leave Hannah's portal facing the same political choices over privacy, disclosure rules, and lobbyist accountability.",
+      "question": "What hard legal rules about anonymity and paid lobbying stay postponed whenever agencies hold out for a sharper technical filter?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

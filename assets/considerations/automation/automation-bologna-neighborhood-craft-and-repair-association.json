@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "automation-bologna-neighborhood-craft-and-repair-association",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-manuals-cut-shop-paperwork",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Small shop tools could trim night-time paperwork without enterprise fees.",
+      "shift": "Smaller on-device models make narrow drafting and fault-lookup assistants practical locally with minimal cloud reliance, while keeping the human owner responsible for customer quotes, safety calls, and final approval.",
+      "connection": "Marco Ferretti's family repairers, tailors, and bakers in Bologna spend evenings wrestling with invoices, supplier notes, and appliance fault sheets instead of serving customers or resting. Local offline tools could cut administrative drag cheaply — yet owners remain wary of subscriptions that quietly rise once a shop depends on them.",
+      "question": "How much evening paperwork has to disappear before a solo Bologna repairer can actually afford to mentor a young apprentice?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-cobots-shrink-the-entry-price",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Open robotics kits could put repetitive help inside reach of guild shops.",
+      "shift": "If shared, repairable robotics designs mature beyond labs, smaller workshops may build or share narrowly scoped helper machines with replaceable parts instead of buying costly proprietary arms. Safety certification still applies before deployment.",
+      "connection": "Family-run bakeries, tailors, and workshops in Bologna cannot justify enterprise automation prices on their own. Shared open-hardware tooling for heavy dough prep, cutting, or sanding could lower that equipment cost barrier — though tiny historic storefronts still lack floor space and spare cash for safety upgrades.",
+      "question": "If three neighboring Bologna shops shared one modular helper machine, who holds the key when rush hour hits all three at once?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "shuttle-zones-pinch-alley-deliveries",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Mapped city transit lanes could tighten delivery windows for heavy parts.",
+      "shift": "As cities dedicate mapped corridors to automated shuttles and predictable fixed-route service, traffic planners often curb irregular curb stops and unscheduled vans so routes stay smooth.",
+      "connection": "Independent appliance repairers and bakers along Bologna's older portico streets rely on odd-timed vans hauling bulky washing-machine drums, ovens, and flour sacks. Tighter curb rules built for smooth automated transit could slow local restocking while giant fulfillment chains stage small disposable parcels effortlessly outside town.",
+      "question": "When a city street runs smoothly for automated shuttles, does a local repair shop still get ten minutes at the curb to unload a stove?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "booking-agents-steer-foot-traffic-to-chains",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated shopping assistants could send broken-item errands straight to replacements.",
+      "shift": "As narrow multi-step agents begin handling household orders, bookings, and warranty claims automatically, shoppers increasingly click whichever option exposes instant pricing, delivery times, and simple return guarantees.",
+      "connection": "Neighborhood repairers and tailors in Bologna still run largely on phone calls, word of mouth, and window visits. If household assistants compare overnight chain replacements against an opaque offline repair shop, convenience alone could siphon away customers who would otherwise prefer fixing what they own.",
+      "question": "How does a corner repairer show up inside an automated errand queue when their honest quote takes a quick look at the broken machine first?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "ingredient-shifts-squeeze-specialty-bakers",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper fermentation ingredients could widen chains' price edge on daily staples.",
+      "shift": "As precision-fermentation dairy proteins and alternative proteins hit closer price parity in commercial kitchens, large-scale producers can standardize low-cost fillings and baked staples while specialty crafts still source traditional local ingredients.",
+      "connection": "Marco's guild represents specialty food makers and bakeries alongside repair shops and tailors. Lower industrial ingredient costs give automated chains even sharper margins on everyday bread and pastries — forcing Bologna family bakeries to bet harder on recognizable local flavor and fresh street trust.",
+      "question": "When chains drop everyday food prices further, which Bologna customers still walk an extra block for neighborhood craft?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "ledger-receipts-open-public-repair-tenders",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent public tenders could let small guilds bid on city repair work.",
+      "shift": "As simple public-procurement ledgers replace opaque paperwork for municipal funds, cities gain easier ways to track small-ticket maintenance payouts and verifiable warranties across multiple suppliers.",
+      "connection": "Schools, clinics, and public housing across Bologna often buy bulk replacements from giant contractors because managing dozens of tiny family-shop receipts feels messy. Cleaner guild-level tracking could unlock steady municipal repair and tailoring contracts — smoothing cash flow for shops facing uneven walk-in traffic.",
+      "question": "What keeps small Bologna workshops from losing public maintenance contracts simply because one huge vendor handles the paperwork faster?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "microgrid-controls-tame-oven-and-kiln-bills",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Block-level storage could blunt peak power bills for ovens and workbenches.",
+      "shift": "Cheaper battery packs paired with grid-forming inverters make small local microgrids better at shaving afternoon price spikes and keeping equipment running during neighborhood feeder dips.",
+      "connection": "High energy bills already push Bologna's family bakeries, dry-cleaners, and appliance testers closer to shuttering. Shared courtyard storage could cut painful peak tariffs during Emilia-Romagna heatwaves — though historic tiled roofs, shared strata votes, and upfront financing still slow small owners from acting together.",
+      "question": "Who coordinates upfront energy upgrades on a historic Bologna block where half the shops rent from absentee landlords?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "guided-tutors-shorten-apprentice-ramp",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Visual shop guides could help busy masters train newcomers faster.",
+      "shift": "Hybrid tutoring drills and supervised multimodal tool assistants help novices practice diagnostic sequences, wiring checks, and standard measurements between hands-on sessions, leaving subtle craft judgment to experienced humans.",
+      "connection": "In Bologna, aging artisans hesitate to take on apprentices because stopping work to explain basics costs revenue they cannot spare. Practical visual guides could make early weeks productive faster — slowing the loss of local trade skills, though no tablet replaces a tailor's hands reading a stretched seam.",
+      "question": "Which parts of a traditional Bologna trade can a newcomer pick up from a guided bench tool, and which still die if the master retires alone?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-microfactories-revive-obsolete-spares",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "On-demand spare hubs could save working appliances from the curb.",
+      "shift": "If towns operate small microfactories for critical replacement spares after supply disruptions, repair workshops stop waiting weeks for discontinued gears, latches, and brackets from distant factories.",
+      "connection": "Marco's appliance repairers lose jobs whenever a customer hears a single plastic hinge costs half a new machine or takes a month to ship. Fast local parts fabrication cuts downtime against overnight chain replacements — though sealed circuit boards and safety-rated heating parts still depend on willing makers.",
+      "question": "When a small Bologna bench can print a broken bracket in hours, what still keeps modern electronics hard to repair cheaply?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "privacy-safe-footfall-counts-help-small-streets",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Anonymous street counts could help guilds defend curb access — if shared.",
+      "shift": "Privacy-preserving sensors that aggregate counts without raw camera feeds let districts measure real foot traffic and loading pressure while feeding partial digital twins used for city traffic choices. Access to those dashboards still skews political.",
+      "connection": "Automated retail chains already run sharp local demand maps while Bologna shopkeepers rely on gut feel about why foot traffic shifted after a bus detour or delivery change. Shared, camera-free street summaries could help Marco's association argue for better loading bays — if city hall shares the picture with tiny shops too.",
+      "question": "When a city models street flow and delivery pressure, who sits in the room to speak for a corner tailor losing pass-by foot traffic?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "home-robots-stay-limited-so-repair-stays-human",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Smarter homes will still need corner repairers long into the next decade.",
+      "shift": "Even with denser solid-state batteries and smarter controlled-home machines, general-purpose household robots that handle messy chores, crooked floors, or improvisational mending stay out of reach.",
+      "connection": "Tight historic apartments across Bologna — narrow stairs, old plumbing, mixed appliances — are even less friendly to general home robots than model showrooms. Every wave of battery-powered gadgets households buy creates fresh service and repair demand for neighborhood shops capable of adapting past disposable defaults.",
+      "question": "If gadgets grow smarter and denser while messy apartments stay human-scale, how could local Bologna shops turn maintenance into steady pride again?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "cheap-materials-hype-vs-repairable-basics",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of self-healing goods could tempt buyers to keep tossing today's gear.",
+      "shift": "While AI-accelerated screening shortlists tougher alloys and coatings in labs, validation lags behind and futuristic programmable matter that repairs itself remains far off city streets.",
+      "connection": "Bologna's fight against electronic and textile waste faces a steady cultural headwind whenever shoppers expect next year's coated gadget or cheap garment to last forever or cost pennies to replace. Marco's guild still has to win trust through honest local durability, fair spare-parts access, and visible craft skill.",
+      "question": "When headlines promise effortlessly durable goods tomorrow, who reminds neighbors that ordinary repair keeps today's streets alive?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    }
+  ]
+}

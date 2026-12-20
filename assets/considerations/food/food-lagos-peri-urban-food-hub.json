@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "food-lagos-peri-urban-food-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fermentation-ingredients-ease-import-squeeze",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Fermented base ingredients could soften reliance on dollar-priced soy feed.",
+      "shift": "As precision fermentation scales specialty proteins and flavoring molecules in regional supply chains, food makers gain alternatives to volatile livestock inputs — though local taste approval and full-diet replacement remain far off.",
+      "connection": "Chidi Okafor watches beef and poultry double across Lagos whenever imported soy and grain feed spike against the naira. Access to affordable fermentation-based binders and broth bases could ease cost pressure on urban meals — provided shoppers recognize the flavor in everyday stews.",
+      "question": "Which familiar Lagos pantry staple could absorb a new protein ingredient quietly without losing shopper trust?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "school-kitchens-test-alt-protein-first",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Institutional kitchens might adopt affordable protein swaps ahead of street stalls.",
+      "shift": "Plant and fermentation proteins reach price parity first inside bulk canteens, schools, and hospitals, where procurement officers prioritize cost per serving and shelf stability over luxury branding.",
+      "connection": "Working Lagos families will not gamble scarce dinner money on unfamiliar imported substitutes sitting untouched in open-air markets. Steady bulk contracts for school lunches or factory canteens could build everyday familiarity with legume- and microbe-based chunks before retail stalls stock them.",
+      "question": "Does feeding a new protein in schools build trust for family kitchens, or trigger pushback if parents feel bypassed?",
+      "sourceIds": [
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "maternal-monitors-spotlight-iron-gaps",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote clinic kits could turn childhood anemia into a louder supply crisis.",
+      "shift": "As supervised maternal monitors and hybrid telehealth spread through busy clinics, health staff track iron deficits and growth dips earlier and more consistently across low-income neighborhoods.",
+      "connection": "Lagos clinics already report worsening childhood stunting as families stretch plain starch meals without eggs, fish, or beef. Sharper monitoring data could push state health budgets to back affordable peri-urban protein hubs — instead of treating malnutrition only in emergency wards.",
+      "question": "When clinic data links missed protein straight to maternal anemia, does nutrition win transport and power priority?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "battery-drops-cut-diesel-markup",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper storage could shave diesel generator costs off locally made protein.",
+      "shift": "Falling battery prices and grid-forming inverters make solar microgrids steadier through blackouts, letting small processors run evening shifts without burning costly imported fuel.",
+      "connection": "Peri-urban producers outside Lagos price every kilo of poultry, dried fish, or fermented flour around relentless diesel generator bills. Quieter, steadier electric backup removes one big cost wall — though upfront financing still favors well-capitalized industrial parks over tiny co-ops.",
+      "question": "If solar backup cuts diesel bills for local food processors, how much of that savings reaches market-stall prices?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "trust-ledgers-fight-counterfeit-fears",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Verified batch logs could calm counterfeit fears — or squeeze tiny makers.",
+      "shift": "Simple public ledgers and narrow workflow assistants spread into food safety and procurement, making batch origin, fortification levels, and inspection stamps easier for regulators and big buyers to check.",
+      "connection": "Open-air Lagos shoppers stay wary of unfamiliar dry protein powders because adulterated packaged goods have burned households before. Clean verification could unlock consumer trust for cassava-byproduct protein — yet strict digital paperwork could lock out small neighborhood millers.",
+      "question": "How do safety rules stop fake protein packs without pricing honest small-scale Lagos makers out of the market?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "wrapper-screening-speeds-shelf-stable-packs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "New moisture-barrier film claims might outpace affordable Lagos packaging lines.",
+      "shift": "AI-assisted materials screening proposes improved protective barriers faster than manufacturers can validate low-cost, recyclable food-grade rolls for humid climates.",
+      "connection": "Because open-air markets across Lagos lack steady refrigeration, dry protein chunks spoil quickly if humid air leaks past cheap wrappers. Better barrier materials could keep staples fresh on wooden benches — though pricier film wipes out the affordability Chidi's families need, and plastic waste clogs drains.",
+      "question": "When better packaging adds cost per sachet, who pays to keep shelf-stable protein dry without pricing families out?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-language-aids-shape-stew-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Local-language health tools could cut rumors around unfamiliar protein foods.",
+      "shift": "Stronger open medical models and hybrid tutoring spread clearer explanations in local languages, helping community workers discuss diet swaps while still relying on real doctors for diagnosis.",
+      "connection": "Consumer rejection stops many Lagos nutrition launches cold when families hear online rumors calling fermented protein artificial or unsafe. Clear guidance in Yoruba, Igbo, Hausa, and Pidgin from trusted midwives and market associations could bridge that gap faster than corporate billboards.",
+      "question": "Whose voice does a Lagos shopper trust more on whether a new protein chunk belongs in the family stew pot?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "cultured-meat-hype-misses-working-stews",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Expensive lab-grown meat headlines might divert funds from everyday protein.",
+      "shift": "Even as solar capacity grows, high energy loads and slow regulatory approvals keep cultured meat costly and niche — leaving legumes, mushrooms, and fermentation to carry real nutritional volume.",
+      "connection": "Chidi Okafor serves working families already priced out of beef and eggs, where any premium novelty sits unsold. Foreign investors chasing glamorous cultured-meat showcases in Lagos risk pulling credit and attention away from unglamorous, locally liked legume and cassava-peel protein hubs.",
+      "question": "Who loses out when global food-tech funding chases wealthy novelty meat instead of fifty-naira stew protein?",
+      "sourceIds": [
+        "cultured-meat-scale-2032",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "microfactories-keep-dryers-and-sealers-live",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Peri-urban parts workshops could keep local food hubs from stalling on imports.",
+      "shift": "Agile spare-part microfactories and open robotics designs reduce wait times for custom seals, gears, and valves on light manufacturing lines after currency or port delays.",
+      "connection": "Suburban sprawl around Lagos already squeezes livestock land while jammed ports stall foreign machine parts for weeks. Local fabrication helps small extrusion and drying lines stay running on cassava peels and spent grain — keeping shelves filled instead of sending prices spiking again.",
+      "question": "Which breakdowns force a Lagos food hub to shut down for weeks, and how many could local workshops fix overnight?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "denser-batteries-stay-steep-for-stalls",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Premium cold-chain batteries might serve export parks before open-air markets.",
+      "shift": "Denser solid-state packs and longer-duration storage scale beyond pilots, yet steep upfront capital keeps them concentrated in wealthy industrial zones and corporate distribution chains.",
+      "connection": "Retail coolers remain fragile luxury assets along sprawling Lagos highways where power trips daily. Uneven battery access reinforces why Chidi's food hub cannot wait for universal cold chains — shelf-stable, dry protein still decides whether low-income children eat iron and protein every week.",
+      "question": "If cold chains arrive first in wealthy malls, does dry protein stay the real lifeline for working-class Lagos?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "transit-splits-keep-informal-markets-jammed",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "New transit corridors could speed rich enclaves while jammed food roads stall.",
+      "shift": "Uneven open-road autonomy and restricted medical drone corridors roll out inside affluent, mapped districts long before dense informal streets and heavy produce traffic.",
+      "connection": "Highway gridlock already adds steep transport and spoilage markups to meat, eggs, and fish moving into Lagos neighborhoods. Faster elite mobility leaves peri-urban haulage trucks stuck in the same queues — making compact, nearby food production more valuable as suburbs keep paving farmland over.",
+      "question": "When high-tech logistics skip congested market roads, who pays the hours stuck between farm hub and cooking pot?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "miracle-food-claims-test-public-patience",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Frontier tech promises might distract donors from ordinary stew affordability.",
+      "shift": "Even late in the decade, nanoscale tool breakthroughs stay niche and fusion power remains research-only rather than becoming cheap municipal energy for everyday food processing.",
+      "connection": "Lagos families cannot feed growing children on decade-away promises of effortless abundance while eggs and beef stay out of reach. Steady investment in safe byproduct fermentation, reliable local mills, and culturally familiar taste still decides whether malnutrition falls on street corners.",
+      "question": "When big headlines promise effortless future power or miracle sensors, who defends the budget for affordable nutrition this rainy season?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

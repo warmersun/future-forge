@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "totalitarianism-urban-civic-rights-watch",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "automated-workflows-stall-worker-paperwork",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated office checks could sideline workers without a named decision-maker.",
+      "shift": "Narrow agentic workflows increasingly handle municipal permits, booking requests, and HR screening with humans stepping in only for exceptions. Routine denials happen faster and leave less room to ask why.",
+      "connection": "In Timur Bekov's Central Asian industrial city, residents already fear job firing or travel bans without ever seeing a judge. If factory rosters and community-hall bookings run through automated flag checks, lawful safety-committee members could lose shifts or hall permits silently before anyone can challenge the error.",
+      "question": "Who can a factory worker ask for an explanation when a booking or shift vanishes inside an automated queue?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "mapped-shuttles-log-shift-change-corridors",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Sensor-lined shuttle routes could turn the walk between shifts into a record.",
+      "shift": "As cities normalize fixed-route driverless shuttles along mapped corridors, operators rely on dense street sensors, boarding passes, and route logs to keep service predictable. Unmapped side streets lose traffic share and investment.",
+      "connection": "Workers heading to Timur's neighborhood meetings already navigate live facial-recognition cameras and transit-card tracking on every major corner. If industrial plants tie shift commutes to mapped automated shuttles, arriving near a community hall along the corridor becomes effortless to log and harder to separate from ordinary travel.",
+      "question": "What happens to casual conversations after work when every reliable ride home runs along a mapped, sensor-heavy lane?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "edge-chips-keep-checks-local-for-both-sides",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "On-device processing could speed gate checks—and offline worker records.",
+      "shift": "Smaller models running on local chips reduce the need for constant cloud links, allowing narrow field tools to operate reliably even in disconnected buildings. The same convenience lowers friction for both institutional checkpoints and private notes.",
+      "connection": "When Timur Bekov's factory safety reps avoid connected apps out of Dragnet Surveillance fears, offline tools let them log broken ventilation or unsafe lifts without sending queries over monitored networks. At the factory gate, though, local chips also keep automated matching running smoothly even during internet slowdowns.",
+      "question": "Does keeping processing off distant servers protect workers' meeting notes, or simply make local checkpoints less dependent on the network?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "local-mesh-norms-ease-and-flag-gatherings",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Clearer neighborhood mesh rules could aid lawful groups—and spotlight radio use.",
+      "shift": "Experiments in spectrum governance make short-range local mesh tools more practical for neighborhood alerts and disaster notices, though they do not offer universal invisible coverage and stay sensitive to local radio rules.",
+      "connection": "Clinic volunteers and union safety reps in Timur's city hesitate to text about meeting times over cellular towers linked to phone sniffers. Clearer local mesh practices could let blocks pass routine safety updates off-grid, yet unusual bursts of peer-to-peer radio traffic outside a community hall could draw Retaliation Exposure of their own.",
+      "question": "When ordinary neighbors start using short-range mesh for weather or water alerts, does lawful civic organizing blend in better or stand out more?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-audit-dues-and-expose-donors",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent dues ledgers could build trust—while testing member anonymity.",
+      "shift": "As public-procurement and fund ledgers become routine civic infrastructure, small organizations gain straightforward ways to prove money was spent honestly. Greater visibility can reduce embezzlement while making donor patterns easier to inspect.",
+      "connection": "Timur's mutual-aid clinics and workplace safety committees rely on pooled worker dues that must stay credible without putting contributors at risk. An auditable ledger could reassure skeptical newcomers that funds go strictly to legal safety gear, yet any trace linking wallets to real payrolls invites sudden blacklisting.",
+      "question": "How can a neighborhood mutual-aid fund prove every coin is accounted for without revealing who paid into it?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-merge-work-and-transit-access",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "One portable city ID could link a transit freeze straight to a paycheck.",
+      "shift": "Cities piloting portable digital identities promise faster access to clinics, transit, and public benefits—yet critics warn that design choices are political, and a single flag can exclude residents across multiple services at once.",
+      "connection": "Ordinary participants in Timur Bekov's city already dread frozen transit cards and abrupt job dismissals triggered by automated attendance logs. Merging transit passes, clinic vouchers, and employer credentials into one digital ID raises the cost of attending even a lawful neighborhood safety meeting.",
+      "question": "When one digital credential opens both the bus turnstile and the factory gate, who can afford to risk a false alarm?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "summary-sensors-offer-safer-hazard-counts",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "On-device summaries could track crowds without saving every face.",
+      "shift": "Privacy-preserving sensing tools aggregate counts locally so operators receive totals instead of raw video dumps. Real protection still depends on community consent and whether authorities agree to delete raw feeds.",
+      "connection": "Community halls and factory clinics in Timur's city need basic headcounts for fire codes and oxygen supplies without exposing visitors to automated blacklisting. Summary-only sensing could help break Civic Chill if residents verify no identities are stored—yet skeptical workers will doubt the promise if street cameras keep recording outside the door.",
+      "question": "What proof would factory workers need before believing a room counter actually discards faces instead of hiding a second log?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "screened-materials-reach-shops-unevenly",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New optical textiles may stay pricey long after labs shortlist them.",
+      "shift": "AI-accelerated materials screening helps researchers shortlist novel coatings, alloys, and fabrics faster, but pilot manufacturing lags digital models and early batches remain costly and uneven.",
+      "connection": "Timur's workers look for everyday clothing, eyewear, or shielded sleeves that preserve dignity and blend into ordinary factory commutes. Even if better optical-pattern or RF-blocking materials appear in trade catalogs, steep prices and strict workplace dress codes could leave shift laborers stuck with standard gear while managers buy upgrades.",
+      "question": "If everyday privacy-friendly workwear costs a week's wages, who actually ends up protected on the walk to the union hall?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "district-twins-spot-unusual-footfall",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "District traffic models could make an extra evening gathering stand out.",
+      "shift": "Partial city operational twins merge sensor feeds and maps to manage flooding, congestion, and utilities. Because full replicas remain political and incomplete, what gets modeled often reflects agency priorities.",
+      "connection": "Around Timur's industrial zone, predictable shift-change traffic creates a baseline rhythm across bus stops and clinic blocks. As municipal offices adopt district models to optimize routes, an extra cluster of footfall near a community center on a Tuesday night reads as an anomaly worth checking—even when the meeting is entirely lawful.",
+      "question": "Who decides what counts as a normal neighborhood gathering once city planners track baseline footfall block by block?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "shop-floor-vision-documents-both-risks-and-talks",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Smart factory assistants could prove safety faults—and log breakroom talks.",
+      "shift": "Supervised multimodal agents and repairable open-robotics kits expand inside controlled factories and warehouses to flag defects and guide maintenance, while human supervisors stay in charge of exceptions.",
+      "connection": "Timur Bekov's safety committees struggle to prove ignored hazards when supervisors dismiss verbal complaints. Always-on shop-floor vision tools could produce hard records of leaky seals or jammed guards that help workers argue their case—yet the same cameras might capture who pauses beside a machine to discuss union safety rules.",
+      "question": "Who controls the archive when a factory's safety assistant records both the broken press and the workers warning each other about it?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "longer-power-removes-unmonitored-gaps",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Longer backup power could erase the quiet hours during outages.",
+      "shift": "Expanding multi-hour energy storage and niche ultra-low-power sensing chips let infrastructure keep basic sensors operating reliably through grid dips that once forced brief shutdowns.",
+      "connection": "In older districts of Timur's industrial city, rolling power cuts and drained batteries once created occasional evening windows when street cameras dimmed and phone sniffers slowed. Better backup power helps clinics stay lit and elevators stay safe, yet it also smooths away the last unplanned gaps in continuous street logging.",
+      "question": "How does daily civic trust shift when neighborhoods gain steadier electricity but lose the occasional unrecorded hour after dark?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "compute-gaps-split-privacy-across-districts",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Uneven metro tech could leave factory blocks under heavier logging.",
+      "shift": "Autonomous ride zones spread unevenly across wealthy corridors, and cheaper inference still hits limits of energy, bandwidth, and skilled maintenance—keeping broad free access to protective tools out of reach.",
+      "connection": "While upscale business districts negotiate strict privacy rules around newer transit zones, industrial neighborhoods like Timur's rarely have legal leverage or local engineers to audit automated tracking systems. Without broader parity, everyday civic freedom risks becoming a neighborhood perk rather than a citywide right.",
+      "question": "Why might residents in an industrial ward accept street tracking conditions that wealthier metro neighborhoods quietly push back against?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

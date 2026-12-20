@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "weather-maryvale-district-cooling-coalition",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "heat-maps-pressure-walkup-rents-insurance",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Public heat maps could raise insurance pressure on unshaded apartments.",
+      "shift": "As denser satellite observation lets small cities, insurers, and buyers track block-level surface heat season by season, older unshaded properties may face higher premiums or repair scrutiny before cooling upgrades are funded.",
+      "connection": "In Phoenix's Maryvale district, concrete walk-ups and mobile-home parks still radiate 40-degree heat long past midnight. If sharper thermal maps mark those blocks as chronic liabilities, landlords might pass rising insurance costs into rent or sell rather than retrofit aging apartments.",
+      "question": "When satellite heat maps make hot apartment blocks impossible to ignore, who pays for cooling upgrades without displacing renters?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "evening-battery-savings-miss-renters",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cheaper home batteries might cut power bills only for owners.",
+      "shift": "Falling battery prices make shifting cheap midday electricity into expensive evening hours more realistic for homeowners and newer complexes. Fire safety, recycling, and upfront loans still keep renters locked out of storage savings.",
+      "connection": "Fixed-income seniors in Maryvale shut off aging window air conditioners during steep evening rates to avoid utility debt or eviction. If better-off Phoenix households ride out peak pricing with stored solar power, public pressure on high evening tariffs could fade for those still renting.",
+      "question": "What happens to electric-bill politics in Phoenix if homeowners dodge evening peak rates while apartment renters still pay them?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "utility-aid-workflows-skip-submetered-homes",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated bill-relief apps might still stall mobile-home tenants.",
+      "shift": "Narrow workflow assistants can speed routine cooling-bill applications and AC repair vouchers while routing unusual cases to human staff. Households with shared meters, cash landlords, or missing papers often land in the slowest review queues.",
+      "connection": "Rosa Delgado works with pensioners across older Maryvale apartments and mobile-home parks where informal submetering hides who actually owes the utility bill. Faster digital intake could relieve standard ratepayers immediately while leaving the hardest-hit tenants waiting through a heat dome.",
+      "question": "Which Maryvale households risk falling into the slow exception pile once cooling-aid enrollment relies on automated checks?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "telehealth-flags-heat-meds-before-blackouts",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote nurse check-ins could spot high-risk seniors before heat domes hit.",
+      "shift": "Hybrid telehealth and stronger open local-language medical tools make it easier for clinic teams to review older patients taking heart or blood-pressure drugs that worsen heat strain — provided phones and power stay on during severe weather.",
+      "connection": "Emergency dispatchers in Phoenix currently learn about overheating Maryvale apartments only after a fatal call arrives. Bilingual remote reviews could help Rosa's coalition flag vulnerable seniors early in June, yet every check-in link still fails if a neighborhood transformer trips at dusk.",
+      "question": "How does a bilingual clinic check-in change summer safety for seniors who turn off their AC quietly to save money?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "desert-solar-growth-leaves-old-transformers-hot",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Abundant regional solar might not stop local transformer trips.",
+      "shift": "Rapid solar buildout paired with grid-forming inverters can steady regional daytime power supply across leading regions. Even so, local distribution wires and aging street transformers govern whether individual blocks stay energized at peak load.",
+      "connection": "Maryvale heat waves already trip neighborhood transformers during late-afternoon cooling surges, cutting fans and fridges during 35-degree nights. Big statewide solar announcements could brighten utility headlines while leaving older west-Phoenix feeders one hot evening away from blackout.",
+      "question": "If Arizona generates plenty of daytime solar power, why might a Maryvale block still lose electricity at five in the afternoon?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "wearable-heat-alerts-raise-privacy-hesitation",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Wearable care loops might reach willing seniors while missing distrustful ones.",
+      "shift": "Chronic-care programs are likely to pair wearables with clinic escalation more often, letting nurses review rising strain before emergency visits. Participation still hinges on comfort with constant health tracking and clear rules on who sees the data.",
+      "connection": "Isolated Maryvale seniors often avoid calling paramedics until heatstroke is advanced out of fear of hospital bills or losing housing independence. Opt-in wearables could save lives during multi-week heat waves — yet renters worried about scrutiny may simply leave them in a drawer.",
+      "question": "What keeps an isolated senior from wearing a heat monitor even when it could alert paramedics hours sooner?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "cool-coatings-claims-outpace-desert-trials",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "New reflective coatings could outpace proof under Phoenix dust and glare.",
+      "shift": "Faster digital materials screening will shortlist more radiative paints and window films, yet real-world weathering, dust buildup, and pilot manufacturing still lag laboratory claims by years.",
+      "connection": "Maryvale's coalition looks closely at passive coatings to drop indoor heat in aging concrete walk-ups and metal mobile-home roofs without running up electric bills. If unverified coatings lose reflectivity after one dusty Arizona summer, rebates and tenant trust evaporate together.",
+      "question": "Who tests whether a promised cooling paint still bounces heat away after a full summer of Phoenix dust storms?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "clinic-robots-miss-hot-walkup-stairs",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Supervised care robots may ease hospitals but not third-floor walk-ups.",
+      "shift": "More clinics and hospitals may adopt supervised logistics and lift-assist robots to relieve staff during seasonal surges, while messy, unmapped private apartments remain beyond reliable home automation.",
+      "connection": "When multi-week Phoenix heat waves pack emergency rooms, better hospital workflow could help clinicians keep pace. Still, Rosa Delgado's hardest gap sits inside hot stair-only Maryvale apartments where checking on a dizzy pensioner depends on neighbors and outreach volunteers on foot.",
+      "question": "If automated helpers lighten hospital hallways during a heat wave, what still makes door-to-door checks inside old walk-ups hard to staff?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "aggregate-heat-alerts-protect-tenant-privacy",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Privacy-first indoor alerts could win access where cameras never would.",
+      "shift": "Better on-device aggregation tools let neighborhood programs spot threshold warnings without streaming constant personal occupancy or lifestyle data. Community consent still determines whether households agree to participate.",
+      "connection": "Maryvale renters facing utility debt and eviction risks have strong reasons to refuse landlord-accessible smart thermostats or trackers inside their rooms. Simple opt-in alerts that share only an agreed danger threshold with trusted outreach teams could open doors currently kept shut.",
+      "question": "Who should receive a warning first when an apartment crosses a dangerous nighttime heat line — a neighbor, a nurse, or the landlord?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "phoenix-microfactories-revive-old-ac-units",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spare-part shops might rescue broken window units mid-heat-wave.",
+      "shift": "Regional microfactories producing approved critical spares can shorten downtime for aging machines after supply snags. Complex sealed parts like compressors and refrigerants still require licensed technicians and standard inventories.",
+      "connection": "Older window air conditioners across Maryvale break right at peak July demand, leaving fixed-income seniors waiting weeks for discontinued mounts, fan shrouds, or vents. Faster local parts could return rooms to safe temperatures days sooner — if landlords or programs pay for the repair call.",
+      "question": "When an old window AC breaks on a 42-degree afternoon, is the bigger barrier a missing part or the wait for someone authorized to fix it?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "utility-storage-shifts-shutoff-rate-fights",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Longer grid storage could ease peak outages while raising rate disputes.",
+      "shift": "Denser battery packs and longer-duration storage mixes scale beyond pilots, yet heavy capital requirements mean wealthier utility zones adopt them first while households still debate who bears the upgrade costs on monthly bills.",
+      "connection": "In Phoenix, protecting Maryvale from blackouts and protecting pensioners from utility shutoffs pull in opposite directions if grid-storage investments lift base electric rates. Stronger reliability helps everyone during heat domes — unless higher bills make even more families switch cooling off.",
+      "question": "How does a cooling coalition judge grid upgrades that prevent blackouts while adding dollars to a fixed-income power bill?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "future-home-tech-hype-delays-shade-and-fans",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Future home-robot and energy headlines might distract from basic shade.",
+      "shift": "Even as household helper robots advance in tidy test homes and clean-energy research draws attention, effortless chores and cheap municipal fusion remain far from low-income streets.",
+      "connection": "Maryvale's concrete apartments and mobile-home parks cannot wait a decade for speculative energy breakthroughs or generalist home helpers to look after seniors. Distant optimism risks starving practical summer budgets for courtyard shade, reliable backup fans, and human wellness visits.",
+      "question": "What ordinary cooling fix gets postponed every time Phoenix leaders wait for a cheaper, effortless future breakthrough?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

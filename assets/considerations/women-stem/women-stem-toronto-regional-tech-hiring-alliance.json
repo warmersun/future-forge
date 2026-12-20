@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-stem-toronto-regional-tech-hiring-alliance",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "human-review-norms-challenge-early-cutoffs",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Accountable-human norms don't catch women dropped before the shortlist.",
+      "shift": "Across the late 2020s, designs keeping humans accountable overtake hands-off automation slogans, pushing software buyers toward visible exception reviews and clearer decision ownership.",
+      "connection": "Priya Subramanian's twenty Toronto partner firms receive thousands of engineering applications per role, so recruiters only read whoever survives the automated first pass. Putting a human hiring manager at the final interview stage satisfies oversight slogans on paper while opaque vendor models still quietly bury resumes carrying maternity gaps or women's-college clubs.",
+      "question": "When a human manager sees only the top fifty of five thousand resumes, does human oversight catch unfair drops—or simply polish the filter's output?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "ai-tutors-widen-non-traditional-applicants",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "New learning paths add women engineers faster than old filters recognize them.",
+      "shift": "Hybrid human-and-AI tutoring and smaller offline study tools make structured coding and engineering drills easier to complete outside traditional four-year programs, though high-stakes certification still relies on human graders.",
+      "connection": "More women returning after career breaks or retraining outside classic computer-science degrees may apply to Toronto alliance firms with genuine project skills. Yet automated screeners trained on ten years of mostly male hires still downgrade non-standard paths automatically—shrinking the talent pool right as training widens it.",
+      "question": "What happens to Toronto's engineering workforce when learning opens wider, while hiring filters still reward only the last decade's resume shape?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "audit-receipts-test-trade-secret-shields",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Tamper-evident audit logs could pressure vendors hiding behind trade secrets.",
+      "shift": "Simple public-ledger tools move into procurement and compliance workflows, making it easier to log that checks occurred without publishing every proprietary detail behind a system.",
+      "connection": "Third-party hiring vendors serving Priya's twenty Toronto firms routinely refuse independent bias testing by claiming scoring formulas are trade secrets. Buyers expecting verifiable audit receipts can raise pressure for outside fairness checks—though a clean stamp still means little if the vendor picks easy test cases.",
+      "question": "If hiring vendors agree to publish verifiable fairness-audit receipts, who gets to design the test resumes tough enough to expose hidden penalties?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "auto-applications-swell-screening-queues",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated job applications might push busy teams toward harsher cutoffs.",
+      "shift": "Narrow multi-step agents take over routine form-filling and submissions, lowering the effort of applying widely while forcing receiving teams to manage much larger inbound queues.",
+      "connection": "Small recruiting teams in Priya's Toronto alliance already cannot read five thousand resumes per engineering opening manually. If candidate-side bots double or triple volume overnight, panicked firms may tighten keyword cutoffs and auto-reject rules even harder—penalizing genuine applicants with parental-leave gaps alongside automated spam.",
+      "question": "When software makes firing off fifty applications effortless, who pays the price of stricter automated screening—the bots, or returning women engineers?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "frontier-agent-hype-deepens-black-box-use",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Broad-agent sales pitches may tempt lean firms to automate even more cuts.",
+      "shift": "Debates over broadly capable lab agents fuel vendor promises of end-to-end autonomous workflows, even while high-stakes governance and safety evidence lag far behind marketing.",
+      "connection": "Time-pressed software and hardware startups across Toronto feel real budget pressure to shrink recruiting overhead. Persuasive pitches promising autonomous ranking beyond basic resumes could hand deeper selection rounds to opaque black-box tools—scaling old ten-year gender bias invisibly before internal audits ever catch up.",
+      "question": "When a recruiting vendor promises an end-to-end agent that saves two staff weeks per hire, who checks whether skilled women quietly disappear from the finalists?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "portable-work-badges-challenge-date-gaps",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Verified skill badges could soften career gaps—or invent a new gatekeeper.",
+      "shift": "Portable digital identity and credential pilots expand across cities and employers, bringing both smoother portability and fresh exclusion risks whenever rules favor only selected issuers.",
+      "connection": "For experienced women engineers returning from maternity leave or arriving in Toronto from abroad, verified project credentials could prove real coding ability without spotlighting calendar gaps. Still, if alliance firms trust only pricey or dominant badge platforms, capable builders from smaller labs or community projects face a brand-new proxy barrier.",
+      "question": "If portable work credentials start replacing chronological resumes, who ensures caregivers and newcomer engineers aren't shut out of earning the right stamp?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "private-aggregates-ease-fairness-testing",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Privacy-preserving summaries could spot group bias without exposing profiles.",
+      "shift": "Better on-device aggregation and cryptographic proofs reduce the need to pool raw personal records, though affected communities still have to trust and consent to how summaries are compiled.",
+      "connection": "Priya's alliance operates under strict privacy expectations while trying to measure whether twenty partner firms drop women engineers unfairly. Aggregate audit tools could expose systemic penalties around parental-leave wording or women's-college clubs without forcing candidates to hand over sensitive personal disclosures—if firms actually act on the numbers.",
+      "question": "How can a Toronto hiring alliance catch hidden bias against women without demanding intrusive personal data from every applicant in the queue?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "multimodal-demos-swap-in-new-proxies",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Automated video or task screens might drop paper bias while adding camera bias.",
+      "shift": "Multimodal agents capable of parsing video, voice, and live tool work spread inside controlled workplaces with supervision, expanding evaluation options while creating fresh interpretation pitfalls.",
+      "connection": "Alliance firms replacing PDF resumes with recorded demos or sandbox walkthroughs may surface talented engineers previously missed by keyword models. Yet automated grading of voice pace, background noise, or speaking style can sneak brand-new proxies around accents, caregiving homes, and presentation norms straight back into fast screening.",
+      "question": "When twenty Toronto firms trade paper resumes for recorded technical demos, which old biases fade—and which new ones quietly slip onto the camera?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "audit-costs-split-big-and-small-firms",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Fair-screening costs could divide big software employers from lean hardware shops.",
+      "shift": "Cheaper inference does not erase disparities in compute, engineering hours, and governance budget, keeping advanced tooling uneven across organizations of different sizes.",
+      "connection": "Across Priya's regional alliance, large Toronto software firms can more easily fund live anonymized coding sandboxes and regular third-party bias stress-tests for thousands of applicants. Smaller hardware companies facing tight margins may stay stuck on cheap off-the-shelf resume rankers—leaving fair screening uneven inside one shared city talent pool.",
+      "question": "Inside an alliance mixing major software employers with small hardware firms, who pays to keep fast, fair engineering evaluation affordable for everyone?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "specialist-hype-copies-narrow-pedigree-lists",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Frontier lab prestige might tighten degree checklists for ordinary jobs.",
+      "shift": "Specialist quantum and optimization workloads mature inside narrow cloud-partner niches, fueling prestige hiring narratives that rarely match everyday software or systems roles.",
+      "connection": "Toronto sits next to major research hubs where flagship labs prize rare credentials and unbroken publication streaks. When ordinary software and hardware firms copy those elite job templates inside automated screeners, experienced women returning from parental leave or switching from adjacent industries get filtered out even for practical build roles.",
+      "question": "When a few flagship labs chase rare specialist pedigrees, why do ordinary Toronto engineering postings end up copying the same narrow checklist?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "care-pauses-stay-part-of-2030s-careers",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Family care gaps won't vanish even if home robots improve by 2034.",
+      "shift": "By the mid-2030s, general household robots handle only controlled chores rather than messy, unpredictable caregiving; real family pauses for children and aging relatives remain an ordinary part of careers.",
+      "connection": "Resume screeners trained on ten years of mostly male uninterrupted work histories quietly treat parental leave as a risk signal across Priya's twenty partner firms. Because domestic tech will not erase caregiving pauses next decade, any fast automated tool that penalizes calendar gaps keeps locking qualified women engineers out of interviews.",
+      "question": "If family care pauses remain an ordinary feature of engineering careers in the 2030s, why do automated ranking tools still treat an unbroken timeline as neutral?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "niche-hardware-raises-cost-of-false-drops",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Specialized edge hardware roles make silent rejections hurt employers longer.",
+      "shift": "Ultra-low-power sensing chips enter specialized device niches, favoring practical embedded engineering judgment that generic web-software keyword checklists struggle to recognize.",
+      "connection": "Hardware firms inside Toronto's hiring alliance already share high-volume software screeners calibrated on past mass hires. When embedded talent runs tight, letting opaque keyword tools silently discard experienced women from adjacent labs or non-traditional paths leaves critical engineering seats unfilled for months.",
+      "question": "When a fast resume filter drops an experienced hardware engineer for an unconventional career path, how long does the team stay short-staffed before noticing?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "misinfo-warsaw-cross-border-verification-newsroom",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "faster-sky-checks-still-cost-newsroom-cash",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Quicker satellite imagery speeds checks — mostly for desks that can pay.",
+      "shift": "Denser Earth observation constellations make timely surface imagery more routine for paying buyers, while cheaper satellite links widen remote sensor reporting.",
+      "connection": "Marek Nowak's tiny Warsaw desk spends hours comparing rooflines, weather, and smoke against stale maps while three hundred border-crisis clips arrive every hour. Faster commercial passes could cut geolocation backlogs sharply, yet recurring licensing fees often put the sharpest frames out of reach for small independent Eastern European newsrooms.",
+      "question": "When fresh satellite proof goes to the highest bidder, which independent newsrooms stay stuck checking yesterday's maps?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "automated-triage-eases-strain-without-replacing-editors",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Duplicate triage could spare tired reporters without clearing every judgment call.",
+      "shift": "Narrow multi-step agents sort routine intake and flag repeat items while keeping a human editor responsible for exceptions and final release.",
+      "connection": "Small fact-checking teams in Warsaw face heavy burnout screening nonstop streams of recycled archive videos and edited clips. Supervised triage could pull familiar duplicates aside automatically so editors focus on genuinely new border footage — yet parking borderline clips unseen risks missing a vital eyewitness report from an overlooked town.",
+      "question": "Which incoming crisis clips can software safely set aside in a duplicate queue, and which still demand a reporter's eyes right away?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "border-reporters-capture-proof-offline-first",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline capture tools keep timing clues intact — yet raise witness risk.",
+      "shift": "Clearer community-mesh rules and smaller on-device chips help field tools work more reliably away from damaged cell towers and steady broadband.",
+      "connection": "Raw border-crisis clips often bounce across several phones before reaching Warsaw, stripping away time and device clues along the way. Offline-first capture and local relay tools could preserve cleaner origin details closer to the lens — though carrying specialized gear or relay hardware can draw unwanted scrutiny to ordinary eyewitnesses.",
+      "question": "When mobile networks fail along a border corridor, how much extra field gear can an eyewitness safely carry just to preserve proof?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "shared-provenance-logs-cut-duplicated-checks",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Shared verification logs could stop three newsrooms from checking one clip thrice.",
+      "shift": "Boring ledger-backed record trails gain traction for auditable timestamps and custody logs across public and cooperative workflows without hype.",
+      "connection": "Verification teams across Warsaw, Berlin, and Kyiv often repeat the same shadow and landmark checks in separate email threads while false versions race to millions of views. Shared provenance logs let cooperating desks record exact match results and edit history once — turning hours of solo effort into reusable cross-border evidence.",
+      "question": "When rival newsrooms share one verification trail, how quickly do they trust another editor's sign-off under breaking-news pressure?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "claims-of-perfect-fakes-strengthen-denial-tactics",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Hype about flawless fakes makes genuine eyewitness clips easier to dismiss.",
+      "shift": "Prominent lab debates over broadly capable AI amplify assumptions that synthetic media can mimic anything effortlessly, even while reliability and governance lag.",
+      "connection": "Marek's biggest crisis risk is not only publishing a fake; it is watching authentic border-crisis footage lose credibility when bad actors wave away real evidence as 'AI-generated.' Loud hype about effortless fabrication turns ordinary video compression glitches into ready-made excuses that erode public belief in documented events.",
+      "question": "Once audiences assume any clip might be fake, what plain detail still persuades a skeptical reader that a real event occurred?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "vision-tools-speed-frame-checks-under-review",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Automated frame checks cut hours of hunting — and invite rubber-stamping.",
+      "shift": "Supervised vision-and-language tools run structured comparisons inside controlled work areas, though open-world reliability still requires human verification.",
+      "connection": "Cross-checking signs, concrete blocks, and seasonal trees across three hundred hourly videos drains Warsaw's tiny team. Controlled visual-comparison helpers could flag recycled archive frames and lighting mismatches in minutes — yet look-alike towns and subtle edits can lure exhausted editors into trusting a fast wrong verdict.",
+      "question": "When a comparison tool flags a breaking clip as 'likely recycled' in ten seconds, how hard is it for a tired editor to challenge it?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "pooled-crisis-funds-stabilize-small-desks",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Standing regional funds could keep verification teams staffed between surges.",
+      "shift": "A few regions maintain standing cross-border response funds with transparent rules — still rare, yet demonstrating pooled reserves can outlast ad-hoc grants.",
+      "connection": "Small desks like Marek Nowak's often run on short-term grants that fade once headlines cool, driving reporter burnout and lost verification skill before the next border crisis erupts. Pooled regional support covering archive storage, satellite passes, and rotating night editors could keep cross-border fact-checking steady — if governance rules shield independence.",
+      "question": "When crisis verification relies on pooled cross-border funds, what keeps editorial independence intact from contributing governments?",
+      "sourceIds": [
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "protecting-witness-locations-while-proving-origin",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Hiding witness coordinates can weaken the public proof readers want to see.",
+      "shift": "On-device aggregation and privacy-preserving proofs reduce raw exposure of personal streams, while still requiring community consent before deployment.",
+      "connection": "Confirming a crisis clip came from a real street corner without exposing an eyewitness's window or phone identity is a daily trade-off in Warsaw. Privacy-preserving proof tools could help desks publish verified clips more safely — yet redacting visible landmarks leaves skeptical audiences questioning proof they cannot inspect themselves.",
+      "question": "How much location detail can a newsroom mask to protect an eyewitness before skeptical readers refuse to trust the clip?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "displaced-witnesses-lack-verified-camera-credentials",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Camera credentials could leave displaced witnesses treated as second-class sources.",
+      "shift": "Portable digital ID and crisis-shelter documentation pilots expand where legitimate authority exists, while exclusion risks persist for displaced populations.",
+      "connection": "If platforms and broadcasters privilege footage stamped with registered identities or press credentials, witnesses filming from temporary shelters or border crossings may see genuine clips discounted automatically. Marek's newsroom faces a growing split between authenticated agency feeds and uncredentialed locals holding the only lens on the ground.",
+      "question": "If public trust narrows to credentialed cameras only, whose crisis stories drop straight out of the news cycle?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "verification-bottleneck-shifts-to-human-signoff",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Faster software still hits a wall at finite human sign-off capacity.",
+      "shift": "Compute grows cheaper yet stays unequal in bandwidth and skilled staff; automated tools propose leads far faster than humans can validate them in the field.",
+      "connection": "Cheap generation lets rumor networks flood Eastern European feeds with fresh variations, while a small Warsaw newsroom still holds finite editor hours to verify each claim with ground sources. Even subsidized cloud compute cannot substitute for calm, rested journalists deciding whether a single rushed mistake will wreck hard-won trust.",
+      "question": "When automated screens flag a hundred questionable clips a minute, how does a five-person desk pick the three worth publishing?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "shared-regional-baselines-spot-recycled-damage",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared district baselines catch recycled clips — outside mapping blind spots.",
+      "shift": "Patchy cross-border early-warning meshes and partial district infrastructure models strengthen shared baselines between cooperating regions without universal coverage.",
+      "connection": "Warsaw editors often lack up-to-date baseline maps of border bridges, depots, and weather stations when crisis footage lands. Shared regional baselines could expose recycled older clips almost immediately when a landmark already differed months earlier — yet towns outside cooperating agreements stay blind spots where rumors gain hours of head start.",
+      "question": "Which border towns fall outside shared mapping agreements, leaving their emergencies easiest to distort with recycled footage?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "frontier-custody-pitches-skip-small-newsrooms",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Exotic custody demos leave small newsrooms short on unglamorous basics.",
+      "shift": "Early quantum-link trials connect tightly scoped research endpoints and orbital data centers stay speculative marketing — neither becomes ordinary newsroom gear.",
+      "connection": "Conference showcases tout futuristic space-hosted clouds and quantum-secured custody links, yet Marek's Warsaw desk still fights hourly backlogs on ordinary phone video stripped across chat apps. Chasing headline-grabbing hardware risks pulling modest media budgets away from night-shift editors, witness safety, and shared archive work.",
+      "question": "When funders chase futuristic custody pilots, which unglamorous basics — night editors, archive checks, witness safety — go short?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "radicalization-sheffield-youth-digital-outreach-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "safeguarding-triage-keeps-slang-human",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated school safety flags might still dump coded gaming jokes on counselors.",
+      "shift": "As safeguarding teams lean on assistive flagging tools to scan referrals faster, human reviewers remain accountable for ambiguous language — meaning subtle humor, sarcasm, and local slang keep piling onto stretched staff desks.",
+      "connection": "Tariq Mahmood meets Sheffield parents whose fourteen-year-olds moved from casual gaming banter into extremist meme channels within weeks. If automated flags miss coded slang while over-reacting to ordinary lobby jokes, families could lose patience with real alerts just when a recruiter closes in.",
+      "question": "What happens to a Sheffield teen's willingness to open up when an ordinary lobby joke triggers a formal safeguarding call home?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "home-screen-tutoring-shifts-after-school-hours",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Self-paced homework apps could leave teens spending even more afternoons alone online.",
+      "shift": "Where hybrid human-and-AI tutoring fills routine study drills, teenagers may complete more homework solo on bedrooms screens rather than in shared study rooms, while freeing teachers to focus scarce live hours on mentorship.",
+      "connection": "The three Sheffield teens Tariq worked with started out simply looking for friends after school in open gaming servers. More solitary screen study could lengthen the quiet window recruiters use — unless local schools redirect freed teacher time into real after-school clubs.",
+      "question": "If routine homework moves onto personal screens at home, where do shy Sheffield fourteen-year-olds bump into local peers after school?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "on-device-checks-raise-the-bar-on-privacy",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Families might expect teen safety tools to run locally without uploading private chats.",
+      "shift": "As smaller models make on-device safety helpers practical, teens and youth workers may increasingly reject cloud monitoring that archives chat logs on distant servers, turning trust and consent into the decisive hurdle.",
+      "connection": "Sheffield's Outreach Hub already operates under a firm lesson: keyloggers and blanket bans drive teens straight into hidden encrypted apps. Local phone warnings could lower fear of parental spying — yet even an on-device nudge can backfire if a fourteen-year-old reads it as a sneaky tracker.",
+      "question": "What makes a warning inside a gaming app feel like a heads-up from a trusted mate instead of an adult snooping over your shoulder?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "vr-therapy-expands-while-lobbies-stay-open",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Funded VR support sessions could grow beside unmoderated gaming hangouts.",
+      "shift": "As health insurers and clinics reimburse structured VR therapy modules for anxiety and social withdrawal, youth support services may gain new tools to reach hesitant teens — while commercial entertainment headsets stay completely separate.",
+      "connection": "Recruiters in Sheffield target isolated teenagers who feel awkward in school hallways and crave supportive older voices. Reimbursed guided sessions could help some anxious teens rebuild confidence early, yet ordinary hangout servers remain wide open where 'big brother' recruiters still wait.",
+      "question": "When structured support moves into clinics' headsets while casual lobbies stay unmoderated, which space ends up shaping a teen's week?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "automated-school-notices-bury-quiet-warnings",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Routine attendance workflows might turn early parent contact into ignorable alerts.",
+      "shift": "As multi-step workflow assistants take over attendance tracking, club sign-ups, and safeguarding paperwork, schools may clear routine forms faster while routing only obvious exceptions to staff.",
+      "connection": "Parents arriving at Tariq Mahmood's Sheffield hub are often stunned because nobody flagged a shift until their teenager was already deep inside invite-only extremist groups. Faster automated paperwork could catch dropped clubs sooner — or numb parents with routine pings until a genuine plea gets missed.",
+      "question": "When school updates arrive as automated check-in notices, what makes a busy Sheffield parent pause and actually talk with their teenager?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "transparent-grant-rails-favor-measurable-clubs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent youth-grant audits might reward big counts over quiet prevention.",
+      "shift": "As councils and charities adopt tamper-evident ledgers for procurement and grant tracking, funders may demand clearer proof of how prevention money is spent — strengthening accountability while weighing heaviest on small local hubs.",
+      "connection": "Keeping Sheffield teens out of violent extremist networks relies on slow, trusting evenings at neighborhood youth clubs before overt threats ever appear. Transparent records could reassure skeptical families that the hub isn't running secret watchlists, yet prevention is hardest to count on a spreadsheet.",
+      "question": "How can a neighborhood youth club in Sheffield show its value to auditors when success looks like a teenager who never gets groomed?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "agent-hype-blurs-supportive-voices-online",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Broadly capable chat companions could make genuine human grooming harder to spot.",
+      "shift": "As labs debate broadly capable agents and headlines swing between excitement and alarm, teenagers may grow used to confiding daily frustrations in responsive software voices — without clear norms on who stands behind an online chat.",
+      "connection": "Extremist recruiters in Sheffield win trust quickly by acting like warm, attentive older brothers after school. In a culture where teens treat empathetic chat replies as normal companionship, counselors and parents face an even blurrier line between harmless venting and deliberate isolation.",
+      "question": "When teenagers grow comfortable opening up to chatty online personas, does spotting a manipulative recruiter become harder or easier?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "aggregate-lobby-alerts-test-youth-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Anonymous pattern summaries could flag raid waves without archiving teen DMs.",
+      "shift": "As privacy-preserving aggregation reduces the need to dump raw logs, schools and community platforms may track coordinated spikes — like sudden invite-link raids — while keeping individual conversations off central dashboards, provided communities consent.",
+      "connection": "Tariq's hub must spot fast jumps from public gaming servers into private extremist rooms without triggering a privacy backlash among South Yorkshire gamers. Sharing only agreed summary patterns could win space to act earlier — if teens truly believe their private jokes stay unread.",
+      "question": "Who would a Sheffield gamer need to sign off on a safety tool before believing it only counts patterns and isn't logging their chats?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "verified-age-ids-push-holdouts-off-main-servers",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Portable digital ID checks could clean up big lobbies while shrinking safer options.",
+      "shift": "As cities and online services trial portable digital IDs, platforms may require verified sign-ins to keep anonymous adult recruiters out of youth spaces — while political fights over exclusion leave privacy-wary or undocumented teens on the outside.",
+      "connection": "Tariq's team knows heavy-handed gatekeeping can backfire by pushing teens straight onto unmoderated encrypted apps. Stronger verification could deter throwaway recruiter accounts in mainstream games, yet also lock out fourteen-year-olds whose parents refuse to link real identities to after-school hobbies.",
+      "question": "If mainstream gaming servers require verified digital IDs, where do teens who can't — or won't — verify end up hanging out on Friday nights?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "paid-moderated-spaces-widen-safety-gap",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Safer moderated gaming clubs might quietly become a perk only some families afford.",
+      "shift": "Even as software inference grows cheaper, bandwidth, hardware, and trained moderation keep high-trust digital access unequal — letting better-funded schools and private clubs shield their members while open free spaces carry heavier risk.",
+      "connection": "Extremist recruiters search massive public lobbies specifically because that is where lonely teens with no paid alternatives gather. If safer, actively moderated communities cluster behind subscription fees, Sheffield's public youth outreach hub ends up carrying even heavier demand on tight council budgets.",
+      "question": "What happens to a city's open gaming spaces when calm, moderated lobbies quietly turn into a paid family subscription?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "regional-alert-sharing-tracks-migrating-slang",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared alert networks could tip counselors off to new pipelines days earlier.",
+      "shift": "As cooperating regions link patchy early-warning meshes, safeguarding teams may trade notices on emerging campaigns before they cross borders — though uneven participation means local follow-through is never automatic.",
+      "connection": "The recruitment funnels pulling Sheffield teenagers rarely begin locally; coded memes jump from city to city far faster than one counselor can read every server. Earlier regional heads-ups could give Tariq's team context before a trend hits school benches — or stir false alarm if outside threats are misread.",
+      "question": "When an alert arrives about a recruitment drive from another region, how can counselors warn local families without sparking curiosity among teens?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "always-on-headset-chips-outpace-consent",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Low-power sensors tucked into everyday headsets could normalize silent monitoring.",
+      "shift": "As niche ultra-low-power sensing chips fit into small consumer gadgets on tiny battery budgets, narrow local event detection may quietly arrive inside gaming gear and school devices before families agree on clear boundaries.",
+      "connection": "Trust inside Sheffield's youth outreach hub breaks the moment teenagers feel watched during ordinary after-school play. Built-in local detectors could offer discreet warnings against rapid grooming patterns — yet if they arrive unannounced inside hardware, backlash could send gamers straight back into hidden channels.",
+      "question": "Once safety sensing disappears silently inside the headset itself, who decides when a teenager gets to play completely unobserved?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

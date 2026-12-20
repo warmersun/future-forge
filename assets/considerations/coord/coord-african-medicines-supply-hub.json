@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "coord-african-medicines-supply-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "faster-sequencing-moves-export-panics-earlier",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Faster outbreak sequencing could shrink lead time before borders freeze.",
+      "shift": "Hours-not-days pathogen sequencing at equipped clinics and mobile sequencing vans let health teams identify emerging respiratory strains sooner — though expert interpretation and public response still govern what happens next.",
+      "connection": "Dr. Amina Osei coordinates supplies for twelve countries where foreign governments can freeze exports with 24 hours notice once domestic cases rise. Earlier strain detection gives Nairobi a welcome head start on pooled buying — yet can also trigger defensive supplier hoarding days earlier.",
+      "question": "When faster sequencing warns everyone at the same hour, who secures factory slots first and who gets caught by export bans?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "automated-booking-speeds-rival-bidding",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Faster automated ordering could accelerate panic bidding across borders.",
+      "shift": "Narrow multi-step software tools increasingly handle routine procurement forms and logistics bookings with humans supervising exceptions — speeding paperwork well ahead of physical factory output.",
+      "connection": "Duplicate panic orders already push prices for masks, oxygen valves, and fever drugs five times higher during outbreaks affecting Amina's hub. Automated booking could cut delays inside Nairobi's twelve-country tender desk, yet richer buyers using faster tools may sweep up scarce factory runs even more abruptly.",
+      "question": "What happens to a pooled buying pact when individual ministries can place competing automated spot orders in seconds?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "procurement-ledgers-expose-double-booking",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Shared order ledgers could make duplicate panic buying visible sooner.",
+      "shift": "Low-hype shared ledgers gain ground in public procurement, giving buyers and auditors verifiable views of allocated funds and delivery commitments without relying on rumor.",
+      "connection": "Member governments abandon Nairobi's pooled agreements once shelves bare because nobody can see real global inventory or trust whether confirmed shipments were diverted. Transparent order logs could cool duplicate bidding and expose mid-transit cancellations — if national ministers accept visibility when domestic pressure mounts.",
+      "question": "If twelve member nations can see every incoming shipment in real time, does trust hold during a shortage or spark louder fights over priority?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "remote-triage-shifts-clinic-demand",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote triage could stretch scarce masks and drugs in connected towns.",
+      "shift": "Hybrid remote consultations and stronger open local-language clinical aids become normal where connectivity and validation exist — keeping milder cases out of crowded wards, while blackouts still isolate last-mile clinics.",
+      "connection": "Hospitals across Amina's twelve countries face empty shelves as respiratory surges pack emergency rooms. Steering mild cases to supervised remote advice could slow clinic consumption of protective gear and antivirals — while widening the gap between connected capital hospitals and power-strapped rural posts.",
+      "question": "Which clinics benefit first when remote triage relieves crowding, and which still run bare during a power outage?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-protect-buffer-depots",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Steadier backup power could make regional medicine stockpiles safer to hold.",
+      "shift": "Falling battery pack costs and grid-forming inverters let clinics and warehouses ride through grid outages more reliably, though safe recycling and fire management remain ongoing duties.",
+      "connection": "When sudden export freezes cancel orders mid-transit, Dr. Osei's hub cannot afford to lose scarce antivirals or powered oxygen supplies already sitting in Nairobi depots to a regional blackout. Cheaper, resilient storage lowers spoilage risk and makes larger pre-positioned member reserves more practical to finance.",
+      "question": "If holding larger local buffers gets safer from power cuts, which member governments are willing to fund stocks in quiet years?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "hospital-bots-cut-phantom-stockouts",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Supervised warehouse tools could trim ghost stockouts in capital hospitals.",
+      "shift": "Hospitals and logistics depots adopt more supervised supply-moving robots and multimodal inventory tools inside controlled buildings, while messy field sites remain human-run.",
+      "connection": "Panicked buyers across twelve nations duplicate orders partly because nobody has clean counts of what sits in regional storerooms. Better supervised tracking inside Nairobi and partner-capital depots could cut miscounted shortages — while rural clinics still wait on manual phone tallies from overworked nurses.",
+      "question": "When capital warehouses know their exact stock down to the box, how does the hub avoid starving smaller clinics whose counts lag behind?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "pooled-response-funds-win-earlier-slots",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Standing regional funds could book factory runs before panic prices spike.",
+      "shift": "A few regions build standing cross-border response funds on transparent rails, replacing frantic crisis appeals with pre-funded procurement authority — though global coordination stays patchy.",
+      "connection": "Late emergency payments leave Nairobi watching confirmed orders vanish whenever foreign export restrictions kick in. A funded regional pool lets Dr. Osei hold firm advance deposits alongside wealthier blocs — yet member treasuries still face voter pushback over locking cash in a shared fund between outbreaks.",
+      "question": "What keeps twelve finance ministries paying into a joint outbreak fund after three quiet years without a major surge?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "local-spares-hubs-cover-valves-not-drugs",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional microfactories could cover oxygen valves sooner than medicines.",
+      "shift": "More regional towns run short-run microfactories for approved critical replacement parts after supply shocks, though full independence across complex consumer and medical goods remains distant.",
+      "connection": "Sudden border closures leave Amina's hospitals waiting on both simple connectors and active antiviral drugs. Local fabrication hubs could turn out certified valve adapters, mask frames, and ventilator clips in days — while active drug molecules still hinge on overseas factories and slower licensing.",
+      "question": "If local workshops shield hospitals from spare-part bans, what bargaining leverage still leaves member states exposed on core medicines?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "screening-outpaces-drug-and-valve-approvals",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Faster design screening could outrun safe testing of emergency substitutes.",
+      "shift": "AI-assisted screening shortlists candidate materials, membranes, and compounds much faster than before, yet pilot manufacturing, wet-lab verification, and safety validation remain the real bottleneck.",
+      "connection": "When export bans empty shelves across twelve countries, desperate hospitals face pitches for rushed local filter media and substitute parts. Faster discovery widens long-term options — yet issuing unvalidated valves or unapproved formulations under outbreak pressure risks trading stockouts for unsafe care.",
+      "question": "When wards are already out of standard gear, who carries liability for clearing a fast-tracked regional substitute?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "alert-meshes-cut-both-ways-on-hoarding",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Earlier global outbreak alerts could prompt faster domestic export bans.",
+      "shift": "Patchwork global early-warning meshes improve shared alerts among cooperating regions, yet never guarantee an automatic coordinated supply response when political pressure spikes.",
+      "connection": "Better shared warning feeds can help Amina's hub route pooled stocks to rising hotspots before every hospital panics at once. At the same time, sharper visibility into looming demand can tempt producing-nation leaders to announce 24-hour export freezes before Nairobi's cargo leaves the runway.",
+      "question": "How does a regional procurement hub share outbreak signals early without tipping off suppliers to shut their borders sooner?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "resilience-gap-favors-wealthy-stockpilers",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Richer health blocs could lock in smarter forecasts and denser reserves first.",
+      "shift": "Even as inference gets cheaper and denser, safer battery packs scale beyond pilots, capital, energy, and specialist skill gaps keep wealthier buyers well ahead of cash-strapped public systems.",
+      "connection": "Dr. Osei's twelve-country pool already competes with wealthier governments for the same limited factory lines. If rich-nation depots pair sharper forecasting tools with longer-lived backup storage first, Nairobi faces an even steeper bid war whenever the next fast-moving respiratory surge starts.",
+      "question": "When wealthier blocs can predict and store faster than regional coalitions, what protects fair access for clinics with thinner budgets?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "medical-flights-stay-tiny-next-to-bulk-cargo",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Air-corridor headlines still cannot replace trucks, docks, and customs.",
+      "shift": "Restricted medical air corridors remain niche trials for urgent small loads, and quantum advances never turn physical cargo into teleported freight — leaving bulk logistics bound to ordinary transport.",
+      "connection": "Small delivery craft might shuttle test swabs between Nairobi hubs and cut-off clinics when outbreaks spike, yet masks, oxygen cylinders, and fever-drug pallets still depend on cleared customs lanes, working ports, and reliable trade agreements that survive a foreign border freeze.",
+      "question": "When small drone drops draw all the headlines, who keeps ordinary cross-border freight agreements working for heavy medical cargo?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:specialist-quantum:teleport-never-2036"
+      ]
+    }
+  ]
+}

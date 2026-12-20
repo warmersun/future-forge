@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cities-omonia-concrete-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "thermal-maps-shift-rents-and-insurance",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Block-level heat maps could push rents higher on shaded streets first.",
+      "shift": "As near-real-time satellite monitoring becomes routine for cities that can pay and act, insurers, lenders, and landlords gain clear block-by-block views of summer heat exposure.",
+      "connection": "Nikos Papadopoulos measures Omonia sidewalks staying above 36°C well past midnight. Public thermal maps could steer cooling grants to the hottest concrete blocks — yet they can also drive up insurance costs and rents on newly shaded avenues, pushing older fixed-income residents back into hot top-floor flats.",
+      "question": "Who ends up priced into the hottest top-floor apartments once every block's night heat shows up on a map?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-warnings-ride-out-brownouts",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local alert relays could still reach seniors when July power lines trip.",
+      "shift": "Smaller on-device chips and clearer community radio-mesh rules help neighborhood hubs share warnings during outages. Human follow-through still determines whether isolated residents actually move to cooler spaces.",
+      "connection": "Because Omonia transformers run near their July load ceiling, peak heat waves risk rolling blackouts just when apartments stay oven-hot past midnight. Resilient local alerts can keep warning chains alive — though a screen notification means little to a frail elder on a fifth floor without someone knocking on the door.",
+      "question": "If the neighborhood grid trips at midnight, who physically checks on the hottest top-floor flats?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "telehealth-spots-heat-stress-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote clinic calls could catch heatstroke early — without cooling a room.",
+      "shift": "As hybrid telemedicine spreads where links hold and supervised workflows route exceptions to clinicians, doctors may check high-risk seniors daily during heat waves. Physical recovery still fails in blackouts or overheated bedrooms.",
+      "connection": "Top-floor concrete flats in Omonia never cool down overnight, sending older adults to Athens hospitals with heatstroke. Remote check-ins could spot dangerous dehydration before an emergency — yet telling someone to rest indoors offers little help when their flat stays hotter than the street.",
+      "question": "What good is an earlier medical warning if a patient has nowhere cooler inside their own block to recover?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-shave-july-peaks",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Lower battery costs could ease evening transformer strain — where space allows.",
+      "shift": "Sliding battery prices make building-level storage more realistic for shifting daytime electricity into oppressive evening hours. Fire safety, recycling, and tight property ownership still decide which buildings install packs.",
+      "connection": "Under Omonia's transformer load ceiling, Nikos cannot solve summer heat by plugging in more heavy air conditioners. Small shared batteries could trim evening spikes for cool rooms and clinics — yet landlords of aging Athens apartment blocks rarely invest in upgrades that mainly cut tenants' bills.",
+      "question": "Who pays for battery backup in a concrete rental block when tenants carry the health risk and owners hold the roof?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "grid-forming-hubs-hold-cooling-centers",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Solar microgrids could keep community cooling rooms open through outages.",
+      "shift": "Expanding solar buildouts and spreading grid-forming inverters let local microgrids stay stable and restart independently after regional feeder trips, though uneven siting still decides which districts get them first.",
+      "connection": "When surging window AC units trip aging transformers in Omonia, pharmacies, corner clinics, and public cooling rooms go dark together. Resilient rooftop solar hubs could give dense concrete blocks a reliable nighttime refuge — raising new questions about overnight staffing, crowding, and who stays welcome after dark.",
+      "question": "When a neighborhood cooling hub stays lit during a blackout, who decides how many residents get to sleep inside?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "wearables-turn-night-heat-into-triage",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Home health wearables could warn clinics before overnight heat turns lethal.",
+      "shift": "Continuous wearable monitoring paired with stronger open local-language clinical aids lets care teams spot rising strain between visits — though liability, validation, and data-consent rules still govern real-world rollout.",
+      "connection": "Heatstroke hits older Omonia residents quietly while dark concrete walls radiate heat through the night. Earlier alerts in Greek could help municipal outreach teams direct mobile cooling aid to the highest-risk flats first — provided seniors trust that health readings will not affect rents or insurance.",
+      "question": "How much personal health data should a resident have to share just to stay on a heat-wave check-in list?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "reflective-coatings-face-alley-glare-tests",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "New cooling paints might arrive faster than honest proof in narrow alleys.",
+      "shift": "AI-assisted materials screening brings more candidate radiative coatings and reflective surfaces toward pilot scale, while outdoor durability, dirt buildup, and field validation lag lab promises.",
+      "connection": "Omonia's tight concrete streets have little room for mature shade trees, making reflective roofs and asphalt tempting. Yet a bright coating tested in an open lab can bounce blinding glare and extra heat onto second-floor apartment balconies — or lose performance fast under city dust and traffic grime.",
+      "question": "Who lives with the glare and bounced heat when a narrow street tries a reflective coating before field trials finish?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "private-indoor-counts-win-renter-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Anonymous indoor heat logs could unlock access to reluctant rentals.",
+      "shift": "On-device aggregation lets environmental sensors share block-level temperature extremes without exposing household occupancy or daily routines. Residents still must agree to what sits inside their homes.",
+      "connection": "Top-floor flats in Omonia trap the worst nighttime heat, yet tenants and small shopkeepers may reject city heat monitors if they fear occupancy checks or landlord retaliation. Publishing aggregated block curves could reveal deadly pockets while respecting household privacy.",
+      "question": "What keeps a landlord from ignoring dangerous heat readings once block data stops naming specific flats?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "regional-pools-back-longer-storage",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Shared climate funds could tie cooling aid to strict grid-peak rules.",
+      "shift": "Where cooperating regions build standing climate-response funds and longer-duration storage mixes expand, emergency money shifts from ad-hoc relief toward pre-agreed peak-shaving investments — still unevenly across cities.",
+      "connection": "Omonia sits under a hard July transformer load ceiling where every added window AC makes neighborhood blackouts likelier. Access to pooled regional cooling funds could finance longer-run storage and passive shade — while tying Athens's heat office to strict performance audits during brutal August streaks.",
+      "question": "Would older downtown wards trade quick window-AC subsidies for pooled funding tied to passive cooling targets?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "district-twins-expose-waste-heat-dumping",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Alley airflow models could reveal whose AC units overheat the neighbor next door.",
+      "shift": "Partial district operational twins connect available sensor and map data to show micro-climate impacts across blocks. Full-city live models remain partial and politically contested.",
+      "connection": "In dense concrete Omonia, window AC condensers dump hot exhaust straight into stagnant alleys and neighboring bedrooms. Once district models make that spillover visible, cool-air choices shift from private appliance purchases into tense block-level arguments over who gets to vent heat where.",
+      "question": "When one apartment cooling itself measurably heats the flat across the alley, whose comfort takes priority?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "care-robots-stay-in-cooled-clinics",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Elder-care robots expand in clinics while hot walk-ups still rely on neighbors.",
+      "shift": "Supervised care-assist robots handle narrow logistics inside controlled hospitals, while general household robots capable of messy everyday chores remain frontier territory even in the mid-2030s.",
+      "connection": "Many older Omonia residents live alone in cramped walk-up concrete flats with no lift and no cross-breeze. Even as clinics add assistive machines inside air-conditioned wards, checking hydration and opening shutters during a 40°C night still depends on family, neighbors, and human outreach teams.",
+      "question": "Why does care technology still arrive inside air-conditioned hospitals years before it helps seniors on hot fifth floors?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "frontier-power-hype-delays-plain-shade",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of limitless future power could stall ordinary shade this summer.",
+      "shift": "Even late in the decade, commercial municipal fusion and self-healing programmable building surfaces remain research headlines rather than street-ready upgrades.",
+      "connection": "Facing Omonia's transformer ceiling and deadly midnight heat, decision-makers may feel tempted to defer unpopular street closures, awnings, and passive roof retrofits while waiting for abundant power or smart facades to erase the problem. Older residents bear every summer lost to waiting.",
+      "question": "Who defends slow, ordinary shade canopies when distant headlines promise effortless power and self-cooling walls?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

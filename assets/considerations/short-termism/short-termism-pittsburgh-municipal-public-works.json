@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "short-termism-pittsburgh-municipal-public-works",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-scans-put-bridge-deck-wear-on-ballots",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Public surface maps could turn ignored bridge wear into campaign issues.",
+      "shift": "As denser constellations make frequent local environmental monitoring routine for cities that can pay and act, watchdogs and insurers may track shifting pavement and riverfront subsidence between election years instead of waiting for official inspection cycles.",
+      "connection": "Denise Kowalczyk watches forty aging Pittsburgh bridges and buried water mains lose funding to headline-grabbing parks before each vote. Visible external maps make decay harder for council to hide — though officials may still respond with fast cosmetic deck patches before election day instead of replacing rusted bearings underneath.",
+      "question": "When surface maps put structural wear on every voter's phone, does that fund deep truss repairs or just fresher asphalt before election day?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "supervised-intake-speeds-inspection-reports",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cleaner cost memos could strip away the excuse of messy engineering files.",
+      "shift": "Narrow workflow assistants can organize forms and draft routine summaries while keeping qualified humans accountable for judgment calls. Municipal departments may convert buried technical reports into plain-dollar budget comparisons far more quickly.",
+      "connection": "At Pittsburgh Municipal Public Works, Denise's inspection backlog doubled in five years partly because councils tune out dense truss and pipe spreadsheets during rushed budget votes. Clearer, faster failure-cost memos sharpen the choice in public hearings — yet they still cannot force an elected leader to trade a ribbon-cutting for an invisible bearing.",
+      "question": "Once council members can see the tenfold cost of delay in one plain sentence, what still keeps them from voting for the repair?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "fixed-shuttle-lanes-spotlight-corroded-spans",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Mapped transit shuttles could force load checks on selected older bridges.",
+      "shift": "As geofenced driverless shuttles normalize on fixed mapped routes, transit agencies and their insurers are likely to require strict corridor certification and predictable structural ratings before approving daily service.",
+      "connection": "Pittsburgh relies on dozens of aging crossings linking commuters across valleys and rivers. If high-visibility shuttle corridors demand prioritized steel reinforcement on a handful of showcase spans, Denise's department could win urgent funding there — while quieter neighborhood bridges and older buried mains fall further behind the backlog.",
+      "question": "When mapped shuttle routes pull bridge money onto flagship crossings, who speaks for the quiet commuter spans left off the map?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "open-inspection-bots-shrink-excuse-to-defer",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper inspection bots could find more cracks faster than budgets fix them.",
+      "shift": "Open robotics kits are lowering the barrier for small, repairable maintenance tools, even though safety certification still applies before deploying hardware around live traffic or public infrastructure.",
+      "connection": "Lane closures and high contractor bids give Pittsburgh leaders an easy reason to skip deep checks on aging trusses and century-old water mains. More affordable inspection tools could expose hidden corrosion early without choking commuter traffic — yet uncovering twice as many urgent faults can sharpen public anger if capital budgets stay raided for new parks.",
+      "question": "What happens to taxpayer trust when cheaper inspections make an invisible backlog twice as loud without adding a dollar to repair it?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "civic-ledgers-tie-bond-cash-to-hidden-work",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Auditable bond accounts might calm voters tired of invisible cost overruns.",
+      "shift": "Transparent procurement ledgers are becoming ordinary civic rails for tracking public funds and milestone completion, shifting expectations away from lump-sum trust toward block-by-block proof.",
+      "connection": "Pittsburgh voters hesitate to approve infrastructure bonds when they cannot tell whether maintenance dollars actually fixed buried pipes or disappeared into ballooning change orders. Verifiable milestone records could rebuild support for unglamorous bridge and main work — though every hidden century-old snag caught on a public ledger could also fuel campaign attacks.",
+      "question": "Does public line-by-line tracking give voters confidence to pass maintenance bonds, or turn routine repair surprises into election scandals?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "district-twins-turn-delays-into-commuter-bills",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "District models could show commuters exactly which bridge closure hits them.",
+      "shift": "Partial operational twins let cities link local sensor and map data to rehearse flood and traffic disruptions, though full city-wide live replicas remain incomplete and shaped by local politics.",
+      "connection": "Deferred maintenance feels abstract to Pittsburgh voters until a rusted truss closes a river crossing and doubles the morning commute. District-level traffic and drainage models could turn Denise's warning reports into concrete ward-by-ward detour times — raising public pressure for upkeep, while inviting turf fights over which council districts get modeled first.",
+      "question": "Once a neighborhood can preview the exact traffic jam from a deferred bridge repair, does council speed up upkeep or blame the model?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "lab-hype-over-new-alloys-stalls-steel-repairs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Promises of wonder coatings could tempt councils to punt steel repairs again.",
+      "shift": "AI-assisted materials screening shortlists promising alloys and protective liners faster, yet pilot manufacturing and real-world durability testing still lag years behind digital models.",
+      "connection": "Pittsburgh budgets already favor postponing hard repairs past the next election. Headlines about longer-lasting bridge coatings give hesitant council members a convenient talking point to delay proven bearing and water-main replacements two more years — betting public safety on materials that have not yet survived a decade of freeze-thaw salt.",
+      "question": "How many more winters can a corroded bridge wait while leaders hold out for a coating that only exists in a lab screen?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "privacy-rules-lower-pushback-on-public-sensors",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Camera-free bridge sensors could win wider neighborhood sign-off.",
+      "shift": "Privacy-preserving sensing tools aggregate readings on-device and publish only agreed summaries instead of raw footage, lowering some friction around public monitoring — though community consent is still required.",
+      "connection": "When Pittsburgh residents suspect city sensors double as commuter or sidewalk surveillance, routine maintenance monitoring gets tangled in privacy arguments before a single gauge goes up. Publishing anonymous strain and pipe-vibration scores could keep public attention squarely on bridge safety and underground leaks instead of who was driving past.",
+      "question": "If public gauges track steel fatigue without recording a single license plate, does neighborhood support shift toward steady upkeep?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "microfactories-keep-legacy-trusses-repairable",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare-part shops could trim repair delays past election deadlines.",
+      "shift": "Regional microfactories are beginning to fabricate small batches of approved critical spares after disruptions, cutting wait times on discontinued hardware even though full industrial independence remains unrealistic.",
+      "connection": "Custom gusset plates, bearings, and century-old valve parts can leave a Pittsburgh repair stalled for months, letting councils push spending into the next budget cycle or scrap the project altogether. Faster certified local spares shorten the window from inspection warning to finished fix — making preventive maintenance easier to complete before voters lose patience.",
+      "question": "How much of Pittsburgh's deferred upkeep comes from missing money, and how much from year-long waits on custom legacy parts?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "smr-and-energy-headlines-compete-for-capital-bonds",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Flashy clean-power projects could pull voter appetite away from old pipes.",
+      "shift": "First small modular reactors and deeper geothermal pilots are reaching early commercial testing where politics and financing align, carrying long lead times, big price tags, and public-trust debates.",
+      "connection": "Denise Kowalczyk competes for finite municipal and state matching dollars in a region proud of industrial reinvention. High-profile clean-energy ribbon-cuttings can draw grant writers, press cameras, and taxpayer excitement away from silent, unglamorous bridge joints and century-old water mains — even though commuters still depend on those spans to reach tomorrow's economy.",
+      "question": "When a state capital bill favors futuristic power pilots over buried maintenance, who makes the boring case for holding up today's bridges?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "trend:deeper-geothermal:geothermal-drill-2029"
+      ]
+    },
+    {
+      "id": "low-power-sensors-outlast-two-election-cycles",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Multi-year bridge monitors could outlive the officials who cut upkeep.",
+      "shift": "Ultra-low-power sensing chips in niche roles paired with cheaper battery packs could let field monitors sit in place for long stretches with far fewer maintenance swaps, preserving unbroken historical trends.",
+      "connection": "One reason deferred maintenance slips past Pittsburgh elections is that monitoring budgets get quietly trimmed when administrations turn over. Longer-lived truss and main gauges give incoming councils and journalists an unbroken multi-year decay record they cannot reset with a fresh spreadsheet — though voters still decide whether red warnings move money.",
+      "question": "What changes in a city hall transition when the bridge gauges keep recording decay long after the last mayor leaves office?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "self-healing-building-hype-delays-real-repairs",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Science-fiction repair promises still cannot rescue aging trusses.",
+      "shift": "Even late in the decade, self-healing programmable structures remain fiction and semi-autonomous rebuilding machines still depend on human crew leads rather than swarming city-wide on their own.",
+      "connection": "Every time futuristic demos promise effortless robot rebuilding or roads that mend themselves, political pressure mounts in Pittsburgh to stall costly conventional repairs one more term. Waiting on technologies that stay outside municipal reality only compounds emergency failure costs that fall tenfold harder on commuters and taxpayers.",
+      "question": "Who pushes back when distant promises of self-healing infrastructure get used to justify cutting next year's bridge crew budget?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

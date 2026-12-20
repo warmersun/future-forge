@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "misinfo-kochi-municipal-emergency-and-election-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-rules-create-parallel-alert-nets",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Neighborhood radio meshes could carry alerts — and rumors — when towers drop.",
+      "shift": "Clearer spectrum and governance rules make local community mesh networks more practical for disaster zones, though coverage stays local and patchy rather than global.",
+      "connection": "As cyclone winds knock out mobile towers around Kochi, coastal wards may rely on neighborhood mesh relays run by residents or harbor committees. Those relays can pass Meera Menon's bulletins offline, yet a cloned voice clip shared by a trusted neighbor on the same mesh can feel just as official as a district collector broadcast.",
+      "question": "Who decides which local relay operators earn the right to carry emergency orders from the district collector's desk?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-phone-checks-split-by-handset",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone checks might protect newer handsets while leaving older ones guessing.",
+      "shift": "Smaller on-device models bring narrow offline helpers to newer chips without needing live mobile data, though they remain limited workflows rather than broad judgment.",
+      "connection": "Kochi families forward compressed collector voice clips inside family chats while networks jam two hours before landfall. Newer smartphones may run lightweight offline screening right on the handset, while older budget phones wait on radio or neighbors' word — creating two speeds of trust along the same rescue-bus route.",
+      "question": "If newer phones can flag suspicious clips before towers drop, what leaves families on older handsets sure they heard the real collector?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "routine-election-triage-shifts-staff-habits",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated inbox triage could leave emergency staff slower to catch rare hoaxes.",
+      "shift": "Narrow multi-step agents begin sorting routine forms and municipal inquiries while keeping humans accountable for exceptions — never full city-wide unsupervised control.",
+      "connection": "Meera Menon's combined emergency and election desk already fields frantic calls whenever viral clips spike. Automated sorting may clear routine polling-booth questions quickly, yet during the two hours before cyclone landfall, one high-stakes impersonation call waiting in a human exception queue still leaves coastal wards hesitant.",
+      "question": "When automated triage clears ninety ordinary calls, how fast do tired desk staff catch the one exception that sparks a coastal panic?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "civic-rails-make-official-notices-auditable",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Public audit logs could give local anchors a timestamped record to check fast.",
+      "shift": "Municipal agencies increasingly adopt ledger-style civic rails for ordinary procurement and official notices, trading hype for boring, tamper-evident public records.",
+      "connection": "Official Kochi alerts currently vanish into forwarded chat audio where apps strip metadata and compress sound until real and fake clips blend together. Publishing evacuation orders and election bulletins on a simple public audit log lets local radio hosts verify exact wording before amplifying a quote — even if hurried residents rarely open the log themselves.",
+      "question": "When an official timestamped notice exists online, does a family member forwarding a voice clip pause to check it before the rescue bus leaves?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "resilient-ward-radios-outlast-grid-cuts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Steadier backup power could keep familiar local voices on air longer.",
+      "shift": "Falling battery prices and grid-forming inverters help small solar microgrids ride through feeder brownouts and restart locally instead of dropping offline during storms.",
+      "connection": "Hoax evacuation clips hit hardest in the quiet gap when Kochi feeders trip and official repeaters go silent before landfall. More dependable backup power at ward offices, schools, and community halls keeps familiar local announcers broadcasting live — shifting resident trust back toward neighborhood voices where shelters keep the lights on.",
+      "question": "Which coastal ward offices have backup power sturdy enough to outlast the rumor surge during the worst two hours of a cyclone?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "broad-ai-claims-blur-public-expectations",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Headlines about all-purpose AI could deepen doubt toward real alerts too.",
+      "shift": "Heavily debated lab claims about broadly capable agents raise public expectations and fear, even though unsupervised municipal deployment remains a safety and governance stretch.",
+      "connection": "Whenever headlines promise AI that can mimic or catch anything, callers at Kochi's emergency desk may assume either that officials can instantly delete every fake collector clip or that no broadcast can ever be trusted. Both reactions feed alert fatigue for Meera's team during real cyclone orders and contested local elections.",
+      "question": "How does a municipal spokesperson keep citizens cautious about cloned audio without teaching them to ignore real radio warnings?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "live-shoreline-feeds-counter-hoax-claims",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Live harbor readings could give residents visible proof alongside voice alerts.",
+      "shift": "Cheaper satellite uplinks for remote gauges and denser Earth observation constellations bring timelier flood and weather visuals to towns that can pay and act on them.",
+      "connection": "A cloned voice clip claiming the cyclone missed Kochi works best when coastal families cannot verify what is happening beyond their lane. Accessible satellite storm-track views and tide readings let local TV anchors and rescue captains pair the collector's orders with plain coastal evidence before buses close their doors.",
+      "question": "When a resident hears a convincing fake voice order, would seeing live tide data from their own harbor change whether they board the bus?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "portable-id-pressures-election-and-shelter-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Linking alert apps to digital IDs could push cautious voters back to rumors.",
+      "shift": "More cities pilot portable digital identities for public services, sparking political debates over exclusion risk and who holds control over service access.",
+      "connection": "Because Meera's desk handles both elections and cyclone shelters, tying verified alert channels or hoax-reporting lines to government digital IDs carries heavy local friction. Residents worried about political targeting, surveillance, or missing paperwork may avoid an authenticated app altogether — turning an anti-impersonation fix into a fresh barrier.",
+      "question": "When an official alert channel asks for a digital ID, who quietly opts out and relies on forwarded family chats instead?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "regional-alert-compacts-align-coastal-scripts",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Shared state warning nets could flag recycled cyclone hoaxes hours sooner.",
+      "shift": "A few cooperating regions operate standing disaster funds and patchy early-warning meshes, improving shared alerts without producing automatic local response.",
+      "connection": "Severe storms crossing the Arabian Sea rarely stop at one district border, and a cloned collector clip made for one town gets recycled easily under another official's name. Shared warning links with neighboring districts could help Kochi spot a recycled hoax script early and borrow emergency radio gear — though agreeing who clears an alert takes political trust.",
+      "question": "If a fake evacuation clip crosses district lines faster than official memos, who gets the authority to issue a shared all-clear?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "district-models-outpace-municipal-staff-capacity",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shifting storm models could stir suspicion if local explanations lag behind.",
+      "shift": "Partial district flood twins grow practical while bandwidth, energy, and specialist skills keep compute access unequal between big hubs and smaller municipal offices.",
+      "connection": "Kochi's desk may encounter state agencies waving polished surge models while ward staff lack bandwidth or trained analysts to explain updates in plain Malayalam on short notice. Unexplained boundary changes colliding with election-season distrust can make real evacuation shifts look politically timed, sending residents back to rumor chats.",
+      "question": "When a district flood model moves an evacuation boundary mid-afternoon, who translates why before rumor fills the silence?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "ultra-low-power-sensors-bypass-chat-hoaxes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Low-power harbor sensors could back up storm alerts unevenly along the coast.",
+      "shift": "Ultra-low-power sensing chips begin appearing in narrow niche devices that run small local detectors on tight battery budgets without replacing mainstream phones or servers.",
+      "connection": "Busy Kochi harbors and ward siren poles may adopt battery-backed environmental and tamper detectors that stay active through long cyclone blackouts, independent of re-encoded chat audio. Still, niche hardware arrives unevenly, leaving quieter coastal lanes relying on ordinary phones where message compression strips every easy verification clue.",
+      "question": "If durable alert boxes reach main fishing harbors years before quiet side lanes, how does the desk keep trust even across Kochi's coast?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "frontier-security-pitches-miss-chat-reality",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic security pitches could starve the plain checks forwarded audio needs.",
+      "shift": "Orbital data centers stay speculative marketing rather than municipal compute, and early quantum-link trials connect only narrow research endpoints rather than city backbones.",
+      "connection": "Election and disaster budgets in Kochi face tight scrutiny, yet vendor pitches often sell exotic space-hosted clouds or quantum-secured links to officials worried about impersonation fraud. Waiting on frontier hardware does nothing to verify a compressed collector voice clip forwarded tonight across ordinary family phones before landfall.",
+      "question": "What practical coastal checks lose funding whenever a city waits on a headline-grabbing future security upgrade?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

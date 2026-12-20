@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "nuclear-iaea-safeguards-vault-audit-office",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-seal-checks-cut-vault-wait",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "On-site processing could check vault logs without sending raw feeds outside.",
+      "shift": "Smaller, lower-power chips move narrow analysis directly onto local devices, letting sensitive facilities review routine sensor data inside closed walls without streaming video or telemetry over external networks.",
+      "connection": "Host nations forbid Dr. Lukas Novak's IAEA office from imaging classified warhead or reactor shapes. Performing narrow checks locally inside a storage vault could flag broken seals or unusual entry timing faster than quarterly visits while giving operators stronger assurance that raw room imagery never leaves the building.",
+      "question": "Who gets to inspect the local box that checks a vault seal without turning it into a hidden camera?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "paper-audit-trails-move-to-workflow-queues",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated checklists could spot missing vault paperwork weeks before an inspector flies.",
+      "shift": "Narrow workflow assistants increasingly cross-check routine forms and shipping schedules, routing only mismatched records to human reviewers. Final accountability for high-stakes exceptions still rests on trained staff.",
+      "connection": "At the IAEA Safeguards Vault Audit Office in Vienna, inspectors spend scarce hours reconciling paper inventories from research reactors and retired depots before checking physical wire seals. Earlier mismatch flagging could focus Lukas's visits on higher-risk vaults — yet clerical noise might also wear down host cooperation.",
+      "question": "When an automated audit flags a typo in a quarterly log, how do inspectors tell innocent drift from deliberate delay?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-uplinks-reach-retired-depots",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheap satellite pings could shorten quiet gaps at remote retired depots.",
+      "shift": "Low-cost satellite IoT uplinks make basic status messages practical from remote sites far beyond reliable broadband, shifting isolated facilities away from total silence between physical visits.",
+      "connection": "Lukas's team tracks fissile canisters stored at aging decommissioning depots where quarterly wire-seal checks leave months-long custody gaps. Simple encrypted health pings from seal monitors could shrink those blind windows dramatically — though host governments still decide whether cross-border telemetry is legally welcome.",
+      "question": "What basic status ping would meaningfully cut diversion risk without alarming a host site over state secrets?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-robotics-lowers-high-dose-entry-cost",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Shared robot kits could ease staffing strain inside high-radiation vaults.",
+      "shift": "Open robotics designs lower entry costs for building repairable, narrowly scoped inspection machines with replaceable parts. Strict safety and security certifications still govern where those machines may operate.",
+      "connection": "High-dose storage rooms limit how long human inspectors can verify stacked plutonium and uranium casks in person. More affordable, maintainable crawlers could let Vienna stretch scarce inspector budgets across more depots — while raising fresh host inspections over every chip and sensor bolted onto foreign hardware.",
+      "question": "If an international team brings repairable robots into a vault, who verifies that no extra sensor slipped inside?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "shared-ledgers-tighten-canister-handoffs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Digital custody ledgers could make canister transfers harder to leave unlogged.",
+      "shift": "Transparent ledger rails are shifting from hype toward routine procurement and supply-chain verification, giving agencies shared, tamper-evident records of when goods leave one gate and arrive at another.",
+      "connection": "Diversion risks spike not only inside Lukas's quarterly-checked vaults but during handoffs between research reactors and retirement depots. Stronger shared transfer records could reassure nervous neighboring states and speed Vienna reconciliations, while spotlighting informal local practices that older paper logs smoothed over.",
+      "question": "At which point between two facilities does a shared ledger add real confidence rather than just duplicate paperwork?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-shift-contractor-access",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could tighten vault entry while testing diplomatic access.",
+      "shift": "More governments and operators are piloting portable digital identities for controlled services, creating stronger entry trails alongside political fights over who controls issuance and who can be excluded.",
+      "connection": "Safeguards work in Vienna relies on predictable entry for international inspectors alongside local decommissioning contractors. Standardized digital credentials could cut impersonation gaps around storage vaults, yet give reluctant hosts a clean administrative lever to stall an inspector's badge whenever relations cool.",
+      "question": "Who holds the power to keep an international inspector's access valid when bilateral talks turn tense?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "smr-buildout-multiplies-audit-sites",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Smaller modular reactors could multiply the number of vaults Vienna must audit.",
+      "shift": "Commercial small modular reactors may begin operating in jurisdictions where licensing, financing, and public trust align — spreading nuclear sites beyond a few massive legacy complexes, though lead times and trust fights remain heavy.",
+      "connection": "Dr. Novak's quarterly travel schedule already strains to cover concentrated research reactors and retired depots. If smaller units open fresh fuel-handling vaults across more industrial towns, paper inventories and physical wire-seal visits alone could push custody gaps wider unless continuous verification scales with them.",
+      "question": "If nuclear sites double in count while inspector budgets stay flat, which vaults lose quarterly visits first?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "decommissioning-images-stay-outside-the-wire",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Commercial satellite imagery could watch vault yards even when hosts refuse cameras.",
+      "shift": "Denser observation constellations give towns, NGOs, and outside analysts frequent overhead looks at physical sites that can fund the imagery and analysis, narrowing how quietly trucks and construction move outdoors.",
+      "connection": "Inside vault walls, host pushback blocks Lukas from placing continuous cameras that might reveal classified geometry. Outside those walls, public overhead imagery increasingly spots unexpected crane rigs or transport convoys between inspections — giving Vienna useful context while risking louder host complaints about snooping.",
+      "question": "When outside satellite watchers raise an alarm between visits, how does Vienna separate real concern from guesswork?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "summary-proofs-ease-classified-design-fears",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Non-revealing proof digests could break deadlocks over continuous vault checks.",
+      "shift": "Better on-device aggregation and cryptographic summaries allow sensors to share agreed pass-or-fail totals instead of dumping raw images or audio. Adoption still hinges on negotiated consent between monitor and host.",
+      "connection": "For years, the zero-design-exposure rule forced Vienna to choose between blind months and stalled negotiations with secretive operators. Moving toward signed summary checks lets Lukas confirm canisters stayed untouched continuously without risking classified warhead or reactor shapes leaking outside the fence.",
+      "question": "What level of missing detail makes a host nation comfortable without leaving Vienna blind to clever spoofing?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-spares-cut-sensor-downtime-abroad",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local fabrication shops could cut waits when approved vault gear breaks.",
+      "shift": "Regional microfactories capable of turning out limited batches of critical mechanical spares after disruptions reduce reliance on long international freight chains, provided exact approved specifications exist.",
+      "connection": "When a mounting bracket or tamper-resistant housing fails on safeguards equipment at a distant depot, shipping replacements across strict customs can reopen weeks of custody gaps. Sourcing vetted mechanical housings closer to the site keeps continuous monitors running longer without pulling inspectors off other audits.",
+      "question": "Which spare parts can safely be made locally, and which must always travel under sealed Vienna custody?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "new-cask-tags-still-need-slow-validation",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Promising cask materials could sit in lab review for years before vault approval.",
+      "shift": "Faster digital materials screening generates more candidate alloys, coatings, and surface tags than laboratories and pilot lines can rapidly prove. Real-world field and durability testing remains the bottleneck.",
+      "connection": "Headlines about next-generation tamper-evident seals raise expectations for quick fixes inside retired fissile depots. Yet Lukas's office cannot deploy uncertified tags on weapons-usable plutonium casks until radiation-aging tests prove they hold up without flaking, corroding, or giving false breach alerts.",
+      "question": "How long should Vienna keep relying on wire seals while waiting for newer physical tags to pass multi-year aging tests?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "joint-funds-backstop-orphan-vault-upkeep",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared international funds could stabilize neglected vaults, still under human crews.",
+      "shift": "A few regions are piloting standing shared response funds with transparent rules, and semi-autonomous machines help with hazardous cleanup under human crew leads. Coverage stays uneven and fully autonomous cleanups remain fiction.",
+      "connection": "Some of the hardest proliferation threats sit inside aging retired sites whose national owners lack cash for steady upkeep. Standing cross-border funds paired with crew-supervised equipment could ease Vienna's backlog of underfunded vaults — though political disputes over who pays first still leave orphan depots waiting.",
+      "question": "When an older decommissioning depot runs short on funds, who steps in before a quiet custody gap turns permanent?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

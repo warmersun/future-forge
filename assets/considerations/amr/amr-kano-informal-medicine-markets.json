@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "amr-kano-informal-medicine-markets",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-checklists-guide-market-inspections",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline phone aids could help Kano inspectors spot suspect packs without guesswork.",
+      "shift": "Smaller on-device models support narrow inspection checklists far from strong cellular signal, while keeping trained human officials responsible for confiscations and formal disputes.",
+      "connection": "Pharmacist Zainab Bello walks crowded Kano medicine markets where genuine antibiotic packs look nearly identical to chalk-filled or half-dose strips. Faster on-site label and batch checks could help inspectors focus on truly dangerous stock — though harsh crackdowns still risk cutting poor families off from every nearby stall.",
+      "question": "When inspectors flag more fake antibiotic packs at the stall, what protects shoppers from walking home with no medicine at all?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "batch-ledgers-need-offline-verification",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Verified batch logs could reward honest stalls — if buyers can check without data.",
+      "shift": "As civic-ledger rails enter public procurement and medicine supply chains, manufacturers can record authentic batch codes transparently. Clearer local radio-mesh rules help low-connectivity neighborhoods pass notices, though last-mile verification still breaks without simple access.",
+      "connection": "In Kano's informal markets, shoppers cannot tell whether a loose two-pill strip came from a real factory or a back-room press. Publicly verifiable batch trails give careful traders a way to earn neighborhood trust — yet verification favors smartphone owners while cash-strapped buyers without data keep guessing.",
+      "question": "If verifying a genuine antibiotic takes a phone signal or airtime, who gets left with the unverified pills?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "remote-consults-curb-blind-stall-buys",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Quick phone consults might cut blind purchases of loose antibiotic strips.",
+      "shift": "Hybrid telemedicine becomes a normal first stop where connectivity holds, letting patients check symptoms before visiting a seller. Last-mile reliability still fails during power outages and when public clinics run out of stock.",
+      "connection": "Working families in Kano often skip long clinic lines and buy two days of loose pills straight from roadside stalls because lost wages hurt more than a partial dose seems to. Affordable remote triage could steer non-bacterial fevers away from unnecessary antibiotics — only if callers trust the advice and can afford real drugs when needed.",
+      "question": "Why would a Kano day laborer still choose a street stall over a phone doctor who says not to buy antibiotics?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "local-language-coaching-backs-full-courses",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Plain local-language tools could explain why stopping on day two breeds tougher TB.",
+      "shift": "Stronger open-weight medical models and hybrid tutoring tools lower the hurdle for producing clear local-language health explanations, though pharmacists and clinicians still must verify accuracy and safe dosing advice.",
+      "connection": "Shoppers around Kano's medicine markets routinely stop taking antibiotics the moment a fever eases, saving leftover pills for next month and unknowingly training tuberculosis and typhoid to resist treatment. Locally vetted voice and visual guides could make Zainab's counseling stick — provided patients can actually afford the full week upfront.",
+      "question": "How much does knowing a partial course breeds resistant TB change behavior when a family only has cash for two days of pills?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "solar-cooling-stops-real-drugs-turning-weak",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Steadier cooling could keep real antibiotics from turning weak in Kano's heat.",
+      "shift": "Sliding battery prices and grid-forming solar inverters help small shops and clinics maintain steadier temperature control through unreliable feeder power. Upfront financing still limits which stalls can upgrade.",
+      "connection": "Not every substandard pill in Kano is a deliberate fake: genuine antibiotics baked inside hot roadside stalls and unpowered storage rooms quietly lose potency until they act like half-dose strips. Reliable local cooling helps honest pharmacists preserve full strength — widening the gap with unshaded street sellers.",
+      "question": "When heat turns an authentic pack into a weak half-dose, does blame fall on the manufacturer, the stall, or the broken power grid?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "tamper-seals-squeeze-budget-friendly-packs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Better anti-fake packaging could push up prices on legitimate full-course packs.",
+      "shift": "Faster materials screening produces tougher seals and moisture-resistant films, while regional microfactories can turn out simple verification jigs and containers. Scaling novel packaging materials into mass low-cost medicine runs still lags lab prototypes.",
+      "connection": "Upfront price is already why Kano families break a full antibiotic week into two-pill street strips. Tighter tamper-evident packs help defeat counterfeiters copying box art — yet if extra packaging nudges the shelf price higher, shoppers may be driven even harder toward loose unverified pills.",
+      "question": "When anti-counterfeit packaging makes real boxes slightly pricier, how do low-income buyers avoid losing ground?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "portable-id-ties-vouchers-or-excludes",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Digital health IDs could unlock full-course subsidies while shutting out unregistered buyers.",
+      "shift": "Cities piloting portable digital identities can link targeted vouchers and clinic prescriptions more smoothly to residents. Exclusion risks stay sharp whenever registration depends on formal papers, phones, or political trust.",
+      "connection": "Zainab sees families buy two-day strips simply because a verified seven-day course costs too much in one payment. Voucher-linked IDs could finally subsidize complete TB and typhoid treatments at trusted stalls — yet newcomers, informal workers, or migrants without valid credentials risk being turned right back to unregulated sellers.",
+      "question": "Who slips past a digital medicine voucher in Kano and lands back at the loose-strip stall?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "faster-tb-tests-strain-verified-stock",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Faster resistant-TB testing could trigger sharper runs on verified clinic shelves.",
+      "shift": "Hours-not-days pathogen sequencing and narrow workflow tools help equipped regional clinics confirm resistant infections and submit restock orders faster, yet physical budgets and import lags still limit actual pill deliveries.",
+      "connection": "Kano's informal market thrives whenever trusted pharmacies run dry and families scramble for whatever antibiotic appears on a wooden table. Better diagnostics that spot drug-resistant TB earlier raise urgent demand for genuine full-course drugs — turning supply-chain delays directly into Medicine Shortages.",
+      "question": "What happens in a Kano market the week clinics diagnose more resistant TB than public pharmacies have verified drugs to treat?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cross-border-alerts-track-counterfeit-crates",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional alert networks could flag bad drug batches before crates hit Kano stalls.",
+      "shift": "Patchy global early-warning meshes and occasional cross-border response funds let cooperating regulators share alerts and coordinate batch recalls faster, though border enforcement stays uneven.",
+      "connection": "Many counterfeit and under-dosed antibiotic strips reach northern Nigerian markets along wide regional wholesale corridors rather than single back-street shops. Earlier shared warnings could cut fake supply upstream before Zainab has to test thousands of loose packs by hand — provided honest wholesalers feel safe reporting bad crates.",
+      "question": "If a Kano wholesaler discovers an imported crate is half-strength, what makes reporting it safer than quietly selling it on?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "anonymous-reports-still-miss-offline-buyers",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Private fake-drug reporting helps connected shoppers while poorer buyers stay offline.",
+      "shift": "Privacy-preserving sensing tools let residents report bad batches without dumping personal identities, yet power, bandwidth, and skill gaps keep equal computing access out of reach for low-income neighborhoods.",
+      "connection": "Shoppers and junior clerks in Kano's markets hesitate to call out powerful suppliers selling chalk-filled antibiotics for fear of retaliation. Safer anonymous tips could expose repeat offenders faster — yet app-based reporting alone skips families sharing basic feature phones who suffer the worst of Drug-Resistant TB.",
+      "question": "Whose voice actually reaches a pharmacy regulator when fake-drug reporting requires a smartphone and spare data?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "high-end-delivery-skips-informal-lanes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Automated medical deliveries stay around wealthy hubs, bypassing crowded market lanes.",
+      "shift": "Restricted medical air corridors and uneven robotaxi zones expand inside mapped, well-funded metro areas, leaving dense informal neighborhoods reliant on physical street logistics and human couriers.",
+      "connection": "Headlines about driverless drug delivery rarely reach tight market alleys where handcarts, motorcycles, and small wholesale stalls actually distribute everyday antibiotics across Kano. High-cost transport corridors may speed flagship hospital transfers while Zainab's district keeps wrestling with fake stock and unaffordable full courses.",
+      "question": "When shiny medical delivery networks serve only major city hubs, what changes for families buying pills beside the market road?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "wonder-drug-hype-distracts-from-full-courses",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Talk of wonder drugs cannot substitute for helping families finish seven genuine days.",
+      "shift": "Even as nanoscale sensors improve testing, autonomous medical nanobots and cheap-energy-driven miracle production stay far outside near-term public-health clinics.",
+      "connection": "Drug-resistant TB and typhoid around Kano grow stronger from mundane failures: under-dosed street strips, chalk fillers, and working parents forced to stop halfway because money ran out. Banking on distant breakthrough medicines leaves communities facing today's substandard-drug crisis without reliable, affordable cures.",
+      "question": "When donors chase futuristic treatments, who keeps paying to ensure a plain seven-day antibiotic course in Kano is real and affordable?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

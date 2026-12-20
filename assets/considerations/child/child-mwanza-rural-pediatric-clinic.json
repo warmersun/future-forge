@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "child-mwanza-rural-pediatric-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-triage-keeps-nurses-accountable",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline clinic aids might guide nurse checks without lifting responsibility.",
+      "shift": "As smaller models move onto handheld devices that run without mobile signal, rural clinics may gain narrow symptom checklists during blackouts, while human staff remain accountable for every tough call and exception.",
+      "connection": "Dr. Amina Juma examines fifty feverish toddlers a day at Mwanza Rural Pediatric Clinic with daily power and signal drops and no working oximeter. An offline aid could help nurses spot danger signs consistently during a rush — yet the final call to send a family three hours over rough roads still rests on her.",
+      "question": "When a quiet clinic aid flags a feverish toddler as high risk, who bears the cost if the family borrows fare for a false alarm?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "district-lab-speed-still-waits-on-roads",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "District hospitals could identify infections in hours while Mwanza roads take all afternoon.",
+      "shift": "Equipped regional hospitals are shortening sample-to-sequence turnaround from days to hours, though trained staff are still needed to interpret results and act on outbreaks.",
+      "connection": "For Dr. Amina Juma, faster confirmation at the district hospital three hours away could clarify whether a surge of sick toddlers reflects viral colds or dangerous bacteria — yet a swab waiting beside the clinic door for the next daladala still arrives too late for a breathless infant.",
+      "question": "How much faster does infant care really get if lab hours shrink while the road between clinic and hospital stays the same?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "mesh-and-satellite-send-stockout-alerts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Isolated clinics might send supply alerts even when cell towers stay dark.",
+      "shift": "Clearer community mesh rules and cheaper satellite uplinks make brief status messages realistic far from reliable mobile towers, though recurring link fees and local upkeep decide whether alerts keep flowing.",
+      "connection": "Spotty signal around Mwanza cuts rural wards off from district pharmacies and ambulance dispatch during busy weeks. Reliable low-bandwidth alerts could shorten how long Dr. Amina Juma sits out of antibiotics or oral rehydration salts — if the district office actually dispatches a restock.",
+      "question": "When a rural clinic can finally send an urgent warning from a dead zone, what still decides whether help leaves town?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "telehealth-defaults-assume-steady-signal",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Regional referral rules might assume remote check-ins that fail in rural blackouts.",
+      "shift": "As hybrid telemedicine and home maternal-monitoring kits become ordinary in connected clinics, health ministries may streamline referral pathways around remote consults that quietly depend on steady power and mobile bars.",
+      "connection": "Mwanza Rural Pediatric Clinic loses power every day and lacks steady cell coverage, yet parents already hesitate to make the three-hour hospital trip without clear assurance. A referral system built around video confirmation could stall transfers during outages instead of speeding them up.",
+      "question": "What happens to a rural child's referral when a policy assumes a nurse can always reach a doctor by phone first?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-ease-evening-clinic-dark",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Lower battery costs could let rural wards stay lit and charged after sunset.",
+      "shift": "Falling pack prices and grid-forming inverters make small solar-battery systems steadier and easier to restart after regional grid trips, though fire safety and end-of-life battery replacement still require budgets.",
+      "connection": "Daily blackouts disrupt Mwanza's clinic rhythm and leave nurses squinting at feverish infants by weak light once daylight fades. Steadier local power could keep small instruments charged through night arrivals — provided district funding covers worn packs before they quietly stop holding a charge.",
+      "question": "When reliable evening light finally reaches a small rural clinic, which nighttime decisions become easier for nurses and parents?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "local-language-medical-drafts-test-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open medical models might speak parents' languages before anyone vets their advice.",
+      "shift": "Stronger open-weight medical models expand local-language drafting and reference aids for smaller clinics, though local clinical validation and clear liability rules still lag behind rapid software releases.",
+      "connection": "Caregivers arriving at Mwanza Rural Pediatric Clinic trust familiar nurses who explain fast breathing and dehydration plainly in their own language. Translated guidance drafts could help busy staff communicate warning signs clearly — or confuse families if phrasing clashes with local beliefs about fever.",
+      "question": "Who gets to verify that a local-language health guide sounds honest and accurate to mothers in a rural village?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "incoming-monitor-alerts-outpace-small-teams",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Extra home-monitoring data could bury a tiny ward without more hands.",
+      "shift": "As wearable care loops spread in chronic and child-health programs, clinics may receive more continuous alerts between visits — without gaining matching nurses or ambulances to act on every flagged reading.",
+      "connection": "Dr. Amina Juma's small team already struggles to examine fifty sick toddlers in a single shift without broken gear. Adding a queue of remote follow-up alerts from outlying households could pull attention away from breathless babies waiting right outside the clinic door.",
+      "question": "When does tracking one more sign of child illness help families, and when does it just give an understaffed clinic a longer list of worries?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "district-microfactories-fix-broken-clips",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional parts workshops could stop one cracked clip from shelving clinic gear.",
+      "shift": "If more towns operate small microfactories for critical replacement parts after supply disruptions, rural facilities may source durable housings, mounts, and sensor clips locally instead of waiting months for imports.",
+      "connection": "Mwanza's single pulse oximeter broke months ago, leaving nurses guessing oxygen levels by ear and sight through rural dust. Faster access to tough replacement shells could keep simple tools working year-round — though sensitive internal sensors and calibration still require trusted suppliers.",
+      "question": "Which clinic breakdowns happen because a spare part is too far away, and which happen because no budget covers repairs at all?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "city-transport-hype-skips-rural-transfer",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Automated rides and medical air lanes might stay far from unpaved rural roads.",
+      "shift": "Even as metro robotaxis expand in mapped zones and rare medical air corridors undergo trials, harsh weather, cost, and uneven infrastructure leave most rural transfers tied to ordinary vehicles.",
+      "connection": "When an infant's breathing fails at Mwanza Rural Pediatric Clinic, the nearest equipped district hospital is still three hours away over rough roads. Funding plans dazzled by rare air-transfer pilots risk overlooking fuel cash, tires, and working radios for ordinary rural ambulances.",
+      "question": "If emergency flight trials serve only a few well-funded routes, what keeps a rural clinic's ordinary ambulance running this rainy season?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "synthetic-training-misses-rural-toddlers",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "New diagnostic models might train on city clinics that look nothing like Mwanza.",
+      "shift": "Synthetic medical datasets speed up model building for rare conditions, yet unequal bandwidth, power, and research funding still leave low-resource clinics underrepresented in the real cohorts used for validation.",
+      "connection": "Toddlers seen by Dr. Amina Juma often arrive with fever, malaria risk, and dehydration layered together in dusty, noisy rooms. Tools validated mostly in quiet, well-lit city hospitals could misfire on Mwanza's hardest cases unless rural clinicians help test them under real conditions.",
+      "question": "What goes unseen when a child-health tool is proved accurate everywhere except in the clinics that need it most?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "regional-surge-alerts-favor-digital-records",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared outbreak funds might restock clinics with digital logs before paper ones.",
+      "shift": "Cooperating regions may run patchy early-warning meshes and occasional standing response funds, releasing supplies faster to facilities that submit structured digital reports.",
+      "connection": "Mwanza Rural Pediatric Clinic keeps leaning on paper registers whenever power drops and phones lose signal. Regional surge warnings could bring earlier antibiotic shipments ahead of rainy-season pneumonia spikes — unless reporting rules leave offline clinics invisible until mortality climbs.",
+      "question": "How can a regional response fund reward honest early warnings from a clinic whose only steady record is a paper book?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "ultra-low-power-sensors-beat-miracle-hype",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Boring low-power sensors gain ground while futuristic cure talk distracts donors.",
+      "shift": "Ultra-low-power sensing chips enter niches that stretch limited battery budgets, even as sensational talk of autonomous medical nanobot swarms remains speculative years away from rural clinics.",
+      "connection": "Dr. Amina Juma cannot wait on distant breakthroughs while ordinary pneumonia and dehydration stay preventable with early checks, fluids, and antibiotics. Quiet gains in battery life fit Mwanza's blackouts — provided donor hype doesn't divert funds away from basic, working clinic gear.",
+      "question": "When outside donors chase dazzling next-decade headlines, who defends the budget for plain sensors and working batteries today?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

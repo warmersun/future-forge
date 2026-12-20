@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "food-tamale-grain-belt",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "buyers-price-moisture-before-pickup",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "City grain buyers might know which villages face damp harvests before trucks arrive.",
+      "shift": "As frequent satellite monitoring lets regional traders and lenders track rainfall and harvest stress across rural districts, buyers may adjust offers weeks earlier — rewarding drier storage windows while discounting villages caught in wet spells.",
+      "connection": "In the Tamale Grain Belt, muddy feeder roads already force Amina Yakubu's cooperative to sell maize and cowpeas early at crash prices before weevils take over. If outside buyers price harvest dampness from space, unsealed village sheds lose bargaining power before a single sack is opened.",
+      "question": "What happens to a cooperative's harvest price when city buyers already know how urgent it is to sell?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-aids-check-grain-dampness",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Depot keepers could spot early spoilage without waiting for a district inspector.",
+      "shift": "Smaller offline phone tools let rural staff run basic photo checks, moisture tables, and storage logs far from cell towers, while leaving disputed grade deductions and contract enforcement to human cooperative leaders.",
+      "connection": "Amina's off-grid grain sheds have no grid power and few visiting extension officers, so hidden dampness ruins sacks of maize for weeks unnoticed. Guided offline checks could help depot keepers sort risky lots early — though a bad screen reading could also start arguments during weighing.",
+      "question": "How much trust does a village farmer place in a depot keeper's phone when grading cuts what a sack earns?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "mesh-relays-call-trucks-before-washouts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Outlying villages might flag washed-out roads before a cargo truck burns fuel.",
+      "shift": "Clearer community radio-mesh rules and cheaper satellite uplinks let remote settlements send short status updates without nearby cell towers. Local upkeep and recurring link fees still decide whether relays stay alive after the first harvest.",
+      "connection": "When unscheduled trucks stall on muddy feeder tracks around Tamale, bagged cowpeas sit sweating in humid sheds for days. Earlier road-and-stock messages between neighboring villages could let carriers time pickups for dry mornings instead of stranding drivers and grain alike.",
+      "question": "If remote depots can message truck dispatchers reliably, who decides which village gets the truck first after heavy rain?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "clinic-testing-flags-mold-toxins-sooner",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Rural clinics could link seasonal gut illness to damp grain much faster.",
+      "shift": "As faster clinic pathogen sequencing and hybrid remote consults shorten how long equipped health teams wait to trace foodborne and fungal contamination outbreaks, alerts may point toward spoiled grain lots weeks earlier than in past seasons.",
+      "connection": "Woven sacks in Northern Ghana let night humidity feed mold and spoilage long before kernels turn visibly green. Faster clinic links could protect families during lean-season hunger — yet public warnings could also crash local prices overnight for every cooperative sharing a depot.",
+      "question": "When a clinic traces an outbreak back to stored grain, who absorbs the loss of the condemned sacks before lean season?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "digital-ledgers-verify-depot-receipts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "School-feeding buyers might pay village depots directly on sealed weight records.",
+      "shift": "As plain public ledgers spread through government procurement and supply chains, institutional grain buyers may prefer timestamped warehouse receipts over paper slips from traveling brokers.",
+      "connection": "Cooperative members under Amina Yakubu lose income to early distress sales and disputed sack weights whenever traders buy at the threshing floor. Verified receipts could open steadier school or reserve contracts — though growers without phones or literacy could get shut out of formal payouts.",
+      "question": "Which farmers in the Tamale belt stand to gain from transparent grain receipts, and who risks being skipped?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "solar-hubs-shift-rural-drying-power",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Cheaper solar power might reach district market towns before village sheds.",
+      "shift": "Falling battery and solar costs make reliable daytime power more realistic for small mills, fans, and warehouses along paved roads, while remote off-grid hamlets still face tighter budgets and repair gaps.",
+      "connection": "Amina's village depots operate strictly without municipal power lines or diesel mechanics, yet neighboring Tamale market towns could soon run electric dryers around the clock. That could lower regional spoilage overall while pulling bargaining power toward town middlemen who own the powered sheds.",
+      "question": "If town-based electric dryers stay cheaper than village sheds, does cooperative storage still keep profits local?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "new-liner-claims-outrun-field-trials",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Miracle pest-barrier bags could reach rural markets faster than honest field proof.",
+      "shift": "Faster digital materials screening brings more candidate films and coatings to manufacturers, yet real durability under tropical heat, dust, and chewing insects still waits on slow season-long trials.",
+      "connection": "Tamale growers already hesitate to spend scarce harvest cash on pricier liners instead of familiar woven sacks. If unvetted imitation bags split or leak humidity during the dry season, one bad batch could erase years of farmer trust in hermetic storage.",
+      "question": "Who vouches for a new sealed grain liner in Northern Ghana before a village risks a whole harvest inside it?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "fermentation-buyers-alter-cowpea-demand",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional food processors might pay more for clean, weevil-free cowpeas.",
+      "shift": "As plant and fermentation protein ingredients reach price parity inside institutional kitchens, large food buyers may contract steadily for local legumes — while enforcing stricter insect-damage and toxin limits than open street markets.",
+      "connection": "Cowpeas stored alongside maize in Amina's village sheds are among the first crops ruined by weevils before dry-season markets peak. Higher institutional demand could reward cooperatives that keep grain spotless, yet leave damp-damaged harvests with fewer fallback buyers.",
+      "question": "Could stricter quality standards from new protein buyers lift Tamale farmers up or lock the poorest depots out?",
+      "sourceIds": [
+        "alt-protein-parity-2029",
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "hybrid-training-builds-village-repair-skills",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Young co-op members could learn depot upkeep without moving south to cities.",
+      "shift": "Where hybrid tutoring spreads, rural residents can practice equipment maintenance, solar care, and bookkeeping close to home — though formal certification, stable electricity, and mobile data fees still limit who finishes.",
+      "connection": "Off-grid rules in the Tamale Grain Belt leave depots vulnerable whenever equipment depends on scarce traveling mechanics. Homegrown trainees could keep simple solar gear and storage seals running year-round — if cooperative margins pay enough to keep skilled youth in the village.",
+      "question": "What keeps a newly trained young technician at a Tamale grain shed instead of taking a city job in Accra?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "district-microfactories-supply-dryer-parts",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops could replace broken depot hinges in days, not months.",
+      "shift": "As small towns run agile microfactories for critical replacement parts after supply shocks, rural cooperatives may keep dryers, vents, and scales serviceable without importing proprietary kits from distant ports.",
+      "connection": "During peak autumn harvest, Amina's sheds cannot afford a cracked vent latch or broken probe cap sitting idle while maize molds. Local spare parts shorten downtime without diesel mechanics — though food-safe moisture liners and sensors still need trusted upstream supply.",
+      "question": "Which depot failures stem from missing small hardware, and which still leave a village stuck waiting on imports?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "early-warning-mesh-reschedules-harvest-hauls",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional storm alerts might help councils stage trucks ahead of muddy weeks.",
+      "shift": "Where cooperating districts link early-warning networks with standing disaster funds, emergency payouts and shared logistics can mobilize before floods peak — though coordination remains patchy outside prioritized corridors.",
+      "connection": "A single washed-out stretch of dirt road strands Tamale sacks until post-harvest losses spiral into lean-season hunger. Earlier regional payouts and storm warnings could pull pickups forward before rains hit — provided unpaved feeder villages actually sit on the district priority map.",
+      "question": "When district storm funds cover emergency road relief, what proves a small grain village matters as much as a highway town?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "low-power-probes-still-need-keeper-trust",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Season-long silo sensors might still drift while highway fleets get cheaper.",
+      "shift": "Ultra-low-power sensing chips appear in niche field monitors that run months on tiny packs, while uneven road autonomy lowers haulage costs mainly along mapped highways rather than rough rural tracks.",
+      "connection": "Off-grid grain sheds in Tamale could monitor hidden dampness with far fewer battery swaps, even as main-road grain moves cheaper to southern cities. Yet uncalibrated probes that silently read dry can doom a full cooperative stock while unpaved feeder roads keep villages waiting.",
+      "question": "Which risk hits Amina's members harder: higher transport costs on dirt tracks, or a cheap sensor that drifts silently?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

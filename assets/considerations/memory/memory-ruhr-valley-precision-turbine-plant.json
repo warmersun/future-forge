@@ -1,0 +1,152 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "memory-ruhr-valley-precision-turbine-plant",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "human-accountability-stays-on-shift-lead",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Shift leads still carry the blame when automated repair notes go wrong.",
+      "shift": "Through the late 2020s, industrial safety rules are expected to keep supervised autonomy with explicit human accountability as the practical default. Tools may draft instructions faster, yet a certified person still signs off before heavy machinery restarts.",
+      "connection": "At the Ruhr Valley Precision Turbine Plant in Essen, Klaus Weber watches night-shift crews wrestle with thirty-year-old turbines whose quirks never made it into binder manuals. Even if voice logs turn a veteran's hint into a quick guide, junior leads still need enough judgment to question a bad suggestion before spinning up a multi-ton rotor.",
+      "question": "When a young Essen technician signs off on a legacy turbine restart, how much confidence comes from a screen versus hearing a veteran explain why?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-floor-ai-protects-plant-secrets",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline floor tools could keep custom repair tricks inside plant walls.",
+      "shift": "Smaller models and on-device processors make narrow offline field and factory assistants more realistic without live cloud links. Proprietary audio, specs, and rough notes can stay on local hardware, though someone still maintains the server.",
+      "connection": "Klaus's turbine plant guards decades of custom shim tolerances and acoustic quirks, while veteran crews resist any tool that streams shop-floor chatter to distant servers. Running documentation aids strictly inside the Essen plant could calm both management security fears and crew suspicion — assuming loud ambient noise stays manageable.",
+      "question": "Would retiring machinists share unwritten tricks more openly if every voice note provably stayed locked inside the plant fence?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "hybrid-training-cannot-certify-alone",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Apprentices may drill faster yet still need retiring vets to certify skill.",
+      "shift": "Where experienced instructors are scarce, hybrid human-and-AI tutoring increasingly covers routine drills and troubleshooting quizzes while leaving high-stakes certification with veteran mentors. Reading a procedure still differs from spotting danger by sound.",
+      "connection": "Twelve senior Essen technicians are retiring within eighteen months, doubling the pressure to get night-shift crews up to speed. Practice tools could trim routine textbook prep so junior machinists spend more of the veterans' remaining hours right beside live thirty-year-old turbines — yet only seasoned ears can pass judgment on an unusual bearing hum.",
+      "question": "With only eighteen months left before twelve retirements, which live turbine moments must junior crews witness in person rather than drill on a screen?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "open-inspection-bots-aid-tight-bays",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Affordable inspection bots could reach spots once checked by feel alone.",
+      "shift": "Open robotics designs lower barriers for small local maintenance bots and camera arms, though workplace safety certification still applies before anything enters live equipment. Teams gain new eyes without dropping maintenance duties.",
+      "connection": "Many unwritten tricks inside the Ruhr Valley plant come from senior machinists who squeeze into cramped turbine housings to read wear patterns directly. Lower-cost inspection rigs could capture clear views and repeatable checks during busy turnarounds — yet someone still has to translate what the camera sees into the gut feel vets built over forty years.",
+      "question": "When a small inspection bot captures a worn bearing surface, who on the Essen night shift knows whether it has one week left or one hour?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "ops-agents-cut-paperwork-not-exceptions",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated tickets could trim shift paperwork while exposing odd fixes.",
+      "shift": "Narrow multi-step agents begin handling routine logistics, parts booking, and standard forms while routing ambiguous exceptions back to human staff. Paperwork gets lighter on ordinary jobs, leaving odd cases standing out more starkly.",
+      "connection": "Exhausted Ruhr Valley technicians refuse to type long binder updates after a loud ten-hour shift. Offloading standard parts orders and shift checklists could finally give crews breathing room — yet whenever a legacy turbine needs a custom shim or workaround, the exception ticket lands right back on the shrinking circle of veterans.",
+      "question": "What happens to repair speed on night shift when software handles routine tickets effortlessly and routes every rare quirk to fewer vets?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cleaner-grids-change-turbine-wear",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Grid batteries and solar swings could put brand-new stresses on old turbines.",
+      "shift": "Cheaper battery storage and spreading grid-forming inverters help renewable-heavy regional grids stabilize and restart locally. Traditional plants may run less steady baseload and shift toward rougher stop-start balancing duty.",
+      "connection": "The unwritten wisdom of Klaus's retiring technicians reflects thirty years of steady operating habits across the Ruhr Valley grid. If shifting power demand pushes legacy Essen turbines through sharper ramp-ups and cool-downs, crews could meet vibration quirks nobody ever diagnosed before — turning missing baseline records into an even steeper blind spot.",
+      "question": "How much of a forty-year veteran's ear still applies when an old turbine starts running on a different grid rhythm than it was built for?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "new-alloys-lag-legacy-steel-reality",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Better alloy designs on screens still leave old steel running for years.",
+      "shift": "AI screening shortlists candidate alloys and coatings faster, yet pilot manufacturing and real industrial testing still lag far behind digital models. Most plants cannot swap legacy hardware overnight.",
+      "connection": "Headlines about smarter industrial materials can tempt planners to wait for longer-lasting replacement turbines instead of documenting ageing ones. Inside Essen's plant, thirty-year-old steel housings and discontinued bearings still carry daily output — keeping the unrecorded habits and shim fixes of retiring workers vital long past model announcements.",
+      "question": "While new alloys wait in pilot testing, what keeps management from treating documentation of old machines as wasted effort?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "multimodal-bays-speed-night-triage",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Photo-and-voice assistants could let night crews search legacy quirks fast.",
+      "shift": "Vision-and-language agents operating under supervision inside controlled work sites grow more capable of combining manuals, photos, and spoken clues. Open-world freedom without expert oversight remains unrealistic.",
+      "connection": "Right now a junior Essen technician hunting an unusual fault flips through yellowed binders while downtime ticks up across the turbine hall. Inside a controlled maintenance bay, pairing a quick mid-repair photo and voice clip with old repair records could cut hours off routine hunting — provided veterans actually left behind local clues to search.",
+      "question": "What does a faster search assistant even return on night shift if a veteran's best shortcut was never captured in the first place?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "anonymous-sensors-cool-crew-pushback",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Machine-only summaries could ease fears of microphones watching workers.",
+      "shift": "On-device aggregation and privacy proofs increasingly separate equipment signals from raw audio or continuous video of employees. Adoption still depends on worker consent and clear rules about who sees any collected summary.",
+      "connection": "Crew pushback at the Ruhr Valley plant rises fast whenever documentation tools look like productivity tracking disguised as safety gear. Letting clip-on sensors report bearing vibration patterns without storing breakroom voices or worker movements could open the door to cooperation — though trust still rests on strict agreements enforced on the shop floor.",
+      "question": "What guarantees would Essen's senior technicians ask for before agreeing to clip a microphone or sensor onto their favorite machine?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-microfactories-need-old-specs",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spare-part shops could rescue old turbines — if tolerances were saved.",
+      "shift": "More industrial towns may run agile microfactories for limited runs of approved critical spare parts after supply disruptions, though certification and exact specs remain mandatory.",
+      "connection": "When a thirty-year-old Essen turbine breaks a discontinued bracket or worn custom shim, waiting weeks for a vanished supplier stalls the line. Regional spare fabrication could slash downtime dramatically — only if retiring machinists recorded the tiny hand-filed adjustments that actually make the replacement fit quietly inside an aged frame.",
+      "question": "Which custom shims inside Klaus's turbines would a local microfactory get subtly wrong if it only read the original 1990s blueprint?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "new-power-projects-court-turbine-vets",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "New modular power plants could pull scarce rotating-gear talent away.",
+      "shift": "Where licensing, financing, and public acceptance align, early small modular reactor fleets may begin commercial operation in select regions. New builds still carry long lead times yet compete for experienced industrial hands.",
+      "connection": "Essen's plant already loses institutional memory to scheduled retirements, and experienced turbine specialists stay scarce across Europe. If new regional power projects offer premium pay to seasoned machinists and top junior mechanics, Klaus could lose his next generation of mentors right when legacy lines need steady night-shift coverage most.",
+      "question": "If newer energy plants bid up experienced turbine hands, what makes a junior technician stay long enough to learn the old machines?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "tiny-acoustic-chips-listen-around-clock",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Low-power listening chips could watch bearings between rare inspections.",
+      "shift": "Ultra-low-power neuromorphic sensing chips are expected to enter narrow niches with tight battery limits, running simple detectors locally without replacing main plant computers.",
+      "connection": "Senior Essen machinists catch faint bearing changes simply by walking past familiar turbines at shift change. Niche low-power acoustic chips could listen continuously on aging frames that never justified full wired rigs — turning fleeting sounds into repeatable alerts, though only past human diagnoses can teach which hum actually demands a shutdown.",
+      "question": "Once cheap sensors never miss a hum, who sorts harmless old-machine rattles from the one sound a retired vet would have stopped the line for?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

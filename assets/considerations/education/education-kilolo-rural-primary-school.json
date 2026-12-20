@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "education-kilolo-rural-primary-school",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "digital-curricula-squeeze-paper-books",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Ministry budgets might trim textbook printing before rural schools get power.",
+      "shift": "As hybrid tutoring software spreads in town schools where teachers are scarce, education planners may divert more curriculum funding toward online practice platforms and fewer print runs, even though high-stakes testing still relies on human graders and paper.",
+      "connection": "At Kilolo Primary School, three children already share every torn textbook in Grace Mbeki's single room, and grid power fails most afternoons. If national grants lean toward cloud-based reading apps, an off-grid Tanzanian classroom could lose fresh paper books before gaining anything usable.",
+      "question": "What happens to sixty-five multi-grade readers when print runs shrink faster than rural electricity arrives?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-drills-free-grace-for-small-groups",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Small offline audio drills could give first-graders practice while older kids work.",
+      "shift": "Smaller on-device models make narrow offline voice and text helpers more realistic in field settings far from cell towers, while keeping human staff responsible for tricky cases and classroom judgment.",
+      "connection": "Grace Mbeki juggles grades one through four at once in Kilolo, so younger readers wait half the day for feedback while older students fall behind in math. Level-matched offline prompts could keep one group engaged — though loud shared rooms, dust, and local phrasing still test what small devices hear.",
+      "question": "Which reading habits can a shared offline device safely drill, and which still need Grace sitting beside the child?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-reshape-evening-study",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Lower battery prices might bring shared evening lighting to Kilolo households.",
+      "shift": "Falling pack costs make small solar-and-battery kits more practical for off-grid clinics and evening services, though fire safety, cheap counterfeit cells, and end-of-life recycling still fall on local buyers.",
+      "connection": "Afternoon power cuts cut short lessons and homework at Kilolo Primary, leaving older grades little chance to catch up on math after chores. Cheaper household and shop charging packs could widen reading time after dusk — or create a divide if only better-off families afford cells that last past one rainy season.",
+      "question": "Who ends up bearing the cost when a cheap household battery pack swells or dies halfway through the school term?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "mesh-and-satellite-trim-district-isolation",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote villages might send school supply counts without a full day's bus ride.",
+      "shift": "Clearer community mesh rules and lower-cost satellite links make brief status updates realistic far beyond cellular towers, though someone local still has to keep relays powered and cover recurring link fees.",
+      "connection": "When textbooks tear or donated hardware fails in Kilolo, Grace Mbeki has little way to flag shortages quickly to district education offices. Light periodic syncs could shorten waits for replacement materials and updated local-language lessons — if the district budgets for upkeep rather than a one-time drop.",
+      "question": "What changes between a rural teacher and her district office when stock shortages can be logged every week instead of once a term?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-supply-logs-expose-missing-books",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public delivery ledgers could prove which rural classrooms were skipped.",
+      "shift": "As simple ledger rails spread across municipal procurement and aid contracts, donors and ministries may require timestamped delivery records for textbooks, kits, and repair funds to curb quiet leakage.",
+      "connection": "Overcrowded rooms like Kilolo often stay at the bottom of distribution lists when fragile donated tech breaks and vanishes into storage cupboards. Transparent records could back Grace's requests with hard proof — yet strict digital reporting rules could also freeze aid if an off-grid school cannot submit confirmations on time.",
+      "question": "When funders demand digital proof of every delivered kit, how do schools without steady signal avoid getting penalized?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "stable-school-power-draws-village-demand",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Steady afternoon electricity at school might turn it into a crowded village hub.",
+      "shift": "Grid-forming inverters and expanding solar-plus-storage buildouts let small microgrids hold steady through regional feeder trips, though access still varies sharply by neighborhood and funding.",
+      "connection": "If Kilolo Primary keeps running lights and learning kits while nearby homes lose power most afternoons, parents and local traders may ask to charge phones or hold evening meetings on school grounds. Extra community support could help protect equipment — or quietly drain the classroom's batteries before morning reading begins.",
+      "question": "If the school holds the most reliable power in Kilolo, who gets first claim on those outlets after class lets out?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "remote-health-checks-spot-sensory-gaps",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Village health checkups might catch poor eyesight behind slow reading.",
+      "shift": "As hybrid remote consultations and continuous clinic-escalation programs reach more rural health posts, nurses can flag chronic childhood issues like ear infections or blurred vision earlier, though follow-up care still depends on travel and fees.",
+      "connection": "Half of Grace Mbeki's sixty-five students struggle to read basic sentences, and a single teacher juggling four grades can rarely tell a phonics gap from a child who cannot see the chalkboard. Earlier clinic screening could separate health barriers from learning delays — if families can actually afford glasses or clinic trips.",
+      "question": "How many struggling readers in a crowded room are really missing eyeglasses or ear care instead of another worksheet?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "ai-headline-hype-stalls-teacher-hiring",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Talk of do-it-all agents might tempt officials to delay hiring a second teacher.",
+      "shift": "As labs debate broadly capable agents and multimodal tools take on supervised work inside controlled sites, budget planners can overestimate how soon software replaces human judgment in messy real-world settings.",
+      "connection": "Grace Mbeki manages sixty-five children ages six to twelve in one room, handling disputes, pacing, and encouragement alongside math and reading. If regional officials point to frontier agent demos to argue that rural schools do not need extra classroom aides, overcrowding at Kilolo could linger for another decade.",
+      "question": "What part of Grace's day disappears if you hand a screen to a seven-year-old, and what part gets even heavier?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "district-workshops-save-broken-kits",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional workshops could replace cracked cases before heat ruins classroom tech.",
+      "shift": "If more towns run small microfactories for critical spares after supply disruptions, rural institutions may source rugged covers, latches, and mounts locally instead of scrapping whole units over one broken hinge.",
+      "connection": "Heat, fine dust, and daily sharing by sixty-five kids leave ordinary donated tablets and laptops dead in Kilolo's storage room within weeks. Local spare housings and brackets could keep shared stations working all year — though batteries and sealed electronics still need certified suppliers.",
+      "question": "Which classroom breakdowns happen because of fragile plastic shells, and which still have no local fix?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "connected-towns-pull-ahead-on-exams",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Town schools with steady power could pull further ahead on national benchmarks.",
+      "shift": "Even as inference gets cheaper, uneven electricity, bandwidth, and trained support keep unlimited computing access out of reach for low-income regions, widening everyday practice gaps.",
+      "connection": "At Kilolo Primary, students who master basic stories on shared offline kits still compete on regional tracks against peers in wired town schools with constant study tools. Cheaper AI alone does not close that gap when afternoon outages and missing books still dictate how many minutes a rural child gets to practice.",
+      "question": "How fair is a single national exam benchmark when half the students study without evening power or their own textbook?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "ultra-low-power-kits-stretch-charging-days",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Low-power chips could let classroom audio stations run most of a week uncharged.",
+      "shift": "Ultra-low-power neuromorphic chips appear in niche sensing and edge devices while multi-hour storage options improve, extending runtime on tight battery budgets without replacing full computers.",
+      "connection": "Grace's classroom cannot rely on daily grid charging, and cloudy weeks stretch any small solar setup. Niche low-power stations could keep basic reading and counting drills running across whole school weeks — provided local repair techs can swap parts when specialized boards eventually wear out.",
+      "question": "Does a school gain more from flashy full-screen apps or from a simple audio station that still turns on every Friday?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "space-cloud-talk-sidelines-dusty-roofs",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of space-based clouds could distract donors from basic classroom fixes.",
+      "shift": "Speculative headlines about orbital data centers attract attention even as real computing remains grounded on terrestrial power grids, supply chains, and maintenance budgets.",
+      "connection": "Kilolo Primary still needs dust-proof shelves, shade, intact books, and reliable local power today so ten-year-olds do not leave primary school unable to read a simple story. Waiting on futuristic cloud infrastructure from far outside Tanzania risks postponing the unglamorous upkeep Grace's students need this term.",
+      "question": "When a distant headline promises effortless space-based clouds tomorrow, who defends the budget for sturdy shelves and books today?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

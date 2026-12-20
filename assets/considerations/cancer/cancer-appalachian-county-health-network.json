@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cancer-appalachian-county-health-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-triage-aids-mountain-clinics",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline symptom checklists might reach county clinics before cell bars do.",
+      "shift": "As smaller models move onto phones and clinic tablets, rural health posts far from broadband could run guided intake and risk-flagging workflows without live connections. Responsibility for unusual cases and clinical referrals still rests with licensed staff.",
+      "connection": "Across the Appalachian County Health Network in West Virginia, small clinics have no CT scanners or oncologists, and ridge dead zones interrupt cloud tools. Offline aids could help Rachel Vance organize lung and colon warning signs during one short visit — while adding pressure when a software flag urges a two-hour trip she cannot easily arrange.",
+      "question": "When an offline tool flags a subtle symptom in a county clinic, who owns the call to send an hourly worker two hours over the mountain?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "telehealth-cuts-one-trip-not-the-scan",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Video consults might trim pre-screen trips while leaving physical scans hours away.",
+      "shift": "As hybrid remote consultations become routine where connectivity holds, patients can handle intake interviews, symptom reviews, and benign results from home instead of driving to regional offices. Power outages and patchy rural broadband still knock last-mile visits offline.",
+      "connection": "Rachel's patients skip preventive care when every step costs a full shift of hourly wages and childcare. Telehealth could remove the extra intake trip that breaks the one-visit local threshold, yet a suspicious result still demands an in-person scan two hours away over winding West Virginia roads.",
+      "question": "Which step of cancer screening actually causes hourly workers to drop out once intake moves onto a phone call?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "pricey-therapies-pull-budgets-uphill",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Flagship cancer centers might draw regional dollars away from basic rural screening.",
+      "shift": "As targeted genetic therapies win approvals slowly while staying rare and expensive, large hospital systems often dedicate growing capital and specialist hires to high-end treatment suites rather than ordinary community clinics.",
+      "connection": "Late-stage emergency arrivals drive preventable lung and colon cancer deaths across Appalachian counties that still lack basic imaging and pathology labs. Rising regional spending on cutting-edge urban therapies could widen the gap between what distant cities can treat and what Rachel's neighbors can catch early.",
+      "question": "If regional oncology budgets tilt toward rare late-stage treatments, who defends routine screening gear for counties two hours out?",
+      "sourceIds": [
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "valley-shuttles-leave-ridge-hollows-behind",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Lower-cost electric shuttles might serve valley towns long before steep ridge roads.",
+      "shift": "Falling battery prices and more reliable fixed-route autonomy could lower operating costs for repeatable transit loops along well-mapped main corridors before messy rural backroads become practical.",
+      "connection": "Hourly workers in West Virginia miss follow-up imaging when county travel stretches past an hour across multiple appointments. Scheduled valley shuttles could reliably link main-highway clinics to regional CT centers, while families living up steep unpaved hollows still face winter ice, lost wages, and unpaid childcare.",
+      "question": "If steady transport reaches the valley highway, which Appalachian households still fail the one-visit travel threshold?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "satellite-and-mesh-keep-pickups-moving",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Remote county clinics might send urgent sample alerts even after storms drop towers.",
+      "shift": "Cheaper satellite uplinks for small devices and clearer community radio-mesh rules let isolated clinics transmit brief status alerts without fiber lines. Recurring subscription fees and local equipment upkeep still decide whether links survive past pilot year.",
+      "connection": "Rachel's network depends on moving collected specimens and abnormal screening flags out of small West Virginia towns before patients lose track of follow-ups. Steadier off-grid alerts could cut courier misses across mountain hollows — though only if someone at the regional lab responds promptly when a pickup window shifts.",
+      "question": "When a small county clinic finally stays connected through a storm, who at the receiving hospital is staffed to act on its alerts?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "wearable-nudges-crowd-one-nurse-desk",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Home health alerts might catch persistent symptoms earlier — and flood thin clinics.",
+      "shift": "As chronic-care programs pair wearables with stronger open local-language medical tools, patients and families could receive plain-English reminders to flag lingering coughs, bleeding, or weight shifts between infrequent doctor visits. Local validation and clinician oversight remain essential.",
+      "connection": "Across Appalachian counties, tumors often go unnoticed until severe pain forces an ER visit at stage three or four. Earlier symptom nudges could bring worried neighbors in sooner, yet every extra escalation lands on a stretched rural nurse navigator like Rachel with no local oncologist down the hall.",
+      "question": "How does a county clinic keep helpful early warnings from turning into an unmanageable queue of anxious callers?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "local-training-builds-homegrown-navigators",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Self-paced courses could train local clinic staff without leaving the county.",
+      "shift": "Where hybrid human-and-AI tutoring spreads, residents in rural areas can prepare for medical-assistant and imaging-support roles closer to home, though high-stakes certification still needs human mentors, and power, bandwidth, and skills remain unequal.",
+      "connection": "Appalachian county clinics struggle to hire and keep specialists, leaving Rachel Vance carrying follow-up coordination across scattered towns. Homegrown part-time staff could keep single-visit screening running locally — provided state licensing honors local training and urban hospitals do not immediately recruit graduates away.",
+      "question": "Once a West Virginia resident earns a clinic certificate from home, what keeps them working in the county instead of driving to a city hospital?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "clinic-batteries-protect-stored-samples",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Steadier clinic backup power could keep screening kits from spoiling in outages.",
+      "shift": "As grid-forming inverters and longer-duration battery mixes expand, rural buildings tied to fragile feeders can ride through brownouts and restart local power independently, though upfront capital remains heavy for cash-tight counties.",
+      "connection": "When winter storms cut power across Appalachian ridges, a small clinic risks losing chilled specimens and interrupting local telehealth appointments. More dependable backup power protects patients from having to return a second time — a repeat visit that often breaks follow-up under the one-visit rule.",
+      "question": "Which county clinics can afford multi-hour backup storage first, and which stay vulnerable to a single ridge outage?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "regional-workshops-shorten-equipment-downtime",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Nearby parts workshops could keep local diagnostic gear from sitting idle.",
+      "shift": "If regional towns run small microfactories for approved critical spares after supply shocks, rural clinics may replace broken latches, brackets, and non-clinical housings in days rather than waiting weeks on backorders. Certified medical internals still require regulated suppliers.",
+      "connection": "In rural West Virginia, a single broken mounting bracket on portable screening equipment can cancel county clinic days for a month, forcing hourly workers to rebook unpaid time off. Faster mechanical spares help protect fragile single-visit schedules even though core imaging sensors remain outside local shops.",
+      "question": "How many canceled screening days come from missing ordinary mechanical parts rather than regulated diagnostic hardware?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "air-and-robotaxi-links-bypass-winding-roads",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "New air and driverless links may stay focused on metro hubs, not mountain counties.",
+      "shift": "Even as limited medical air corridors and selected metro robotaxi zones expand, steep costs, weather limits, and liability keep both uneven outside dense urban centers.",
+      "connection": "Two hours of winding Appalachian roads stand between Rachel's patients and the nearest CT and colonoscopy suites. Headlines about autonomous rides and medical air shuttles could raise expectations of easy transfers while leaving rural county workers just as dependent on local parking-lot visits and paid drivers.",
+      "question": "When weather and cost keep autonomous rides in flat metro areas, what fills the last twenty miles up a West Virginia ridge?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "private-summaries-calm-small-town-fears",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Low-power drop-off tools could flag county gaps without exposing neighbors.",
+      "shift": "Niche ultra-low-power sensing chips and on-device aggregation allow clinics to tally screening demand and follow-up trends locally without streaming raw personal records. Local consent still governs how any health tool is placed and trusted.",
+      "connection": "In tight-knit Appalachian towns where everyone recognizes a neighbor's pickup truck outside the clinic, privacy worries and stigma keep some workers away from preventive checks. Aggregate county tracking lets Rachel prove where mobile visits are needed most without putting individual families on a shared list.",
+      "question": "In a small county where rumors travel fast, what kind of privacy promise actually gets reluctant workers through the clinic door?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "nanobot-headlines-crowd-out-ordinary-screening",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Miracle-cure headlines might stall funding for ordinary county screening.",
+      "shift": "Even as nanoscale engineering improves sensors and manufacturing, news about autonomous medical swarms that cure disease effortlessly remains speculative — yet splashy promises can still tempt decision-makers to wait for next-decade breakthroughs.",
+      "connection": "Appalachian county clinics cannot wait for futuristic cures while neighbors keep arriving at ERs with stage-three and stage-four tumors today. Hype about effortless future tools makes it harder for Rachel Vance to defend unglamorous budgets for steady screening, specimen transport, and nurse navigation.",
+      "question": "When county funders hear promises of effortless future cures, who makes the case for paying for next year's screening visits?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

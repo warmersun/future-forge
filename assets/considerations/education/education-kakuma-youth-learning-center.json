@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "education-kakuma-youth-learning-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "drills-do-not-open-exam-halls",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Self-study tools might lift test skills while exam doors stay shut.",
+      "shift": "Hybrid tutoring spreads faster where teachers are scarce, covering daily practice drills, yet high-stakes secondary and trade certifications still depend on human examiners and recognized institutional sign-off.",
+      "connection": "At Kakuma Youth Learning Center, coordinator Samuel Deng sees 400 displaced teens work hard without school transcripts from home. Better daily study drills can sharpen math and science readiness, yet local Kenyan high schools still turn applicants away without formal certificates they can verify.",
+      "question": "What keeps a well-prepared refugee teen out of an exam hall even after mastering the material?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-translation-bridges-three-languages",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local translation tools might help mixed-language study tables keep moving.",
+      "shift": "Smaller on-device models and clearer community mesh rules make offline multilingual assistants and local study sharing more practical without paying steep cellular data fees.",
+      "connection": "Teens arriving at Samuel Deng's center speak three different home languages and missed uneven years of class, while a handful of volunteer tutors cannot teach every subject in every tongue. Offline local-language support could let mixed groups share one study room — though smaller home languages still get rougher translations than major ones.",
+      "question": "Which students in a three-language classroom gain confidence first when translation tools work unevenly across tongues?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "ledger-transcripts-still-need-buyers",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Tamper-proof records could survive flight — if local schools agree to read them.",
+      "shift": "Simple civic ledgers gain wider procurement use for transparent supply proofs and fund tracking, shifting attention from flashy crypto slogans to ordinary verifiable recordkeeping.",
+      "connection": "Kakuma's students lost paper report cards when they fled conflict, trapping them outside formal secondary tracks. Ledger-backed skills records could follow a teen safely across camps and borders, yet a cryptographically clean file means little until county headmasters and employers actually trust its issuer.",
+      "question": "Who has to endorse a portable digital transcript before a Kenyan high school treats it like stamped paper?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-id-pilots-raise-exclusion-risk",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Digital ID rules might smooth registration for some teens and block others.",
+      "shift": "More cities and host agencies trial portable digital identities for public services and training access, though design choices decide who qualifies and whether vulnerable groups face new screening barriers.",
+      "connection": "Many of the 400 teens at Kakuma Youth Learning Center lack original birth certificates or camp registration updates when exam deadlines arrive. Portable IDs could speed enrollment across regional programs — or create a rigid new checkpoint that shuts out undocumented newcomers and worried parents.",
+      "question": "When a scholarship or exam requires a digital ID, who stands up for the teenager whose paperwork was left behind during flight?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "virtual-modules-support-trauma-and-labs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Funded virtual labs and counseling could reach camps lacking full workshops.",
+      "shift": "Structured virtual therapy modules win broader institutional coverage while supervised assistive tools keep human staff accountable for sensitive cases, separating practical training from entertainment hype.",
+      "connection": "Samuel's center has no full science lab or trade workshop for 400 teens, and many carry displacement stress that disrupts focus. Shared virtual simulations could give older youth safe practice on technical skills and guided support — though cramped rooms, heat, and headset upkeep still limit daily slots.",
+      "question": "In a crowded camp center, how do staff balance time on shared virtual kits between exam prep and emotional recovery?",
+      "sourceIds": [
+        "vr-therapy-covered-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "automated-admissions-flag-missing-files",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Automated intake queues might speed forms while quietly dropping edge cases.",
+      "shift": "Narrow multi-step workflow agents take over routine form handling and scheduling with humans handling exceptions, while cheaper batteries extend reliable evening service hours for shared study centers.",
+      "connection": "Evening study rooms in Kakuma help older teens balance chores with exam prep, and faster processing could move complete applications onto Kenyan testing rosters sooner. Yet automated portals built for neat national school histories often stall or reject displaced teens whose grade records have gaps.",
+      "question": "When an application portal flags a missing transcript for human review, how long does a displaced teen wait before dropping out?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "modular-rooms-test-camp-permanence",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Better modular classrooms could ease crowding — and stir local politics.",
+      "shift": "Modular shelter and facility systems scale in prolonged crises when donor funding and host legitimacy align, though hardware alone never settles legal permission to build.",
+      "connection": "Four hundred teenagers crowded into Kakuma Youth Learning Center strain volunteer tutors and noise levels across every level and language group. Faster modular rooms could add quiet exam-prep corners and secure storage — yet sturdier structures often reopen tense local debates over how long refugee education sites should look permanent.",
+      "question": "Who decides whether a safer, quieter classroom counts as temporary relief or an unwelcome permanent settlement?",
+      "sourceIds": [
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "pooled-response-funds-steady-multiyear-terms",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared crisis funds might stop mid-year cuts that drive teens from class.",
+      "shift": "A few regions build standing cross-border response funds backed by transparent rails and shared early-warning agreements, though funding stays uneven and never becomes automatic worldwide.",
+      "connection": "At Kakuma, short one-year grant cycles frequently interrupt tutor stipends and exam-fee waivers right before national testing dates, pushing frustrated teenagers out of school permanently. Regional pooled backing could keep Samuel's cohorts intact across full exam cycles — unless diplomatic shifts divert money to newer emergencies.",
+      "question": "What happens to a sixteen-year-old's trust in schooling after a scholarship disappears halfway through exam year?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-fabrication-opens-trade-pathways",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Small-parts workshops could create verified trades outside university tracks.",
+      "shift": "Regional microfactories producing critical spares after supply shocks and open designs for repairable maintenance bots lower entry costs for local fabrication and service shops, though safety rules still govern certification.",
+      "connection": "Many displaced teens at Kakuma are ready for practical skilled work even while formal high-school credentials remain locked away. Apprenticeships maintaining camp gear, fabrication units, and simple repairable hardware could build trusted employer references inside Turkana County — if trade boards recognize camp-earned competencies without demanding old paper transcripts.",
+      "question": "Could a teen who proves she can fabricate and repair critical solar parts bypass the missing high-school paper that blocked her?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "compute-gap-splits-urban-and-camp-exams",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cheaper AI still might not reach Kakuma fast enough to match city exam prep.",
+      "shift": "Although inference costs decline, uneven energy, bandwidth, and coaching keep abundant computing out of reach for underfunded sites, contradicting promises of effortless universal access.",
+      "connection": "Kakuma's teens already lose years waiting for verified placement, and metered connectivity limits how often volunteers can stream current exam simulations. As Kenyan students in well-wired cities practice with constant feedback, the learning center faces a moving finish line even if hardware prices dip slightly.",
+      "question": "When urban high schools normalize unlimited digital tutoring, how does a camp center keep the bar from rising out of reach?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "exam-logistics-stay-tied-to-dusty-roads",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Even with satellite links, real exam papers still travel by slow road.",
+      "shift": "Advanced air-mobility corridors stay rare and mostly limited to medical or VIP routes, even as cheap satellite links widen remote reporting and status updates far from fiber.",
+      "connection": "Samuel Deng can connect study rooms to remote tutors and verify enrollment notices faster, yet Kenyan national exam weeks still rely on physical sealed packets, accredited invigilators, and working vehicles reaching Kakuma. Flashy transport news elsewhere does not shorten the last stretch across rough northern roads.",
+      "question": "Which step in earning a recognized certificate can move online, and which still hinges on a trusted person walking into the room?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "quantum-security-buzz-stalls-ordinary-credits",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Security upgrade debates could pause recognition of today's camp transcripts.",
+      "shift": "Early quantum link trials leave labs and niche cloud workloads emerge, tempting some technology buyers to hold off on current digital-trust standards while waiting for next-generation encryption.",
+      "connection": "Kakuma's teenagers do not have years to wait for ministries to argue over frontier cryptographic standards. A practical, widely accepted credit signed today gets an eighteen-year-old into a Kenyan trade college; stalling over perfect future security locks another cohort out of skilled work.",
+      "question": "Whose delay costs more: adopting an ordinary credential standard now, or waiting years for an unbreakable one?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    }
+  ]
+}

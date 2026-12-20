@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "waste-metro-north-material-recovery-facility",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "dock-photos-speed-bale-rejections",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Plastic buyers might reject whole bales from loading-dock photos before trucks leave.",
+      "shift": "As phone-assisted grading tools become routine for supervised inspection work, brokers could check moisture and wrapper mix from dock photos in minutes rather than waiting for yard visits. Human buyers still make the final call on disputes.",
+      "connection": "Marco Dela Cruz watches over eighty percent of Metro North's mixed plastic get rejected once stray food sachets slip into a clean bale. Faster photo grading could remove arbitrary haggling when loads are genuinely clean — or turn a single visible foil pouch into an instant rejection before the truck leaves Manila.",
+      "question": "What happens to sorting margins once a buyer can spot one stray sachet from across the city before releasing payment?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "satellite-maps-trace-river-edge-dumps",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Regular satellite checks could link river-edge dumps to the plants rejecting loads.",
+      "shift": "As routine Earth observation becomes affordable for towns that can pay and act, civic groups and coastal regulators may track leaking riverside dumps season by season rather than relying on rare site inspections.",
+      "connection": "Rejected films and tangled snack pouches from Metro North's four-hundred-ton daily intake end up trucked to overflowing Manila landfills near waterways. Visible spill lines could build political pressure to fix upstream packaging — or put Marco's municipal plant on the defensive for waste it cannot sell.",
+      "question": "Who gets blamed first when satellite pictures show growing piles beside a river: the plant rejecting films, or the brands making them?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "cheaper-hauling-widens-buyer-radius",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper electric hauling on main roads might open plastic buyers farther out.",
+      "shift": "Falling battery prices and more reliable service along mapped highway corridors could trim fuel and dispatch costs between urban transfer hubs and industrial zones outside the metro ring. Congested local side streets remain expensive to navigate.",
+      "connection": "Right now Metro North often dumps rejected mixed plastic at nearby river-edge landfills simply because hauling low-value bales to distant processors eats up the revenue. Lower trunk-line transport costs could put regional buyers back in reach — if Marco's bales clear their contamination rules.",
+      "question": "If highway hauling gets cheaper, does Metro North reach better recyclers or simply send rejects farther away?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "open-robotics-helps-local-machine-shops",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Neighborhood machine shops might service sorting arms instead of foreign vendors.",
+      "shift": "As shared open robotics designs mature, local workshops gain cheaper access to blueprints and replaceable parts for narrow maintenance rigs. Safety certification and reliable supply of precision motors still govern what runs on a live belt.",
+      "connection": "At Metro North, tangled wrappers force Marco's crew to shut down conveyors four times a day to cut plastic off rollers. Local mechanics able to maintain simpler helper arms could cut costly downtime — while keeping more repair money inside Manila instead of waiting on imported technicians.",
+      "question": "Who certifies a locally repaired sorting rig so pickers working beside fast belts stay safe?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "supply-ledgers-bill-packaging-brands",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public supply logs could tie rejected sachets back to the food brands selling them.",
+      "shift": "As simple public ledgers spread through civic procurement and supply reporting, municipalities may track packaging volumes and disposal costs with clearer paper trails instead of rough annual estimates.",
+      "connection": "Metro North shoulders the sorting jam and landfill fees for multi-layer food pouches and black wrappers designed to be cheap on Manila shop shelves, not recyclable. Auditable rejection counts could help city leaders push extended-producer fees upstream — though small local repackers may push back on compliance costs.",
+      "question": "What changes on a sorting belt if the company sealing a foil sachet pays the same fee Marco pays to dump it?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "new-wrapper-claims-outpace-belt-tests",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Unproven 'recyclable' wrappers could confuse sorting lines before buyers trust them.",
+      "shift": "Faster digital materials screening is likely to generate a flood of new barrier coatings and resin blends on paper, even though real-world moisture, shred, and sorting-line tests still lag behind lab shortlists.",
+      "connection": "Optical sorters at Metro North already fail on dozens of blended resins and foil-lined food sachets. A wave of unvalidated look-alike coatings entering Manila's household trash could trigger even more contaminated-bale rejections until processors and buyers agree on what actually recycles cleanly.",
+      "question": "Who tests whether a new mono-material food pouch survives a wet Manila trash truck and an optical sorter before it hits stores?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "health-trackers-surface-picker-dust-harm",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Simple health monitors could expose dust and cut risks among manual belt pickers sooner.",
+      "shift": "As wearable chronic-care checks pair with stronger open local-language clinical tools, community clinics may spot recurring respiratory strain and fatigue trends among dusty-shift workers months earlier than annual inspections.",
+      "connection": "Manual pickers at Metro North pull tangled plastic films by hand amid cuts and toxic dust whenever jammed optical lines fall behind. Earlier clinical records could strengthen worker demands for protective gear, ventilation, and steadier breaks — raising labor costs for plants that delay safer handling.",
+      "question": "How would staffing rules at Metro North shift once clinics can link recurring breathing trouble directly to sorting-floor shifts?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "sorting-upgrades-widen-city-plant-gap",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Smarter sorting rooms could widen the gap between wealthy and strapped city plants.",
+      "shift": "Supervised vision-and-language tools are likely to handle more controlled warehouse tasks first, while ongoing power, bandwidth, and skilled-staff costs keep advanced setups uneven across municipal budgets.",
+      "connection": "Private regional recyclers serving export buyers may afford upgraded cameras and software subscriptions to isolate black wrappers, while public plants like Marco's Metro North keep absorbing the dirtiest four-hundred-ton mix. That split could leave city lines taking every rejected leftover.",
+      "question": "When private recyclers cream off cleaner loads, who funds the public plant left holding the tangled film?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "local-workshops-cut-roller-downtime",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local parts workshops could stop one shredded roller from shutting a line all week.",
+      "shift": "If more metro regions operate small fabrication workshops for critical industrial spares after supply shocks, facilities may replace custom brackets, guards, and scrapers in days rather than waiting weeks on overseas shipments.",
+      "connection": "Every hour Marco's sorting belt stands still cutting out wrapped snack pouches pushes hundreds of bags closer to river-edge dumps. Fast local replacement of worn guides and housings keeps lines profitable enough to stay open — though core optical sensors still depend on specialist suppliers.",
+      "question": "Which Metro North breakdowns truly require imported electronics, and which just stall over a missing local bracket?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "flood-twins-spotlight-film-chokepoints",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Typhoon flood models could turn rejected plastic films into a city emergency metric.",
+      "shift": "As partial district operational twins and shared regional weather warnings mature, city engineers may map more precisely where clogged drains amplify flood peaks — even though cross-department politics still slows cleanup.",
+      "connection": "Manila's storm drains and coastal waterways collect the exact lightweight sachets and films that escape overburdened sorting plants. Once drainage models tie blocked culverts directly to neighborhood flood losses, Marco's plant could gain emergency funding — or face tougher dumping bans overnight.",
+      "question": "Does tying plastic films to flood damage bring city money to sorting plants, or just stricter fines on full landfills?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "outfall-counters-track-leaks-privately",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Battery-light waterway counters might track plastic leaks without filming homes.",
+      "shift": "Niche ultra-low-power sensing chips and on-device data aggregation could allow long-running environmental counts in wet, dim spots while publishing only agreed summaries instead of continuous neighborhood video.",
+      "connection": "Informal settlements line the waterways downstream from Manila's overflowing dumps, and residents rightly distrust cameras pointed at their roofs. Aggregate wrapper counts at river bends could help pinpoint which transfer routes spill most — without treating riverside families like suspects.",
+      "question": "When a waterway monitor counts drifting wrappers anonymously, who has the mandate to stop the truck leaking them upstream?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "breakthrough-hype-starves-ordinary-lines",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of effortless future materials could starve ordinary sorting budgets today.",
+      "shift": "Even as real materials and energy systems steadily improve, headlines hinting at self-healing structures or cheap limitless energy can tempt officials to delay spending on unglamorous maintenance and safety upgrades.",
+      "connection": "Metro North still fights today's physical realities: torn snack sachets wrapping steel rollers, rising power bills, and pickers exposed to sharp dust. Postponing belt upkeep or packaging rules while waiting on distant breakthroughs leaves Manila's rivers carrying another decade of rejected plastic.",
+      "question": "When city budgets get tight, who defends steady maintenance spending against a flashy promise years out?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

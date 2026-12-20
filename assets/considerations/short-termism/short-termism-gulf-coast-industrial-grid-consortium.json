@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "short-termism-gulf-coast-industrial-grid-consortium",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "eo-sharpens-post-storm-substation-accountability",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Real-time flood imagery could strip away the excuse of surprise outages.",
+      "shift": "Denser Earth observation constellations make frequent local environmental monitoring routine for cities and insurers that pay and act, documenting flood footprints and exposed assets within hours of severe weather.",
+      "connection": "Victor Alvarez watches Houston utilities and chemical plants skip substation flood walls to protect quarterly earnings, then bill recovery surcharges back to ratepayers. Crisp post-storm satellite maps make unbuilt barriers harder to dismiss as unforeseeable acts of nature — raising legal and regulatory pressure on deferred capital budgets.",
+      "question": "When insurers and regulators see exactly which unfortified substation flooded first, who still absorbs the emergency surcharge?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "supervised-ops-tools-flag-hidden-deferrals",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated audit reviews could spot skipped winterization before freeze season.",
+      "shift": "Narrow workflow agents handle routine filings and cross-checks while keeping humans responsible for exceptions. Regulators and insurers may audit maintenance logs far faster across sprawling industrial fleets.",
+      "connection": "Along the Gulf Coast, executives earn bonuses for lean quarterly expenses while deferred turbine insulation hides inside dense engineering filings. Faster exception checks could expose overdue cold-weather work before a winter snap hits Houston hospitals — though boards still decide whether warning flags move real cash before year-end.",
+      "question": "If an insurer spots postponed insulation months before a freeze, can pricing pressure override a quarterly bonus target?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-let-backup-earn-daily-margin",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper battery packs could pay back storm backup on ordinary hot days.",
+      "shift": "Falling battery pack prices make evening power shifting and backup systems more viable for clinics and commercial sites, even though recycling and fire-safety rules still shape where packs can sit.",
+      "connection": "One hurdle Victor hears from Gulf Coast plants is that storm hardening sits idle for years while depressing quarterly returns. Modular batteries that trim daily Houston peak charges earn steady revenue during normal summers — turning resilience into a positive line item, provided fire codes near chemical sites and ratepayer splits stay clear.",
+      "question": "When storm backup earns money during ordinary heat waves, do those daily savings lower household rates or just boost utility margins?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "grid-forming-inverters-shift-black-start-power",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Local microgrids could restart hospitals without waiting on big utilities.",
+      "shift": "Grid-forming inverters stabilize renewable-heavy grids and make black-start microgrids more realistic, while expanding solar-plus-storage supplies a growing share of electricity in leading regions.",
+      "connection": "During Gulf Coast freezes and hurricanes, whole neighborhoods and hospitals sit dark for days because centralized turbines trip offline together. Smarter inverters let industrial parks and critical clinics island themselves — weakening the leverage of utilities that postpone upgrades while expecting captive customers to pay multi-billion-dollar recovery fees.",
+      "question": "What happens to a utility's rate base when hospitals and major factories can restart on their own after the next Gulf storm?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "civic-ledgers-expose-deferred-resilience-funds",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Auditable storm accounts could show where ratepayer surcharges really go.",
+      "shift": "Simple transparent ledgers are settling into boring civic procurement rails, enabling milestone releases and clearer public accounting for pooled infrastructure funds.",
+      "connection": "Houston households already resent rising recovery surcharges after blackouts tied to corporate deferral. Putting earmarked hardening fees inside auditable milestone accounts could let ratepayers verify that flood walls and insulation actually got installed — though operators may resist rigid payout gates that limit quarterly cash flexibility.",
+      "question": "If households can trace every storm-fee dollar to a finished wall or valve, does ratepayer anger cool or demand faster refunds?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "district-twins-price-cascading-outage-exposure",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared district models could price how one skipped fix darkens a corridor.",
+      "shift": "Partial district-scale operational twins combine sensor and map data for flood and traffic planning, even as full city-wide live twins stay incomplete and politically contested.",
+      "connection": "Gulf Coast operators discount storm liability partly because outages spill outward onto neighboring refineries, ports, and hospitals instead of staying on one balance sheet. Shared corridor models make those cascading costs legible in plain dollars — inviting sharper fights between public regulators and private plants over who owes what before a storm.",
+      "question": "Once a model traces a city blackout back to one plant's skipped valve cover, who gets billed for the neighborhood's losses?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "new-coatings-promise-faster-install-not-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Lab-screened weather coatings could cut downtime — or fail under freeze stress.",
+      "shift": "AI-accelerated materials screening shortlists promising alloys and protective coatings quickly, yet pilot manufacturing and field validation still lag far behind digital predictions.",
+      "connection": "Houston chemical plants refuse standard weatherproofing bids that require years of costly downtime. Rapid-apply coatings sound ideal to quarterly budget committees trying to avoid shutdowns — promising real protection if field-proven, or setting up embarrassing failures during the next freeze if buyers skip multi-season durability testing.",
+      "question": "How do consortium engineers tell a fast-apply coating that survives a Gulf freeze from one that only looked good in a simulation?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "long-duration-storage-reshapes-multi-day-freezes",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Longer-duration storage bridges multi-day freezes but tests quarterly budgets.",
+      "shift": "Multi-hour to seasonal storage mixes are improving and denser solid-state packs are scaling past niche pilots, though neither provides free baseload and capital costs stay heavy.",
+      "connection": "Short four-hour batteries cover routine Houston peaks, yet Gulf Coast hurricanes and deep freezes knock out supply chains for days at a time. Longer-duration storage reduces deadly multi-day exposure for hospitals and industrial corridors — while clashing sharply with finance teams measured on twelve-week earnings targets.",
+      "question": "When multi-day backup stays capital-heavy, what pushes a utility board to fund it before a storm rather than bill ratepayers afterward?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "smr-and-geothermal-promises-stall-near-term-fixes",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Next-decade power bets could pull cash away from plain turbine winterization.",
+      "shift": "Early small modular reactors and deeper geothermal pilots are emerging where licensing, geology, and capital align, carrying long lead times and public-trust debates.",
+      "connection": "Big industrial users around Houston want firm power for decades ahead. Yet announcements of future modular reactors or deep geothermal heat can tempt boards to starve unglamorous insulation, flood walls, and breaker upgrades on existing Gulf Coast turbines that still have to survive several more storm seasons right now.",
+      "question": "While firm new power projects stay years from commissioning, what protects existing substations from being starved of winterization cash?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "trend:deeper-geothermal:geothermal-drill-2029"
+      ]
+    },
+    {
+      "id": "local-spares-cut-post-storm-outage-duration",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local spares and repair bots could shorten shutdowns without stopping floods.",
+      "shift": "Regional microfactories fabricate critical spares quickly after shocks, and open, repairable robotics kits lower barriers for narrow inspection tools — still bound by industrial safety certification.",
+      "connection": "Fast local fabrication of switchgear parts and supervised pipe-or-valve bots could help Houston plants recover days sooner after storms, easing executives' fear of long downtime windows. Even so, faster post-storm patching still risks normalizing reactive spending instead of keeping floodwater and freezing air out in the first place.",
+      "question": "If quicker repairs cut storm downtime in half, does that fund prevention or make deferring flood walls look even cheaper this quarter?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "terrestrial-compute-keeps-pressure-on-grid",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Growing local compute demand could tighten Gulf grid margins during storms.",
+      "shift": "Orbital data centers remain speculative marketing rather than real municipal infrastructure, so heavy computing stays on Earth — where energy, bandwidth, and cooling needs keep cheap unlimited compute out of reach.",
+      "connection": "Because compute stays terrestrial, expanding regional data centers compete directly with Houston refineries, ports, and homes for power capacity and transformer spares. Strong commercial load growth brings fresh revenue that could underwrite substation hardening — or leaves the grid even tighter during summer heat domes and winter freezes if upgrades lag demand.",
+      "question": "When new terrestrial data centers boost grid revenue, who guarantees the money fortifies neighborhood substations before the next freeze?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "crew-led-recovery-still-beats-miracle-bets",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Neither fusion nor robot swarms will replace overdue stormproofing.",
+      "shift": "Commercial fusion stays in research and pilot territory rather than municipal grids, while semi-autonomous rebuilding machines still operate under human crews instead of swarming independently after disasters.",
+      "connection": "Waiting for effortless power breakthroughs or hands-off robot storm recovery does nothing for Gulf Coast hospitals and ratepayers facing the next hurricane season. Deferred insulation and low-lying substations still fail on human schedules, leaving ordinary Houston families to absorb soaring bills after preventable blackouts.",
+      "question": "What keeps consortium boards honest when long-shot energy headlines offer one more reason to skip plain flood walls this year?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

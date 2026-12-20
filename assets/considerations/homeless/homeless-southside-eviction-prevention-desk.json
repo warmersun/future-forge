@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "homeless-southside-eviction-prevention-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "automated-screens-amplify-one-missed-month",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated tenant checks might lock out renters before context gets read.",
+      "shift": "As property managers adopt supervised AI tools to screen leases and flag payment anomalies faster, speed outpaces careful review of messy life events. Humans still carry responsibility for exceptions, yet small errors become harder to reverse once an applicant is rejected.",
+      "connection": "At Phoenix's Southside Eviction Prevention Desk, Lydia Brooks watches one court filing after a hospital bill lock working families out of future leases for years. If automated screening drafts flag even brief cut-shift dips or resolved notices, steady renters could face steeper deposits and closed doors before a navigator can speak for them.",
+      "question": "When an automated screening report flags a single missed month, who gives a Phoenix renter the chance to explain the bill behind it?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "eviction-moves-break-online-school-access",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Online tutoring might cushion school moves only while families hold keys.",
+      "shift": "Where schools stretch teachers thin, hybrid practice apps spread for homework drills, though real educators still anchor progress. Kids who lose a quiet table, reliable power, or steady Wi-Fi miss out on the exact catch-up tools districts point to after a move.",
+      "connection": "A ten-day eviction in Southside Phoenix pulls children out of neighborhood schools mid-semester after a single cut restaurant shift. Home practice tools could help displaced students keep pace briefly — yet sleeping in a car or borrowed couch wipes out the stability those platforms silently take for granted.",
+      "question": "What happens to a child's school year when 'catch up online' assumes the family still has an apartment outlet and quiet corner?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "civic-rails-outrun-six-week-paper-checks",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Instant auditable payouts could beat the six-week mailed-check lag.",
+      "shift": "Transparent ledger rails grow into ordinary civic infrastructure for disbursements and fund tracking, cutting manual check-printing and reconciliation cycles. Smaller private payees still decide whether they trust and register on a city payout platform.",
+      "connection": "Phoenix landlords file court evictions in ten days while public rent relief still clears by paper check six weeks after locks change. Direct auditable bridge-rent payouts could arrive before a court date — yet independent small landlords may still push to file unless they trust the confirmation holds up.",
+      "question": "What persuades a cautious small landlord in Southside Phoenix to hold off a court filing while a digital city payout clears?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "fast-audits-favor-clean-pay-stubs",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Automated income checks could rescue W-2 renters while stalling gig workers.",
+      "shift": "Narrow multi-step workflow agents move into production for form matching, eligibility checks, and appointment booking while routing irregular cases to human reviewers. Clean standardized records breeze through; variable or informal records pile up in the exception lane.",
+      "connection": "Lydia Brooks sees working Phoenix renters lose apartments because weeks-long income audits outrun a ten-day eviction clock. Automated lease and payroll matching could approve straightforward one-month bridges in hours — yet tipped restaurant workers or shared-lease households could still sit in manual review right until locks change.",
+      "question": "When faster verification rewards neat pay stubs, who keeps variable-hour restaurant workers from missing the ten-day cutoff?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "telehealth-softens-some-er-bill-shocks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Earlier remote care could prevent a few medical bills that spark eviction.",
+      "shift": "Hybrid telemedicine and supervised home maternal monitoring become standard options where connectivity holds, catching worsening symptoms before an ambulance ride. High out-of-pocket costs and blackout or dead-zone gaps still expose uninsured families.",
+      "connection": "Many families reaching Lydia Brooks's Southside desk fell one month behind after a single urgent ER visit wiped out rent money. Earlier phone consults and home monitoring could keep some routine crises from turning into crushing hospital bills — though uninsured hourly workers still face sudden costs when a clinic escalates.",
+      "question": "How many ten-day eviction notices in Southside Phoenix actually begin as a delayed clinic checkup weeks earlier?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "cheaper-proteins-barely-offset-rent-spikes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Steadier food prices might give tiny relief without matching rent jumps.",
+      "shift": "As plant- and fermentation-based proteins reach price parity across more institutional kitchens and grocery chains, everyday staple budgets may feel slightly less volatile. Savings in groceries rarely offset steeper leaps in housing or utility costs.",
+      "connection": "Working families visiting Southside Eviction Prevention Desk live one paycheck away from missing Phoenix rent. Modest relief at the grocery checkout could help stretched parents buy a little extra breathing room — yet a single cut shift or urgent medical bill can still erase months of saved food dollars overnight.",
+      "question": "When rent absorbs most of a paycheck, how much stability can slightly cheaper staples add before one bad week erases it?",
+      "sourceIds": [
+        "alt-protein-parity-2029",
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "portable-id-speeds-aid-yet-tests-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable city IDs could save days of forms — or shut out cautious renters.",
+      "shift": "More cities pilot portable digital credentials so residents can verify identity and eligibility quickly across programs. Because design choices determine who gets excluded, strict digital-only gates can lock out the very households facing the fastest deadlines.",
+      "connection": "Renters rushing to Lydia Brooks's Phoenix desk lose precious days chasing leases, pay stubs, and IDs across separate aid portals before court starts. Reusable digital credentials could verify one-month bridge eligibility in minutes — yet digital-only sign-ups risk shutting out older tenants or families wary of exposing household details.",
+      "question": "If Phoenix speeds up emergency rent relief with digital credentials, who gets quietly turned away before the ten-day clock ends?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "solar-scale-and-shock-funds-buffer-heat",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared climate funds and cheaper solar could ease brutal summer bills.",
+      "shift": "As regional solar-plus-storage buildouts approach major share in leading areas and a few regions run standing transparent disaster funds, summer peak-power shocks become easier to buffer. Uneven local policy still decides whether renters see any savings.",
+      "connection": "In Phoenix, scorching summer air-conditioning bills pile directly onto tight monthly rents, turning a brief cut shift into an eviction trigger. Pooled regional relief funds and cheaper daytime power could take the sharpest edge off July arrears — unless utility rebates stay captured on landlords' side of the meter.",
+      "question": "When cheaper solar power and climate relief funds reach Phoenix, how much actually lowers a renter's bill instead of a landlord's?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "private-alerts-shield-struggling-renters",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Aggregate stress flags could spot rent dips without exposing families.",
+      "shift": "On-device aggregation and privacy-preserving summaries let organizations track neighborhood hardship signals without publishing raw household records. Community consent still determines which data streams may be combined at all.",
+      "connection": "Early-warning triage for rent shocks relies on sensitive utility or payroll dips that Southside Phoenix renters rightly fear could leak into tenant blacklists or lease non-renewals. Summary-only alerts could warn Lydia's desk where arrears are climbing without putting an individual family's financial stumble on display.",
+      "question": "Where is the safe line between flagging a rent shock early enough to help and giving landlords a reason to screen a tenant out?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "district-maps-forecast-eviction-clusters",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "District models could spot eviction waves before court dockets fill.",
+      "shift": "Partial operational city twins paired with patchy regional warning meshes let municipal offices view heat waves, utility strain, and service slowdowns side by side. Turning an earlier forecast into pre-funded aid still hinges on city politics.",
+      "connection": "Lydia Brooks sees eviction filings surge across the same Southside Phoenix blocks whenever extreme heat meets slow restaurant weeks. Combined utility and heat-alert maps could help the city stage bridge-rent dollars a month ahead of court filings — unless departments only review the charts after locks have already changed.",
+      "question": "If Phoenix planners can see a neighborhood eviction wave forming weeks early, what decides whether relief arrives before court day?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "robotaxi-shifts-reshape-late-night-wages",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Driverless metro fleets could trim ride costs while squeezing gig income.",
+      "shift": "As autonomous ride zones expand unevenly across selected metros, late-night travel and delivery patterns shift quickly. Riders gain new options on supported roads while workers who patch tight budgets with driving shifts face steeper competition.",
+      "connection": "Working families at Southside Eviction Prevention Desk frequently rely on hospitality schedules and side driving shifts to cover sudden ER bills or light restaurant weeks in Phoenix. Cheaper late-night autonomous rides could help shift workers commute reliably — while shrinking a crucial backup paycheck right before rent comes due.",
+      "question": "When driverless fleets reshape Phoenix gig work, how quickly does a lost backup shift show up as an eviction filing on Lydia's desk?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "fusion-headlines-dont-pay-summer-cooling",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Distant energy breakthroughs won't rescue next July's unpaid utility bill.",
+      "shift": "Even late into the decade, commercial fusion remains at research and pilot scale rather than ordinary municipal power. News of far-off abundance can still tempt leaders to postpone practical cooling, weatherization, and bill-assistance budgets.",
+      "connection": "In Phoenix, brutal summer cooling spikes push working Southside renters from a brief paycheck dip straight toward ten-day eviction filings. Waiting for miraculous cheap power does nothing to keep apartments affordable or fund the plain one-month bridge aid that stops families from losing their keys today.",
+      "question": "When big energy breakthroughs stay years away from Phoenix homes, who defends the ordinary utility and bridge-rent budgets needed this summer?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

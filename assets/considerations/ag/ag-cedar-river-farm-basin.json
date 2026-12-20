@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "ag-cedar-river-farm-basin",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "lender-checks-tile-drain-history",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Farm lenders might check watershed runoff maps before renewing spring loans.",
+      "shift": "As frequent satellite monitoring becomes affordable for towns and agencies that can pay and act, downstream utilities, insurers, and agricultural lenders may compare seasonal field-cover and algae-bloom patterns alongside yield sheets.",
+      "connection": "Cedar River corn growers already apply extra pre-plant nitrogen as cheap insurance because tight seasonal loans leave zero room for a weak harvest. If lenders price runoff exposure into credit terms, family farms on steep, tile-drained parcels could face steeper rates than neighbors on flatter fields.",
+      "question": "Which Cedar River farms would lose credit first if banks started reading downstream water maps alongside yield records?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "coop-dispatch-splits-planting-window",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated co-op scheduling could compress wait times only for some farms.",
+      "shift": "Narrow workflow assistants under human supervision are likely to handle routine booking for applicator rigs, lab pickups, and weather-window slots while dispatchers settle exceptions. Software trims phone tag without creating extra trucks during wet springs.",
+      "connection": "Local Iowa cooperatives push back on anything that delays the tight spring planting window. Smarter dispatch could squeeze more custom soil tests and side-dress passes between April storms, yet smaller family farms still risk landing behind big acreage accounts when rain squeezes the calendar.",
+      "question": "When April storms leave only four dry days to plant, who decides which Cedar River member gets the applicator truck first?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "offline-cab-prompts-skip-dead-zones",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline tractor warnings might reach rolling creek valleys with no cell signal.",
+      "shift": "Smaller on-device chips and lower-cost satellite uplinks could let narrow field advisories and remote probe check-ins work reliably outside cellular corridors. Recurring link fees and probe maintenance still decide whether tools stay active after year one.",
+      "connection": "Patchy rural signal covers the rolling cornfields where Cedar River tile drains empty into town water intakes. Offline warnings could alert operators and Hanna Lindholm to wet-zone readings before fertilizer hits saturated soil — though growers hesitate to lower rates mid-pass for advice they cannot verify.",
+      "question": "What makes a grower in a bouncing tractor cab trust an offline reading enough to cut fertilizer on a wet slope?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "export-ledgers-reward-low-nitrate-corn",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Grain buyers might ask for timestamped fertilizer logs before paying premiums.",
+      "shift": "As simple digital ledgers settle into routine procurement and supply proofs, ethanol plants, grain handlers, and food brands may require verifiable application records rather than self-reported stewardship pledges.",
+      "connection": "Cedar River Basin farmers sell corn into volatile commodity markets where every bushel competes on price alone. Verified low-runoff contracts could finally pay growers for careful nitrogen timing — unless extra recordkeeping burdens family farms far more than corporate estates with dedicated compliance staff.",
+      "question": "Would a modest grain premium cover the paperwork and risk for an Iowa family farm carrying spring operating debt?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "fermentation-shifts-corn-margins",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper alternative proteins could tighten margins across Corn Belt feed grain.",
+      "shift": "As plant and fermentation-based proteins reach price parity in more institutional kitchens and specialty ingredient supply chains, wholesale buyers may diversify part of their sourcing even while broad diet shifts remain gradual.",
+      "connection": "Volatile grain prices already push Cedar River corn growers to chase maximum bushel count with extra broadcast fertilizer. If regional feed demand softens even modestly, thinner farm margins could either discourage wasteful input spending or make indebted growers even less willing to risk a lower yield.",
+      "question": "When corn margins tighten further, do Cedar River farms trim costly fertilizer insurance or push harder for every last bushel?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "open-ag-kits-let-coops-build-samplers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared robotics kits could let local co-ops run faster spring soil mapping.",
+      "shift": "Open robotics designs and fixed-route navigation along mapped corridors lower the cost of supervised field-sampling rigs. Muddy spring fields, safety checks, and liability rules still keep fully unattended farm rovers limited.",
+      "connection": "Slow, uneven soil testing across rolling Cedar River fields drives growers to spread extra fertilizer before planting. Repairable shared samplers run by local cooperatives could clear spring lab bottlenecks — if members agree on who fixes a stuck rig during the busiest week of April.",
+      "question": "Who owns and repairs a shared sampling rig when ten neighboring Cedar River farms all need their acres mapped the same weekend?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "faster-water-labs-pin-lake-closures",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Town health labs could trace summer bloom illnesses days sooner.",
+      "shift": "Shorter sample-to-sequence turnaround at equipped clinics and supervised lab assistants handling intake and logs can trim diagnostic delays from weeks to hours or days. Experts still have to interpret findings and communicate them carefully.",
+      "connection": "Downstream treatment plants in the Cedar River Basin already spend millions scrubbing nitrates while toxic algae blooms close summer lakes. Faster confirmation when bloom-linked illness hits town clinics gives Hanna Lindholm sharper public urgency — and risks deepening grower pushback if farmers feel blamed before harvest.",
+      "question": "How does a basin meeting shift when downstream towns arrive with same-week clinic evidence after a summer algae closure?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "new-microbes-outpace-iowa-field-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New nitrogen-saving input pitches could outrun cold-spring Iowa field trials.",
+      "shift": "AI-assisted discovery shortlists promising biological treatments and slow-release coatings faster than universities and pilot plants can verify them. Multi-season wet-lab and real-field validation remain the bottleneck.",
+      "connection": "Cedar River corn growers working on razor-thin seasonal loans cannot absorb a failed microbial treatment in a chilly, wet Iowa spring. A flood of unverified product claims could burn through local trust and push skeptical cooperatives straight back toward heavy pre-plant synthetic fertilizer.",
+      "question": "Who absorbs the lost bushels if a hyped nitrogen coating or root microbe stalls during a cold Cedar River April?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "county-workshops-keep-tile-sensors-running",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local parts shops could keep precision spreaders running through wet springs.",
+      "shift": "Small regional microfactories producing critical spare parts and hybrid training programs for rural technicians could shorten repair queues outside major cities. Hands-on certification still depends on experienced instructors.",
+      "connection": "Freeze-thaw winters and spring downpours across Iowa quickly break drainage probes, mounting brackets, and spreader valves right when planting cannot pause. Nearby spares and trained co-op mechanics stop farmers from ripping out stalled precision gear just to beat the next storm.",
+      "question": "Does an Iowa grower keep using zone-by-zone tools because the software is smart, or because the local shop can fix a broken part by noon?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "shared-storm-pools-backstop-wet-spring-cuts",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Town-and-farm storm funds might cushion growers who hold back nitrogen.",
+      "shift": "A few cooperating regions pair partial watershed operational models and improved multi-day storm alerts with standing shared response funds. Payout rules stay uneven and political, requiring clear transparent triggers.",
+      "connection": "Hanna Lindholm asks Cedar River farmers to delay fertilizer ahead of heavy spring rains that flush nitrates straight out of tile drains. A shared basin fund — balancing lower municipal treatment bills against farm yield dips — could take some fear out of cautious timing.",
+      "question": "Would downstream cities pay into a farm yield cushion if it trimmed the millions spent scrubbing nitrates from river intakes?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "anonymous-creek-summaries-calm-fine-fears",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Sub-basin runoff summaries might warn towns without naming individual farms.",
+      "shift": "Niche ultra-low-power sensing chips and on-device aggregation allow field monitors to share grouped watershed trends for long stretches without streaming continuous raw logs from private property. Community consent still decides placement.",
+      "connection": "Cedar River cooperatives resist monitors that look like a regulatory trap aimed at one family parcel. Pooled creek-level alerts could help Hanna check whether basin practices curb spring spikes — though cities footing treatment bills may still press to know which tile networks leak heaviest.",
+      "question": "When does keeping farm data anonymous win local cooperation, and when does it hide the runoff hotspot towns pay to clean?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "carbon-credit-hype-misses-nitrate-reality",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Slow carbon-removal markets may not fund urgent Iowa river cleanup.",
+      "shift": "Engineered carbon removal expands slowly as permanence checks and verification keep credit volumes small. Outside promises of easy climate payouts stay far ahead of dependable local revenue.",
+      "connection": "Some brokers pitch carbon offsets to Cedar River corn growers as a painless side check that can bankroll watershed changes. When verification drags or payouts shrink, farms counting on bonus credit income may delay practical nitrate cuts while summer algae blooms keep closing lakes.",
+      "question": "If offset markets stay small and slow, what reliable local bargain actually pays Cedar River farmers to keep nitrogen on the field?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    }
+  ]
+}

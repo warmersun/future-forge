@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "poverty-oaxaca-highland-produce-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "buyers-spot-peak-harvest-from-space",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "City buyers might spot mountain harvest gluts before villages compare prices.",
+      "shift": "As frequent satellite monitoring becomes routine for cities and agribusinesses that can pay for it, regional buyers may track crop vigor and ripening windows across entire highland slopes weeks before local growers know what neighboring valleys are picking.",
+      "connection": "At the Oaxaca Highland Produce Hub, Elena Morales sees smallholders harvest tomatoes, avocados, and berries during the same hot fortnight. If passing truck brokers know every village is picking at once while growers remain blind to city demand, distress-sale offers get even sharper before a crate leaves the shed.",
+      "question": "How does bargaining power shift when a passing truck driver knows how ripe the next valley's crop is, and the village does not?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "satellite-links-bring-city-prices-uphill",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Mountain sheds could check city prices without waiting for a cell bar or truck.",
+      "shift": "Cheaper satellite uplinks for small field gauges and clearer community radio-mesh rules make it realistic for remote sites far from fiber to share short status notes and price updates. Recurring link fees and hardware upkeep still decide whether access lasts.",
+      "connection": "Poor cellular coverage leaves Elena's village collection sheds guessing what tomatoes and berries fetch in regional cities until a broker quotes a rock-bottom figure at the roadside. Simple shared price boards could give smallholders real leverage during the forty-eight-hour race against heat — if villages can afford the upkeep after harvest.",
+      "question": "When a village shed sees a fair city price online, what still stops smallholders from turning away the first lowball truck?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-meet-mountain-heat",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Lower battery costs ease off-grid cooling — yet heat and repairs still bite.",
+      "shift": "Sliding pack prices make solar-paired evening power far more realistic for remote sites off the utility grid, though high ambient temperatures, fire safety, and disposal logistics still shorten real-world pack life outside air-conditioned rooms.",
+      "connection": "Elena's sheds have no grid hookup and must run equipment that local mechanics can service without shipping gear back to a city. Falling battery costs open more off-grid cooling options on paper, yet a sealed pack cooked by midday highland heat can become another idle expense if nobody nearby knows how to revive it.",
+      "question": "In a hot mountain shed far from parts suppliers, what makes a cheaper battery actually cost less over five harvest seasons?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "highway-corridors-widen-spur-gap",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Faster highway freight might squeeze prices for unpaved mountain spurs.",
+      "shift": "Automated and scheduled trunk transport expands along mapped paved highways first before reaching irregular rural roads. Wholesale hubs on main corridors gain lower haulage costs while steep village spurs stay tied to older trucks.",
+      "connection": "Oaxaca highland growers already lose half their perishable fruit waiting for irregular highway pickups after picking. If valley farms sitting on mapped main roads cut shipping costs and time, supermarket buyers may expect lower delivered prices across the board — pressing mountain smallholders with rough access lanes even harder.",
+      "question": "If bulk hauling gets cheaper on the valley highway, who absorbs the extra cost of getting berries down the last muddy slope?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "new-liners-need-bumpy-road-trials",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Novel cooling liners and coatings could double shelf life — or fail on real crates.",
+      "shift": "Faster lab screening is generating more candidate insulating materials, phase-change panels, and natural protective coatings, though real-world manufacturing and messy field validation still lag far behind digital shortlists.",
+      "connection": "For tomatoes and berries bouncing down steep Oaxaca mountain roads in midday heat, passive insulation could buy crucial extra hours without taxing off-grid power. Yet an untested coating that traps humidity or bruises ripe fruit during a bumpy descent can turn a promising upgrade into one more spoiled harvest for indebted families.",
+      "question": "Who takes the financial loss if a much-hyped new fruit liner traps moisture and spoils a village's entire two-week crop?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "stand-alone-solar-holds-past-cloudbursts",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Sturdier village solar controls could keep sheds running without utility poles.",
+      "shift": "Spreading grid-forming inverters and growing solar capacity make independent microgrids better at riding through swings and restarting cleanly after outages, though local maintenance skills remain essential in remote regions.",
+      "connection": "Under Oaxaca's off-grid rule, Elena's collection sheds cannot wait years for a utility line to climb the ridge. More dependable stand-alone solar controls could keep harvest coolers running steadily through afternoon storms and peak heat — as long as village technicians can diagnose a tripped inverter without calling an engineer from the capital.",
+      "question": "When a stand-alone solar cooler shuts off on the hottest day of harvest, how fast can a local mechanic tell a wiring fault from a bad board?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "shared-crate-logs-back-pooled-deals",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Open crate records could help small farms bargain together instead of alone.",
+      "shift": "Simple transparent ledgers are spreading into ordinary agricultural supply chains to verify batch weights, pickup times, and shared payout splits without relying on complex speculative tokens.",
+      "connection": "Individual Oaxaca growers rarely have enough crates of avocados or tomatoes to bypass passing brokers on their own, yet pooling harvests breaks down fast if families doubt fair weighing or late payouts. Clear shared records could keep cooperative trust solid long enough to hold out for direct regional supermarket contracts.",
+      "question": "What proof does a smallholder family need before letting its only ripe crates mix into a cooperative shipment bound for the city?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "regional-fabs-revive-idle-coolers",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Nearby workshops could print missing parts before a broken cooler kills a crop.",
+      "shift": "More regional towns are standing up small microfactories to produce reviewed critical spares locally after disruptions, trimming long import waits for brackets, seals, valves, and fan housings.",
+      "connection": "Maintenance Breakdown sits beside heat as one of Elena's steepest risks: imported cooling gear often sits idle in highland sheds after one cracked fitting because mechanics lack spares. Local fabrication lets towns replace ordinary mechanical parts inside the crucial two-week harvest window instead of watching ripe fruit rot beside a dead machine.",
+      "question": "Which parts of a village cold room can a regional shop safely rebuild, and which breakdowns still strand the entire harvest?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "storm-alerts-and-buffers-ease-panic-sales",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Earlier mountain storm warnings might ease the rush to dump ripe crates cheap.",
+      "shift": "Cooperating regions are pairing broader weather-warning meshes with rare standing disaster-response funds. Coverage stays uneven and politicized, yet multi-day notice and partial shock payouts give rural cooperatives slightly more room to maneuver.",
+      "connection": "A single washed-out highway pass during Oaxaca's peak fortnight leaves trucks stranded and ripe berries softening fast. Earlier warnings could let Elena's hub pick and stage loads a day ahead, while a modest regional buffer eases the desperation that forces growers to accept rock-bottom roadside offers after a storm delay.",
+      "question": "If a three-day storm warning hits during peak tomato picking, does the hub pause harvest or rush crates out early at lower prices?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "advanced-storage-favors-valley-plants",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Denser battery storage may cluster in valley packing plants, not tiny ridges.",
+      "shift": "Even as solid-state and longer-duration storage expand beyond pilots, high upfront capital and specialized servicing steer them toward wealthier industrial parks and grid-connected hubs first.",
+      "connection": "Elena's cooperative serves cash-strapped mountain households bound by local repairability rules. While large valley packers adopt sealed multi-hour storage banks, highland sheds may stay more resilient by sticking with serviceable thermal ice-banks rather than stretching village debt for advanced packs local mechanics cannot open.",
+      "question": "How can mountain co-ops compete on freshness if valley packing plants can finance pricier sealed storage that villages cannot repair?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "tiny-crate-sensors-stretch-battery-life",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power crate tags might last all harvest without exposing farm locations.",
+      "shift": "Niche ultra-low-power sensing chips and on-device aggregation let simple monitors detect temperature shifts on tiny battery budgets while sharing only agreed summaries rather than continuous raw tracking logs.",
+      "connection": "Sorting which crates of ripe berries or tomatoes must ride down the mountain first helps Elena cut losses when highway trucks arrive late. Long-lived low-power sensors fit off-grid sheds with limited charging capacity — and summary-only alerts avoid unsettling growers wary of outsiders logging every farm plot's exact harvest volume.",
+      "question": "When a driver gets an alert that three crates are warming fast, who covers the difference if the coolest crates end up bumped off the truck?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-mechanic-training-hits-access-gap",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Self-paced repair lessons could train village mechanics — where power holds.",
+      "shift": "Hybrid human-and-AI tutoring opens technical diagnostics and maintenance practice in places short on instructors, yet unequal electricity, bandwidth, and compute access still determine who can complete hands-on training locally.",
+      "connection": "Oaxaca's mandate for locally repairable off-grid cooling falls apart the day the only trained technician moves to the city. Accessible self-paced study in local languages could build a deeper bench of village mechanics before peak harvest — though hands-on safety checks still need experienced mentors and dependable hub power.",
+      "question": "Once a mountain village trains its own cooler mechanic, what keeps that skill in the valley instead of losing it to better city wages?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mideast-haifa-irbid-cross-border-makers-and-trade-guild",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "remote-tutoring-bridges-closed-workshops",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Hybrid tutors could keep youth training alive while travel permits stall.",
+      "shift": "Where skilled instructors are scarce or separated, AI-assisted drills and offline edge reference guides spread for routine practice, though high-stakes certification still requires human mentors.",
+      "connection": "At the Haifa–Irbid guild, months-long travel permits often cancel in-person electronics and solar-pump workshops before teams finish one prototype. Remote bilingual drills help young technicians build matching skills between crossings — yet lasting trust still relies on shared human feedback and recognized local certificates.",
+      "question": "Which workshop habits can youth teams practice remotely across Haifa and Irbid, and which still need a mentor in the room?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "resilient-links-keep-specs-in-sync",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local relay links and supervised checks could keep joint designs moving.",
+      "shift": "Clearer community mesh rules support resilient local networks during disruptions, while human-supervised assistive tools handle bounded specification and checklist tasks.",
+      "connection": "When regional outages interrupt cloud folders between Haifa and Irbid shops, small teams lose days re-checking wiring notes and bill-of-materials lists. Resilient design sharing preserves momentum on drought sensors and clinic tools — though an experienced technician on each side must still sign off on safety tolerances.",
+      "question": "When Haifa and Irbid workshops share design files across fragile links, who holds the final safety sign-off before shipping?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "ledger-proofs-meet-bank-compliance-gates",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Transparent invoice rails could prove fair splits without unblocking wary banks.",
+      "shift": "Ledger tools mature as boring procurement and supply-proof rails while narrow workflow agents automate routine invoicing forms, leaving disputed or flagged payments to human reviewers.",
+      "connection": "Correspondent banks routinely freeze modest cross-border guild invoices, starving joint Haifa–Irbid projects right as prototypes enter production. Clear milestone delivery records can reassure cautious co-ops and funders that payouts are fair — yet bank compliance teams still decide whether funds clear on time.",
+      "question": "How can small cross-border co-ops survive a ninety-day payment freeze even when both partner shops prove delivery?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-kits-and-cheaper-packs-cut-entry-cost",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Open robotics kits and cheaper batteries could lower prototype failure risk.",
+      "shift": "Shared open robotics designs and sliding battery pack costs bring down startup budgets for small maintenance rigs and portable tools, though safety certification and recycling still apply.",
+      "connection": "When one stalled customs pallet sinks a young team's entire budget, promising Haifa–Irbid ventures fold after the first demo. Cheaper modular batteries and shared repairable frames let youth shops iterate locally on clinic backups and farm tools — provided both jurisdictions recognize equivalent electrical safety tests.",
+      "question": "What lets a student-built solar repair kit earn trust from a local clinic without waiting years for dual-country approvals?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "solar-growth-widens-shared-service-market",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Regional solar buildout could create steady repair work beyond pilot grants.",
+      "shift": "Expanding solar installations paired with grid-forming inverters widen everyday demand for local microgrid controls, inverter troubleshooting, and battery upkeep across sunny regions.",
+      "connection": "Cross-community peace ties fade quickly when young engineers only meet around short-lived donor workshops. Growing farm and clinic demand for solar pumps and steady backup power gives Haifa and Irbid teams paying customers on both sides — giving practical economic weight to keeping cross-border skills aligned.",
+      "question": "Which everyday solar and clinic repairs could pay enough locally to keep joint teams working together after grants end?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "new-food-chains-shift-farm-coop-sensor-needs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Changing protein supply chains could reshape what farm co-ops ask makers to build.",
+      "shift": "Precision fermentation ingredients and plant-protein options gain parity in more institutional kitchens, gradually shifting specialty sourcing and food-processing standards.",
+      "connection": "Yael Ben-David's guild serves farm co-ops facing tight water and evolving regional buyer rules across northern Jordan and Israel. As institutional kitchens tighten traceability and shelf-life specs, co-ops may shift orders from basic field gauges toward cold-chain and processing monitors — opening fresh niches for young fabricators.",
+      "question": "How could changing food-buyer standards create new joint orders for youth makers without squeezing traditional smallholders?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "portable-credentials-help-yet-risk-exclusion",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable work credentials could speed joint bids yet lock out informal apprentices.",
+      "shift": "Standing cross-border response funds emerge rarely on transparent rails, while portable digital identity pilots expand service access — carrying real political risk of excluding undocumented workers.",
+      "connection": "Some of the most skilled young welders and repair techs around Irbid and Haifa work informally or hold incomplete residency paperwork. Standardized digital credentials paired with regional cooperative funds could make joint tenders simpler — unless strict ID checks push vulnerable youth out of the very guild meant to unite neighbors.",
+      "question": "How does a cross-border guild verify skilled youth partners reliably without shutting out informal or displaced apprentices?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "digital-part-files-outpace-heat-testing",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Local printing could bypass truck delays while lagging on desert durability proof.",
+      "shift": "Agile microfactories turn out critical spare parts locally after disruptions, while AI materials screening suggests tougher alloys and polymers faster than real field tests can certify them.",
+      "connection": "Emailing reviewed replacement-part files between Haifa and Irbid sidesteps customs trucks stuck for weeks at border crossings. Yet dusty 42-degree summers expose brittle plastics fast — forcing guild teams to balance quick local prints against slow durability testing so faulty clinic or farm parts never trigger partner backlash.",
+      "question": "When a locally printed sensor housing warps in summer heat, how do partner shops share the cost of replacing it fairly?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "compute-gaps-skew-who-leads-joint-design",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Unequal software access could make joint maker teams feel unfairly lopsided.",
+      "shift": "Supervised multimodal assistants enter controlled workshops, yet energy, bandwidth, and subscription costs keep advanced compute unevenly distributed across regions and budgets.",
+      "connection": "Young builders in Haifa and Irbid already face social pressure whenever joint ventures look dominated by one side. If well-funded campus labs adopt paid cloud CAD and testing tools faster than smaller neighborhood co-ops, an honest speed gap can quickly look like unequal ownership and spark partner withdrawals.",
+      "question": "What keeps a partnership feeling genuinely co-owned when one city's workshops have faster software and steadier power?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "port-automation-stops-at-the-customs-desk",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Smarter industrial parks still leave tiny cross-border parcels stuck at checkpoints.",
+      "shift": "Denser battery packs scale beyond pilots for capital-heavy sites, and geofenced logistics shuttles automate mapped industrial corridors before tackling open or contested routes.",
+      "connection": "Upgraded port zones near Haifa and newer logistics depots in northern Jordan can move large commercial freight faster inside fenced yards. Small cooperative orders of drought sensors or clinic spare boards, however, still bottleneck at manual border inspections — widening the gap between giant exporters and neighborhood guilds.",
+      "question": "When big freight hubs modernize first, who keeps tiny cross-community co-op shipments from waiting even longer in line?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "frontier-grant-trends-squeeze-everyday-trade",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Headline tech grants could pull seed funds away from practical repair co-ops.",
+      "shift": "Quantum computing stays confined to cloud-hosted specialist niches and engineered carbon removal scales slowly, yet both attract prominent pilot budgets and policy attention.",
+      "connection": "Regional innovation programs eager for global press may steer scarce matching funds toward high-tech cloud showcases rather than modest Haifa–Irbid solar-pump and clinic-repair shops. For Yael's guild, losing small practical stipends makes it harder to keep ordinary neighboring youth economically tied to one another.",
+      "question": "How does a practical makers guild compete for regional funding against flashier frontier pilots that employ far fewer neighbors?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    },
+    {
+      "id": "human-crews-and-fair-payouts-remain-the-glue",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Lasting cross-border trade will still rely on local technicians and fair escrow.",
+      "shift": "Semi-autonomous rebuild machines still require human crew leads, and early quantum networking trials remain lab experiments rather than commercial small-business backbones.",
+      "connection": "Even by the mid-2030s, futuristic connectivity and automation claims do not replace the everyday economics of peace. Keeping Haifa and Irbid workshops trading together still comes down to trained human technicians on both sides, reliable local fabrication, and transparent payouts neither community perceives as one-sided.",
+      "question": "If hardware keeps getting more capable, what still makes two neighboring workshops choose to stay loyal partners?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

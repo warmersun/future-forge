@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-dodoma-rural-land-registry-office",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-records-shift-bank-collateral-checks",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Routine satellite photos could change who proves they farmed a family plot.",
+      "shift": "As denser Earth-observation constellations make season-by-season crop history affordable for small municipalities and lenders that can act on it, banks and buyers may check cultivation records well ahead of court filings.",
+      "connection": "Amina Juma defends Dodoma widows who have planted the same fields for twenty years with only male relatives listed in crumbling paper binders. Historical crop images could back a woman's claim of steady use — or let outside speculators spot fertile plots before families secure joint deeds.",
+      "question": "Once lenders can see who actually tilled a field from orbit, whose word still carries more weight in court: the sky record or the old binder?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-intake-helps-paralegals-draft-claims",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone tools could help village paralegals check land forms before court.",
+      "shift": "Smaller on-device assistants make narrow, offline drafting workflows realistic far from reliable cell service, while keeping humans accountable for verifying facts, witnesses, and legal exceptions.",
+      "connection": "Rural smallholders around Dodoma lose precious planting weeks traveling to district offices just to discover a missing signature on a paper claim. Guided offline intake helps Amina's paralegals spot incomplete forms during village visits — though elder sign-off still settles boundary truth.",
+      "question": "Which mistakes in a widow's inheritance filing can an offline checklist catch early, and which still wait on a neighbor standing at the fence?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-demand-tamper-proof-edit-trails",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Public audit trails could deter quiet deed changes while exposing messy past records.",
+      "shift": "As ledger-backed rails become ordinary procurement tools for public funds and registries, ministries may require timestamped edit histories for title updates rather than handwritten margin notes.",
+      "connection": "At the Dodoma Rural Land Registry Office, torn binders and single-clerk entries make it easy for male relatives to alter plots after a husband dies. Stricter edit logs can protect updated joint deeds — yet unrecorded customary splits risk looking suspicious beside freshly stamped records.",
+      "question": "Who gets hurt when a stricter registry system locks down future edits without first untangling twenty years of missing family names?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "solar-pumping-raises-stakes-on-undeeded-fields",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper solar irrigation might make undocumented village plots far harder to keep.",
+      "shift": "Falling battery and solar buildout costs make daytime irrigation pumps easier to finance across sunny regions, lifting the market value of arable plots even where grid lines remain weak.",
+      "connection": "In Dodoma, women farmers without deeds already struggle to borrow for drought seeds or pumps. If falling equipment prices make nearby plots suddenly lucrative, in-laws and cash buyers have even stronger incentives to contest vague customary boundaries held by widows.",
+      "question": "When better solar pumps make dry fields worth fighting over, who can afford to defend a plot whose deed only lives in village memory?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "satellite-uplinks-keep-ward-records-synced",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Distant ward offices might sync signed parcel files without muddy-season road trips.",
+      "shift": "Cheaper satellite uplinks and clearer community radio-mesh rules make brief remote data transfers feasible far beyond fiber lines. Recurring link subscriptions and hardware care still decide whether small offices stay connected.",
+      "connection": "Heavy delays moving paper packets between remote Dodoma villages and the district registry give disputing relatives months to sell or seize contested farmland. Faster ward-to-district updates shorten that gap — provided village clerks keep backup power running and fees paid.",
+      "question": "If remote ward offices can send land records in minutes, what still keeps an updated deed from holding up against an older paper copy?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "portable-ids-reshape-who-claims-family-land",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could help displaced widows open accounts — or deepen lockouts.",
+      "shift": "As governments and cities trial portable IDs for basic services and emergency support, identity design becomes a political fight over who gets counted and who slips outside the system.",
+      "connection": "Amina assists divorced and widowed women who leave a husband's compound only to face banks demanding documents tied to a male head of household. Portable credentials could let women verify co-ownership independently — unless registration still defaults to a husband's phone or home address.",
+      "question": "When a land office shifts to digital identity, what happens to a widow whose only historic papers carry her late husband's name?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "automated-bank-intake-flags-missing-joint-deeds",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Automated loan screening might reject torn paper binders faster than human clerks did.",
+      "shift": "Narrow workflow agents handling routine forms and checks speed bank decisions on standardized digital files while routing ambiguous paper cases into slow exception queues.",
+      "connection": "Smallholders in Dodoma occasionally persuade sympathetic local loan officers to advance seed money despite ragged district paperwork. If automated scoring flags missing joint deeds right away, women farmers without clean digital records could face swifter credit exclusion than neighbors with fresh titles.",
+      "question": "When routine credit moves into automated queues, who still sits down with a farmer holding a torn binder from twenty years ago?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "climate-payout-funds-require-named-cultivators",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional drought payouts might skip widows whose names never entered a deed.",
+      "shift": "Where cooperating regions build standing emergency funds backed by shared warning alerts and transparent rails, payouts increasingly route directly to registered plot holders after severe dry spells.",
+      "connection": "Across Dodoma, women grow most of the household food crops yet rarely hold formal title in district binders. If emergency seed grants pay out solely to the legal name on file, a drought relief transfer could land with an estranged relative while the woman farming the rows gets nothing.",
+      "question": "If drought money arrives automatically for registered owners, who notices the farmers left off the registry before planting starts?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-training-grows-women-survey-assistants",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Hybrid courses could let young rural women train as local parcel-mapping aides.",
+      "shift": "Self-paced digital tutoring paired with local workshops lowers barriers to learning basic technical skills outside major cities, though formal licensing, bandwidth, and electricity remain uneven.",
+      "connection": "Dodoma waits months for scarce, expensive licensed surveyors to mark rural plots. Training women from local wards to assist boundary walks makes mapping less intimidating for widows — yet only if district courts accept their verified notes and pay them fairly to stay local.",
+      "question": "What keeps a newly trained local mapping aide working in Dodoma villages once her skills can earn higher pay in the capital?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "district-maps-bring-customary-borders-into-open",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared district maps could settle quiet footpaths — or freeze contested fence lines.",
+      "shift": "Partial district operational twins combine maps and environmental data for local planning, though drawing exact boundaries stays deeply political wherever formal records overlap informal use.",
+      "connection": "Vague hand-drawn sketches in Dodoma spark years of bitter clashes between neighbors and in-laws over seasonal paths and tree lines. Clearer shared maps can cut repeat court trips — yet locking one snapshot line too fast could erase shared grazing or water-access customs women rely on.",
+      "question": "How does a village preserve flexible shared paths once a crisp digital map asks every corner to belong to one name?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "aerial-mapping-hype-skips-routine-parcel-work",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "High-profile aviation news might pull donor focus away from slow village surveys.",
+      "shift": "Even as urban air-mobility corridors remain rare and limited to medical or VIP trials, flashy aircraft announcements can tempt outside sponsors to chase dramatic tech pilots over modest field staffing.",
+      "connection": "In rural Dodoma, mapping a field's four corners takes hours; getting neighbors and family elders to agree on a widow's joint title takes patience and trusted paralegals. Funding hype for advanced flight hardware risks stalling the unglamorous community walk-throughs that prevent eviction.",
+      "question": "When a funder pays for faster cameras in the sky, who still pays for the quiet afternoon meetings where neighbors agree on the corners?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "quantum-security-talk-distracts-from-paper-binders",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of future unbreakable registries might stall plain backups today.",
+      "shift": "Early quantum-networking trials leave the lab for narrow research links, while practical specialist quantum tools stay cloud-bound rather than everyday municipal systems.",
+      "connection": "Amina Juma's district still loses women's land claims to rain-damaged paper pages and disputed handwritten entries. Waiting on distant headline security promises instead of funding durable, backed-up joint deeds leaves another generation of Dodoma widows exposed to eviction.",
+      "question": "How much damage happens in the gap between ordinary paper protection today and a futuristic system that may never reach a rural desk?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "slavery-rotterdam-port-ethical-sourcing-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "rotterdam-eo-upstream-sites",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Overhead site maps may catch hidden mines faster than paper audits.",
+      "shift": "Denser satellite constellations make regular land-use and environmental monitoring practical for organizations that can pay and act, shifting scrutiny toward sudden unpermitted clearing or new ore stockpiles upstream.",
+      "connection": "At Rotterdam's Ethical Sourcing Desk, Maren van Dijk reviews spotless tier-one certificates that hide coerced cotton farms and mineral pits several tiers back. Frequent site imagery can flag mismatched upstream locations before containers sail — yet a clear overhead map still cannot tell whether workers inside a registered site were coerced.",
+      "question": "When satellite maps catch an unrecorded clearing behind a certified factory, who holds the supplier accountable before the ship docks in Rotterdam?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "rotterdam-yard-offline-checks",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline handheld aids could speed checks between steel container rows.",
+      "shift": "Smaller on-device models make narrow offline assistants more dependable in patchy industrial zones, while designs that keep human staff accountable remain the honest standard for enforcement calls.",
+      "connection": "Inspectors walking Rotterdam's vast container terminals often verify bills of lading, seal numbers, and past broker warnings under tight turnaround clocks. Faster offline lookups trim idle waits for honest importers — yet halting a high-value shipment of cocoa or battery ore still requires a human auditor willing to defend the decision.",
+      "question": "When a container yard runs on tight shipping schedules, what gives an inspector real standing to pause a suspect load for closer testing?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "rotterdam-boring-supply-rails",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Mass-balance supply ledgers may become normal European import rules.",
+      "shift": "Distributed ledgers are settling into quiet procurement and supply-proof infrastructure rather than speculative hype, making verifiable volume matching easier to expect in trade corridors.",
+      "connection": "Upstream brokers feeding Rotterdam routinely ship more certified cotton or cocoa than their audited partner farms could physically grow. Shared input-output ledgers make impossible totals stand out quickly — though honest small cooperatives still risk getting squeezed out if compliance portals demand costly IT upkeep.",
+      "question": "If volume-matching logs become standard at Europe's busiest port, how do honest smallholder farms prove their harvest without paying broker-sized fees?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "rotterdam-customs-form-agents",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Software agents may clear honest invoices faster — exposing outliers.",
+      "shift": "Multi-step agents can increasingly handle narrow paperwork and booking workflows while routing anomalies to humans, though messy cross-border accountability still stays with port staff.",
+      "connection": "Slow manual paperwork checks currently snarl law-abiding Rotterdam importers while shell invoices slip past overloaded desks. Automating routine matching across shipping routes could clear low-risk cargo smoothly and give Maren's team space to examine sudden detours — yet clever intermediaries can learn which invoice patterns pass untouched.",
+      "question": "As routine customs paperwork speeds up, what keeps shell-company brokers from mimicking the exact patterns that earn fast-lane clearance?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "rotterdam-battery-demand-squeeze",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper EV batteries could swell mineral volume faster than tracing.",
+      "shift": "Sliding battery pack costs widen electric fleet and storage adoption while raising pressure around material sourcing, recycling, and fire safety across global supply chains.",
+      "connection": "Rotterdam serves as a major European gateway for refined battery minerals drawn from complex multi-tier mines. Stronger demand for lower-cost packs rewards importers who shave procurement costs — intensifying the risk that coerced ore gets blended into certified lots before refineries ever label the shipment.",
+      "question": "When falling battery prices drive higher import volumes through Rotterdam, who pays the extra cost to trace every upstream mineral lot?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "rotterdam-cocoa-substitute-hedge",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Fermentation substitutes may give chocolate buyers new leverage.",
+      "shift": "As precision fermentation ingredients and plant-based alternatives reach steadier supply and institutional price parity, food manufacturers gain hedges against risky or erratic farm commodities without replacing whole diets.",
+      "connection": "Cocoa arriving in Rotterdam carries deep scrutiny under forced-labor import laws. If major European confectioners shift part of their butter or flavor demand toward fermentation-made equivalents, they can bypass high-risk sub-tier brokers — while also straining honest West African growers who lose buyers before certification reforms pay off.",
+      "question": "When buyers can switch to fermentation-based ingredients instead of fixing risky cocoa farms, what happens to the honest growers left behind?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "rotterdam-marker-lab-bottleneck",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Fast materials screening may outrun field testing of trace markers.",
+      "shift": "AI-assisted discovery can shortlist promising chemical alloys, membranes, and candidate materials far faster than pilot manufacturing and field validation can prove them reliable in real conditions.",
+      "connection": "Because announced factory visits are easily gamed, Maren's desk looks toward physical trace markers that survive cotton spinning or mineral refining. A wave of promising vendor proposals could arrive quickly — yet an unvalidated marker that fails across blended batches risks wrongly clearing tainted cargo or blocking innocent suppliers.",
+      "question": "Who validates a new chemical origin marker against real blended containers before Rotterdam customs accepts it as legal proof?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "rotterdam-warehouse-vision-checks",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Supervised warehouse tools could tighten checks after ships arrive.",
+      "shift": "Multimodal vision and language tools working under supervision in controlled warehouses and labs can handle routine sorting, logging, and seal verification, while messy open-world field sites stay harder to verify.",
+      "connection": "Inside Rotterdam's modern distribution hubs, automated inspection arms and camera logs can reconcile crate counts and tamper seals with near-perfect consistency. Yet staged tier-one workshops abroad still hide coerced subcontracting out of sight, reminding auditors that cleaner European warehouses do not cure dirty upstream sourcing.",
+      "question": "Does flawless tracking inside a European warehouse solve forced labor, or only widen the visibility gap with unmonitored sub-tier shops?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "rotterdam-privacy-safe-floor-proofs",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Summary shop-floor proofs could replace intrusive factory video feeds.",
+      "shift": "On-device aggregation and cryptographic proofs reduce the push to upload raw workplace video abroad, though genuine worker consent remains necessary before any monitoring system counts as fair.",
+      "connection": "As European import laws tighten, overseas garment factories sometimes resist raw camera feeds out of trade-secret fears — or point them squarely at workers instead of managers. Privacy-preserving summaries could lower commercial pushback at Rotterdam, yet coerced workers coached ahead of scheduled audits still cannot opt out safely.",
+      "question": "When suppliers replace raw video with privacy-preserving summaries, who confirms workers were not silenced before the data was summarized?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "rotterdam-compliance-compute-gap",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Global retail giants may handle strict trade rules easier than small firms.",
+      "shift": "Even as inference gets cheaper, uneven bandwidth, power, and specialist staffing keep advanced analytics unequal, while governance rules still trail behind debates over broadly capable AI agents.",
+      "connection": "Large European apparel and electronics brands can pay specialist firms to untangle trade-graph anomalies and defend every shipment arriving at Rotterdam. Smaller ethical importers and independent supplier co-ops face the same documentation burden with thin margins — risking a market where only giants can afford to prove innocence.",
+      "question": "If proving clean supply chains grows easier for giant brands than for small cooperatives, does strict compliance unintentionally concentrate trade?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "rotterdam-new-battery-chemistries",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Next-gen battery packs may shift which minerals face forced-labor risk.",
+      "shift": "Denser solid-state battery packs scale slowly beyond pilots at high upfront capital cost, while regional microfactories expand for critical industrial spare parts after supply disruptions.",
+      "connection": "Sourcing rules written today at Rotterdam focus heavily on current mineral routes and familiar refining bottlenecks. As battery designs evolve and regional European shops fabricate more spares closer to home, import watchlists may lag behind — opening fresh blind spots in newly traded metals before audit standards catch up.",
+      "question": "How quickly can customs sourcing standards pivot when a new industrial chemistry moves demand to a different set of mines?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "rotterdam-sensor-hype-vs-blending",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Nanoscale tools and cloud optimization still cannot unblend tainted ore.",
+      "shift": "Nanoscale manufacturing sensors continue to improve in controlled lines — even while autonomous medical swarm claims stay speculative — and quantum computing remains confined to narrow cloud-hosted optimization and materials niches.",
+      "connection": "Vendors may pitch Rotterdam sourcing desks on futuristic instant scanners or quantum-optimized trade audits to eliminate manual checks. In practice, physical sampling still moves at lab pace, and no cloud algorithm can reverse a broker mixing uncertified raw cotton or ore into a container miles before it reaches the quay.",
+      "question": "When high-tech pitches promise effortless origin checks, what basic physical evidence does Maren's desk still need before clearing a ship?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    }
+  ]
+}

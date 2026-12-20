@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "slavery-port-of-benoa-seafood-inspection-pier",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "benoa-eo-budget-gap",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Wealthier seafood hubs may see dark waters years before smaller piers can.",
+      "shift": "As denser satellite constellations make frequent coastal and ocean monitoring routine for places able to pay and act on feeds, global tuna buyers and big flag states may track offshore rendezvous closely while smaller regional ports still work from incomplete snapshots.",
+      "connection": "At Bali's Port of Benoa, Putu Wijaya checks clean-looking carrier manifests from tuna boats operating far past national waters. If importing markets buy sharper satellite feeds than regional piers can afford, suspicious transshipments may simply shift toward quieter Indonesian harbors with fewer eyes on the water.",
+      "question": "When better offshore visibility arrives first at wealthy hubs, which ports end up absorbing the vessels that try to stay out of sight?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "benoa-offline-dock-triage",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Dockside inspection checklists could work deep inside steel cargo holds.",
+      "shift": "Smaller on-device models make narrow offline field assistants more realistic for places with weak cell reception, while designs that keep human inspectors accountable remain the workable default for high-stakes decisions.",
+      "connection": "Inside Benoa's refrigerated carrier ships, signal drops quickly when inspectors cross-check crew lists, port stamps, and vessel dates. Faster offline lookup tools could cut repetitive clerical work on the pier — yet spotting a coerced deckhand still depends on calm human judgment and safe, private conversations off the vessel.",
+      "question": "Which parts of a pier inspection belong in a fast offline checklist, and which can only happen face to face ashore?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "benoa-remote-buoy-uplinks",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote ocean stations might relay alerts far beyond coastal cell towers.",
+      "shift": "Lower-cost satellite links for small environmental sensors and clearer rules for local relay networks could extend monitoring farther from shore, though equipment upkeep and uneven international coverage still leave wide gaps across open ocean.",
+      "connection": "Rogue tuna boats near the Indian Ocean edge disable voluntary GPS beacons in international waters, leaving Putu's desk blind between port calls. Independent sensor relays on buoys or cooperating patrols could narrow that blind window — yet hardware left aboard a vessel remains under the captain's physical control.",
+      "question": "If remote relays shorten the gap outside national waters, what still keeps information from leaving a vessel where the captain controls the power?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "benoa-supply-proof-procurement",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Foreign fish buyers may treat digital cargo trails as ordinary paperwork.",
+      "shift": "As shared ledgers shift away from hype toward routine procurement and supply-proof rails, major seafood importers and retailers may ask for tamper-resistant voyage records before accepting tuna containers.",
+      "connection": "Honest fishing fleets landing at Benoa currently lose price battles against vessels that cut costs through forced labor and offshore transfers. Auditable cargo trails could reward transparent Bali exporters with steadier contracts — yet a verified log of where tuna moved still says little about whether crew members were paid fairly or allowed shore leave.",
+      "question": "When retail buyers celebrate a spotless cargo record, who verifies that the crew's rights matched the paperwork?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "benoa-manifest-routing-agents",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated filing desks could clear routine tuna landings faster.",
+      "shift": "Multi-step software agents can increasingly handle narrow paperwork flows such as customs forms and berth bookings while routing unusual cases to human staff, though complex cross-border judgment stays outside automation.",
+      "connection": "Port of Benoa inspectors spend hours sorting tidy carrier ship documents that mask offshore swaps of catch, fuel, and crew. Faster clearance of honest, repeatable landings could free Putu's team to examine flagged voyages closely — provided forged foreign logbooks do not pass routine rules unchecked.",
+      "question": "If automated filing moves clean-looking manifests faster, how do inspectors keep forged paperwork from gliding through the express lane?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "benoa-privacy-on-deck-summaries",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Summary deck logs could replace constant raw camera streams at sea.",
+      "shift": "Better on-device aggregation and cryptographic summaries may reduce pressure to dump raw video feeds off-site, though community and worker consent still decides whether monitoring feels protective or intrusive.",
+      "connection": "Overseas retailers demanding proof of ethical tuna sometimes push for heavy onboard video surveillance that watches migrant deckhands around the clock. Summarized event logs could lower exposure — yet aboard a cramped fishing boat with no union representative, workers rarely get a real vote on who views the data.",
+      "question": "Where is the line between a record that protects trapped deckhands and a camera system that puts them under closer watch by employers?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "benoa-portable-crew-credentials",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable work records might follow migrant deckhands across ports.",
+      "shift": "More cities and port authorities may trial portable digital identities for accessing public services and verifying history, though who gets included or locked out remains a political choice rather than a purely technical one.",
+      "connection": "Deckhands trapped aboard distant-water boats out of Benoa often stay years without shore leave or copies of their contracts and pay slips. Portable records held independently of the captain could help crews claim unpaid wages once ashore — yet informal fishers left outside official registries risk becoming even harder to assist.",
+      "question": "Who gets left without a safety net when port clinics and labor offices rely more heavily on registered digital credentials?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "benoa-regional-alert-pacts",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Neighboring port states may trade vessel alerts faster — unevenly.",
+      "shift": "Cooperating regions are more likely to build patchy early-warning links and modest standing response funds with transparent rules, stopping well short of automatic worldwide enforcement.",
+      "connection": "Fishing boats suspected of dark transshipment near Bali can simply steam toward a friendlier flag state if Benoa tightens checks. Regional alert sharing and pooled crew-repatriation funds could help rescued deckhands return home faster — yet blind spots persist wherever neighboring ports decline to join or share ownership records.",
+      "question": "What happens to enforcement when half the ports along a tuna fleet's route share alerts and the other half do not?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "benoa-cold-storage-visibility",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Sorting halls ashore may get far sharper than tracking at open sea.",
+      "shift": "Vision and language tools operating under supervision inside controlled warehouses and labs can inspect crates, seals, and labels steadily, whereas open, unpredictable environments remain much harder to monitor.",
+      "connection": "Once frozen tuna rolls off a carrier ship into Benoa's cold-storage warehouses, tracking weight, species, and box labels becomes straightforward. That growing precision inside climate-controlled buildings can create an illusion of full transparency even though the actual transfer onto the carrier happened invisibly beyond the horizon.",
+      "question": "Does tighter tracking inside a cold-storage hall build real trust in the catch, or simply hide where the hardest abuses still occur?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "benoa-compute-leverage-gap",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Big seafood traders may out-analyze municipal inspection piers.",
+      "shift": "Even as basic software inference becomes cheaper, uneven access to power, bandwidth, and trained specialists keeps advanced analysis concentrated, while debates over broadly capable agents still outpace real governance rules.",
+      "connection": "If a major global carrier company challenges a detention notice at Benoa, its lawyers can deploy dedicated fleet-analytics teams to argue over ship tracks and weather logs. Putu's local inspection office has tighter budgets and fewer analysts, turning every technical dispute into an uneven contest over whose timeline counts.",
+      "question": "When a carrier company and a local port office disagree over satellite track data, whose team has the bandwidth to win the argument?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "benoa-long-life-niche-sensors",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Low-power sea sensors might last an entire distant-water voyage.",
+      "shift": "Niche ultra-low-power sensing chips paired with steadily cheaper batteries make compact, long-endurance monitors more practical in harsh field spots, though disposal, fire safety, and physical tampering still limit unattended gear.",
+      "connection": "Distant-water vessels feeding Benoa's carrier ships stay offshore for months without touching land, wearing out batteries and corroding exposed electronics fast. Longer-lived sealed hardware could make independent voyage logging less fragile — yet no battery pack can guarantee a safe way for a deckhand to press a button unnoticed.",
+      "question": "What keeps a long-lasting offshore sensor useful to a crew that cannot freely speak when it reaches port?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "benoa-protein-margin-squeeze",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Shifting protein prices could squeeze wild-tuna fleet margins further.",
+      "shift": "As plant and fermentation proteins approach price parity in more institutional kitchens — while high-energy cultured meats remain niche and costly — bulk food buyers gain cheaper alternatives for everyday menus.",
+      "connection": "If institutional buyers diversify part of their spending away from standard seafood, mid-tier tuna fleets supplying Benoa could face tighter wholesale prices. That margin pressure might reward certified, crew-safe boats serving selective buyers, or push struggling captains to stretch voyages longer and hold wages back harder.",
+      "question": "When cheaper land-based proteins shift cafeteria budgets, who absorbs the price squeeze at the edge of the tuna supply chain?",
+      "sourceIds": [
+        "cultured-meat-scale-2032",
+        "alt-protein-parity-2029"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "fgm-banjul-women-s-livelihood-cooperative",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "open-ledgers-replace-opaque-donor-stipends",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Open co-op ledgers could win market buyers — and expose informal advances.",
+      "shift": "Plain civic-ledger tools are moving into routine procurement, letting groups track shared funds and supplier payments openly without speculative crypto hype.",
+      "connection": "Fatou Jallow's cooperative in Greater Banjul needs real monthly cash from local buyers rather than temporary NGO stipends. Transparent order and payout records could reassure city wholesalers and elder members alike — yet formal ledgers can feel awkward when older women rely on quiet family advances between market weeks.",
+      "question": "How does a women's cooperative stay trustworthy to wholesale buyers while still leaving room for hard personal weeks?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "hybrid-clinics-create-paid-liaison-roles",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Hybrid clinics could turn trusted elder women into paid health liaisons.",
+      "shift": "As remote consultations paired with local checks become normal where phone signal holds, urban and peri-urban clinics still depend on respected neighborhood go-betweens for follow-up.",
+      "connection": "Former cutters in Banjul are not just earners; they are elder women families invite through the door during important life moments. As clinics expand hybrid outreach, paid referral roles could replace both lost ceremony income and lost social standing — provided compensation arrives steadily every month.",
+      "question": "Would families trust a former cutter more or less if her clinic referral role carried a visible monthly wage?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "battery-drops-improve-kiosk-margins",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper batteries could boost kiosk margins — if upkeep stays affordable.",
+      "shift": "Sliding battery costs make evening solar power and neighborhood charging services more viable, though safe storage, fire precautions, and end-of-life recycling still create real operating costs.",
+      "connection": "Past craft workshops in The Gambia handed out sewing kits nobody locally bought, leaving elders broke. Daily cold-storage and phone-charging kiosks serve steady neighborhood demand around Greater Banjul — yet one neglected battery bank or surprise replacement bill can wipe out months of hard-won replacement earnings.",
+      "question": "When kiosk cash looks strong in year one, how much of that margin quietly belongs to future battery replacement?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "community-mesh-stabilizes-market-orders",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Local mesh links could cut missed market orders when mobile data drops.",
+      "shift": "Clearer community mesh rules may let neighboring wards exchange short operational notices without paying continuously for cellular data, though local governance still determines reliability.",
+      "connection": "Cooperative members collecting dried produce and clean-birth supplies from outer Gambian wards lose buyers fast when orders stall during network dips. Steadier local dispatch links could keep monthly cash flowing past old ceremony fees — while requiring members to agree on who keeps the neighborhood relays running.",
+      "question": "Who loses the most bargaining power when a market order gets delayed by a single dead mobile link?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "protein-shifts-test-small-food-sellers",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper commercial ingredients could squeeze co-op dried-produce prices.",
+      "shift": "Precision fermentation ingredients and plant proteins are entering institutional supply chains and reaching price parity with conventional options in more commercial kitchens.",
+      "connection": "Fatou Jallow's cooperative hopes city markets and caterers in Banjul will buy high-grade dried foods reliably every month. If big buyers begin blending cheaper standardized ingredients into bulk menus, small women's enterprises competing strictly on lowest price face thinner margins — pushing them to lean on local quality and trusted origin.",
+      "question": "What makes a Banjul buyer keep paying a cooperative's price when cheaper standardized bulk inputs hit town?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "new-materials-lag-behind-co-op-shelves",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Better hygiene materials may reach big importers long before co-op shelves.",
+      "shift": "AI-assisted materials screening is shortlisting improved membranes, films, and textiles faster, yet pilot manufacturing and affordable supply chains still lag well behind lab models.",
+      "connection": "Reusable hygienic maternity and clean-birth kits offer elder women in Banjul a dignified, profitable local trade. If larger pharmacy importers access upgraded absorbents and wraps years ahead of small cooperatives, local sellers may need strong neighborhood trust and dependable sizing to hold onto repeat customers.",
+      "question": "How long can a neighborhood kit business hold loyal buyers if downtown shops stock newer imported fabrics first?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "grid-inverters-protect-cold-rooms",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Steadier microgrids could shield co-op cold rooms from profit-killing outages.",
+      "shift": "Spreading grid-forming inverters and expanding solar buildouts help local renewable microgrids ride through main-feeder drops and restart independently.",
+      "connection": "In Greater Banjul, one hot blackout weekend can spoil chilled produce and erase an elder woman's entire monthly income — the exact cash cliff that pressures retired cutters back toward underground fees. Reliable backup power turns cold-storage cooperatives into something families can actually budget around year after year.",
+      "question": "Once a co-op cold room stays steady during city blackouts, who else in the neighborhood asks to rent space?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-risk-locking-out-elders",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable IDs could unlock co-op pensions — or lock out elders without papers.",
+      "shift": "Portable digital identity pilots may widen access to payments and cooperative services, yet the political and design risks of excluding vulnerable residents remain high.",
+      "connection": "Older Gambian women supporting grandchildren rarely hold formal pension accounts or tidy paperwork. Digital payment rails could finally let cooperative shares pay straight into an elder's personal savings — unless missing birth records or tricky verification shut out the very practitioners most at risk of relapse.",
+      "question": "Who gets left outside a cashless cooperative payroll when verification asks for documents an elder never owned?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-microfactories-keep-dryers-running",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare-part shops could keep solar food dryers earning through peak season.",
+      "shift": "More towns may run small microfactories producing reviewed critical spare parts after supply disruptions, though specialized sensors and consumer goods remain imported.",
+      "connection": "When a hinge, fan housing, or bracket snaps on a solar food dryer outside Banjul, waiting months for an imported part means losing city buyers who need steady weekly stock. Local fabrication keeps replacement cash arriving without a donor stepping in to rescue the harvest.",
+      "question": "Which broken part on a cooperative dryer turns a temporary repair bill into a permanent loss of buyers?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "longer-storage-favors-bigger-depots",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Pricey long-life batteries could give big cold depots an edge over co-op kiosks.",
+      "shift": "Denser solid-state packs and multi-hour storage systems are scaling past pilots, yet high upfront capital keeps them concentrated with larger, better-financed operators.",
+      "connection": "Elder-owned neighborhood kiosks in Greater Banjul run on tight monthly earnings and cannot carry heavy loans for premium storage. Bigger commercial depots adopting longer backup packs first could keep prices steady through prolonged outages, squeezing smaller women-run businesses during peak heat.",
+      "question": "How does a small cooperative keep earning steady cash when larger cold-chain firms can borrow for better gear?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "shared-relief-pools-soften-lean-seasons",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional weather alerts and relief pools could soften lean-season relapse risk.",
+      "shift": "A few cooperating regions may combine early-warning meshes with standing climate-shock funds, though coverage stays rare, patchy, and tied to local governance.",
+      "connection": "For former cutters feeding grandchildren in The Gambia, steady months are easy; the real threat of quiet relapse arrives during a flooded market week or poor harvest season. Clearer storm warnings and modest bridge payouts could help Fatou Jallow's members survive dry spells without abandoning the cooperative.",
+      "question": "What kind of seasonal cash cushion would convince an elder household to stay out of cutting during a hard year?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "low-power-sensors-test-elder-control",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Low-power drying sensors could cut spoilage — if elders can run them without brokers.",
+      "shift": "Ultra-low-power sensing chips are appearing in niche field tools, while unequal digital skills and computing access still determine who can actually read and act on device data.",
+      "connection": "Fatou Jallow's cooperative replaces ceremony fees not just with money, but with dignity and standing. Smart grain and produce moisture sensors that run on tiny solar budgets could raise quality grades in Banjul — yet tools that need outside technicians to read them risk handing authority to younger brokers.",
+      "question": "What keeps older women firmly in charge of cooperative sales when grading tools grow more technical?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

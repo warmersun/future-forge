@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "slavery-punjab-brick-kiln-labor-relief-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "kiln-satellite-stack-visibility",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Active brick chimneys may be easy to spot while debts stay hidden.",
+      "shift": "As denser satellite constellations make local environmental monitoring routine for agencies with budgets to use them, district planners and watchdogs can map active industrial sites far more regularly.",
+      "connection": "Across rural Punjab, Zainab Bibi's relief center supports families working at seasonal brick kilns, including unregistered yards off main roads. Overhead imagery can help labor inspectors locate active chimneys before monsoon season — yet a satellite cannot read the sole handwritten loan book locked in a kiln manager's shed.",
+      "question": "Once every active kiln stack appears on a district map, what still keeps an inspector from knowing which families are free to leave?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "kiln-offline-voice-tallying",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline voice tools could read brick counts aloud in local dialects.",
+      "shift": "Smaller on-device models make narrow offline field assistants more workable far from cell coverage, while keeping humans accountable for final decisions remains the realistic default.",
+      "connection": "Most bonded families visiting the Punjab relief center cannot read written Urdu or English entries in the owner's ledger, making it hard to challenge undercounted bricks or extra food charges. Offline audio tallying could help parents keep their own spoken count — though a local court still requires verified human proof to cancel a debt.",
+      "question": "What makes a worker's personal brick tally believable enough for a district judge who has always relied on the owner's book?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "kiln-rural-relay-control",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote camp relays could close gaps — depending on who holds the box.",
+      "shift": "Clearer local mesh rules and cheaper satellite uplinks for remote field sensors make intermittent rural connectivity more realistic away from fiber, though upkeep costs and hardware ownership still decide who stays reachable.",
+      "connection": "Isolated Punjab brickyard camps sit far from legal aid offices, leaving families cut off whenever bosses discourage visits or confiscate SIM cards. Small off-grid sync points could carry wage receipts and heat readings out to Zainab's clinic — yet any box mounted near a kiln office risks becoming leverage if owners decide when it stays on.",
+      "question": "In an isolated kiln settlement, who can safely hold a relay device without inviting pressure from the yard owner?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "kiln-child-tutoring-vs-quotas",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Self-paced tutors may help catch-up drills without freeing children's days.",
+      "shift": "Where teachers are scarce, hybrid human and AI tutoring tools can fill basic reading and math drills, though formal certification and lasting learning still depend on trained human educators.",
+      "connection": "Impossible daily brick quotas pull young children at Punjab kilns out of school to help parents avoid deductions or worse. Flexible evening drills at a relief center could keep older siblings from falling permanently behind — yet no tutoring app lowers the mound of wet clay a family must stack before sundown.",
+      "question": "If evening learning tools become easier to reach, what economic pressure still decides whether a child sits with a book or at the clay pit?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "kiln-civic-procurement-proofs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public builders may start demanding auditable wage and brick receipts.",
+      "shift": "Shared ledgers are shifting from speculation toward ordinary civic procurement, where transparent funds and basic supply proofs become routine conditions for public contracts.",
+      "connection": "Road and school builders across Punjab buy millions of bricks each year, often unaware which kilns trap families in inherited loans. Clearer receipt trails could open steady contracts to fair-wage kiln owners — while risking shutting out small informal yards unless workers and owners both get simple ways to issue real records.",
+      "question": "When public construction tenders demand verifiable brick receipts, who helps small honest yards meet the rule without pushing debt underground?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "kiln-telehealth-before-loans",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Earlier remote clinic care could shrink the medical debts that trap families.",
+      "shift": "Hybrid remote consultations paired with basic local devices are becoming normal where connectivity holds, though power outages and weak last-mile access can still break care in rural belts.",
+      "connection": "Many families Zainab Bibi represents fell into multi-generation bondage after taking one small emergency medical loan before monsoon season. Catching fevers, dehydration, or pregnancy risks sooner through reliable telehealth could cut sudden clinic bills before parents ever knock on a kiln boss's door for cash.",
+      "question": "How many years of kiln bondage begin with a preventable medical bill that arrived during a blackout week?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "kiln-portable-residency-records",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable IDs could follow freed families across district lines.",
+      "shift": "More regions are trialing portable digital identities so residents can reach public services after moving, though exclusion risks mean ID rules stay deeply political rather than purely technical.",
+      "connection": "Even when Punjab labor courts cancel an unlawful debt, freed families often struggle to enroll children in new schools or claim food rations in another village without fixed address papers. Portable credentials could smooth that fresh start — yet non-literate parents still need paper backups when phones break or get left behind.",
+      "question": "Once a family walks free from a brick kiln, which everyday doors still stay shut without recognized papers?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "kiln-solar-microgrid-camp-relief",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Steadier local solar power could cool kiln camps during peak heat.",
+      "shift": "As solar paired with storage expands rapidly in leading regions and grid-forming inverters stabilize local microgrids, small communities gain better odds of running basic equipment through main-grid outages — though rollout stays uneven.",
+      "connection": "Families molding bricks in intense Punjab summer heat often rely on kiln owners for bare essentials like drinking water pumps and evening light. Independent solar microgrids at relief points or cooperative camps could power fans, clean water, and night literacy classes even when district feeders trip.",
+      "question": "What shifts in bargaining power when a brickyard family no longer depends on the owner for water pumping or evening light?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "kiln-privacy-without-filming-kids",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Summary output counts could audit kilns without filming children's faces.",
+      "shift": "On-device aggregation and summary proofs are cutting back on raw camera uploads, though local consent still determines whether monitoring protects vulnerable households or feels like another form of control.",
+      "connection": "Ethical buyers and district monitors want solid proof of brick output and fair conditions without circulating identifiable images of families working in Punjab's heat. Summarized tally logs respect dignity — provided workers understand who sees the counts and owners cannot retaliate when totals disagree with the paper book.",
+      "question": "How can an outside verifier confirm a fair brick count without putting workers' faces or names at risk of retaliation?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "kiln-unequal-legal-automation",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Larger brickyard lobbies may automate paperwork faster than legal aid.",
+      "shift": "Cheaper inference does not erase gaps in power, bandwidth, and trained staff; narrow software agents speed routine form filing for organizations that can set them up, leaving cash-strapped clinics working by hand.",
+      "connection": "Big kiln associations and commercial buyers can generate clean digital compliance filings quickly, while Zainab's small relief center handles dozens of contested loan cases on scarce power and volunteer paralegals. If court clerks trust tidy machine-generated spreadsheets over handwritten family memories, the proof gap can widen.",
+      "question": "When one side submits polished digital ledgers and the other arrives with memory and thumbprints, how does a labor court weigh the difference?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "kiln-local-spares-cut-deductions",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "District repair shops could reduce surprise tool and water-pump charges.",
+      "shift": "Small local workshops fabricating critical spare parts alongside lower-cost battery packs make routine rural upkeep faster after disruptions, though recycling and battery safety still require local attention.",
+      "connection": "When a shared water pump, cart wheel, or backup pack breaks at a rural Punjab kiln, families often absorb steep repair fees added straight to their running loan balance. Local spare-part availability and cheaper batteries lower downtime and shrink the inflated deduction excuses bosses write into paper ledgers.",
+      "question": "How much household debt grows not from emergencies, but from small broken parts priced high by the only lender nearby?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "kiln-monsoon-relief-bypass",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Standing monsoon funds might still miss off-book kiln households.",
+      "shift": "A growing number of cooperating regions may run standing disaster-response funds with transparent payout rails and faster shared alerts, though coverage stays patchy across borders and informal settlements.",
+      "connection": "Seasonal rains wash out unbaked bricks and trigger the urgent loans that lock Punjab families into another year of forced labor. Transparent pre-monsoon aid could break that annual cycle — yet relief payouts tied to formal bank accounts or permanent addresses easily skip migrant families living beside temporary kiln stacks.",
+      "question": "What keeps transparent pre-monsoon relief money from passing over the landless families who borrow most urgently before the rains?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    }
+  ]
+}

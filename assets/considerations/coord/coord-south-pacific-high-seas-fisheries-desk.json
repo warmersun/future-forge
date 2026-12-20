@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "coord-south-pacific-high-seas-fisheries-desk",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "cheaper-satellite-eyes-spot-dark-fleets",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Denser satellite fleets could put more dark trawlers in view of small desks.",
+      "shift": "Routine Earth observation grows more affordable for smaller agencies that can pay and act, reducing complete dependence on costly naval ships or patrol aircraft to spot activity across vast areas.",
+      "connection": "Tevita Ratu monitors millions of square kilometers of tuna corridors from Suva on tiny island patrol budgets. Better satellite imagery can expose clusters of unlit hulls near protected boundaries even after transponders go dark — yet spotting a hull overhead still does not stop an illegal catch transfer at sea.",
+      "question": "What good is sharper satellite proof of a dark trawler if no island patrol boat is within two days of reaching it?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "buoy-uplinks-cover-ocean-blind-spots",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Outer ocean buoys could phone in activity miles beyond island towers.",
+      "shift": "Cheaper satellite uplinks for remote environmental sensors and clearer radio-mesh rules make distant monitoring stations realistic far from fiber and cell networks, though maintenance and airtime bills still persist.",
+      "connection": "Distant-water fleets slip along unmonitored high-seas edges where small island nations cannot maintain staffed outposts. Affordable remote sensor links could fill blind spots around spawning corridors — while raising the question of which Pacific nations pay annual airtime and recover storm-battered buoys.",
+      "question": "Across a shared ocean, who covers the recurring uplink bill for monitoring buoys sitting far outside any single island's harbor?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-checklists-speed-outer-port-checks",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Small-port officers could flag dubious catch logs without live office links.",
+      "shift": "Smaller on-device assistants make offline field checking practical far from stable networks, while keeping accountable human officers in charge of formal inspections and exceptions.",
+      "connection": "Carrier ships offload transferred tuna across dispersed South Pacific and foreign ports where inspectors rarely hold reliable broadband to verify ship histories before departure. Offline checking tools could help local officers catch mismatched manifests quickly — if overseas customs desks respect those field flags.",
+      "question": "What makes an outer-island inspector's offline discrepancy note carry enough weight to delay a departing cargo ship?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "catch-ledgers-shift-burden-to-importers",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Shared custody logs could push importing buyers to screen tuna tracks.",
+      "shift": "Low-hype shared ledgers expand across procurement and supply verification, making timestamped origin and transfer proofs easier for regulators and major retail buyers to check.",
+      "connection": "Rogue vessels swap flags and offload unrecorded catches at sea so laundered tuna clears foreign customs before Suva's warning arrives. Verifiable catch histories give island coalitions leverage with major seafood buyers — though compliant fishers face extra paperwork while shadow fleets sidestep participating ports.",
+      "question": "If honest crews carry the cost of verified catch logs, what keeps importing buyers from quietly purchasing cheaper unverified tuna?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "automated-customs-triage-cuts-evidence-lag",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Faster manifest checks could catch tainted landings before ships sail.",
+      "shift": "Narrow multi-step software agents and supervised multimodal tools automate routine manifest matching and flag anomalies in offices and warehouses, routing suspicious cases to human inspectors.",
+      "connection": "Port compliance gaps persist because overseas customs desks bury Suva's evidence alerts inside slow manual paperwork while refrigerated containers roll out to wholesalers. Automated screening could pause suspect tuna lots on arrival — only if importing governments agree to act on shared regional risk flags.",
+      "question": "How fast must a cross-border evidence flag clear foreign customs paperwork before illegal tuna disappears into wholesale markets?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "open-robotics-lower-patrol-repair-costs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared open-source craft designs could let island teams fix patrol gear locally.",
+      "shift": "Maturing open robotics kits lower upfront barriers for small technical teams assembling narrowly scoped maintenance and sensing craft, though safety certification and harsh conditions still limit deployment.",
+      "connection": "Tiny South Pacific fisheries budgets cannot buy or fuel fleets of large patrol cutters to shadow distant trawlers. Repairable open-design uncrewed craft could let Suva workshops build and patch coastal monitors directly — while testing maritime rules when unarmed sensors confront hostile industrial crews.",
+      "question": "When an island-repaired patrol craft spots an armed foreign trawler swapping catch at sea, what authority backs up its camera?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "pooled-enforcement-funds-back-joint-action",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Standing regional funds could turn shared tuna licenses into real patrols.",
+      "shift": "A few regions prove that standing cross-border response funds on transparent rails outperform ad-hoc appeals — showing shared dashboards only matter when paired with pre-funded capacity.",
+      "connection": "Spotting hundreds of dark vessels from Suva changes little if no single island treasury can afford intercept fuel, legal cases, or port-detention fees. A pooled enforcement fund could give smaller states steadier staying power — while forcing tough talks over how patrol hours and fines are split among islands.",
+      "question": "If small islands pool fisheries fees into one enforcement fund, who gets first claim when dark fleets hit two zones at once?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "regional-alert-mesh-leaves-unjoined-ports",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Faster regional alerts could push rogue ships toward non-cooperating ports.",
+      "shift": "Patchwork global early-warning meshes connect cooperating regions more tightly, yet never deliver automatic worldwide coverage where states decline to share data or enforce rules.",
+      "connection": "When Tevita Ratu's desk catches a trawler turning off its beacon near island waters, faster shared warnings could alert allied Pacific patrols and participating foreign ports within minutes. Yet unjoined distant-water ports remain profitable back doors where laundered catches still clear customs without friction.",
+      "question": "Once cooperating ports shut out unverified tuna, what happens to coastal towns beside the ports that refuse to join the alert pact?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "tidal-harbor-power-frees-patrol-budgets",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Steadier island power could free fisheries budgets from diesel bills.",
+      "shift": "Where strong local tides, storage, and grid-forming inverters align, a handful of islands generate meaningful electricity locally — though most coasts and flat atolls still lack suitable tidal sites.",
+      "connection": "Pacific monitoring stations, cold-storage piers, and patrol-charging docks spend heavily on imported diesel that eats into scarce ocean enforcement money. On strong-site harbors, steadier local power trims operating strain and supports round-the-clock radar desks — while leaving flatter neighboring atolls still tied to fuel barges.",
+      "question": "If one strong-tide port island runs cheaper 24-hour monitoring, how should neighboring atolls share in that enforcement hub?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "summary-proofs-woo-law-abiding-crews",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Summary-only tracking might win over honest crews guarding fishing spots.",
+      "shift": "On-device aggregation and cryptographic summaries reduce the need to dump raw logs or footage, even while bandwidth, compute, and technical staffing gaps persist across smaller nations.",
+      "connection": "Legal South Pacific fishers sometimes resist tighter tracking mandates because competitors try to copy productive tuna coordinates. Verified compliance summaries could let honest vessels prove clean zones without exposing trade secrets — though small island desks still need dependable local bandwidth to audit proofs fairly.",
+      "question": "What reassurance do law-abiding island crews need before sharing track proofs that competitors would love to reverse-engineer?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "local-spares-and-low-power-tags-fight-salt",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Local spares and ultra-low-power tags could keep ocean gear alive longer.",
+      "shift": "Small regional parts microfactories and niche ultra-low-power sensing chips help field operators keep rugged monitoring devices running far longer between distant resupply visits.",
+      "connection": "Salt corrosion, tropical storms, and sparse shipping routes knock out Pacific harbor readers and outer tracking beacons for months at a time. Local housing spares and long-life sensing tags shrink maintenance downtime around Suva and outer islands — though ocean evidence still stops short if ports fail to hold cargo.",
+      "question": "How long can a shared tuna checkpoint stay down for a cracked housing before distant fleets learn to route straight through the gap?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "space-cloud-hype-misses-port-politics",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Orbital-cloud and marine-power hype could distract from port enforcement.",
+      "shift": "Speculative pitches about space-based data centers and overstated coastal marine-energy claims draw attention away from terrestrial computing and site-limited realities that actually serve small agencies.",
+      "connection": "Tevita Ratu's hardest problem is not a lack of futuristic orbital computing; it is persuading distant-water flag states and foreign customs desks to act quickly on plain tracking evidence. Chasing flashy infrastructure headlines risks stalling unglamorous port-inspection treaties while tuna breeding stocks keep dropping.",
+      "question": "When outside consultants pitch futuristic ocean tech, which boring customs agreement between Suva and importing ports gets pushed to next year?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "trend:tidal-island-power:marine-energy-2033"
+      ]
+    }
+  ]
+}

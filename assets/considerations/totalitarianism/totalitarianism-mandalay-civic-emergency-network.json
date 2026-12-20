@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "totalitarianism-mandalay-civic-emergency-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-rules-clarify-habits-and-visibility",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clearer disaster-mesh rules could help volunteers—and draw closer scrutiny.",
+      "shift": "As spectrum and governance experiments give disaster-response networks clearer norms, community groups may spend less time guessing what short-range links can safely do. At the same time, widely documented radio habits also show regulators what patterns to look for.",
+      "connection": "In Mandalay, Daw Aye Myint's medics rely on low-profile gear that blends into everyday phones because patrols spot conspicuous rooftop hardware fast. Shared neighborhood mesh playbooks could help volunteers coordinate ambulance runs during blackouts, yet predictable relay routines might also increase Detection Risk if authorities copy the same manuals.",
+      "question": "When emergency mesh practices become widely known, what changes first for a volunteer carrying a relay phone past a checkpoint?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "hybrid-clinic-triage-widens-blackout-drop",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Routine phone triage could make Mandalay blackouts sting harder.",
+      "shift": "Where mobile service holds, clinics and pharmacies increasingly rely on hybrid remote consultations and digital queues to route care. When a regional shutdown hits, last-mile patients lose habits that used to function without live connections.",
+      "connection": "Mandalay clinics already lose oxygen-delivery coordination and family contact whenever authorities flip off mobile towers during unrest or flooding. If surrounding hospitals shift even more intake calls onto online platforms, sudden Censorship Kill-Switches leave neighborhoods stranded with fewer paper backup routines to fall back on.",
+      "question": "Which clinic referrals in Daw Aye Myint's ward silently stop working the moment mobile data disappears?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "offline-burmese-aids-help-isolated-medics",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline local-language care guides could steady medics when towers go dark.",
+      "shift": "Smaller on-device chips and stronger open medical models may let clinics keep narrow, local-language reference assistants running without internet access. Still, unverified drafts require human clinical review and cannot substitute for a reachable specialist.",
+      "connection": "During multi-day Mandalay blackouts, junior volunteers often face urgent triage and oxygen questions without being able to phone hospital doctors. Offline Burmese-language guides could reduce panicked guesswork and slow harmful rumors—though outdated or misread answers carry real stakes when no live second opinion is reachable.",
+      "question": "Who in a darkened neighborhood decides which offline health guidance volunteers should trust when hospital phones are dead?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-meet-import-scrutiny",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper backup batteries could power clinics longer—if imports stay quiet.",
+      "shift": "Sliding battery prices and wider use of grid-forming inverters make evening clinic power and independent microgrid restarts more practical for communities facing unstable grids. Bulk hardware, safety checks, and disposal still attract oversight.",
+      "connection": "Mandalay's multi-day power outages drain hidden relay nodes and clinic radios right when blackout isolation peaks. Lower pack prices could let neighborhood aid groups swap out noisy generators, yet large inverter rigs or stacks of lithium cells look far less ordinary to inspectors than pocket solar packs.",
+      "question": "At what size does a neighborhood clinic's backup battery stop looking like household gear and start attracting unwanted questions?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "sensor-uplinks-keep-flood-data-moving",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Flood sensors could keep reporting even when voice lines stay silent.",
+      "shift": "Cheaper satellite uplinks for remote environmental sensors and on-device aggregation let basic water and weather readings travel beyond fiber outages without streaming raw video or personal chatter. Visible antennas and installation consent remain real constraints.",
+      "connection": "Mandalay residents often endure telecom shutdowns at the same time as monsoon flooding, leaving medics blind to rising water without carrying human messages over satellite dishes. Automated river-level alerts from low-profile sensors could still reach regional flood monitors, though they leave families cut off from checking on missing relatives.",
+      "question": "How much does knowing river height help a cut-off Mandalay ward if neighbors still cannot message which streets remain safe?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "transparent-aid-rails-expose-local-runners",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Auditable relief funds could speed oxygen aid—and leave a payment trail.",
+      "shift": "Standing cross-border response funds and transparent ledger rails make emergency disbursements easier to verify for donors across cooperating regions. Coverage stays patchy, and detailed transaction histories remain visible to anyone who gains access.",
+      "connection": "Diaspora remittances and outside medical grants help keep Mandalay oxygen deliveries afloat when state services freeze. Clearer payout verification could prevent bottlenecks and reassure skeptical suppliers—yet itemized delivery logs can also map which local pharmacies, drivers, or medics coordinated aid if seized.",
+      "question": "What belongs in an auditable relief receipt when the people delivering oxygen in Mandalay cannot afford to be named?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-risk-locking-out-disconnected",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could shut out families who drop off the grid.",
+      "shift": "More cities and aid programs trial portable digital identities to verify who qualifies for emergency housing, cash, or clinic slots. Technical convenience often masks political exclusion for anyone missing working phones or accepted papers.",
+      "connection": "When Mandalay authorities pull regional kill switches during unrest or flooding, displaced families may lose phone charge, network verification, or ID documents all at once. If relief centers adopt digital-only check-ins for speed, the households most isolated by blackouts could slip to the back of the line.",
+      "question": "Who gets turned away at an emergency clinic desk if proof of need requires a working signal or an approved digital ID?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-microfactories-patch-clinic-hardware",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Small local workshops could keep vital power and radio gear repairable.",
+      "shift": "Regional microfactories capable of producing reviewed small spare parts shorten downtime after supply disruptions, though communities still rely on global imports for microchips, cells, and complex electronics.",
+      "connection": "Standard satellite hardware and specialized clinic fittings are risky and slow to import into Mandalay. Small repair shops fabricating rugged battery casings, mounts, and generator seals locally could help Daw Aye Myint's network mend everyday gear quietly without waiting on state-monitored border shipments.",
+      "question": "Which breakdowns in Mandalay's emergency clinics stem from missing housings and fittings versus parts that still must cross a border?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "flood-maps-help-medics-and-checkpoints",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Near-real-time flood maps could guide ambulances—and predictable detours.",
+      "shift": "Denser Earth observation and partial district operational models let planners see blocked roads and flooded blocks sooner, if they can afford and access the feeds. The same spatial visibility stays political and open to competing uses.",
+      "connection": "During Mandalay flood blackouts, rumors fill the silence about which bridges and alleys stay passable for oxygen carts. Outside satellite extent maps could help medics dodge submerged streets—yet authorities observing the same bottlenecks can anticipate exactly where displaced residents and aid couriers funnel.",
+      "question": "How does a safe-route map change once everyone—including patrols—can see the same dry roads in real time?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "regional-alerts-stop-at-last-dark-block",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Faster regional storm alerts still hit a wall inside silenced cities.",
+      "shift": "Patchy global early-warning meshes improve alert sharing among cooperating neighboring regions, yet they cannot force last-mile delivery across borders where authorities restrict networks or distrust outside data.",
+      "connection": "Stronger cross-border monsoon and outbreak alerts along Myanmar's neighbors could give diaspora coordinators hours of extra warning before floods strike Mandalay. Inside a Censorship Kill-Switch zone, however, that lead time vanishes unless news still crosses the final block without official cell towers.",
+      "question": "What is a two-day regional flood warning worth to a Mandalay family whose phone loses signal the night before the water rises?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "low-power-chips-extend-quiet-relay-life",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power chips could shrink charging trips—mostly in wealthier wards.",
+      "shift": "Niche neuromorphic sensing chips and denser solid-state battery packs stretch runtime for small field electronics, though steep early costs keep both technologies out of reach for low-budget grids and clinics.",
+      "connection": "Volunteer relay hosts in Mandalay face repeated Detection Risk when gathering around noisy charging hubs or shared solar strips during long blackouts. Longer-lasting, pocket-sized hardware could cut those risky trips—yet unequal pricing could protect well-funded central clinics while poorer outer wards stay dark first.",
+      "question": "If quieter, longer-lasting gear arrives at premium prices, which Mandalay neighborhoods stay exposed longest during a shutdown?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "space-clouds-stay-hype-compute-stays-earthbound",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of space-based clouds won't lift Mandalay's computing off the ground.",
+      "shift": "Orbital data centers remain speculative marketing rather than practical civic infrastructure, keeping most computing anchored on Earth. Cheaper inference still hits walls of local energy, bandwidth, and technical skills.",
+      "connection": "When regional gateways go dark in Mandalay, rumors often promise unreachable orbital clouds that no local kill switch can touch. Because real computing stays terrestrial and resource-bound, Daw Aye Myint's network still faces physical choke points—power, spare phones, and trained local keepers—inside the city itself.",
+      "question": "How do expectations shift for neighborhood volunteers once they know reliable computing still lives in physical hardware nearby?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

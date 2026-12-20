@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cancer-toronto-pediatric-cancer-institute",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fast-sequencing-shifts-wait-to-experts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Faster clinic sequencing might trim machine hours while human reads stay queued.",
+      "shift": "Rapid sequencing workflows are pushing sample-to-sequence turnaround from days toward hours in equipped labs — first proven for pathogens and setting broader expectations for clinic turnarounds — while expert interpretation remains the human constraint.",
+      "connection": "At the Toronto Pediatric Cancer Institute, Amira Patel's team still needs specialists to sort unusual driver mutations in rare bone and brain tumors before recommending a therapy. Shorter machine runs may deliver raw files sooner, yet families waiting in hospital lounges still lose weeks if expert review stays backed up.",
+      "question": "Once sequencing files arrive the same day, which human step becomes the new bottleneck between biopsy and a treatment decision?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "new-targeted-drugs-widen-off-label-menus",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "More targeted approvals may expand options — and add proof hurdles for rare tumors.",
+      "shift": "As genetic and targeted therapies win approvals slowly while staying rare and costly, specialized hospitals confront a wider list of candidate pairings alongside tight funding rules and limited pediatric safety data.",
+      "connection": "Children with rare sarcomas rarely fit standard adult playbooks, forcing Toronto's tumor board to debate off-label combinations. Each new costly drug expands hope, yet the institute's rule requiring reproducible lab validation means more options also create more matchups for Amira's lab to verify under tight clocks.",
+      "question": "When the menu of possible targeted drugs grows faster than pediatric evidence, how should a tumor board rank which option to test first?",
+      "sourceIds": [
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "literature-agents-trim-manual-hunts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Supervised research agents could shrink week-long journal hunts into shortlists.",
+      "shift": "Narrow agentic workflows increasingly take on repeatable document searches and cross-checks in production, while keeping qualified humans accountable for high-stakes judgment and exceptions.",
+      "connection": "Amira's lab currently loses precious time hunting obscure rare-tumor case reports across global journals while aggressive growths continue adapting. Automated search drafts could surface forgotten pairings in hours — yet Toronto's oncology board still holds pathologists responsible for verifying every single citation before a prescription moves forward.",
+      "question": "When an assistant pulls together twenty global case reports in minutes, what still takes a pathologist days to trust before signing?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "synthetic-data-helps-train-not-prescribe",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Synthetic rare-tumor cases help build tools without replacing real lab proof.",
+      "shift": "Better synthetic medical datasets are helping researchers develop models for rare conditions that have tiny real-world patient counts, yet external validation against genuine patient cohorts remains required before clinical use.",
+      "connection": "Small patient numbers make rare pediatric cancers hard to study globally. Synthetic examples could help Toronto's institute screen mutation patterns faster during software design, but the board's clinical-grade evidence rule still forbids prescribing novel off-label drug pairings without reproducible proof from real biopsy cells.",
+      "question": "Where can synthetic tumor data honestly speed a rare-cancer workflow, and where would leaning on it break clinical trust?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "open-models-let-peer-hospitals-compare-notes",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Open medical models could help partner labs share tools — with separate checks.",
+      "shift": "Stronger open-weight medical models lower the cost of building local-language and specialty clinical aids, yet every adopting institution still faces independent validation and clear liability rules.",
+      "connection": "Rare pediatric sarcomas force Toronto to coordinate with specialist hospitals across Canada and abroad to find comparable cases. Open models let smaller partner labs test similar pattern-matching workflows on their own data — though mismatched validation standards could slow consensus when tumor boards compare recommendations.",
+      "question": "If two pediatric hospitals run the same open model on rare cases, who settles a disagreement when one lab trusts the ranking and the other does not?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "ai-ideas-outpace-living-biopsy-testing",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Drug-match ideas may multiply far faster than living biopsy models can test them.",
+      "shift": "As AI lab copilots propose candidate experiments and hypotheses faster than human teams can run them, wet-lab verification and living assays tighten into the primary bottleneck for scientific truth.",
+      "connection": "At Toronto Pediatric Cancer Institute, Amira Patel needs reproducible lab evidence before tumor boards prescribe novel drug pairings. If digital ranking tools hand her bench fifty plausible combinations instead of three, wet-lab capacity becomes even more contested while fast-growing tumors keep evolving resistance.",
+      "question": "When software offers ten times more plausible drug matches overnight, how do pathologists decide which few earn scarce bench space?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "controlled-lab-agents-run-routine-prep",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Supervised lab agents might keep biopsy prep running outside daytime shifts.",
+      "shift": "Vision-and-language agents operating approved tools inside controlled laboratories are poised to handle repeatable setup and tracking tasks under supervision, while novel exceptions still require trained specialists.",
+      "connection": "Growing living biopsy models and sequencing rare pediatric tissue eats up four to six anxious weeks for families waiting in Toronto hospital lounges. Keeping standard prep steps moving continuously across overnight bench shifts could trim calendar days off validation — provided lab leads still oversee delicate one-of-a-kind child samples.",
+      "question": "Which repetitive lab steps can safely run after hours under supervision, and which rare biopsy choices must always wait for morning staff?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "pooled-funds-back-rare-case-consortia",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Transparent pooled funds could steady cross-border rare-tumor research — unevenly.",
+      "shift": "A few cooperating regions are testing standing shared funds backed by transparent public-ledger tracking rails to support multi-site responses and accountability, though broad global coordination remains rare.",
+      "connection": "No single Canadian hospital sees enough rare pediatric bone or brain tumors to validate novel drug pairings quickly on its own. Transparent shared funding could help Toronto link validation labs with partner centers abroad — yet uneven participation leaves children outside funded consortia facing longer waits.",
+      "question": "What keeps international pediatric hospitals cooperating inside one pooled fund once each center faces pressure to prioritize its own patients?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "compute-gaps-keep-matching-centralized",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Unequal compute keeps fast rare-tumor modeling concentrated at flagship hubs.",
+      "shift": "Even as inference gets cheaper, energy, bandwidth, and specialist engineering still keep unlimited compute out of reach for smaller institutions, concentrating heavy workflows in well-funded hubs.",
+      "connection": "Families across Canada already route rare pediatric biopsies to Toronto when local hospitals lack sequencing infrastructure and specialist pathologists. Persistent compute and staffing gaps reinforce that funnel, risking longer intake queues at Amira's institute as demand rises faster than local capacity.",
+      "question": "If advanced matching stays tied to major institutes, how do provincial hospitals protect children whose biopsies sit at the back of the queue?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "cloud-quantum-tests-rare-protein-fits",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Cloud quantum partners may narrow drug targets without speeding biopsy proof.",
+      "shift": "Useful quantum workloads stay specialized and cloud-hosted for materials and molecular research partners rather than turning into everyday hospital equipment.",
+      "connection": "Modeling how candidate drugs bind to rare mutated tumor proteins could help research partners working alongside Toronto narrow stubborn targets before synthesis. Even so, cloud queues and downstream wet-lab checks leave Amira's tumor board bound by reproducible living-biopsy validation before prescribing anything new.",
+      "question": "How long can a child with a fast-growing sarcoma benefit from upstream molecular simulations that still require full lab verification?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "quantum-links-stay-narrow-research-trials",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Early quantum links may guard select lab pairs before broad hospital sharing.",
+      "shift": "Limited point-to-point quantum networking trials are leaving laboratories between carefully prepared endpoints, while city-scale or global clinical backbones remain frontier efforts.",
+      "connection": "Sharing whole-tumor genomic profiles of young patients across borders raises heightened privacy concerns for Canadian families and ethics boards. Pilot links could eventually reassure flagship research pairs exchanging raw mutation files — yet smaller hospitals stay reliant on conventional agreements and encryption for years.",
+      "question": "When privacy headlines spotlight elite point-to-point links, what practical safeguards keep everyday hospital sharing moving today?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    },
+    {
+      "id": "narrow-bci-aids-survivors-not-harsh-choices",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Restorative brain aids remain narrow, keeping pressure on gentle early matching.",
+      "shift": "Clinical brain interfaces are expanding cautiously for speech or motor restoration in selected patient groups under specialist oversight, while broad neural-replacement claims and mind uploading remain fiction.",
+      "connection": "Pediatric oncology boards in Toronto weigh every aggressive brain-tumor regimen against lasting impacts on a child's speech, movement, and learning. Because restorative implants offer narrow help rather than full recovery, Amira's drive to match precise, targeted drugs in days instead of weeks stays as urgent as ever.",
+      "question": "As narrow restorative aids improve for selected survivors, how do tumor boards keep families' expectations grounded during urgent treatment choices?",
+      "sourceIds": [
+        "trend:restorative-bci:bci-clinical-routine-2030",
+        "trend:restorative-bci:brain-upload-never-2036"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "ag-san-joaquin-valley-citrus-belt",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "subsidence-scans-redraw-canal-priorities",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Weekly sinking maps could mark down orchard land before wells go dry.",
+      "shift": "As denser satellite constellations make frequent environmental monitoring affordable for agencies that can pay and act, banks, insurers, and county boards may track ground sinking and moisture stress long before canal walls crack.",
+      "connection": "Mateo Alvarez already sees canal roads fracture across California's San Joaquin Valley as heavy pumping pulls groundwater down. Public subsidence maps could steer buyers and lenders away from sinking corridors — hurting small citrus growers who need land equity to replace aging flood-irrigation pipes.",
+      "question": "Who loses affordable financing first once weekly radar maps highlight which valley roads and orchards are sinking fastest?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-gauge-links-settle-quota-disputes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote well meters might trim court fights while feeling like a fine trap.",
+      "shift": "Cheaper satellite uplinks let distant environmental gauges report without fixed broadband, while supervised automation keeps human operators accountable for exceptions. Hardware upkeep and contested readings still require staff.",
+      "connection": "State groundwater boards levy heavy fines on San Joaquin districts that exceed seasonal extraction caps, pitting farms against rural towns in court. Continuous remote wellhead data could replace guesswork — yet growers worry automated readings hand regulators an instant penalty trigger during hot July spikes.",
+      "question": "What keeps a grower cooperating when the same well gauge that tracks waste also creates evidence for a state pumping fine?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "solar-canal-leases-trade-shade-for-cash",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Solar canopies over open canals could spark new fights over ditch access.",
+      "shift": "Falling battery prices and wider grid-forming inverters let renewable microgrids hold steadier power during hot summer strain. Siting, maintenance, and who collects the electricity revenue remain sharp local negotiations.",
+      "connection": "Open San Joaquin Valley irrigation channels lose heavy water to summer evaporation while electric pumping bills rise. Outside energy firms proposing canal-spanning panels could bring shade and lease cash — unless long contracts tie Mateo's maintenance crews up over who clears silt and repairs shaded banks.",
+      "question": "If power developers lease space above a valley canal, do small citrus farms see lower water bills or another gatekeeper on their ditch?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "water-trading-ledgers-widen-farm-gap",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Faster pumping-quota ledgers could push scarce water toward the richest ranches.",
+      "shift": "Simple public ledgers and narrow workflow assistants make recording allocations, transfers, and compliance filings faster across regional registries. Lower paperwork friction speeds up water trades between neighbors.",
+      "connection": "Mateo must cut groundwater pumping by a third without letting mature citrus and almond blocks wither. Quick digital quota trading could help desperate orchards buy emergency summer water from fallowed fields — or let well-capitalized nut estates outbid small family groves for every spare acre-foot.",
+      "question": "Once leftover pumping quotas trade smoothly online, does valley water move to the thriftiest grove or the deepest pocket?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "brackish-pilots-hit-inland-salt-limits",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper solar cleanup still leaves landlocked towns wrestling with salty brine.",
+      "shift": "Expanding utility solar and more solar-linked brackish water pilots open new treatment options for stressed basins. Energy needs and concentrated leftover brine continue to constrain inland scale-up.",
+      "connection": "Shrinking aquifers concentrate salts beneath older San Joaquin Valley farms while rural household wells struggle for safe drinking water. Daytime solar power can run small brackish cleanup units for local taps, yet without an ocean outfall, inland districts still face bitter fights over where concentrated salt goes.",
+      "question": "In a landlocked farming valley, who accepts the salty brine left behind when one community cleans up brackish groundwater?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "shared-storm-pools-backstop-winter-recharge",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared flood funds might pay growers to bank winter storms on their land.",
+      "shift": "Partial district operational models connect flood forecasts to valve schedules, while a few cooperating regions trial pooled funds with transparent payout rules. Cross-agency politics still decide whose fields take water first.",
+      "connection": "Mateo's district needs winter storm runoff diverted into permeable recharge ponds before floodwaters leave the valley. Standing regional funds that compensate growers for flooding dormant blocks could refill depleted aquifers — if neighbors settle liability when pooled water lingers past spring root wake-up.",
+      "question": "What assurance does a citrus grower need before volunteering an orchard block to hold winter floodwater for the whole basin?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "gel-mulch-claims-run-ahead-of-valley-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Water-saving soil additives could outpace multi-summer orchard safety tests.",
+      "shift": "AI-accelerated materials screening shortlists new hydrogels, films, and soil coatings faster than pilot factories and field stations can test them. Real-world breakdown, salt buildup, and root effects still take slow seasons to prove.",
+      "connection": "Faced with enforced pumping caps and dying mature trees, San Joaquin growers hear steady pitches for moisture-holding materials promising fast relief from old flood timers. An unproven additive that traps salts in alkaline valley clay could harm valuable trees while draining scarce upgrade cash.",
+      "question": "Who proves whether a new moisture-holding gel stays harmless after five hot, salty summers around mature citrus roots?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "plant-protein-shifts-test-almond-prices",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Alternative ingredients could cap drought premiums for California nut growers.",
+      "shift": "As plant and fermentation-based proteins reach cost parity in more commercial kitchens, large food brands gain flexible substitutes when specialty-crop harvests tighten. Full replacement stays limited, but price spikes soften.",
+      "connection": "Mature San Joaquin citrus and almond orchards lock farmers into decades-long investments that cannot pause for one dry year without killing the trees. If buyers switch recipes rather than pay steep drought prices, small growers lose the extra income needed to finance efficient drip conversions.",
+      "question": "What happens to a family orchard's pipe-upgrade loan when drought cuts supply and buyers refuse higher prices for the crop?",
+      "sourceIds": [
+        "alt-protein-parity-2029",
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "local-fabs-replace-cracked-drip-fittings",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Valley spare-part shops could lower the fear of ditching weekly flood timers.",
+      "shift": "Regional microfactories for critical spares reduce wait times on odd mechanical parts, while longer-duration storage mixes expand for key pumps and sites. High upfront capital still slows full rural adoption.",
+      "connection": "Older San Joaquin growers cling to simple flood gates partly because clogged valves and heat-cracked drip parts risk cooking trees during scorching weeks. Local replacement fittings and longer backup power for booster pumps make switching off fixed timers far less terrifying on tight family budgets.",
+      "question": "What shakes a grower's trust in precision watering faster: a noisy sensor alert, or a broken valve waiting two weeks for a factory box?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "regional-heat-alerts-trigger-emergency-curbs",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Earlier heatwave warnings could force tougher choices between taps and trees.",
+      "shift": "Better shared warning meshes between cooperating regions give cities and counties earlier multi-day notice of severe heat and drought shocks. Coordination and follow-through still vary sharply by local jurisdiction.",
+      "connection": "Extended heatwaves drive San Joaquin orchard thirst higher at the exact moment rural town wells sputter dry. Earlier regional alerts give Mateo time to adjust pumping schedules before crises peak — while spotlighting domestic water emergencies right in the middle of peak irrigation court fights.",
+      "question": "When a seven-day extreme-heat warning arrives, who decides whether the last reliable well keeps town taps flowing or saves mature trees?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "energy-drilling-competes-for-deep-rigs",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Deep energy projects could tighten waitlists for replacement farm wells.",
+      "shift": "Scaling advanced geothermal drilling pilots and early licensed modular reactor builds draw specialized crews, heavy rigs, and scrutiny over subsurface permits. Long lead times and local trust battles remain common.",
+      "connection": "Mateo's district already wrestles with rising well-drilling costs and court disputes over deep pumping across the San Joaquin Valley. Regional energy buildouts pulling scarce drilling crews away could leave smaller towns and drying orchards waiting even longer for emergency replacement bores.",
+      "question": "If new clean-energy projects book the region's deep-drilling rigs, which rural towns wait another summer without a working well?",
+      "sourceIds": [
+        "trend:deeper-geothermal:geothermal-drill-2029",
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "semi-autonomous-crews-fix-subsidence-slowly",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Smarter repair gear still cannot rebuild sunken valley canals overnight.",
+      "shift": "Semi-autonomous earthmoving machines under human crew leads and ultra-low-power niche sensors make ongoing infrastructure checks easier, yet unattended rebuild swarms stay unrealistic. Capital and veteran operators still govern pace.",
+      "connection": "Even if San Joaquin orchards cut groundwater waste sharply, miles of cracked canal roads and sunken culverts still require expensive physical repairs. Assisted crews and long-lived ground monitors help Mateo stretch tight budgets — without erasing decades of subsidence in one or two seasons.",
+      "question": "When fines and lawsuits squeeze district cash, how much goes into saving tomorrow's water versus fixing canals already cracked?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

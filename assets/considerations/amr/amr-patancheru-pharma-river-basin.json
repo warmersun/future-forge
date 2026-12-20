@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "amr-patancheru-pharma-river-basin",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-scans-catch-daytime-plumes-only",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Regular satellite scans could expose dirty canal plumes without seeing night dumps.",
+      "shift": "Denser Earth-observation constellations make routine environmental tracking affordable for mid-sized cities and civic monitors that can act on imagery. Visible surface discoloration becomes harder to hide, yet clear dissolved chemicals released after dark escape overhead cameras.",
+      "connection": "Along the Patancheru Pharma River Basin, chemist Meera Reddy watches active antibiotic residue slip past conventional sewage plants while factories sometimes bypass treatment at night. Frequent public imagery could put sharper spotlight on daytime runoff into irrigation canals — while pushing careless operators to rely even more on dark-hour flushes.",
+      "question": "If daytime river pollution gets harder to hide from space, what stops midnight bypass pipes from carrying more of the load?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "export-buyers-ask-for-discharge-receipts",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Foreign drug buyers might demand verifiable wastewater receipts before signing contracts.",
+      "shift": "As plain public-ledger rails expand into procurement and supply-chain verification, large international buyers can ask suppliers for timestamped compliance records rather than relying on annual paper certificates.",
+      "connection": "Patancheru supplies bulk pharmaceutical ingredients to global buyers who face growing pressure over environmental superbugs. Export-driven proof requirements could give cleaner Telangana plants a real price advantage — though smaller local plants and public hospitals serving domestic wards may face no comparable buyer pressure.",
+      "question": "What happens to river water along the basin if export-oriented factories clean up while unregulated domestic drains keep flowing?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "offline-checks-empower-downstream-villages",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Downstream residents might log river warnings without waiting for state inspectors.",
+      "shift": "Smaller offline phone tools paired with clearer community radio-mesh rules let rural water users compare simple field notes and alert neighbors without constant cellular coverage. Formal regulatory fines still require certified laboratory assays.",
+      "connection": "Wells and irrigation canals below Patancheru's factories and hospitals already carry multi-drug-resistant bacteria that affect drinking water and crops. Faster neighborhood alerts could help farmers avoid drawing heavily after a spike — while sparking sharper disputes when local logs contradict official monthly inspection reports.",
+      "question": "When a downstream farmer's log disagrees with an official quarterly water report, whose reading decides whether a canal closes?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "continuous-uplinks-expose-midnight-bypasses",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Always-on outflow links could shrink the blind spots between rare inspections.",
+      "shift": "Affordable satellite links for remote sensors make continuous environmental reporting practical away from fiber lines, while supervised automation norms keep trained inspectors responsible for verifying anomalies and issuing penalties.",
+      "connection": "Periodic scheduled inspections miss the midnight releases that drive Compliance Evasion in Meera Reddy's river basin. Continuous remote reporting makes sudden jumps in outflow chemistry harder to shrug off as rare accidents — provided someone actually funds upkeep on fouled probes and follows up on 2 a.m. alerts.",
+      "question": "When an outflow gauge flags a spike at two in the morning, who in Telangana holds the authority to step onto factory grounds?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-solar-lowers-treatment-excuse",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper solar and storage could undercut claims that continuous treatment costs too much.",
+      "shift": "Utility-scale solar growth and sliding battery prices reduce daytime and evening electricity costs for industrial pumping and treatment in sunny regions. Upfront retrofit financing and grid interconnection still decide which sites switch first.",
+      "connection": "Factory managers in Patancheru resist energy-heavy treatment like high-heat incineration because continuous operation eats into bulk-drug margins. Lower electricity bills remove one excuse for turning treatment off at night — yet hospitals and older industrial parks still need capital credit to buy new reactors.",
+      "question": "If electricity becomes the smaller part of wastewater cleanup, what financial or political hurdle still keeps treatment switched off?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "new-adsorbents-outpace-real-effluent-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Lab claims for antibiotic-trapping filters could run ahead of messy river trials.",
+      "shift": "Faster AI screening shortlists novel membranes, catalysts, and filter materials quickly, yet real-world pilot validation and wet-lab testing still lag well behind digital promise.",
+      "connection": "Effluent leaving Patancheru's drug factories and hospitals mixes active antibiotics with solvents, salts, and biological waste that foul clean-water lab media rapidly. Buying unverified filter cartridges on vendor brochures alone could leave Telangana streams seeded with resistant bacteria while convincing officials the problem is handled.",
+      "question": "What proof should a mixed hospital-and-factory drain demand before swapping out a familiar treatment step for a novel material?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "modern-plants-automate-while-annexes-slip",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Automated treatment controls might protect flagship plants while old hospital drains bypass them.",
+      "shift": "Grid-forming inverters stabilize local facility power during outages, and multimodal assistants help staff run dosing tools inside modern control rooms. Older sites lacking retrofitted valves and sensors remain outside that loop.",
+      "connection": "Meera tracks pollution coming from both large bulk-drug campuses and older regional hospitals feeding into the same Patancheru waterways. Upgrading headline industrial plants with steady controls lowers one source — yet neglected hospital drain lines and crowded municipal sewers can keep refilling the river's resistance reservoir.",
+      "question": "When large plants automate their treatment rooms, how much active drug still reaches the river through aging hospital side drains?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "private-alerts-ease-trade-secret-pushback",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Threshold-only outflow alerts could reduce factory fears of leaking drug recipes.",
+      "shift": "On-device aggregation lets environmental sensors emit agreed compliance summaries instead of streaming raw chemical signatures, while narrow workflow tools file routine inspection packets automatically for human sign-off.",
+      "connection": "Drugmakers in Patancheru often oppose continuous drain monitoring because they worry rivals could read sensitive manufacturing schedules from chemical streams. Privacy-preserving threshold alerts could widen industry buy-in — though communities downstream may distrust black-box green lights they cannot independently audit.",
+      "question": "If sensors report only pass or fail to protect trade secrets, who verifies that the hidden thresholds are strict enough for river health?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "regional-pools-tie-water-aid-to-cleanup",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Downstream cities could tie shared water money to measurable upstream drug cleanup.",
+      "shift": "Where cooperating regions build patchy early-warning meshes and standing response funds, pooled grants increasingly expect verifiable upstream safeguards rather than open-ended downstream cleanup bills.",
+      "connection": "Resistance genes bred in Patancheru river mud do not stay inside Telangana; they travel through produce, drinking water, and regional trade. Shared monitoring agreements could bring co-funding for district treatment plants — while sharpening political friction over who pays when both private factories and public hospitals pollute the same stream.",
+      "question": "When downstream cities help fund upstream cleanup, how should costs be split between profitable drug exporters and strapped public hospitals?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "basin-models-and-local-spares-cut-downtime",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Partial watershed models and local parts shops could speed monsoon spill response.",
+      "shift": "District operational twins combine patchy sensor and map feeds to rehearse flood and flow decisions, while local microfactories keep industrial spare housings and valves available when supply chains snag.",
+      "connection": "Heavy Telangana rains flush accumulated antibiotic-laced river sediment rapidly into wells and farmland below Patancheru. Better flow models help Meera's basin team anticipate which irrigation gates turn risky first, while local spare fabrication cuts how long corrosive drug effluent keeps a pump or inline sampler out of service.",
+      "question": "Which failure costs more during monsoon flushing: lacking a river model or waiting three weeks for one corroded valve?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-sentries-outpace-quantum-catalyst-hype",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Compact pipe sentries arrive years before specialist catalyst breakthroughs reach rivers.",
+      "shift": "Ultra-low-power chips begin serving niche sensing roles on tight battery budgets, while quantum chemistry workloads stay cloud-hosted specialist tools far from routine municipal water operations.",
+      "connection": "Patancheru's regulators need durable devices sitting beside wet, unglamorous concrete outflows every day, not distant simulation headlines. Low-power local sensors fit remote culverts better than power-hungry rigs — though calibration drift in warm, solvent-rich effluent still demands steady human chemist checks.",
+      "question": "In a river full of shifting industrial chemistry, what makes a low-power pipe sensor trustworthy enough to trigger enforcement?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "future-energy-promises-stall-plain-retrofits",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of ultra-cheap energy or self-cleaning pipes could delay overdue river fixes.",
+      "shift": "Even as industrial materials improve, municipal fusion and street-scale programmable matter remain outside near-term civic infrastructure. Headline breakthroughs still tempt decision-makers to defer costly proven upgrades.",
+      "connection": "Waiting for effortless energy to incinerate millions of liters of wastewater or miracle pipes that neutralize drugs on contact keeps Meera's basin waiting through another decade of active antibiotic discharge. Every postponed retrofit leaves river sediment incubating tougher multi-drug-resistant microbes right beside local wells.",
+      "question": "When regulators pin hopes on a distant energy breakthrough, who bears the cost of the resistant river microbes multiplying today?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

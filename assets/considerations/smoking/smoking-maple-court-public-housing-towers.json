@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "smoking-maple-court-public-housing-towers",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-asthma-plans-calm-late-night-flares",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline phone guides could help parents handle 3 a.m. asthma flares faster.",
+      "shift": "Smaller on-device helpers and nurse-supervised guidance scripts let caregivers walk through established action plans locally during stressful moments without waiting on busy phone lines. They still leave the underlying trigger untouched.",
+      "connection": "In Maple Court Public Housing Towers, parents tape wet towels under apartment doors while drifting smoke pulls through shared vents into children's bedrooms. Clearer step-by-step flare guidance may prevent a panicked ER trip — yet Denise Carter knows it cannot keep the same bedroom air clean the following night.",
+      "question": "When better home flare guides trim emergency trips, does urgency to fix Maple Court's leaky vents fade or grow clearer?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "home-child-monitors-document-bedroom-strain",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote clinic check-ins might tie nighttime wheezing to specific tower floors sooner.",
+      "shift": "As continuous home-monitoring wearables and hybrid telemedicine spread in chronic care, pediatric teams can spot repeating nocturnal breathing patterns without waiting for emergency admissions. Trust still decides which families enroll.",
+      "connection": "Repeated child asthma ER visits drive Denise Carter's push across twelve crowded Newark floors. Steadier home health records could give tenants concrete proof of how secondhand drift affects kids — though worried parents may hesitate to share logs if landlords treat medical notices as grounds to scrutinize apartments.",
+      "question": "What keeps pediatric breathing data helping Maple Court families win cleaner vents rather than triggering invasive unit checks?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "automated-lease-queues-raise-eviction-chills",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Faster automated complaint routing could make neighbors even quieter about smoke.",
+      "shift": "As narrow workflow agents take over routine housing paperwork, complaints and inspection notices may jump straight from resident messages into formal warning queues before staff weigh local context.",
+      "connection": "Maple Court residents already avoid reporting drifting smoke because fines and eviction threats poison floor-wide relationships. If automated housing desks turn one hallway note into a fast lease-violation letter, Denise Carter may find tenants retreating further into wet towels and silence rather than asking maintenance for help.",
+      "question": "When housing paperwork moves faster automatically, who slows the process down long enough to protect neighbor trust?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-shaft-bots-peer-behind-old-masonry",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Lower-cost inspection tools could map leaky masonry shafts without opening walls.",
+      "shift": "As shared open robotics designs cut the cost of compact, repairable inspection kits, smaller public-works contractors can compete on tight building checks. Safety certification and union access rules still determine who handles live repairs.",
+      "connection": "Old masonry exhaust shafts in Maple Court pull smoke between apartments out of sight, leaving families guessing which leaks connect bedrooms across twelve floors. Cheaper supervised probes could help Newark maintenance crews pinpoint hidden gaps faster — reducing blind tearing into occupied units.",
+      "question": "Once maintenance crews can see every leaky shaft bend, who sets the budget and timeline to actually seal them?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "open-ledgers-expose-stalled-vent-budgets",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Transparent municipal ledgers could show whether promised air-upgrade grants arrived.",
+      "shift": "As public-procurement ledgers become routine civic rails for housing grants and retrofit contracts, residents and advocates can track milestones from budget approval to finished hallway repairs. Visibility exposes delays without automatically speeding work.",
+      "connection": "Denise Carter's tenants have watched maintenance pledges stall while noisy retail air purifiers stay too expensive for household budgets. Open spending records could let Maple Court families verify whether shaft-sealing dollars actually buy parts — or spotlight old maintenance backlogs that turn tenant meetings tense.",
+      "question": "What helps tenants turn a clear view of delayed repair funds into faster work inside their tower instead of deeper frustration?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-storage-steadies-quiet-fresh-air-fans",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Cheaper building batteries could keep quiet fresh-air fans running through outages.",
+      "shift": "Falling battery prices and grid-forming inverters let shared buildings run steady, low-watt ventilation systems more reliably during summer grid strain and power dips. Upfront wiring upgrades and utility billing rules still decide who pays.",
+      "connection": "Low-income families in Maple Court cannot afford loud store-bought purifiers running nonstop on tight electric bills. Steadier shared building power makes gentle bedroom fresh-air pressure easier to sustain on pennies a day — provided Newark's housing authority approves upgrades and does not pass spike costs straight to tenants.",
+      "question": "When shared building systems cut household air-cleaning bills, who carries the upfront cost of wiring an older twelve-story tower?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "anonymous-shaft-counts-cool-neighbor-conflict",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Aggregate vent alerts could flag smoky corridors without naming a single unit.",
+      "shift": "On-device aggregation allows building monitors to release shared airflow and particulate summaries without storing unit-level movement logs or camera clips. Resident consent still governs where monitors may hang.",
+      "connection": "Heavy-handed eviction threats turn Maple Court neighbors against each other while doing nothing to clear kids' bedrooms. Anonymous shaft-level readings could help Denise Carter steer maintenance toward leaking dampers and airflow paths without turning air sensors into snitching tools that invite retaliation.",
+      "question": "Where is the line between protecting a smoker's privacy and giving parents on the next floor proof their shaft leaks?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "novel-filter-weaves-lag-humid-shaft-testing",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Lab-touted odor filters may clog far faster inside real apartment shafts.",
+      "shift": "Faster materials screening and AI-assisted lab workflows generate bold claims for thin catalytic meshes and longer-life filters, while messy field trials across humid, grease-heavy buildings still lag years behind lab coupons.",
+      "connection": "Standard paper filters clog fast and wear out household budgets across Maple Court's twelve crowded floors. New ultra-fine weaves sound promising — yet unverified claims risk saddling low-income tenants and tight housing budgets with expensive cartridges that lose airflow months ahead of schedule.",
+      "question": "Who tests a promising filter mesh inside a humid Newark masonry shaft before families count on it to protect sleeping kids?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-replace-obsolete-vent-dampers",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional parts workshops could supply odd-sized dampers for aging towers.",
+      "shift": "As small microfactories scale for critical approved spares, building maintenance teams may order custom gaskets, frames, and louver fittings in days instead of shelving repairs because an original manufacturer vanished decades ago.",
+      "connection": "Maple Court's postwar masonry shafts use irregular vent sizes that turn ordinary leaks into multi-month waits. Faster local fabrication could keep shaft-sealing crews moving floor by floor — though fire-safety code approvals still dictate which plastics or seals may sit inside shared vertical ducts.",
+      "question": "When custom vent parts take days instead of months to source, what still slows maintenance from sealing every leaky floor?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "city-twins-map-stack-effect-across-floors",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Partial building models could show how winter heat pulls smoke upward.",
+      "shift": "As district-scale operational twins connect available sensor and floor-plan records, city agencies can rehearse airflow, energy, and retrofit changes more clearly. Model access still remains partial and shaped by agency politics.",
+      "connection": "In Maple Court, smoke from a handful of units travels unevenly through shared vents and leaky hallways, making parents feel trapped by invisible drafts. Better airflow maps could show engineers which hallway doors or dampers matter most — though tenants gain little if those models sit locked inside city headquarters.",
+      "question": "Who gets to see a city's airflow map of Maple Court when tenants argue over which floor gets retrofitted first?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "home-robots-skip-cramped-aging-apartments",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Smart-home upkeep tools may fit newer buildings while skipping crowded towers.",
+      "shift": "Even as controlled-home care and chore robots improve gradually, they still assume clear floors, modern layouts, and higher household budgets. Older, dense apartments remain poor candidates for off-the-shelf automation.",
+      "connection": "As wealthier Newark neighborhoods adopt quieter automated air-care appliances, Maple Court's cramped twelve-floor layout risks falling even further behind standard healthy-housing expectations. Without direct investment in basic shaft sealing and ventilation, families stay stuck taping wet towels under bedroom doors by hand.",
+      "question": "When consumer healthy-home gear assumes spacious modern layouts, who designs practical air fixes for crowded public towers?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "self-sealing-wall-hype-delays-plain-caulk",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic smart-building claims could stall boring vent fixes this decade.",
+      "shift": "Even as nanoscale tools improve controlled sensors, talk of self-healing programmable building surfaces and autonomous scrubbers stays firmly in frontier territory. Grand retrofit promises still tempt planners to hold back smaller repair budgets.",
+      "connection": "Denise Carter's advocacy fights urgent pediatric asthma spikes inside old masonry shafts right now. Waiting on next-decade wonder coatings instead of funding dependable sealing, washable inserts, and quiet fans costs Newark children years of preventable ER nights.",
+      "question": "When officials point to futuristic retrofit promises, who speaks up for the ordinary damper and sealant budget needed this winter?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

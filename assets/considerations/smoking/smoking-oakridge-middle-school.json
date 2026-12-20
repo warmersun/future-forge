@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "smoking-oakridge-middle-school",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "automated-health-drills-miss-real-checkins",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated health lessons could spread faster than school counseling hours.",
+      "shift": "As hybrid human-and-AI tutoring modules reach more understaffed districts, schools may rely on self-paced digital drills to cover routine health topics while reserving scarce counselor and nurse hours for formal certifications and crises.",
+      "connection": "At Oakridge Middle School, Rachel Kim already sees seventh-graders hiding withdrawal headaches because suspensions drive use underground. If nicotine lessons move onto screens without adding trusted adult check-ins, students hooked on mango pods may pass every quiz while still skipping the nurse's office.",
+      "question": "When health education shifts onto self-paced screens, who notices a quiet middle-schooler struggling through morning cravings?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "evening-telehealth-lets-parents-join-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote pediatric check-ins could reach working Oregon parents before suspension day.",
+      "shift": "As hybrid telemedicine paired with nurse-supervised follow-ups becomes standard where home connectivity holds, families may join brief adolescent health calls in the evening instead of taking unpaid daytime leave for clinic trips. Unstable Wi-Fi or missing devices still leave gaps.",
+      "connection": "Right now Oakridge parents often stay unaware of high-strength highlighter vapes until addiction has already set in or discipline notices arrive. Easier evening calls with Rachel Kim and local pediatric nurses could bring families in early — though households juggling two jobs or weak broadband may still be hardest to reach.",
+      "question": "What changes for a frightened seventh-grader when a parent learns about nicotine headaches from a nurse call rather than a suspension letter?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-phone-guides-lower-fear-of-logs",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline coping tools might help cautious teens ask about cravings without leaving a trail.",
+      "shift": "Smaller on-device models could let narrow wellness apps run locally without streaming every question to a cloud account or school server. That protects basic privacy for worried users, though local tools stay limited to scripted topics and cannot handle medical emergencies.",
+      "connection": "District rules at Oakridge protect student anonymity, yet middle-schoolers who distrust punitive searches often hide nausea and racing pulses from adults. Private offline guidance could give anxious teens a safer first step before talking to Rachel Kim — while also hiding how severe cravings are growing across the grade.",
+      "question": "If students only seek nicotine help on private offline tools, how does a school nurse tell whether withdrawal trouble is rising in her building?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "insurers-reimburse-structured-vr-stress-care",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Health plans might cover immersive stress therapy outside school walls.",
+      "shift": "As more insurers reimburse structured VR therapy modules for anxiety and behavioral habits, youth clinics may offer engaging coping sessions that feel less like lectures. Coverage still varies sharply by plan, keeping uninsured or rural families tied to ordinary handouts.",
+      "connection": "Middle-schoolers at Oakridge often pick up sweet stealth vapes to cope with social pressure and daily stress, long before preachy classroom talks change habits. Wider clinical reimbursement could widen local referral options for Rachel Kim — or create a gap where insured classmates get better coping care than others.",
+      "question": "Who gets referred to newer youth stress-coping therapies when school budgets and family insurance plans do not cover the same options?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "privacy-standards-reinforce-no-camera-norms",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Anonymous building summaries could sharpen debates over what still feels like policing.",
+      "shift": "As on-device data aggregation matures and narrow office workflows route routine school facility alerts automatically, districts may face pressure to report only rolled-up room trends without raw video or student IDs. Community consent still decides whether families trust even anonymous counts.",
+      "connection": "Oakridge's district rules strictly ban restroom cameras and require tools that preserve student anonymity. Privacy-preserving summary alerts could fit that rule on paper while still sparking hallway distrust if administrators turn aggregate hotspots into stricter bathroom lockouts or random hoodie checks.",
+      "question": "When a restroom rule forbids cameras, what separates an anonymous health trend alert from a signal that triggers harsher lockouts?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "wearables-flag-teen-pulse-spikes-at-home",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Consumer wearables might surface racing pulses long before teens tell an adult.",
+      "shift": "As continuous wearable care loops become more common in pediatric and family health apps, everyday watches and fitness bands may send parents trend alerts about elevated heart rates or disrupted sleep. Raw signals still need human interpretation because stress, caffeine, and nicotine look alike.",
+      "connection": "Rachel Kim sees eighth-graders with racing pulses and dizziness from high-nicotine mango pods disguised as highlighters. Earlier alerts on a family phone could nudge parents to check in sooner — or spark panic and angry confrontations at home before anyone learns how to help a hooked teen step down safely.",
+      "question": "When a heart-rate alert hits a parent's phone on a school afternoon, does it open a care conversation or raise fear of punishment?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "open-medical-guides-aid-multilingual-families",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Better open-weight clinic guides could clarify withdrawal signs across home languages.",
+      "shift": "As open medical models improve local-language drafting, school health offices and county clinics may translate plain symptom guides faster without relying solely on costly vendors. Liability rules and local clinical review still require nurses to check every explanation before sharing it.",
+      "connection": "Families at Oakridge often mistake middle-school nicotine headaches and focus crashes for skipped breakfasts, screen fatigue, or seasonal illness. Clearer plain-language notes reviewed by Rachel Kim could help multilingual households recognize stealth-vape withdrawal without feeling shamed or accused.",
+      "question": "What wording helps a worried parent recognize nicotine withdrawal signs in their child without feeling blamed by the school?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "county-alert-networks-flag-new-pod-batches",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared county health alerts might warn nurses about potent pod batches sooner.",
+      "shift": "Where cooperating regions build stronger early-warning networks across clinics and public agencies, sudden clusters of poison-control calls or school-nurse reports can travel faster between neighboring towns. Coverage stays patchy wherever counties lack shared staff or reporting habits.",
+      "connection": "Disguised flavored pods spread through Oakridge Middle School faster than district health bulletins usually react. Earlier cross-county heads-ups could let Rachel Kim prepare calm parent notes and symptom checklists before a spike of nauseous eighth-graders hits her office — if neighboring Oregon districts actually share notes.",
+      "question": "Which warning reaches Oakridge corridors first when a new high-strength vape circulates: county health alerts or older siblings' group chats?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "lab-screening-outpaces-vape-safety-reviews",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Faster chemical screening could put unfamiliar nicotine products ahead of school warnings.",
+      "shift": "As lab copilots and materials screening propose new candidate compounds and device housings faster than wet-lab toxicology and regulators can verify them, novel formulations may reach consumer markets well before clear youth safety guidance exists.",
+      "connection": "Oakridge staff already struggle to keep up with disposable pods disguised as USB sticks and highlighters that pack a full cigarette pack's nicotine without odor. If formulations change faster than Oregon health advisories update, Rachel Kim's classroom facts about mango vapes could lag behind whatever teens pass around next.",
+      "question": "How can a school keep nicotine guidance honest and calm when the products reaching hallways change faster than official pamphlets?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "portable-id-gates-push-youth-buys-underground",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Stricter digital age checks could shrink shop sales while widening informal supply.",
+      "shift": "As more cities test portable digital ID systems for age-gated retail and public services, walk-in purchases at licensed counters may become harder for minors. Exclusion disputes and uneven adoption persist, and restricted access often pushes demand toward older intermediaries.",
+      "connection": "Tighter retail verification around Oregon could cut casual impulse buys of sweet flavored pods near Oakridge. Yet middle-schoolers already dealing with daily withdrawal cravings may lean more heavily on older teens or hidden online swaps, keeping Rachel Kim's non-punitive quit support essential.",
+      "question": "When retail doors close to underage buyers, what happens to a twelve-year-old who already wakes up with daily nicotine cravings?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "low-power-sensors-run-all-year-without-servicing",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny year-long air sensors could fit tight school maintenance budgets.",
+      "shift": "Niche ultra-low-power sensing chips paired with cheaper battery packs could let small environmental detectors operate for months with minimal charging or IT upkeep. Maintenance budgets still stay tight, and calibration drift can skew readings over a full school year.",
+      "connection": "Oakridge cannot keep swapping batteries or wiring complex gear inside crowded restrooms while upholding its no-camera privacy rule. Longer-lived particle monitors could make ongoing hotspot tracking more realistic for facilities staff — yet students may still pull away from Nurse Rachel Kim if devices look like traps rather than care.",
+      "question": "What keeps a low-cost air monitor from turning into just another source of distrust between students and school staff?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "miracle-reset-headlines-soften-teen-urgency",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Bold future-medicine headlines might convince teens that nicotine habits are easy to undo.",
+      "shift": "Even as nanoscale tools improve controlled lab sensors and healthspan research fuels wide debate, exaggerated media claims about effortless body resets or medical nanobots remain far outside real clinical care. Optimistic hype still shapes how ordinary audiences judge everyday health risks.",
+      "connection": "Oakridge seventh-graders already hear little about how fast daily cravings lock into developing adolescent brains. If online feeds exaggerate futuristic detox breakthroughs, both teens and busy parents may put off slow, supportive counseling today while waiting for an easy fix that does not exist.",
+      "question": "When online stories promise effortless future cures, what keeps families focused on patient, judgment-free quit help right now?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:healthspan-research:longevity-escape-velocity-2030"
+      ]
+    }
+  ]
+}

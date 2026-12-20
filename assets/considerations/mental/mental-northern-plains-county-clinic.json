@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mental-northern-plains-county-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-guides-steady-winter-first-response",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline checklists and local mesh could bridge dead hours during winter storms.",
+      "shift": "Clearer community radio-mesh rules and smaller on-device tools make structured offline assistants realistic far from cell towers, letting trained local staff follow established steps without waiting for a live video link.",
+      "connection": "Across Claire Redhawk's four Montana ranching counties, icy storms drop cell signals just when isolated residents feel most desperate. Offline stabilization prompts and neighborhood relay links cannot replace a psychiatrist, yet they can give local nurses and EMTs steadier guidance before a remote specialist reconnects.",
+      "question": "When winter winds knock out every cell tower for twelve hours, who in a ranching county is ready to sit with someone in distress?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "urban-telehealth-norms-ignore-rural-drops",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Urban telehealth rules could overlook towns where video calls freeze mid-sentence.",
+      "shift": "As hybrid remote consultations become the national default wherever broadband is strong, health systems and insurers increasingly expect clinics to shift routine behavioral care online — sometimes trimming travel budgets and visiting-clinician routes.",
+      "connection": "At Northern Plains County Clinic, spotty rural internet drops standard therapy calls right when a farmer or veteran finally opens up. If distant payers assume video coverage equals real access, Claire's four counties risk losing funds for local crisis outreach while still facing three-hour winter drives to the nearest bed.",
+      "question": "What counts as fair access when a health plan checks the box for telehealth, yet the call drops ten minutes in?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "satellite-and-batteries-reach-off-grid-posts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper satellite links and packs could keep remote county relays awake longer.",
+      "shift": "Lower-cost satellite data links and sliding battery prices let small rural sites send status alerts and hold essential connections far from fiber lines — though recurring subscription fees and winter servicing still decide what survives year two.",
+      "connection": "Without a single resident psychiatrist within a hundred miles, Northern Plains residents depend on fragile links that fail during plains storms. Steadily falling equipment costs widen options for keeping rural clinics and volunteer stations reachable — leaving county budgets to choose which towns get funded first.",
+      "question": "When satellite fees keep running every month of the year, who pays to keep a tiny ranching town's lifeline plugged in?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "covered-vr-therapy-shields-small-town-privacy",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Covered VR sessions could let ranchers get care without parking outside a clinic.",
+      "shift": "More insurers are beginning to reimburse structured VR therapy modules, giving smaller clinics and veteran programs financially viable ways to offer grounded trauma and anxiety sessions outside major city centers.",
+      "connection": "Across Montana's small towns, stigma keeps ranchers and veterans away from visible downtown counseling doors where every neighbor recognizes their pickup truck. Insured remote modules inside multi-use libraries or clinic rooms make care both affordable and ordinary — without announcing why someone stopped by.",
+      "question": "What kind of ordinary doorway makes it easier for a proud rancher or veteran to walk in when everyone knows their truck?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "microgrids-hold-clinic-heat-and-links-steady",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Resilient local solar power could stop blizzards from shutting down crisis lines.",
+      "shift": "Grid-forming inverters paired with expanding solar-plus-storage let small local microgrids restart on their own after regional feeder failures, keeping essential clinic rooms powered when long transmission lines sag under ice.",
+      "connection": "Winter outages across four sprawling ranching counties regularly silence both home heat and local telehealth links at once. Independent backup power lets a county health post stay lit, warm, and connected as a quiet refuge so distressed residents are not routed to county jails or icy highways.",
+      "question": "If the local health post stays powered through a blizzard, who else in town turns up expecting shelter and steady phone service?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "open-health-models-fit-local-rural-voices",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open medical tools could help rural nurses draft plain, grounded crisis handoffs.",
+      "shift": "Stronger open medical models and synthetic examples lower software barriers for small clinics writing local-language instructions and triage aids, though real-world validation in small rural populations remains essential.",
+      "connection": "Claire coordinates care across ranching families, teens, and veterans who tune out stiff city jargon copied from coastal hospitals. Adaptable open tools let local clinics tailor safety plans and follow-up reminders to regional voice and resources — provided a trusted nurse checks every suggestion against real local options.",
+      "question": "Who decides whether a care guide sounds honest to a Montana rancher rather than written for a big-city hospital?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "drought-maps-flag-ranch-stress-early",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Satellite pasture maps could expose hard ranching seasons months before despair peaks.",
+      "shift": "Near-real-time Earth observation makes drought, grass loss, and snowpack shifts visible earlier to towns, agencies, and agricultural lenders that can pay to track them — turning slow financial squeeze into public data.",
+      "connection": "Economic stress drives preventable crises across Claire's four ranching counties. Early satellite warning gives local outreach teams a head start before bad harvests break household budgets — yet lenders spotting dry pastures sooner could also tighten loans early and sharpen the anxiety residents carry silently.",
+      "question": "When lenders and county clinics see the same dry pasture map, who reaches the struggling ranch family first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "shared-county-funds-pool-specialist-coverage",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Pooled regional funds could split one on-call psychiatrist across four counties.",
+      "shift": "Where cooperating regions build standing shared response funds with transparent audit ledgers, small jurisdictions can split specialist retainers and mobile crisis vans that no single low-tax county could carry alone.",
+      "connection": "With zero resident psychiatrists inside a hundred miles, none of Claire's rural counties can justify a full-time specialist payroll alone. Transparent cross-county compacts — including nearby tribal health boards and sheriffs — make shared crisis response realistic instead of dumping acute residents in rural jails overnight.",
+      "question": "When four counties chip in for one shared crisis team, how do they agree which town gets help first on a stormy night?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "remote-training-keeps-local-supporters-home",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Hybrid courses could train rural EMTs and veteran peers without moving to cities.",
+      "shift": "As hybrid tutoring and cheaper compute widen self-paced training, small-town workers can build specialized skills from home — though uneven bandwidth, energy costs, and hands-on certification rules still hold back the remotest towns.",
+      "connection": "Northern Plains counties struggle to attract outside therapists willing to live three hours from major hubs. Training trusted neighbors — EMTs, school nurses, ranchers' spouses, and veteran peers — grows local support people who already understand small-town stigma and stay after the winter thaw.",
+      "question": "Once a rural neighbor earns a mental health certificate online, what keeps local pay steady enough for them to stay home?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "longer-storage-and-spares-survive-deep-winter",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Multi-day batteries and regional workshops could keep rural nodes alive until thaw.",
+      "shift": "Longer-duration storage mixes and small regional spare-parts workshops help remote sites survive extended outages and replace broken mounts or housings quickly instead of waiting months on backordered imports.",
+      "connection": "A single wind-snapped dish bracket or drained pack can silence a Montana county's only private crisis booth from December until April. Durable winterized power and nearby replacement hardware turn fragile pilot gear into dependable civic infrastructure that residents trust enough to actually rely on.",
+      "question": "Which fails more quietly in a ranching county: a link that breaks in a blizzard, or one that sits dead until spring thaw?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "anonymous-surge-alerts-preserve-rural-privacy",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional alert nets could track county strain without exposing whose truck visited.",
+      "shift": "Cooperating early-warning meshes paired with on-device privacy summaries allow agencies to spot broad weather and distress surges across districts without logging individual caller identities or home locations.",
+      "connection": "Claire has to fight both isolation and small-town visibility at the same time. Aggregate surge counts before bad winters or farm-auction downturns let distant dispatchers pre-position extra phone counselors and safe beds — without putting a single neighbor's name on a county bulletin or sheriff's desk.",
+      "question": "How closely can a rural county measure rising distress before neighbors stop believing their visits are truly private?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "air-taxi-hype-misses-everyday-rural-crises",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Future rescue headlines might overshadow the quiet local safety net rural towns need.",
+      "shift": "Restricted medical air corridors remain rare, expensive transfers into the mid-2030s, and space-based compute clouds remain speculative marketing rather than everyday rural infrastructure.",
+      "connection": "News stories about flying ambulances and orbital data centers can tempt officials to skip unglamorous county investments in local stabilization rooms, grounded winter power, and steady peer staffing. Across four Montana counties, rare helicopters will never replace an open, ordinary door down the road when someone reaches out.",
+      "question": "When shiny rescue tech promises to cross a hundred miles fast, who funds the steady local care a county needs every ordinary night?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

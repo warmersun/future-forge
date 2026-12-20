@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "fgm-kuria-boarding-schools-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "ai-study-tools-normalize-holiday-check-ins",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Holiday tutoring routines could make December teacher contact look ordinary.",
+      "shift": "Hybrid human-and-AI tutoring is spreading where teachers are stretched thin, though exam certification and real mentoring still require human educators.",
+      "connection": "At Beatrice Mwita's school network in Kuria, calling a teacher openly from home during December break can draw suspicion from relatives. If routine digital homework practice becomes expected across Kenyan secondary schools, ordinary academic check-ins give students a normal reason to stay in touch — except for girls lacking a usable phone.",
+      "question": "If December homework links become normal for townspeople, which remote Kuria students still look unusual checking in?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-tools-skip-bills-not-shared-screens",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone tools avoid data bills — not relatives reading a shared screen.",
+      "shift": "Smaller models and on-device chips make narrow offline assistants more realistic without live internet connections, though they remain tightly scoped tools.",
+      "connection": "During December cutting season in Kuria, many boarding students return to homesteads where one relative holds the household phone. Offline resources save scarce airtime and work past dead zones, yet privacy still collapses whenever someone unlocks the handset and browses recent apps or saved notes.",
+      "question": "What does discreet contact actually look like when a student never owns the phone she borrows?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "mesh-links-bridge-december-dead-zones",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Local mesh links could carry December alerts — if relay stewards stay trusted.",
+      "shift": "Clearer community mesh rules may let rural clusters exchange short messages when mobile towers fail or airtime runs low, though local governance determines who holds access.",
+      "connection": "Beatrice Mwita often hears a girl needed help days too late because rural homesteads sit beyond dependable coverage. Short local relay links could narrow rescue delays across southwest Kenya — yet any relay box sitting inside a hostile household or gossip-prone kiosk creates risk instead of safety.",
+      "question": "Who in a Kuria village can host a relay point quietly without turning it into a target of scrutiny?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "supervised-triage-still-needs-human-judgment",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Missed-check-in triage still relies on human judgment when silence hits.",
+      "shift": "Narrow automated workflows can track routine schedules and route exceptions, yet supervised human accountability remains the realistic default for high-stakes calls.",
+      "connection": "Every January, empty desks show up across Kuria boarding schools after silent December breaks. Simple attendance flags can warn teachers sooner when check-ins stop — but deciding whether silence means a flat battery, a family trip, or immediate danger still lands squarely on trusted adults who know the student.",
+      "question": "When a holiday check-in goes quiet for two days, how do teachers tell a dead phone from real risk without escalating harm?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cheaper-solar-keeps-holiday-study-hubs-open",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper solar kits could keep parent-approved holiday study hubs open.",
+      "shift": "Sliding battery costs and wider solar deployment make off-grid lighting and phone charging cheaper for community spaces, though upkeep and battery safety still require budgets.",
+      "connection": "Safe holiday camps in Kuria fill up quickly every December. Smaller solar-lit study hubs in local trading centers give girls a respectable, daytime place to revise and charge phones in view of teachers — letting cautious parents approve the outing as schoolwork rather than opposition to home customs.",
+      "question": "What keeps a daytime study hub clearly parent-approved even in wards where seasonal cutting stays sensitive?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "open-bursary-ledgers-strengthen-camp-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open bursary ledgers could strengthen family trust in holiday camps.",
+      "shift": "Routine civic-ledger rails are making shared procurement and local relief funds easier to account for openly without speculative claims.",
+      "connection": "Strained families in southwest Kenya sometimes skip December school programs because they suspect camp seats or January fee bursaries go to insiders. Transparent public accounting of beds, meals, and school-fee support could strengthen confidence — making returning to class in January look more realistic for hesitant households.",
+      "question": "If bursary and camp budgets are openly visible, which parents gain confidence and which still fear strings attached?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "modular-spaces-ease-december-camp-crowding",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Modular spaces could ease December camp crowding — if communities back them.",
+      "shift": "Better modular shelter systems are scaling during seasonal crunches where funding and legitimacy align, though hardware alone never creates trust or staffing.",
+      "connection": "Every December in Kuria, existing safe houses and school holiday camps turn girls away simply because mattresses and rooms run out. Flexible seasonal spaces could widen capacity quickly during the four-week cutting peak — yet any shelter lacking local elders' quiet backing and trusted matrons risks becoming isolated and avoided.",
+      "question": "What turns extra December rooms from a resented outsider camp into a safe place families accept?",
+      "sourceIds": [
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "portable-student-ids-test-safety-and-bursaries",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable student IDs could save bursaries — or expose a girl's location.",
+      "shift": "Portable digital ID pilots aim to carry records smoothly across services and jurisdictions, yet exclusion and misuse risks make governance deeply political.",
+      "connection": "Girls who relocate to relatives or safe houses during December breaks risk losing school placements and county bursaries when January arrives. Portable education records could protect their path back into class — unless careless access lets hostile adults trace which ward or school a girl transferred into.",
+      "question": "Who should be allowed to see a student's transfer record when keeping her enrolled depends on staying discreet?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "anonymous-ward-counts-protect-dignity",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous ward counts protect dignity — without naming who needs help.",
+      "shift": "On-device aggregation and privacy-preserving summaries may let programs share neighborhood trends without raw camera or tracking logs, provided communities consent.",
+      "connection": "Heavy-handed public accusations push seasonal practices underground across Kuria homesteads. Sharing only ward-level patterns of holiday absenteeism could help county protection teams plan outreach and transport before December — yet aggregate totals still leave teachers unable to spot which quiet student needs a check-in.",
+      "question": "How can protection teams target scarce December outreach fairly without turning attendance logs into surveillance?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "unequal-power-splits-reachable-students",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Unequal power and data still split which girls stay reachable over break.",
+      "shift": "Even as inference costs fall, unequal electricity, bandwidth, and digital skills keep universal always-on compute out of reach for many rural households.",
+      "connection": "Beatrice Mwita teaches students from both town centers and remote farmsteads along the Kuria hills. As digital holiday check-ins and study tools spread, better-connected families adapt smoothly while the daughters facing the sharpest December risks are often the exact ones without steady charging or spare airtime.",
+      "question": "When school safety leans on digital check-ins, who quietly disappears from view simply because home power fails?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "cross-border-coordination-narrows-december-gaps",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Cross-border coordination could narrow the gap when families travel in December.",
+      "shift": "A few cooperating regions may build standing shared response funds and patchy early-warning networks, though automatic cross-border coordination remains rare.",
+      "connection": "Kuria sits right beside the Kenya–Tanzania border, where cutting-season travel often shifts quickly across lines whenever enforcement tightens locally. Stronger regional alert rails and shared emergency pools could help school and child-protection offices coordinate January follow-up — though politics and uneven funding still leave wide gaps.",
+      "question": "What keeps local teachers and protection workers cooperating across a border when national priorities shift?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "holiday-chores-still-bind-december-schedules",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Automation headlines will not lighten girls' December chores at home.",
+      "shift": "Home robots may improve inside tightly set-up houses, yet general helpers that take on messy rural cooking, water hauling, or childcare remain out of reach.",
+      "connection": "Beatrice Mwita knows safe holiday study hubs work only if families can spare daughters during the four-week December break. When rural homesteads depend on returning boarding students for unpaid farm and home labor, everyday chores compete directly with holiday check-ins — long before danger ever rises.",
+      "question": "What makes a busy rural homestead willing to spare a daughter for daytime study sessions during December break?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

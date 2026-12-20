@@ -1,0 +1,162 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "energy-access-kigoma-agro-workshop-hub",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "cheaper-packs-raise-buyer-expectations",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Cheaper solar kits tempt artisans to expect full workshop power they cannot run.",
+      "shift": "Falling battery prices expand consumer solar-plus-storage sales in rural markets, leading small business owners to assume affordable off-grid boxes can power heavy machinery the same way they keep lights and phones on.",
+      "connection": "At the Kigoma Agro-Workshop Hub, Samuel Mbeki already watches lightweight solar inverters trip off the moment a farmer starts the maize grinder because motors pull triple current at startup. Lower sticker prices on undersized kits could fuel another wave of fried controllers and bitter skepticism toward solar among local tradespeople.",
+      "question": "Once cheap home solar becomes common in Kigoma, how do buyers tell a kit meant for bulbs apart from one built for a grain mill?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "offline-manuals-help-artisans-spare-motors",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline repair guides could help rural shops save motors from early burnout.",
+      "shift": "Smaller on-device assistants and hybrid technical tutoring let learners in underserved towns read fault codes, follow step-by-step checks, and practice wiring basics without leaving home — though hands-on electrical safety certification still needs qualified instructors.",
+      "connection": "Voltage drops and repeated startup trips burn out expensive saws, welders, and grinders faster than Kigoma's grain-mill cooperative can replace them. Guided offline troubleshooting could help apprentices spot worn brushes and loose lugs sooner — if the workshop stays powered consistently enough for trainees to earn a living.",
+      "question": "If young mechanics can study equipment repair on their phones, what stops them from leaving once Kigoma's shops sit idle?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "transparent-slot-ledgers-replace-favoritism",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Shared booking ledgers could replace quiet favors over mill and welder hours.",
+      "shift": "As boring public-ledger tools and narrow scheduling workflows move into cooperative administration, shared hubs can record machine fees, runtime logs, and queue order openly — though strict automated rules leave less room for informal mercy.",
+      "connection": "When power trips mid-shift at Kigoma's hub, arguments flare over whose sacks of maize wait until tomorrow and whose welding job goes first. Open slot records could reassure members that fees actually cover upkeep and spare motors, yet a rigid prepay cutoff could lock out poorer farmers waiting on harvest cash.",
+      "question": "When a shared grain mill runs on tight power slots, should the queue favor strict prepaid order or neighbors facing urgent spoilage?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-highway-hauling-pulls-crops-away",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Easier highway freight could drain raw maize to distant grid towns faster.",
+      "shift": "Better satellite crop tracking and automated scheduling along mapped main highways lower bulk hauling friction between agricultural corridors and big regional depots, while off-highway villages keep paying last-mile penalties.",
+      "connection": "Kigoma farmers already lose value selling raw unprocessed grain because they have to haul sacks to distant grid towns whenever local mills trip off. If buyers find it cheaper to truck whole harvests straight out to urban processors, rural cooperatives miss the milling margin and workshop jobs that keep young people home.",
+      "question": "If highway logistics speed raw grain out of Kigoma, what keeps processing income inside the village instead of flowing to grid towns?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "steadier-shared-buses-shift-shift-hours",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Heavy milling and welding may cluster around bright midday hours.",
+      "shift": "As grid-forming controls mature and solar supply grows rapidly in leading regions, standalone local networks get better at handling abrupt load changes — yet operating schedules increasingly follow sunshine curves rather than old diesel hours.",
+      "connection": "Because grain mills and welders at Samuel's Kigoma hub pull triple current at startup, running every stall simultaneously overwhelms cheap wiring. Aligning heavy carpentry and grinding with peak sun could spare batteries and keep motors intact — while forcing farmers and repair clients to adjust market-day habits around midday windows.",
+      "question": "Which trades around a rural market hub thrive on bright midday schedules, and which customers get shut out?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "local-spares-and-kits-lift-repair-trades",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Regional parts hubs could open new welding and repair work for rural shops.",
+      "shift": "District microfactories for critical spares and maturing open designs for repairable maintenance bots let small towns build and service guards, pulleys, brackets, and light farm rigs closer to buyers. Safety certification still governs high-voltage and structural parts.",
+      "connection": "Kigoma's artisans have skills that could serve neighboring farms if welders and saws stopped stalling on weak power. Access to reviewed spare blanks and repairable maintenance kits could turn the agro-workshop hub into a regional repair stop — widening the income gap between villages with surge-ready power and those stuck with LED kits.",
+      "question": "When regional repair demand shifts toward fabricated spares and serviceable rigs, what happens to a market town whose welders still trip the inverter?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "regional-food-buyers-tighten-milling-specs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Food buyers may stop accepting raw grain as quality standards climb.",
+      "shift": "As fermentation-derived ingredients and alt proteins achieve steadier price parity in institutional kitchens, larger regional food buyers compete harder on consistency, cleanliness, and predictable processed inputs rather than raw bulk commodities.",
+      "connection": "Every time the Kigoma hub's maize grinder cuts out mid-shift, local farmers lose the chance to sell cleaner, higher-value milled flour directly to schools and wholesalers. Rising quality bars reward reliable urban mills while squeezing raw-crop sellers whose cooperatives cannot guarantee uninterrupted processing.",
+      "question": "How can small farmers bargain for fair crop prices when buyers expect uniform flour that a stalling village mill cannot deliver?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "easier-city-entry-speeds-youth-departure",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable city IDs could pull trained apprentices away from stalled workshops.",
+      "shift": "If regional cities pilot portable digital IDs and short-term housing programs that let rural migrants use clinics and jobs more smoothly, young adults facing weak local earnings face lower barriers to leaving for multi-year city stays.",
+      "connection": "Samuel Mbeki worries that lightbulbs alone do not keep young people in Kigoma when idle welders and grinders offer no steady income. Easier urban registration could give ambitious youths better city options — while draining the exact carpenters, mechanics, and operators a village agro-workshop needs to survive.",
+      "question": "What keeps a skilled young welder in Kigoma once moving to a grid-powered city becomes administratively easier?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "efficient-motor-claims-outrun-dusty-testing",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Promises of low-surge workshop motors could outpace dusty field proof.",
+      "shift": "Faster materials screening shortlists promising alloys, insulation coatings, and magnets more quickly than before, yet factory scale-up and grueling real-world validation still trail laboratory claims.",
+      "connection": "Motor burnouts already drain Kigoma cooperative savings faster than members can replace equipment. Imported hardware advertised as rugged and low-surge could ease the triple-current trip rule — or ruin another harvest season if unverified coatings fail under flour dust, tropical heat, and unsteady voltage.",
+      "question": "How does a small grain-mill co-op verify a vendor's low-surge motor claim before risking a year of membership dues?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "anonymous-load-tracking-reduces-blame",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Aggregate load alerts could spot bad circuits without policing every artisan.",
+      "shift": "On-device sensing summaries allow shared workshops to flag abnormal current draws without recording who worked which hours, even as denser, safer batteries stay expensive enough that capital-strapped cooperatives rely heavily on careful scheduling.",
+      "connection": "At Kigoma's hub, sudden inverter trips spark finger-pointing among carpenters, welders, and millers sharing one line. Privacy-respecting stall alerts can identify overloaded circuits or failing bearings early without exposing individual shop earnings — if members trust how the committee acts on those warnings.",
+      "question": "When a shared circuit keeps tripping, what level of visibility keeps equipment safe without making artisans feel watched?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "urban-shops-gain-design-and-booking-speed",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Grid-town workshops pull ahead with faster digital quoting and tool support.",
+      "shift": "Multimodal assistants help supervised urban shops sort specs, inventory, and orders faster, while unequal power, bandwidth, and compute keep those productivity gains clustered inside connected grid towns.",
+      "connection": "Even when Kigoma artisans match city craftsmanship, frequent motor trips slow delivery and leave digital order tools offline. Competing against powered town metalworkers who quote in minutes and cut steadily puts tighter pressure on rural workshop margins — and on who still buys locally.",
+      "question": "What keeps local farmers buying repairs from a village workshop when a powered town shop quotes faster and delivers on time?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "distant-breakthroughs-leave-broken-belts-waiting",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic power headlines distract from ordinary motor-surge bottlenecks.",
+      "shift": "Even as durable materials advance in labs, talk of self-healing infrastructure and commercial municipal fusion stays far outside near-term rural reality — tempting donors toward splashy long shots instead of unglamorous electrical fundamentals.",
+      "connection": "Extending national three-phase lines to scattered Kigoma market hubs remains too costly, leaving Samuel's co-op reliant on practical buffers against triple-current startups. Waiting for miraculous next-decade energy leaves grain mills silent, artisans emigrating, and raw crops leaving the village year after year.",
+      "question": "When outside funders chase frontier breakthroughs, who champions the plain rugged hardware that keeps a village maize mill turning?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

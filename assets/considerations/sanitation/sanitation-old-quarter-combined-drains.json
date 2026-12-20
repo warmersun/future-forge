@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "sanitation-old-quarter-combined-drains",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "storm-maps-expose-backup-hotspots",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Public storm maps could spotlight Old Quarter backups — and squeeze shop insurance.",
+      "shift": "Near-real-time Earth observation lets coastal towns and private insurers track street flooding patterns after every heavy storm. Visible block-by-block records sharpen political pressure for repairs while affecting property and coverage pricing.",
+      "connection": "Tariq Mansour watches winter cloudbursts push raw sewage into ground-floor kitchens and street shops within twenty minutes across Alexandria's Old Quarter. Sharper storm maps could prove which narrow lanes need urgent drain relief — while raising insurance costs or lease disputes for small shopkeepers already hurt by street disruptions.",
+      "question": "When winter flood maps turn every ground-floor backup public, who carries the rising insurance bill along historic lanes?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "permit-bots-flag-missed-grease-traps",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated permit checks might tie restaurant renewals to grease-trap receipts.",
+      "shift": "Narrow workflow assistants start cross-checking municipal business licenses, inspection logs, and waste-pickup manifests automatically, routing unusual disputes to city staff while making unlogged commercial lapses harder to ignore.",
+      "connection": "Hardened cooking grease and plastic bags choke Alexandria's century-old combined drains long before winter rains hit. Automated license checks could push busy cafés and food stalls to actually clear grease traps — yet strict enforcement without affordable collection options risks backlash from shopkeepers who already protest Tariq's street digs.",
+      "question": "Does tying shop renewals to grease-trap logs shrink winter clogs, or push small kitchens toward quiet dumping after hours?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-crawlers-cut-pipe-camera-costs",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Open robotics kits could let more local crews inspect narrow buried drains.",
+      "shift": "As shared robotic designs mature, smaller municipal contractors can build and repair bounded inspection tools without buying costly proprietary camera rigs. Safety rules for confined, gas-filled underground spaces still govern every crew.",
+      "connection": "Historic Old Quarter lanes cannot be torn up for new dual pipes, leaving Tariq's crews guessing where hidden grease plugs sit until winter storms back sewage into homes. More affordable tethered crawlers could let local Alexandria contractors map problem inlets regularly without blocking shopfront traffic with exploratory trenches.",
+      "question": "What keeps a cheaper local pipe crawler trustworthy inside wet, grease-choked century-old brick drains?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "mesh-relays-keep-manhole-alerts-live",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Local relay nets could warn blocks of rising backups when storms cut cell towers.",
+      "shift": "Clearer community mesh rules and small on-device models make short-range local alert chains more reliable during severe weather outages, leaving final decisions with dispatchers rather than distant cloud servers.",
+      "connection": "Twenty minutes separates a winter cloudburst from raw sewage rising through ground-floor traps in the Old Quarter. If heavy rain knocks out mobile coverage right as inlets choke with plastic bags, local block-to-block manhole alerts could still give residents and crews precious minutes to shut backflow valves.",
+      "question": "Who on a historic Alexandria lane has the authority and gear to act inside a twenty-minute warning window?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "open-dig-logs-cool-shopkeeper-anger",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Open drain-clearing logs could ease shopkeeper distrust over blind excavations.",
+      "shift": "As simple public ledgers spread in city procurement, municipal works offices face rising expectations to publish block-level inspection logs, contractor payouts, and emergency-repair records before asking merchants to tolerate closures.",
+      "connection": "Old Quarter shopkeepers erupt whenever crews dig blindly into narrow historic lanes looking for buried grease clogs. Transparent clearing schedules and verified catch-basin receipts could show merchants where non-trench maintenance actually happened — exposing chronic neglect in poorer blocks while buying patience for unavoidable fixes.",
+      "question": "What would an Old Quarter shopkeeper need to see on a public work log before believing a street closure is not wasted?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "district-twins-coordinate-storm-gates",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Partial district drain models could pace peak surges — if departments share data.",
+      "shift": "District-scale operational twins begin connecting flow sensors, elevation maps, and traffic closures to rehearse flood responses. Full city replicas stay partial and political where utilities and roads departments guard separate budgets.",
+      "connection": "Combined drains in Alexandria carry both winter runoff and raw household waste in one narrow network, making blind detention risky if an upstream gate dumps extra flow onto a clogged lower lane. A shared district model could let Tariq hold rainwater briefly in safe zones — unless road or coastal agencies withhold live data.",
+      "question": "When an inline storm gate protects one Old Quarter block by delaying flow into another, who approves that trade-off?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "pipe-linings-outrun-coastal-wear-tests",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Grease-shedding drain coatings may hit trade shows ahead of salty-sewer proof.",
+      "shift": "Faster AI materials screening shortlists slick polymers and corrosion barriers rapidly, while real wet-lab and multi-winter field validation under gritty, abrasive mixed flows still takes years before utilities trust them.",
+      "connection": "Because Alexandria's no-trenching rule forces fixes inside existing brick drains, Tariq faces steady pressure to test headline non-stick liners and snap-in backflow flaps immediately. If a flashy coating peels in salty coastal groundwater and plastic grit, loose sheets can form worse underground blockages than the grease they replaced.",
+      "question": "How long should a retrofit drain liner survive grit and coastal backflow before risking historic Old Quarter pipes?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-fit-odd-historic-valves",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Local parts workshops could fit backflow valves to odd century-old pipe sizes.",
+      "shift": "Agile microfactories producing small batches of approved industrial spares shorten wait times for discontinued fittings and custom adapters, provided designs stay reviewed for strength and safe municipal use.",
+      "connection": "Century-old combined drains under Alexandria's Old Quarter rarely match modern catalog dimensions, turning one shattered catch-basin grate or stuck backflow flap into a multi-week street hazard. Fast local fabrication gives Tariq's crews custom-fit retrofit parts overnight — helping stop reverse sewage flows without digging up paving.",
+      "question": "Which historic Old Quarter drain fittings stall repairs longest because modern factories stopped making those sizes?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "storm-warnings-pair-with-private-alerts",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Shared coastal warnings could buy crews prep time — without clearing old grease.",
+      "shift": "Patchy regional early-warning meshes expand multi-day storm alerts between cooperating agencies, while on-device sensor aggregation publishes anonymous manhole flow spikes without filming street crowds or shop entrances.",
+      "connection": "Three days' warning of a heavy Mediterranean winter squall lets Tariq dispatch crews to priority grates in the Old Quarter without violating merchants' privacy outside cafés. Yet sharper warnings still hit a hard physical wall if solidified cooking grease and plastic bags already narrow main trunks underground.",
+      "question": "When a storm warning arrives three days early, which lanes can crews realistically clear before the first cloudburst?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "longer-backup-holds-lift-pumps-in-storms",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Longer-duration batteries could keep coastal lift pumps alive through blackouts.",
+      "shift": "As multi-hour energy storage mixes and grid-forming inverters spread, local utility stations ride out storm feeder failures and black-start independently instead of stalling right when peak loads arrive.",
+      "connection": "Winter cloudbursts hit Alexandria's Old Quarter drains just as wet electrical feeders are most likely to trip. Steadier backup power on key pumps and inline gates stops a brief neighborhood outage from turning manageable high flow into raw sewage backing straight into basement apartments.",
+      "question": "Which Old Quarter pump or gate fails first when a winter storm knocks out the neighborhood power line for four hours?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "harbor-wave-hype-skips-clogged-inlets",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Harbor wave-power pilots might pull coastal budgets from unglamorous sewers.",
+      "shift": "Sheltered harbor wave and strong-site tidal projects keep winning headlines even though harsh storm loads and maintenance keep marine energy sharply site-limited, far from a default fix for ordinary coastal cities.",
+      "connection": "Alexandria's Old Quarter sits beside the sea, where big coastal-engineering pitches can look more exciting to funders than inlet screens, grease traps, and century-old combined trunks. Chasing niche harbor energy headlines risks deferring the quiet underground clearing work that keeps raw sewage out of ground-floor kitchens every winter.",
+      "question": "When coastal budgets chase showcase harbor energy, who defends funding for ordinary catch-basin cleaning and plastic traps?",
+      "sourceIds": [
+        "trend:wave-power-harbors:wave-power-harbors-2032",
+        "trend:tidal-island-power:marine-energy-2033"
+      ]
+    },
+    {
+      "id": "drain-bots-still-need-veteran-crews",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "New sewer bots and tiny sensors still depend on veteran crews who know old bends.",
+      "shift": "Ultra-low-power sensing chips stretch battery life in tough niches, and semi-autonomous clearing machines expand under command — yet unpredictable underground work stays firmly human-led rather than fully unattended.",
+      "connection": "Tariq's Old Quarter drains hide century-old side connections, shifting brick arches, and tangled plastic bags that rarely match surviving paper blueprints. Longer-lived manhole beacons and smarter clearing crawlers help crews work faster without digging up historic streets, yet losing retiring supervisors who remember buried bends leaves blind spots.",
+      "question": "How much of Alexandria's unmapped Old Quarter drain layout still lives only in veteran crew chiefs' memory?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

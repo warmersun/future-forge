@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "homeless-riverward-winter-response-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-van-relays-beat-manual-calls",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Local relays could keep shelter bed counts moving when storms jam phones.",
+      "shift": "Clearer community mesh rules and small offline field assistants help emergency crews pass brief structured updates without waiting on congested towers. Teams still have to power local relays and keep front-desk counts current under pressure.",
+      "connection": "At Minneapolis's Riverward Winter Response Center, Tom Kowalski's outreach vans burn freezing hours driving between doors after downtown shelters fill before midnight. Resilient local updates could cut wasted loops during blizzards — though accurate counts still depend on overwhelmed shelter clerks updating status the moment the last cot fills.",
+      "question": "On a sub-zero night when every door is swamped, what keeps a shelter desk updating its bed count in real time?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "fixed-corridor-shuttles-stop-at-snowbanks",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Automated transit loops might link warm halls only on plowed main roads.",
+      "shift": "Fixed-route driverless shuttles normalize first along mapped, predictable corridors where agencies can clear obstacles and keep remote dispatch ready. Ice, heavy snow, and unplanned detours keep off-corridor streets dependent on human drivers.",
+      "connection": "Riverward outreach teams race across Minneapolis before wind chills send frostbite cases straight to emergency rooms. Reliable late-night corridor shuttles could ferry residents quickly from crowded downtown doors to overflow warming halls — yet unplowed side streets and river-valley pockets still leave people waiting for human vans.",
+      "question": "If automated night shuttles only run cleared main avenues, who still reaches unhoused residents sheltered far off those routes?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-replace-fume-heaters",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Lower battery prices could make fume-free overnight warmth realistic.",
+      "shift": "Falling pack costs widen access to quiet battery power for temporary clinics and evening lighting without burning fuel indoors. Fire-safety rules, recycling, and reduced output in deep cold still govern how packs can be staged safely.",
+      "connection": "Gas generators and space heaters pose deadly fire and fume risks inside cramped temporary tents around Minneapolis. Cheaper battery banks could let pop-up warming spaces hold steady overnight comfort safely — yet sub-zero wind chills also sap ordinary battery runtime faster than mild-weather test sheets advertise.",
+      "question": "How do emergency standards balance the immediate hazard of gas fumes against the cold-weather limits of battery heating indoors?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "cold-spot-maps-invite-help-or-sweeps",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Sharp thermal maps could guide warming vans — or trigger faster sweeps.",
+      "shift": "Cheaper satellite uplinks and near-real-time city observation tools make neighborhood weather extremes and exposed pockets easier to track every night. What agencies do with that sharper map remains a political decision, not a technical one.",
+      "connection": "Tom Kowalski races against sudden Minneapolis cold snaps that fill three downtown shelters before nightfall. Live river-ward wind-chill maps could help outreach teams pre-position warm pods hours before frostbite hits — yet the same public heat-loss data could pressure officials to clear visible camps even when open beds do not exist.",
+      "question": "When city maps pinpoint the coldest street corners every night, who decides whether they trigger warming vans or police clearances?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "wearable-cold-alerts-reach-nurses-early",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Opt-in health bands could flag cold strain before ER bays fill.",
+      "shift": "Chronic-care programs pair simple wearables with clinic escalation queues more often, helping staff spot dangerous trends earlier without replacing clinical judgment. Cold weather, charging gaps, and privacy fears still limit steady adoption outside clinics.",
+      "connection": "Hospital emergency rooms near Minneapolis's Riverward fill with preventable hypothermia and frostbite whenever shelters turn residents away at midnight. Opt-in monitoring for medically fragile adults in overflow sites could alert nurses hours before severe cold injury — provided residents trust who sees the data and never feel tagged.",
+      "question": "Would a medically fragile resident accept a cold-alert band if it meant faster help, or worry who else reads their location?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "regional-surge-funds-back-pre-staged-pods",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Pooled disaster funds could shift cold nights from scramble to pre-staging.",
+      "shift": "Where regional governments pair modular shelter pilots with standing shared response funds, emergency crews can pre-stage hardware before sudden weather shocks instead of buying under panic pricing. Local zoning legitimacy still decides where units may sit.",
+      "connection": "Opening extra Minneapolis warming halls still takes days of staffing and permits, leaving Tom Kowalski behind fast-moving polar blasts. Shared Twin Cities surge budgets and fold-flat insulated pods could put safe overflow capacity on standby before December — if neighboring wards agree in advance to host them.",
+      "question": "Which Twin Cities neighborhoods step forward when a regional emergency fund finally pays for pre-staged winter overflow pods?",
+      "sourceIds": [
+        "modular-shelter-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "microgrids-and-geothermal-anchor-hubs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Resilient neighborhood power could keep warming halls open through ice storms.",
+      "shift": "Grid-forming inverters help renewable microgrids ride through utility outages and restart locally, while advanced geothermal drilling widens deep-heat pilots beyond classic basins. High upfront capital limits both options to carefully chosen permanent anchors.",
+      "connection": "A Minneapolis warming center turns dangerous fast if freezing rain downs a main feeder line at two in the morning. Permanent community anchors with independent winter heat and black-start power could keep residents safe through multi-hour grid trips — while pop-up outdoor pods still rely on portable packs.",
+      "question": "If only a handful of Minneapolis buildings gain blackout-proof winter heat, who chooses which river ward receives one first?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:deeper-geothermal:geothermal-drill-2029"
+      ]
+    },
+    {
+      "id": "denser-cold-packs-stay-pricey-for-cities",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Safer compact battery packs might reach rich fleets before city shelters.",
+      "shift": "As denser, safer solid-state battery packs scale beyond early pilots, high upfront capital costs keep them inside commercial vehicles and well-funded grids first while cash-strapped municipal agencies still buy older, bulkier chemistry.",
+      "connection": "Riverward Winter Response Center needs compact zero-fume heat sources that leave precious floor space open for cots inside temporary pods. Lighter solid-state packs could eventually shrink bulky gear — yet tight Minneapolis emergency budgets may keep older, heavier batteries in service for winters while prices stay steep.",
+      "question": "How does a cold-weather coordinator weigh the safety of denser new battery packs against buying twice as many standard ones tonight?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "private-bed-counts-protect-shelter-dignity",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous door counters could route vans without recording who walks in.",
+      "shift": "On-device aggregation tools let public buildings share live occupancy summaries without storing raw camera footage or identifiable visitor logs. Residents and staff still have to agree on placement and who controls the live feed.",
+      "connection": "Tom Kowalski's outreach vans need trustworthy bed counts before driving across Minneapolis in sub-zero wind chills, yet unhoused residents rightly resist cameras tracking shelter stays. Anonymous doorway headcounts could keep live routing accurate at overflow pods without turning emergency warmth into a surveillance record.",
+      "question": "What makes a live bed-count sensor feel like a lifeline at a shelter door rather than another way to track who enters?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "district-twins-link-freeze-and-heat-plans",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared weather models could tie winter freezes and summer heat into one plan.",
+      "shift": "Partial district operational models paired with cooperating regional early-warning meshes let emergency offices rehearse staffing and power loads days ahead of extremes. Political turf and standby payroll still decide whether forecasts trigger action.",
+      "connection": "Both sub-zero Minneapolis freezes and severe summer heat waves turn street homelessness into immediate medical emergencies on Tom Kowalski's watch. Rehearsing shelter overflow and hospital surges on one shared city map could unlock standby rooms days sooner — if council budgets pay for crews before temperatures cross the line.",
+      "question": "When a regional warning forecasts a dangerous freeze four days out, who holds authority to unlock standby rooms before the first storm?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "tiny-cold-sensors-survive-long-winters",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power pod sensors might stay alert through long deep freezes.",
+      "shift": "Niche ultra-low-power sensing chips run narrow threshold detectors on tiny battery budgets where full processors drain quickly. Sensor drift, frost buildup, and neglected upkeep still decide whether late-night alerts stay trustworthy.",
+      "connection": "Extreme Minneapolis cold kills ordinary battery-powered gauges inside pop-up warming tents faster than crews can rotate them. Low-power temperature and air-quality detectors could guard overflow pods all night against both freezing dips and unsafe fume leaks — provided staff test them before every polar snap.",
+      "question": "Which fails more dangerously at minus twenty: a warming pod monitor that stops working, or one staff ignore after false alarms?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "self-deploying-pod-hype-misses-crew-needs",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Pop-up warming spaces will still rely on human crews, not magic tents.",
+      "shift": "Semi-autonomous site machines operate under human command during emergency rebuilds, while unsupervised robot swarms and self-healing, shape-shifting structures remain frontier fiction. Staffing, permits, and warm trust still govern every night a site opens.",
+      "connection": "At Riverward Winter Response Center, setting up extra Minneapolis warming rooms takes days of human staffing, safety checks, and neighborhood coordination before midnight wind chills hit. Waiting for self-erecting pods or futuristic fabrics does nothing to save frostbite victims when real crews remain the hinge that opens the door.",
+      "question": "What keeps Minneapolis staffing enough trained night crews once headlines promise machines can deploy overflow shelter on their own?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

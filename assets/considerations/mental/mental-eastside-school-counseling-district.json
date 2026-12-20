@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mental-eastside-school-counseling-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "study-bots-blur-counseling-boundaries",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Teens might confide in classroom study helpers before reaching a counselor.",
+      "shift": "As hybrid human-and-AI tutoring tools spread into classrooms where teachers are stretched thin, students already comfortable chatting with software after hours may begin typing personal worries into school study apps that were never built for clinical care or crisis escalation.",
+      "connection": "Tessa Ortiz oversees twelve counselors for nine thousand Eastside students facing four-month waitlists. If anxious teens turn to general tutoring tools during late-night panic, sensitive disclosures could land outside guardian consent rules or inside vendor logs that families never expected.",
+      "question": "When a stressed student types a personal cry for help into a homework tool, who actually notices first?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "supervised-drafts-free-counselor-hours",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Routine paperwork aids could return real student hours to overloaded counselors.",
+      "shift": "Across the late 2020s, workplace assistants that draft routine notes and intake summaries while keeping a licensed person accountable for judgment become the practical norm — freeing staff time without removing human responsibility for hard calls.",
+      "connection": "Eastside's twelve counselors currently lose half their week to forms and documentation instead of seeing students. Even modest relief from drafting burdens could open dozens of extra intake slots across middle and high schools, provided district oversight ensures a human always makes urgency decisions.",
+      "question": "If paperwork shrinks by a day each week, which waiting students get seen first across nine thousand kids?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "insurers-cover-vr-therapy-unevenly",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Insured families might buy guided anxiety sessions while others stay waitlisted.",
+      "shift": "As more health insurers start reimbursing structured VR therapy modules for anxiety and stress management, families with comprehensive commercial plans gain new home options years before public school clinics can afford headsets or licenses.",
+      "connection": "On Seattle's Eastside, high-income neighborhoods sit alongside working families relying on public school support as referrals double. If private insurers pay for structured practice modules between live appointments, the four-month district waitlist could widen the gap between teens who get early relief and teens who wait alone.",
+      "question": "How does a public school counseling office stay fair when some families can unlock insured tools from home and others cannot?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "home-teletherapy-raises-device-privacy-stakes",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote sessions could ease waitlists while exposing teens on shared home screens.",
+      "shift": "As hybrid remote consultations become standard wherever home internet holds, routine mental health check-ins shift off school campuses and onto family laptops, phones, and bedroom Wi-Fi. Smaller on-device tools help keep notes local, though shared households still complicate privacy.",
+      "connection": "Eastside parents and students already resist digital counseling tools if notes might leak to advertisers or disciplinary files. Faster remote access from outside providers can cut wait times, yet teens without a quiet bedroom or a private non-school device may still hesitate to speak openly during a call.",
+      "question": "Where does a teenager actually have a private door and a clean device for an honest counseling call?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "scheduling-agents-trim-consent-bottlenecks",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated intake queues might chase guardian forms faster than phone tag.",
+      "shift": "Narrow multi-step assistants increasingly take over routine booking, form reminders, and referral routing in public clinics while escalating ambiguous or sensitive cases straight to staff. They trim missed appointments without replacing judgment.",
+      "connection": "Under strict student health privacy rules, Tessa's team cannot begin formal support until clear guardian consent is on file, and missed callbacks stretch waitlists even further. Smoother consent reminders and scheduling could cut idle slots between cancellations — if every edge case still reaches a live counselor.",
+      "question": "What happens to a teen who cannot easily get a guardian's signature once automated queues move faster for everyone else?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-models-expand-multilingual-parent-guides",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open health models could widen plain-language guides for multilingual families.",
+      "shift": "Stronger open medical models and synthetic training examples lower the cost of translating calm-down guides, warning signs, and intake explainers into dozens of home languages, though outside clinical validation remains necessary before trusting advice on youth distress.",
+      "connection": "Seattle's Eastside serves families speaking many languages at home, and misunderstandings about privacy rules or depression symptoms often stall guardian consent for weeks. Better local-language drafts could help parents say yes earlier — provided counselors check that cultural nuance and teen distress cues are not flattened.",
+      "question": "Who reviews translated mental health notes to make sure a worried parent reads care rather than a disciplinary warning?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "parent-demand-for-wearable-alerts-hits-schools",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Wearable stress trackers could pull school counselors into constant alert duties.",
+      "shift": "As continuous wearable care loops spread from chronic physical illness into everyday wellness apps, anxious families may grow accustomed to heart-rate and sleep alerts — expecting schools and clinics to respond whenever a graph spikes.",
+      "connection": "Tessa's district already faces backlash risks if digital tools look like surveillance or bleed into school discipline records. An influx of parent requests to watch student wearables during class could overwhelm twelve counselors with false alarms while driving privacy-conscious teens away from asking for help.",
+      "question": "If a watch flags a teen's racing pulse during math class, whose job is it to decide whether that is a crisis or a test?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "consent-ledgers-protect-or-gatekeep-care",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable privacy proofs could reassure parents while complicating hard family cases.",
+      "shift": "More cities and public agencies are testing boring civic audit rails and portable digital identities so residents can prove eligibility and verify where records go. Exclusion risks mean governance matters as much as cryptography.",
+      "connection": "Eastside rules forbid counseling data from touching advertisers, insurers, or discipline logs, yet skeptical parents rarely trust a brochure promise alone. Verifiable consent trails could rebuild trust across Seattle schools — unless rigid digital ID checks accidentally block teens in unstable housing or complex custody setups.",
+      "question": "Which students need a safe way to talk to a trusted adult even when a guardian's digital proof is missing or delayed?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "anonymous-campus-patterns-back-staffing-requests",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Anonymous district trends could reveal stress spikes without naming a single teen.",
+      "shift": "Better on-device aggregation lets institutions count broad patterns — like attendance dips or room crowding — without keeping raw video or named tracking logs, though communities still decide whether any sensing belongs in shared spaces.",
+      "connection": "Tessa competes with crowded district budgets while doubled referrals push waitlists past four months. Sharing aggregate, privacy-safe patterns across middle and high schools — exam weeks, lunch crowding, post-holiday spikes — could justify temporary counselor hiring without putting sensitive student records at risk.",
+      "question": "How can a school district prove its waitlists are hurting students without exposing the private lives of the teens waiting?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "commercial-companions-outshout-vetted-tools",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Slick consumer AI companions might outpace slower, privacy-safe school support.",
+      "shift": "Labs debate broadly capable AI systems even as compute, bandwidth, and skilled oversight stay uneven across public institutions. Well-funded consumer apps can ship persuasive chat companions overnight while cash-strapped schools still struggle to vet safety.",
+      "connection": "An Eastside teenager stuck on a four-month waitlist can download a charismatic chat app in ten seconds, regardless of whether it harvests personal stories for advertisers or misses urgent distress signals. Tessa's counselors may spend precious time untangling trust after commercial apps replace real peer and adult support.",
+      "question": "Why does a teenager wait four months for a licensed school counselor when an unvetted chat app replies in two seconds?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "regional-surge-funds-cover-crisis-seasons",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared regional funds might deploy extra youth counselors during local shocks.",
+      "shift": "Where cooperating counties pair early-warning networks with standing response funds, public agencies can trigger temporary surge staffing during severe wildfire smoke, heatwaves, or community disruptions rather than scrambling for emergency grants afterward.",
+      "connection": "When regional shocks hit the Seattle area, Eastside teen anxiety and absenteeism jump on top of an already doubled baseline. Access to pooled regional response funds could let Tessa's district bring in vetted surge clinicians during peak months before waitlists spill into emergency rooms.",
+      "question": "What keeps a temporary surge fund from disappearing the week headlines move on, leaving doubled referrals behind?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "neuro-gadget-hype-distracts-from-human-hiring",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Classroom brain-sensing hype could siphon funds away from ordinary counseling.",
+      "shift": "Ultra-low-power chips enable narrow, quiet sensing devices in niches, yet exaggerated media claims about mind-reading or effortless mood fixes remain far from real public infrastructure. Procurement hype can still tempt decision-makers.",
+      "connection": "Facing relentless waitlist headlines, Eastside school boards could feel pressured to spend scarce dollars on flashy neuro-wellness gadgets pitched as quick fixes for teen anxiety. Investing in unproven mood-reading hardware would heighten privacy backlash while leaving twelve counselors stretched across nine thousand students.",
+      "question": "When a bold gadget promises to measure every student's mood, who defends the quieter budget for trusted human adults?",
+      "sourceIds": [
+        "trend:restorative-bci:brain-upload-never-2036",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

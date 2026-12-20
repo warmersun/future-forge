@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "waste-agbogbloshie-scrap-cooperative",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-board-guides-shift-bargaining",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline phone checks could tell dismantlers a circuit board's value before selling.",
+      "shift": "Smaller on-device models make narrow offline lookup tools practical even with weak mobile data, keeping final valuation and trade decisions in human hands.",
+      "connection": "At the Agbogbloshie Scrap Cooperative, workers often burn cables for fast copper cash because high-value gold and cobalt inside circuit boards are hard to price on the spot. Clearer offline estimates could lift cooperative bargaining power with bulk buyers — though bad phone guesses over dusty boards could spark yard disputes.",
+      "question": "What changes on the scrap floor when a young dismantler knows roughly what a board holds before a broker names a price?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-checks-spotlight-burn-plumes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Weekly satellite views could intensify pressure on yards where cable fires still burn.",
+      "shift": "Routine Earth observation lets municipal officials and outside watchdogs document open smoke plumes and growing ash dumps far more regularly than occasional inspections allow.",
+      "connection": "Kwame Mensah coordinates hundreds of informal recyclers whose neighborhoods live beneath thick smoke from tire-fueled cable fires. More frequent public imagery could unlock support for clean equipment — or trigger abrupt crackdowns that strip workers of their site before smoke-free tools exist.",
+      "question": "When regulators see smoke plumes every week, do they invest in cleaner tools or just push burning to a quieter corner?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "solar-packs-keep-benches-running",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper solar packs could keep electric stripping benches running through grid outages.",
+      "shift": "Falling battery pack costs paired with grid-forming inverters let small solar microgrids ride through regional outages and restart locally, though battery replacement and safe storage still weigh on tight budgets.",
+      "connection": "If electric wire strippers stall during Accra power cuts, cooperative members living on same-day earnings cannot afford to wait for the grid — they return straight to open fires. Reliable local backup power makes smoke-free work financially viable on hot, high-load afternoons.",
+      "question": "How many hours of outage does it take before workers abandon a clean bench to protect the day's pay?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "remote-clinics-document-smoke-harms",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote family clinics might document smoke harms beside the scrapyard years earlier.",
+      "shift": "As hybrid remote consultations and supervised home maternal monitors become normal where signal holds, health workers can follow respiratory and pregnancy risks between clinic visits.",
+      "connection": "Families living alongside Agbogbloshie absorb lead and dioxin smoke from open cable fires daily. Earlier, clearer clinic records could strengthen mothers' and neighbors' calls to end open burning — raising pressure on the cooperative to prove clean stripping protects both paychecks and children's lungs.",
+      "question": "How do neighboring families and scrap workers stay on the same side once clinics show smoke patterns in real time?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "digital-payouts-test-daily-cash-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Digital scrap receipts could pay workers the same day — or stall them in a freeze.",
+      "shift": "As transparent ledger tools and narrow booking workflows enter civic procurement and cooperative payments, buyers can verify weights and settle small payouts automatically while routing exceptions to staff.",
+      "connection": "Agbogbloshie's unwritten rule is brutal and simple: recyclers live on daily cash, so clean recovery fails whenever payout lags open-fire copper stripping. Automated same-day settlement could finally beat burning — unless phone outages, transaction fees, or account holds leave workers waiting overnight.",
+      "question": "Who absorbs the delay on a Friday afternoon when a digital payout stalls and a worker still needs dinner cash?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "local-welders-build-open-strippers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Accra metalworkers might build repairable cable strippers from shared open designs.",
+      "shift": "Maturing open robotics and tool designs lower barriers to building and servicing compact mechanical gear locally, though basic electrical safety and guard checks still matter.",
+      "connection": "Industrial overseas smelters cost tens of millions and stay far beyond Kwame's cooperative. Shared open designs let nearby Accra welders repair jammed blades and motors quickly using street parts — keeping smoke-free benches affordable and under cooperative control instead of locked inside foreign leases.",
+      "question": "Who owns and repairs the clean stripping tools when an imported machine breaks in the middle of a busy week?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-reshape-yard-membership",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable city IDs could protect cooperative members or lock out unregistered migrants.",
+      "shift": "More cities are piloting portable digital IDs to connect informal workers with clinics, safety programs, and payments — yet design choices determine who gets included and who disappears from view.",
+      "connection": "Many young dismantlers working inside Agbogbloshie come from distant regions without formal city papers. Portable credentials could let them keep clinic access, credit, and fair cooperative payouts — or accidentally shut the most vulnerable workers out of clean-dismantling hubs and back toward unregulated burning.",
+      "question": "If clean yards require digital registration, where do unregistered newcomers go to earn a daily wage?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "metal-membranes-lag-dusty-yard-tubs",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New metal-catching membranes might reach headlines long before dusty yard tubs.",
+      "shift": "Digital materials screening shortlists promising alloys and selective membranes faster than ever, yet slow wet-lab and field validation still separates lab samples from durable everyday gear.",
+      "connection": "Dismantlers at Agbogbloshie lose gold, cobalt, and rare earths in toxic ash partly because crude acid baths remain unsafe and reliable small-scale alternatives are rare. Overhyped membrane pitches could trap Kwame's cooperative into funding unproven gear that clogs on gritty Accra rinse water within days.",
+      "question": "Who pays for the wasted week if a new metal-recovery membrane stalls on real crushed-board grime?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "clean-metal-funds-reward-traced-lots",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Global buyers might pay premiums only to yards that prove smoke-free stripping.",
+      "shift": "Standing cross-border environmental funds and verified procurement chains are growing in pockets, yet bandwidth, power, and record-keeping skills keep digital compliance uneven across small players.",
+      "connection": "Imported laptops and phones pile into Agbogbloshie carrying critical metals global supply chains need back. Premiums for verified smoke-free lots could lift daily cooperative earnings above burning — yet heavy digital reporting rules could favor big formal plants while sidelining informal street crews.",
+      "question": "What keeps small cooperatives eligible for fair metal premiums when proof costs more than the extra copper?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "spare-part-shops-slow-e-waste-flood",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Small spare-part workshops could let Accra techs repair phones before scrapping them.",
+      "shift": "Regional microfactories focused on critical replacement parts can extend equipment lifespans after supply shocks, even without making entire consumer gadgets locally.",
+      "connection": "Much of what lands at Agbogbloshie arrives from abroad broken only by one dead hinge, clip, or housing. Faster local spare production lets cooperative members shift partly from risky dismantling into higher-paying repair work — slowing how fast plastic cables pile up beside open fires.",
+      "question": "How much toxic scrap disappears when fixing a broken device pays more per hour than burning its cord?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "mixed-battery-packs-complicate-yard-safety",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Retiring dense battery packs could pose far trickier hazards than copper wire.",
+      "shift": "As denser solid-state packs and longer-duration storage expand alongside older lithium cells, second-hand markets will gradually carry a wider mix of sealed chemistries requiring different handling.",
+      "connection": "Copper cable stripping follows familiar habits across Agbogbloshie, yet imported devices and worn solar backups arriving in the early 2030s pack harder-to-identify sealed cells. Without simple sorting and safe drop-off paths, workers face unfamiliar puncture and fire risks chasing modest scrap value.",
+      "question": "Who trains informal dismantlers to tell safe-to-open electronics apart from sealed packs that need specialized handling?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "distant-lab-hype-skips-same-day-tools",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Distant lab headlines could pull funding away from simple tools that pay workers today.",
+      "shift": "Specialist quantum materials searches and frontier nanoscale concepts remain cloud-hosted and lab-bound, far removed from informal workshops and municipal yards.",
+      "connection": "Kwame's cooperative needs smoke-free stripping benches, safe protective gear, and fair same-day cash flow this year — not promises of futuristic overseas recovery reactors. If donors chase prestige science news over basic yard economics, children beside Agbogbloshie breathe another decade of avoidable smoke.",
+      "question": "When funders compare a flashy overseas lab project with a yard stripping bench, whose timeline actually counts?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

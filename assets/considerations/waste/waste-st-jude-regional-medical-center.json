@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "waste-st-jude-regional-medical-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "fast-sequencing-raises-sterile-audit-bar",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Same-day pathogen checks could expose sterile-tray slips — or clear safe loops faster.",
+      "shift": "As sample-to-sequence turnaround shrinks from days to hours at equipped hospitals, infection teams can pinpoint contamination sources much sooner, though expert interpretation remains essential.",
+      "connection": "Under zero infection-compromise rules at St. Jude Regional Medical Center in Lyon, Dr. Julien Moreau loses any reuse loop the moment safety feels uncertain. Faster lab tracing raises accountability for slips — yet also lets hospitals verify clean plastic sterilization cycles with far harder proof.",
+      "question": "Does faster outbreak tracing make surgical boards more willing to approve reusable trays, or even more cautious?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "saved-charting-tempts-extra-sorting",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Lighter OR paperwork could tempt leaders to add sorting steps nurses still lack time for.",
+      "shift": "As narrow workflow assistants absorb routine forms and supply logs under supervision, administrators may expect freed minutes to cover extra manual tasks on busy hospital floors.",
+      "connection": "In St. Jude's operating rooms, nurses cannot pause mid-procedure to separate clean blue sterilization wrap from blood-stained items, so everything lands in red biohazard bags. Digital charting trims desk time, not sterile-field urgency — pushing sorting chores onto tired nurses could still trigger shortcuts and safety flags.",
+      "question": "Saving ten minutes on a tablet screen does not free two gloved hands during surgery — who really gains the margin?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "supply-robots-haul-separated-bins",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Supervised supply robots could carry clean wrap without pulling nurses off wards.",
+      "shift": "More hospitals are adopting supervised logistics and cart-moving robots along mapped corridors while clinical staff handle exceptions and patient care.",
+      "connection": "Julien tracks twenty tons of surgical plastics reaching St. Jude's basement loading bay each month partly because running separate clean-wrap and red-bag carts strains short-staffed floor crews. Automated closed-cart trips make keeping clean packaging isolated down to the basement far easier — once OR doors seal the bags.",
+      "question": "If robots handle the elevator ride downstairs, what still decides whether clean blue wrap stays out of the red bag upstairs?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "home-checkups-trim-outpatient-plastic",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "More home recovery checkups could trim clinic plastic while leaving OR piles unchanged.",
+      "shift": "As hybrid remote follow-ups and wearable chronic-care loops become standard where connectivity holds, routine post-op visits increasingly stay out of hospital exam rooms.",
+      "connection": "Fewer outpatient visits cut single-use gowns, gloves, and tray wrappers on clinic floors across Lyon. Yet high-intensity operating rooms — where St. Jude's twenty monthly tons of blue wrap and IV trays concentrate — keep running flat out, leaving Julien's biggest incineration bill largely untouched.",
+      "question": "When routine care moves home, does shrinking outpatient waste soften pressure to overhaul the operating room itself?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "waste-ledgers-expose-biohazard-billing",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Audited waste ledgers could expose how much clean blue wrap gets billed as biohazard.",
+      "shift": "Transparent procurement ledgers are becoming routine civic rails, allowing public health systems to audit waste weights, hauler manifests, and supplier take-back promises openly.",
+      "connection": "Incineration fees climb whenever clean medical polypropylene gets tossed into costly red biohazard bags at St. Jude. Verified weight and supplier logs could arm Julien's sustainability team with concrete euros spent burning harmless packaging — sharpening board scrutiny on haulers and single-use contracts.",
+      "question": "What happens to a hospital's incineration contract the day finance sees the exact bill for burning clean plastic wrap?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-guides-ease-sterile-rule-confusion",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Local-language training aids could cut confusion between red-bag and clean-plastic rules.",
+      "shift": "Stronger open medical models and synthetic training examples improve local-language clinical aids, though liability rules and real-world hospital validation remain mandatory.",
+      "connection": "Rotating residents, agency nurses, and night cleaning crews at Lyon's regional hospital often default to red bags whenever sorting instructions feel ambiguous. Clearer, validated quick guides tailored to each tray type can shrink costly over-classification — as long as updates stay tightly controlled by infection control.",
+      "question": "When agency staff rotate onto a night shift, how simple must a bin rule be so nobody guesses wrong under pressure?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "heat-safe-polymers-wait-on-approvals",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "New heat-safe medical plastics might sit in approval queues long after news reports.",
+      "shift": "AI-accelerated materials screening shortlists promising heat-tolerant polymers and barrier coatings faster, yet rigorous lab durability checks and medical device approvals still move slowly.",
+      "connection": "Traditional steam autoclaves melt lightweight surgical plastics at St. Jude, trapping Julien between throwaway wraps and slow turnaround. Hospital boards eager for greener headlines may press for early switches — risking regulatory suspension if a newly formulated tray warps or degrades after ten wash cycles.",
+      "question": "How long can a hospital safely wait on approved reusable plastics without locking into another five-year throwaway contract?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-replace-rigid-case-latches",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional workshops could replace broken reusable tray latches without supply waits.",
+      "shift": "If local spare-part microfactories produce small approved batches of fittings and mechanical clips after disruptions, hospitals avoid shelving expensive equipment over one missing part.",
+      "connection": "Rigid reusable sterilization cases eliminate piles of torn blue wrap — until a snapped latch sidelines a case and forces surgical teams back onto disposable wrap overnight. Fast regional spares keep reusable loops reliable around Lyon, provided every replacement piece passes strict sterilization certification.",
+      "question": "How many backup rigid cases must a hospital hold on the shelf before teams trust them over throwaway blue wrap?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "electric-shuttles-pool-regional-sterilizing",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Scheduled electric shuttles could pool clean tray sterilization across Lyon clinics.",
+      "shift": "Geofenced electric service shuttles paired with longer-duration battery backups make predictable, lower-emission loops between nearby institutional campuses easier to maintain.",
+      "connection": "Running specialty low-temperature sterilizers only inside St. Jude's cramped basement strains budgets and power capacity. Pooled regional runs across Lyon hospitals could split capital costs for delicate-plastic sterilization — yet any late shuttle during peak surgery hours violates strict tray-turnaround rules.",
+      "question": "Would surgical chiefs trade basement control for lower costs if one traffic jam can stall morning operating trays?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "air-corridors-skip-bulky-basement-waste",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Headline medical air corridors won't shrink the twenty tons leaving by basement truck.",
+      "shift": "Even as denser battery packs improve niche fleets, urban air mobility remains limited to rare high-value medical parcels like lab samples or organs rather than bulk logistics.",
+      "connection": "Flashy hospital innovation budgets in regional French cities often spotlight fast emergency air transfers while ignoring basement loading bays. At St. Jude, bulky blue wraps, IV trays, and plastic clamps stay bound to heavy carts, freight elevators, and road haulers — needing grounded floor redesigns instead.",
+      "question": "When hospital innovation stories celebrate flying deliveries, who still fights for capital to fix the basement waste dock?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "anonymous-bin-proofs-earn-regulator-trust",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Anonymous smart-bin counts could prove clean capture without watching nurses.",
+      "shift": "On-device aggregation and controlled multimodal vision allow institutions to verify process rates and contamination summaries without retaining raw video of patients or staff.",
+      "connection": "Operating-room privacy and nurse morale leave zero tolerance for cameras grading individual hands at St. Jude. Aggregate bin-purity metrics reported by shift could give French safety regulators the hard evidence needed to keep clean plastic streams out of incinerators — without turning surgery into a monitored factory line.",
+      "question": "What level of anonymous bin proof satisfies a safety inspector without making surgical teams feel policed?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "no-hands-off-or-sorting-robots",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Messy operating-room clutter means human workflow still beats robot sorting promises.",
+      "shift": "Even by the mid-2030s, unsupervised generalist robots able to sort unpredictable, cluttered everyday items reliably remain a stretch beyond carefully staged settings.",
+      "connection": "St. Jude's loading bay mixes crumpled blue wrap, slick tubing, rigid clamps, and real biohazard waste — far trickier than tidy factory bins. Planning around imaginary hands-off sorters risks delaying simpler upstream changes like rigid cases and zero-extra-step bin layouts that busy surgical teams can use safely.",
+      "question": "Once fully autonomous sorting falls off the table, which single-use tray or wrap stays hardest for nurses to separate safely by hand?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

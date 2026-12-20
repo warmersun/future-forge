@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "air-silesian-industrial-belt",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mapped-patrols-leave-side-streets-dark",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated sampling routes might leave unmapped factory alleys in the dark.",
+      "shift": "Road autonomy expands first on mapped sites and fixed corridors with human dispatch and oversight, before messy open streets and irregular industrial yards.",
+      "connection": "Across Katowice's Silesian Industrial Belt, aging metal and chemical plants routinely bypass filters overnight while inspectors wait weeks for scheduled visits. Automated mobile sampling loops along paved industrial avenues could turn routine checks into steady proof—yet older stacks tucked along unmapped lanes could stay hidden behind Piotr Nowak's blind spots.",
+      "question": "When automated patrols stick to mapped plant corridors, which venting stacks quietly gain cover along unmapped side streets?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-sweeps-miss-midnight-bypass",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Daytime satellite maps might spotlight chronic haze—while midnight venting slips past.",
+      "shift": "Near-real-time Earth observation and cheaper satellite links make environmental tracking routine for towns able to pay and act, though overpass gaps, cloud cover, and ground upkeep still limit continuous coverage.",
+      "connection": "Katowice families wake to metallic haze and stinging eyes long after overnight plumes have drifted past three distant reference stations. Frequent overhead imagery can sharpen public pressure on repeat districts—yet a plant bypassing filters under winter clouds at 2 a.m. can still slip right between satellite passes.",
+      "question": "When city air dashboards lean heavily on daytime overhead maps, which factory habits become easiest to hide after dark?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "supply-ledgers-reward-honest-plants",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Verifiable filter logs might help honest plants outbid rule-breakers.",
+      "shift": "As simple transparent ledgers move into industrial procurement, public tenders and downstream buyers increasingly request continuous supply and compliance proofs instead of annual self-reports.",
+      "connection": "In the Silesian Industrial Belt, factories that keep filters maintained lose margins to competitors venting unfiltered plumes after dark. Buyer-driven compliance logs could finally tilt contracts toward cleaner plants—though smaller local metal workshops may struggle with continuous reporting fees unless proof stays lightweight.",
+      "question": "Who loses industrial orders first when buyers trust live filter logs more than once-a-year inspection certificates?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "intake-agents-outpace-legal-proof",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Complaint desks might sort morning haze calls faster—without winning in court.",
+      "shift": "Narrow multi-step agents streamline routine intake, case matching, and filing, leaving ambiguous exceptions and binding enforcement decisions with human officials.",
+      "connection": "Inspector Piotr Nowak wakes to dozens of calls about burning throats across Katowice, yet binding repair orders stall whenever wind-shifted readings cannot tie metallic dust to one stack. Faster intake could spot repeat complaint clusters sooner—still, neat digital summaries collapse when a factory lawyer demands exact stack attribution.",
+      "question": "Once morning complaints arrive neatly clustered overnight, how strong must physical proof be before a court backs a repair order?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-kits-fuel-citizen-sampler-clashes",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper local sampling rigs could spark fights over which readings count legally.",
+      "shift": "Maturing open-source robotics designs lower barriers for small, repairable local inspection units, though safety certification and calibration standards still govern official use.",
+      "connection": "Miles of blind spots between Katowice's three distant reference stations push fed-up residents toward assembling neighborhood samplers of their own. Lower-cost mobile units could expose sharp overnight chemical spikes—while touching off clashes over whether unofficial readings justify unannounced visits from Piotr's office.",
+      "question": "When a neighborhood's homemade sampler spikes at 3 a.m., what calibration standard earns it an official inspection the next morning?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "screened-filters-clog-in-harsh-stacks",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Promising new stack membranes could stall in harsh metallic dust.",
+      "shift": "AI shortlists candidate alloys and filter membranes faster in labs, yet pilot manufacturing and real-world durability validation remain slow bottlenecks.",
+      "connection": "Aging metal and chemical lines across Silesia pump hot, abrasive exhaust that clogs cheap filters rapidly—an excuse operators cite when bypassing controls overnight. Novel nano-mesh materials could cut replacement costs eventually, yet rushing unproven membranes onto aging stacks risks mid-shift tears and deeper skepticism of clean-air rules.",
+      "question": "Who pays for halted production if a touted low-cost filter clogs in half the time promised by lab models?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "air-twins-need-live-plant-data",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Neighborhood plume models could pinpoint leaks—if plants open their night schedules.",
+      "shift": "Partial district operational twins combine sensors and weather maps for local response decisions, though missing data and political turf wars keep full city replicas incomplete.",
+      "connection": "Katowice's enforcement gap widens whenever shifting night winds blur dust coming off clustered stacks between distant monitors. A shared dispersion model could narrow suspects within minutes—unless neighboring factories refuse to share real-time furnace output inside the same city tool.",
+      "question": "When a wind model narrows a midnight plume to two adjacent plants, what happens if both deny running hot after dark?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "wearable-trends-sharpen-health-claims",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Home heart and lung trackers might turn vague morning haze into formal claims.",
+      "shift": "Continuous wearable care loops and stronger local-language medical tools help residents and clinics trace chronic strain earlier, while formal diagnosis stays with clinicians.",
+      "connection": "Chronic exposure to ultra-fine metal and chemical dust drives elevated asthma and heart strain near Katowice's plants. As households compare wearable flare trends alongside morning haze diaries, neighborhood frustration could pivot toward formal health claims—putting fresh pressure on city hall and factory insurers alike.",
+      "question": "What shifts in municipal enforcement once neighborhood health trends track week after week beside overnight metallic haze?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "private-alerts-shield-factory-tipsters",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Aggregated fence-line alerts might lower fear for workers reporting night bypasses.",
+      "shift": "On-device aggregation lets monitoring networks publish condition summaries without raw footage or tracking individuals, though workplace trust and consent still shape adoption.",
+      "connection": "Scheduled inspections in Silesia give polluting plants weeks to tidy stacks beforehand, leaving anonymous tips from workers or neighbors among the rare clues of overnight venting. Summaries that flag abnormal spikes without exposing who logged them could calm retaliation fears—while complicating how inspectors rule out rival-plant mischief.",
+      "question": "How do inspectors separate a genuine tip about a night bypass from a competitor gaming an anonymous alert line?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-spares-strip-repair-excuses",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Faster local filter parts could shrink the excuse for running bypassed overnight.",
+      "shift": "Town-level microfactories making approved short runs of critical industrial spares cut waits for seals, gaskets, and housings after supply disruptions, though high-heat certifications still apply.",
+      "connection": "Some aging Katowice plants explain extended filter bypasses by blaming back-ordered dust-collector seals and discontinued valve stems. Local fabrication of certified fittings could shrink downtime from weeks to days—drawing a much sharper line for Piotr between honest repair delays and deliberate cost-cutting leaks.",
+      "question": "Once a worn collector seal arrives in two days instead of six weeks, what happens to the usual excuses for running unfiltered?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "rugged-detectors-beat-exotic-nano-hype",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Industrial nanoscale sensors sharpen—while rough night air still favors rugged gear.",
+      "shift": "Nanoscale manufacturing sharpens specialized industrial sensors and niche ultra-low-power chips extend runtime, even as autonomous swarm promises stay frontier speculation.",
+      "connection": "Monitoring Katowice's freezing, soot-heavy nights demands tough detectors that survive acid dust with sparse upkeep—not fragile showcase tech. Tighter low-power units could finally fill gaps between the city's three distant reference stations, provided drift does not give plant lawyers an easy excuse to toss readings out of court.",
+      "question": "Inside a courtroom fight over an overnight leak, would an inspector trust ten plain rugged gauges or one exotic showcase sensor?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "future-grid-promises-stall-stack-retrofits",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Modular power headlines might tempt old plants to delay costly stack upgrades.",
+      "shift": "Commercial small modular reactors launch slowly where licensing and public trust align, while commercial fusion remains stuck in research pilots outside municipal grids.",
+      "connection": "Talk of cleaner industrial power across the Silesian Industrial Belt can give owners of aging metal and chemical lines cover to postpone expensive filter retrofits. Keeping scrutiny on emissions coming out of today's stacks stops nearby families from breathing another decade of metallic dust while awaiting future power contracts.",
+      "question": "When an aging plant argues new industrial power will eventually replace old lines, who pays the lung cost during the waiting decade?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

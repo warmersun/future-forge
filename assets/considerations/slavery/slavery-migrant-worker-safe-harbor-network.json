@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "slavery-migrant-worker-safe-harbor-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "amman-offline-voice-translation",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline translation could help callers speak quietly in home languages.",
+      "shift": "Smaller on-device models make narrow offline assistants more practical without constant cloud connections, while human judgment remains the accountable default for sensitive decisions.",
+      "connection": "At the Migrant Worker Safe-Harbor Network in Amman, live-in domestic workers who read little Arabic often struggle to whisper building clues quickly before an employer notices. On-device translation could turn brief home-language descriptions into clear notes without leaving obvious cloud trails — yet misheard street words can still send responders to the wrong door.",
+      "question": "When a whispered clue crosses two languages on a phone, what check prevents a translation mistake from exposing someone at the wrong apartment?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "amman-local-mesh-signal-gaps",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Neighborhood relay rules may leave dense apartment towers uneven.",
+      "shift": "Spectrum and governance experiments are giving community mesh networks clearer rules for local resilience, though short range and patchy participation keep them far from universal coverage.",
+      "connection": "Employers who inspect mobile call logs push Amman workers to seek quieter ways to signal Samira Mansour's network without dialing a public hotline. Community relay nodes in trusted shops or clinics could create low-profile local links — yet thick concrete walls and uneven adoption leave workers in wealthier, gated suburbs harder to reach.",
+      "question": "Which parts of Amman would have willing neighborhood hosts for quiet relay links, and which residential blocks would remain blind spots?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "amman-intake-paperwork-relief",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Routine intake tools could free caseworkers from embassy scheduling queues.",
+      "shift": "Narrow software agents can increasingly handle repeatable administrative tasks such as forms and appointments while routing sensitive exceptions directly to human staff.",
+      "connection": "Samira's safe-harbor desk juggles emergency calls alongside piles of embassy forms, shelter logs, and labor-ministry follow-ups. Clearing routine paperwork faster could return precious hours for direct human counseling and safety planning — provided decisions about when and how to extract a worker stay firmly with experienced caseworkers.",
+      "question": "Which repetitive embassy and shelter forms drain caseworker hours today without needing a human judgment call on every line?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "amman-portable-identity-tradeoff",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Portable digital IDs could back up locked passports — or lock workers out.",
+      "shift": "More cities are piloting portable digital identities so residents and migrants can access services reliably, though who is included or shut out remains a political design choice.",
+      "connection": "Confiscating a physical passport is one of the primary ways abusive households keep live-in workers indoors in Amman. Embassy-recognized digital credentials could let Samira's legal team prove a worker's identity and contract status immediately — yet if official services tie access to a single registered handset, losing that phone creates a new barrier.",
+      "question": "If an embassy recognizes a digital backup ID, how does a worker prove it belongs to her when she arrives with no phone and no paper?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "amman-recruitment-ledger-pressure",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Verifiable placement records may expose predatory recruitment fees.",
+      "shift": "Shared digital ledgers are moving from hype into practical civic and procurement rails for transparent funds and auditable records.",
+      "connection": "Many trapped workers reach Amman through licensed and unlicensed placement agencies that pass along hidden fees and swapped contracts. Auditable digital placement logs could help honest agencies stand apart and give courts stronger proof of broken promises — though unlicensed brokers may simply recruit further off the books.",
+      "question": "When licensed recruiters adopt cleaner digital contract trails, what pushes vulnerable job-seekers away from cheaper off-book brokers?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "amman-modular-shelter-capacity",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Modular housing units could expand safe-house beds faster when funded.",
+      "shift": "Improved modular shelter systems can scale more quickly during crises where funding and municipal legitimacy exist, though hardware alone never guarantees safe sites.",
+      "connection": "A quiet rescue pathway only works if Amman shelters actually have open, discreet beds for weeks while cases clear the courts. Modular transitional rooms could relieve crowding faster than slow apartment leases — yet safe placement still depends on quiet neighborhood acceptance, steady staffing budgets, and legal permits.",
+      "question": "When a rescue succeeds on short notice, what limits shelter capacity in Amman more: floor space, staff hours, or discreet locations?",
+      "sourceIds": [
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "amman-remote-recovery-support",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Remote health and counseling links may ease recovery inside safe houses.",
+      "shift": "Hybrid remote consultations are becoming routine where connectivity holds, and more insurers are covering structured VR therapy modules — though last-mile blackouts and coverage gaps leave many people excluded.",
+      "connection": "Once domestic workers reach Samira's network, language barriers often delay basic checkups and trauma counseling for months. Steady remote clinics could connect survivors with licensed doctors and counselors who speak their home language abroad — provided shelter budgets cover private rooms, steady power, and non-insured patients.",
+      "question": "Who pays for home-language medical and counseling access when survivors arrive without local health insurance?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "amman-apartment-sensing-asymmetry",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Home security sensors may protect privacy yet remain in owner hands.",
+      "shift": "On-device aggregation and summary proofs make it easier to verify events without sending raw indoor camera footage, though consent still governs whether sensing helps or controls the people inside.",
+      "connection": "Private Amman apartments increasingly install hallway cameras and smart door locks that monitor every entrance and exit. Even privacy-friendly hardware that drops raw video leaves power squarely with the leaseholder — meaning a live-in worker still faces an immediate retaliation risk if opening a door or sending an alert triggers the owner's phone.",
+      "question": "Inside a private home wired with smart locks and doorway alerts, how does a live-in worker preserve even one unmonitored exit or signal?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "amman-cross-border-exit-funds",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Standing cross-border funds could shorten shelter waits for flights home.",
+      "shift": "A few cooperating regions may build standing shared response funds with transparent rails and faster joint alerts, though coordination remains patchy and rarely covers every border.",
+      "connection": "Even after leaving an abusive household, migrant workers in Amman can wait months in crowded shelters for exit clearance, replacement papers, and airfare. Pooled bilateral funds and shared embassy alerts could move cases home faster — while leaving workers from non-participating countries stuck waiting far longer.",
+      "question": "Why might two domestic workers leaving identical situations face months-apart waits for a safe flight home based on which embassy answers first?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "amman-language-compute-gap",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Widely spoken languages may get polished tools while smaller dialects lag.",
+      "shift": "Cheaper computing does not remove gaps in bandwidth, local skills, and training investment, and governance standards still lag behind lab debates over broadly capable agents.",
+      "connection": "Domestic workers in Amman come from varied countries and speak regional dialects that rarely receive top priority in commercial voice tools. Strong accuracy in Arabic or English helps agencies process paperwork quickly — while small community hotlines supporting underrepresented languages risk slower updates and higher error rates.",
+      "question": "Whose safety suffers first when commercial translation tools handle major national languages well and minority home dialects poorly?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "amman-home-robot-hype-risk",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Household robot headlines might dampen urgency for domestic labor rules.",
+      "shift": "Improved home robots may take on repeatable chores inside carefully prepared homes, yet handling open-ended, unsupervised household and caregiving tasks remains frontier marketing rather than daily reality.",
+      "connection": "Promising demos of domestic helper machines can tempt policymakers to assume live-in migrant care work is quietly disappearing. In busy multi-generational Amman apartments, cooking, childcare, and elder assistance still rely heavily on human workers — meaning premature optimism risks starving inspection desks and safe-harbor funding of support.",
+      "question": "If leaders assume household machines will soon replace live-in labor, who defends funding for the human workers still behind closed doors?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "amman-shelter-power-resilience",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Cheaper batteries and local spares could keep discreet desks reachable.",
+      "shift": "Falling battery pack costs widen practical evening backup power — with safety and recycling still crucial — while local microfactories help towns replace critical small components quickly after disruptions.",
+      "connection": "A trapped caller in Amman may have only one quiet minute to reach Samira's network before an employer returns. Lower-cost storage packs and locally fabricated fittings for routers, power adapters, and door hardware help discreet safe-harbor desks stay lit and online around the clock without noisy generators that draw attention.",
+      "question": "What keeps a quiet, round-the-clock safe-harbor office easy to maintain without signaling its purpose to every neighbor on the block?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    }
+  ]
+}

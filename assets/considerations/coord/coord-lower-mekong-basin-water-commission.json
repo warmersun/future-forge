@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "coord-lower-mekong-basin-water-commission",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "public-satellite-maps-shrink-deniability",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Outside satellite views could make sudden reservoir drops harder to deny.",
+      "shift": "As denser Earth-observation constellations make routine environmental monitoring affordable for agencies that can pay and act, outside analysts and downstream ministries may track large reservoir surface swings without waiting on voluntary bulletins.",
+      "connection": "Sopheak Chan watches Phnom Penh river gauges fall two meters overnight while upstream operators keep reservoir schedules closed. Independent surface images give downstream rice provinces stronger diplomatic leverage without demanding internal power-dispatch logs — though imagery alone still cannot prove why water was held back.",
+      "question": "What shifts in a basin treaty room when downstream delegations bring their own dated pictures of upstream reservoirs?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-gauges-bypass-late-bulletins",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Border-zone river gauges could warn downstream fishers hours earlier.",
+      "shift": "Cheaper satellite uplinks and clearer community radio-mesh rules let remote environmental gauges transmit readings directly far from cell towers. Recurring airtime budgets and hardware maintenance still decide which stations stay online.",
+      "connection": "Voluntary water reports currently reach the Lower Mekong Basin Water Commission days late, leaving Cambodian rice farmers and fishing boats blindsided by sudden drops or surges. Faster independent border readings shrink the surprise window — raising the question of who pays to keep shared buoys alive during tense droughts.",
+      "question": "Once downstream villages receive faster border alerts without upstream schedules, who decides whether to close irrigation intakes?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-field-tools-aid-river-observers",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Local bank monitors could log and check river swings without cell signal.",
+      "shift": "Smaller on-device assistants make offline field checking more realistic for staff in remote areas, while designs that keep named humans accountable for exceptions remain the realistic standard.",
+      "connection": "Downstream agencies distrust voluntary river updates that arrive late or omit sudden holdbacks. Offline verification tools could help provincial observers along isolated Mekong reaches record consistent readings immediately — though ministries in Phnom Penh may still argue over whose field clerks count as neutral witnesses.",
+      "question": "What turns a local river monitor's field log into evidence that an upstream ministry cannot easily wave aside?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "solar-growth-changes-upstream-dam-bargaining",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Regional solar growth might shift when upstream dams hold back water.",
+      "shift": "Where annual solar buildout paired with storage and grids approaches a large share of electricity demand in leading regions, hydropower plays a different role — shifting more toward evening backup and drought buffering than round-the-clock baseload.",
+      "connection": "Upstream operators across the six-country Mekong basin guard release schedules to protect energy revenue and bargaining power. Cheaper daytime solar could reduce pressure to hoard water for midday demand — or make abrupt dusk peaking releases even sharper when solar output falls.",
+      "question": "If upstream dams shift from steady power to evening backup, do downstream rice paddies face fewer droughts or sharper nightly swings?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "audit-rails-test-water-commitments",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Shared verification logs could keep 72-hour flow pledges from quietly shifting.",
+      "shift": "Low-hype shared ledgers spread in public procurement and civic agreements, normalizing timestamped records and proof of compliance without forcing partners to publish entire private books.",
+      "connection": "Upstream ministries in the Mekong reject handing over full internal power-dispatch logs or military grid maps. Boring tamper-evident pledge records could narrow disputes over whether a promised release was revised after the fact — while still testing whether states honor commitments during severe dry spells.",
+      "question": "If a signed flow commitment cannot be quietly edited later, does it make upstream states more reliable or more reluctant to sign?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-soften-hydro-peaking",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Lower battery costs could ease abrupt power-driven river surges.",
+      "shift": "Falling battery pack prices and grid-forming inverters help renewable-heavy power grids absorb short evening demand spikes locally instead of leaning solely on sudden hydro turbine ramps.",
+      "connection": "Overnight two-meter drops past Sopheak Chan's Phnom Penh gauges happen when upstream dams hold back water and release on electricity schedules alone. Wider grid storage in upstream load centers could eventually calm hourly river whipsawing — though downstream farmers have no say in who buys those batteries.",
+      "question": "When upstream grid choices shape downstream fisheries, who has standing at the table where power investments are decided?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "pooled-drought-funds-tie-cash-to-rules",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Standing drought funds could reward states that share timely river data.",
+      "shift": "A few regions establish standing cross-border response funds with transparent payout rails, turning emergency cooperation from last-minute appeals into pre-agreed rules — though global automatic coordination stays rare.",
+      "connection": "Downstream Mekong rice growers and fishers currently absorb sudden dry-spell losses alone while accusations of hidden water theft stall joint compacts. A regional drought reserve could deliver faster compensation for blindsided provinces — while triggering sharp fights over what counts as an unannounced holdback.",
+      "question": "Would upstream energy ministries join a shared drought fund if payouts hinged on giving advance notice of reservoir holdbacks?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "partial-alert-mesh-leaves-upstream-gaps",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Partial basin alert sharing could still leave one upstream stretch dark.",
+      "shift": "Cooperating regions connect satellites, sensors, and models into patchwork early-warning meshes, yet alerts remain uneven wherever individual governments decline to participate automatically.",
+      "connection": "Across a six-country Mekong basin, several downstream neighbors may pool gauges and satellite warnings while one or two upstream authorities keep reservoir policies closed. Better partial alerts give towns near Phnom Penh extra time to adapt, yet Sopheak Chan still faces public anger when unshared upstream decisions break a forecast.",
+      "question": "How much trust can a regional water commission keep when its forecast is sharp for five countries and blind in the sixth?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "summary-only-sensing-narrows-secrecy-claims",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Summary-only sensors could take away the technical excuse for silence.",
+      "shift": "Improved on-device aggregation and cryptographic summaries allow facilities to share agreed totals or threshold flags without dumping raw camera feeds or sensitive internal records — though community and political consent still govern adoption.",
+      "connection": "Upstream ministries can legitimately refuse to publish full power-grid logs or military maps. When stations can report verified threshold summaries instead of internal operations, total river-data blackouts look less like security caution and more like deliberate bargaining leverage during regional droughts.",
+      "question": "Once safe summary reporting is practical, what reasons remain for a basin state to keep basic dry-season water levels secret?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "compute-gaps-tilt-basin-forecast-power",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Wealthier basin capitals could run sharper river models than Phnom Penh.",
+      "shift": "Partial operational flood and river models grow more useful at district scale, yet energy, bandwidth, and specialist skill gaps mean computing power remains uneven across regions.",
+      "connection": "If richer basin governments run higher-resolution multi-dam simulations than Sopheak Chan's commission can host locally, downstream ministries gain better headline projections — yet risk negotiating inside someone else's black-box model that favors hydropower assumptions over Cambodian fisheries.",
+      "question": "Whose assumptions shape the water forecast when only the wealthiest country in the basin can afford to run the biggest model?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "local-spares-keep-border-gauges-running",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional workshops could stop river buoys from going dark for months.",
+      "shift": "Small local microfactories for critical replacement parts and niche ultra-low-power sensing chips make remote environmental stations easier to keep running across harsh seasons without long import waits.",
+      "connection": "Monsoon debris, silt, and severe heat wear down exposed Mekong monitoring buoys quickly, leaving convenient data gaps whenever diplomatic tension rises. Locally repairable brackets and longer-lived power packs keep shared gauges harder to leave offline right when downstream farms need warning most.",
+      "question": "When a critical border river gauge goes silent during a drought, how will neighbors tell weather damage from deliberate neglect?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "frontier-data-hype-stalls-ordinary-treaties",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Exotic data-sharing pitches could stall mundane drought agreements.",
+      "shift": "Early quantum-link trials and speculative claims about orbital data centers can sound like effortless fixes for sensitive cross-border records, even though both remain experimental or unproven for routine public infrastructure.",
+      "connection": "Mekong ministries already delay drought compacts over energy revenue and sovereign control, not missing physics. Waiting for futuristic space-hosted clouds or quantum links risks losing another dry season while rice paddies crack from ordinary unannounced dam holdbacks.",
+      "question": "When diplomats ask to wait for next-decade security tech, which downstream farmers carry the cost of this year's silence?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "homeless-eastside-family-shelter-annex",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "permitting-drafts-trim-queue-unevenly",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated plan checks might clear standard filings while flagging new builds.",
+      "shift": "As cities adopt supervised review software to draft routine permitting checklists, municipal engineers remain legally accountable for fire and seismic sign-off. Standard apartment layouts could move through review faster while unfamiliar building methods bounce back for extra human rounds.",
+      "connection": "At Eastside Family Shelter Annex, David Chen sees five-year affordable apartment timelines slowed by permitting and custom site work. Faster paperwork on familiar infill designs could open permanent units sooner — yet innovative modular wall assemblies might still wait behind skeptical city engineers.",
+      "question": "Which parts of Seattle's occupancy review genuinely move faster with automated checks, and which still stall at an engineer's desk?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "study-apps-expose-noisy-shelter-nights",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Hybrid tutoring might help displaced kids only where quiet space exists.",
+      "shift": "Where schools stretch teachers thin, hybrid human-and-AI practice tools spread for homework drills, though formal grading and support still require real educators. Students who lack a quiet corner, steady outlet, or reliable signal get far less value from the same lesson link.",
+      "connection": "Working parents at Eastside Family Shelter Annex raise school-age children inside noisy partitioned gym halls for two years while bouncing between Seattle schools. Online study tools could help bridge disrupted classroom weeks — yet crowded cots and lost sleep turn routine homework into another nightly hurdle.",
+      "question": "What does a child sleeping behind a gym partition actually need before an online tutor helps instead of adding stress?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "vacant-lot-maps-spark-early-pushback",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Public parcel maps could turn unused city lots into fights before design starts.",
+      "shift": "Near-real-time satellite and mapping tools make municipal land changes easy for neighborhood groups, developers, and journalists to track season by season. Quiet surplus parcels rarely stay unnoticed long enough for slow city agencies to finish feasibility work first.",
+      "connection": "David Chen relies on unused Seattle city lots to replace temporary motel leases that vanish the moment contracts expire. Once residents can spot every cleared parcel on public dashboards years ahead, zoning hearings could harden long before a permanent family building even enters permitting.",
+      "question": "When every vacant city lot becomes visible to the whole neighborhood at once, whose vision for its future carries the most weight?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "housing-bonds-tie-payouts-to-milestones",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Public housing funds might pay out only after verified build milestones.",
+      "shift": "As transparent ledger tools become ordinary municipal procurement rails, state and city funders may shift away from upfront lump sums toward tranche releases tied to inspected progress. That builds public trust while squeezing smaller builders with thin cash reserves.",
+      "connection": "Seattle drains emergency budgets on temporary motel rooms instead of lasting apartments while working families wait years at the Eastside Annex. Milestone-verified funding could answer taxpayer frustration over slow housing delivery — yet nonprofit developers on tight margins may struggle to bridge upfront material costs between inspections.",
+      "question": "If public housing money releases only after inspected milestones, which builders can afford to break ground on a small Seattle lot?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-shop-kits-widen-module-bids",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Smaller regional workshops could start bidding on room modules.",
+      "shift": "Shared open robotics designs lower the cost for local fabrication shops to build repeatable cutting, framing, and assembly stations with human operators nearby. Safety certification and trade rules still govern whether shop-built components can enter occupied buildings.",
+      "connection": "Conventional Seattle apartment builds stall on scarce custom site labor and soaring per-unit costs. A wider pool of Pacific Northwest workshops turning out uniform timber room modules could shorten bid queues for infill sites — provided Washington's fire and seismic codes accept those certified shop assemblies.",
+      "question": "What separates a lower-cost local workshop bid from one Seattle building inspectors will certify for a multi-story family home?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "modular-pilots-blur-temporary-and-lasting",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Peer-city modular pilots could reset expectations for how fast homes go up.",
+      "shift": "As better modular shelter systems scale during crises where funding and local legitimacy align, councils and donors increasingly expect rapid factory-built housing as the default — even though permitting and land politics still slow real deployments.",
+      "connection": "At Eastside Family Shelter Annex, political pressure to clear gym cots fast already competes with five-year code-compliant apartment schedules. Regional modular pilots could unlock fresh budgets for David Chen — or tempt officials to accept temporary pod clusters that quietly linger for a decade instead of full family apartments.",
+      "question": "Where does the line fall between dignified rapid-build homes and temporary units that quietly become permanent by default?",
+      "sourceIds": [
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "new-wall-materials-lag-code-testing",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Promising acoustic panels might wait years behind fire and quake testing.",
+      "shift": "AI-assisted screening shortlists lighter, quieter, and more insulated building materials faster than ever, yet pilot manufacturing and real-world durability tests still lag behind digital claims. Municipal code boards rarely approve unverified materials for occupied residences.",
+      "connection": "Seattle enforces strict fire, seismic, plumbing, and weather standards before granting occupancy permits for permanent housing. David Chen may hear bold pitches for thinner, faster-built walls to quiet family units — yet wet Pacific Northwest winters and earthquake rules still govern what passes inspection.",
+      "question": "When families wait two years in a noisy gym, how much real-world testing delay feels fair for a promising new building material?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "cheaper-solar-storage-eases-operating-bills",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Lower battery and solar costs could reshape what permanent units cost to run.",
+      "shift": "As utility-scale solar and falling battery costs shift more daytime power into evening loads, multi-unit residential sites face steadier long-term operating energy bills in grids that upgrade interconnections. Upfront installation and fire-code siting still slow small urban lots.",
+      "connection": "Operating expenses drain Seattle's housing budget right alongside construction costs while the city funds temporary motel leases. Lower lifetime utility bills could make permanent family apartments easier for supportive housing nonprofits to keep affordable over decades — even if electrical tie-ins still add months to infill schedules.",
+      "question": "When a city budgets for faster family apartments, how much weight do lower future power bills carry against higher upfront build costs?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "local-microfactories-keep-modules-repaired",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional parts shops could keep fast-built apartments from aging early.",
+      "shift": "If more metro regions run small agile microfactories for critical replacement spares, property managers can source odd-sized seals, brackets, and plumbing clips locally instead of waiting months on discontinued factory lines. Structural and fire-rated parts still require certified batches.",
+      "connection": "Rapidly built modular housing only ends shelter crowding if units stay quiet, dry, and livable years after families move in. Dependable Pacific Northwest spares could stop one cracked fixture from taking a scarce Seattle family apartment offline — though proprietary module systems still create single-vendor risks.",
+      "question": "Who stays responsible for keeping replacement parts flowing once a fast-built family apartment complex turns ten years old?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "district-twins-expose-school-and-pipe-limits",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared district models could tie new family lots to school and transit limits.",
+      "shift": "As cities adopt partial operational twins that join flood, traffic, and utility maps, departments can preview how dense residential infill interacts with neighborhood infrastructure. Because those models remain partial and political, different groups draw opposite lessons from the same map.",
+      "connection": "Moving families out of Eastside Family Shelter Annex only ends child instability if permanent apartments connect working parents to transit and neighborhood schools. Shared Seattle planning maps could guide units onto well-served lots — or give resistant districts fresh charts to argue a quiet block cannot handle more kids.",
+      "question": "When a district model flags a crowded school or tight sewer line, does it trigger a city upgrade or block new family homes?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "carbon-caps-push-public-builds-to-timber",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Slow carbon-removal scale could tighten green rules on city housing lots.",
+      "shift": "Because engineered carbon removal remains niche and expensive to scale, cities working toward climate goals lean harder on low-carbon material mandates in publicly funded construction rather than buying offsets. That boosts mass-timber supply chains while adding procurement hurdles.",
+      "connection": "David Chen already balances strict per-unit Seattle budgets against urgent shelter crowding and five-year build delays. Tighter embodied-carbon rules on city-owned infill lots could produce warmer, quieter timber homes for families — yet limited supplier capacity may stretch timelines if concrete stays easier to permit.",
+      "question": "When a city chases both rapid family housing and low-carbon construction, who absorbs the extra delay if the two goals collide?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    },
+    {
+      "id": "robot-swarm-hype-delays-code-ready-homes",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headlines about self-building homes might stall today's proven modular work.",
+      "shift": "Even as semi-autonomous site machines assist crews under human command, fully unsupervised robot rebuild swarms and self-healing city buildings remain frontier fiction. Sensational news can still tempt public agencies to defer ordinary budgets while waiting for effortless breakthroughs.",
+      "connection": "Working parents at Eastside Family Shelter Annex still spend years waiting for permanent apartments while standard builds drag through financing and permits. Pausing code-ready timber or panel projects to chase futuristic autonomous construction would leave another round of Seattle children cycling through noisy gym partitions.",
+      "question": "What happens to families waiting at the Eastside Annex if budgets pause today's builds for methods that still need full human crews?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "food-mekong-delta-rice-flats",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "salinity-maps-redraw-rice-loan-terms",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Salt-stress maps might tighten farm loans before new rice seeds arrive.",
+      "shift": "As near-real-time satellite tracking lets lenders, insurers, and export mills score dry-season salinity plot by plot, credit terms can shift seasons before yields visibly collapse.",
+      "connection": "Delta families feeding Linh Nguyen's seed trials already carry heavy debt after a forty-percent drop in traditional harvests. If banks mark down salt-hit paddies early, growers may lose the cash needed to test hardy lines or stay on the land until resilient rice is ready.",
+      "question": "How can a struggling Mekong rice family afford to switch varieties if lenders write off its canal first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "faster-sequencing-screens-wild-rice-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Provincial stations could screen hardy rice traits in weeks instead of seasons.",
+      "shift": "As sample-to-sequence turnarounds shrink to hours in equipped labs and offline tools reach field teams, regional stations may flag useful genetic markers faster — though turning lab hits into trusted crop seed still takes experts and full field cycles.",
+      "connection": "Conventional cross-breeding takes Linh's station ten years while seawater already pushes forty kilometers inland. Quicker screening narrows down salt- and heat-hardy candidates faster, yet growers still reject any line that cooks mushy or misses local replanting calendars.",
+      "question": "Which traits can a fast lab screen lock in early, and which still wait on a family's rice pot to judge?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "canal-uplinks-sharpen-sluice-disputes",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Faster salt warnings could pit rice flats against neighboring shrimp ponds.",
+      "shift": "Cheap satellite links and clearer local mesh rules let outer canal gauges send early salinity alerts far from fiber lines. Maintenance budgets and shared gate rules still decide who acts on the warning.",
+      "connection": "When brackish tides surge into Mekong irrigation ditches, rice growers demand closed sluice gates while nearby aquaculture farms welcome salty water. Earlier alerts shrink blind spots for Linh's trial plots — while sharpening weekly arguments over whose livelihood wins the dry-season tide.",
+      "question": "When a canal warning gives three days' notice of saltwater, who gets the vote on shutting the shared sluice gate?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "seed-ledgers-protect-open-replanting",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Export buyers might demand seed logs — testing Vietnam's seed-saving rule.",
+      "shift": "As transparent supply ledgers become ordinary tools in agricultural procurement, export buyers may push for verifiable seed-origin records alongside proof of who owns the rights to plant and resell a line.",
+      "connection": "Farmers in Linh Nguyen's province fiercely resist lab seeds that force costly annual licenses or block traditional seed saving. Clear open registries could satisfy export mills while reassuring smallholders that hardy rice remains theirs to replant every season.",
+      "question": "How do export traceability rules stay compatible with a delta farmer's right to save next year's seed?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "lab-copilots-outpace-paddy-taste-tests",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Digital trait predictions could outrun real delta heat and taste trials.",
+      "shift": "AI lab copilots shortlist candidate edits and stress-response hypotheses far faster than wet-lab teams and outdoor trial plots can grow, harvest, and validate them under real weather.",
+      "connection": "Urgency to stop forty-percent rice losses could tempt outside sponsors to rush paper-promising strains past slow cooking checks. If Linh releases even one variety that splits or loses aroma in local kitchens, skeptical smallholders may distrust the provincial station for a decade.",
+      "question": "Who holds the brake when a computer model says a new rice line is ready, but village cooks have not tried it yet?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "solar-desal-shifts-dry-season-water-claims",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Coastal freshwater projects might pull dry-season priority away from bulk rice.",
+      "shift": "As solar-powered brackish treatment expands alongside steadier local grid controls, coastal towns and higher-value farms gain reliable fresh water — tightening competition over scarce river flows.",
+      "connection": "In the Mekong Delta, freshwater canals serve both drinking intakes and wide rice flats feeding millions across Asia. Better town water supply lowers emergency panic, yet provincial planners may leave bulk paddy irrigation waiting behind higher-margin orchards and urban industry.",
+      "question": "When dry-season water grows scarcer, how does a province weigh staple rice for export against local town growth?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "portable-city-ids-speed-farmer-exit",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Easier urban paperwork could turn one bad harvest into permanent departure.",
+      "shift": "Trials of portable digital IDs and modular housing reduce the legal friction of working in growing industrial cities, making multi-year migration easier for rural families hit by debt or weather shocks.",
+      "connection": "Linh's breeding program depends on committed farming families to run on-farm test plots and multiply approved seed locally. If back-to-back salty harvests push young adults into steady factory jobs, fewer households remain to keep traditional delta paddies planted.",
+      "question": "Once moving to a city carries less legal penalty, what convinces the next generation to stay in a salty rice flat?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "basin-funds-tie-payouts-to-hardy-seed",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional relief funds might backstop only farmers planting approved lines.",
+      "shift": "Shared cross-border disaster funds and patchy early-warning meshes may tie drought payouts to verified preparedness practices, turning official seed lists into financial gatekeepers.",
+      "connection": "Export drops from delta rice flats send global prices surging into import-dependent nations. Standing relief pools could cushion Mekong families after heat waves scorch flowering panicles — yet narrow eligibility lists risk sidelining farmers preserving cherished heritage rice.",
+      "question": "When disaster aid favors officially approved rice seeds, who decides whether a heritage variety still counts?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "open-rigs-ease-greenhouse-bottlenecks",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Low-cost lab rigs could let small stations watch heat stress day and night.",
+      "shift": "Open robotics kits and multimodal lab agents working in controlled spaces let smaller teams automate repetitive pot tracking and imaging, freeing scarce researchers for harder field decisions.",
+      "connection": "Linh Nguyen's provincial team tracks flowering heat sensitivity across hundreds of lines on tight public budgets. Automated greenhouse logging speeds early culling — though open-air typhoons, mud, and hand transplanting still demand human growers outside the glasshouse.",
+      "question": "What parts of rice breeding belong in a controlled greenhouse, and what can only be proven in a windy, salty paddy?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "district-twins-centralize-planting-calendars",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "River models might stay inside city offices while farmers plant by guesswork.",
+      "shift": "Partial district operational twins improve flood and salinity forecasts, yet unequal compute, bandwidth, and analyst staffing keep access concentrated inside major provincial headquarters.",
+      "connection": "Timing a rice sowing window around spring-tide salinity in the Mekong Delta separates a full harvest from yellow stunted stalks. If detailed canal forecasts stay locked inside city offices, well-connected cooperatives get planting shifts first while remote smallholders hear too late.",
+      "question": "Who gets the earliest call to sow or hold seed once week-ahead canal forecasts become routine?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "quantum-hype-skips-cold-room-basics",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Frontier biology headlines might overshadow plain seed-bank backup budgets.",
+      "shift": "Specialist quantum simulations draw prestige via cloud partners without serving everyday local operations, even while longer-duration storage remains critical for dependable off-grid continuity.",
+      "connection": "Big international sponsors often favor flashy next-generation research announcements over unglamorous maintenance in Linh's province. What actually keeps saved heritage and salt-tolerant rice seeds viable across scorching summers is reliable backup power and dry cold rooms, not cloud hype.",
+      "question": "When outside grants chase headline breakthroughs, who funds the steady electricity that keeps saved rice seed alive?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "crew-machines-meet-aging-rice-villages",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Hardier dike machines could favor larger merged farms as elders retire.",
+      "shift": "Semi-autonomous earthmoving crews under human leads and niche low-power soil monitors reduce manual labor during emergencies, yet capital and coordination demands favor bigger landholdings.",
+      "connection": "As debt and heat waves thin the ranks of young Mekong rice farmers, heavier dike-repair equipment and remote salinity monitors can protect remaining flats from sudden breaches. That stabilizes regional staple output — while raising pressure for tiny family plots to consolidate into leased estates.",
+      "question": "If fewer young households stay in the delta, who owns the hardy rice flats that machines help keep dry?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

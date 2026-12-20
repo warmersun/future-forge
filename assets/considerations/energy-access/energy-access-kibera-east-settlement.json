@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "energy-access-kibera-east-settlement",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "public-risk-maps-could-trigger-blamed-clearances",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Sharp satellite fire maps could invite upgrades — or push evictions.",
+      "shift": "Denser Earth observation constellations make roof density, fire scars, and overloaded corridors visible to insurers, municipal planners, and civic groups in near real time. How cities act on those maps remains a political choice rather than a technical one.",
+      "connection": "In Kibera East Settlement in Nairobi, Fatuma Hassan already counted three tin-roof house fires in a single month from bare overhead wire splices. Clearer public risk maps could win urgent safety investment for crowded lanes — or give impatient officials fresh ammunition to condemn informal homes instead of legalizing safe power inside them.",
+      "question": "Once outside agencies can see fire-prone blocks clearly from above, what decides whether a map brings safe wiring or eviction notices?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "rain-alerts-warn-lanes-before-shorts-spark",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local radio warnings could flag wet-roof shock hazards before storms peak.",
+      "shift": "Clearer community mesh rules and small offline phone aids help densely populated neighborhoods share hyper-local rain and outage alerts without paying for constant mobile data or waiting on city bulletins. Someone nearby still has to keep relays powered.",
+      "connection": "In Kibera East, low-hanging bare wire splices turn muddy alleyways and wet metal roofs deadly every rainy season. Earlier block-level alerts give Fatuma's safety volunteers precious minutes to warn families and kill risky taps — though warnings alone never remove live tangled lines hanging above narrow paths.",
+      "question": "When a heavy storm alert reaches a crowded lane, who has the trust and nerve to cut live power before shorts start sparking?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "transparent-prepaid-accounts-squeeze-middlemen",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Prepaid phone accounts could undercut informal brokers — and spark pushback.",
+      "shift": "As transparent civic-payment rails and narrow billing workflows spread, utilities can manage tiny prepaid accounts automatically without paper leases or bank branches. Shifting revenue away from informal gatekeepers often creates friction on the ground.",
+      "connection": "Families in Kibera East pay informal middlemen steep rates for erratic spliced electricity only because official utilities refuse meters without formal land deeds. Direct prepaid digital accounts could put households on legal, predictable footing — while threatening the income of pole brokers who currently control neighborhood connections.",
+      "question": "What happens in an alley when a new payment path bypasses the informal brokers who already control the overhead poles?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "portable-id-pilots-test-deed-barriers",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Portable city IDs put pressure on deed-only utility connection rules.",
+      "shift": "As more cities trial portable digital identities for basic services, policy debates intensify over whether residents without land titles can access water, health, and electricity legally. Exclusion risk keeps implementation deeply political.",
+      "connection": "Deed rules lock all of Kibera East out of formal utility meters, forcing tenants onto hazardous illegal hookups. Portable identity rails could give Nairobi families a recognized service record without waiting years for land titling — yet landlords may push back if official meter accounts look like stronger claims to stay.",
+      "question": "If utilities drop land-deed rules in favor of portable IDs, who stands to lose leverage between tenants, landlords, and the city?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "block-cabinets-raise-privacy-and-theft-stakes",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Shared battery cabinets bring safer power — and new arguments over access.",
+      "shift": "Lower battery costs and privacy-preserving on-device sensing allow neighborhoods to monitor shared electrical loads for overloads and shorts without logging individual household habits. Community consent, physical security, and fire rules still decide where units belong.",
+      "connection": "Locked block cabinets could ease transformer overloads and reduce bare splices in Kibera East without exposing which tin-roof home holds late-night appliances. Still, placing any energized cabinet beside tightly packed wood-and-metal rooms raises urgent local questions over vandalism, lock keys, and who answers if a pack overheats.",
+      "question": "In a tightly packed settlement without spare land, who gets asked to host a shared battery cabinet beside their wall?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "post-fire-rebuilds-open-brief-wiring-windows",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Faster fire-relief rebuilds create brief chances to retire tangled lines.",
+      "shift": "Standing disaster-response funds and modular shelter pilots let cities clear and replace burned blocks more rapidly when funding and legitimacy align — though speed can accidentally lock older hazards right back in place.",
+      "connection": "Electrical shorts spark fast-moving blazes across Kibera East's tightly packed wood and tin structures. Better post-fire aid could open a narrow window to rebuild alleys with insulated spacing and safe distribution — unless families, still locked out of legal meters, re-tap the same bare overhead poles within days of returning.",
+      "question": "After a settlement fire clears a lane, what changes fast enough to stop desperate families from reconnecting bare wires the same week?",
+      "sourceIds": [
+        "modular-shelter-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "city-models-risk-missing-informal-alleys",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "City grid models may optimize formal avenues while leaving alleys blank.",
+      "shift": "Partial district digital twins help municipal agencies forecast transformer strain, traffic, and floodwater along mapped streets — yet informal areas remain poorly documented and politically sensitive to map in full detail.",
+      "connection": "Overloaded transformers already black out whole Kibera East blocks when unregulated hookups pile onto adjacent utility poles. Leaving the settlement blank inside Nairobi's planning models keeps emergency capacity underfunded, while mapping every structure creates tenant fears that load data could later justify enforcement sweeps.",
+      "question": "When is staying invisible on a city map safer for informal tenants, and when does invisibility trap them in dangerous blackouts?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "steadier-block-power-protects-clinic-links",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Safer local power could keep small settlement clinics open during grid trips.",
+      "shift": "Grid-forming inverters help standalone microgrids ride through regional outages, supporting routine hybrid telehealth and neighborhood lighting where mobile signal holds — provided safe isolation prevents backfeeding into damaged main wires.",
+      "connection": "When transformer trips plunge Kibera East into evening darkness, small lane-side clinics and phone-charging desks go down right alongside homes. Steadier local power could keep urgent care calls working and reduce risky open candles inside tin shacks — while any sloppy tie-in could energize wet overhead splices outside.",
+      "question": "If one lane clinic stays lit through a neighborhood blackout, what keeps everyone safe from informal taps running toward it?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "local-fabs-and-youth-crews-repair-enclosures",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local fabrication hubs could supply safer boxes while breakers stay certified.",
+      "shift": "Regional spare-part microfactories shorten waits for weatherproof junction boxes, conduit clips, and tamper-resistant meter brackets, while hybrid technical tutoring widens basic repair drills — though life-safety electrical certification and fault cutoffs still demand qualified humans.",
+      "connection": "Wet metal roofs and muddy alleys ruin exposed splices fast in Kibera East, and Fatuma knows residents often patch breaks with tape because proper enclosures cost too much or sell out. Locally built housings and accessible training could widen safe repair trades for neighborhood youths — as long as nobody substitutes uncertified homemade cutouts for real breakers.",
+      "question": "Where is the line between empowering local repair crews with affordable parts and creating risky uncertified electrical fixes?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "fire-safer-packs-skip-informal-districts-first",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Fire-safer batteries arrive in affluent estates long before dense alleys.",
+      "shift": "Denser, lower-fire-risk solid-state packs and longer-duration storage mixes scale beyond pilots, yet high upfront prices keep early adoption inside commercial towers and wealthier suburbs rather than low-income dense housing.",
+      "connection": "In Kibera East, where packed wood and tin roofs turn a single spark into a fast-moving blaze, fire-safer storage matters most. Waiting for prices to drop leaves informal blocks facing a stark gap: wealthier Nairobi neighborhoods buy low-risk backup while deed-free lanes remain exposed to cheaper, higher-risk hardware or live pole taps.",
+      "question": "When safer storage technology hits the market at luxury prices, who absorbs the fire risk in dense neighborhoods left on older gear?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "metro-upgrades-bypass-narrow-unpaved-lanes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "New metro mobility and warning nets still stop at narrow alley entrances.",
+      "shift": "Expanding metro robotaxi zones on wide mapped roads and better regional early-warning networks upgrade response speed across formal city districts, while uneven infrastructure leaves tight unpaved alleys harder for vehicles and crews to reach.",
+      "connection": "City-wide alerts and faster arterial fleets help formal Nairobi respond to crises more reliably, yet emergency trucks still struggle to squeeze past Kibera East's tight tin-roof corridors once a short sparks a fire. Minutes lost at the alley mouth mean neighborhood preparedness and instant cutoff still carry the heaviest life-safety load.",
+      "question": "When modern city upgrades stop where wide mapped roads end, who carries emergency safety inside the narrow lanes beyond?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "smart-utility-tools-still-need-local-trust",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Faster utility rigs still stall without trusted voices inside the settlement.",
+      "shift": "Even as semi-autonomous rebuild machines assist crews under human command and digital tools spread in major utilities, unequal access and deep civic mistrust continue to slow formal service upgrades inside contested neighborhoods.",
+      "connection": "In Kibera East, years of utility exclusion, landlord friction, and informal pole control cannot be cleared away by faster digging machines or smarter software alone. Fatuma Hassan and local safety organizers remain the bridge determining whether tenants believe a legal meter rollout brings safe electricity or hidden eviction risk.",
+      "question": "What earns enough trust in an informal neighborhood that families let utility crews touch the wires keeping their homes lit?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

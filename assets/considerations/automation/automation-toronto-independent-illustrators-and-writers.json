@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "automation-toronto-independent-illustrators-and-writers",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "human-review-becomes-the-paid-choke-point",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Agencies could pay more for final sign-off while cutting junior drafting fees.",
+      "shift": "As supervised autonomy remains the honest default for commercial work, companies still keep a named human accountable for accuracy, legal exposure, and brand risk — even as they automate early rough drafts and routine variations.",
+      "connection": "Toronto ad agencies and publishers used to pay junior illustrators and freelance writers for bread-and-butter revisions that funded studios and taught craft. If budgets concentrate on a handful of senior reviewers checking generated drafts, emerging guild members lose the rung they need to become senior voices.",
+      "question": "Where does the next generation of senior Toronto illustrators and editors learn its judgment if paid first-draft work disappears?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "on-device-tools-hide-untracked-copying",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline studio models could make style imitation even harder to detect.",
+      "shift": "As smaller models move onto laptops and local workstations, commercial teams can generate narrow style, copy, or voice variations completely offline without sending queries through logged cloud servers.",
+      "connection": "Claire Dubois's guild already fights opaque training records when cloud generators mimic a Toronto artist's portfolio without credit. Local offline tools shrink the paper trail even further, leaving freelancers struggling to show when a studio imitated their signature look behind closed doors.",
+      "question": "What proof could an independent illustrator even ask for when a client builds lookalike assets on a laptop that never touches the web?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-normalize-per-use-receipts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Boring procurement ledgers could make ongoing royalty splits feel ordinary.",
+      "shift": "As simple transparent ledgers spread through public procurement and shared-fund reporting without speculative crypto hype, finance departments grow more comfortable paying small, timestamped disbursements tied to documented use.",
+      "connection": "Toronto creators in Claire's guild reject perpetual buyouts and demand ongoing micropayments tied to opt-in licensing. Growing familiarity with plain audit rails could remove one excuse big broadcasters and publishers use against per-use payouts — though small indie agencies may resist extra bookkeeping.",
+      "question": "Once automatic receipts become boring accounting tools, what still stops a studio from insisting on a one-time flat buyout?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "education-tutors-reshape-technical-writing",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Routine explainers could shrink while regulated human authoring holds firmer.",
+      "shift": "Hybrid tutoring drills and narrow agentic workflows take over repetitive manuals, onboarding cards, and basic software documentation, while high-stakes certification, liability, and nuanced teaching still require human judgment.",
+      "connection": "Technical writers inside Toronto's guild often relied on steady SaaS docs and training guides to cover rent between creative commissions. As automated tools absorb routine explainers, steady pay may cluster around medical, legal, or safety writing where clients demand a vetted human signature.",
+      "question": "How much of a Toronto freelancer's annual calendar vanishes when routine guidebooks stop requiring a paid human writer?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "multilingual-care-opens-ethical-commissions",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Health explainers could create steady licensed work in multilingual Toronto.",
+      "shift": "As hybrid telemedicine expands and stronger open local-language medical models draft patient material, clinics and insurers face growing demand for clear, accurate, culturally trustworthy visual aids and voice narration — all still requiring validation and liability care.",
+      "connection": "While ad agencies slash freelance art budgets, Toronto's hospitals, public agencies, and insurers serve diverse multilingual neighborhoods that distrust clumsy synthetic errors. That opens a real niche for human medical illustrators, plain-language writers, and licensed voice actors — even as procurement officers still test lower-cost AI quotes.",
+      "question": "Will Toronto health institutions pay for verified human clarity, or accept cheap generated explainers until a mistake hits patients?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "broad-lab-claims-spur-agency-buyouts",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Headlines about general agents could hand buyers leverage in contract talks.",
+      "shift": "Even while claims of broadly capable lab agents remain uncertain and hard to deploy safely, media buzz shifts buyer expectations — encouraging executives to pause renewals or negotiate broader usage rights ahead of real capability.",
+      "connection": "Every time a major lab previews a flashier model, Toronto freelancers report clients stalling commission renewals or sneaking unlimited training clauses into standard contracts. Perceptions of imminent replacement erode guild bargaining power years before automated tools actually match original craft.",
+      "question": "How do creators hold the line on opt-in licensing when clients bargain against next year's hype rather than today's actual tool quality?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "synthetic-limits-lift-verified-human-craft",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Recycled outputs could raise the premium on certified fresh human work.",
+      "shift": "Work in medicine and research keeps showing that synthetic examples and AI-generated hypotheses still hit validation limits without real-world data and human checking. Fresh, non-synthetic sources stay essential for reliable results.",
+      "connection": "Claire Dubois warns that AI systems degrade once fresh human art, reporting, and design dry up. If Toronto publishers and agencies tire of bland lookalike assets that blur together — or trigger brand mistakes — verifiable human-made portfolios could command a scarcity premium, rewarding guilds that kept clean provenance early.",
+      "question": "Who profits first when clean human-made work becomes scarce — the original creators, or the middlemen who locked up licenses early?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "portable-creator-ids-cut-both-ways",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable IDs could simplify collective payouts yet squeeze anonymous artists.",
+      "shift": "As cities trial portable digital identity credentials paired with civic ledger rails, institutions gain simpler ways to verify eligibility and distribute recurring funds — though exclusion risks make identity design deeply political.",
+      "connection": "In Toronto's diverse independent scene, many illustrators, satirists, and voice actors work under pen names or switch seamlessly across agencies and borders. A guild-linked creator ID could speed automatic royalties from cooperative publishers, yet rigid identity rules could lock out newcomers, migrants, or politically sensitive writers.",
+      "question": "How can a creator registry pay real people reliably without forcing every artist or whistleblowing writer to publish their legal name?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "proof-without-dumps-pressures-studio-excuses",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Private audit norms could weaken claims that training datasets cannot be checked.",
+      "shift": "As multimodal production agents handle image, text, and audio inside controlled sites — and privacy-preserving proof tools mature in civic sensing — organizations gain more ways to confirm compliance summaries without handing over raw internal files.",
+      "connection": "Commercial clients often tell Claire's Toronto guild they cannot disclose training sources because doing so exposes secret workflows or customer assets. Broader acceptance of summary-proof audits could weaken that defense, shifting fights from technical secrecy toward what studios are legally willing to sign.",
+      "question": "If a studio can prove whether licensed work was used without revealing raw secrets, what excuse remains for hiding where training files came from?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "compute-gap-locks-in-big-platform-terms",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Heavy compute needs could keep attribution checks owned by giant platforms.",
+      "shift": "Cheaper inference still leaves energy, bandwidth, and specialized hardware unevenly concentrated. Smaller independent groups rarely match the compute scale of major cloud vendors when running continuous scanning or verification systems.",
+      "connection": "Even if Toronto's guild wins clear opt-in consent rules on paper, tracing scraped art and voices across millions of ads requires serious processing power. If only big cloud platforms can afford to run attribution checks at scale, independent creators remain dependent on the very intermediaries shaping licensing terms.",
+      "question": "Who holds real leverage when the group policing unauthorized copying also sells the compute that makes the copying cheap?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "patchy-accords-split-local-and-offshore-pay",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Cross-border pools could protect local contracts while offshore scraping slips past.",
+      "shift": "Even where cooperating regions launch shared warning networks and transparent pooled funds, cross-border coordination stays voluntary, uneven, and far short of automatic global enforcement.",
+      "connection": "Toronto illustrators and voice actors rarely sell strictly inside Ontario; commercial portfolios travel across U.S., European, and global ad platforms. Guild-backed licensing exchanges might collect reliable royalties from cooperative Canadian broadcasters and studios while offshore scrapers keep undercutting rates outside reach.",
+      "question": "Can a Toronto guild protect full-time creative livelihoods if local studios pay fair royalties while offshore buyers still imitate work for free?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "exotic-links-stay-far-from-indie-studios",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Frontier link hype will not rescue creators from ordinary contract fights.",
+      "shift": "Late-decade quantum networking trials remain confined to tightly prepared lab endpoints, and orbital data centers stay mostly speculative. Commercial AI hosting and media delivery remain anchored on ordinary terrestrial clouds and everyday web standards.",
+      "connection": "Creators sometimes hear vendors promise futuristic, uncrackable hosting that will supposedly solve piracy overnight. In practice, Toronto's independent guild will still be tracking portfolio misuse, fighting buyout language, and enforcing attribution using familiar terrestrial servers, contracts, and collective audits.",
+      "question": "Which boring enforcement habit matters more to a freelancer's rent next decade: a futuristic security promise or a clear union contract clause?",
+      "sourceIds": [
+        "trend:quantum-link-trials:quantum-internet-2034",
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+      ]
+    }
+  ]
+}

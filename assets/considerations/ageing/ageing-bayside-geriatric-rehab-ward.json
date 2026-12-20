@@ -1,0 +1,162 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "ageing-bayside-geriatric-rehab-ward",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "annual-checkups-shift-to-home-flags",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clinic teams might spot fading balance months before an ambulance call.",
+      "shift": "As hybrid remote consultations and continuous wearable care loops expand where home internet holds, chronic-care programs may shift from rare annual checkups toward rolling home trend reviews handled by nurses between visits.",
+      "connection": "Dr. Liam O'Connor currently sees quiet balance decline at Bayside Geriatric Rehab Ward in Melbourne only during once-a-year walking checks or after a wet bathroom tile shatters a hip. Earlier home flags could open a calm intervention window — yet false alerts from a sore knee could crowd out Melbourne's stretched rehab nurses.",
+      "question": "When a remote alert flags a slower walk before any fall happens, who has the time to check in and tell caution from ordinary soreness?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "local-gait-checks-skip-the-cloud",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Private hallway checks could stay inside the home without sending video out.",
+      "shift": "Smaller on-device chips allow narrow movement checks to run locally inside ordinary phones or small room boxes without streaming raw video outward, while keeping trained clinicians accountable for interpreting what warrants action.",
+      "connection": "Many older bayside Melbourne residents live alone and resist anything that feels like being watched near a bathroom or bedroom door. Processing stride changes offline could soften privacy fears under Dr. O'Connor's zero-stigma comfort rule — though a quiet box still cannot replace a physiotherapist noticing dizziness firsthand.",
+      "question": "How much reassurance does offline processing give an older homeowner who simply dislikes having a sensor outside the bathroom?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "rehab-discharge-rides-get-predictable",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Fixed-route shuttles could keep recovering patients coming back to physio.",
+      "shift": "Driverless shuttles on mapped urban routes are expected to normalize between hospitals, clinics, and local transit hubs before open-road services expand, keeping human dispatchers on hand for boarding exceptions.",
+      "connection": "Post-fall mobility decline deepens at Bayside Geriatric Rehab Ward whenever discharged patients miss outpatient strength sessions because family drivers work full time or high tram steps feel unsafe. Reliable curb-level clinic shuttles along bayside routes could preserve recovery momentum — provided boarding feels ordinary rather than clinical.",
+      "question": "If getting to outpatient physio stops depending on a relative's workday, which recovering patients still stay home because the walk to the curb feels risky?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "insurers-cover-home-balance-rehearsal",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Insurers might pay for guided balance practice in older living rooms.",
+      "shift": "More health insurers are expected to reimburse structured VR therapy modules and guided home practice tools where therapists are scarce, while formal safety clearance and recovery goals still rest with human clinicians.",
+      "connection": "Physical therapists around Bayside Geriatric Rehab Ward spend scarce ward hours coaching basic balance drills that patients could repeat at home. Reimbursed home sessions could widen access before a fracture occurs — yet heavy headsets or clinical prompts that feel awkward quickly join unused walkers in Melbourne hallway closets.",
+      "question": "What separates a guided balance session an older bayside resident keeps up every week from another medical gadget abandoned after seven days?",
+      "sourceIds": [
+        "vr-therapy-covered-2028",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "faster-textile-materials-outpace-comfort-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Slim protective flooring and fabrics could hit catalogues before durability proof.",
+      "shift": "AI-assisted materials screening shortlists compliant cushioning foams and impact-absorbing layers faster than before, while real-world pilot manufacturing, wash durability, and slip testing still lag far behind lab claims.",
+      "connection": "Dr. O'Connor's zero-stigma comfort rule means fall protection only works if older adults wear it like ordinary trousers or walk across it like regular bathroom tile. Faster lab shortlists may flood aged-care catalogues with slim promises before anyone proves they survive soapy Melbourne showers, year-round laundry, and daily wear.",
+      "question": "Who verifies whether a slim cushioned garment or bathroom tile still absorbs a hard hip impact after twelve months of ordinary washing and damp wear?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "ward-lift-robots-free-physio-hands",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Hospital lift-assist machines could return scarce hours to walking therapy.",
+      "shift": "More hospitals are expected to deploy supervised logistics and lift-assist robots while open robotics designs lower parts costs for bounded equipment, though formal safety certification still governs clinical use.",
+      "connection": "When hip fractures fill Bayside Geriatric Rehab Ward, nurses and therapists lose heavy shifts hauling linen and transferring patients instead of coaching early assisted walking. Supervised ward-assist tools could reduce staff burnout and free therapy hours — though they do not prevent the bathroom slip back at home.",
+      "question": "When hospital lift-assist gear frees up therapist hours, do those hours go to earlier walking recovery or simply to absorbing more fracture admissions?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "care-paperwork-shrinks-faster-than-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Discharge and home-modification referrals might clear in days instead of weeks.",
+      "shift": "Narrow workflow assistants and stronger open medical models can prepare local-language care summaries and routine home-adaptation forms with staff reviewing exceptions, while legal responsibility remains human.",
+      "connection": "Families across Melbourne's bayside suburbs speak many home languages, and slow discharge paperwork often leaves grab-rail and home-care approvals stalled for weeks after a hip fracture. Clearer, faster summaries could help relatives prepare a safer bathroom sooner — yet faster paperwork cannot fix a local shortage of installers.",
+      "question": "When a home-safety referral gets processed in a day instead of three weeks, which wait disappears and which tradesperson backlog stays put?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "verified-grant-rails-tie-home-retrofits-to-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Home-safety subsidies could ask for ongoing proof instead of one-time installs.",
+      "shift": "As transparent ledger rails spread through civic procurement and privacy-preserving sensors aggregate home signals without raw footage, public funders may tie aged-care grants to verifiable follow-up records rather than simple receipts.",
+      "connection": "Public grants for cushioned flooring and fall prevention compete for tight aged-care budgets across Victoria. Auditable outcomes could curb wasted spending on gear nobody wears — yet older homeowners valuing privacy may turn down subsidized bathroom upgrades if strings require keeping hallway sensors plugged in afterward.",
+      "question": "Should an older homeowner have to leave a monitoring device switched on just to qualify for safer bathroom flooring?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-workshops-fit-bespoke-home-aids",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Nearby workshops could replace rattling grips and awkward aid parts in a day.",
+      "shift": "Small regional fabrication workshops can turn out approved replacement components and short-run specialty fittings locally after supply delays, without trying to build full consumer medical devices.",
+      "connection": "Bayside patients frequently leave bulky walkers and stiff braces in closets because standard tips rattle, pinch sore hands, or snag on narrow Melbourne terrace doorways. Local workshops could produce quieter, better-fitted handles and discreet rail brackets — though load-bearing safety certification still limits who can sell structural pieces.",
+      "question": "If a worn handle or clumsy fitting can be reshaped locally overnight, how many abandoned walking aids actually come back out of the closet?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "outage-ready-backups-matter-during-heatwaves",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Summer blackouts could expose which homes depend on powered safety gear.",
+      "shift": "Longer-duration storage and grid-forming inverters make resilient backup microgrids more practical for clinics and care hubs, while upfront capital costs leave private household backup uneven.",
+      "connection": "Extreme Melbourne summer heat already strains neighborhood power feeders, darkening hallways, stairs, and bedside night-lights during the exact hours older adults walk to the bathroom. Steadier clinic power protects Bayside's rehab ward, whereas pensioners in older bayside flats still face dark, slippery tiles if home fall aids lose charge.",
+      "question": "Which parts of a home's fall protection stay reliable when a summer outage cuts lights and chargers at two in the morning?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "low-power-sensors-disappear-into-ordinary-rooms",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Invisible shoe or floor sensors could run a full season without nightly charging.",
+      "shift": "Niche ultra-low-power sensing chips paired with cheaper compact batteries extend selected detectors to months-long runs without bulky cords or wall chargers, though calibration drift and silent failures still need checks.",
+      "connection": "Older Melbourne adults routinely stop using heavy, blinking gadgets that demand nightly charging and advertise fragility to visiting family. Discreet, season-long sensors tucked inside everyday footwear or skirting boards could finally respect Dr. O'Connor's daily-comfort rule — unless forgotten dead batteries quietly erase weeks of warning.",
+      "question": "Once a balance monitor becomes invisible enough to forget about, who notices the week its battery quietly runs flat?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "home-robot-hype-delays-simple-flooring-fixes",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of helper robots might stall ordinary bathroom and stair fixes.",
+      "shift": "Even as household robots handle chores in controlled homes and responsive materials advance in labs, unsupervised generalist care robots and self-adapting rooms remain stretch claims rather than everyday reality.",
+      "connection": "Families worried about an aging parent in Melbourne sometimes postpone modest bathroom renovations or balance coaching while waiting for headline-grabbing helper robots or smart floors. Holding out for frontier hardware leaves wet tiles, loose rugs, and quiet muscle fade untouched through another winter of preventable hip fractures.",
+      "question": "When a glossy demo promises a future helper robot, what ordinary trip hazard gets left on the bathroom floor this year?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

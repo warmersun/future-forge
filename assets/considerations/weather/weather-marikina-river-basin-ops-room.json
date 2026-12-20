@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "weather-marikina-river-basin-ops-room",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "flood-maps-shift-alley-shop-costs",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Block-level flood maps could raise insurance costs on riverside shops first.",
+      "shift": "As denser satellite observation makes local flood extents easier for Metro Manila insurers, lenders, and city buyers to track season by season, premiums and commercial rents may adjust well before municipal drainage fixes arrive.",
+      "connection": "Repeated cloudbursts already ruin ground-floor sari-sari stores, wiring, and clinics along Marikina's narrow riverside alleys. If insurers price individual alleys using sharper flood imagery, small shopkeepers with no cash reserves could absorb higher fees while waiting on city drainage budgets.",
+      "question": "Who can still afford to keep a ground-floor shop or clinic open once insurers start pricing flood risk alley by alley?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "barangay-mesh-carries-alley-warnings",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Neighborhood radio meshes might warn lanes after mobile towers drop.",
+      "shift": "Clearer rules for community mesh networks and smaller offline phone tools could let barangay volunteers pass rising-water notices from alley to alley when monsoon gusts knock out cell service. Someone local still has to keep relays dry and powered.",
+      "connection": "In Marikina's tight riverside blocks, families often hear main river sirens only once waist-deep water enters their ground floors. Faster lane-to-lane alerts could give households minutes to lift appliances and move elders upstairs — provided neighbors trust whoever relays the warning.",
+      "question": "When a monsoon knocks out cell bars over Marikina, whose voice or radio makes a riverside family move upstairs right away?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "aid-form-assistants-split-recovery-queues",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Faster relief paperwork might still leave phoneless families waiting.",
+      "shift": "Narrow workflow assistants may begin drafting and sorting routine disaster-claim forms with staff handling exceptions, trimming backlogs for households that submit clean digital photos while leaving unusual or incomplete cases in slower manual lines.",
+      "connection": "After a sudden Marikina cloudburst destroys small shops and clinic supplies, residents already scramble for slow municipal rebuild funds. Streamlined claims could speed payouts to wired storefronts while older tenants whose receipts and phones soaked in floodwater fall behind.",
+      "question": "What happens to flood-hit families without dry receipts or smartphones once relief offices automate routine claims?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "upland-satellite-gauges-flag-silt-pulses",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Hillside gauges could report storm runoff before main river sensors rise.",
+      "shift": "Cheaper satellite uplinks make remote environmental monitoring more practical far from fiber or reliable cellular coverage. Maintenance crews still decide whether mountain sensors survive landslides, silt buildup, and recurring link fees.",
+      "connection": "Mateo Cruz watches cloudbursts push mountain silt and trash into low-lying Marikina grates faster than downstream river gauges can react. Earlier pulses from upland gullies could widen the ops room's warning window — though a buried probe stops helping the moment mud covers it.",
+      "question": "If upland gauges buy Marikina twenty extra minutes before silt hits the alleys, who is already staged on each block to act on it?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-kits-spawn-narrow-lane-clearing-tools",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Local workshops might build drain-clearing gear narrow enough for alleys.",
+      "shift": "Shared open robotics designs and small spare-part microfactories lower the barrier for regional fabricators to build compact, repairable maintenance tools. Safety certification and crew rules still govern what enters flooded streets.",
+      "connection": "Marikina's riverside lanes are too tight for heavy municipal vacuum trucks, forcing residents and crews to pry clogged plastic and silt out of grates by hand as water rises. Smaller locally repaired tools could shift who is able to keep tight blocks open during peak monsoon weeks.",
+      "question": "Who gets trained and paid to store, lift, and maintain narrow-lane clearing gear between monsoon storms?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "open-desilting-ledgers-expose-skipped-lanes",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Public maintenance ledgers could reveal which alleys never got cleared.",
+      "shift": "As simple transparent procurement rails become routine for civic spending, municipal contractors may have to post timestamped proof of drain-clearing jobs and trash-trap deliveries instead of relying on closed paper sign-offs.",
+      "connection": "When narrow Marikina grates choke within minutes of heavy rain, residents quickly suspect promised pre-monsoon cleanup went to wider main avenues instead. Open logs could strengthen neighborhood leverage — or spark backlash if crews are judged on dry-season paperwork rather than storm performance.",
+      "question": "What would riverside households actually want logged in public before trusting that their alley grates were cleared?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "portable-ids-test-informal-shelter-access",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Digital shelter check-ins could speed aid while risking new exclusions.",
+      "shift": "More cities may trial portable digital IDs alongside modular relief setups so displaced residents can claim bedding, food, and medicine without soggy paper folders. Enrollment rules remain political rather than purely technical.",
+      "connection": "Flash floods force hundreds of Marikina riverside families upstairs or into crowded local shelters in minutes. Portable records could keep aid moving across repeated monsoon hits, yet renters and informal settlers without formal titles could be shut out if check-in turns rigid.",
+      "question": "When a family rushes out of a flooding alley with no wallet or phone, what lets them still claim dry shelter and medicine?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "upper-floor-clinic-packs-ride-out-surges",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Cheaper battery packs could keep barangay clinics running above floodwater.",
+      "shift": "Lower battery costs and grid-forming inverters make small black-start microgrids more realistic for neighborhood facilities when feeder lines trip. Safe wiring, damp-air upkeep, and fire precautions still limit tight indoor rooms.",
+      "connection": "Repeated storm surges ruin neighborhood clinics and ground-floor electrical lines in Marikina faster than municipal budgets can rebuild them. Reliable elevated backup power could preserve vaccine fridges, lighting, and radios during overnight downpours — shifting which buildings double as safe staging points.",
+      "question": "Once a barangay clinic keeps lights and power through a flood blackout, how does it handle neighbors crowding in to charge phones?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "district-flood-models-expose-runoff-trades",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Shared district flood models could pit uphill streets against low alleys.",
+      "shift": "Partial district operational twins can help cities rehearse drainage closures and runoff flows before heavy rain hits. Full-city replicas stay incomplete and political whenever models highlight who absorbs redirected water.",
+      "connection": "Paved Metro Manila neighborhoods already send heavier downpours rushing down into Marikina's low-lying riverside blocks. Clearer runoff simulations could help Mateo Cruz justify local upgrades — or turn quiet drainage decisions into sharp disputes between wealthier uphill subdivisions and flood-prone lanes.",
+      "question": "When a flood model shows one neighborhood stays dry only by draining into another, who decides which blocks take the water?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "private-grate-monitors-ease-surveillance-fears",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Summary-only drain monitors might earn consent along tight lanes.",
+      "shift": "On-device aggregation and niche ultra-low-power chips let street monitors publish simple blockage or water-depth alerts without streaming raw camera footage. Community consent still determines where hardware can be mounted.",
+      "connection": "Installing sensors inside Marikina's cramped residential alleys depends on household trust, because residents live inches from shared grates and often fear continuous video will be used to fine informal trash dumping. Counters that report only water level and clog alerts could reduce backlash.",
+      "question": "Where is the line between a grate monitor that protects a block from flash floods and one that feels like policing the alley?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "standing-storm-pools-shift-money-pre-rain",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Shared disaster pools might pay for drain clearing before the storm hits.",
+      "shift": "A few regions may run standing response funds linked to patchy cross-agency early-warning networks, releasing cash on forecast triggers rather than only after damage is tallied. Coverage still stops sharply at administrative borders.",
+      "connection": "Marikina spends heavily repairing flooded clinics, homes, and roads after every monsoon cloudburst while pre-season clearing fights tight annual budgets. Triggered funding could let Mateo stage nimble crews before rain stalls — unless neighboring cities disagree over who shares the basin pool.",
+      "question": "If money unlocks when a storm warning is issued instead of after homes flood, who takes the blame when a forecast turns out milder?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "heavy-rebuild-tech-stops-at-alley-corners",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Post-storm machines and air corridors may still stop at wide avenues.",
+      "shift": "Semi-autonomous cleanup machines under human crews and limited medical air corridors could expand after disasters, yet dense wires, narrow passages, and unpredictable debris keep most urban street clearing manual and tightly localized.",
+      "connection": "Marikina's tight residential lanes already lock out heavy pump trucks once runoff rises. Flashy regional recovery hardware may clear major Metro Manila bridges faster while leaving riverside families digging silt from doorsteps on foot unless local clearing tools and plans keep pace.",
+      "question": "When high-profile recovery gear can only reach the main avenue, what stops riverside alleys from becoming an afterthought?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    }
+  ]
+}

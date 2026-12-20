@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "air-highland-valley-villages",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "maternal-alerts-spotlight-kitchen-smoke",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Routine pregnancy checkups might put kitchen smoke under brighter family scrutiny.",
+      "shift": "As supervised remote maternal monitoring kits and hybrid telemedicine spread where mobile links hold, rural clinics may flag expectant mothers' breathing and health trends sooner between walks to the health post, though power cuts and dead zones still drop calls.",
+      "connection": "Asha Gurung treats mothers and infants in tiny stone kitchens above Pokhara where chronic coughs from damp wood and dung are often treated as an ordinary part of cooking. Earlier clinic alerts tied to expectant mothers could raise urgency inside households—or leave Asha fielding worried visits from families who still cannot afford bottled gas.",
+      "question": "What shifts inside a mountain household when a midwife ties a pregnancy checkup alert to the hearth used every morning?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "offline-logs-hold-through-monsoon-cutoffs",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Health posts might track worsening coughs offline during landslide weeks.",
+      "shift": "Smaller on-device assistants let rural health workers run narrow checklists and log symptoms without live cell coverage, while leaving clinical judgment and treatment decisions to trained staff.",
+      "connection": "When heavy monsoon rains block the single road into the Highland Valley Villages outside Pokhara, clinics lose resupply and spotty mobile links stall reporting. Offline symptom tracking could help Asha see which stone kitchens hold infants with worsening coughs—even if extra records cannot speed deliveries past a closed hillside.",
+      "question": "When monsoon landslides isolate a valley clinic, does better offline documentation bring faster help or just a clearer list of what families lack?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-still-hit-repair-budgets",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper batteries could ease evening power—until a worn pack forces wood back indoors.",
+      "shift": "Falling battery pack prices make evening electricity storage more plausible for clinics and rural homes, though recycling, fire safety, and long-term replacement costs still weigh heavily on tight household budgets.",
+      "connection": "In the Highland Valley Villages, wood is free to gather and families abandon clean setups whenever replacement fuel or batteries outrun rural wages. Lower pack prices could put daytime-charged evening power within reach for a few better-off households, yet a single failed pack during monsoon season can push a whole stone kitchen straight back to damp dung fires.",
+      "question": "Who absorbs the shock when a hill household's first battery wears out before local wages can replace it?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "radio-mesh-warns-valleys-on-road-closures",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote hamlets might share road-slide warnings weeks before gas trucks reappear.",
+      "shift": "Clearer rules for local radio meshes and cheaper satellite uplinks make it more practical for isolated settlements to pass short status alerts without broadband towers, though neighbors still have to power relays and cover ongoing fees.",
+      "connection": "Bottled cooking gas stops reaching the Highland Valley Villages outside Pokhara whenever monsoon landslides sever the single mountain road. Earlier village-to-village notices about blocked passes could help families ration dry fuel and plan purchases together—instead of returning abruptly to wet wood fires for weeks.",
+      "question": "If households learn ten days ahead that a slide will block gas deliveries, who actually has cash or dry storage to prepare?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "self-restarting-microgrids-compete-at-dusk",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Village solar lines might stay up in storms—and trigger fresh fights over evening load.",
+      "shift": "As grid-forming inverters spread alongside rising solar buildouts, small local microgrids can recover from outages independently instead of waiting on regional utility crews, though weather and siting still cap total output.",
+      "connection": "Around Pokhara's highland valleys, smoky open hearths stay essential whenever storm outages knock out local feeders during monsoon road cutoffs. Steadier self-restarting village power could keep cleaner evening alternatives running—while forcing neighbors to argue over whether cloudy-day electricity serves cooking pots, phone charging, or Asha's clinic.",
+      "question": "On a cloudy monsoon evening, who decides whether a village microgrid feeds family meals or the health post first?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "proof-of-use-aid-changes-stove-dropoffs",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Aid groups might stop paying for charity stoves that sit cold beside old hearths.",
+      "shift": "As transparent ledgers spread through public procurement and donor programs, funders may tie clean-energy grants to verifiable ongoing use and maintenance records instead of simply counting units delivered.",
+      "connection": "Highland Valley Villages have already seen charity stoves break quickly or fail to simmer traditional round pots. Proof-of-use accounting could pressure outside programs to respect local cooking habits—though strict reporting rules might also steer grants toward easier valley-floor towns instead of steep, landslide-prone wards.",
+      "question": "What counts as fair proof of a clean kitchen when a family still keeps a backup wood fire for festival pots?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "local-language-drafts-test-household-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Health advice in local speech could shift talks with elders—if phrasing feels familiar.",
+      "shift": "Stronger open medical models widen local-language clinical drafts for clinic staff, though local validation and clear human responsibility remain necessary before communities trust them.",
+      "connection": "In small stone kitchens near Pokhara, stinging eyes and chronic coughs from wood smoke often feel normal across generations. Clearer explanations written in local phrasing could help Asha speak with elders and husbands who control fuel spending—yet a stiff or clumsy warning could easily sound like outside lecturing.",
+      "question": "Whose voice in a hill village actually shifts household fuel choices: a clinic handout, a respected elder, or a neighbor?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "homegrown-repair-training-faces-migration",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Self-paced training could grow village repair hands—who may then leave for city pay.",
+      "shift": "Where hybrid tutoring spreads, residents in small settlements can study basic maintenance locally without relocating, though hands-on certification still requires instructors and uneven power and bandwidth keep access lopsided.",
+      "connection": "Earlier clean cooking gear in the Highland Valley Villages sat idle once a switch or connector failed and no technician lived up the ridge. Local training could let village youth or women's groups handle basic fixes year-round—if repair work pays steadily enough to keep them from migrating down to Pokhara.",
+      "question": "Once a hill resident learns to repair clean cooking units, what keeps that skill in the village instead of moving to town?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "regional-spares-cut-monsoon-downtime",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "District workshops might keep broken fittings from sending kitchens back to damp wood.",
+      "shift": "Small regional microfactories built to supply critical replacement parts after shocks allow towns to source brackets, clips, and housings locally rather than waiting weeks for imports, though specialized parts still require certified makers.",
+      "connection": "Every cracked latch or bent pot support pushes a Highland Valley family straight back to smoky indoor wood fires inside closed stone rooms. Faster spare parts from a nearby district town could stretch equipment life across monsoon cutoffs—provided replacements still match the round pots households cook in every day.",
+      "question": "How many clean-cooking drop-offs stem from poor pot fit, versus one tiny broken part nobody stocks uphill?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "ward-summaries-shield-private-hearths",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Ward-level smoke summaries might protect privacy while hiding the worst-hit homes.",
+      "shift": "On-device aggregation tools let communities report broad air trends without streaming raw household logs, though neighbors still have to consent to any monitor placed indoors.",
+      "connection": "Stone kitchens in Pokhara's highland valleys are private family rooms where mothers already carry blame if meals run late or fuel runs short. Aggregate smoke patterns shared by ward could help Asha verify clean transitions without policing individual hearths—yet smoothing away spikes risks overlooking the poorest households still burning damp dung.",
+      "question": "How should a health worker weigh a family's privacy at the hearth against noticing which homes are still choking on smoke?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "long-life-sensors-still-coat-in-soot",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power air meters might last all season—while soot quietly blurs their readings.",
+      "shift": "Niche ultra-low-power sensing chips promise small field detectors that run far longer on modest battery packs, though harsh real-world exposure still demands maintenance and recalibration.",
+      "connection": "Asha Gurung cannot hike muddy hillside paths every week to swap batteries on particle meters across scattered Highland Valley hamlets. Longer-lived monitors could make ongoing kitchen checks practical—yet dense wood soot gums up cheap optics quickly, risking steady green lights inside homes still full of fine smoke.",
+      "question": "When kitchen soot blurs a meter that rarely gets cleaned, who catches the problem first: the screen or a toddler's cough?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "frontier-home-hype-skips-steep-valleys",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headlines about effortless home tech might pull funding away from rugged mountain basics.",
+      "shift": "Even late in the decade, general household robots remain limited to controlled homes and commercial fusion stays outside municipal grids, yet flashy announcements continue drawing attention and donor expectations.",
+      "connection": "Remote Pokhara highland villages wait years for practical upkeep budgets while monsoon slides cut off bottled gas every rainy season. Waiting on distant breakthroughs instead of backing affordable, pot-ready setups and local repair keeps women and infants breathing thick indoor soot through another generation.",
+      "question": "When outside funders chase slick future-home headlines, who speaks up for the plain, rugged upkeep needed uphill this monsoon?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

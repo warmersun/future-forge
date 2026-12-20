@@ -1,0 +1,162 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "energy-access-turkana-rural-health-post",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "maternal-alerts-arrive-before-power",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Remote pregnancy alerts could bring more night arrivals to a dark clinic.",
+      "shift": "As health programs ship more supervised home maternal monitors with clinic escalation, rural nurses may hear about risky labors hours earlier — yet alerts do not add lighting, suction, or backup fuel to under-equipped wards.",
+      "connection": "Grace Achieng already delivers babies by phone flashlight whenever the Turkana Rural Health Post diesel generator stalls. Earlier warnings from distant villages around Lodwar could let expectant mothers travel before complications worsen, while bringing more urgent births into a ward that still loses oxygen concentrators after dark.",
+      "question": "When early monitoring sends more high-risk mothers to a rural post after sunset, what happens if the clinic itself cannot promise light?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "remote-alerts-outpace-muddy-tracks",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Fridge alarms might reach Lodwar long before a technician can cross the mud.",
+      "shift": "Lower-cost satellite uplinks and clearer community radio-mesh rules make it realistic for isolated sites far from cell towers to report temperature drifts and outages immediately. Physical road access and repair budgets still govern when help arrives.",
+      "connection": "At Turkana Rural Health Post, national lines stop forty miles away and rains wash out dirt tracks for days. Knowing overnight that the vaccine fridge drifted above 8°C helps Grace halt unsafe doses sooner and document the loss, yet a stalled fuel or repair truck still leaves five villages waiting for resupply.",
+      "question": "Once a remote clinic can broadcast a fridge alarm immediately, who holds the authority and spares to act on it when roads are washed out?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-triage-still-needs-charged-phones",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline clinic aids ease solo shifts — until handheld batteries run dry.",
+      "shift": "Smaller on-device models and stronger open local-language medical tools can guide rural health workers through narrow checklists and log entries without mobile signal. Clinical liability, local validation, and steady device charging still limit real-world reliance.",
+      "connection": "Grace works long nights in Turkana without a physician nearby, juggling emergency births alongside strict 2–8°C vaccine logs. Offline reference aids could help a junior nurse spot danger signs faster when cell bars vanish — yet in a clinic where Grace already uses her phone as a delivery lamp, draining that battery carries real stakes.",
+      "question": "When a nurse's phone becomes both her reference guide and her backup flashlight, what fails first during a two-night outage?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "faster-outbreak-links-spotlight-spoilage",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Same-day lab tracing could turn spoiled vaccine batches into public blame.",
+      "shift": "When equipped district hospitals run pathogen sequencing in hours instead of days and expand hybrid telehealth consults, clinicians may trace preventable outbreaks back to missed immunizations far sooner than old paper reporting allowed.",
+      "connection": "Medical guidelines force Grace to discard every vial in the Lodwar-area post whenever fridge heat breaks the 2–8°C band for even a few hours. Faster outbreak tracking could push county leaders to take cold-chain outages seriously — or expose rural nurses to unfair blame when diesel delays actually emptied the tank.",
+      "question": "What shifts in a county health office once a preventable outbreak can be traced straight back to a single unpowered fridge night?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-bring-unproven-heat-claims",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Falling battery prices could flood donor catalogs with heat-fragile packs.",
+      "shift": "Lower pack prices and faster materials screening widen the menu of batteries and thermal insulations marketed for off-grid use, yet pilot manufacturing and field endurance testing in harsh climates still lag laboratory claims.",
+      "connection": "Turkana Rural Health Post has already been burned by cheap donated solar batteries dying within a year under extreme desert heat, leaving wards dark all over again. As bargain listings multiply, county buyers and well-meaning charities may choose lower sticker prices unless real hot-night performance is verified before purchase.",
+      "question": "Who takes responsibility when a donated battery rated for mild weather dies nine months into Turkana heat?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "audit-trails-govern-vaccine-grants",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Health funders may tie vaccine shipments to tamper-proof cold-chain logs.",
+      "shift": "As transparent procurement ledgers and pooled regional response funds become routine for aid budgets, donors increasingly release restocking grants only where timestamped compliance records prove supplies stayed usable.",
+      "connection": "Under strict 2–8°C rules, Grace's clinic loses full vaccine stocks meant for five surrounding villages after one warm night. Clean digital logs could protect Turkana clinics from suspected waste and unlock faster emergency refills — or stall routine shipments whenever a dead sensor leaves gaps in the record.",
+      "question": "If vaccine restocking depends on flawless temperature logs, what happens to the village whose sensor died before the generator did?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "county-hospitals-pull-ahead-of-posts",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Well-powered town hospitals may draw expectant mothers away from local posts.",
+      "shift": "Better-funded hospitals with steady grid power adopt supervised logistics robots and continuous wearable care loops, widening the visible gap between staffed urban maternity wards and off-grid peripheral clinics.",
+      "connection": "Expectant mothers around Lodwar already hesitate to deliver at Turkana Rural Health Post when word spreads about dark wards and stalled oxygen. As county referral hospitals look ever safer, more families may risk long night journeys across rough dirt tracks rather than trusting the closest rural nurse.",
+      "question": "When district hospitals upgrade faster than remote posts, which families end up carrying the longest travel risk during labor?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "lit-clinic-draws-whole-village-load",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "The one lit building at dusk may face pressure to power everyone's phones.",
+      "shift": "As solar generation scales regionally and grid-forming inverters stabilize small standalone networks, a reliable off-grid clinic can quickly become the steadiest electric outlet in an unserved rural area — inviting informal requests from nearby households and traders.",
+      "connection": "Five villages surround Grace's post forty miles from the national grid. If neighbors see bright ward lights staying on every evening, pressure to plug in phones, lanterns, or shop radios could quietly strain overnight reserves meant for delivery lamps, oxygen concentrators, and the strict 2–8°C vaccine fridge.",
+      "question": "Once a remote clinic holds steady night power, who backs up the nurse when neighbors ask to share the socket?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "county-spares-and-training-cut-waits",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local parts hubs and online courses could shorten remote clinic repairs.",
+      "shift": "Regional spare-part microfactories and hybrid technical tutoring programs give provincial towns faster access to small brackets, gaskets, and fan shrouds alongside homegrown maintenance skills — though electrical safety certification and certified fridge seals remain outside hobby fabrication.",
+      "connection": "At Turkana Rural Health Post, a single worn fan clip or cracked battery bracket can leave equipment offline for weeks while orders travel from Nairobi. Local spares and county-trained technicians could keep routine clinic gear running longer — if rural health budgets actually pay trained locals to stay near Lodwar.",
+      "question": "Which broken parts at a remote health post can a local workshop safely replace, and which still demand certified medical hardware?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "premium-heat-safe-packs-stay-scarce",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Longer-life, heat-safe batteries could reach city clinics years before Turkana.",
+      "shift": "Even after denser, safer solid-state packs leave niche pilots and multi-hour storage mixes broaden, high upfront capital costs keep early production anchored in commercial fleets and wealthier urban utilities.",
+      "connection": "Grace's post serves rural families who cannot absorb fee hikes, leaving purchases up to tight county budgets and donors. If newer heat-tolerant packs stay priced for major hospitals, peripheral clinics near Lodwar risk getting handed down older, shorter-lived batteries that degrade fastest during desert summers.",
+      "question": "When safer storage costs more upfront, how do county buyers weigh one premium clinic setup against three cheaper ones that wear out sooner?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "air-corridors-rarely-replace-road-fuel",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Medical air-corridor headlines still leave rural posts reliant on muddy roads.",
+      "shift": "Shared weather-warning networks improve storm visibility and a handful of restricted medical air corridors launch near major hospitals, yet passenger-grade flights remain rare VIP or emergency links rather than routine rural supply lines.",
+      "connection": "Stories about flying medical transfers can tempt officials to treat distance as solved for remote Kenyan clinics. Meanwhile, Turkana Rural Health Post still faces washed-out dirt tracks after heavy rains, five villages needing routine childhood vaccines, and ordinary hot nights where steady power beats rare rescue flights.",
+      "question": "If emergency air transfers stay reserved for major hospitals, what still gets left behind on the dirt road to a village clinic?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "tiny-sensors-outperform-distant-power-hype",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Tiny monitors help clinics today while distant fusion news stalls budgets.",
+      "shift": "Ultra-low-power sensing chips open niche roles for long-running temperature monitors with minimal battery drain, even as headline breakthroughs in commercial fusion remain confined to research pilots far outside municipal or clinic service.",
+      "connection": "Keeping Grace's vaccine fridge strictly inside 2–8°C requires steady low-drain monitoring and timely recalibration before silent probe drift masks a warm night. Distant promises of effortless future power risk distracting county planners from funding the mundane replacement batteries, dust seals, and upkeep Turkana needs right now.",
+      "question": "When future-energy headlines draw donor excitement, who speaks up for the ordinary battery replacement budget a desert clinic needs this year?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "maternal-tshikapa-district-maternity-posts",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "local-tutors-refresh-night-birth-drills",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Rural nursing aides might practice emergency drills closer to home.",
+      "shift": "Where instructors are scarce, hybrid human-and-AI tutoring tools spread for routine drills and refresher modules. Hands-on clinical judgment and formal certification still depend on experienced mentors.",
+      "connection": "Across Samuel Mbuyi's eight Tshikapa maternity posts, isolated nurses hesitate to work overnight shifts alone with little backup. Easier local refresher training could build steadier teams — though solo staff still need real obstetricians mentoring them and staying reachable when labor turns complex after sunset.",
+      "question": "What part of night-shift confidence comes from training drills, and what part only comes from knowing backup will answer?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "faster-sepsis-tests-highlight-sterile-gap",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Town hospitals might name sepsis faster while dark posts still boil water in pots.",
+      "shift": "Hours-not-days pathogen sequencing and mobile outbreak vans expand at equipped regional hospitals, letting specialists tailor antibiotic choices sooner. Unlit rural outposts without running water still struggle to prevent infection in the first place.",
+      "connection": "When Tshikapa's diesel generators sit dry, rural delivery rooms fall back on phone flashlights and boiling pots instead of powered sterilizers and clean pumped water. Sharper lab answers in town help rescue sick mothers later — yet make the gap with preventable nighttime infections feel even starker.",
+      "question": "If town doctors can identify postpartum infection in hours, how does district spending balance lab speed against clean night water?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "gene-therapy-access-2028"
+      ]
+    },
+    {
+      "id": "mesh-and-sat-links-end-silent-night-shifts",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Clearer mesh and satellite rules could put rural night posts back on call.",
+      "shift": "Clearer community-mesh governance and cheaper satellite uplinks make brief voice or status links realistic across off-grid districts without building cellular towers. Recurring upkeep and answered phones at headquarters still decide whether links save lives.",
+      "connection": "Trained midwives around Tshikapa quit isolated posts partly because dead radios leave them completely alone during overnight deliveries. Reliable night pings could pull stranded staff back into the health network — provided town obstetricians are actually scheduled and paid to pick up at 2 a.m.",
+      "question": "Once a remote post can reach town after dark, who guarantees an exhausted hospital doctor is assigned to answer?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "remote-backup-still-depends-on-charged-rooms",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Norms for remote doctor backup could keep solo nurses on duty longer.",
+      "shift": "As hybrid remote consultations become standard expectations across regional health systems, rural nurses may gain steadier professional support from district specialists. Connectivity and backup power remain hard prerequisites during nighttime hours.",
+      "connection": "Most labor in Tshikapa begins after sunset, when half of local mothers stay home rather than risk a dark, closed clinic. Reliable remote backup changes how safe a solo nurse feels keeping doors open — yet a single drained battery drops both the delivery lamp and the doctor's line together.",
+      "question": "Which fails a mother faster on a dark night shift: losing the overhead lamp or losing the line to town?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "cheaper-solar-shifts-funds-off-diesel",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Falling solar and battery costs could make dry diesel generators harder to justify.",
+      "shift": "As solar generation and battery packs drop in cost across leading markets, health funders increasingly expect rural facilities to move off erratic fuel deliveries. Safe installation, theft protection, and battery recycling still remain local responsibilities.",
+      "connection": "Samuel Mbuyi's eight posts go dark whenever diesel trucks stall on rural roads, pushing births back into unattended homes. Moving away from fuel dependence could keep lights and water pumps steady year-round — while forcing district budgets to plan upfront care and safe replacement for worn battery banks.",
+      "question": "When a clinic trades unpredictable fuel deliveries for solar batteries, which new maintenance job takes the driver's place?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "steady-clinic-power-draws-village-requests",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A bright, self-restarting maternity post could become the whole village's socket.",
+      "shift": "As grid-forming inverters make independent renewable microgrids steadier and able to restart automatically after outages, small solar facilities can run reliably through regional blackouts — quickly becoming the only dependable power hub for miles.",
+      "connection": "Across Tshikapa's rural villages, dark evenings drive families to deliver at home by flashlight. Keeping maternity rooms powered through the night restores safe clinic care — yet neighbors needing phone charging, radios, or fans may pressure night staff to share circuits meant for lights, water pumps, and sterilizers.",
+      "question": "When the maternity post has the only reliable electricity after dark, how does the village set fair rules for sharing it?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "town-workshops-cut-pump-and-lamp-downtime",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Local spare-parts workshops might stop small faults from shutting whole posts.",
+      "shift": "Regional microfactories producing short runs of approved critical spares let rural districts replace brackets, clips, and pump housings quickly after supply disruptions. Certified electrical and medical parts still require strict sourcing.",
+      "connection": "Eight scattered maternity posts around Tshikapa cannot afford weeks offline whenever one water-pump coupling or wall-lamp mount snaps. Faster local replacement parts keep delivery rooms sterile and lit — while reducing the quiet frustration that pushes nurses to transfer back to town.",
+      "question": "Which everyday clinic breakdowns around Tshikapa drag on for weeks simply because one small bracket never arrived?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "longer-storage-forces-room-by-room-choices",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Better multi-hour storage widens what clinics can run — if financing reaches them.",
+      "shift": "Longer-duration storage mixes improve reliability for evening and overnight loads beyond brief outages. High upfront costs still mean poorer rural health networks ration which appliances stay wired to backup.",
+      "connection": "Lighting alone does not stop postpartum sepsis when Tshikapa posts still lack clean pumped water and powered sterilizers overnight. Better storage options make full night operation more realistic — yet partial funding often leaves Samuel choosing between bright delivery lamps and running the sterilizer after dark.",
+      "question": "If overnight storage can only cover part of a rural post's load, who chooses between lights, water pumps, and sterilization?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "cheap-cloud-ai-skips-offline-rural-posts",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Cheaper global computing might still miss clinics that drop offline at dusk.",
+      "shift": "Even as cloud inference becomes cheaper worldwide, uneven electricity, bandwidth, and local technical skills keep always-on digital health tools out of reach for off-grid districts.",
+      "connection": "Health ministries sometimes design digital reporting or triage tools assuming steady broadband and wall outlets. Across Tshikapa's eight rural posts, solo nurses still need simple, resilient evening routines — clear voice backup, clean water, and charged lamps — that never lock up waiting on a distant server.",
+      "question": "When a national health program moves workflows online, who checks whether an unlit rural post can still keep caring for mothers?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "low-power-sensors-watch-tanks-before-they-dry",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "District depots might spot dry tanks and weak packs before night shifts arrive.",
+      "shift": "Ultra-low-power sensing chips and repairable open hardware designs make simple equipment-status monitors feasible in remote spots with limited batteries. Safety checks and human response teams still decide whether alerts prevent closures.",
+      "connection": "Samuel oversees eight dispersed posts where a silent battery drop or dry water tank only gets discovered once a mother arrives in labor after sunset. Season-long status alerts could let town depots intervene during daylight — if someone actually owns the repair trip before evening.",
+      "question": "When a depot sees a low-battery warning from a distant post at noon, what guarantees repairs happen before sunset?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "modular-reactors-skip-dispersed-rural-maps",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "National power headlines might chase big reactors while rural posts stay off-grid.",
+      "shift": "Early small modular reactors begin operating only in selected jurisdictions with heavy financing, licensing, and grid demand. Long lead times keep dispersed rural clinics entirely outside those power plans.",
+      "connection": "Tshikapa's nighttime clinic closures happen far from major transmission corridors and industrial power buyers. Even big national announcements about new baseload plants will not light a rural delivery room this decade — keeping local solar, storage, and maintenance budgets urgent for Samuel's district.",
+      "question": "When national energy plans spotlight major hubs, who protects funding for small clinics sitting miles beyond the grid?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032"
+      ]
+    },
+    {
+      "id": "distant-energy-hype-delays-sterile-basics",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Late-decade energy breakthroughs stay years away from a rural night shift.",
+      "shift": "Research headlines around commercial fusion remain firmly in pilot territory rather than local clinic infrastructure. Waiting on future miracles risks starving routine equipment budgets today.",
+      "connection": "Families around Tshikapa decide every evening whether to walk to a lit, staffed post or give birth unattended at home. Keeping eight delivery rooms safe overnight hinges on ordinary maintained panels, batteries, water pumps, and respected nurses who stay on the roster.",
+      "question": "How does a clinic director keep funders focused on ordinary bulbs, pumps, and nurse safety amid grand energy headlines?",
+      "sourceIds": [
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

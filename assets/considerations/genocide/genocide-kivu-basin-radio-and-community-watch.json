@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "genocide-kivu-basin-radio-and-community-watch",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-rules-test-unlicensed-relays",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "New local mesh rules could protect watch relays or expose them to shutdown.",
+      "shift": "As spectrum and governance experiments clarify how community mesh networks may operate during disasters, local authorities gain clearer grounds to license trusted relays — while also drawing sharper lines against unauthorized transmitters.",
+      "connection": "Nadine Mukamana tracks unlicensed FM channels across the Kivu Basin where rural households depend on basic radios and SMS rather than mobile data. Formal rules could give community watch relays steadier legal footing, yet the same enforcement powers could be turned against volunteer transmitters during tense weeks.",
+      "question": "Who decides in a contested Kivu district whether a small neighborhood relay counts as emergency infrastructure or an illegal station?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-aids-flag-patterns-not-intent",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline field tools might spot repeating phrases while elders still judge meaning.",
+      "shift": "Smaller on-device models make basic offline triage more practical far from cell towers, yet through the late 2020s designs that keep a named human accountable remain far more dependable than hands-off automation.",
+      "connection": "Unlicensed Kivu broadcasts switch between a dozen local dialects and coded market rumors faster than volunteer translators can keep up. Narrow offline screening could shorten Nadine's backlog without needing mobile data, though ordinary disagreements or jokes still risk false alarms if local elders are cut out of review.",
+      "question": "Which parts of checking a late-night broadcast can safely be sped up offline, and which require a listener who knows the neighborhood?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "hybrid-training-eases-monitor-turnover",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Self-paced drills could help new volunteers spell exhausted dialect monitors.",
+      "shift": "Where hybrid human-and-AI tutoring spreads, scarce trainers can cover routine practice more quickly, while judgment-heavy certification still depends on experienced people reviewing real cases.",
+      "connection": "In the Kivu Basin, volunteer translators and elders face threats and round-the-clock burnout trying to track shifting coded rumors across rural markets. Faster onboarding could widen the pool of part-time listeners sharing overnight shifts — though only veteran community members can confirm when a phrase signals real danger.",
+      "question": "When younger listeners take over more overnight radio logs, what keeps them from burning out faster than the veterans they relieve?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "remote-uplinks-carry-status-not-voice",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Tiny satellite status pings leave rural voice radio reliant on the ground.",
+      "shift": "Cheaper satellite uplinks and falling battery costs make brief status reporting from remote sites more realistic far from fiber, yet low-bandwidth links still serve short readings rather than continuous audio streams.",
+      "connection": "Kivu villages listen on cheap FM receivers that require live voice broadcasts, not data feeds. Remote status links powered by smaller battery packs could alert Nadine's watch network when a hillside relay goes silent or loses power — yet getting calm, spoken counter-warnings back onto the dial still hinges on local transmitters.",
+      "question": "If a watch desk learns instantly that a distant relay went dark, who can reach the hilltop safely to bring local voices back on air?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "public-advisory-logs-raise-trust-and-risk",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Auditable warning logs could verify real alerts while exposing who signed them.",
+      "shift": "As simple tamper-evident ledgers and narrow workflow tools become routine in civic procurement, groups may publish timestamped approvals showing which clinic or council stood behind an urgent public notice.",
+      "connection": "Forged raid rumors and genuine safety messages collide across Kivu Basin markets within hours, leaving families unsure whom to believe on basic phones. Signed, checkable rosters could help clinics and elders prove an advisory is authentic — yet visible authorship can also turn respected signatories into targets during flare-ups.",
+      "question": "How much identity does a rural listener need to see before trusting a warning that tells them to leave a market town?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "autonomy-hype-pressures-local-review",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Bold agent claims might tempt funders to bypass slow local verification.",
+      "shift": "As frontier labs debate broadly capable agents, outside sponsors may expect hands-off monitoring software to replace local staff, even though unsupervised judgment in high-stakes civic settings remains unsafe and politically contested.",
+      "connection": "Nadine Mukamana's network depends on trusted elders and dialect speakers to prevent premature panic from escalating into cross-border displacement. If distant grants reward fully automated alert pipelines over paid human reviewers, faster flags could actually worsen rumor fatigue in neighboring rural markets.",
+      "question": "What happens to a community station's credibility the first time an unreviewed automated warning empties a peaceful Kivu market?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "resilient-microgrids-keep-calm-voices-on",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Steadier backup power lets local stations stay on air when town lines fail.",
+      "shift": "As grid-forming inverters and lower-cost batteries spread, small solar microgrids can keep running through regional outages and restart on their own instead of dropping offline every time the feeder trips.",
+      "connection": "When power flickers across eastern DRC towns, trusted community FM stations often fall quiet first — leaving anxious households to scan battery-powered rumors on the dial. Self-starting station power helps steady evening broadcasts during tense weeks, though batteries and inverters still require maintenance budgets and theft protection.",
+      "question": "When a town loses power on a tense night, whose voice reaches basic FM radios first — and who pays to keep that backup charged?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "regional-funds-still-stall-at-borders",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared response funds might pay weary monitors only when politics align.",
+      "shift": "A few regions may establish standing cross-border response funds and shared early-warning networks, replacing last-minute appeals with steadier aid — though coordination still breaks down when governments distrust one another.",
+      "connection": "Cross-border tension shapes both the rumors Nadine tracks and the displacement that follows unchecked Kivu broadcasts. Standing regional backing could cover stipends and safe rest for burned-out translators between crises, yet diplomatic friction can freeze cross-border payouts right when broadcasts turn sharpest.",
+      "question": "How can a local watch network keep trusted translators supported across borders when neighboring capitals stop agreeing?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "portable-ids-risk-locking-out-sms-users",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Portable IDs could streamline aid lists while excluding basic-phone families.",
+      "shift": "More regional agencies may trial portable digital IDs to confirm eligibility for emergency alerts and displaced-family services. Because exclusion is a political choice, households without smartphones or clean paperwork risk dropping off official rolls.",
+      "connection": "Most rural Kivu listeners rely on shared SMS handsets and cheap FM radios rather than personal data phones. If regional alert lists tie verified warnings to digital ID enrollment, displaced families fleeing coded rumors could lose official updates right when they need clear directions most.",
+      "question": "If emergency advisories rely on verified ID lists, who still warns a family sharing one borrowed basic phone?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-spares-help-radios-not-dialect-ai",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops may fix broken radios faster than software catches slang.",
+      "shift": "Even as local microfactories supply reviewed spare parts after trade disruptions, persistent gaps in power, bandwidth, and training keep advanced computing far less evenly distributed than hype suggests.",
+      "connection": "A rural household in the Kivu Basin can keep an old FM receiver alive longer if provincial workshops stock sturdy dials, battery clips, and charger housings. Yet unequal access to compute and dialect data means Nadine's dozen local languages may still get far weaker screening tools than major national tongues.",
+      "question": "Which matters more on a tense night: sharper translation software in a distant office, or a working pocket radio in every village?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-listening-posts-trade-maintenance",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Long-life listening posts could trim night shifts while adding repair hurdles.",
+      "shift": "Niche ultra-low-power sensing chips and longer-duration storage can extend how long remote gear runs between visits — though capital costs and specialized servicing keep deployments small outside well-funded hubs.",
+      "connection": "Tracking dozens of overnight FM frequencies drains Nadine's small team across eastern DRC roads that are hard to travel safely after dark. Longer-running roadside relay posts could cut exhausting battery runs, yet niche imported chips remain difficult for local technicians to diagnose when storms or tampering knock a post offline.",
+      "question": "When specialized hardware promises fewer overnight trips, how vulnerable does the watch network become if one unit breaks?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "orbital-cloud-talk-misses-rural-dialects",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Space-cloud headlines will not solve earthly power and dialect shortages.",
+      "shift": "Promotional claims about orbital data centers outpace reality, leaving almost all computing firmly on the ground where electricity, connectivity, and skilled local staff still govern who benefits.",
+      "connection": "Talk of effortless off-world computing can distract donors from the unglamorous realities keeping Kivu counter-warnings alive: dry batteries, rural FM reach, safe rest for elders, and translation work across a dozen local dialects. Grounded budgets remain the difference between timely calm and unchecked panic.",
+      "question": "When distant tech headlines promise effortless capacity, who defends the everyday budget for batteries, radio time, and tired translators?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

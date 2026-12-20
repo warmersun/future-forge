@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "coord-caribbean-regional-relief-coordination-center",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "storm-mesh-connects-outer-islands-first",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Resilient island links could give outer clinics a voice before planes load.",
+      "shift": "Clearer governance rules for community radio mesh and cheaper satellite uplinks for remote sensors help isolated sites send brief status reports when cell towers collapse — though local maintenance still matters.",
+      "connection": "After a Category 4 hurricane hits the eastern Caribbean, Nadia Baptiste's Bridgetown tarmac fills with unsolicited bottled water while three outer islands wait for chainsaws, solar chargers, and dialysis gear. Working outer-island links could send real need lists before foreign flights launch — if donor agencies agree to check them.",
+      "question": "Once cut-off outer islands can send live requests immediately, what still pushes foreign charities to fly bottled water to the capital?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "satellite-damage-maps-expose-blocked-piers",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Faster storm maps could show which tiny runways are actually clear.",
+      "shift": "Denser Earth-observation constellations make near-real-time environmental and damage mapping routine for smaller regional agencies that can pay and act on the imagery.",
+      "connection": "Seven foreign agencies currently cram redundant shipments onto Bridgetown's gridlocked docks while outer-island needs stay hidden behind severed roads and cloudy guesses. Timely damage maps let Nadia's center show donors where piers are passable and where cargo is already stacking up — even if cameras still miss clinic shortages indoors.",
+      "question": "When satellite maps show Bridgetown's tarmac packed wall to wall, who has the authority to tell a foreign relief flight to hold back?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "manifest-tools-flag-duplicate-flights-early",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated manifest matching could spot duplicate water flights pre-takeoff.",
+      "shift": "Narrow multi-step software tools increasingly handle routine booking forms and cargo manifests while leaving human coordinators responsible for urgent exceptions.",
+      "connection": "Competing foreign charities still send Nadia incompatible spreadsheets, forcing exhausted staff to discover seven loads of bottled water only after pallets hit the runway. Semi-automated matching could flag overlap across agencies before planes depart — yet only helps if donors submit packing lists before jumping the line.",
+      "question": "What incentive convinces a foreign charity to submit its manifest for slot matching when bypassing the queue feels faster to home donors?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "donor-ledgers-replace-tarmac-photo-ops",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Shared shipment ledgers could let donors prove impact without tarmac stunts.",
+      "shift": "Boring shared ledgers spread into public funds and procurement, giving funders auditable delivery proofs instead of relying solely on publicity photos or separate agency spreadsheets.",
+      "connection": "International charities fly high-visibility crates like bottled water to Bridgetown partly because home funders demand quick visual proof. Transparent pallet-to-clinic receipts could make unglamorous tarps, dialysis filters, and chainsaws just as easy to report — if foreign boards accept digital verification over staged runway photos.",
+      "question": "What would it take for international donor boards to reward filling an unglamorous outer-island gap over shipping a branded crate?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "battery-microgrids-trim-generator-airlifts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Resilient island microgrids could cut frantic post-storm diesel airlifts.",
+      "shift": "Lower battery pack costs and grid-forming inverters make black-start local microgrids more realistic for clinics and shelters, though storm resilience, recycling, and fire safety still take planning.",
+      "connection": "Cut-off outer islands currently wait days for bulky generators, solar chargers, and fuel drums stuck behind bottled-water bottlenecks in Bridgetown. Stronger pre-installed local backup power could keep dialysis clinics and radios running independently after hurricanes — freeing tight cargo slots for emergency repairs and medicine.",
+      "question": "If outer-island clinics hold steadier backup power between storms, how quickly do relief budgets shift from diesel crates to maintenance?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "district-twins-rehearse-runway-choke-points",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Rehearsed dock models could expose Bridgetown gridlock before storm season.",
+      "shift": "Partial district-scale operational models become practical for simulating traffic, floods, and staging choke points, even though live full-city replicas stay incomplete and politically contested.",
+      "connection": "Tiny eastern Caribbean airstrips and piers jam within hours of a major hurricane as competing agencies unload uncoordinated pallets. Shared off-season flow simulations let local officials agree on honest daily slot limits ahead of landfall — though foreign agencies may still press for exemptions once television crews arrive.",
+      "question": "When a rehearsal proves Bridgetown's runway can only unload six cargo flights safely, who turns down the seventh donor agency?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "pre-funded-pools-beat-late-donor-scrambles",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Pre-funded regional reserves could stock dull essentials before landfall.",
+      "shift": "Standing cross-border response funds and modular shelter pilots scale best when money and local legitimacy are locked in ahead of crises — never from hardware promises alone.",
+      "connection": "Post-storm generosity turns into deadly tarmac gridlock when foreign charities rush mismatched goods into Bridgetown after the hurricane hits. Pre-funded regional reserves let Caribbean crews pre-position standardized shelter kits, tarps, and water filters across islands calmly — shifting politics toward who funds quiet-year stockpiles.",
+      "question": "Who keeps regional hurricane stockpiles funded and respected during quiet seasons when donors prefer headlines after landfall?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "regional-warning-mesh-stages-boats-sooner",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Sharper shared storm alerts could help islands stage ferries two days sooner.",
+      "shift": "Patchwork global early-warning meshes strengthen alerts among cooperating regions, while automatic global response remains uneven across borders.",
+      "connection": "Connected Caribbean storm-warning feeds give Nadia's center extra lead time to assign outer-island berth windows and move dialysis gear before gales shut airports. Still, better alerts do not fix aid fragmentation if foreign donors ignore pre-storm routing requests and still ship duplicate crates once skies clear.",
+      "question": "What keeps extra hurricane warning days from being wasted on separate national plans instead of joint island staging?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-unblock-idle-chainsaws-and-pumps",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional workshops could fix broken storm gear without flying in new crates.",
+      "shift": "More towns operate short-run microfactories for approved critical replacement parts after supply shocks, shortening wait times for small fittings while complex electronics still rely on distant suppliers.",
+      "connection": "Outer Caribbean islands wait on jammed Bridgetown docks not just for whole machines, but for snapped chainsaw handles, solar mounts, and pump brackets. Local spare fabrication trims urgent air-freight demand for simple hardware — reserving precious runway slots for specialized dialysis cartridges and medical supplies.",
+      "question": "Which everyday storm-recovery parts can island workshops keep stocked locally, and which still force a fight for scarce runway slots?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "clearing-machines-still-need-dock-space",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Semi-autonomous clearing gear could speed roads — or briefly clog small piers.",
+      "shift": "Disaster response uses more semi-autonomous clearing and rebuild machines under human crew command, while unsupervised robot rebuild swarms remain fiction.",
+      "connection": "Downed trees and debris trap pallets inside Bridgetown while outer coastal towns wait days for power and water. Semi-autonomous equipment guided by local crews could clear blocked roads and airstrip spurs faster — yet shipping bulky foreign machines in at peak chaos can temporarily squeeze the very piers they aim to open.",
+      "question": "If heavy clearing machines take up precious barge space during week one, who decides when they land ahead of food and clinic gear?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    },
+    {
+      "id": "air-taxis-stay-niche-as-bulk-freight-waits",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Flying-taxi pitches still leave heavy tarps and generators on crowded barges.",
+      "shift": "Electric air corridors remain rare VIP or medical trials, and open-road autonomy struggles with weather and debris — keeping post-storm freight dependent on crewed boats, planes, and trucks.",
+      "connection": "Small medical shuttles may gradually help carry blood samples or dialysis vials between Bridgetown and outer islands. Yet bulky chainsaws, shelter lumber, and backup generators still move by slow barges and small airstrips where disciplined scheduling matters far more than futuristic delivery craft.",
+      "question": "When glossy air-mobility demos promise rapid island drops, who protects funding for ordinary barges, ramps, and warehouse crews?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "digital-aid-gates-risk-locking-out-survivors",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Tighter digital ID rules could shut storm-hit elders out of shared aid lines.",
+      "shift": "As portable digital identity pilots and privacy-preserving summary checks expand in relief services, exclusion risks make system design deeply political rather than purely technical.",
+      "connection": "Harmonized tracking helps foreign agencies verify deliveries across Nadia's five hurricane-battered islands without duplicated payouts. Yet requiring app-based IDs at storm-hit distribution tents could quietly turn away older residents, visitors, or outer-island families whose phones drowned or lost power days earlier.",
+      "question": "When agencies demand verified digital IDs to curb duplicate aid, what backup keeps paperless storm survivors from leaving empty-handed?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    }
+  ]
+}

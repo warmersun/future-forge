@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "poverty-jharkhand-rural-welfare-office",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "strict-exception-rules-lock-out-laborers",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Human-reviewed exception rules still leave worn-handed families waiting hungry.",
+      "shift": "Public programs are leaning toward supervised autonomy that keeps staff accountable for edge cases rather than blindly trusting software. That improves accountability on paper, yet delays bite hardest whenever exception reviewers sit miles from the counter.",
+      "connection": "At the Jharkhand Rural Welfare Office, auditor Sunita Devi sees manual laborers rejected by dusty fingerprint scanners and left without monthly grain. Keeping a human responsible for overrides prevents reckless automation — yet unless a trusted village witness can approve release on the spot, honest families lose meals waiting for a distant clerk.",
+      "question": "Who near a forest depot should hold authority to release a grain sack when a farmworker's rough thumb fails the scanner three times?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "offline-relays-close-paper-blind-spots",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Forest depots could log ration handoffs even when mobile towers drop out.",
+      "shift": "Clearer community mesh rules and small offline phone assistants make it feasible for field sites to capture signed records locally and sync them later once a courier hits signal. Device dust-proofing and local upkeep still govern whether relays survive.",
+      "connection": "Weak signal is the exact excuse dishonest Jharkhand depot agents use to switch off terminals, revert to paper registers, and log ghost deliveries while sacks vanish. Offline-first relay logs narrow that gap — provided villagers receive their own lasting receipt rather than leaving every record inside the agent's handset.",
+      "question": "When a courier drives out of a forest village with offline delivery receipts, what keeps an agent from editing the bag count before syncing?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "satellite-scale-pings-reach-sunita",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote depot weigh-ins could reach district auditors without cell bars.",
+      "shift": "Falling costs for satellite-linked remote sensors make brief status reporting realistic far beyond fiber or reliable mobile towers. Recurring subscription budgets and physical tampering still decide whether signals stay trustworthy.",
+      "connection": "Sunita Devi often uncovers missing grain weeks after families have already skipped meals or borrowed emergency cash at steep interest. Satellite-linked summaries comparing depot stock against dispatched trucks could flag shortages in days — though a smart agent can still game a scale if nobody checks whether full bags actually went home.",
+      "question": "If a remote depot starts transmitting live weight totals to headquarters, what new tricks might appear on the shop floor right beside the scale?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-benefit-ledgers-expose-ghost-sacks",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Shared benefit ledgers could make ghost deliveries much harder to bury.",
+      "shift": "Simple transparent ledgers are shifting from speculative hype into ordinary civic procurement and aid tracking, allowing public auditors to cross-check dispatches against recorded payouts across every depot in a block.",
+      "connection": "Diverted grain sacks drain Jharkhand's monthly food rations before they ever reach eligible households. Clear, tamper-evident records from warehouse dispatch to forest village make altered paper registers stand out fast — yet digital transparency only empowers landless residents if totals are also posted plainly at the village square.",
+      "question": "How useful is a tamper-proof ledger at district headquarters to a forest household that cannot read the screen logging its own ration?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "auto-audit-flags-risk-freezing-quotas",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated fraud flags could catch crooked agents — or stall whole villages.",
+      "shift": "Narrow workflow agents increasingly automate routine cross-checks on timings, quantities, and repeat errors, routing unusual patterns straight to oversight staff. Rigid freezes triggered by messy rural data can accidentally hold up legitimate payouts.",
+      "connection": "Sunita's office would welcome fast alerts when one depot logs twenty identical failed scans at closing time or sells grain impossibly fast. Yet if an automated rule pauses an entire forest village's next delivery while auditors investigate a shady agent, hungry families pay the immediate price for somebody else's theft.",
+      "question": "When an audit system flags a suspicious depot mid-month, how do you stop leakage without freezing rations for innocent households?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "remote-clinic-links-spot-hunger-strain",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Local-language clinic tools could surface ration gaps through family health.",
+      "shift": "Hybrid remote consultations, maternal monitoring kits, and stronger open local-language clinical aids are helping rural health workers spot rising nutrition and pregnancy risks sooner — though blackouts and dead zones still limit reach.",
+      "connection": "In remote Jharkhand villages, a diverted monthly ration shows up first in skipped meals, tired mothers, and rising emergency debt long before complaints reach Sunita's desk. Better clinic links could give district auditors earlier health-side evidence of where food aid is failing — provided outreach protects families' privacy and reaches off-grid hamlets.",
+      "question": "If a village health worker notices three households losing weight after missed rations, how fast does that alert reach the welfare auditor?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "portable-ids-replace-single-biometrics",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable digital IDs could ease fingerprint lockouts — or exclude new groups.",
+      "shift": "More regions are piloting portable digital identity tools meant to let vulnerable residents claim services across offices. Because design choices remain political, poorly built enrollment rules can shut out the very households lacking documents or literacy.",
+      "connection": "Single-mode fingerprint scans fail farmworkers whose hands are worn smooth by manual labor, pushing genuine Jharkhand recipients out of the queue. Portable alternative credentials could offer a dignified fallback with fewer lockouts — unless enrollment requires trips to town offices or paperwork that landless forest families cannot easily produce.",
+      "question": "What happens to a manual laborer when replacing a flaky fingerprint scanner simply creates a new enrollment desk forty kilometers away?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "solar-depots-remove-blackout-excuse",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Cheaper solar backup could end power cuts that force depots back to paper.",
+      "shift": "Sliding battery costs and expanding solar capacity make full-day off-grid terminal power far more realistic for rural offices, reducing outages during peak service hours. Theft, dust, and maintenance budgets still determine uptime.",
+      "connection": "When an afternoon power cut kills a Jharkhand depot terminal while day laborers wait after work, staff switch to paper ledgers where ghost entries thrive. Reliable solar backup strips away one easy cover for unrecorded grain sales — while shortening long queues for families who cannot afford to lose a second day's wage returning tomorrow.",
+      "question": "Once a rural depot holds steady solar power all day, how much leakage actually stops and how much shifts to another step?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "private-depot-counts-protect-dignity",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Summary-only depot checks could curb theft without filming hungry queues.",
+      "shift": "Privacy-preserving sensing tools that aggregate counts locally allow offices to verify agreed operations without dumping raw camera footage or personal records online. Community agreement still decides what monitoring belongs in public spaces.",
+      "connection": "Forest villagers deserve accountability over public grain without having their poverty filmed, leaked, or broadcast on distant dashboards. On-device summaries confirming that sacks opened, weighed fairly, and matched monthly quotas let Sunita audit suspicious agents while preserving residents' dignity and guarding against local retaliation.",
+      "question": "How can a district prove ration fairness publicly without turning a village food queue into a permanent surveillance feed?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "shock-buffers-cushion-washed-out-months",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Standing shock funds could release backup aid before missed rations spark debt.",
+      "shift": "A few cooperating regions are establishing standing disaster-response funds tied to improved weather warnings. Coverage stays patchy and negotiated, yet transparent trigger rules can move emergency support faster during climate shocks.",
+      "connection": "When monsoon washouts stall grain trucks bound for Jharkhand's forest hamlets, landless families drop quickly into skipped meals and steep informal borrowing. Standing district buffers could cushion delayed shipments before debt takes hold — though even well-funded pools depend on honest last-mile delivery once tracks reopen.",
+      "question": "If emergency funds arrive on time after a flood, who verifies the extra rations actually reach the farthest hamlet rather than stopping at the highway?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "rugged-local-spares-survive-monsoon-dust",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Local spares and ultra-low-power readers could keep dusty depots running.",
+      "shift": "District microfactories producing critical small spares shorten repair waits after breakdowns, while niche ultra-low-power chips extend battery life on simple field devices. Periodic calibration still requires trusted field staff.",
+      "connection": "One cracked weigh-scale housing or jammed keypad cover can knock a Jharkhand ration shop offline for weeks, sending Sunita's oversight back to vulnerable paper logs. Rugged local replacements paired with low-power sensors cut hardware downtime through dusty summers and wet monsoons — narrowing the window when broken gear hides missing grain.",
+      "question": "When a village ration scale stays broken for three weeks, is that bad luck with parts or a convenient way to stop counting?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "digital-rights-need-plain-local-voice",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Audit records only help villagers who can read and contest them locally.",
+      "shift": "Even as digital tools become cheaper, uneven bandwidth, power, and literacy keep direct online access skewed toward wealthier towns. Hybrid local-language tutors help explain complex rules, though real accountability still needs human advocates.",
+      "connection": "Jharkhand's welfare system works only when forest families know their exact monthly grain entitlement and can safely question a short sack. Expanding local-language audio and community training could help residents check records themselves — ensuring digital upgrades do not turn a smartphone or literacy hurdle into a quiet new lockout.",
+      "question": "If every ration receipt goes digital, what guarantees a household without a smartphone or reading skills can still prove it was shortchanged?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    }
+  ]
+}

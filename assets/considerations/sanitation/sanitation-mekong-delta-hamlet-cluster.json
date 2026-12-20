@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "sanitation-mekong-delta-hamlet-cluster",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "flood-maps-steer-latrine-grants-first",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite flood maps might steer upgrade grants toward better-recorded hamlets.",
+      "shift": "As routine Earth observation becomes affordable for districts that can pay and act, provincial agencies may target sanitation subsidies using documented seasonal flood footprints while smaller, poorly mapped clusters wait longer for capital.",
+      "connection": "In Ben Tre, Nguyen Thi Lan already finds sewage in twelve of twenty shallow hand-pump wells after monsoon rains lift waste from unlined pits. If grant formulas reward communes that submit crisp annual flood records, scattered hamlets without local mapping staff could stay last in line for flood-safe toilets.",
+      "question": "How could a provincial program distinguish a hamlet safe from flooding from one whose overflowing pits simply lack records?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "faster-clinic-tests-pin-monsoon-diarrhea",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Same-day pathogen checks could tie wet-season diarrhea straight to flooded pits.",
+      "shift": "When equipped district clinics cut sample-to-sequence turnaround from days to hours, health staff can trace recurring outbreaks back to specific fecal pathogens before floodwaters recede. Trained specialists still have to interpret findings and explain them plainly.",
+      "connection": "Lan's hamlet cluster sees child diarrhea spike every wet season, yet families living ten meters from overflowing pit latrines often blame weather or spoiled meals when no fast test proves the link. Clear same-day clinic results could turn quiet tolerance of leaking pits into urgent demand for safer containment.",
+      "question": "What shifts in a hamlet meeting the week a clinic traces three children's illness directly to sewage from neighboring pits?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "offline-phone-guides-track-pit-levels",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Offline phone tools could help village aides log cloudy wells before rains peak.",
+      "shift": "Smaller on-device models make narrow offline checklists practical for field workers far from steady cell service, leaving final safety judgments and enforcement with certified staff. Humid heat and stale supplies still limit unattended field reliability.",
+      "connection": "Lan currently pulls cloudy test strips by hand across twenty scattered Ben Tre wells with no municipal sewer network anywhere nearby. Guided offline logs could help hamlet volunteers spot rising pit overflow sooner — though a screen that looks certain can mislead households if damp test strips quietly degrade.",
+      "question": "Which seasonal checks belong in a volunteer's offline log, and which still wait for Lan's own verification?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-alerts-outpace-pit-emptying",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Flood alerts might travel faster from distant hamlets than any emptying boat.",
+      "shift": "Cheaper satellite uplinks and clearer community radio-mesh rules let isolated delta sites send brief water-level and pit-overflow alerts without cell towers. Subscription upkeep and local response capacity still decide whether warnings lead to action.",
+      "connection": "When monsoon water pushes raw sewage out of Ben Tre's unlined pits straight toward shallow hand pumps, a warning only helps if households have somewhere dry to go or fuel to boil drinking water. Faster remote alerts without affordable desludging or sealed vaults risk becoming one more alarm families cannot act on.",
+      "question": "When a flooded hamlet gets two days' warning before pits spill toward wells, who actually has the cash or gear to respond?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-solar-eases-boiling-fuel-pinch",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Falling solar and battery costs could ease the fuel bill for boiling well water.",
+      "shift": "As utility and household solar paired with cheaper battery packs spread across leading regions, electricity becomes a more realistic hedge against costly wood and gas during high-risk seasons. Upfront financing and pack recycling remain uneven across poor communes.",
+      "connection": "Families in Lan's hamlets ration wood and gas when boiling contaminated shallow-well water every monsoon, leaving children exposed whenever household fuel runs tight. Cheaper solar power could soften that emergency burden and support on-site waste treatment — though it still does not replace stopping raw pit sewage from entering the aquifer.",
+      "question": "If electric boiling or treatment gets cheaper in sunny months, what happens during weeks of dense monsoon cloud cover?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "open-grant-ledgers-track-vault-vouchers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent voucher logs could reshape trust in rural latrine-upgrade grants.",
+      "shift": "As plain digital ledgers move into public procurement and aid payouts, provincial sponsors may require open records showing which households received materials, installation checks, and follow-up emptying support. Extra reporting still burdens small commune offices.",
+      "connection": "Upgraded latrines in wet Ben Tre hamlets are quickly abandoned if cheap construction leaves units cracked, smelly, or reliant on pricey outside pump trucks. Public voucher trails could curb quiet corner-cutting on seals and risers — or expose informal local bargains over whose plot gets upgraded first.",
+      "question": "What proof would hamlet families want inside an open grant record before trusting a new latrine program?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "telehealth-guides-wet-season-care",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Local-language remote clinics could cut monsoon emergencies while pits stay leaky.",
+      "shift": "Where mobile signal holds, hybrid telemedicine paired with stronger open local-language medical drafts helps rural health workers triage routine dehydration sooner. Blackouts during storms and human liability review still govern serious cases.",
+      "connection": "Recurring diarrhea from flooded wells drains Ben Tre clinics and stunts children's growth across Lan's hamlets. Quicker remote rehydration advice could keep more children out of danger during heavy rains — yet fewer frantic clinic nights can also cool urgency to replace unlined pit latrines beside drinking pumps.",
+      "question": "When better remote care softens the worst outbreaks, who keeps attention on the flooded pits causing them?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "vault-materials-outrun-delta-field-trials",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "New sealed-tank materials could hit vendor brochures ahead of wet-season proof.",
+      "shift": "Faster lab screening is likely to flood procurement catalogs with claims about lightweight composite vaults and odor-tight liners, even though real-world field testing still lags software predictions by years.",
+      "connection": "High water tables in the Mekong Delta already float or crack deep concrete septic tanks, leaving Lan's neighbors skeptical of costly upgrades that smell foul or fail after one flood. Buying unverified composite units before multi-monsoon delta trials risks burning limited village savings on another abandoned structure.",
+      "question": "How many wet seasons in shifting delta mud should a new latrine vault survive before a commune approves it?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "district-spares-keep-latrines-odor-free",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Small town workshops could supply vent caps and seals before units turn foul.",
+      "shift": "As more towns build agile microfactories for critical replacement spares after supply disruptions, rural maintenance teams can source sturdy fittings locally rather than letting equipment sit broken waiting on distant imports. Exact specifications still matter.",
+      "connection": "In Ben Tre hamlets, families quickly stop using upgraded toilets once warped seals, broken flaps, or missing vent screens let foul odors linger or rainwater sneak in. Fast access to durable local fittings gives households a real chance to keep flood-safe systems working — instead of reverting to leaky old pits.",
+      "question": "Which small broken part turns a clean hamlet toilet into one families quietly refuse to use?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "flood-twins-flag-high-water-closures",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "District flood models could prompt seasonal notices to close low-lying pits.",
+      "shift": "Partial district operational twins and patchy regional warning networks let authorities connect tide, rainfall, and drainage maps into multi-day advisories. Complete live replicas remain partial and political across rural jurisdictions.",
+      "connection": "Lan's hamlets sit low enough that every seasonal high water lifts raw waste straight toward shallow drinking pumps ten meters away. Earlier official notices could help households seal vents or switch to raised storage before floods crest — yet families will ignore shutdown advisories without safe backup toilets nearby.",
+      "question": "What happens when a provincial flood model tells a hamlet to stop using ground-level pits for a week with nowhere else to go?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "sludge-carbon-pitches-overpromise-buyers",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Carbon-removal credit pitches might outpace real buyers for hamlet sludge.",
+      "shift": "As engineered carbon removal and biochar pilots expand slowly, project promoters sometimes market local waste-stabilization ideas as reliable revenue streams, even though permanence verification and buyer demand remain narrow and niche.",
+      "connection": "Maintenance neglect haunts Ben Tre hamlets whenever safe sludge handling depends on outside emptying trucks families cannot afford. Promises that treated fecal sludge will pay for itself through carbon credits could lure communes into fragile financing unless steady pathogen testing and real local agricultural demand already exist.",
+      "question": "If outside carbon buyers vanish after year two, who pays to keep hamlet fecal sludge stabilized and safe?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032"
+      ]
+    },
+    {
+      "id": "low-power-well-checks-outpace-pit-care",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Season-long well sensors might beat the pace of practical pit maintenance.",
+      "shift": "Ultra-low-power sensing chips expand niche environmental monitors that run long stretches on tiny batteries, while rugged general-purpose robots for messy, unstructured outdoor chores stay well beyond ordinary budgets.",
+      "connection": "Nguyen Thi Lan could eventually see red contamination lights run all monsoon across Ben Tre's shallow hand pumps without constant battery swaps. Yet alerting families that sewage has arrived solves nothing unless physical emptying, vault sealing, and odor-free upkeep stay manageable for ordinary villagers without expensive outside trucks.",
+      "question": "When a red pump alert lasts three weeks of monsoon rain, does it help Lan's hamlets or just exhaust trust in monitoring?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

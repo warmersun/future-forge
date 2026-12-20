@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "weather-plumas-ridge-forestry-dispatch",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "satellite-risk-scores-shift-timber-insurance",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Live satellite canopy maps could reshape mountain homeowner insurance.",
+      "shift": "As denser constellations make near-real-time environmental monitoring routine for districts and insurers that pay for feeds, risk scores for fuel dryness and clearing may shift season by season instead of every few years.",
+      "connection": "Rural mountain towns tucked beneath Plumas Ridge timberlands already face tight insurance renewals. Frequent aerial views could reward neighborhoods that clear brush promptly — or price older cabins and small ranches out of coverage long before a dry-lightning storm hits.",
+      "question": "When insurers can inspect ridge brush from orbit every week, who helps low-income mountain residents keep their policies?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-ridge-mesh-spots-night-smoke",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "On-device detectors and radio meshes might flag canyon smoke offline.",
+      "shift": "Smaller edge models and clearer community mesh rules make it realistic for remote environmental sensors to flag narrow heat or smoke changes without constant cell service. Human staff still have to verify false alarms like evening campfires.",
+      "connection": "Steep Plumas canyons cut off wireless bars while evening dry lightning leaves unseen smoldering duff hidden under forest canopies. Local alerts across rugged ridges could cut Devon Brooks's overnight blind spot — if crews aren't buried by false pings every windy dusk.",
+      "question": "How many false evening alerts can a tired rural dispatch room absorb before crews start second-guessing a real lightning hold?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "accountability-rules-keep-night-aircraft-held",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automation gains may speed strike triage without lifting night bans.",
+      "shift": "Supervised autonomy remains the honest norm through the late 2020s, allowing narrow workflows to sort sensor queues and dispatch logs while keeping named humans responsible for safety-critical flight calls.",
+      "connection": "Grounded night air tankers leave Plumas Ridge exposed between sunset and dawn because dark canyon turbulence and heavy smoke remain deadly for crewed planes. Faster ranking software could cut desk delays, yet aviation review rules still leave an overnight physical containment gap.",
+      "question": "Who signs off on an automated ignition check in a dark canyon when no pilot is allowed to fly up and look?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "satellite-iot-reaches-roadless-timber-ridges",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote ridge sensors could phone home without building canyon towers.",
+      "shift": "Affordable satellite uplinks widen environmental sensing far beyond fiber and cellular corridors. Heavy winter weather, tree cover, and ongoing subscription fees still govern which remote stations survive more than one fire season.",
+      "connection": "Unpaved fire roads above Plumas Ridge take crews hours to climb after a dry-lightning cluster strikes at dusk. Direct ridge-to-orbit pings could show which canyon pocket is heating up at midnight — provided county budgets keep covering link fees through dry summers.",
+      "question": "Which remote timber ridges stay monitored when a tight county budget can only pay satellite fees for half the district?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "hybrid-drills-expand-seasonal-dispatch-pool",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Hybrid training tools could onboard seasonal fire spotters faster.",
+      "shift": "Where hybrid tutoring spreads alongside cheaper portable battery packs, rural stations can train seasonal workers on sensor troubleshooting and dispatch checklists off-grid — though field qualification and canyon judgment still demand experienced mentors.",
+      "connection": "Back-to-back wildfire deployments exhaust thin rural crews around Plumas Ridge each summer. Broader seasonal onboarding could relieve overnight watch desks and battery swaps on distant lookouts, easing fatigue without replacing veteran battalion chiefs.",
+      "question": "Which night-watch tasks can a newly trained seasonal spotter take over safely, and which still demand years on the ridge?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "open-robot-kits-ease-steep-hose-hauls",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Repairable supply robots might cut crew exhaustion on steep fire roads.",
+      "shift": "Shared open robotics designs reduce the cost of narrow field helpers such as tracked pack carriers or line-prep kits. Safety certification near heat and falling timber still slows routine use outside controlled roads.",
+      "connection": "Climbing steep Plumas timber trails overnight drains rural crews long before dawn winds whip sparks into crown fires. Locally maintained load-haulers could spare exhausted firefighters heavy gear runs — yet broken axles on rocky switchbacks still force crews back to carrying packs.",
+      "question": "When a steep canyon trail takes hours to climb, what gear load matters most to take off a firefighter's back?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "downwind-health-data-widens-smoke-politics",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Downwind health alerts could pull distant cities into ridge fire choices.",
+      "shift": "As continuous wearable monitoring and local-language clinical aids become routine for respiratory patients, clinics far downwind can link asthma flare-ups to fine-particulate smoke plumes faster than seasonal public-health reports.",
+      "connection": "Runaway Plumas megafires push hazardous smoke across distant cities for weeks. Real-time clinic demand hundreds of miles away could unlock bigger prevention funds — or heighten pressure on Devon Brooks to suppress small ridges aggressively even when terrain risks exhausted crews.",
+      "question": "How does dispatch balance safety on steep local canyons when clinics hundreds of miles downwind feel the smoke within hours?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "new-retardants-wait-on-watershed-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Eco-safe fire gels could take years to clear creek protection tests.",
+      "shift": "Digital materials screening accelerates shortlists for novel retardants and ember-blocking gels, while aquatic toxicity testing and real field validation keep new formulas years behind vendor marketing.",
+      "connection": "Plumas Ridge protects steep timber watersheds feeding downstream California towns and salmon creeks. Environmental objections to conventional retardants already complicate drops near waterways, yet unproven chemical substitutes risk delaying fast initial attack or harming drinking water.",
+      "question": "Who decides when a newer, greener fire retardant is proven safe enough to drop over a town's drinking watershed?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "canyon-twins-turn-triage-into-public-choice",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Operational fire models might turn ridge triage into tense town debates.",
+      "shift": "Partial district models can join wind, fuel, and sensor layers to test which ignitions threaten roads and settlements first. Incomplete data and political friction still shape which priorities communities accept.",
+      "connection": "When a dry evening sparks dozens of ridges across Plumas, Devon's dispatch already has to decide which tiny smoldering fires get crews before dawn. Shared wind-and-fuel maps could sharpen rankings while exposing hard trade-offs when a smaller canyon sits behind a larger town in the queue.",
+      "question": "What happens in a rural county when a shared forecast visibly puts one mountain hamlet behind another for overnight crews?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "local-spares-keep-night-sensors-flying",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops could keep scarce thermal gear running all siege.",
+      "shift": "Short-run microfactories for critical spares and denser battery packs reduce wait times for field equipment, though high capital costs still keep premium packs scarce in smaller rural agencies.",
+      "connection": "During multi-week dry-lightning sieges, Plumas Ridge cannot afford to bench a thermal camera mount or relay box for a month over one cracked casing. Faster local spares keep night watch alive — even while rural budgets still stretch to afford the newest denser batteries.",
+      "question": "Which broken field part shuts down night detection fastest at a rural fire station during a week of back-to-back lightning?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "carbon-stakes-reshape-ridge-fuel-rules",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Slow carbon-removal scale raises the stakes on keeping timber standing.",
+      "shift": "As engineered carbon removal stays niche and early regional warning meshes link cooperating agencies, governments put heavier scrutiny on wildfire losses and verifiable fuel-thinning records across forest watersheds.",
+      "connection": "Forestry dispatchers in Northern California already juggle protecting towns from crown fires alongside strict timber and smoke-emission rules. Tighter cross-state smoke accounting could steer more fuel-reduction money to Plumas Ridge — or slow controlled burns whenever downwind air looks hazy.",
+      "question": "When standing forests carry heavier carbon value, who absorbs the liability for a controlled burn that escapes or smokes out a valley?",
+      "sourceIds": [
+        "trend:engineered-removal-pilots:carbon-removal-2032",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "semi-autonomous-dozers-still-heed-wind-veterans",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Automated line crews may cut fatigue without replacing ridge judgment.",
+      "shift": "Ultra-low-power niche sensors paired with semi-autonomous heavy machines extend sustained disaster work under human command, yet chaotic field conditions still keep unsupervised swarms firmly in fiction.",
+      "connection": "At Plumas Ridge, midnight downslope winds can turn a quiet smoldering pocket into a racing crown fire in minutes. Long-lived sensors and crew-led machines could shoulder exhausting grunt work, but calling when a steep canyon is no longer survivable still falls to experienced chiefs.",
+      "question": "What keeps an experienced battalion chief essential on a night line even when machines can push dirt and watch heat nonstop?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

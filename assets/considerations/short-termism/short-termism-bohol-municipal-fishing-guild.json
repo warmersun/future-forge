@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "short-termism-bohol-municipal-fishing-guild",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "coastal-eo-makes-bay-activity-harder-to-hide",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Frequent coastal imagery could spotlight crowded spawning shallows.",
+      "shift": "Denser Earth observation constellations make near-real-time environmental monitoring routine for local agencies and buyers that can pay and act, reducing blind spots over coastal waters and fishing corridors.",
+      "connection": "Danilo Reyes's sixty small-boat fishers face a classic trap: if one captain switches to wider mesh to protect baby fish, neighbors net them anyway. Clearer bay-wide imagery could make shared spawning pauses easier for provincial buyers to verify — unless enforcement targets indebted municipal outriggers while larger outside boats slip past scrutiny.",
+      "question": "If satellite maps show who enters Bohol's spawning shallows, do indebted guild crews feel protected by fair rules or singled out first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-catch-logs-speed-up-dockside-grading",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline dock checks could verify fish size before morning ice melts.",
+      "shift": "Smaller on-device chips make narrow offline assistants usable where cell service is patchy, keeping human operators accountable for final sign-off and exception handling.",
+      "connection": "At Bohol's morning fish dock, crates of palm-sized juvenile fish move fast before heat spoils them, leaving little time for paper disputes over net mesh or catch quality. Quick offline size logs could help honest guild captains prove adult catch and claim better prices — though crews owing steep monthly engine loans may push back if checks feel like surveillance.",
+      "question": "When a dockside check takes five minutes before fish sell, who trusts the tally enough to stop cheating?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "radio-mesh-and-sat-beacons-cut-solo-fuel-burn",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Shared coastal alerts could trim wasted fuel trips on empty water.",
+      "shift": "Clearer community mesh rules and cheaper satellite uplinks make remote weather and environmental buoys practical far from fiber, though upkeep and subscription fees decide who stays connected.",
+      "connection": "Every fruitless trip out of Bohol Bay burns borrowed diesel money that pushes Danilo's members closer to missing monthly installments and losing their engines. Pooling local wind, current, and buoy updates across the sixty boats could cut wasted fuel runs — easing weekly loan stress if maintenance costs stay within reach of small crews.",
+      "question": "Does a shared sea-state network save fuel for every indebted boat, or only for the captains who can keep their radios paid up?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "solar-power-drops-ice-and-battery-costs",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Cheaper solar ice could turn fewer big fish into the same weekly cash.",
+      "shift": "Sliding battery costs and expanding solar paired with storage cut daytime-to-evening electricity prices where grids and financing align, though poorer coastal towns still face upfront capital hurdles.",
+      "connection": "Because Bohol catches spoil fast in tropical heat, crews often accept discount prices from dockside buyers and chase extra juvenile volume just to cover monthly engine loans. Lower-cost solar-plus-battery power for harbor ice boxes could let fishers hold fewer, larger fish for better prices — unless private lenders own the coolers and capture the margin.",
+      "question": "When cheaper harbor cooling lifts fish prices, how much of that extra peso stays with the boat crew instead of the ice-locker owner?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "buyer-ledgers-reward-proven-adult-catch",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Resort buyers might pay extra for logged adult catch — squeezing informal stalls.",
+      "shift": "Transparent supply ledgers are shifting from hype to ordinary procurement rails, letting wholesalers and institutions trace verified sourcing without speculative token schemes.",
+      "connection": "If Bohol resorts and city restaurants begin requiring timestamped proof of mature, wider-mesh catch, Danilo's guild could earn higher per-kilo revenue that pays engine loans without stripping the bay's breeding stock. Yet casual dockside vendors and indebted boats outside the registry could get pushed down to rock-bottom prices for unsorted crates.",
+      "question": "When premium buyers demand digital catch proof, what happens to the smallest indebted boats that sell off the beach for fast cash?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-alt-proteins-test-cheap-bait-prices",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Lower-cost protein substitutes could cut the payoff on tiny juvenile catch.",
+      "shift": "Plant and fermentation-based proteins are reaching price parity in more institutional kitchens, softening demand for some low-cost protein commodities even without replacing traditional diets.",
+      "connection": "A share of palm-sized juvenile fish pulled from Bohol waters ends up priced cheaply as bulk filler or feed. If regional kitchens and processors shift toward cheaper plant or fermentation inputs, dockside prices for immature fish could soften — discouraging fine-mesh harvesting over time while squeezing cash-strapped crews who still owe fixed monthly loan bills.",
+      "question": "If bulk demand for tiny fish cools faster than breeding stocks rebound, what bridges the weekly income gap for boat owners?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "shared-disaster-funds-model-fast-rest-payouts",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable IDs and pooled funds could keep rest-season stipends ahead of repossession.",
+      "shift": "Standing transparent response funds and portable digital ID pilots make faster direct household payouts feasible in cooperating regions, though political exclusion determines who actually gets enrolled.",
+      "connection": "Under Bohol's two-missed-installments rule, lenders seize boat engines before any slow government grant arrives. Digital rosters tied to rapid rest-season payouts could replace lost weekly income while young fish spawn — yet unrecorded deckhands, migrating crews, and women who sort and dry fish risk being left off the payout list.",
+      "question": "If a rest-season stipend goes only to registered engine owners, who feeds the hired deckhands and shore workers during the pause?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "privacy-tools-calm-fears-of-boat-tracking",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Anonymous bay totals could build fair rules without exposing secret fishing spots.",
+      "shift": "On-device aggregation lets environmental and traffic monitors publish agreed summary counts without dumping raw tracks or video, lowering resistance — though community consent remains essential.",
+      "connection": "Small-boat captains in Bohol guard productive reefs fiercely and worry that lenders or rivals will exploit live boat-tracking data. Sharing aggregated bay-wide catch-size and rest-zone summaries instead of individual routes could let Danilo's guild verify everyone is playing fair without turning personal livelihoods into public property.",
+      "question": "How much bay-wide detail do neighbors need to trust a rest pause without exposing the exact reef each captain relies on?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "microfactories-supply-engine-parts-without-loans",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local spare-part shops could cut emergency repair borrowing at the dock.",
+      "shift": "Town microfactories are emerging to produce approved critical replacement spares quickly after disruptions, shrinking wait times even though heavy precision engines still rely on factory supply chains.",
+      "connection": "For Bohol boat owners living without savings, one cracked impeller or steering bracket forces an emergency loan from the same informal lenders who threaten engine seizure. Faster local fabrication of marine fittings trims idle days that wreck monthly repayment schedules — though major engine rebuilds still carry heavy cash risk.",
+      "question": "How often is it a broken part and a week off the water — not a bad catch — that pushes a boat owner into fine-mesh fishing?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "island-tidal-pilots-stay-limited-to-strong-sites",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Harbor marine energy won't soon drop diesel costs at every fishing dock.",
+      "shift": "Tidal and sheltered harbor wave projects are proving useful only at select island sites with unusually strong resources and tough storm engineering — never as a universal coastal electricity supply.",
+      "connection": "Bohol fishing guilds hoping nearby marine-power headlines mean cheap harbor charging or free ice-plant electricity will likely wait much longer. Most small-boat docks will still face ordinary grid tariffs and diesel pump prices, keeping monthly fuel repayments firmly in charge of how hard crews push juvenile stocks.",
+      "question": "While headline marine power stays limited to a few strong sites, which ordinary cost cuts can actually ease fuel debt at Bohol's dock?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:wave-power-harbors:wave-power-harbors-2032",
+        "trend:tidal-island-power:marine-energy-2033"
+      ]
+    },
+    {
+      "id": "regional-warning-mesh-reshapes-typhoon-debt",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Better storm alerts could save hulls even while loan clocks keep running.",
+      "shift": "Patchy global early-warning networks are improving shared climate alerts among cooperating regions, yet physical and financial response remains far from automatic.",
+      "connection": "Earlier typhoon warnings give Danilo's sixty boats precious extra hours to haul engines and hulls above storm surge, preventing total losses that bury families under years of replacement debt. Yet a safer harbor week still earns zero pesos — leaving owners bargaining directly with local lenders over storm-forced missed installments.",
+      "question": "If storm forecasts save the boat but halt fishing for ten days, who decides whether the lender pauses the monthly payment clock?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "coastal-seafood-and-battery-hype-stay-niche",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Lab-grown meat and dense batteries still won't rescue small coastal fleets.",
+      "shift": "Limited approvals and high energy keep cultured meat niche, while denser solid-state battery packs scale past pilots at capital costs that remain steep for poorer grids and small operators.",
+      "connection": "Even late into the decade, distant lab-grown protein won't meaningfully take market pressure off wild Bohol reef fish, and next-generation battery packs will stay too expensive to swap out financed diesel outriggers overnight. Protecting young breeding fish still comes down to local debt terms, cold storage, and fair bay-wide rules.",
+      "question": "Once distant tech rescues stay out of reach, what keeps sixty competing Bohol captains from reverting to fine mesh during the next dry pinch?",
+      "sourceIds": [
+        "cultured-meat-scale-2032",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    }
+  ]
+}

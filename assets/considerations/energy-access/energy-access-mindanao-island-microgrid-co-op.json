@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "energy-access-mindanao-island-microgrid-co-op",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "storm-links-keep-outages-visible",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Outer islands could report fuel runs dry even when typhoon winds drop towers.",
+      "shift": "Cheaper satellite uplinks for small gauges and clearer community radio-mesh rules let isolated communities share brief outage and fuel status messages without relying on fragile mobile towers. Physical shipping delays still govern when diesel barges arrive.",
+      "connection": "At the Mindanao Island Microgrid Co-op in Surigao, Mateo Cruz cuts power to twelve hours a day whenever storms halt fuel boats or diesel prices double. Faster island-to-province reporting could warn fish cold stores and clinics before tanks hit empty — though a clear signal still cannot move a barge through typhoon seas.",
+      "question": "When an outer island warns the mainland days before fuel runs out, what decides whether a storm-delayed boat prioritizes power over food?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-shift-cold-store-bargaining",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Big fish buyers going off-grid could leave the island co-op short of cash.",
+      "shift": "Falling battery prices make private backup storage realistic for commercial buyers with upfront capital first. When anchor customers reduce utility purchases during expensive hours, small community grids can lose their steadiest revenue base.",
+      "connection": "Mateo's co-op balances shrinking diesel budgets across families, schools, clinics, and local fish cold stores. If the wealthiest seafood dealers buy private solar-plus-battery rigs and leave the rationed twelve-hour grid, fixed generator and line costs fall even more heavily on island households that already struggle with utility bills.",
+      "question": "If the co-op's biggest customers can afford their own evening storage, who carries the upkeep bill for the town's poles and clinic line?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "automated-billing-tests-trust-in-rationing",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated arrears notices feel harsher during twelve-hour blackouts.",
+      "shift": "Narrow workflow assistants increasingly manage routine utility reminders, load logs, and billing exceptions while keeping humans on sensitive disputes. Lean cooperatives save staff time, yet impersonal cutoffs can quickly erode neighborhood goodwill.",
+      "connection": "In Surigao's outer islands, Mateo flips switches off at dusk because fuel spikes pushed the co-op toward bankruptcy — not because families want to skip bills. Automated late-payment warnings could speed collections and stabilize cash flow, or spark angry pushback if neighbors lose discretion during bad fishing weeks.",
+      "question": "During a month of rationed power and high tariffs, when does a human conversation protect a co-op better than automated billing?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "black-start-controls-cut-storm-recovery",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Steadier renewable controls could restart island feeders without diesel spin-up.",
+      "shift": "As grid-forming inverters spread into smaller renewable systems, local microgrids gain better odds of riding through sudden cloud swings and restarting after outages without leaning on a constantly idling fossil generator.",
+      "connection": "Right now, adding plain solar panels on Mateo's Mindanao island leaves the weak grid unstable whenever tropical clouds sweep overhead, forcing noisy diesel backups to stay online. More resilient local controls open a realistic path to drop diesel idling — once local technicians are trained to maintain unfamiliar electronics safely.",
+      "question": "What keeps an island co-op tied to idling diesel backup even after solar becomes cheaper during bright hours?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "solar-glut-midday-deficit-at-dusk",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheap noon power still leaves island clinics and homes dark at dusk.",
+      "shift": "Solar buildout scales sharply in well-connected regions while hydrogen remains confined to niche heavy fleets, keeping local electricity tied to balancing sunny midday surpluses against stubborn evening demand.",
+      "connection": "Even as solar prices fall around Surigao, Mateo's sharpest crisis hits right at dusk when families cook, schools close late, and fish cold stores must hold temperature through humid tropical nights. Without enough storage or daytime pre-cooling routines, abundant noon electrons still end in twelve-hour evening rationing.",
+      "question": "How would daily routines at island docks and schools shift if electricity were plentiful at noon and rationed after sunset?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:emerging-energy-limits:hydrogen-buses-2029"
+      ]
+    },
+    {
+      "id": "open-ledgers-unlock-typhoon-relief-loans",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Pooled storm funds could steady co-op cash — in exchange for open books.",
+      "shift": "As transparent procurement ledgers and rare standing regional disaster funds emerge, lenders and provincial agencies may back struggling local utilities after fuel or storm shocks when every invoice and fuel transfer stays openly auditable.",
+      "connection": "High shipping costs and typhoon weeks have pushed the Mindanao Island Microgrid Co-op dangerously close to insolvency. Access to standing bridge funds could keep town switches on without doubling family tariffs overnight — though open spending audits also expose informal side deals and fuel shrinkage inside small island depots.",
+      "question": "Would island ratepayers and board members both welcome transparent fuel records if it meant qualifying for lower-cost storm relief?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "island-power-pilots-raise-local-hopes",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Tidal and geothermal pilots elsewhere could stall practical island upgrades.",
+      "shift": "A few islands run promising tidal-plus-storage pilots and deeper geothermal drilling expands beyond classic basins, yet both options stay sharply site- and capital-limited rather than becoming turnkey defaults for small coastal towns.",
+      "connection": "After years of brutal diesel price swings, local officials around Surigao may press Mateo to wait for grand tidal or subterranean energy grants instead of backing incremental solar and storage fixes. Holding out for geology or currents a small island may lack costs town cold stores and evening clinics another cycle of rationing.",
+      "question": "When neighboring islands headline a flashy energy pilot, how does a struggling co-op resist delaying less glamorous upgrades it needs now?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:deeper-geothermal:geothermal-drill-2029"
+      ]
+    },
+    {
+      "id": "earlier-typhoon-tracks-reshape-dock-fuel",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Sharper storm forecasts give docks lead time — and spark pre-storm rushes.",
+      "shift": "Near-real-time coastal observation and patchwork regional early-warning networks give cooperating districts earlier notice of heavy squalls and high seas, though response capacity still varies widely between rich ports and outer islands.",
+      "connection": "For Mateo's island co-op, a week of typhoon swells halts shipped diesel altogether while fish catches back up on the pier. Extra warning days let cold-store operators freeze down early and barge crews unload ahead of rough waves — yet sudden hoarding spikes can empty town fuel drums faster before the storm even lands.",
+      "question": "When every dock sees a typhoon coming five days out, how does a co-op share scarce fuel and cold-store space before winds arrive?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "regional-spares-trim-post-typhoon-downtime",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Mainland parts hubs could shorten storm blackouts on outer islands.",
+      "shift": "Small coastal microfactories producing approved mechanical spares and hybrid technical courses help provincial towns replace corroded mounts, fan shrouds, and seals in days instead of waiting months for imported kits. Electrical certification still governs safety parts.",
+      "connection": "Salt spray and typhoon gusts wear down island poles, enclosures, and generator cooling parts fast around Surigao, pushing Mateo's insolvent co-op into repeated long shutdowns. Faster local fabrication cuts downtime after storms — though trained young island mechanics often leave for better-paying mainland utility jobs.",
+      "question": "What keeps a newly trained island grid mechanic working in Surigao instead of moving to a wealthier mainland utility?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "daytime-water-and-ice-compete-for-power",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Island water makers and fish freezers may compete for the same sunny hours.",
+      "shift": "As multi-hour storage mixes mature and more coastal towns move solar-linked brackish water treatment from pilots to programs, daytime electricity finds eager new buyers alongside familiar cold-storage loads — with energy and brine limits still tight.",
+      "connection": "A Surigao island co-op struggling to stay solvent welcomes paying daytime customers to absorb solar output without burning diesel. Yet during overcast monsoon weeks, Mateo's operators could face hard priority calls between desalinating drinking water, keeping fish cold stores frozen, and leaving charge for evening clinic lights.",
+      "question": "When three overcast days squeeze an island microgrid, who decides whether drinking water or the week's fish catch gets priority?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:solar-grid-scale:desal-solar-2030"
+      ]
+    },
+    {
+      "id": "storm-survival-limits-coastal-wave-bets",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Working wave harbors elsewhere still struggle against typhoon-belt seas.",
+      "shift": "A handful of sheltered harbor wave-power projects and site-limited marine turbines demonstrate steady output on predictable coasts, yet harsh storm maintenance keeps ocean energy far from a default choice for exposed archipelagos.",
+      "connection": "In Surigao's outer islands, storm weeks already sever fuel shipping and batter exposed hardware. Even if successful harbor projects draw regional media praise, committing a nearly bankrupt co-op to untested marine equipment invites costly storm damage instead of reinforcing dependable, bolted-down local power.",
+      "question": "What proof of typhoon survival should an outer-island co-op demand before betting public tariffs on ocean-based power?",
+      "sourceIds": [
+        "trend:wave-power-harbors:wave-power-harbors-2032",
+        "trend:tidal-island-power:marine-energy-2033"
+      ]
+    },
+    {
+      "id": "mainland-baseload-leaves-outer-islands-behind",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "New mainland reactors and smart tools widen the gap with small islands.",
+      "shift": "First commercial modular reactors appear in wealthier jurisdictions where licensing and public trust align, while unequal compute, power, and skills keep advanced forecasting concentrated inside major utility hubs.",
+      "connection": "As larger mainland grids talk about firm modular power and automated load dispatch, small outer-island co-ops near Surigao still negotiate diesel barges, aging distribution lines, and thin family budgets. Even cheap cloud planning tools help little if the co-op lacks steady broadband, trained analysts, or money to act on forecasts.",
+      "question": "When mainland utilities advance toward firmer power and richer tools, who funds the transition for small islands too tiny for big plants?",
+      "sourceIds": [
+        "trend:modular-nuclear-power:smr-first-power-2032",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

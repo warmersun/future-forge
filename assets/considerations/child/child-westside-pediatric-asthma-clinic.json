@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "child-westside-pediatric-asthma-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "automated-permit-checks-squeeze-old-rentals",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Automated paperwork checks might flag lead-risk rentals before repairs begin.",
+      "shift": "As narrow workflow agents handle permit cross-checks, insurance files, and compliance forms, insurers and lenders may freeze coverage or renewals on older rentals with missing inspection records.",
+      "connection": "Westside Detroit families already fear retaliation or sudden lease loss if they speak up about peeling paint and mold. Automated flags sent straight to landlords or insurers could spark faster repair pressure — or tempt owners to push out low-income tenants rather than pay abatement bills.",
+      "question": "When an automated check flags an older apartment for missing lead records, who steps in to make sure the family stays housed?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "roof-moisture-maps-spot-damp-blocks-without-names",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Satellite moisture maps could steer city inspectors without naming scared tenants.",
+      "shift": "Denser satellite imagery makes near-real-time roof and flood-extent mapping affordable for cities that budget for analysis and follow-up.",
+      "connection": "Dr. Tanya Brooks sees children cycle back with asthma flares from damp walls that families hesitate to report out of eviction fear. Citywide moisture maps could point Detroit repair grants toward leaky Westside blocks early without forcing a single parent to put their lease on the line.",
+      "question": "How differently do city inspections work when damp roofs show up from above instead of waiting for a tenant to risk complaining?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "telehealth-calms-midnight-flares-not-walls",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote asthma visits could save ER trips while leaving mold inside the walls.",
+      "shift": "Hybrid telemedicine with supervised staff review lets clinics handle routine adjustments and follow-ups remotely where home connectivity holds.",
+      "connection": "Parents at Westside Pediatric Asthma Clinic lose sleep and hourly wages rushing children to emergency rooms during midnight breathing crises. Faster remote inhaler coaching eases the immediate scare — yet it can quietly mask how often Detroit rentals are forcing kids to breathe mold spores.",
+      "question": "If remote visits keep more children out of the ER, does urgency to fix damp Detroit rentals grow weaker or sharper?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "private-home-monitors-spark-records-fights",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Continuous home sensors could prove mold triggers — and spark privacy fights.",
+      "shift": "Wearable asthma tracking and privacy-preserving on-device aggregation let programs measure environmental patterns without streaming raw video, though consent and legal access remain contested.",
+      "connection": "Without hard proof, landlords can dismiss Dr. Tanya Brooks's patients' wheezing as seasonal allergies. Aggregate dampness and dust readings could give families leverage with Detroit housing officials — yet renters may resist plug-in sensors if they fear insurers or courts could subpoena the logs.",
+      "question": "Who should be allowed to see readings from a child's bedroom sensor — the pediatrician, the city, the landlord, or only the parent?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "new-sealants-face-past-paint-over-skepticism",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Lab-screened sealants could win slow trust after decades of cheap paint-overs.",
+      "shift": "Faster digital materials screening accelerates candidate anti-mold coatings and encapsulating barriers, though field durability and pilot manufacturing still lag behind models.",
+      "connection": "Detroit parents have watched flaking lead paint get slapped over with cheap layers that peel right back open in humid bedrooms. Even promising new encapsulating sealants face heavy skepticism from Dr. Tanya Brooks and Westside tenants until long-term indoor safety and breathability are proven.",
+      "question": "What separates a truly lasting lead-sealing coating from another quick paint job that buys a landlord one quiet year?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "public-repair-ledgers-verify-grant-work",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open grant ledgers might prove whether lead repair money fixed the home.",
+      "shift": "Simple public ledgers spread through civic procurement, tying grant payouts to verifiable inspection and completion milestones rather than opaque upfront promises.",
+      "connection": "Full lead stripping takes months to schedule and costs thousands, leaving Westside families wondering where city abatement funds go. Public completion logs could help clinics and tenants check that subsidized work actually passed clearance — while drawing pushback from owners wary of public records.",
+      "question": "Would public proof of completed repairs make a fearful renter more willing to enroll an apartment in a city grant program?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "temp-housing-pilots-test-lease-trust",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Faster relocation paperwork still stalls if families fear losing cheap leases.",
+      "shift": "Portable digital IDs and modular temporary-housing pilots streamline crisis benefits where funding and legitimacy align, though political rules govern who is protected.",
+      "connection": "Lead abatement often demands moving young children out while walls are stripped and cleaned. Even if Detroit speeds up temporary vouchers and clean short-stay units, Westside parents will hesitate to leave if they suspect a landlord might never hand the keys back at the same rent.",
+      "question": "What promise matters more to a family during home abatement: a faster temporary room, or a guaranteed return to an affordable lease?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "city-twins-connect-clinic-spikes-to-blocks",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared district models could tie ER asthma spikes to aging housing stock.",
+      "shift": "Partial city operational twins combine flood, building, and service data for district planning, though live replicas remain incomplete and shaped by local politics.",
+      "connection": "Right now, Dr. Tanya Brooks treats one child's lungs at a time while hidden plumbing leaks affect entire Detroit apartment corridors. Linking ER visit patterns to older flood-prone blocks could push repair grants upstream — unless political disputes over neighborhood labels stall investment.",
+      "question": "When a city map flags a whole apartment block as high risk, does it bring faster repair cash or higher insurance rates first?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "inspection-assistants-trim-desk-backlog",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Multimodal office tools could clear city inspection files without speeding landlords.",
+      "shift": "Vision-and-text agents operating in supervised offices automate photo sorting, lab intake, and violation drafting while leaving field enforcement to human staff.",
+      "connection": "City home inspections in Detroit take months, leaving toddlers sleeping beside flaking paint while blood-lead paperwork waits in office queues. Faster file processing can cut administrative weeks — yet a crisper violation letter still cannot force a reluctant owner to pick up a wrench.",
+      "question": "How much of Detroit's months-long lead delay happens in the paperwork queue, and how much happens after a notice hits the landlord's desk?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-parts-help-seal-freeze-thaw-leaks",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops could speed leak fixes while winter tests every seal.",
+      "shift": "Town-scale microfactories supply critical spare fittings faster, even as field validation still lags behind faster lab proposals for new sealants and materials.",
+      "connection": "Michigan freeze-thaw cycles crack older pipes and window frames behind cheap Westside drywall, feeding hidden mold every spring. Faster access to durable local fittings cuts waiting time for small repair crews — provided materials actually survive Detroit winters instead of failing inside one year.",
+      "question": "How do cash-strapped landlords and renters tell which quick winter leak fix will still hold dry when spring thaw hits?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "home-robots-skip-cramped-older-rentals",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Household helper robots serve tidy suburbs while old rentals stay manual.",
+      "shift": "Better home robots handle bounded chores mainly in controlled, predictable layouts, keeping general unsupervised upkeep out of reach for messy older spaces.",
+      "connection": "Wealthier families may automate routine HEPA vacuuming and dusting to keep indoor allergens down. In cramped older Detroit rentals with cracked radiators, uneven floors, and peeling trim, keeping lead dust out of a toddler's hands still rests on exhausted caregivers and funded human repair crews.",
+      "question": "When home tech makes dust control effortless in newer houses, what keeps indoor safety gaps from widening for kids in older rentals?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "nanotech-headlines-overshadow-paint-removal",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Dazzling medical nanotech talk risks eclipsing plain lead-paint cleanup.",
+      "shift": "Nanoscale tools sharpen real sensors and manufacturing, while autonomous medical nanobot swarms that promise effortless cures remain speculative.",
+      "connection": "Dr. Tanya Brooks knows Westside children do not need miraculous future treatments to avoid lifelong learning harm from lead — they need dust-free windowsills, dry walls, and safe bedrooms. Chasing futuristic health headlines risks leaving ordinary abatement budgets unfunded for another school cohort.",
+      "question": "What keeps city leaders funding unglamorous dust cleanup and dry pipes when flashy future-medicine headlines steal the room?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

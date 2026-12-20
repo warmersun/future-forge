@@ -1,0 +1,162 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "mideast-blue-line-joint-monitoring-post",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-village-meshes-speed-early-alerts",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Local radio meshes could carry night reports when cell towers go quiet.",
+      "shift": "Clearer governance rules for community mesh networks and smaller offline edge tools make basic local reporting more viable during power cuts or jammed links, though without free global reach.",
+      "connection": "Near the Blue Line, nighttime explosions leave frontier farming villages cut off while unarmed observers wait until daylight to travel safely. Local offline relay notes could shorten Amira Khoury's blind first hour — yet unverified neighborhood messages traveling ahead of observers can also inflame rumors before dawn.",
+      "question": "How can village councils relay urgent safety news during an outage without spreading unconfirmed blame across the valley?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "automated-triage-pressures-first-hour-calls",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Fast alert sorting could tempt tense commanders to skip human review.",
+      "shift": "Narrow workflow assistants automate routine form and media sorting while designs that keep humans accountable for high-stakes judgment remain the practical default.",
+      "connection": "When partisan channels flood feeds with recycled clips minutes after a stray strike, nervous officers face fierce pressure to respond inside the first hour. Rapid triage tools can help Amira's post sort incoming reports faster — yet over-trusting an unreviewed automated summary risks triggering retaliation off stale footage.",
+      "question": "During a tense first hour after a nighttime blast, who holds the authority to wait for human confirmation?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "commercial-imagery-levels-and-skews-proof",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Frequent satellite passes could clarify craters while favoring wealthier voices.",
+      "shift": "Denser Earth-observation constellations make near-real-time environmental and ground-change imagery routine for local bodies that can afford subscriptions and analysts.",
+      "connection": "Before-and-after commercial passes give Amira's neutral monitoring post daylight-independent proof of whether a new crater appeared near a frontier orchard. Yet unequal subscription budgets mean richer factions and outside outlets may publish selective frames long before small village councils can buy neutral imagery.",
+      "question": "If commercial passes make ground truth purchasable, who ensures small border towns get equal access to neutral frames?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "tamper-evident-logs-back-neutral-custody",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote uplinks and audit ledgers could make retroactive edits harder to hide.",
+      "shift": "Affordable satellite uplinks help isolated environmental sensors transmit beyond fiber, while civic procurement rails normalize timestamped, tamper-evident public records.",
+      "connection": "Both sides along the Blue Line reject monitoring feeds owned by a single rival state. Neutral multi-party signed logs from agreed buffer-zone stations directly answer that custody rule — though every sensor placement still faces tough negotiation so monitors are never distrusted as military spotting tools.",
+      "question": "What independent guarantee convinces both sides that a shared buffer-zone sensor cannot quietly serve a single military?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "unequal-compute-widens-the-rumor-gap",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Unequal media capacity could let viral claims outrun small truce offices.",
+      "shift": "Even as labs debate broadly capable agents and cheaper inference, power, bandwidth, and skilled analysts keep compute access uneven — leaving local institutions facing governance and safety gaps.",
+      "connection": "Amira Khoury's small verification team tries to protect quiet weeks so border schools and farms can stay open, yet partisan media networks often command far larger compute and distribution budgets. Faster, slicker conflicting narratives could drown calm neutral bulletins unless trusted local channels carry equal reach.",
+      "question": "When an under-funded truce post competes against polished overnight rumor campaigns, what earns a nervous village's trust first?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "resilient-post-power-cuts-blackout-panic",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Battery-backed village grids could calm nights when stray faults cut power.",
+      "shift": "Sliding battery prices and grid-forming inverters let renewable-heavy microgrids restart independently after regional outages, keeping essential local sites powered.",
+      "connection": "Along tense frontier ridges, a sudden blackout near a school, clinic, or monitoring post feels ominous when rumors already run hot. Steadier backup power keeps neutral radios, lights, and safe-room clinics running through nighttime scares — reducing the fear spike that pushes families to flee before facts arrive.",
+      "question": "How differently do frontier residents read a nighttime blast when village lights and neutral post radios stay steadily on?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "privacy-first-sensors-win-village-consent",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Summary-only monitors could protect farm privacy while keeping truces accountable.",
+      "shift": "On-device aggregation cuts raw camera dumps where communities demand consent, while rare standing cross-border response funds provide transparent rails for agreed relief.",
+      "connection": "Frontier farmers want quiet protection against stray strikes without living under continuous raw video aimed at their courtyards and orchards. Sharing only agreed event summaries paired with transparent repair-restitution funds could sustain local consent for neutral monitoring — if both communities help set retention limits.",
+      "question": "Would border families trust neutral monitoring more if it released only agreed event summaries instead of raw home-area footage?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "fast-theories-still-wait-for-daylight-checks",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Automated incident hypotheses could multiply faster than safe field checks.",
+      "shift": "AI copilots and supervised multimodal agents propose explanations and scan controlled evidence rapidly, while physical lab and field validation stay the stubborn bottleneck for truth.",
+      "connection": "Within minutes of a stray explosion, analysts can generate several plausible trajectory sketches from partial audio and old satellite frames. At the Blue Line post, flooding hotlines with competing machine-drafted theories risks confusing mediators — keeping safe unarmed daylight inspection indispensable before assigning fault.",
+      "question": "When three plausible explanations arrive before sunrise, how do mediators communicate uncertainty without looking evasive?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "shared-alerts-and-shelters-ease-panic-flights",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Patchy alert networks and modular shelters could keep uprooted families closer home.",
+      "shift": "Cooperating regions connect partial early-warning meshes and deploy modular shelters where funding and legitimacy hold — yet neither produces automatic coordination without political will.",
+      "connection": "Every small Blue Line flare-up threatens to empty frontier villages and derail months of quiet peace talks. Clearer civilian alert protocols and dignified short-term shelter options soften sudden displacement during brief scares — giving mediators breathing room to verify incidents before whole towns relocate.",
+      "question": "What keeps a temporary shelter plan feeling protective to border families rather than a warning that schools will stay closed?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "partial-district-maps-guide-observer-routes",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared district maps could shorten safe daytime routes to impact sites.",
+      "shift": "Partial operational twins help plan local hazards and traffic while niche low-power chips stretch field sensor battery life; full city replicas remain partial and politically contested.",
+      "connection": "Unarmed observers lose precious morning hours navigating blocked farm tracks, downed wires, and disputed buffer boundaries after stray strikes. Agreed partial maps highlighting civilian clinics, schools, and road hazards help neutral teams reach impact sites swiftly — though rival authorities often resist updating sensitive road segments.",
+      "question": "Which shared landmarks can both sides agree to keep visible on observer route maps without triggering security objections?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "crew-led-cleanup-keeps-quiet-weeks-alive",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous clearing rigs could reopen damaged village roads far sooner.",
+      "shift": "Disaster rebuilding adopts more semi-autonomous machines under human crew leads alongside local microfactories supplying urgent spare parts, while unsupervised rebuild swarms remain fiction.",
+      "connection": "Leaving rubble, downed power poles, or shattered irrigation tanks untouched after a stray incident reminds residents of danger every morning and weakens support for fragile truces. Human-led cleanup crews with locally made replacement fittings can restore village routines quickly — provided both sides honor safe daytime work windows.",
+      "question": "How much does rapid, visible road and tank repair matter for keeping local faith in a truce alive after a flare-up?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "terrestrial-trust-beats-orbital-cloud-hype",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Neutral truce verification will still run on ground servers, not space clouds.",
+      "shift": "Most computing stays firmly terrestrial as orbital data centers remain speculative marketing, and city-scale self-healing materials stay outside real street infrastructure.",
+      "connection": "Even in the mid-2030s, futuristic pitches about orbital compute clouds or self-repairing border towns do not solve Amira's core challenge. Keeping a Blue Line ceasefire intact still depends on mundane, neutral terrestrial custody, power-backed local rooms, trusted human mediators, and transparent daylight inspection.",
+      "question": "Which unglamorous terrestrial safeguards deserve priority when vendors pitch futuristic remote systems for neutral monitoring?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

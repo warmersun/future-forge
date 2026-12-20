@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "climate-north-jakarta-seawall-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "subsidence-maps-squeeze-port-mortgages",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Sinking-ground radar maps could tighten loans on waterfront homes early.",
+      "shift": "Near-real-time satellite observation makes millimeter ground movement legible to banks, insurers, and outside buyers before concrete dikes visibly break, potentially shifting property credit and buyout prices ahead of major floods.",
+      "connection": "Behind North Jakarta's cracked seawalls, fishing and port families live on streets dropping inches each year with no realistic way to relocate en masse. If lenders treat updated subsidence maps as a verdict on entire wards, residents lose the credit needed to raise floors or repair salt-damaged shops.",
+      "question": "What happens to a working waterfront when banks can measure its sinking faster than the city can reinforce its dikes?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "radio-mesh-keeps-tide-alerts-alive",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Bay gauges might warn coastal alleys before monsoon winds kill cell bars.",
+      "shift": "Clearer community radio-mesh rules and affordable satellite uplinks let remote water-level sensors keep sending brief alerts even when storms sever local fiber or towers, provided someone maintains the relays and subscription fees.",
+      "connection": "Budi Santoso currently discovers fresh seawall seepage only after king tides push water toward homes and port roads. Independent upstream alerts could give low-lying alleys extra time to move motorbikes, secure clinic supplies, and lift goods before trapped monsoon rain piles up behind the wall.",
+      "question": "Once a neighborhood receives an hour's warning of seepage, who has dry upper ground left to move their belongings?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "civic-ledgers-audit-seawall-patch-budgets",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Open procurement logs could expose why seawall repairs stall between leaks.",
+      "shift": "Simple public-ledger tools move into municipal procurement, letting residents and auditors compare paid repair contracts against inspected work — curbing quiet skimming while sometimes slowing informal emergency fixes.",
+      "connection": "Rigid dikes along North Jakarta crack faster than Budi's crews can patch them, breeding suspicion among flooded residents over where maintenance budgets actually go. Transparent patch logs could build backing for bigger coastal investments — or stall urgent sandbag and concrete orders in fresh paperwork.",
+      "question": "How do you keep seawall spending honest without freezing the midnight patch crew waiting for an approved invoice?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "open-inspection-bots-check-cracked-dikes",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Repairable survey kits could let crews check submerged dike joints more often.",
+      "shift": "Maturing open robotics kits reduce the cost of narrow inspection machines for damp culverts and footing seams, while licensed engineers still hold responsibility for declaring a wall unsafe or ordering closures.",
+      "connection": "Uneven sinking ground splits North Jakarta's aging concrete walls out of sight beneath harbor silt and trash-clogged drains. Cheaper repairable rigs could help Budi spot weak seams before king tides widen them — yet salt corrosion and debris still demand crews who can fix the machines locally.",
+      "question": "If affordable sensors double the number of wall cracks Budi can see, who pays for the crews to repair them all?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "modular-shelter-tests-relocation-politics",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Portable IDs and modular shelters could smooth evacuations — or exclude renters.",
+      "shift": "Pilots combining quick-deploy modular housing with portable digital IDs help cities shelter displaced households during crises, though funding limits and ID rules decide whether informal workers receive equal access.",
+      "connection": "Repeated saltwater flooding already pushes waterfront families in North Jakarta toward displacement, while fishing and port livelihoods tie them tightly to the coast. Faster temporary shelter could keep families closer to docks after monsoon surges — unless strict digital IDs lock out unregistered tenants.",
+      "question": "When temporary flood housing requires digital registration, who in a crowded coastal ward quietly gets turned away?",
+      "sourceIds": [
+        "modular-shelter-2030",
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "brackish-solar-eases-salt-well-losses",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Solar freshwater units could cushion wells turned salty by king tides.",
+      "shift": "Expanding coastal pilots of solar-linked brackish treatment paired with islandable microgrid inverters make local drinking-water backup more practical during grid faults, though concentrated brine disposal and siting remain strict constraints.",
+      "connection": "When storm surge overtops cracked North Jakarta walls, saltwater spoils shallow freshwater wells right beside crowded homes and markets. Resilient solar-backed treatment offers local relief without heavy grid draw — yet tight waterfront alleys leave almost nowhere safe to dump leftover brine.",
+      "question": "In a dense coastal district where every canal borders homes or docks, where does concentrated brine go safely?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "pooled-surge-funds-demand-drainage-rules",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared coastal disaster pools could tie surge cash to pumping limits.",
+      "shift": "Regional response funds and patchy shared early-warning networks unlock faster recovery payouts for cooperating metro agencies, often paired with mandatory maintenance rules and land-use strings rather than unconditional aid.",
+      "connection": "North Jakarta's seawall crisis deepens because ground sinking keeps dropping neighborhoods below high tide faster than static concrete can rise. Pooled funding could help finance adaptive flood works — while pressuring city agencies to curb industrial groundwater pumping that businesses still lean on.",
+      "question": "Would city leaders risk a clash with major water users to qualify for faster regional storm-surge funds?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "harbor-marine-power-draws-uneven-funding",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Harbor wave headlines could distract planners from flat, silty bay limits.",
+      "shift": "Early tidal baseload pilots on strong rocky channels and sheltered-harbor wave tests generate excitement for marine energy, even though heavy storm loads, silt, and site limits keep them unsuited to most coasts.",
+      "connection": "Budi Santoso runs drainage pumps against monsoon downpours along a busy, sediment-heavy Jakarta harbor where shipping lanes crowd the dikes. Chasing marquee marine-power proposals could tie up scarce coastal budgets while proven pump power upgrades wait another wet season.",
+      "question": "How can coastal engineers tell a promising local energy resource from a marquee pilot designed for a different shoreline?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    },
+    {
+      "id": "district-flood-twins-reveal-who-drains-last",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "District flood models could turn pump schedules into open turf battles.",
+      "shift": "Partial district operational twins combine tide gauges, rain feeds, and street maps so officials can rehearse gate openings in advance, exposing trade-offs that used to stay buried inside engineering rooms.",
+      "connection": "Trapped monsoon rainwater behind North Jakarta's rigid walls means opening one pump or sluice can clear port truck arteries while letting water pool in residential lanes nearby. Better modeling makes those choices explicit — sharpening political pressure on Budi over whose street drains first.",
+      "question": "Once a flood model predicts which block stays dry and which takes the runoff, who holds the authority to pick?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "local-fabs-speed-sluice-gate-repairs",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Port-side workshops could cut waits for salt-chewed gate seals and valves.",
+      "shift": "Agile microfactories producing approved critical spares shorten downtime after supply shocks or storm surges, letting utilities keep older pumping hardware running without waiting on distant import shipments.",
+      "connection": "Brackish water and urban grit chew rapidly through sluice seals, pump impellers, and mounting bolts along North Jakarta's seawall line. Local spare-part fabrication keeps drainage stations online between storms — though rusted foundations and sinking concrete slabs still need civil construction.",
+      "question": "Which stalled drainage pumps sit idle for lack of one custom seal, and which are blocked by bigger sinking-wall repairs?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-seepage-nodes-outlast-storms",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny wall sensors might survive full monsoons without frequent battery swaps.",
+      "shift": "Ultra-low-power sensing chips paired with cheaper battery packs extend unattended monitoring inside damp, hard-to-reach structures, though biofouling and calibration drift still demand periodic human checks.",
+      "connection": "Hundreds of meters of cracked dike in North Jakarta hide slow leaks behind stacked housing and market stalls where crews can barely squeeze in to swap batteries. Season-long wall nodes could flag silent seepage earlier — if crews remember to verify probes crusted in harbor salt.",
+      "question": "Which quiet failure worries a coastal crew more: a wall sensor that dies completely, or one fouled by salt that reads safe?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "rebuild-machines-still-need-local-pilots",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous berm rigs still hit alleys too tight for heavy machines.",
+      "shift": "Disaster rebuilding adopts more semi-autonomous earthmovers under human crew leads, while futuristic visions of city-wide self-healing concrete walls remain far from street-level reality.",
+      "connection": "After a major monsoon surge, Budi Santoso cannot count on magical self-healing seawalls or hands-off robot swarms navigating packed North Jakarta fishing lanes. Faster crew-led machines help rebuild outer harbor berms, yet dense informal waterfront blocks still depend on human hands and neighborhood access.",
+      "question": "Where do heavier flood-repair machines actually fit along a living shoreline, and where do families remain the first defense?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:nanoscale-material-performance:programmable-matter-2036"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "climate-juniper-wells",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "heat-maps-redraw-rental-insurance",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Thermal street maps could raise costs on unshaded apartment blocks first.",
+      "shift": "As frequent satellite temperature scans become affordable for insurers, lenders, and city agencies, neighborhood heat scores may start shaping property premiums and maintenance demands well before older buildings get shaded or insulated.",
+      "connection": "In Juniper Wells, older rental apartments absorb daytime heat and stay dangerously warm long after midnight. If insurers mark up unshaded blocks without capping rent pass-throughs, low-income renters already rationing air conditioning could absorb higher housing bills on top of energy debt.",
+      "question": "When a block's trapped night heat becomes visible to insurers and landlords, who ends up paying for the risk?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-clinic-triage-cuts-wait",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Clinic aides might spot heatstroke faster even when brownouts drop networks.",
+      "shift": "Smaller on-device assistants let trained nurses follow structured triage checklists offline during outages, while keeping licensed clinicians accountable for borderline elderly cases and hospital transfers.",
+      "connection": "Diego Morales watches Juniper Wells urgent-care clinics fill with dehydrated seniors and outdoor workers right when evening power dips strain local systems. Offline decision aids could shave crucial minutes off intake — though a tablet cannot lower room temperature when backup cooling falters.",
+      "question": "Which parts of heat-wave triage stay dependable during a rolling blackout, and which still stall without power?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "cheaper-packs-shift-dusk-cooling",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Clinics and homeowners could ride out dusk brownouts while renters wait.",
+      "shift": "Sliding battery costs make evening backup storage more realistic for health clinics, cooling centers, and higher-income homeowners, helping ease local peak demand — though fire rules, recycling, and upfront loans still shape who adopts first.",
+      "connection": "Juniper Wells neighborhood feeders trip offline whenever cooling loads spike simultaneously between four and eight in the evening. Early storage adoption could keep clinic chillers running during dusk brownouts while tenants in older window-AC apartments still lose power together.",
+      "question": "If wealthier homes and clinics can bridge the four-to-eight peak privately, does urgency to upgrade old rental feeders stay strong?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "telehealth-catches-dehydration-at-home",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote check-ins might keep fragile patients off baked afternoon bus stops.",
+      "shift": "Hybrid remote visits and supervised home monitoring kits become normal where mobile signal holds, letting clinics check high-risk patients without midday travel — yet last-mile access still fails when evening outages knock out home routers.",
+      "connection": "Juniper Wells seniors and pregnant residents face dangerous exposure just crossing unshaded blacktop streets to reach urgent care. Routine telehealth check-ins could catch early dehydration at home — until the very dusk transformer trips that overheat apartments also silence phone lines.",
+      "question": "Who gets left unreachable when a clinic relies on home monitoring during the exact hours neighborhood power drops?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "solar-surplus-still-misses-dusk-peak",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheap Arizona midday sun might still leave evening transformers overloaded.",
+      "shift": "Rapid regional solar expansion and grid-forming inverters make daytime power abundant and local restarts more practical, yet uneven transmission and storage leave peak evening demand bottlenecks stubbornly local.",
+      "connection": "Across Juniper Wells, dark roofs radiate trapped heat past dusk, forcing every household to blast aging air conditioners long after afternoon solar output begins tapering off. Abundant midday electrons can cut daytime bills without automatically raising the neighborhood's evening feeder ceiling.",
+      "question": "How does a desert neighborhood capture cheap midday sun when its deadliest heat casualties happen after sunset?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "wearables-flag-outdoor-worker-strain",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Wrist alerts could change when outdoor crews stop work — and who pays.",
+      "shift": "Continuous wearable monitoring paired with open local-language health tools makes it easier to flag heat stress before collapse, sparking disputes over paid rest breaks, medical privacy, and employer access to biometric logs.",
+      "connection": "Outdoor workers make up a major share of heatstroke admissions tracked by Diego Morales in Juniper Wells. Real-time strain warnings could pull crews into shade earlier — unless piece-rate pay or fear of losing shifts pushes workers to ignore buzzing watches.",
+      "question": "What keeps an outdoor worker from silencing a heat warning when a missed hour also means a smaller paycheck?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "district-twins-guide-cooling-corridors",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Anonymous block heat counts could unlock apartments that shun cameras.",
+      "shift": "Partial district operational models and on-device privacy aggregation let cities combine street temperatures with anonymized indoor trends without filming residents, though council politics still decide which districts receive shade budgets first.",
+      "connection": "Low-income renters in Juniper Wells often hesitate to let municipal inspectors monitor inside private apartments. Aggregate room-temperature alerts give Diego's response team earlier visibility into lethal indoor spikes without turning heat aid into tenant surveillance.",
+      "question": "What agreements let a city track deadly indoor heat in rental blocks without making tenants feel watched?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "cool-coatings-promise-faster-than-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Reflective coating pitches could outrun real desert durability testing.",
+      "shift": "Faster digital screening generates a rush of novel cool-roof paints and surface additives, while multi-year outdoor wear tests for dust, glare, peeling, and trapped humidity still move slowly through field validation.",
+      "connection": "Cities baking past 38°C at midnight feel intense pressure to coat streets and roofs quickly before next summer. Choosing unverified materials on Juniper Wells blacktop risks wasting scarce heat-response funds on surfaces that dim fast or bounce harsh glare onto sidewalk walkers.",
+      "question": "Who tests whether a hyped cooling paint survives two Arizona summers of dust and sun before a city buys barrels of it?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-keep-swamp-coolers-running",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local parts shops could cut week-long waits for broken apartment coolers.",
+      "shift": "Small regional microfactories producing reviewed mechanical spares help towns replace cracked fan mounts, louver clips, and pump housings quickly during peak demand, without replacing full manufacturing supply chains.",
+      "connection": "In Juniper Wells, a single broken bracket can leave a senior's older rental unit dark and sweltering through a July heat wave while replacement parts ship from out of state. Faster local spares keep existing cooling gear alive — though worn-out compressors and uninsulated walls remain separate burdens.",
+      "question": "Which heat emergencies in older rentals come from dead equipment, and which come from waiting weeks on a small plastic part?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "longer-storage-splits-utility-from-renters",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Premium grid batteries might relieve rich districts before old feeders.",
+      "shift": "Denser, longer-duration storage packs scale past pilots toward multi-hour reliability, yet steep capital costs steer upgrades toward high-value commercial hubs and newer grids while cash-strapped districts keep older, shorter-lived equipment.",
+      "connection": "Diego's heat-response team confronts aging neighborhood transformers alongside renters already burdened by energy debt. Even if utility press releases tout gleaming multi-hour storage nearby, older Juniper Wells blocks could face the same dusk shutoffs and utility-bill trade-offs for years.",
+      "question": "When a city installs major new storage, who gets guaranteed cooling hours first when transformers still hit their dusk limit?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "driverless-shuttles-reshape-cooling-access",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Mapped ride loops might reach downtown cooling centers but skip edge blocks.",
+      "shift": "Autonomous shuttle zones expand selectively in metro areas where mapped roads and liability terms align, while patchy boundaries and weather limits leave sprawling low-income edges less reliably served.",
+      "connection": "Juniper Wells seniors without cars risk heatstroke walking across unshaded streets to clinics and public cooling centers. Geofenced electric loops could lower that afternoon hazard along core avenues — unless fixed pickup stops force vulnerable renters to wait outdoors in full sun.",
+      "question": "If automated shuttles stick to core mapped avenues, how do residents on the hottest edge blocks safely reach a cooling room?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033",
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "ground-data-centers-compete-for-feeders",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Terrestrial computing growth could compete directly with neighborhood cooling power.",
+      "shift": "Because orbital data centers remain speculative and cheap compute still runs on heavy terrestrial electricity and bandwidth, booming regional server sites stay anchored to local grids where substations and skilled crews already cluster.",
+      "connection": "Arizona's sunny, flat land attracts power-hungry facilities even as Juniper Wells struggles with dusk transformer ceilings and older apartments shutting off air conditioning to avoid energy debt. New industrial load can fund utility upgrades — or leave residential feeders waiting longer for scarce transformers.",
+      "question": "When a town's grid serves both booming data centers and sweltering rental blocks, who gets first claim on the next transformer?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
+        "universal-basic-compute-2031"
+      ]
+    }
+  ]
+}

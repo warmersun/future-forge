@@ -1,0 +1,156 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "fgm-kajiado-maasai-elders-and-youth-council",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-links-neighboring-wards-for-blessings",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Local radio-mesh rules could let distant wards hear elder blessings together.",
+      "shift": "Clearer spectrum and governance rules for community mesh networks may let rural clusters share local alerts and announcements without constant mobile data costs. Coverage still stops short of global reach and relies on local stewards.",
+      "connection": "Naserian Ole Sankale knows alternative rites fade when neighboring Kajiado wards never witness elders standing united. Local relay links could carry celebration notices and elder blessings across patchy terrain — yet someone inside each clan has to decide who operates the gear and speaks for the ward.",
+      "question": "Whose voice over a shared ward network carries enough standing to quiet teasing from nearby villages?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "offline-mentorship-guides-fit-remote-camps",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phones could carry mentorship lessons into camps without cell signal.",
+      "shift": "Smaller models and on-device chips may make narrow offline assistants realistic on basic field devices, answering fixed sets of prompts without needing a live network.",
+      "connection": "Coming-of-age mentorship camps in Kajiado gather girls and mothers across homesteads far from strong towers. Offline audio and prompt guides could help older girls keep sessions structured and proud — though hesitant elders may question whether scripted lessons feel as authentic as spoken tradition.",
+      "question": "Where does a guided lesson help younger mentors lead, and where must elders' own voices stay unscripted?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "ai-tutors-free-girls-for-ceremony-weeks",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Study tools could keep ceremony weeks from pulling girls behind in school.",
+      "shift": "Hybrid human-and-AI tutoring may spread where teachers are stretched thin, letting students keep up with routine drills remotely while exams and formal certification still require human oversight.",
+      "connection": "Families in Kajiado hesitate to send daughters to week-long alternative rites if they worry missed classes will hurt secondary exams. Keeping exam practice steady alongside celebration camps could make cutting-free rites easier for parents to champion publicly — especially for girls sharing one family phone.",
+      "question": "When parents weigh a week-long rite against school exams, what shifts their pride from worry to support?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "booking-tools-lighten-festival-prep",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Simple booking tools could trim planning work for large ward celebrations.",
+      "shift": "Narrow agentic workflows may handle routine forms and logistics booking while leaving humans responsible for exceptions and social judgment.",
+      "connection": "Coordinating joint multi-village graduation festivals in Kajiado stretches mothers' committees and Naserian Ole Sankale across invitations, food quantities, and transport. Automating routine sign-ups could free organizers to host larger, more visible events — yet mistakes over clan seating or family protocol still require elders' touch.",
+      "question": "Which parts of a joint Kajiado celebration can safely become routine lists, and which demand personal visits?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "cheaper-solar-packs-light-evening-festivals",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Cheaper solar batteries could let remote wards host proud evening festivals.",
+      "shift": "Lower battery costs and expanding solar capacity make portable evening power more practical without heavy diesel bills, though upkeep, storage safety, and eventual disposal still matter.",
+      "connection": "Alternative coming-of-age rites struggle when modest daytime meetings feel smaller than the old ceremonies families remember. Bright, music-filled evening graduation gatherings across off-grid Kajiado homesteads could lift social status visibly — while testing who owns, stores, and charges shared kits between seasons.",
+      "question": "Who takes care of shared festival lights and sound during the quiet months between ceremonies?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "open-pledge-ledgers-build-inter-ward-trust",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open festival accounting could calm money rumors across neighboring wards.",
+      "shift": "Simple ledger tools used as routine civic rails could make shared procurement and pooled funds easier to inspect openly, cutting skepticism without flashy promises.",
+      "connection": "When neighboring Kajiado wards pool contributions for food, tents, and guest hospitality, whispers about favoritism can quickly break a fragile alliance of elders. Clear shared records could keep multi-clan celebrations holding firm — though some leaders may feel formal tracking turns generous custom into bureaucracy.",
+      "question": "What keeps open accounting reassuring to contributors without making village hospitality feel suspicious?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "grid-inverters-anchor-year-round-halls",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Steadier local microgrids could anchor year-round ceremony halls in Kajiado.",
+      "shift": "As grid-forming inverters spread, renewable-heavy local microgrids can recover from feeder outages more reliably and operate independently when main lines falter.",
+      "connection": "Wards that lack a dependable gathering place often push alternative rites into cramped borrowed rooms, dimming their public prestige. Reliable local power could turn school or community halls into year-round cultural hubs where songs, elders' stories, and graduation nights carry lasting pride across the county.",
+      "question": "If one ward hall stays reliably lit during outages, how does that shift which villages gather there?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "digital-rite-credentials-risk-new-labels",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Digital rite credentials could validate pride — or create new exclusions.",
+      "shift": "More regions are piloting portable digital IDs to verify standing across services, yet every identity rollout carries real political and exclusion risks for people left outside the system.",
+      "connection": "Some youth councils may be tempted to issue verifiable graduation records to prove a girl completed a respected alternative rite. While visible recognition could blunt teasing from neighboring wards in Kajiado, any credential system risks marking girls whose families missed registration or moved between seasons.",
+      "question": "When does formal proof of a rite raise every girl's standing, and when does it create a new line to fall behind?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "privacy-rules-shape-gathering-visibility",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Sharing proof of big gatherings may clash with families' desire for privacy.",
+      "shift": "Privacy-preserving sensing and on-device aggregation may reduce raw camera dumps by sharing only agreed summaries, though community consent remains essential.",
+      "connection": "For Naserian's council, neighboring villages only change norms when they see large, respected crowds backing cutting-free rites. Yet parents understandably hesitate to have teenage daughters filmed for clips that spread far beyond Kajiado, making agreed summary proof a delicate balance between visibility and dignity.",
+      "question": "How can neighboring clans trust how big a celebration was without putting girls' faces on strangers' phones?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "donor-ai-gaps-leave-maa-behind",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Global storytelling tools may still leave Maa songs and elders sounding stiff.",
+      "shift": "Multimodal AI tools are expanding in controlled environments, yet uneven bandwidth, power, and language skills keep universal free access far from reality.",
+      "connection": "Elders worry that dropping older rites will erase identity and local language rather than strengthen it. If outside partners push generic digital archives built mainly for English or Swahili, Kajiado youth could end up preserving a flattened version of their own songs instead of the living voice elders trust.",
+      "question": "Who should own and shape cultural archives when outside software handles local dialects poorly?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "drought-alerts-shift-pastoral-rite-calendars",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Better drought planning could keep neighboring clans together for ceremony season.",
+      "shift": "Cooperating regions may link weather early-warning meshes with rare standing response funds, though coordination across borders and agencies stays patchy.",
+      "connection": "Across Kajiado's pastoral corridor, harsh dry spells scatter herds and families across county and border lines right when alternative rites depend on clans gathering together. Earlier drought warnings and steadier relief support could reduce forced dispersion — helping joint village pledges stay intact through hard years.",
+      "question": "What happens to a multi-ward promise against cutting when drought forces half the families to move away?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "local-spares-keep-festival-kits-alive",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Regional spare-part shops could decide whether shared festival kits last.",
+      "shift": "Small town microfactories for reviewed critical spares and longer-duration storage mixes are expanding slowly, though premium hardware remains capital-heavy for rural budgets.",
+      "connection": "Portable sound, lighting, and storytelling gear loses credibility in Kajiado the moment one broken connector or worn battery cancels a ward celebration. Access to affordable local repairs keeps alternative rites running across multiple cohorts — rather than collapsing after the first enthusiastic season.",
+      "question": "Which part of a traveling ceremony kit fails quietly first — the battery, the latch, or the promise to fund repairs?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    }
+  ]
+}

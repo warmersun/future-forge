@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "infectious-san-lucas-general-hospital",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "same-day-sequencing-exposes-packed-bays",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Hours-fast swab checks could spot ward outbreaks before there are beds to isolate them.",
+      "shift": "Equipped clinics can shrink pathogen sequencing from days to hours, though turning sequence data into clear outbreak calls still takes trained specialists and ward capacity.",
+      "connection": "At San Lucas General Hospital in Manila, standard petri cultures take three days while surgical and ICU beds sit just feet apart with zero spare isolation rooms. Faster proof of a resistant cluster gives Elena Cruz precious warning — yet immediately exposes how hard it is to separate patients without shutting a bay.",
+      "question": "What changes on a packed surgical ward the afternoon Elena confirms a resistant strain hours earlier — with no empty room to move anyone into?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "chart-bots-trim-antibiotic-review-lag",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Routine workflow tools might flag overdue antibiotic reviews before rounds end.",
+      "shift": "Narrow agentic workflows take over repetitive scheduling and reminder paperwork while keeping doctors and nurses explicitly accountable for clinical exceptions and treatment choices.",
+      "connection": "Overstretched nurses at San Lucas turn over beds in minutes and juggle crowded bays, leaving little time to chase culture updates across shifts. Quietly surfacing patients ready to step off last-resort drugs could curb resistance — unless noisy pop-up alerts become one more chore exhausted staff tune out.",
+      "question": "How much desk work can disappear from a crowded Manila ward before nurses actually feel breathing room at the bedside?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-kits-lower-uv-cart-prices",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Open-design disinfection units might fit public budgets — if they squeeze between beds.",
+      "shift": "Shared open-source robotics designs lower barriers for repairable maintenance and utility rigs, though formal safety certification still governs where machines operate around people.",
+      "connection": "San Lucas cannot afford pricey proprietary cleaning fleets or long ward closures for deep scrubs. Lower-cost modular UV-C or wipe-down helpers could support fast turnovers — yet any cart wide enough to jam a narrow surgical aisle between packed beds ends up parked in the corridor.",
+      "question": "What matters more for a cash-strapped public ward: a cheaper disinfection robot, or one narrow and tough enough for tight bays?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "supply-bots-ease-halls-not-tight-beds",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Hospital haul bots could lighten corridor runs while packed beds stay human work.",
+      "shift": "Supervised logistics and lift-assist robots grow more common inside hospitals for predictable hallway tasks, while messy, tightly crowded care stays firmly in human hands.",
+      "connection": "Inside San Lucas, family caregivers often sit beside rails just feet from the next patient, making surgical recovery bays chaotic during peak shifts. Bots hauling clean linens or waste out of the halls free nurses' legs — yet keeping catheters, drapes, and tired hands spotless still hinges on human pacing.",
+      "question": "If hallway runners cut nurse walking miles, does that saved time go straight into cleaner bed turnovers or extra admissions?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "wearables-send-stable-patients-home-sooner",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Home recovery monitors could thin crowded bays — for families with steady phones.",
+      "shift": "Continuous wearable monitoring paired with hybrid remote consults lets hospitals watch chronic and recovering patients outside the building, while still escalating complications to clinicians.",
+      "connection": "Every extra day a routine surgery patient lingers in San Lucas raises the risk of catching a resistant ward bug. Earlier monitored discharge could ease dangerous crowding — yet patients going home to dense Manila housing without reliable data or a quiet space may slip past follow-up until fevers spike.",
+      "question": "Who gets to recover safely at home with a wearable monitor, and who stays exposed in a packed public ward?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "shift-level-wash-stats-avoid-nurse-blame",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Anonymous sink counts could flag busy bottlenecks without singling out tired nurses.",
+      "shift": "On-device aggregation lets buildings summarize foot traffic and compliance trends without streaming individual identity logs, though staff consent and trust remain decisive.",
+      "connection": "Exhausted nurses at San Lucas skip slow steps when admissions pile up, not out of carelessness. Monitoring that tracks every badge punitively breeds resentment and workarounds, while anonymous shift-level maps show Elena Cruz which sinks sit blocked or too far from the heaviest surgical beds.",
+      "question": "What helps a weary night shift wash up more reliably: a badge alert recording each nurse, or a sink moved closer to the bay?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "nano-coatings-still-wait-for-bleach-tests",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "New antimicrobial surfaces might outpace proof that they survive daily ward scrubs.",
+      "shift": "Faster lab screening shortlists promising alloys, polymers, and biofilm-blocking textures, yet long-term validation under harsh real-world wear lags far behind digital claims.",
+      "connection": "Bed rails and IV lines at San Lucas take relentless bleach wiping and constant banging from stretchers. A shiny antimicrobial coating that wears thin in six months wastes scarce public capital and lulls rushed staff into thinking a rail cleans itself when hardy bacteria still linger.",
+      "question": "How long should a public hospital test a promising antimicrobial rail coating under real bleach wipes before refitting a whole ward?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "lab-assistants-speed-plates-not-bedside-calls",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Supervised lab assistants could clear culture backlogs faster than wards can react.",
+      "shift": "Multimodal agents operate tools inside controlled labs and warehouses under human supervision, speeding visual sorting and documentation while open-world decisions remain human.",
+      "connection": "Trimming sorting errors inside San Lucas's microbiology lab gives Elena sharper updates on resistant strains circulating through surgical recovery. Even so, clean sample collection between rushed bed turnovers and tough stewardship choices over last-resort antibiotics remain squarely on overloaded clinicians.",
+      "question": "When lab reports land twice as fast, who holds the authority on a crowded night shift to stop a broad-spectrum antibiotic?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-keep-ward-rigs-off-closet-shelves",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "City workshops could print replacement brackets before idle gear gathers dust.",
+      "shift": "Agile urban microfactories produce approved small spares quickly after supply disruptions, keeping equipment serviceable without promising full medical manufacturing independence.",
+      "connection": "Public hospitals in Manila lose months waiting on imported non-sterile clips, housings, and mounts for monitors and UV-C carts. Fast local replacements keep disinfection and tracking rigs on the floor — while catheters and patient-contact tubing stay strictly bound to certified medical suppliers.",
+      "question": "How much downtime on San Lucas's ward comes from complex electronics breaking, versus tiny plastic mounts taking months to ship?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "city-alerts-follow-superbugs-past-discharge",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared hospital alerts could track resistant strains moving across Manila clinics.",
+      "shift": "Patchy early-warning meshes link cooperating regions and labs more closely, though uneven participation leaves blind spots wherever facilities share data selectively.",
+      "connection": "Drug-resistant bugs bred inside San Lucas do not stay inside its walls; discharged patients and transfers carry them across surrounding neighborhoods and clinics. Shared alerts help city teams spot cross-hospital trails sooner — yet public hospitals risk catching unfair blame if private clinics under-report.",
+      "question": "What keeps a public hospital sharing superbug data openly if wealthier private clinics report less often?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "compute-gaps-split-public-and-private-wards",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Flagship private hospitals might spot resistance patterns days ahead of public wards.",
+      "shift": "Even as inference gets cheaper, gaps in reliable power, bandwidth, and specialist staff keep rapid analytical tools unevenly concentrated rather than universally accessible.",
+      "connection": "San Lucas serves patients who cannot pay for private rooms or endless last-resort antibiotics. If fast diagnostic software and trained analysts cluster inside wealthier Manila medical centers, crowded public wards stay last to spot silent outbreaks — letting resistant strains multiply across the very patients most exposed.",
+      "question": "When rapid resistance tracking spreads unevenly across one city, what happens to superbug levels in the hospitals left behind?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "nanobot-hype-crowds-out-boring-ward-budgets",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headlines about futuristic nanobots might stall funds for soap, rails, and nurses.",
+      "shift": "Even as nanoscale tools steadily improve lab sensors and coatings, autonomous medical nanobot swarms that wipe out disease inside bodies remain frontier speculation rather than clinic tools.",
+      "connection": "Drug-resistant infections in San Lucas already threaten routine surgeries this decade. If dazzling news stories tempt budget committees to wait on miracle internal cures instead of paying for safe staffing ratios, steady disinfectants, copper rails, and rapid swabs, preventable ward deaths keep climbing.",
+      "question": "Who defends the ordinary maintenance, staffing, and soap budget when glossy headlines promise an effortless future cure?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+      ]
+    }
+  ]
+}

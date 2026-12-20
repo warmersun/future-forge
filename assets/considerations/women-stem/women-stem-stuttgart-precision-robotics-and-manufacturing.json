@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-stem-stuttgart-precision-robotics-and-manufacturing",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "supervised-logs-trim-late-call-heroics",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Cleaner shift summaries might cut calls home—if managers trust the handoff.",
+      "shift": "Through the late 2020s, designs keeping accountable humans in charge remain the honest default over hands-off automation slogans, pushing factories toward bounded logging assistants rather than unmanned decision-making.",
+      "connection": "Sabine Weber lost three senior female controls engineers in eighteen months partly because unpredictable late-night calibration runs tied faults to whoever stayed on the floor last. Automated fault summaries could let a morning shift pick up cleanly—yet the habit of phoning one familiar engineer at midnight only fades if plant leadership backs shared sign-off.",
+      "question": "When a shift log arrives neat and complete at dawn, does Stuttgart management trust the day team to close the run—or still phone the specialist at home?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-care-trims-clinic-wait-clashes",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Remote health checks could ease daytime errands without fixing night calibration.",
+      "shift": "Hybrid telemedicine and supervised home maternal-monitoring kits become more ordinary where connectivity holds, trimming routine clinic travel while leaving acute illnesses and urgent family care firmly on people's calendars.",
+      "connection": "Mid-career engineers on Sabine's robotics team juggle caregiving alongside rigid test-cell demands right before principal-engineer rank. Fewer half-days lost in waiting rooms relieve daytime friction, yet a sudden midnight arm-calibration stall on the Stuttgart shop floor still collides head-on with family care when nobody shares the shift.",
+      "question": "How much flexibility can remote healthcare realistically give a senior controls engineer if the test rig itself still refuses to wait until morning?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "open-fixtures-widen-routine-reset-crew",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Standardized robotics kits could let more technicians handle overnight resets.",
+      "shift": "Shared open-source robotics designs lower barriers for modular maintenance rigs and replaceable fixtures, though full safety certification still controls what may operate inside an industrial work cell.",
+      "connection": "At Sabine's plant near Stuttgart, production schedules stall whenever one senior controls engineer cannot stay past midnight for a routine rig reset. More standardized, certified bench tools let cross-trained shift technicians clear basic resets safely—if internal rules trust broader crews instead of hoarding access with veteran leads.",
+      "question": "Which overnight tasks on a Stuttgart robot cell genuinely need a principal controls engineer, and which could a certified shift technician clear safely?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "hospital-assist-bots-stop-at-clinic-door",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Supervised care robots help hospital wards—not evening eldercare at home.",
+      "shift": "Hospitals adopt more supervised logistics and lift-assist robots to support staff, while flexible, unsupervised home caregiving remains far beyond what commercial robotics can handle reliably.",
+      "connection": "Experienced roboticists in Stuttgart caring for aging parents may see smoother rehabilitation wards and supply runs at local clinics, not relief from unpredictable evening calls at home. Promotion norms that quietly reward engineers with zero after-hours obligations continue driving seasoned women out before principal rank.",
+      "question": "If care robots only ease hospital logistics, what keeps unpredictable eldercare calls from derailing a mid-career engineer's path to leadership?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "workflow-agents-speed-safety-clearance-forms",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Routine audit agents could keep interlock sign-offs inside daylight hours.",
+      "shift": "Narrow multi-step agents move into production for forms, ticket routing, and booking while keeping humans on ambiguous exceptions rather than letting software bypass physical oversight.",
+      "connection": "Under the factory's safety-lock rule, heavy industrial arms cannot move remotely without certified physical interlocks protecting technicians on the floor. Faster booking and compliance paperwork could pull calibration clearance into daytime windows—unless poorly tuned exception queues bury engineers in extra after-hours approval screens.",
+      "question": "Under Stuttgart's physical interlock rules, how much late-night delay is testing the robot arm itself, and how much is waiting on sign-off paperwork?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "remote-diagnostics-still-hit-physical-locks",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Engineers may debug live cells from home without moving heavy steel remotely.",
+      "shift": "Vision-and-language tools increasingly operate approved digital and lab instruments inside controlled sites under human supervision, while open-world physical tasks and heavy machinery keep stricter local boundaries.",
+      "connection": "Better remote inspection of torque, thermal, and camera streams lets Sabine's controls engineers troubleshoot stubborn calibration errors without racing back to the plant at night. Still, certified physical interlocks protect on-site technicians by barring remote arm motion—meaning every physical test still pairs a remote specialist with a trusted partner on the floor.",
+      "question": "When a senior engineer can diagnose a live fault from home but cannot legally nudge the arm, who shares the floor duty so nobody works isolated?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "wearable-fatigue-data-raises-bias-tension",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Fatigue metrics could expose night-shift strain—or quietly penalize caregivers.",
+      "shift": "Continuous wearable care loops expand across chronic health and occupational monitoring, making sleep and recovery trends easier to track while raising sharp questions about consent, privacy, and how employers interpret signals.",
+      "connection": "Being the lone woman on late-night shifts at a Stuttgart robotics floor already drives isolation and burnout. Objective strain tracking could bolster works-council arguments against erratic overnight call-outs—yet if managers read fatigue alerts as weaker commitment, caregivers could lose ground in senior promotion reviews.",
+      "question": "If health wearables document how exhausting erratic overnight calibration runs are, does that fix the schedule—or quietly tag caregivers as less promotable?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "virtual-cell-rehearsals-trim-night-surprises",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Partial digital twins could catch routine faults before floor crews stay late.",
+      "shift": "Operational digital twins become practical for bounded systems and districts even while complete live replicas remain limited by missing data and organizational turf wars.",
+      "connection": "Unplanned test-rig failures currently stall production whenever key controls engineers cannot stay past midnight near Stuttgart. Rehearsing cell paths and thermal edge cases in partial twins during normal shifts trims avoidable late-night blowups—though messy real-world tolerances still demand physical validation runs before customer release.",
+      "question": "Once virtual rehearsal catches half the bugs during office hours, which stubborn real-rig faults still pull Stuttgart engineers back at night?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "power-price-swings-reshape-test-hours",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Cheaper solar afternoons might pull heavy test runs out of late nights.",
+      "shift": "As regional solar capacity and multi-hour grid storage expand unevenly, industrial electricity tariffs sharpen the divide between abundant daytime supply and pricier evening peaks.",
+      "connection": "Heavy robotics test cells near Stuttgart compete with production lines for power and floor slots, often spilling calibration past dinner. Stronger midday renewable pricing could nudge energy-intensive trials toward family-friendly daytime windows—while cloudy winter weeks with steep peak tariffs could jerk schedules right back overnight.",
+      "question": "When industrial power prices swing hour by hour, do cheaper solar afternoons stabilize daytime testing—or make caregiver schedules even harder to plan?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "local-spares-smooth-weekend-catchup-pushes",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional part microfactories might end sudden weekend catch-up sprints.",
+      "shift": "More towns operate short-run microfactories for critical industrial spares after supply shocks, shortening wait times for small mechanical brackets, fittings, and housings without replacing every specialized component.",
+      "connection": "When a custom sensor mount or gripper bracket breaks on Sabine's precision line, days of downtime frequently compress into frantic night and weekend catch-up shifts the moment the shipment clears. Faster regional spares keep testing steady inside normal weekday rosters—so family plans stop absorbing supply-chain delays.",
+      "question": "How many late-night sprints on the Stuttgart test floor start not with tricky controls code, but with waiting three days for one small bracket?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "prestige-quantum-programs-lock-in-leadership",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Flagship R&D programs could widen the gap left by mid-career departures.",
+      "shift": "Specialist quantum optimization workloads and limited encrypted research links move beyond labs through cloud partners and flagship corporate sites, concentrating prestige projects inside senior principal circles.",
+      "connection": "In Stuttgart's competitive manufacturing cluster, next-decade robotics partnerships are steered at the principal-engineer level. Losing three experienced women right before that rank doesn't just hurt today's test floor—it leaves overwhelmingly male teams choosing partners, culture, and technical direction for flagship programs through the 2030s.",
+      "question": "Who ends up shaping Stuttgart's next-decade robotics R&D alliances when seasoned women engineers exit two years before principal rank?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032",
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    },
+    {
+      "id": "domestic-bots-wont-replace-care-leave",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Household robots still won't solve unpredictable family care by 2034.",
+      "shift": "Improved home robots handle bounded chores in predictable spaces, while open-ended caregiving—sick children, aging parents, late-night disruptions—remains firmly outside reliable home automation.",
+      "connection": "Sabine's plant cannot count on future consumer gadgets to erase the clash between rigid factory hours and family life. Keeping mid-career women engineers through senior leadership stays a question of predictable shift handoffs, team depth so nobody works alone, and realistic expectations around care.",
+      "question": "If home robots still cannot take a feverish child to bed in 2034, what keeps a rigid late-night plant culture from losing its best senior engineers?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    }
+  ]
+}

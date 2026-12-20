@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "infectious-highland-immunization-route",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "mesh-notes-stop-wasted-ridge-hikes",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Local radio links could warn villages before mothers hike for a canceled vaccine day.",
+      "shift": "Clearer community mesh rules and spectrum trials make low-cost offline messaging more reliable across disaster-prone and remote terrain, though someone still has to keep relays powered and agreed upon.",
+      "connection": "Along Papua New Guinea's Highland Immunization Route, families walk hours over steep ridges only to find bush flights delayed or vials spoiled. Passing simple schedule notes across aid-post relays spares wasted trips and protects the fragile trust that brings parents back next month.",
+      "question": "How many canceled vaccination hikes does it take before a highland village stops walking to the ridge clinic altogether?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "satellite-tags-flag-frozen-vials-mid-hike",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cooler tags might report a frozen vial straight from a ridge with zero cell bars.",
+      "shift": "Cheaper satellite IoT uplinks let tiny remote sensors report readings far beyond cellular towers, though recurring link fees and local upkeep still decide which routes stay connected.",
+      "connection": "Under Miriama Kila's strict 2°C to 8°C rule, any measles or polio batch that touches raw ice packs or warms past eight degrees must be thrown away immediately. Instant trail alerts stop nurses from delivering ruined doses — while sharpening the pain of canceling outreach when no spare batch sits nearby.",
+      "question": "When a cooler crosses freezing halfway up a ridge, should the hiker keep going to inform the village or turn back right away?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "sky-scans-spot-landslides-before-dispatch",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Fresh satellite views could spot blocked ridge trails before porters shoulder coolers.",
+      "shift": "Near-real-time Earth observation is becoming routine for smaller jurisdictions that can afford subscriptions and act on imagery, turning storm damage checks from guesswork into quick visual scans.",
+      "connection": "Mountain landslides cut off Papua New Guinea's supply paths for weeks while muddy bush strips ground small planes. Checking slope slides before packing fragile coolers helps Miriama reroute scarce batches sooner — though seeing a washed-out ridge still does not open a road through the mud.",
+      "question": "Once a logistics lead sees two trails washed out before dawn, which isolated aid post waits longest for the next air drop?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "cheaper-packs-retire-kerosene-fridges",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Falling battery prices could help solar clinic fridges replace leaky kerosene units.",
+      "shift": "Sliding battery pack costs make off-grid evening storage more practical for remote health posts, though pack recycling, fire safety, and cloudy-season sizing remain real field challenges.",
+      "connection": "Aging kerosene fridges along the Highland Immunization Route break constantly without spare parts and depend on costly fuel hauls. Reliable battery-backed cooling trims spoilage dramatically — provided systems handle weeks of misty mountain cloud cover without dipping below freezing or shutting off overnight.",
+      "question": "Who takes responsibility for swapping out heavy battery packs in a village clinic reachable only by bush strip and footpath?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "open-vial-logs-pressure-hard-discard-calls",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public supply records might trace every spoiled vial — and test honest reporting.",
+      "shift": "Simple ledger-style rails are spreading in procurement and aid logistics to verify custody and spending transparently from warehouse to endpoint without speculative finance claims.",
+      "connection": "Miriama loses nearly a third of measles and polio doses to heat and accidental freezes between planes and footpaths. Transparent batch logs help win donor backing for better coolers — yet harsh blame over high spoilage numbers can tempt tired clinics to hide borderline excursions instead of discarding vials.",
+      "question": "How do you keep strict accountability for spoiled vaccines without making remote nurses afraid to report a borderline freeze?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "local-tutors-grow-mountain-fridge-fixers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Self-paced training tools could help village aides fix clinic fridges without waiting for planes.",
+      "shift": "Hybrid human-and-AI practice tools help fill instruction gaps where qualified trainers are scarce, though hands-on safety certification and reliable power still require human oversight.",
+      "connection": "Broken fridges strand highland posts for weeks because certified technicians rarely fly into remote districts. Offline-friendly troubleshooting lessons help Miriama's local staff handle routine seals, vents, and ice-pack conditioning — if visiting engineers still sign off on repairs that protect live vaccines.",
+      "question": "What kind of cold-chain repair can a trained village aide safely own, and what still demands a flying technician?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "smart-inverters-steady-airstrip-cold-hubs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Regional airstrip hubs could keep vaccine fridges steady after mountain storms trip power.",
+      "shift": "Grid-forming inverters let small renewable microgrids stabilize voltage and restart locally after outages, making black-start backup systems more practical for isolated hubs.",
+      "connection": "When mountain fog grounds bush planes for days, transfer fridges at muddy staging strips carry the entire route's measles and polio supply. Steadier local solar microgrids hold boxes cleanly inside the 2°C to 8°C band while waiting for clear flying weather — keeping whole valleys on schedule.",
+      "question": "If the staging airstrip gains rock-steady solar power, what other clinic needs compete for space in that same cool room?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "heat-stable-coatings-lag-behind-lab-headlines",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Promises of tougher vaccine liners still face years of real mountain trail testing.",
+      "shift": "Faster materials screening shortlists promising insulating foams and protective coatings, yet wet-lab validation and real-world durability approvals still trail far behind model predictions.",
+      "connection": "Dry coatings and vacuum-insulated carriers could transform multi-day hikes along the Highland Immunization Route, yet Miriama cannot bend the strict 2°C to 8°C discard rule on an unverified vendor promise. Humidity, bruising falls, and repeat unpacking decide whether a new liner truly survives ridge transit.",
+      "question": "Who tests a shiny new insulating box through a wet highland landslide season before a health ministry trusts it with measles vials?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "provincial-workshops-save-broken-coolers",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Provincial parts workshops could stop one broken latch from stranding a vaccine box.",
+      "shift": "More regional towns are standing up small microfactories for approved critical spares after supply shocks, shortening waits for non-electronic brackets, seals, and housings.",
+      "connection": "Along roadless highland trails, one cracked cooler hinge or missing gasket can let warm air ruin an entire polio batch before nurses reach the ridge post. Making rugged mechanical spares inside provincial towns keeps carrier boxes sealed and clinic schedules intact between scarce international shipments.",
+      "question": "Which broken bits ground vaccine coolers most often — specialized cooling electronics or ordinary hinges and latches?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "lighter-solid-packs-stay-pricey-for-highlands",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Denser battery packs could lighten foot hikes — if rural budgets can afford them.",
+      "shift": "Solid-state and longer-duration storage packs leave niche pilots for wider deployment, yet high upfront capital costs keep wealthier urban systems first in line.",
+      "connection": "Health workers hauling vaccine coolers over steep Papua New Guinea ridges pay for every extra kilogram in sweat and slower trips. Lighter, safer thermal and battery packs would ease grueling hikes and rainy-week outages — unless high prices leave remote routes stuck with older heavy gear.",
+      "question": "How does a public immunization budget weigh lighter, safer packs for mountain hikers against buying more standard fridges?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "air-mobility-hype-skips-foggy-mountain-passes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Medical flying-taxi headlines might distract from plain bush-strip upkeep.",
+      "shift": "Even into the early 2030s, urban electric air mobility stays limited to rare VIP and controlled medical corridors rather than broad rough-weather rural service.",
+      "connection": "Along the Highland Immunization Route, foggy ridges, steep winds, and muddy landing strips punish delicate aircraft. Betting future plans on futuristic air fleets risks starving the ordinary solar fridges, thermal packs, and strip maintenance that actually keep children immunized against measles and polio.",
+      "question": "When outside donors pitch next-generation aircraft for remote clinics, what boring cold-chain upgrade gets pushed to next year?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "landslides-still-wait-on-human-crews",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Better outbreak alerts still meet mudslides that only human crews can clear.",
+      "shift": "Regional early-warning networks improve visibility into emerging immunity gaps, while disaster rebuilding still relies on crew-led semi-autonomous machines rather than unsupervised swarms.",
+      "connection": "When a major landslide blocks Papua New Guinea's highland paths for weeks, measles and polio outbreaks do not pause for heavy machinery to arrive. Earlier warning helps Miriama pre-position extra doses at ridge posts before heavy rains — yet reopening cut-off valleys still runs on human labor and local grit.",
+      "question": "Which remote clinics should hold extra pre-positioned vaccine stock before wet-season landslides cut the route?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "global-early-warning-mesh-2032"
+      ]
+    }
+  ]
+}

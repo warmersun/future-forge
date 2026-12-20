@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "child-sylhet-district-maternity-ward",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "cheaper-packs-brighten-dim-maternity-rooms",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Lower battery prices could make steady night lighting realistic in rural wards.",
+      "shift": "Falling battery pack costs improve the economics of evening backup power for clinics and small fleets, though safe installation, fire protection, and recycling still require care.",
+      "connection": "At Sylhet District Maternity Ward, dim lighting forces Dr. Farhana Rahman to judge newborn jaundice by eye while wrapping preterm babies in cotton cloths through outages. Steadier battery-backed lighting could sharpen early skin checks at night — provided ward staff have a safe budget to swap aging packs.",
+      "question": "Which routine newborn checks fail first in a maternity ward when evening light drops to a single dim bulb?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "maternal-monitoring-routes-more-high-risk-births",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Home pregnancy monitors could send more preterm births to an unheated ward.",
+      "shift": "Supervised remote maternal-monitoring kits become more common with clinic escalation links, catching warning signs earlier without replacing trained midwives or doctors.",
+      "connection": "Better prenatal alerts around Sylhet could save mothers and babies by bringing risky deliveries to Dr. Farhana Rahman sooner — yet every extra preterm arrival adds pressure to a drafty ward where two donated electric incubators already sit unplugged in the corner.",
+      "question": "If remote monitoring helps more high-risk families reach the ward in time, what has to be ready inside the room to receive them?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "open-hardware-guides-local-ward-repairs",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Open-design kits could let local techs build brackets without risking baby safety.",
+      "shift": "Maturing open hardware designs lower the barrier for local workshops to assemble and repair basic brackets and fixtures, though safety certification remains essential around patients.",
+      "connection": "Proprietary sealed boards turned Sylhet's imported incubators into dead clutter after minor faults. Open documentation lets district repairmen keep lamps, carts, and stands working with ordinary tools — while forcing a clear line between safe mechanical fixes and parts requiring certified medical testing.",
+      "question": "Where should a district workshop draw the line between parts it can safely fix with local tools and parts only certified labs may touch?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "new-warming-materials-wait-for-wash-tests",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Better heat-holding fabrics still face slow wash and skin-safety checks.",
+      "shift": "AI-assisted screening helps labs shortlist new insulating polymers and coatings faster, while pilot manufacturing and durability validation still lag behind promising digital results.",
+      "connection": "Dr. Farhana Rahman wraps fragile preterm newborns in layered cotton cloths because unheated Sylhet rooms chill babies within minutes. Newer insulating wraps could hold steady warmth longer with less electricity — yet no maternity ward can trust a material until repeated washing and heat safety are proven.",
+      "question": "What real-world ward wear — boiling water, bleach, monsoon damp — breaks new newborn fabrics long before a lab notices?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029"
+      ]
+    },
+    {
+      "id": "grid-inverters-curb-board-frying-surges",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Steadier local power could spare fragile electronics from brownout damage.",
+      "shift": "Grid-forming inverters paired with falling battery costs let small solar microgrids ride through regional outages and restart cleanly instead of dropping power abruptly.",
+      "connection": "Unstable power helped burn out the control boards inside Sylhet's two donated incubators, leaving the ward without working warmth or steady lamps. Cleaner local power recovery could stretch the working life of newborn care gear — even before every proprietary spare part becomes easier to ship.",
+      "question": "How many years of use might a district ward save if dirty power stops ruining equipment before wear and tear ever does?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "transparent-donation-logs-favor-serviceability",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open aid ledgers might expose donated machines sent without spare parts.",
+      "shift": "More procurement and donor agencies adopt simple public ledgers to track equipment purchases, maintenance funding, and uptime rather than counting initial shipments alone.",
+      "connection": "Foreign charities often measure success by delivering shiny sealed incubators, not by whether Sylhet District Maternity Ward can keep them running a year later. Public tracking of repair downtime could push donors to fund manuals, fuses, and local technicians right alongside the machines.",
+      "question": "How would equipment donations change if charities were judged on how many machines still worked in Sylhet two years after arrival?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "urban-hospital-bots-widen-ward-priorities",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Big-city wards gain logistics robots while rural rooms still lack blue lamps.",
+      "shift": "Supervised hospital robots increasingly move supplies and assist lifting in well-funded facilities, while open-world care automation stays frontier.",
+      "connection": "Even inside one national health budget, capital hospitals attracting modern logistics upgrades can quietly set expectations that leave Sylhet District Maternity Ward behind. For Dr. Farhana Rahman, reliable bedside warmth and accurate bilirubin checks matter far more than automated hallway carts.",
+      "question": "When flagship hospitals buy headline-making automation, who speaks up for the simple bedside tools still missing in district wards?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "regional-spares-hubs-cut-months-of-wait",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "District parts hubs could fix lamp frames in days instead of waiting months.",
+      "shift": "More towns build agile microfactories to fabricate critical spare parts during supply disruptions, shortening waits for brackets, covers, and housings without supplying complex chips locally.",
+      "connection": "In Sylhet, a single missing bracket or proprietary plastic clip can ground a phototherapy lamp while bilirubin builds dangerously in newborns. Nearby fabrication workshops cut mechanical downtime sharply — though optical sensors and power chips still depend on reliable external supply lines.",
+      "question": "When a district workshop can print the plastic housing tomorrow, which single imported chip still keeps the lamp dark?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "solid-state-packs-stay-pricey-for-districts",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Safer next-generation batteries could reach wealthy hospitals years before Sylhet.",
+      "shift": "Solid-state and longer-duration storage packs leave niche pilots with lower fire risk, yet high capital costs keep poorer utilities and rural clinics relying on older chemistries.",
+      "connection": "Around oxygen and fragile newborns in Sylhet, fire-safe compact storage is deeply appealing, yet district ward budgets rarely cover premium first-wave hardware. Relying on cheaper conventional packs keeps care running today while requiring tighter heat ventilation during humid summers.",
+      "question": "How should a district maternity ward balance today's tight budget against the lower fire risk of pricier long-life batteries?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "skin-tone-validation-shapes-jaundice-trust",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Open screening tools still need Sylhet newborns to catch jaundice across skin tones.",
+      "shift": "Stronger open medical models and synthetic training examples widen tool development, yet outside validation on real diverse cohorts remains necessary before clinical trust.",
+      "connection": "Checking jaundice by eye in dimly lit Sylhet rooms misses darker-skinned newborns until bilirubin threatens permanent hearing or brain injury. Faster tool development helps only if real local wards test accuracy across South Asian skin tones instead of trusting datasets built elsewhere.",
+      "question": "What proof would Dr. Farhana Rahman need before trusting an optical jaundice screen on a newborn in a dimly lit ward?",
+      "sourceIds": [
+        "trend:clinical-ai-validation:open-source-medical-ai-2029",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "tiny-battery-monitors-guard-preterm-warmth",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power chips could let tiny warmth monitors run through blackouts.",
+      "shift": "Niche neuromorphic and ultra-low-power sensing chips stretch strict battery budgets for narrow continuous event detection rather than replacing general computers.",
+      "connection": "Preterm newborns lose heat quietly within minutes inside drafty Sylhet rooms when nurses are pulled between deliveries. Continuous low-power temperature warnings could catch cold stress early right beside mothers — provided alarms stay calm, understandable, and easy to silence once warmed.",
+      "question": "When a tiny bedside sensor stays alert all night, how do mothers and nurses keep it reassuring instead of frightening?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "self-healing-hype-skips-ordinary-screws",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Promises of self-healing gear and limitless power stay far from real wards.",
+      "shift": "Even late in the decade, programmable self-healing materials and municipal fusion power stay research-grade stories rather than deployable clinic tools.",
+      "connection": "Families giving birth at Sylhet District Maternity Ward cannot wait for machines that fix themselves or run on mythical free power. Protecting fragile newborns still hinges on rugged designs opened with ordinary screwdrivers, documented parts, and modest local budgets that keep warmth steady.",
+      "question": "What practical repairability promise matters more to a district physician than any headline about self-fixing future machines?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

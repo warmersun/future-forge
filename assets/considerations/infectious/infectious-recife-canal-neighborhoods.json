@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "infectious-recife-canal-neighborhoods",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "sky-maps-catch-lots-not-buckets",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite rain maps might spot flooded lots while backyard buckets stay hidden.",
+      "shift": "Denser Earth-observation constellations make near-real-time flood and water-pooling scans routine for cities that can pay and act, giving teams sharper neighborhood views right after storms.",
+      "connection": "After warm downpours in Recife's canal neighborhoods, Aedes larvae explode inside clogged roof gutters and small household buckets as well as vacant lots. Overhead scans help Lucas Ferreira target open drainage trouble quickly, yet narrow eaves and shaded yards still depend on neighbors letting teams look closer.",
+      "question": "When satellite maps catch every flooded vacant lot, where do the stubbornest urban mosquito nurseries still hide?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-larva-checks-back-alley-agents",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline phone tools could help health agents log breeding spots in steep alleys.",
+      "shift": "Smaller on-device models support narrow visual checklists without steady signal, while keeping trained human staff accountable for inspections and community conversations.",
+      "connection": "Recife's spray trucks cannot enter steep canal alleys, leaving neighborhood agents on foot to spot larvae inside cramped yards. Faster offline tagging saves paperwork after wet-season rounds — though no app persuades an uneasy family to unlock a gate when crews feel intrusive or ineffective.",
+      "question": "If neighborhood agents finish inspections twice as fast with offline logs, what builds the trust that gets the gate opened?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "clinic-intake-bots-flag-dengue-blocks-earlier",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated intake logs might pinpoint dengue hotspots days before weekly maps.",
+      "shift": "Narrow workflow agents can match routine clinic admissions and rainfall alerts in production, routing ambiguous trends to staff instead of waiting on slow manual spreadsheets.",
+      "connection": "By the time Recife's case maps turn red, dengue and chikungunya patients are already packing pediatric emergency beds. Earlier automated cluster flags give Lucas Ferreira a slightly wider window to shift outreach teams — though knowing which block is flaring still hits a wall of spray-resistant mosquitoes.",
+      "question": "What can a vector-control team realistically do three days earlier if evening fogging no longer knocks down local mosquitoes?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "home-fever-monitoring-spares-packed-er-beds",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Home check-ins could keep mild dengue patients out of overcrowded emergency rooms.",
+      "shift": "Hybrid remote consultations and supervised home monitoring kits — including maternal follow-up tools — let clinics track warning signs from home where connectivity holds, escalating serious cases to staff.",
+      "connection": "Explosive dengue surges overwhelm Recife's emergency and pediatric wards along the canals. Remote follow-up lets doctors watch expectant mothers and recovering kids safely at home, easing bed bottlenecks — though households with dropped power or shared phones still face uneven access.",
+      "question": "When mild dengue shifts to home monitoring, who checks on families in canal blocks with unreliable phones or no caregiver home?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "open-ledgers-expose-failing-spray-contracts",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Public spending logs could force harder questions about fogging chemicals that fail.",
+      "shift": "Ledger-style procurement rails make municipal supply purchases easier to audit publicly, tying spending more closely to documented field outcomes rather than repeat annual contracts.",
+      "connection": "Years of evening fogging in Recife have bred insecticide-resistant mosquitoes while families shut windows against choking fumes. Transparent purchase records give Lucas Ferreira leverage to redirect money away from ineffective spray runs — while spotlighting past spending that delivered fumes without relief.",
+      "question": "Who pushes hardest to keep an old fogging truck contract running even when public logs show mosquitoes shrugging it off?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "anonymous-trap-counts-ease-backyard-pushback",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Aggregate bug counts could track hotspots without filming inside families' yards.",
+      "shift": "Privacy-preserving sensing tools summarize counts on the device instead of streaming raw camera footage, though community consent remains necessary before anything is placed near homes.",
+      "connection": "Resident pushback grows fast in Recife when families suspect municipal tools exist to issue fines or police informal housing. Counting mosquitoes anonymously at the block edge could win back cooperation along reluctant canal lanes — if neighbors actually control where devices go and who sees the output.",
+      "question": "How would canal residents verify that a street-corner mosquito counter is only tracking bugs and not watching their households?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-extend-alley-trap-runs",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Longer-lasting batteries might keep smart traps running inside shaded canal lanes.",
+      "shift": "Falling battery pack prices lower the barrier to running distributed field sensors away from street outlets, though humidity, theft, and disposal still shape neighborhood maintenance costs.",
+      "connection": "Aedes mosquitoes shelter along Recife's narrow shaded alleys where sunlight rarely charges small solar panels well. Cheaper, longer-lived battery packs let Lucas place optical traps deeper inside hot blocks — provided crews still have time to empty, clean, and recalibrate every trap between downpours.",
+      "question": "What happens to a block-by-block trap map once a third of the sensors sit clogged with storm debris after a heavy week?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "district-drain-models-clash-over-vacant-lots",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared flood models might link clogged drains to next week's dengue blocks.",
+      "shift": "Partial district operational twins help cities rehearse flood and drainage decisions across linked agencies, though political turf wars and incomplete data still keep full-city replicas uneven.",
+      "connection": "In Recife, standing water on neglected vacant lots and blocked canal gutters fuels surges before crews ever spot them. Connecting drainage simulations to mosquito forecasts gives health and sanitation offices a shared target — unless agencies stall over whose budget clears private lots.",
+      "question": "When a shared city model flags a privately owned vacant lot as a dengue hotspot, who pays to drain it before the next rain?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "regional-alerts-spot-new-dengue-strains",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Cross-state alert networks could warn Recife when a new dengue strain travels north.",
+      "shift": "Patchy global and regional early-warning meshes alongside rare standing response funds give cooperating cities earlier notice of shifting outbreaks, even though rapid aid remains uneven.",
+      "connection": "Warm rainy weeks in Recife can turn an unfamiliar dengue serotype into a sudden pediatric surge when few residents carry immunity. Earlier warning from neighboring cities buys Lucas time to warn clinics and neighborhood associations — before holiday travel fills emergency rooms.",
+      "question": "When a neighboring city spots a new dengue strain coming, what should change first on a Recife block before cases appear?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "open-workshops-repair-battered-street-traps",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Local workshops could print replacement housings to keep traps working through storms.",
+      "shift": "Maturing open robotics kits and local spare-part microfactories lower the cost of maintaining municipal field hardware, though safety and calibration checks still apply.",
+      "connection": "Tropical downpours and rough street conditions quickly crack trap fans, louvers, and mounts across Recife's canal blocks. Repairing parts in neighborhood workshops cuts downtime and keeps money circulating locally — instead of idling whole neighborhoods waiting on imported replacements.",
+      "question": "Could local youth workshops repair Recife's street traps faster than municipal tender rules allow today?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "home-robots-still-skip-roof-gutters",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Even better home robots might still miss tangled roof gutters and yard buckets.",
+      "shift": "Household robots improve mainly on predictable chores inside tidy spaces, leaving messy outdoor maintenance and irregular structures far beyond unsupervised automation.",
+      "connection": "Much of Recife's mosquito boom hatches in makeshift rooftop gutters, tarps, and backyard water jars stacked along tight hillsides. Waiting for consumer automation to tidy hidden breeding sites keeps the focus off the practical community outreach and drainage fixes families rely on today.",
+      "question": "Which everyday chores around a canal home stay firmly human work even as consumer robots get smarter indoors?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "tiny-wingbeat-sensors-face-rain-noise",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power bug sensors could run all wet season — if rain noise does not fool them.",
+      "shift": "Niche neuromorphic chips enable ultra-low-power local event sensing on tiny battery budgets, without replacing heavier computing or guaranteeing clean accuracy in chaotic outdoor settings.",
+      "connection": "Quiet micro-sensors placed near Recife's eaves could listen for Aedes wingbeats through warm rains without chunky solar gear. Yet drumming tin roofs, motorcycles, and dense street life easily drown faint audio cues, so Lucas's crews would still have to ground-truth flagged alleys on foot.",
+      "question": "How many false rain alarms does a neighborhood crew take before people stop responding to automated hotspot alerts?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

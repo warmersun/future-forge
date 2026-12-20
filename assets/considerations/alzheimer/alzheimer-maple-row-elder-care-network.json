@@ -1,0 +1,154 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "alzheimer-maple-row-elder-care-network",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "neighborhood-mesh-rules-clarify-helper-networks",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Clearer local radio rules could make quiet neighbor check-in nets workable.",
+      "shift": "Experiments with spectrum and community governance make short-range local mesh networks more practical for neighborhood alerts — though coverage stays local and depends on residents agreeing who maintains equipment and answers calls.",
+      "connection": "At Maple Row Elder Care Network in Osaka, families hesitate to leave relatives with mid-stage dementia alone even briefly, sliding into deep isolation. A private, vetted block alert network could widen who shares a watchful ear — yet dignity depends on neighbors treating an elder as a friend, not a runaway.",
+      "question": "If neighbors agree to help watch a front gate gently, what rules keep support from turning into gossip or embarrassment for the family?",
+      "sourceIds": [
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "remote-clinics-cut-nighttime-er-guesswork",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Overnight video nurses could spare families panicked ambulance trips at dawn.",
+      "shift": "As hybrid remote consultations paired with simple home devices become normal where connections hold, exhausted caregivers may speak with a clinician within minutes about restlessness or a minor slip before deciding whether to wake a whole household.",
+      "connection": "Working families in Kenji Takahashi's Osaka network already sleep in shifts and cannot afford round-the-clock paid aides. Calmer overnight triage helps loved ones stay home safely without triggering disruptive hospital transfers — though severe weather or dead Wi-Fi can still leave caregivers alone in the dark.",
+      "question": "At three in the morning, what helps a tired caregiver stay calm long enough to guide a confused parent back to bed?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "offline-home-alerts-keep-running-in-outages",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Quiet doorway and stove checks could run locally without cloud lag or sirens.",
+      "shift": "Smaller on-device chips make narrow offline detectors more dependable for home settings, keeping family caregivers responsible for exceptions rather than handing safety decisions over to distant servers or generic cloud alarms.",
+      "connection": "In Maple Row homes, loud baby monitors and alarms startle confused elders and wake working relatives all night, while Osaka's no-restraint rules bar locked interior doors. Local detectors that tell ordinary pacing from a hot gas burner could protect both sleep and calm — if families trust them not to miss real danger.",
+      "question": "When a quiet home alert replaces a blaring siren, how much uncertainty can a sleepless caregiver comfortably accept?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-robotics-kits-lower-assist-hardware-costs",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Shared robotics designs could bring repairable night helpers within reach.",
+      "shift": "Maturing open robotics kits lower the barrier for small local workshops to build and repair narrowly scoped assistive devices, though formal safety certification still governs anything moving beside frail residents.",
+      "connection": "Paid overnight aides drain household savings in Osaka within months, and proprietary care robots remain far pricier than working families can afford. Locally built, gentle guidance units could ease caregiver burnout — provided they respect fire exits and never feel like moving barriers that trigger panic.",
+      "question": "What keeps a low-cost night helper comforting to a disoriented senior instead of startling them in a dark hallway?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "cheaper-batteries-back-up-home-safety-through-typhoons",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Affordable home backups could keep soft night lights and shutoffs steady in storms.",
+      "shift": "Falling battery prices and wider adoption of grid-forming inverters help neighborhood microgrids ride through outages and keep essential home circuits running safely, though fire-safety rules and upfront costs still shape apartment rollouts.",
+      "connection": "A sudden power cut in Osaka's narrow lanes plunges hallways into pitch darkness right when seniors with Alzheimer's are most prone to disorientation and falls. Reliable backup lighting and automatic stove shutoffs reduce wandering injuries during typhoon nights without forcing families to lock doors.",
+      "question": "When the neighborhood power trips at midnight, which quiet cues inside a home matter most to keep a confused resident safe?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "care-assist-robots-reach-wards-before-small-flats",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Staffed care homes may get robotic night help years before family households.",
+      "shift": "Supervised hospital logistics and lift-assist robots are scaling in controlled institutions first, while unsupervised home generalists stay far harder to deploy safely in cramped, lived-in apartments.",
+      "connection": "Kenji Takahashi's core worry is families burning out and placing loved ones into overcrowded Osaka care facilities years too early. If institutions win automation relief long before working households do, public budgets may keep leaning on large wards instead of helping seniors stay respectfully at home.",
+      "question": "Does helping big nursing wards run smoother make it easier or harder for working families to keep a relative at home?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "privacy-summaries-win-consent-for-gentle-monitoring",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Camera-free home summaries could protect both family sleep and elder dignity.",
+      "shift": "Better on-device aggregation lets safety systems share only agreed-upon event summaries instead of streaming raw bedroom or hallway footage, though household consent still sets the real boundary.",
+      "connection": "Many Osaka seniors fiercely resist bedroom cameras, and caregivers feel guilty turning home life into surveillance just to stop pre-dawn wandering. Summary-only alerts could let Maple Row families rest with fewer intrusive checks — reminding everyone that keeping someone safe should never strip away their privacy.",
+      "question": "How much detail does a caregiver truly need overnight to feel confident without turning a loved one's home into a monitored ward?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "wearable-care-loops-spot-agitation-triggers-earlier",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Daytime health trends could reveal why restless wandering spikes at night.",
+      "shift": "As chronic-care wearables feed clinic review queues and stronger open Japanese medical tools draft plain-language summaries for staff, care teams may catch pain, infection, or sleep drift before overnight crises hit.",
+      "connection": "Families in Kenji's network often face sudden pre-dawn wandering spells without knowing what triggered the agitation. Connecting daytime clues to a local coordinator could prevent dangerous street exits — though adding extra monitoring routines also risks tiring out elders who hate wearing unfamiliar straps.",
+      "question": "Who weighs the comfort of leaving a wrist sensor off against the chance it warns of pain before a restless night starts?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "local-spares-keep-discreet-sensors-working",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Local workshops could fix worn stove guards and door clips in days, not months.",
+      "shift": "As small towns operate agile microfactories for approved critical spares, maintenance networks can quickly replace cracked housings, mounting brackets, and knob covers rather than waiting on discontinued shipments.",
+      "connection": "Older Osaka homes in Maple Row have sliding wooden doors, narrow thresholds, and mixed gas ranges where generic safety kits often break or slip loose. Fast local spares keep gentle protections quietly working — sparing families from falling back onto loud temporary alarms or leaving doors unguarded.",
+      "question": "When a home-safety system breaks in a rented wooden house, who owns the repair bill and the wait time?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "weather-alerts-flag-risky-wandering-nights",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "City elder-care warnings and weather pools might flag high-risk nights sooner.",
+      "shift": "Patchy but improving regional early-warning networks share clearer heatwave and storm alerts across cooperating districts, even though turning an alert into local door-to-door help remains a civic organizing challenge.",
+      "connection": "Twice this month, disoriented seniors in Maple Row wandered onto busy Osaka streets before dawn. Earlier ward-level extreme-heat or heavy-rain alerts let Kenji Takahashi's coordinators prioritize extra neighbor check-ins for the most exhausted households on the riskiest nights.",
+      "question": "When a city sends a heatwave or typhoon warning, which isolated households in Osaka get an actual knock on the door?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "unsupervised-home-robots-lag-behind-family-hopes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "All-purpose home robots still fall short in tight, lived-in apartments.",
+      "shift": "Even mid-decade, household robots handle repeatable chores mainly inside tidy, pre-arranged rooms — leaving open-ended nighttime supervision in ordinary homes well beyond safe unsupervised automation.",
+      "connection": "Working families in Osaka hear dramatic robotics demos and hope an affordable machine will soon watch the kitchen and guide confused parents back to bed. Counting on a do-it-all robot too early delays practical low-tech stove guards, paid overnight respite, and neighbor sharing that families need right now.",
+      "question": "If a do-it-all home robot stays years away, which human and neighbor habits deserve funding first?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "low-power-sensors-fade-into-ordinary-doors",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Tiny low-power sensors could blend silently into doorframes for months at a time.",
+      "shift": "Ultra-low-power sensing chips appearing in niches could run narrow event detectors on minimal battery budgets, cutting down on bulky wall cords, blinking lights, and constant recharging chores.",
+      "connection": "In Maple Row homes, trailing wires and flashing boxes invite curiosity, tripping hazards, and agitation for residents with mid-stage Alzheimer's. Nearly invisible sensors that quietly respect familiar doorways protect both physical safety and a sense of belonging — as long as coordinators keep a routine check schedule.",
+      "question": "When safety tools fade out of sight, who remembers to test them before a silent dead battery gives families false comfort?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "education-oakridge-public-middle-school",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "tutor-alerts-flood-thirty-kid-periods",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Daily reading tools might flag struggling kids faster than teachers can respond.",
+      "shift": "Hybrid human-and-AI tutoring spreads across schools for routine drills, while designs that keep educators accountable for exceptions remain the realistic standard through the late 2020s.",
+      "connection": "At Oakridge Public Middle School in Ohio, teachers face thirty kids per period and Elena Morales is the only learning specialist for 900 students. Earlier struggle alerts could catch seventh-graders with dyslexia before they slip three grades back — yet dozens of new weekly flags also pile extra review work onto already drained classrooms.",
+      "question": "What good is spotting a reading barrier in October if the only specialist in the building is already booked until May?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "on-device-tools-ease-audio-privacy-fears",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local laptop speech tools could adapt worksheets without cloud recordings.",
+      "shift": "Smaller on-device models make offline speech and reading assistants more viable on local hardware, reducing reliance on continuous remote data streaming.",
+      "connection": "Oakridge parents often hesitate when outside vendors ask to record middle-schoolers reading aloud to screen for dyslexia or auditory gaps. Processing speech and rewriting daily packets directly on classroom devices could reassure families — though background chatter from thirty students still weakens automated accuracy.",
+      "question": "Would hesitant parents accept early reading screening more readily if no child's voice ever left the school laptop?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "remote-specialists-trim-nine-month-wait",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Covered online therapy could let wealthier families skip the school waitlist.",
+      "shift": "More insurers expand reimbursement for structured virtual therapy and remote specialist consults, widening access where home connectivity and flexible schedules hold.",
+      "connection": "Formal evaluations at Oakridge take nine months and strain the district budget. Families with strong insurance and quiet evening internet might line up virtual speech or vision assessments in weeks — while working-shift parents without reliable Wi-Fi still wait all year for Elena Morales's calendar to open.",
+      "question": "If insured families buy faster answers online, who keeps urgency high for cutting the public evaluation waitlist?",
+      "sourceIds": [
+        "vr-therapy-covered-2028",
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "iep-paperwork-shifts-to-exception-review",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Routine accommodation forms could shrink while validation mistakes draw scrutiny.",
+      "shift": "Narrow workflow agents start handling scheduling and repetitive paperwork with humans reviewing exceptions, while synthetic data aids rare-condition tools that still require real-world validation cohorts.",
+      "connection": "Elena spends much of her week managing notices and multi-format revisions for 900 Ohio students instead of coaching struggling readers directly. Faster drafting could return precious hours to classrooms — yet poorly validated screening categories still risk mislabeling multilingual learners or shy kids as having processing disorders.",
+      "question": "When software flags a seventh-grader's pattern against a model, who checks whether the test was ever fair for that student?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "home-health-logs-change-parent-meetings",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Parents might arrive with home tracking data expecting instant accommodations.",
+      "shift": "Continuous wearable monitoring and stronger open-source health models let families collect and interpret symptom trends between appointments, even though real clinical validation and liability rules still apply.",
+      "connection": "Middle-school teachers at Oakridge currently struggle to tell quiet dyslexia or hearing gaps from lack of effort until formal testing finishes months later. Parents bringing detailed home observations could push schools to act faster — or turn crowded accommodation meetings into tense disputes over which outside printouts count.",
+      "question": "How does a public school balance compassion for a worried parent's home data against fair triage across nine hundred students?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "clinical-bci-raises-expectations-for-access",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Real medical brain interfaces might blur lines with unproven focus gadgets.",
+      "shift": "Restorative speech and motor brain interfaces become more routine for narrow clinical groups under specialist care, far short of mass consumer mind-control claims.",
+      "connection": "Oakridge serves a wide mix of learning and sensory barriers, including students with severe communication needs who benefit from assistive input. Growing clinical success could widen expectations for tailored support — while vendors pitch unproven consumer attention headbands to stressed Ohio districts chasing quick gains.",
+      "question": "How can a middle school welcome proven assistive tools for rare disabilities without opening the door to classroom mind-monitoring hype?",
+      "sourceIds": [
+        "trend:restorative-bci:bci-clinical-routine-2030"
+      ]
+    },
+    {
+      "id": "private-classroom-metrics-cut-camera-fears",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Anonymous room summaries could spot noise barriers without watching individual kids.",
+      "shift": "Privacy-preserving sensing tools aggregate data on the device rather than dumping raw video or audio feeds, though community consent still governs where any sensor belongs.",
+      "connection": "Seventh-graders with auditory processing barriers fade quickly in echo-heavy thirty-student rooms, yet cameras and constant microphones make Oakridge teachers and families uneasy. Aggregate room-level summaries of background glare or noise could back simple seating and acoustic fixes without tracking single students.",
+      "question": "When is tracking classroom noise helpful for struggling listeners, and when does it start feeling like teacher surveillance?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "district-budgets-eye-specialist-positions",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Budget cuts might pit automated lesson tools against hiring a second specialist.",
+      "shift": "Broadly capable agent headlines and multimodal tools working in supervised sites tempt executives to treat staff roles as interchangeable with software before safety and governance mature.",
+      "connection": "Elena Morales is already stretched thin across 900 students while teachers burn out rewriting daily quizzes in multiple formats. If an Ohio school board views automated worksheet adapters as a reason to freeze specialist hiring, bright students who hide their reading struggle could keep falling through the cracks unnoticed.",
+      "question": "When software adapts a quiz automatically, who still notices the proud seventh-grader quietly avoiding reading out loud?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "maker-spares-outpace-software-licenses",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Adaptive classroom gear might get cheaper while annual software bills stay steep.",
+      "shift": "Local microfactories cut wait times for small physical spares, even as unequal energy, bandwidth, and skilled-staff costs keep abundant computing expensive for tighter budgets.",
+      "connection": "At Oakridge, Elena can often grab custom grips, overlays, or sturdy dividers within days if local workshops print critical spares. Yet recurring district licenses for accessible reading platforms and captioning services still compete head-on with teacher aides in Ohio's annual budget cycle.",
+      "question": "What happens when a school can replace a broken plastic guide overnight but loses access to its reading software over a licensing dispute?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "assist-robots-reshape-mobility-expectations",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Supervised care robots could raise hopes for smoother mainstream inclusion.",
+      "shift": "Supervised logistics and lift-assist robots become steadier in hospitals and controlled spaces, even though general unsupervised household robots remain a stretch.",
+      "connection": "Families whose children rely on mobility or personal-care assistance increasingly expect public middle schools like Oakridge to mirror modern clinic standards. Safer physical helpers could open more mainstream classes to students with complex needs — while asking busy teachers to supervise unfamiliar gear between short bell changes.",
+      "question": "When assistive hardware enters a crowded middle-school hallway, who handles calibration and breakdown between periods?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029",
+        "trend:supervised-service-robotics:general-household-robot-2034"
+      ]
+    },
+    {
+      "id": "discreet-low-power-aids-cut-teen-stigma",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny all-day captioning chips might help shy students actually wear their aids.",
+      "shift": "Ultra-low-power neuromorphic sensing chips reach niche products, enabling compact event detectors and helpers that stretch small batteries across long days.",
+      "connection": "In middle school, social embarrassment drives plenty of kids at Oakridge to shove bulky headphones or desk gear deep inside their backpacks. Smaller, quiet, all-day hearing or focus supports could boost daily use among image-conscious seventh-graders — though school IT offices still have to repair and track tiny niche devices.",
+      "question": "How much more effective does an assistive tool become when a twelve-year-old no longer worries friends will stare at it?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "neuro-hype-triggers-parent-backlash",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Futuristic mind-upload headlines could sour trust in ordinary learning aids.",
+      "shift": "Even late in the decade, whole-brain uploading and consumer mind-reading claims stay science fiction, yet sensational media cycles can still stir intense public anxiety around brain-adjacent technologies.",
+      "connection": "Elena Morales relies on parent trust to move fast when a sixth-grader shows early signs of dyslexia or auditory struggle. If sensational headlines make families lump simple speech-to-text readers and screening puzzles in with sci-fi brain tracking, Oakridge could see opt-outs spike right when early help matters most.",
+      "question": "How does a school protect plain, proven reading accommodations when outside headlines make every screen sound like mind-reading?",
+      "sourceIds": [
+        "trend:restorative-bci:brain-upload-never-2036"
+      ]
+    }
+  ]
+}

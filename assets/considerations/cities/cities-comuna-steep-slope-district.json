@@ -1,0 +1,161 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "cities-comuna-steep-slope-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "slope-scans-stir-red-zone-fears",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Satellite shift maps could trigger eviction fears before drains arrive.",
+      "shift": "When near-real-time satellite scans become affordable for cities that can organize and pay, subtle ground movement and runoff paths become easy for insurers and ministries to inspect from afar.",
+      "connection": "Sofia Herrera works among thousands of self-built Medellin hillside homes left off official utility maps. Clearer slope data could win urgent reinforcement budgets — or hand officials a reason to freeze upgrades and red-zone steep blocks where families have nowhere else to move.",
+      "question": "What keeps an early ground-shift map from becoming an eviction notice for families on steep stairs?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-mesh-guides-stairway-crews",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local radio mesh could help rescuers navigate alleys when storms drop signal.",
+      "shift": "Clearer community mesh rules and small offline phone assistants make it realistic for neighborhood teams to relay fixed directions and hazard checks even when heavy rain knocks out mobile towers. Keeping relays charged and trusted remains local work.",
+      "connection": "In the Comuna Steep-Slope District, ambulances and fire crews lose critical minutes inside unmapped brick stairways. Offline landmark guides could help neighbors meet responders at the nearest drivable corner — provided residents agree on shared names that dispatchers actually read.",
+      "question": "Which hillside landmarks would neighbors and city dispatchers both trust when cell bars disappear in a storm?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "telehealth-flags-emergencies-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote checkups could spot urgent cases without fixing the stairways below.",
+      "shift": "As hybrid telemedicine and supervised home maternal monitors become normal where connectivity holds, clinics catch high-risk symptoms earlier without forcing routine trips down steep slopes. Last-mile rescue still breaks during blackouts or blocked alleys.",
+      "connection": "Families high up Medellin's Comuna slopes carry expectant mothers and injured neighbors down narrow brick steps to reach clinics. Earlier remote alerts could shorten decisions to call for help — yet an ambulance still stalls at the bottom if the house carries no formal street address.",
+      "question": "When a remote nurse flags danger on an unmapped slope, how do neighbors bridge the gap to the nearest ambulance?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "satellite-uplinks-reach-upper-ridges",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Direct satellite links could pull warnings from slopes far from city fiber.",
+      "shift": "Cheaper satellite uplinks let remote environmental gauges send brief status bursts without laying cable across steep terrain. Recurring link fees and occasional probe checks still decide whether warnings survive beyond pilot grants.",
+      "connection": "Heavy downpours saturate the Comuna's upper soil long before runoff tears through brick stairs below. Wireless reporting from buried gauges could buy hillside blocks precious warning hours — if municipal offices actually budget for ongoing upkeep once Sofia's upgrade phase closes.",
+      "question": "Who keeps paying to recalibrate a hillside moisture gauge after the ribbon-cutting season ends?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "open-ledgers-test-upgrade-promises",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Auditable project ledgers could rebuild trust — or unsettle informal tenure.",
+      "shift": "As simple public ledgers and narrow automated record workflows enter municipal procurement, agencies can trace every drain contract and occupancy file transparently. Making informal status official still carries political risk.",
+      "connection": "Self-built hillside communities in Medellin often wait years for promised storm drains that vanish between budget cycles. Visible upgrade records could show residents where materials went — while sparking anxiety over whether digital registries open the door to new taxes or formal compliance penalties.",
+      "question": "What reassurance do informal homeowners need before adding their brick stairs to an official city ledger?",
+      "sourceIds": [
+        "crypto-civic-rails-2028",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-kits-shrink-slope-survey-gear",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Open robotics kits could let local teams inspect tight alleys without big rigs.",
+      "shift": "Shared, repairable robotics designs lower the cost of small supervised inspection tools suited to cramped sites, though safety certification and trained operators still control where machines may run beside homes.",
+      "connection": "Standard survey trucks and bulldozers cannot climb the Comuna's narrow stepped alleys without tearing down dozens of family homes. Compact local-built tools could let neighborhood trainees check blocked drains and alley walls — if city liability rules allow supervised local crews to operate them.",
+      "question": "Who certifies a low-cost alley-inspection machine before it flies or rolls beside family balconies?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "portable-ids-unlock-services-unevenly",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable IDs could connect unmapped homes to mail and crisis shelter.",
+      "shift": "Cities trialing portable digital IDs and modular post-disaster shelter programs can deliver basic services without waiting for formal street parcels — yet design choices around phone access and legal status still risk leaving some families excluded.",
+      "connection": "In Medellin's Comuna Steep-Slope District, lacking an official address cuts residents off from utilities, mail, and timely emergency relief after washouts. Service access tied to a portable ID could break that stalemate for connected households while leaving undocumented newcomers even further off the map.",
+      "question": "When a city substitutes digital IDs for street addresses, which hillside households still stay invisible?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "new-drain-blocks-lag-monsoon-proof",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Lightweight composite drains could reach alleys faster than real storm proof.",
+      "shift": "Faster materials screening shortlists promising light polymers and permeable blocks on screen, while manufacturing scale-up and field validation under heavy weather still lag behind lab claims.",
+      "connection": "Crews on the Comuna's steep slopes need modular drains light enough to haul up brick stairs by hand instead of heavy concrete slabs. Installing untested composites before heavy downpour trials could crack channels and quietly divert stormwater straight beneath a neighbor's foundation.",
+      "question": "How many heavy rain seasons must a new lightweight walkway block survive before families trust it above their homes?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "privacy-rules-shape-alley-mapping",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Privacy-safe sensors could map steep hazards without filming family doorways.",
+      "shift": "On-device aggregation and supervised multimodal tools can turn raw scans into structured alley maps and hazard counts while minimizing stored footage. Community consent still governs whether neighborhoods accept overhead flights or wall sensors.",
+      "connection": "Every steep staircase in Sofia's district runs inches past open windows and courtyards. Residents willing to welcome emergency address mapping can still push back fiercely if drones and cameras appear to feed police surveillance rather than ambulance routing and mudslide warnings.",
+      "question": "Who gets to keep and audit the 3D map of a hillside neighborhood once it helps ambulances find callers?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-fabs-keep-stair-drains-repaired",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "District workshops could replace washed-out drain parts in days, not seasons.",
+      "shift": "Agile microfactories producing critical local spares cut wait times after storm disruptions, while lower-cost battery packs make small off-grid safety beacons easier to keep running across steep sites.",
+      "connection": "When one heavy cloudburst snaps a modular grate or bracket on a Comuna staircase, missing replacements turn a controlled channel back into a mudslide path before the next rain. Local parts fabrication and durable night-warning batteries help neighborhood teams patch weak spots without waiting on distant suppliers.",
+      "question": "Which spare parts can a hillside maintenance group swap after a storm, and which breaks still need engineers?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "district-twins-favor-mapped-valleys",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Sharper storm models might protect mapped valleys sooner than upper ridges.",
+      "shift": "Partial district operational twins and improving regional warning networks let cooperating agencies rehearse flood closures ahead of heavy weather — though missing local data and politics keep full-city coverage uneven.",
+      "connection": "In Medellin, valley districts with clean street grids already sit inside municipal modeling workflows, while informal steep-slope terraces remain patchy. If sharper storm forecasts steer scarce response crews first to mapped neighborhoods with cleaner data, upper Comuna families could still absorb the worst slides alone.",
+      "question": "When a city relies on a partial flood model during a storm, who notices the blocks left blank on screen?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "crew-led-stabilizers-still-need-masons",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous shoring tools could aid crews, not replace hillside judgment.",
+      "shift": "Rebuild machines grow more capable under direct human command while ultra-low-power chips monitor creeping ground in niches. Unsupervised city-rebuilding robot swarms remain fiction.",
+      "connection": "After a severe washout on the Comuna slopes, heavy equipment still cannot safely freelance between tightly stacked self-built homes. Local masons and Sofia's engineers remain essential to judge which retaining walls hold weight — while low-power tilt sensors quietly watch the slope between storms.",
+      "question": "When machines assist after a mudslide, what local knowledge about hand-built walls can no sensor replace?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

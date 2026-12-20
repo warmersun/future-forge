@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "rural-roads-trishuli-valley-crossing",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "home-study-widens-bridge-gap",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Home tutoring tools could widen the gap between connected and cut-off hamlets.",
+      "shift": "As hybrid human-and-AI tutoring spreads where teachers are scarce, students with charged phones and steady signal can keep drilling core subjects at home — though hands-on instruction and formal exams still depend on reaching school.",
+      "connection": "When a monsoon flood wipes out the footbridge at Trishuli Valley Crossing, children across four Dhading hamlets miss weeks of class. Better-off homes with backup power might keep kids on track, while poorer farming families pay a steeper long-term price for every week the gorge stays closed.",
+      "question": "If some cut-off families can study at home during a washout, does urgency to restore the school crossing grow weaker or more uneven?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "gorge-scans-speed-or-block-rebuilds",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Satellite gorge maps might cut survey waits — or freeze unstable riverbanks.",
+      "shift": "As frequent Earth observation becomes routine for regional agencies that can pay and act, engineers can monitor shifting riverbeds and bank erosion remotely without waiting months for on-site survey crews.",
+      "connection": "Deepak Gurung's council often waits eighteen months for provincial contractors and approvals after a monsoon surge wrecks the timber bridge. Faster remote surveys could shorten early paperwork — yet sharper proof of shifting Dhading banks could also stall sign-off on any crossing without expensive new footings.",
+      "question": "Once provincial engineers can watch a gorge shift from space, how does that change which village crossings get approved first?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "upstream-mesh-warns-before-surge",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Upper-valley rain alerts could reach the gorge even when cell towers drop.",
+      "shift": "Clearer community mesh rules and lower-cost satellite uplinks make it more practical for remote mountain sites to relay flash-flood warnings without relying on continuous fiber or mobile coverage. Local upkeep still keeps those relays running.",
+      "connection": "Overnight monsoon surges tear down the Trishuli Valley before families expect high water. Direct alerts from upper-valley stations could clear schoolchildren and vegetable haulers off frayed rope pulleys in time — if hamlets agree on who sounds the alarm and trusts it enough to pause crossings.",
+      "question": "When an upstream warning arrives in the middle of morning school travel, who on the bank has the authority to stop the pulley?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "telehealth-helps-fevers-not-falls",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Phone doctors might ease minor sick trips without making the gorge safe.",
+      "shift": "Hybrid remote consultations and small offline field assistants help local health workers manage routine fevers, infections, and follow-up checks on the isolated side of a river — while trauma, childbirth, and broken bones still need physical evacuation.",
+      "connection": "After flash floods sweep away Dhading's footbridge, residents risk frayed rope pulleys for every trip to the roadhead clinic. Remote triage can reduce unnecessary crossings for manageable illnesses, yet serious emergencies still trap Deepak's four hamlets behind swollen water.",
+      "question": "Which health risks ease when advice can cross a flooded gorge by phone, and which still depend entirely on a bridge?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "composite-claims-outrun-gorge-tests",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Ultralight bridge-material claims could outpace monsoon gorge safety proof.",
+      "shift": "Faster AI-assisted materials screening is bringing more candidate composites, resins, and cables toward pilot production, while slow real-world testing under UV light, rock abrasion, and violent debris impacts remains the bottleneck.",
+      "connection": "Steel trusses are too heavy to haul up Trishuli's narrow mule trails, so lightweight kits look hugely tempting to remote councils. Adopting an unverified composite cable or deck on shifting Himalayan ledges puts crossing schoolchildren at risk if sunlight or monsoon silt weakens it faster than brochures claim.",
+      "question": "Who certifies that a lightweight footbridge kit survives five harsh monsoons before village crews hang it above the Trishuli gorge?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "civic-ledgers-pay-village-stages",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Milestone payment ledgers could turn village rebuild labor into funded work.",
+      "shift": "As boring, transparent civic-ledger tools enter public procurement, disaster funders may verify smaller local milestones instead of relying only on large contractors equipped for corporate audits.",
+      "connection": "Dhading's villages currently wait over a year for provincial contractors and heavy cranes while hauling perishable vegetables over frayed ropes. Stage-based payouts could let Deepak's council organize paid local anchor prep and trail hauling — shifting bargaining power away from distant crane firms.",
+      "question": "What proof would a provincial treasury accept from a village council to release rebuild money without a big outside contractor?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "modular-relief-pools-shrink-waits",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Pre-funded modular relief programs could shorten eighteen-month rebuild waits.",
+      "shift": "Where funding and local legitimacy align, modular emergency-kit programs paired with standing regional disaster funds allow pre-approved hardware to ship faster after shocks instead of restarting slow bespoke tenders every flood season.",
+      "connection": "Every washed-out crossing in the Trishuli Valley traps farmers in debt while crops rot waiting on slow approvals. Pre-stocked regional crossing standards could replace improvised rope pulleys far sooner — if provincial agencies keep pools funded during calm dry seasons too.",
+      "question": "What keeps a regional flood-response fund stocked during quiet years before the next monsoon tears out a footbridge?",
+      "sourceIds": [
+        "modular-shelter-2030",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "district-fabs-cut-hardware-waits",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "District parts workshops could turn one snapped fitting into a same-week fix.",
+      "shift": "If regional microfactories and open, repairable maintenance tool designs mature in mid-sized towns, crews may fabricate small critical brackets, plates, and replacement hardware locally instead of waiting months on imported shipments.",
+      "connection": "Uneven rock ledges along Trishuli Valley Crossing rarely match cookie-cutter blueprints, and a single bent joint or missing bracket can leave a trail bridge closed through harvest season. Local fabrication cuts import downtime — provided safety specs keep mismatched pieces off load-bearing cables.",
+      "question": "Which footbridge fittings can a district workshop safely replace on short notice, and which demand certified factory stock?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "basin-models-miss-narrow-side-gorges",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional flood models might protect highway towns before narrow side gorges.",
+      "shift": "As district flood twins and patchy cross-border warning networks improve, officials gain sharper lead times along major river corridors — while steep rural tributaries with sparse gauges often stay blind spots.",
+      "connection": "Main highway valleys draw most monitoring budgets across Nepal, yet side-gorge flash floods knock out the footbridges serving Dhading's four hillside hamlets overnight. If provincial alerts focus on major downstream gauges, families at Trishuli Crossing may still see water rise before any bulletin mentions their creek.",
+      "question": "How close does a flood warning have to be before hillside parents actually keep children home from a morning crossing?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "air-mobility-wont-carry-school-walks",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Medical air-corridor headlines won't replace a daily bridge for schoolkids.",
+      "shift": "Even as passenger air-mobility pilots advance in select restricted medical corridors, high costs and tight weather limits keep flying taxis far from routine rural commuting or cargo hauling.",
+      "connection": "News about mountain air transfers can make remote access look solved from afar, yet Deepak's residents cross the Trishuli gorge twice a day with schoolbooks and baskets of perishable vegetables. No luxury or hospital-only aircraft replaces a sturdy, hand-maintainable footpath over monsoon water.",
+      "question": "When high-profile air corridors capture donor excitement, who keeps funding ordinary crossings for daily school walks and farm loads?",
+      "sourceIds": [
+        "trend:fixed-route-flight:urban-air-mobility-2033"
+      ]
+    },
+    {
+      "id": "tiny-scour-nodes-watch-shifting-ledges",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tiny tension sensors could watch unstable bridge anchors all monsoon long.",
+      "shift": "Ultra-low-power sensing chips paired with cheaper small batteries let compact monitors stay active in harsh outdoor spots for months without bulky panels that flash floods can shear away.",
+      "connection": "At Trishuli Valley Crossing, riverbank erosion and loosening rock bolts turn safe footbridges into hidden hazards after each storm. Long-lived low-power warnings could tell village crews when to inspect or close a span before a child steps onto weakened timber — assuming alerts reach someone able to act.",
+      "question": "If an anchor sensor flags creeping bank erosion mid-monsoon, how does a hamlet weigh safety against cutting off market day?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "mule-trails-still-need-village-crews",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Semi-autonomous rebuild machines still stop where the mule trail narrows.",
+      "shift": "Even as disaster recovery uses more semi-autonomous machines under human command, fully unsupervised rebuild swarms stay fiction — leaving tight, uneven terrain reliant on skilled crews calling every move.",
+      "connection": "Heavy steel and roadbound cranes already fail to reach Trishuli's four hillside hamlets up steep narrow trails. Even advanced recovery gear stops short of shifting rock ledges, meaning Deepak's village crews remain the backbone of assembling, tightening, and inspecting safe crossings after washouts.",
+      "question": "What keeps local mountain crews trained and paid between washouts so they are ready the week a storm hits?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

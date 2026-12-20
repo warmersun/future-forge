@@ -1,0 +1,158 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "sanitation-gulu-district-girls-day-schools",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "ai-tutors-mask-toilet-absenteeism",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Phone study tools might hide how many girls still miss class over broken toilets.",
+      "shift": "Where teachers are stretched thin, hybrid human-and-AI tutoring spreads for routine exam drills, while formal testing and certification still rely on classrooms. Unequal access to phones and data shapes who actually keeps pace.",
+      "connection": "At Gulu District Girls' Day Schools, Beatrice Okello sees older girls miss four or five days each month because four dark, lockless stalls lack wash water, soap, or pad disposal. Home study apps could help better-off students stay ahead — yet they risk masking absenteeism among poorer girls who still lose critical lab and exam prep at school.",
+      "question": "If exam scores hold steady for students with spare phones, who still pays the price when poor toilets keep girls home?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-logs-flag-broken-stalls-sooner",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline checklists could let matrons log dry soap and broken locks before exams.",
+      "shift": "Smaller on-device models make simple offline triage logs feasible for staff working outside steady mobile networks, while human administrators keep responsibility for budgets, procurement, and repairs.",
+      "connection": "Two hundred students in Gulu share four dry pit stalls where jammed latches, empty soap jugs, and clogged menstrual waste turn washrooms unusable right before national exams. Guided offline logs help school matrons document recurring failures consistently — though written evidence only matters if district repair funds actually arrive.",
+      "question": "Who in the district reads a school's hygiene log quickly enough to replace a broken stall door during exam month?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "cheaper-solar-lights-dark-stalls-offgrid",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper solar storage could keep dark school latrines lit through power cuts.",
+      "shift": "Falling battery pack costs and grid-forming inverters make small off-grid lighting and micro-pump systems steadier and easier to restart after regional outages. Theft protection and eventual pack replacement remain local burdens.",
+      "connection": "Beatrice's compound relies on dark, waterless pit blocks where girls hesitate to enter even during late-afternoon study sessions. Affordable local solar lighting and small greywater pumps could improve safety and dignity — yet fragile unattended wiring and dead batteries can leave stalls dark again by next term.",
+      "question": "When a rural school gains reliable solar lighting only at the washroom block, who protects those panels and batteries over school breaks?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "telehealth-opens-private-hygiene-guidance",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote nurse consults could offer private period advice where phones reach.",
+      "shift": "As hybrid remote consultations become normal across rural health networks, teenagers and school staff can ask sensitive hygiene and infection questions without losing a full day walking to a clinic. Power outages and shared household phones still limit privacy.",
+      "connection": "At Gulu day schools, stigma around menstruation compounds the lack of pad disposal, soap, and lockable doors. Private telehealth outreach could help girls catch avoidable infections early and normalize period care — yet advice alone still sends students home when school stalls lack clean water and disposal bins.",
+      "question": "What kind of private phone access lets a teenage girl ask a nurse a health question without the whole household hearing?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "transparent-grants-guard-repair-money",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Open school-grant rails could keep toilet repair budgets from quietly vanishing.",
+      "shift": "As plain digital ledgers spread through donor and district procurement, funders increasingly tie maintenance disbursements to transparent receipts and public completion logs rather than unverified lump sums.",
+      "connection": "Beatrice Okello watches rural repair grants disappear fast on fragile plumbing, leaving four stalls shared by two hundred girls deteriorating term after term. Visible receipt trails could win back parent and NGO trust to pay for sturdier upgrades — while adding clerical work to a headteacher already stretched across classrooms.",
+      "question": "Which expenses deserve public ledger tracking first when a rural school fights to keep basic locks, soap, and water stocked?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "power-and-data-gaps-widen-exam-divide",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Unequal energy and bandwidth could widen the gap left by missed school days.",
+      "shift": "Even as solar capacity expands rapidly in leading markets and software costs fall, persistent gaps in local grids, connectivity, and trained staff keep digital access sharply unequal across rural districts.",
+      "connection": "National exam weeks punish Gulu day-school girls who lose four or five days a month to dry-season washroom failures. Better-funded urban boarding schools with steady power, piped toilets, and digital revision tools pull farther ahead — making basic dignity inside rural day-school latrines an even sharper equity divide.",
+      "question": "How much harder does it become for a rural day school to catch up once richer schools pair running water with steady digital study?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "hygiene-materials-lag-schoolyard-tests",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Easy-clean stall panels may win catalogs before dusty schoolyards prove them.",
+      "shift": "AI-assisted materials screening speeds up lab shortlists for antimicrobial coatings, tough plastics, and absorbent fabrics, yet real field durability tests still lag far behind design announcements.",
+      "connection": "Two hundred students sharing four Gulu stalls wear down thin doors, rough floors, and cheap reusable pads quickly — especially when harsh bleach and scant borehole water leave surfaces encrusted. Adopting untested donor-pitched surfaces risks flaking walls and clogged pits before term three finishes.",
+      "question": "Who tests whether a new easy-clean panel or pad material survives a full dry-season term with minimal water?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "anonymous-tank-alerts-protect-privacy",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "On-device supply sensors could flag empty soap without tracking students.",
+      "shift": "Privacy-preserving aggregation tools let simple sensors report counts — like water level or bin fullness — without storing video or personal identifiers. Communities still have to approve what gets mounted near sensitive spaces.",
+      "connection": "Teenage girls at Gulu District Day Schools avoid washrooms partly out of fear of being watched or embarrassed behind lockless doors. Anonymous tank, soap, and pad-bin alerts could give matrons early notice before supplies run dry — provided students and parents are convinced nothing inside records faces or timings.",
+      "question": "Where is the line between helpful supply monitoring outside a girls' washroom and surveillance that pushes students away?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "local-workshops-build-sturdy-stall-locks",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "District workshops could supply tough latches and taps instead of fragile imports.",
+      "shift": "As small towns run microfactories for critical replacement parts, schools and clinics can source standardized hinges, low-flow valves, and durable fasteners locally instead of abandoning broken blocks while waiting on imports.",
+      "connection": "Beatrice's biggest daily frustration is not just waterless pits — it is a single snapped door bolt or leaking tap wiping out one of four precious stalls for months. Reliable Ugandan workshop spares could keep doors private and handwashing taps sealed across full exam years without draining repair grants.",
+      "question": "Which school-toilet parts break every term because they are imported junk, and which break because nobody is paid to fix them?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "longer-life-packs-strain-school-budgets",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Denser long-life storage packs might stay too pricey for rural school grants.",
+      "shift": "Even as safer solid-state cells and longer-duration storage leave early pilots, high capital costs push wealthier urban sites to adopt them first while cash-strapped rural institutions stay tied to shorter-lived battery mixes.",
+      "connection": "Running low-water greywater recycling or compact solar menstrual-waste sanitizers through Gulu's dry season demands steady power when boreholes drop. If durable next-generation batteries stay beyond district grant caps, Beatrice's compound risks inheriting cheaper packs that fade right when exam-term droughts hit hardest.",
+      "question": "How does a rural school board weigh a low-upfront battery grant against higher replacement bills three dry seasons later?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:storage-deployment:solid-state-battery-2031"
+      ]
+    },
+    {
+      "id": "drought-pools-buffer-dry-term-washwater",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Regional drought warnings and pools could backstop dry-season school wash water.",
+      "shift": "Where neighboring agencies maintain shared early-warning meshes and rare standing response funds, emergency payouts can trigger water-delivery stipends earlier — though coordination remains patchy and politicized.",
+      "connection": "When Gulu boreholes run low in dry season, conventional flush systems stall fast and handwashing taps go empty, driving both illness and girls' monthly absences. Earlier drought triggers tied to pooled district hygiene stipends could bridge dry exam terms — if rural day schools make the priority list ahead of towns.",
+      "question": "When a regional drought fund kicks in late, which gets delivered to a rural girls' school first — drinking jugs or washroom water?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "self-cleaning-hype-delays-soap-and-doors",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Self-cleaning building hype could divert donors from soap, locks, and emptying.",
+      "shift": "Nanoscale material tests and ultra-low-power sensing chips advance in niches, yet buildings that heal or clean themselves stay fiction far from everyday streets and schoolyards.",
+      "connection": "Headline promises of maintenance-free smart school blocks tempt outside sponsors to fund flashy one-off pilots at Beatrice's compound while skipping recurring budgets for soap, discreet pad disposal, pit emptying, and sturdy door locks. Keeping girls in class before national exams still depends on dependable unglamorous upkeep.",
+      "question": "When a donor offers a shiny smart-toilet prototype without a soap or emptying budget, what should a headteacher ask for instead?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:programmable-matter-2036",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    }
+  ]
+}

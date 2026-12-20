@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "women-garment-corridor-worker-rights-clinic",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "offline-voice-notes-protect-tired-stitchers",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Offline voice tools could let exhausted workers keep private notes off plant networks.",
+      "shift": "Smaller on-device models make simple local-language voice transcription practical without sending raw recordings straight to external cloud servers, though human advocates still verify every account before acting.",
+      "connection": "Stitchers in Dhaka's garment corridor finish long shifts too tired to draft formal letters and wary of leaving paper trails inside factories. Private on-device notes could lower the hurdle to documenting harassment early — provided a shared family phone or dorm monitor cannot unlock the log.",
+      "question": "Where can a garment worker safely store a record of harassment when both her floor supervisor and relatives might check her phone?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "open-kits-shift-pacing-on-sewing-lines",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Cheaper line helpers could raise daily targets for the women still stitching by hand.",
+      "shift": "As open, repairable robotics kits lower the cost of small automated stations in supervised workshops, managers may speed up packing and cutting steps while manual sewing rows absorb the tighter pace.",
+      "connection": "In Dhaka export factories, line supervisors hold sweeping power over shift targets and overtime pay. Faster neighboring stations could sharpen pressure on stitchers to accept abusive quotas just to hold onto contracts — leaving even fewer minutes to visit Taslima Akter's clinic.",
+      "question": "Who loses bargaining power on an export floor when one step gets faster while hourly target pressure stays on manual stitchers?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "buyer-ledgers-demand-verifiable-audit-trails",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Export buyer ledgers could spotlight grievance logs — or reward tidy silence.",
+      "shift": "As transparent ledger tools move into boring corporate procurement and supply proofs, global brands may ask partner factories for timestamped compliance and grievance records to defend orders.",
+      "connection": "Taslima's clinic knows how easily buried HR reports make an abusive Dhaka plant look spotless on paper. Tamper-proof logs could help independent monitors spot repeat offenders — yet zero complaints on a flashy ledger might signal deep retaliation fear rather than a safe floor.",
+      "question": "How could an overseas buyer tell a genuinely safe sewing line from one where fear keeps the ledger blank?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "hr-triage-bots-speed-retaliation-risks",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Faster internal HR sorting could tip off accused supervisors in minutes.",
+      "shift": "Narrow workflow agents increasingly automate routine intake, ticket tagging, and routing inside workplaces. Without strict separation of access, faster software simply moves sensitive complaints along old power lines sooner.",
+      "connection": "Workers in Dhaka already avoid factory hotlines because local HR tips off the named floor supervisor before the shift ends. Automated routing could shrink a woman's window to seek protection from Taslima's clinic — turning a routine digital upgrade into a sharper retaliation trap.",
+      "question": "What happens when a reporting tool speeds up ticket handling inside a workplace where managers still protect repeat abusers?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "telehealth-opens-private-disclosure-path",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Routine phone health check-ins could create safer moments to report abuse off-site.",
+      "shift": "As hybrid remote consultations and maternal monitoring kits become normal where connectivity holds, more workers speak regularly with clinic nurses outside factory walls — though blackouts and shared devices still limit privacy.",
+      "connection": "Women in Dhaka's garment corridor rarely dare walk openly into a labor-rights office during daylight hours. Health-linked calls give nurses a natural, non-suspicious channel to notice distress or direct stitchers quietly toward Taslima's corroborated clinic intake.",
+      "question": "Which everyday reasons to call a clinic stay safe to explain at the factory gate when labor complaints draw suspicion?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+      ]
+    },
+    {
+      "id": "privacy-aggregation-shields-solo-whistleblowers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Aggregate shift alerts could expose serial abuse without singling out one stitcher.",
+      "shift": "Better on-device aggregation and privacy proofs make it easier to publish pattern counts without dumping raw personal records, though community consent and careful thresholds still matter.",
+      "connection": "Because lone claimants in Dhaka risk sudden firing and blacklisting across neighboring plants, Taslima's clinic only escalates corroborated patterns. Aggregate thresholds help shield individual voices — yet on a tiny overtime line of ten women, a sharp supervisor might still guess who spoke up.",
+      "question": "How many independent accounts keep a single worker genuinely unguessable on a small, tight-knit sewing line?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "portable-ids-cut-both-ways-for-blacklists",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Portable worker IDs might verify earned pay while making shared blacklists harder to shake.",
+      "shift": "As cities and industries trial portable digital IDs to carry work credentials across jobs, exclusion risks rise wherever employers reuse those same identifiers to screen applicants informally.",
+      "connection": "Garment stitchers leaving an abusive Dhaka supervisor need proof of their skill level and overtime history to win fair hiring elsewhere. Yet if neighboring factory associations cross-check shared digital profiles, one quiet red flag from a retaliatory manager could follow a woman across the whole corridor.",
+      "question": "Who controls what travels with a worker's digital badge when she leaves a plant where her supervisor held a grudge?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "ai-summaries-raise-proof-demands-in-audits",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Slick automated audit summaries might crowd out careful worker testimony.",
+      "shift": "As debates intensify around broadly capable models and multimodal review tools in controlled sites, corporate buyers may lean harder on neat automated compliance digests even though open-world judgment stays weak.",
+      "connection": "Repeat harassers in Dhaka thrive inside subtle coercion — withheld overtime, ruined piecework counts, quiet threats — that never show up on floor checklists. Overconfidence in tidy compliance summaries could push buyers to dismiss Taslima's corroborated oral records as anecdotal.",
+      "question": "When an export buyer trusts a neat automated audit digest, what kind of everyday coercion stops counting as evidence?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "rights-tutoring-still-hits-bandwidth-gap",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Plain-language rights guides could reach more workers — but uneven data leaves gaps.",
+      "shift": "Hybrid tutoring tools help educators deliver local-language lessons where instructors are scarce, while energy, bandwidth, and device costs keep equal access out of reach for lower-wage communities.",
+      "connection": "Younger migrant stitchers entering Dhaka's corridor often learn overtime rules and dismissal rights only from the supervisor who controls them. Accessible Bengali explainers could level that gap, yet workers without private smartphones or paid data still depend on crowded visits to Taslima's clinic desk.",
+      "question": "Who still relies on word-of-mouth from a floor supervisor once rights lessons move onto personal phones?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "corridor-response-funds-back-fired-workers",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Shared emergency funds could soften the fear of losing a paycheck after speaking up.",
+      "shift": "Where cooperating regions establish standing cross-border response funds with transparent rails, rapid bridge stipends become a practical model — though participation stays selective, rare, and political.",
+      "connection": "Even when Taslima's clinic shields identities, Dhaka workers hesitate to escalate harassment if a resulting buyer suspension cancels overtime across the whole line. Reliable emergency rent support would shift the stakes for women deciding whether silence costs less than losing orders.",
+      "question": "How much income protection does a stitcher need before reporting a serial abuser feels survivable rather than reckless?",
+      "sourceIds": [
+        "shared-response-funds-2030"
+      ]
+    },
+    {
+      "id": "buyer-audit-meshes-miss-subcontract-sheds",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Tighter brand monitoring might push repeat offenders into unmonitored side sheds.",
+      "shift": "Patchy global early-warning and compliance meshes connect flagship exporting districts first, leaving smaller informal subcontractors outside shared tracking and coordinated enforcement.",
+      "connection": "If corroboration finally removes a serial harasser from a tier-one Dhaka export plant, weak cross-plant visibility lets him surface weeks later supervising rush orders in an unmonitored alley shed. That shifts abuse onto even poorer workers with zero clinic reach.",
+      "question": "When pressure cleans up flagship factories first, what keeps banned supervisors from quietly shifting onto unmonitored side floors?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "offline-kiosks-outpace-quantum-security-promises",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Plain offline safety beats headline promises of unbreakable future links.",
+      "shift": "Ultra-low-power edge devices enter niche field monitoring while early quantum-networking trials stay confined to carefully prepared lab endpoints, far from everyday municipal or worker services.",
+      "connection": "Taslima's clinic does not lose cases to futuristic code-breaking; it loses them when plant cameras, badge readers, or leaky HR desks expose who filed a complaint. Modest, disconnected intake tools outside factory walls protect Dhaka stitchers far better than waiting on exotic security networks.",
+      "question": "Where does a worker's real exposure happen — inside encrypted math, or in plain sight walking past the supervisor's door?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:quantum-link-trials:quantum-internet-2034"
+      ]
+    }
+  ]
+}

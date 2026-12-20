@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "radicalization-medellin-youth-reintegration-workshop",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "hybrid-tutoring-still-needs-shop-signoff",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Guided trade lessons could speed prep time, yet employers still ask for live proof.",
+      "shift": "Where teachers are scarce, hybrid human-and-AI tutoring fills basic theory drills faster — while formal trade certification and hiring sign-off still require a qualified human instructor.",
+      "connection": "At Mateo Herrera's Medellín workshop, long unpaid training programs lose teenagers to street commanders who offer instant cash. Shorter guided modules could trim classroom delays without crossing gang turf — yet finishing screen drills alone won't sway skeptical employers rejecting barrio addresses.",
+      "question": "When guided lessons shave weeks off basic trade theory, what turns a completed module into a first legal paycheck fast enough to pay rent?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "offline-repair-guides-back-new-apprentices",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Offline tablet guides could let new trainees handle barrio repairs safely sooner.",
+      "shift": "Smaller on-device models make narrow offline field assistants workable on modest tablets without constant broadband — helping novices step through routine checks while complex faults stay with experienced technicians.",
+      "connection": "Many eighteen-year-olds entering Mateo's off-ramp center left school early and need quick, dignified competence on real jobs. Offline wiring or appliance checklists inside a safe neighborhood shop could let them earn paid repair fees sooner without waiting for downtown apprenticeships.",
+      "question": "How does a local shop owner decide whether to trust a trainee backed by an offline guide tablet on a paying customer's job?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "vr-therapy-supports-the-six-month-window",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Covered VR therapy could help recovering youth steady themselves beside job training.",
+      "shift": "As health insurers increasingly reimburse structured VR therapy modules — separate from entertainment headsets — community programs may gain lower-stigma options to address anxiety and trauma, though coverage remains uneven for uninsured youth.",
+      "connection": "Nearly half of participants at Mateo's Medellín center drift back to armed groups within six months, pulled not just by cash but by fear and hypervigilance. Funded guided sessions inside the neighborhood workshop could make emotional steadiness easier to reach alongside hands-on trade practice.",
+      "question": "When young people leaving armed street groups shy away from formal clinics, what makes trauma support inside a workshop feel safe to try?",
+      "sourceIds": [
+        "vr-therapy-covered-2028"
+      ]
+    },
+    {
+      "id": "open-kits-bring-trade-gear-inside-the-barrio",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Open repairable robotics kits could move practical trade gear inside safe neighborhoods.",
+      "shift": "Shared open robotics designs lower the cost of building and servicing workshop equipment locally, helping smaller training spaces offer hands-on assembly — though safety certification rules still apply before field deployment.",
+      "connection": "Invisible gang borders turn a commute to downtown Medellín trade institutes into a life-threatening trip for Mateo's youth. Cheaper, repairable equipment lets meaningful electromechanical practice happen inside the barrio itself, provided employers respect credentials earned outside big academies.",
+      "question": "What does a downtown employer need to see before recognizing a skill built on open workshop kits inside a stigmatized barrio?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "automated-hiring-filters-deepen-barrio-stigma",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Automated hiring workflows might reject barrio resumes before any manager reads them.",
+      "shift": "As narrow multi-step workflow agents automate job intake, background forms, and onboarding, routine applications get sorted automatically while only clear exceptions reach human hiring managers.",
+      "connection": "Mateo Herrera already sees formal employers turn away young Medellín applicants over neighborhood stereotypes and old records. Faster automated screening risks hardening stigma exclusion silently — pushing youth straight back toward gang commanders unless trusted local employers accept direct skill referrals.",
+      "question": "When automated hiring screens drop an application over an address or record gap, how can a recovering teenager earn a real interview?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "transparent-payouts-speed-legal-stipends",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent payment rails could move small legal stipends before recruiters step in.",
+      "shift": "As ledgers settle into boring civic rails for transparent funds and procurement proofs, public agencies and donors can release milestone payouts with clearer audit trails — though formal banking steps still frustrate cash-reliant households.",
+      "connection": "Gang recruiters in Medellín win youth back with instant cash, while formal job training can take months before paying rent. Verifiable stipend and contract rails could help Mateo's workshop pay completed local jobs reliably and keep funders confident — without delaying money a teenager needs on Friday.",
+      "question": "How fast does a verified legal payout need to arrive to realistically compete with cash offered on a neighborhood corner?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "mapped-shuttles-stop-at-informal-hillsides",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "New fixed-route shuttles may skip steep barrios where commute danger hits hardest.",
+      "shift": "As autonomous and mapped transit shuttles normalize first along well-charted, lower-risk corridors, central business zones gain steadier links while messy hillside streets lag behind.",
+      "connection": "Mateo's youth risk violence whenever they cross rival turf lines for night shifts or downtown classes. Reliable mapped corridors near valley-floor stations could shorten the exposed stretch of a commute — yet won't break neighborhood isolation if routes halt far short of stigmatized hillsides.",
+      "question": "When modern transit investments map downtown corridors first, who covers the dangerous last half-kilometer back up into the barrio?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "portable-credentials-face-privacy-tradeoffs",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Portable digital work IDs could prove real skills — or carry old stigma forever.",
+      "shift": "As cities pilot portable digital identities to link residents with services and jobs, political battles over exclusion decide whether credentials widen opportunity or lock vulnerable people out.",
+      "connection": "Skill-verified micro-credentials could help Medellín teenagers bypass biased paper resumes and win remote or local contracts safely. Yet tying those records to broader state identity profiles risks turning a fresh start into a permanent flag if past records leak into employer checks.",
+      "question": "Which facts belong on a portable skill credential shown to a Medellín shop owner — and which past chapters should stay sealed?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "local-microfactories-create-steady-barrio-orders",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Regional spare-part microfactories could turn short training into paid barrio work.",
+      "shift": "As more towns run agile microfactories for critical replacement parts after supply disruptions, small local fabrication shops gain steadier orders — though cheap mass imports keep broad consumer goods out of reach.",
+      "connection": "Fabrication inside Mateo's neighborhood workshop lets former gang youth earn legal income without crossing rival turf borders. Municipal demand for custom brackets, valve clips, and repair housings could sustain real wages past training — provided part quality keeps institutional buyers coming back.",
+      "question": "Once a supply crunch eases and cheap imported parts return, what keeps a Medellín neighborhood workshop competitive on steady orders?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "remote-work-hits-home-bandwidth-walls",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Safe remote digital jobs still reward quiet rooms and fiber over raw grit.",
+      "shift": "Even as compute grows cheaper, uneven bandwidth, hardware, and skills keep unlimited equal access a stretch claim — sorting better-paid remote contracts toward well-equipped setups while crowded households get stuck in low-pay tasks.",
+      "connection": "Remote digital contracts promise Mateo's trainees a way to earn legally without stepping across invisible Medellín gang borders. Without reliable neighborhood desks, steady power, and strong coaching, however, trainees may struggle to land wages that keep them from drifting back to street offers.",
+      "question": "What does a neighborhood off-ramp hub need beyond laptops so recovering youth can win steady remote contracts rather than scrap gigs?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "local-backup-power-protects-tight-deadlines",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Steadier microgrid storage could stop power cuts from costing youth daily wages.",
+      "shift": "As longer-duration battery mixes and grid-forming inverters improve local restart resilience, small industrial sites can ride through grid hiccups — though upfront capital still puts poorer districts last.",
+      "connection": "At Mateo's workshop, one lost afternoon of electricity stalls fabrication orders and delays payouts for eighteen-year-olds counting on every shift to cover rent. Reliable neighborhood backup power lets barrio shops meet commercial deadlines alongside downtown parks — if public funding softens installation costs.",
+      "question": "When missed delivery dates risk losing trainees to instant gang cash, how much is dependable workshop power worth next to another machine?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+      ]
+    },
+    {
+      "id": "supervised-field-crews-raise-trade-dignity",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Crew-led rebuild machines could reward trained technicians over casual day labor.",
+      "shift": "As disaster recovery and public works deploy more semi-autonomous machines under human crew leads — never unsupervised swarms — contractors may trim brute-force labor while valuing operators who can run and maintain gear safely.",
+      "connection": "Young people leaving armed groups in Medellín need respected identity and career progression, not just temporary stipends. Training inside Mateo's workshop to supervise and repair real field equipment opens a higher-dignity trade path — if city contractors actually hire graduates from stigmatized barrios.",
+      "question": "When a Medellín contractor puts an expensive machine on a hillside site, what convinces them to hand the controls to a reintegration graduate?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}
