@@ -27,6 +27,22 @@ node scripts/validate-considerations.mjs "$SRC"
 - **Many Quests:** inventory the selected tile IDs, filenames, bank IDs, playable years, existing decks and gaps. Skip `kind: "module"` wrappers, not their lessons. Treat each lesson as its own Quest. For a gap-fill, preserve completed decks. Keep a per-Quest checklist and process in batches; share a bank index but not stock prose. Reconcile the final list with the original scope.
 - **Ownership:** prefer a separate `considerations/<questId>.json` file. Use the tile ID even if the Quest filename differs. Alternatively put the entire deck in the tile's top-level `considerationDeck`, never on `mission`. Never define both. Do not edit a built archive or projected delivery copy.
 
+### Built-in curated Quests (JavaScript seeds)
+
+The 172 built-in Quests (43 themes × 4 Quests) live in `js/scenario-seeds.js` and are identified by permanent `seedId` values — never by rotated `gen-*` variant IDs.
+
+```sh
+# Inventory or export readable JSON instead of reading js/data.js by hand:
+node scripts/export-built-in-quests.mjs --list --themes=water
+node scripts/export-built-in-quests.mjs --themes=water --out /tmp/water-quests
+node scripts/export-built-in-quests.mjs --seed=water-paddy-step-wells
+```
+
+- **Strict authoring boundary:** do **not** edit `js/scenario-seeds.js`, `js/data.js`, `predictions/default.json`, or the validator. Only write decks under `assets/considerations/<themeId>/<seedId>.json`.
+- **Ownership & binding:** write one deck per curated seed at `assets/considerations/<themeId>/<seedId>.json`. Set `questId` to the permanent `seedId` and `predictionBankId` to `predictions/default.json`'s internal `id` (`future-forge-default`).
+- **Per-theme research, per-Quest decks:** read and reason across all four Quests in a theme together, but tailor every card to one Quest's specific place, actors and assumptions. Reject any card that could be pasted into another Quest without breaking the sentence.
+- **Calendar & target count:** curated Quests start in `2026` and can rotate across collapse years `2032`, `2034` and `2036` (playable range `2026–2035`). Cover all three clocks and target **12 Considerations per Quest**. If `predictions/default.json` does not support 12 distinct, grounded implications, report the gap instead of writing filler.
+
 ## 2. Read the full Quest and calendar
 
 1. Read the **whole tile**, including the brief, scene, characters, stakes, pressure descriptions, rules, grounding, honest limits, resources, clock, suggested technologies, companion premise and grants, lesson or personal context where present. Note what the people depend on today. Name specific assumptions about who has time, who pays first, who is trusted, who can participate and what is scarce. Respect the Quest's actual constraints; do not infer its problem from the spotlight or title alone.
@@ -74,9 +90,21 @@ Example **single card**, using the [synthetic dock bank](../../test/fixtures/pre
 node scripts/validate-considerations.mjs "$SRC"
 # Only when every playable Quest in this root is meant to have a deck:
 node scripts/validate-considerations.mjs "$SRC" --require-all
+# For built-in curated Quests (all themes or one theme batch):
+node scripts/validate-considerations.mjs --built-in --themes=water --require-all
+node scripts/report-considerations-coverage.mjs --themes=water
 ```
 
-Normal mode reports missing decks without failing; `--require-all` makes each gap an error. Fix invalid ownership, bindings, evidence, windows and uncovered draws. Re-read every card against its sources, both ends of its window and the Quest. Check the set for repeated implications, unsupported leaps, guarantees and hints that steer the learner. The CLI cannot judge those.
+Normal mode reports missing decks without failing; `--require-all` makes each gap an error. Fix invalid ownership, bindings, evidence, windows and uncovered draws. Re-read every card against its sources, both ends of its window and the Quest. Check the set for:
+
+- Repetitive generic AI or automation takes.
+- Technology recaps masquerading as Considerations.
+- Co-Inventor suggestions or hints disguised as questions.
+- Unsupported leaps between a forecast and its supposed consequence.
+- Excessively pessimistic framing or missing beneficial developments.
+- Paste-anywhere cards that would still fit a different Quest unchanged.
+
+The CLI cannot judge those.
 
 **For v2 packaging**, stage a separate source tree. Name each tile `quests/<questId>.json`, set explicit top-level `predictionBankId` on each playable tile and include the complete bank as `predictions/<bankId>.json` matching its internal `id`, even when copied from `default.json`. Include `considerations/<questId>.json` unless the deck is inline. A wrapper has neither a bank nor a deck. Preserve lessons, assets and premise bindings. Sidecars require v2; an ordinary loose tile needs an inline deck to carry it by itself.
 

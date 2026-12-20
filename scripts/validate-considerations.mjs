@@ -22,19 +22,100 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { selectAuthoredConsideration, validateConsiderationDeck } from "../js/authored-considerations.js";
-import { allTechIds, GAME } from "../js/data.js";
+import { allTechIds, GAME, GLOBALS } from "../js/data.js";
 import { validatePredictionsBank } from "../js/sim/world-foresight.js";
+import { auditBuiltInConsiderations } from "./built-in-considerations-audit.mjs";
 
-const usage = "Usage: node scripts/validate-considerations.mjs [source-root] [--require-all] [--pack-v2]";
-const args = process.argv.slice(2);
-const requireAll = args.includes("--require-all");
-const packV2 = args.includes("--pack-v2");
-const roots = args.filter(arg => arg !== "--require-all" && arg !== "--pack-v2");
-if (roots.length > 1 || roots[0]?.startsWith("-")) {
-  console.error(usage);
-  process.exit(roots[0] === "--help" ? 0 : 2);
+const usage =
+  "Usage: node scripts/validate-considerations.mjs [source-root] [--built-in] [--all] [--themes=<a,b>] [--require-all] [--pack-v2]";
+
+function parseCliArgs(argv) {
+  let requireAll = false;
+  let packV2 = false;
+  let builtIn = false;
+  let all = false;
+  let help = false;
+  const themes = [];
+  let sawThemes = false;
+  const roots = [];
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--help" || arg === "-h") {
+      help = true;
+    } else if (arg === "--require-all") {
+      requireAll = true;
+    } else if (arg === "--pack-v2") {
+      packV2 = true;
+    } else if (arg === "--built-in") {
+      builtIn = true;
+    } else if (arg === "--all") {
+      all = true;
+    } else if (arg.startsWith("--themes=")) {
+      sawThemes = true;
+      themes.push(
+        ...arg
+          .slice("--themes=".length)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+    } else if (arg === "--themes") {
+      sawThemes = true;
+      const next = argv[i + 1];
+      if (!next || next.startsWith("-")) {
+        return { error: "--themes requires one or more theme IDs" };
+      }
+      themes.push(
+        ...next
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+      i++;
+    } else if (arg.startsWith("-")) {
+      return { error: `Unknown flag: ${arg}` };
+    } else {
+      roots.push(arg);
+    }
+  }
+
+  if (help) return { help: true };
+  if (roots.length > 1) return { error: "Expected at most one source-root argument" };
+  if (sawThemes && !themes.length) return { error: "--themes was set with no theme IDs" };
+  if (packV2 && (builtIn || all || sawThemes)) {
+    return { error: "--pack-v2 cannot be combined with --built-in, --all, or --themes" };
+  }
+  const themeFilter = sawThemes ? [...new Set(themes)] : null;
+  if (themeFilter) {
+    const known = new Set(GLOBALS.filter((g) => g.id !== "other").map((g) => g.id));
+    const unknown = themeFilter.filter((id) => !known.has(id));
+    if (unknown.length) {
+      return { error: `Unknown theme ID(s): ${unknown.join(", ")}` };
+    }
+  }
+  return {
+    root: roots.length ? path.resolve(roots[0]) : fileURLToPath(new URL("../", import.meta.url)),
+    requireAll,
+    packV2,
+    builtIn,
+    all,
+    themeFilter,
+  };
 }
-const root = roots.length ? path.resolve(roots[0]) : fileURLToPath(new URL("../", import.meta.url));
+
+const parsed = parseCliArgs(process.argv.slice(2));
+if (parsed.help) {
+  console.log(usage);
+  process.exit(0);
+}
+if (parsed.error) {
+  console.error(parsed.error);
+  console.error(usage);
+  process.exit(2);
+}
+
+const { root, requireAll, packV2, builtIn, all, themeFilter } = parsed;
 let failures = 0;
 function fail(message) {
   console.error(`FAIL ${message}`);
@@ -181,8 +262,36 @@ function validateTree() {
   console.log(`Playable Quests: ${playable}; ${valid} valid decks; ${missing} missing; errors: ${failures}`);
 }
 
+function validateBuiltIn({ failOnMissing }) {
+  const before = failures;
+  const audit = auditBuiltInConsiderations({ root, themeFilter });
+  for (const err of audit.errors) fail(err);
+  for (const q of audit.quests) {
+    if (q.status === "valid") {
+      console.log(`OK ${q.seedId} (${audit.bankId}): ${q.cards} cards; ${q.coverageSummary}`);
+    } else if (q.status === "missing") {
+      const message = `MISSING deck for ${q.seedId} (${q.path})`;
+      if (failOnMissing) fail(message);
+      else if (builtIn || all || themeFilter) console.log(message);
+    }
+  }
+  const builtInErrors = failures - before;
+  console.log(
+    `Built-in Quests: ${audit.totals.questsTotal}; ${audit.totals.validDecks} valid decks; ${audit.totals.missingDecks} missing; errors: ${builtInErrors}`
+  );
+}
+
 try {
-  validateTree();
+  const runBuiltInOnly = (builtIn || Boolean(themeFilter)) && !all;
+  if (runBuiltInOnly) {
+    validateBuiltIn({ failOnMissing: requireAll });
+  } else {
+    validateTree();
+    const shouldCheckBuiltIn = all || (!packV2 && fs.existsSync(path.join(root, "assets/considerations")));
+    if (shouldCheckBuiltIn) {
+      validateBuiltIn({ failOnMissing: all && requireAll });
+    }
+  }
 } catch (error) {
   fail(error.message);
 }

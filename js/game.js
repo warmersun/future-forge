@@ -290,6 +290,12 @@ import {
   authoredRecord, restoreAuthoredConsiderations, selectAuthoredConsideration, validateConsiderationDeck,
 } from "./authored-considerations.js?v=authored-1";
 import {
+  considerationQuestId,
+  preloadBuiltInConsiderations,
+  getCachedBuiltInConsiderationDeck,
+  loadBuiltInConsiderationDeck,
+} from "./built-in-considerations.js";
+import {
   techCost as techCostRaw,
   isHeavyTechCost,
   aiMoveCost,
@@ -782,7 +788,7 @@ const state = {
 
 
 /** v16: drop pre-overhaul scenario packs so 4-beat d13 quests and negative-polarity meters load cleanly. */
-const STORAGE_SCENARIOS = "future-forge:scenarioCache:v16";
+const STORAGE_SCENARIOS = "future-forge:scenarioCache:v17";
 const STORAGE_SOLVED = "future-forge:solvedMissions";
 const STORAGE_RUNS = "future-forge:runReports";
 const STORAGE_LAST_RUN = "future-forge:lastRun";
@@ -4779,6 +4785,7 @@ function loadPersistedProgress() {
     localStorage.removeItem("future-forge:scenarioCache:v13");
     localStorage.removeItem("future-forge:scenarioCache:v14");
     localStorage.removeItem("future-forge:scenarioCache:v15");
+    localStorage.removeItem("future-forge:scenarioCache:v16");
   } catch {
     /* ignore */
   }
@@ -4819,6 +4826,7 @@ function persistScenarioCache() {
       if (!Array.isArray(list) || !list.length) continue;
       slim[gid] = list.slice(0, SCENARIO_COUNT).map((m) => ({
         id: m.id,
+        ...(m.seedId ? { seedId: m.seedId } : {}),
         globalId: m.globalId,
         title: m.title,
         place: m.place,
@@ -5480,6 +5488,13 @@ async function continueCloudRun() {
         await refreshHostedTrends({ silent: true });
       } catch {
         /* local trend fallbacks still restore */
+      }
+    }
+    if (predictionsLoadPromise) {
+      try {
+        await predictionsLoadPromise;
+      } catch {
+        /* continue without ambient bank */
       }
     }
     const mission = await resolveContinueMission(st);
@@ -9339,6 +9354,7 @@ async function renderMissions({ force = false } = {}) {
     state.missionChoices = list;
     state.scenariosLoading = false;
     paintMissionCards(list, { disabled: false });
+    void preloadBuiltInConsiderations(list);
     renderProblemBrief(g, { drafting: false });
     const solvedN = list.filter((m) => isMissionSolved(m.id)).length;
     setMissionStatus(
@@ -9370,6 +9386,7 @@ async function renderMissions({ force = false } = {}) {
     const list = rawList;
     state.missionChoices = list;
     paintMissionCards(list, { disabled: false });
+    void preloadBuiltInConsiderations(list);
     renderProblemBrief(g, { drafting: false });
     const curated = list.filter((m) => m.source === "curated").length;
     const gen = list.filter((m) => m.source === "generated").length;
@@ -9781,10 +9798,25 @@ function startMission(mission, opts = {}) {
   state.mission = merged;
   if (merged.considerationDeck) {
     const checked = validateConsiderationDeck(merged.considerationDeck, {
-      questId: merged.id, bank: activeWorkshopPredictionsBank() ?? null,
+      questId: considerationQuestId(merged),
+      bank: activeWorkshopPredictionsBank() ?? null,
     });
     if (checked.ok) merged.considerationDeck = checked.deck;
     else delete merged.considerationDeck;
+  }
+  let needsBuiltInConsiderationsBind = false;
+  if (
+    !opts.restore &&
+    !merged.considerationDeck &&
+    !merged.packageRef &&
+    !state.tutorialRun &&
+    !isMultiplayerOrHotseat()
+  ) {
+    const cachedDeck = getCachedBuiltInConsiderationDeck(merged, {
+      bank: activeWorkshopPredictionsBank(),
+    });
+    if (cachedDeck) merged.considerationDeck = cachedDeck;
+    else needsBuiltInConsiderationsBind = true;
   }
   resetQuestBriefing({
     clearDismissed: !opts.restore,
@@ -10000,6 +10032,9 @@ function startMission(mission, opts = {}) {
     }
     syncCoInventorTutorUi();
     maybeSeedCoInventorWelcome();
+  }
+  if (needsBuiltInConsiderationsBind) {
+    void bindBuiltInConsiderationsForMission(merged);
   }
   return true;
 }
@@ -25668,6 +25703,40 @@ async function refreshDeveloperModeFromHealth() {
   }
 }
 
+let predictionsLoadPromise = null;
+
+async function bindBuiltInConsiderationsForMission(mission) {
+  if (
+    !mission ||
+    state.mission !== mission ||
+    mission.considerationDeck ||
+    mission.packageRef ||
+    state.tutorialRun ||
+    isMultiplayerOrHotseat()
+  ) {
+    return false;
+  }
+  const bank = activeWorkshopPredictionsBank();
+  if (!bank) return false;
+  const deck = await loadBuiltInConsiderationDeck(mission, { bank });
+  if (
+    !deck ||
+    state.mission !== mission ||
+    mission.considerationDeck ||
+    state.tutorialRun ||
+    isMultiplayerOrHotseat()
+  ) {
+    return false;
+  }
+  const currentBank = activeWorkshopPredictionsBank();
+  if (!currentBank || currentBank.id !== deck.predictionBankId) return false;
+  mission.considerationDeck = deck;
+  pathwayWorkshop?.syncFuturistToolbar?.();
+  paintFuturistConsiderations();
+  scheduleCloudRunState();
+  return true;
+}
+
 /** Activate the server's predictions bank (default or FF_PREDICTIONS_FILE) for year dialogs and outcome cards. */
 async function loadPredictionsFromServer() {
   try {
@@ -25690,6 +25759,14 @@ async function loadPredictionsFromServer() {
   } finally {
     syncCapabilityExplorer();
     if (state.screen === "workshop") pathwayWorkshop?.paint?.();
+    if (
+      state.mission &&
+      !state.restoredRun &&
+      !state.mission.considerationDeck &&
+      !state.mission.packageRef
+    ) {
+      void bindBuiltInConsiderationsForMission(state.mission);
+    }
   }
 }
 
@@ -25773,7 +25850,7 @@ export function init() {
   }
   showScreen("title");
   void refreshDeveloperModeFromHealth();
-  void loadPredictionsFromServer();
+  predictionsLoadPromise = loadPredictionsFromServer();
   onClerkSession(() => {
     renderTitleMeta();
     void (async () => {

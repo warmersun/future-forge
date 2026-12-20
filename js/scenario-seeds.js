@@ -25,6 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Themes: 43 (172 quests)
  * Brief format: ## The place / ## What's in the way / ## The bigger problem / ## Your job
  * Crisis meters: 2–3 negative-polarity { label, description } meters per quest (higher = worse).
+ * Permanent authoring ID: every curated seed has a stable "seedId" (do not tie Considerations to rotated gen-* variant ids).
  * Check: npm run check:seeds
  */
 
@@ -32,6 +33,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 export const SCENARIO_ANGLE_PACKS = {
   "rogue-si": [
     {
+      "seedId": "rogue-si-helios-frontier-eval-lab",
       "places": [
         "Helios Frontier Eval Lab, San Francisco"
       ],
@@ -81,6 +83,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "rogue-si-nordgrid-regional-cyber-defense-center",
       "places": [
         "NordGrid Regional Cyber Defense Center"
       ],
@@ -129,6 +132,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "rogue-si-geneva-international-ai-safety-desk",
       "places": [
         "Geneva International AI Safety Desk"
       ],
@@ -178,6 +182,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "rogue-si-midwest-power-and-clearing-operations-desk",
       "places": [
         "Midwest Power & Clearing Operations Desk, Chicago"
       ],
@@ -217,6 +222,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "genocide": [
     {
+      "seedId": "genocide-kivu-basin-radio-and-community-watch",
       "places": [
         "Kivu Basin Radio & Community Watch, Eastern DRC"
       ],
@@ -266,6 +272,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "genocide-darfur-corridor-early-warning-desk",
       "places": [
         "Darfur Corridor Early-Warning Desk, Chad Border"
       ],
@@ -303,6 +310,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "genocide-osh-documentation-hub",
       "places": [
         "Osh Documentation Hub, Fergana Valley"
       ],
@@ -352,6 +360,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "genocide-mekong-river-relief-station",
       "places": [
         "Mekong River Relief Station, Northern Thailand"
       ],
@@ -391,6 +400,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "poverty": [
     {
+      "seedId": "poverty-kisumu-county-market-cooperative",
       "places": [
         "Kisumu County Market Cooperative, Western Kenya"
       ],
@@ -439,6 +449,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "poverty-dharavi-leather-and-recycling-guild",
       "places": [
         "Dharavi Leather & Recycling Guild, Mumbai"
       ],
@@ -476,6 +487,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "poverty-oaxaca-highland-produce-hub",
       "places": [
         "Oaxaca Highland Produce Hub, Southern Mexico"
       ],
@@ -524,6 +536,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "poverty-jharkhand-rural-welfare-office",
       "places": [
         "Jharkhand Rural Welfare Office, Eastern India"
       ],
@@ -563,6 +576,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "chem-bio": [
     {
+      "seedId": "chem-bio-clearstrand-dna-synthesis-facility",
       "places": [
         "ClearStrand DNA Synthesis Facility, Boston"
       ],
@@ -614,6 +628,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "chem-bio-frankfurt-international-hub-bio-watch-lab",
       "places": [
         "Frankfurt International Hub Bio-Watch Lab"
       ],
@@ -651,6 +666,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "chem-bio-rotterdam-chemical-port-compliance-office",
       "places": [
         "Rotterdam Chemical Port Compliance Office"
       ],
@@ -699,6 +715,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "chem-bio-metro-central-bio-response-center",
       "places": [
         "Metro Central Bio-Response Center, Chicago"
       ],
@@ -740,6 +757,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "asteroid": [
     {
+      "seedId": "asteroid-cerro-tololo-sky-survey-desk",
       "places": [
         "Cerro Tololo Sky Survey Desk, Chile"
       ],
@@ -777,6 +795,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "asteroid-international-asteroid-warning-desk",
       "places": [
         "International Asteroid Warning Desk, Pasadena"
       ],
@@ -814,6 +833,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "social-city"
     },
     {
+      "seedId": "asteroid-deep-space-deflection-readiness-group",
       "places": [
         "Deep-Space Deflection Readiness Group, Noordwijk"
       ],
@@ -864,6 +884,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "asteroid-metro-coastal-emergency-operations-center",
       "places": [
         "Metro Coastal Emergency Operations Center, Osaka"
       ],
@@ -905,6 +926,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "weather": [
     {
+      "seedId": "weather-marikina-river-basin-ops-room",
       "places": [
         "Marikina River Basin Ops Room, Metro Manila"
       ],
@@ -954,6 +976,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "weather-maryvale-district-cooling-coalition",
       "places": [
         "Maryvale District Cooling Coalition, Phoenix"
       ],
@@ -991,6 +1014,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "energy-city"
     },
     {
+      "seedId": "weather-plumas-ridge-forestry-dispatch",
       "places": [
         "Plumas Ridge Forestry Dispatch, Northern California"
       ],
@@ -1039,6 +1063,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "weather-khulna-coastal-shelter-network",
       "places": [
         "Khulna Coastal Shelter Network, Bangladesh"
       ],
@@ -1078,6 +1103,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "mideast": [
     {
+      "seedId": "mideast-jordan-valley-joint-water-metering-station",
       "places": [
         "Jordan Valley Joint Water Metering Station"
       ],
@@ -1127,6 +1153,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "mideast-cross-border-pediatric-transfer-hub",
       "places": [
         "Cross-Border Pediatric Transfer Hub, Levant"
       ],
@@ -1164,6 +1191,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "mideast-blue-line-joint-monitoring-post",
       "places": [
         "Blue Line Joint Monitoring Post, Levant"
       ],
@@ -1213,6 +1241,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "mideast-haifa-irbid-cross-border-makers-and-trade-guild",
       "places": [
         "Haifa–Irbid Cross-Border Makers & Trade Guild"
       ],
@@ -1252,6 +1281,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "nuclear": [
     {
+      "seedId": "nuclear-joint-missile-warning-fusion-desk",
       "places": [
         "Joint Missile-Warning Fusion Desk, Colorado Springs"
       ],
@@ -1300,6 +1330,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "nuclear-iaea-safeguards-vault-audit-office",
       "places": [
         "IAEA Safeguards Vault Audit Office, Vienna"
       ],
@@ -1349,6 +1380,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "nuclear-strategic-crisis-hotline-operations-room",
       "places": [
         "Strategic Crisis Hotline Operations Room, Washington"
       ],
@@ -1386,6 +1418,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "social-city"
     },
     {
+      "seedId": "nuclear-indo-pacific-maritime-de-confliction-center",
       "places": [
         "Indo-Pacific Maritime De-Confliction Center, Singapore"
       ],
@@ -1425,6 +1458,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "slavery": [
     {
+      "seedId": "slavery-port-of-benoa-seafood-inspection-pier",
       "places": [
         "Port of Benoa Seafood Inspection Pier, Bali"
       ],
@@ -1474,6 +1508,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "slavery-punjab-brick-kiln-labor-relief-center",
       "places": [
         "Punjab Brick-Kiln Labor Relief Center, Pakistan"
       ],
@@ -1511,6 +1546,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "slavery-rotterdam-port-ethical-sourcing-desk",
       "places": [
         "Rotterdam Port Ethical Sourcing Desk, Netherlands"
       ],
@@ -1560,6 +1596,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "slavery-migrant-worker-safe-harbor-network",
       "places": [
         "Migrant Worker Safe-Harbor Network, Amman"
       ],
@@ -1599,6 +1636,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "women": [
     {
+      "seedId": "women-bogota-night-shift-transit-coalition",
       "places": [
         "Bogota Night-Shift Transit Coalition, Colombia"
       ],
@@ -1648,6 +1686,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "women-dodoma-rural-land-registry-office",
       "places": [
         "Dodoma Rural Land Registry Office, Tanzania"
       ],
@@ -1685,6 +1724,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "food-city"
     },
     {
+      "seedId": "women-garment-corridor-worker-rights-clinic",
       "places": [
         "Garment Corridor Worker Rights Clinic, Dhaka"
       ],
@@ -1734,6 +1774,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "women-osaka-neighborhood-childcare-and-career-hub",
       "places": [
         "Osaka Neighborhood Childcare & Career Hub, Japan"
       ],
@@ -1773,6 +1814,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "education": [
     {
+      "seedId": "education-kilolo-rural-primary-school",
       "places": [
         "Kilolo Rural Primary School, Tanzania"
       ],
@@ -1821,6 +1863,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "education-kakuma-youth-learning-center",
       "places": [
         "Kakuma Youth Learning Center, Kenya"
       ],
@@ -1858,6 +1901,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "education-oakridge-public-middle-school",
       "places": [
         "Oakridge Public Middle School, Ohio"
       ],
@@ -1895,6 +1939,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "education-sylhet-river-delta-school-district",
       "places": [
         "Sylhet River-Delta School District, Bangladesh"
       ],
@@ -1936,6 +1981,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "automation": [
     {
+      "seedId": "automation-toledo-auto-and-logistics-corridor",
       "places": [
         "Toledo Auto & Logistics Corridor, Ohio"
       ],
@@ -1984,6 +2030,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "automation-interstate-80-freight-stop-council",
       "places": [
         "Interstate 80 Freight Stop Council, Nebraska"
       ],
@@ -2021,6 +2068,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "automation-toronto-independent-illustrators-and-writers",
       "places": [
         "Toronto Independent Illustrators & Writers Guild"
       ],
@@ -2070,6 +2118,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "automation-bologna-neighborhood-craft-and-repair-association",
       "places": [
         "Bologna Neighborhood Craft & Repair Association, Italy"
       ],
@@ -2109,6 +2158,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "refugees": [
     {
+      "seedId": "refugees-kora-valley-transit-camp",
       "places": [
         "Kora Valley Transit Camp, Northern Jordan"
       ],
@@ -2159,6 +2209,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "refugees-thessaloniki-migrant-intake-hub",
       "places": [
         "Thessaloniki Migrant Intake Hub, Greece"
       ],
@@ -2208,6 +2259,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "refugees-goma-border-reception-corridor",
       "places": [
         "Goma Border Reception Corridor, Eastern DRC"
       ],
@@ -2245,6 +2297,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "refugees-cox-s-bazar-ridge-field-clinic",
       "places": [
         "Cox's Bazar Ridge Field Clinic, Bangladesh"
       ],
@@ -2286,6 +2339,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "ag": [
     {
+      "seedId": "ag-cedar-river-farm-basin",
       "places": [
         "Cedar River Farm Basin, Iowa"
       ],
@@ -2334,6 +2388,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "ag-san-joaquin-valley-citrus-belt",
       "places": [
         "San Joaquin Valley Citrus Belt, California"
       ],
@@ -2385,6 +2440,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "ag-pampas-soybean-plains",
       "places": [
         "Pampas Soybean Plains, Argentina"
       ],
@@ -2422,6 +2478,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "food-city"
     },
     {
+      "seedId": "ag-nakuru-highland-smallholder-co-op",
       "places": [
         "Nakuru Highland Smallholder Co-op, Kenya"
       ],
@@ -2461,6 +2518,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "food": [
     {
+      "seedId": "food-tamale-grain-belt",
       "places": [
         "Tamale Grain Belt, Northern Ghana"
       ],
@@ -2509,6 +2567,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "food-southwood-rail-corridor",
       "places": [
         "Southwood Rail Corridor, Detroit"
       ],
@@ -2546,6 +2605,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "food-city"
     },
     {
+      "seedId": "food-mekong-delta-rice-flats",
       "places": [
         "Mekong Delta Rice Flats, Vietnam"
       ],
@@ -2594,6 +2654,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "food-lagos-peri-urban-food-hub",
       "places": [
         "Lagos Peri-Urban Food Hub, Nigeria"
       ],
@@ -2633,6 +2694,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "eco": [
     {
+      "seedId": "eco-palawan-outer-reef-lagoon",
       "places": [
         "Palawan Outer Reef Lagoon, Philippines"
       ],
@@ -2681,6 +2743,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "eco-acre-forest-frontier",
       "places": [
         "Acre Forest Frontier, Western Brazil"
       ],
@@ -2720,6 +2783,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "ocean-city"
     },
     {
+      "seedId": "eco-everglades-cypress-marsh",
       "places": [
         "Everglades Cypress Marsh, Florida"
       ],
@@ -2769,6 +2833,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "eco-willamette-orchard-valley",
       "places": [
         "Willamette Orchard Valley, Oregon"
       ],
@@ -2808,6 +2873,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "infectious": [
     {
+      "seedId": "infectious-gulu-district-health-outpost",
       "places": [
         "Gulu District Health Outpost, Northern Uganda"
       ],
@@ -2856,6 +2922,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "infectious-recife-canal-neighborhoods",
       "places": [
         "Recife Canal Neighborhoods, Brazil"
       ],
@@ -2893,6 +2960,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "infectious-highland-immunization-route",
       "places": [
         "Highland Immunization Route, Papua New Guinea"
       ],
@@ -2943,6 +3011,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "infectious-san-lucas-general-hospital",
       "places": [
         "San Lucas General Hospital, Manila"
       ],
@@ -2984,6 +3053,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "climate": [
     {
+      "seedId": "climate-juniper-wells",
       "places": [
         "Juniper Wells, Arizona"
       ],
@@ -3032,6 +3102,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "climate-north-jakarta-seawall-district",
       "places": [
         "North Jakarta Seawall District, Indonesia"
       ],
@@ -3069,6 +3140,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "coastal-city"
     },
     {
+      "seedId": "climate-ruhr-valley-industrial-corridor",
       "places": [
         "Ruhr Valley Industrial Corridor, Germany"
       ],
@@ -3120,6 +3192,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "climate-permian-basin-pipeline-network",
       "places": [
         "Permian Basin Pipeline Network, West Texas"
       ],
@@ -3159,6 +3232,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "cancer": [
     {
+      "seedId": "cancer-appalachian-county-health-network",
       "places": [
         "Appalachian County Health Network, West Virginia"
       ],
@@ -3207,6 +3281,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "cancer-osaka-regional-oncology-center",
       "places": [
         "Osaka Regional Oncology Center, Japan"
       ],
@@ -3244,6 +3319,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "cancer-toronto-pediatric-cancer-institute",
       "places": [
         "Toronto Pediatric Cancer Institute, Canada"
       ],
@@ -3292,6 +3368,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "cancer-midlands-cancer-trial-network",
       "places": [
         "Midlands Cancer Trial Network, United Kingdom"
       ],
@@ -3331,6 +3408,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "mental": [
     {
+      "seedId": "mental-eastside-school-counseling-district",
       "places": [
         "Eastside School Counseling District, Seattle"
       ],
@@ -3380,6 +3458,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "mental-kobe-hillside-senior-district",
       "places": [
         "Kobe Hillside Senior District, Japan"
       ],
@@ -3417,6 +3496,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "mental-metro-trauma-center-er",
       "places": [
         "Metro Trauma Center ER, Boston"
       ],
@@ -3465,6 +3545,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "mental-northern-plains-county-clinic",
       "places": [
         "Northern Plains County Clinic, Montana"
       ],
@@ -3504,6 +3585,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "alzheimer": [
     {
+      "seedId": "alzheimer-st-jude-memory-clinic",
       "places": [
         "St. Jude Memory Clinic, Columbus"
       ],
@@ -3552,6 +3634,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "alzheimer-maple-row-elder-care-network",
       "places": [
         "Maple Row Elder Care Network, Osaka"
       ],
@@ -3600,6 +3683,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "alzheimer-nordic-neurotrial-consortium",
       "places": [
         "Nordic NeuroTrial Consortium, Gothenburg"
       ],
@@ -3637,6 +3721,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "alzheimer-silver-pines-assisted-homes",
       "places": [
         "Silver Pines Assisted Homes, Bristol"
       ],
@@ -3676,6 +3761,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "ageing": [
     {
+      "seedId": "ageing-bayside-geriatric-rehab-ward",
       "places": [
         "Bayside Geriatric Rehab Ward, Melbourne"
       ],
@@ -3724,6 +3810,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "ageing-valley-senior-health-center",
       "places": [
         "Valley Senior Health Center, Milan"
       ],
@@ -3761,6 +3848,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "ageing-suncrest-community-clinic",
       "places": [
         "Suncrest Community Clinic, Seoul"
       ],
@@ -3798,6 +3886,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "ageing-basel-longevity-translation-institute",
       "places": [
         "Basel Longevity Translation Institute, Basel"
       ],
@@ -3849,6 +3938,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "water": [
     {
+      "seedId": "water-paddy-step-wells",
       "places": [
         "Paddy Step Wells, Telangana"
       ],
@@ -3898,6 +3988,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "water-riverfront-water-utility",
       "places": [
         "Riverfront Water Utility, Pittsburgh"
       ],
@@ -3946,6 +4037,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "water-mekong-delta-coast",
       "places": [
         "Mekong Delta Coast, Ben Tre"
       ],
@@ -3983,6 +4075,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "coastal-city"
     },
     {
+      "seedId": "water-chaco-rural-aqueduct-district",
       "places": [
         "Chaco Rural Aqueduct District, Santa Fe"
       ],
@@ -4022,6 +4115,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "air": [
     {
+      "seedId": "air-highland-valley-villages",
       "places": [
         "Highland Valley Villages, Pokhara"
       ],
@@ -4070,6 +4164,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "air-san-pedro-port-freight-corridor",
       "places": [
         "San Pedro Port Freight Corridor, Los Angeles"
       ],
@@ -4107,6 +4202,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "air-indo-gangetic-basin-air-desk",
       "places": [
         "Indo-Gangetic Basin Air Desk, Chandigarh"
       ],
@@ -4155,6 +4251,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "air-silesian-industrial-belt",
       "places": [
         "Silesian Industrial Belt, Katowice"
       ],
@@ -4194,6 +4291,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "energy-access": [
     {
+      "seedId": "energy-access-turkana-rural-health-post",
       "places": [
         "Turkana Rural Health Post, Lodwar"
       ],
@@ -4242,6 +4340,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "energy-access-mindanao-island-microgrid-co-op",
       "places": [
         "Mindanao Island Microgrid Co-op, Surigao"
       ],
@@ -4279,6 +4378,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "energy-city"
     },
     {
+      "seedId": "energy-access-kigoma-agro-workshop-hub",
       "places": [
         "Kigoma Agro-Workshop Hub, Kigoma"
       ],
@@ -4327,6 +4427,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "energy-access-kibera-east-settlement",
       "places": [
         "Kibera East Settlement, Nairobi"
       ],
@@ -4366,6 +4467,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "homeless": [
     {
+      "seedId": "homeless-eastside-family-shelter-annex",
       "places": [
         "Eastside Family Shelter Annex, Seattle"
       ],
@@ -4414,6 +4516,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "homeless-downtown-outreach-hub",
       "places": [
         "Downtown Outreach Hub, Toronto"
       ],
@@ -4463,6 +4566,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "homeless-riverward-winter-response-center",
       "places": [
         "Riverward Winter Response Center, Minneapolis"
       ],
@@ -4500,6 +4604,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "homeless-southside-eviction-prevention-desk",
       "places": [
         "Southside Eviction Prevention Desk, Phoenix"
       ],
@@ -4539,6 +4644,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "cities": [
     {
+      "seedId": "cities-lagos-mainland-transit-corridor",
       "places": [
         "Lagos Mainland Transit Corridor, Lagos"
       ],
@@ -4587,6 +4693,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "cities-comuna-steep-slope-district",
       "places": [
         "Comuna Steep-Slope District, Medellin"
       ],
@@ -4624,6 +4731,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "cities-omonia-concrete-district",
       "places": [
         "Omonia Concrete District, Athens"
       ],
@@ -4672,6 +4780,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "cities-old-harbor-infrastructure-bureau",
       "places": [
         "Old Harbor Infrastructure Bureau, Montreal"
       ],
@@ -4711,6 +4820,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "child": [
     {
+      "seedId": "child-mwanza-rural-pediatric-clinic",
       "places": [
         "Mwanza Rural Pediatric Clinic, Mwanza"
       ],
@@ -4759,6 +4869,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "child-highland-nutrition-post",
       "places": [
         "Highland Nutrition Post, Huehuetenango"
       ],
@@ -4796,6 +4907,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "food-city"
     },
     {
+      "seedId": "child-sylhet-district-maternity-ward",
       "places": [
         "Sylhet District Maternity Ward, Sylhet"
       ],
@@ -4844,6 +4956,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "child-westside-pediatric-asthma-clinic",
       "places": [
         "Westside Pediatric Asthma Clinic, Detroit"
       ],
@@ -4883,6 +4996,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "maternal": [
     {
+      "seedId": "maternal-kasese-rural-health-center",
       "places": [
         "Kasese Rural Health Center, Western Uganda"
       ],
@@ -4931,6 +5045,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "maternal-huancavelica-highland-prenatal-network",
       "places": [
         "Huancavelica Highland Prenatal Network, Peru"
       ],
@@ -4968,6 +5083,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "maternal-kurigram-floodplain-referral-corridor",
       "places": [
         "Kurigram Floodplain Referral Corridor, Bangladesh"
       ],
@@ -5016,6 +5132,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "maternal-tshikapa-district-maternity-posts",
       "places": [
         "Tshikapa District Maternity Posts, DR Congo"
       ],
@@ -5055,6 +5172,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "coord": [
     {
+      "seedId": "coord-lower-mekong-basin-water-commission",
       "places": [
         "Lower Mekong Basin Water Commission, Phnom Penh"
       ],
@@ -5104,6 +5222,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "coord-african-medicines-supply-hub",
       "places": [
         "African Medicines Supply Hub, Nairobi"
       ],
@@ -5152,6 +5271,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "coord-south-pacific-high-seas-fisheries-desk",
       "places": [
         "South Pacific High-Seas Fisheries Desk, Suva"
       ],
@@ -5189,6 +5309,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "ocean-city"
     },
     {
+      "seedId": "coord-caribbean-regional-relief-coordination-center",
       "places": [
         "Caribbean Regional Relief Coordination Center, Bridgetown"
       ],
@@ -5228,6 +5349,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "radicalization": [
     {
+      "seedId": "radicalization-sheffield-youth-digital-outreach-hub",
       "places": [
         "Sheffield Youth Digital Outreach Hub, UK"
       ],
@@ -5276,6 +5398,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "radicalization-jos-interfaith-peace-network",
       "places": [
         "Jos Interfaith Peace Network, Nigeria"
       ],
@@ -5324,6 +5447,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "radicalization-medellin-youth-reintegration-workshop",
       "places": [
         "Medellín Youth Reintegration Workshop, Colombia"
       ],
@@ -5361,6 +5485,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "radicalization-eastern-ohio-civic-media-cooperative",
       "places": [
         "Eastern Ohio Civic Media Cooperative, Youngstown"
       ],
@@ -5400,6 +5525,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "fgm": [
     {
+      "seedId": "fgm-garissa-maternal-and-women-s-clinic",
       "places": [
         "Garissa Maternal & Women's Clinic, Northern Kenya"
       ],
@@ -5448,6 +5574,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "fgm-kajiado-maasai-elders-and-youth-council",
       "places": [
         "Kajiado Maasai Elders & Youth Council, Kenya"
       ],
@@ -5485,6 +5612,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "social-city"
     },
     {
+      "seedId": "fgm-banjul-women-s-livelihood-cooperative",
       "places": [
         "Banjul Women's Livelihood Cooperative, The Gambia"
       ],
@@ -5533,6 +5661,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "fgm-kuria-boarding-schools-network",
       "places": [
         "Kuria Boarding Schools Network, Southwest Kenya"
       ],
@@ -5572,6 +5701,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "short-termism": [
     {
+      "seedId": "short-termism-machakos-dryland-farmers-cooperative",
       "places": [
         "Machakos Dryland Farmers Cooperative, Kenya"
       ],
@@ -5620,6 +5750,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "short-termism-pittsburgh-municipal-public-works",
       "places": [
         "Pittsburgh Municipal Public Works, Pennsylvania"
       ],
@@ -5657,6 +5788,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "short-termism-bohol-municipal-fishing-guild",
       "places": [
         "Bohol Municipal Fishing Guild, Philippines"
       ],
@@ -5706,6 +5838,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "short-termism-gulf-coast-industrial-grid-consortium",
       "places": [
         "Gulf Coast Industrial Grid Consortium, Houston"
       ],
@@ -5745,6 +5878,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "misinfo": [
     {
+      "seedId": "misinfo-kochi-municipal-emergency-and-election-desk",
       "places": [
         "Kochi Municipal Emergency & Election Desk, India"
       ],
@@ -5793,6 +5927,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "misinfo-lahore-community-immunization-clinics",
       "places": [
         "Lahore Community Immunization Clinics, Pakistan"
       ],
@@ -5830,6 +5965,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "misinfo-sacramento-public-comment-and-local-news-portal",
       "places": [
         "Sacramento Public Comment & Local News Portal, California"
       ],
@@ -5879,6 +6015,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "misinfo-warsaw-cross-border-verification-newsroom",
       "places": [
         "Warsaw Cross-Border Verification Newsroom, Poland"
       ],
@@ -5918,6 +6055,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "totalitarianism": [
     {
+      "seedId": "totalitarianism-mandalay-civic-emergency-network",
       "places": [
         "Mandalay Civic Emergency Network, Myanmar"
       ],
@@ -5966,6 +6104,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "totalitarianism-urban-civic-rights-watch",
       "places": [
         "Urban Civic Rights Watch, Central Asia"
       ],
@@ -6003,6 +6142,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "social-city"
     },
     {
+      "seedId": "totalitarianism-independent-digital-memory-archive",
       "places": [
         "Independent Digital Memory Archive, Eastern Europe"
       ],
@@ -6040,6 +6180,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "totalitarianism-caracas-independent-reporters-collective",
       "places": [
         "Caracas Independent Reporters Collective, Venezuela"
       ],
@@ -6090,6 +6231,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "women-stem": [
     {
+      "seedId": "women-stem-jaipur-government-girls-senior-secondary-school",
       "places": [
         "Jaipur Government Girls' Senior Secondary School, India"
       ],
@@ -6127,6 +6269,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "women-stem-stuttgart-precision-robotics-and-manufacturing",
       "places": [
         "Stuttgart Precision Robotics & Manufacturing Plant, Germany"
       ],
@@ -6175,6 +6318,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "women-stem-lagos-biotech-and-hardware-founder-hub",
       "places": [
         "Lagos Biotech & Hardware Founder Hub, Nigeria"
       ],
@@ -6212,6 +6356,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "women-stem-toronto-regional-tech-hiring-alliance",
       "places": [
         "Toronto Regional Tech Hiring Alliance, Canada"
       ],
@@ -6262,6 +6407,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "memory": [
     {
+      "seedId": "memory-cedarbrook-geriatric-clinic",
       "places": [
         "Cedarbrook Geriatric Clinic, Ohio"
       ],
@@ -6310,6 +6456,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "memory-kaituna-coastal-heritage-house",
       "places": [
         "Kaituna Coastal Heritage House, Northland"
       ],
@@ -6359,6 +6506,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "memory-ruhr-valley-precision-turbine-plant",
       "places": [
         "Ruhr Valley Precision Turbine Plant, Essen"
       ],
@@ -6396,6 +6544,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "memory-valparaiso-neighborhood-media-archive",
       "places": [
         "Valparaiso Neighborhood Media Archive, Chile"
       ],
@@ -6435,6 +6584,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "rural-roads": [
     {
+      "seedId": "rural-roads-kigoma-uplands-feeder-corridor",
       "places": [
         "Kigoma Uplands Feeder Corridor, Tanzania"
       ],
@@ -6483,6 +6633,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "rural-roads-trishuli-valley-crossing",
       "places": [
         "Trishuli Valley Crossing, Dhading"
       ],
@@ -6520,6 +6671,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "rebuild-city"
     },
     {
+      "seedId": "rural-roads-batanes-outer-island-port",
       "places": [
         "Batanes Outer Island Port, Philippines"
       ],
@@ -6557,6 +6709,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "coastal-city"
     },
     {
+      "seedId": "rural-roads-oaxaca-sierra-road-maintenance-yard",
       "places": [
         "Oaxaca Sierra Road Maintenance Yard, Mexico"
       ],
@@ -6607,6 +6760,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "smoking": [
     {
+      "seedId": "smoking-oakridge-middle-school",
       "places": [
         "Oakridge Middle School, Oregon"
       ],
@@ -6655,6 +6809,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "smoking-gdansk-shipyard-fabrication-hall",
       "places": [
         "Gdańsk Shipyard Fabrication Hall, Poland"
       ],
@@ -6692,6 +6847,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "smoking-kibera-south-health-post",
       "places": [
         "Kibera South Health Post, Nairobi"
       ],
@@ -6740,6 +6896,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "smoking-maple-court-public-housing-towers",
       "places": [
         "Maple Court Public Housing Towers, Newark"
       ],
@@ -6779,6 +6936,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "sanitation": [
     {
+      "seedId": "sanitation-mekong-delta-hamlet-cluster",
       "places": [
         "Mekong Delta Hamlet Cluster, Ben Tre"
       ],
@@ -6816,6 +6974,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "coastal-city"
     },
     {
+      "seedId": "sanitation-korail-informal-settlement",
       "places": [
         "Korail Informal Settlement, Dhaka"
       ],
@@ -6864,6 +7023,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "sanitation-gulu-district-girls-day-schools",
       "places": [
         "Gulu District Girls' Day Schools, Uganda"
       ],
@@ -6901,6 +7061,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "learn-city"
     },
     {
+      "seedId": "sanitation-old-quarter-combined-drains",
       "places": [
         "Old Quarter Combined Drains, Alexandria"
       ],
@@ -6951,6 +7112,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "waste": [
     {
+      "seedId": "waste-metro-north-material-recovery-facility",
       "places": [
         "Metro North Material Recovery Facility, Manila"
       ],
@@ -6988,6 +7150,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "ocean-city"
     },
     {
+      "seedId": "waste-agbogbloshie-scrap-cooperative",
       "places": [
         "Agbogbloshie Scrap Cooperative, Accra"
       ],
@@ -7036,6 +7199,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "waste-central-wholesale-produce-market",
       "places": [
         "Central Wholesale Produce Market, Guadalajara"
       ],
@@ -7073,6 +7237,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "food-city"
     },
     {
+      "seedId": "waste-st-jude-regional-medical-center",
       "places": [
         "St. Jude Regional Medical Center, Lyon"
       ],
@@ -7123,6 +7288,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "reproductive": [
     {
+      "seedId": "reproductive-kajiado-mobile-health-network",
       "places": [
         "Kajiado Mobile Health Network, Kenya"
       ],
@@ -7160,6 +7326,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "reproductive-cusco-highland-women-s-clinic",
       "places": [
         "Cusco Highland Women's Clinic, Peru"
       ],
@@ -7208,6 +7375,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "reproductive-midlands-women-s-pain-registry",
       "places": [
         "Midlands Women's Pain Registry, Birmingham"
       ],
@@ -7245,6 +7413,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "care-city"
     },
     {
+      "seedId": "reproductive-recife-youth-health-drop-in-center",
       "places": [
         "Recife Youth Health Drop-In Center, Brazil"
       ],
@@ -7295,6 +7464,7 @@ export const SCENARIO_ANGLE_PACKS = {
   ],
   "amr": [
     {
+      "seedId": "amr-st-mercy-emergency-outpatient-clinic",
       "places": [
         "St. Mercy Emergency Outpatient Clinic, Lagos"
       ],
@@ -7343,6 +7513,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "amr-patancheru-pharma-river-basin",
       "places": [
         "Patancheru Pharma River Basin, Telangana"
       ],
@@ -7380,6 +7551,7 @@ export const SCENARIO_ANGLE_PACKS = {
       "visionTheme": "ocean-city"
     },
     {
+      "seedId": "amr-heartland-integrated-pork-and-poultry-belt",
       "places": [
         "Heartland Integrated Pork & Poultry Belt, Iowa"
       ],
@@ -7428,6 +7600,7 @@ export const SCENARIO_ANGLE_PACKS = {
       ]
     },
     {
+      "seedId": "amr-kano-informal-medicine-markets",
       "places": [
         "Kano Informal Medicine Markets, Nigeria"
       ],

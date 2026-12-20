@@ -27,6 +27,7 @@ import { parseCompanion } from "../companion.js";
 import { BANK_PIN_MAX_BYTES, isRefId } from "../companion-context.js";
 import { validatePredictionsBank } from "../sim/world-foresight.js";
 import { validateConsiderationDeck } from "../authored-considerations.js";
+import { curatedSeedById } from "../data.js";
 import { sanitizeStoredConsiderations } from "../sim/considerations.js";
 import { prepareRunWorld } from "../sim/run-world.js";
 import { validateContinueWorld } from "../cloud/continue.js";
@@ -138,8 +139,14 @@ export function sanitizeMissionStub(raw) {
     else if (!ready.ok) stub.packageRefError = ready.error;
     else stub.runWorld = ready.world;
   }
+  if (!raw.packageRef && typeof raw.seedId === "string" && curatedSeedById(raw.seedId)) {
+    stub.seedId = raw.seedId.trim();
+  }
   if (raw.considerationDeck && (!raw.packageRef || stub.runWorld?.trust === "local-import")) {
-    const { deck } = validateConsiderationDeck(raw.considerationDeck, { questId: id, bank: stub.runWorld?.bank });
+    const { deck } = validateConsiderationDeck(raw.considerationDeck, {
+      questId: stub.seedId || id,
+      bank: stub.runWorld?.bank,
+    });
     if (deck && !hasInlineData(deck)) stub.considerationDeck = deck;
   }
   if (Array.isArray(raw.crisisRoles)) {

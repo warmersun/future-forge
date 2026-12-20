@@ -87,4 +87,51 @@ describe("shared browser mission normalization", () => {
       assert.equal(prepareRunWorld(normalized, { loadedBank: bank }).ok, false);
     }
   });
+
+  it("retains seedId and seedId-bound considerationDeck for curated quests only", () => {
+    const deck = {
+      schema: "future-forge.considerations/v1",
+      questId: "water-paddy-step-wells",
+      predictionBankId: "future-forge-default",
+      considerations: [
+        {
+          id: "c1",
+          revealFrom: 2026,
+          revealUntil: 2028,
+          headline: "Runoff records affect crop credit.",
+          shift: "Local lenders may ask for water monitoring records.",
+          connection: "Paddy Step Wells farmers face seasonal debt stress.",
+          question: "Who keeps monitoring records during heavy rains?",
+          sourceIds: ["trend:solar-grid-scale:solar-meets-current-demand-2030"],
+        },
+      ],
+    };
+    const curated = normalizeMission(
+      {
+        id: "gen-water-0-0-d13",
+        seedId: "water-paddy-step-wells",
+        globalId: "water",
+        source: "curated",
+        title: "Fertilizer runoff fouling the Paddy Step Wells",
+        considerationDeck: deck,
+      },
+      "water"
+    );
+    assert.equal(curated.seedId, "water-paddy-step-wells");
+    assert.equal(curated.considerationDeck?.questId, "water-paddy-step-wells");
+
+    const aiGen = normalizeMission(
+      {
+        id: "gen-water-ai-123",
+        seedId: "water-paddy-step-wells",
+        globalId: "water",
+        source: "generated",
+        title: "Fresh AI quest",
+        considerationDeck: deck,
+      },
+      "water"
+    );
+    assert.equal(aiGen.seedId, undefined);
+    assert.equal(aiGen.considerationDeck, undefined);
+  });
 });

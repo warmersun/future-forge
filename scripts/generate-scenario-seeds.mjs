@@ -455,6 +455,7 @@ function extractCrisisMeterDescs(raw) {
 function normalizeScenario(raw, globalId) {
   const place = String(raw.place || "Local place").slice(0, 80);
   const title = String(raw.title || "Local Quest").slice(0, 100);
+  const seedId = typeof raw.seedId === "string" && raw.seedId.trim() ? raw.seedId.trim() : "";
   const crisisMeters = extractCrisisMeters(raw);
   const crisisMeterDescs = extractCrisisMeterDescs(raw);
   const valid = new Set(TECHS.map((t) => t.id));
@@ -477,6 +478,7 @@ function normalizeScenario(raw, globalId) {
       globalTitle: gTitle,
     });
   return {
+    ...(seedId ? { seedId } : {}),
     places: [place],
     title,
     scene: String(raw.scene || "").slice(0, SCENE_CHAR_CAP),
@@ -514,6 +516,7 @@ function localPackForTheme(g) {
       });
     }
     return {
+      ...(m.seedId ? { seedId: m.seedId } : {}),
       places: [m.place],
       title: m.title,
       scene: m.scene,
@@ -785,9 +788,11 @@ function packToJs(pack, indent = "    ") {
   const briefLine = pack.briefMd
     ? `${indent}  briefMd:\n${indent}    ${jsString(pack.briefMd)},\n`
     : "";
+  const seedIdLine = pack.seedId ? `${indent}  seedId: ${jsString(pack.seedId)},\n` : "";
   const rulesLine = rulesToJs(pack.rules, indent);
   return (
     `${indent}{\n` +
+    seedIdLine +
     `${indent}  places: [${places}],\n` +
     `${indent}  title: ${jsString(pack.title)},\n` +
     summaryLine +
@@ -1267,6 +1272,81 @@ async function fillMissingMeterDescriptions(client, themes) {
   console.log("Next: bump STORAGE_SCENARIOS in js/game.js if players still see old packs (currently v12).");
 }
 
+const SEED_SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
+const SEED_TRAILING_STOP_RE = /-(?:and|of|for|the|in|at|on|to|with|by|from|or)$/;
+
+function deriveSeedId(themeId, place, taken) {
+  const beforeComma = String(place || "quest").split(",")[0].trim();
+  let part = beforeComma
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/-+/g, "-");
+  const maxPart = Math.max(12, 60 - themeId.length - 1);
+  if (part.length > maxPart) part = part.slice(0, maxPart).replace(/-[^-]*$/, "");
+  while (SEED_TRAILING_STOP_RE.test(part)) part = part.replace(SEED_TRAILING_STOP_RE, "");
+  if (!part) part = "quest";
+  let candidate = `${themeId}-${part}`;
+  let suffix = 2;
+  while (!SEED_SLUG_RE.test(candidate) || taken.has(candidate)) {
+    const tail = `-${suffix++}`;
+    candidate = `${themeId}-${part.slice(0, Math.max(1, 78 - themeId.length - tail.length))}${tail}`;
+  }
+  return candidate;
+}
+
+/**
+ * Preserve permanent seedIds across regeneration: match by place/title first,
+ * then positional index, only minting a new unique seedId for brand-new slots.
+ */
+function preserveThemeSeedIds(themeId, incomingPacks, priorPacks, globalTaken) {
+  const prior = Array.isArray(priorPacks) ? priorPacks : [];
+  const usedPrior = new Set();
+  const assigned = incomingPacks.map(() => null);
+  const norm = (s) => String(s || "").trim().toLowerCase();
+
+  incomingPacks.forEach((pack, i) => {
+    const p0 = norm(pack.places?.[0]);
+    const t = norm(pack.title);
+    const matchIdx = prior.findIndex(
+      (old, oi) =>
+        !usedPrior.has(oi) &&
+        typeof old?.seedId === "string" &&
+        old.seedId.trim() &&
+        ((p0 && norm(old.places?.[0]) === p0) || (t && norm(old.title) === t))
+    );
+    if (matchIdx >= 0) {
+      usedPrior.add(matchIdx);
+      assigned[i] = prior[matchIdx].seedId.trim();
+      globalTaken.add(assigned[i]);
+    }
+  });
+
+  incomingPacks.forEach((pack, i) => {
+    if (assigned[i]) return;
+    if (i < prior.length && !usedPrior.has(i) && typeof prior[i]?.seedId === "string" && prior[i].seedId.trim()) {
+      usedPrior.add(i);
+      assigned[i] = prior[i].seedId.trim();
+      globalTaken.add(assigned[i]);
+    }
+  });
+
+  return incomingPacks.map((pack, i) => {
+    let id = assigned[i];
+    if (!id && typeof pack.seedId === "string" && pack.seedId.trim() && !globalTaken.has(pack.seedId.trim())) {
+      id = pack.seedId.trim();
+    }
+    if (!id) {
+      id = deriveSeedId(themeId, pack.places?.[0] || pack.title || `slot-${i + 1}`, globalTaken);
+    }
+    globalTaken.add(id);
+    return { ...pack, seedId: id };
+  });
+}
+
 async function main() {
   if (themeFilter) {
     const known = new Set(GLOBALS.map((g) => g.id));
@@ -1326,9 +1406,17 @@ async function main() {
     return;
   }
 
-  // When filtering themes, merge into existing packs so we don't wipe the file
+  // Always load existing packs so permanent seedIds survive full and filtered regenerations.
+  const existingPacks = await loadExistingPacks();
+  const globalTakenSeedIds = new Set();
+  for (const [tid, list] of Object.entries(existingPacks)) {
+    if (themes.some((g) => g.id === tid)) continue;
+    for (const p of list || []) {
+      if (typeof p?.seedId === "string" && p.seedId.trim()) globalTakenSeedIds.add(p.seedId.trim());
+    }
+  }
   /** @type {Record<string, object[]>} */
-  const packsByTheme = themeFilter ? await loadExistingPacks() : {};
+  const packsByTheme = themeFilter ? { ...existingPacks } : {};
   if (themeFilter) {
     console.log(`Merge mode: keeping ${Object.keys(packsByTheme).length} existing themes`);
   }
@@ -1352,7 +1440,7 @@ async function main() {
       if (client) {
         try {
           const packs = await aiPackForTheme(client, g);
-          packsByTheme[g.id] = packs;
+          packsByTheme[g.id] = preserveThemeSeedIds(g.id, packs, existingPacks[g.id], globalTakenSeedIds);
           aiOk += 1;
           console.log(`AI (${packs.length})`);
           // gentle rate limit
@@ -1362,13 +1450,13 @@ async function main() {
           console.warn(`AI fail (${e.message}); local fallback`);
         }
       }
-      packsByTheme[g.id] = localPackForTheme(g);
+      packsByTheme[g.id] = preserveThemeSeedIds(g.id, localPackForTheme(g), existingPacks[g.id], globalTakenSeedIds);
       localOk += 1;
       console.log(`local (${packsByTheme[g.id].length})`);
     } catch (e) {
       fail += 1;
       console.error(`FAIL ${e.message}`);
-      packsByTheme[g.id] = localPackForTheme(g);
+      packsByTheme[g.id] = preserveThemeSeedIds(g.id, localPackForTheme(g), existingPacks[g.id], globalTakenSeedIds);
     }
   }
 

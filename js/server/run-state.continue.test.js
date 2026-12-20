@@ -86,6 +86,51 @@ describe("Continue workshop snapshots", () => {
     assert.deepEqual(restoreAuthoredConsiderations(play.mission.considerationDeck, play.considerations, year), [record]);
   });
 
+  it("round-trips a built-in curated quest keeping seedId, considerationDeck, and history", () => {
+    const card = {
+      id: "runoff-records",
+      headline: "Crop lenders might ask for verified water logs.",
+      shift: "Periodic monitoring could become part of seasonal lending checks.",
+      connection: "Farmers around Paddy Step Wells already carry tight seasonal debt.",
+      question: "Who pays for records in smaller catchments?",
+      revealFrom: 2026,
+      revealUntil: 2028,
+      sourceIds: ["trend:solar-grid-scale:solar-meets-current-demand-2030"],
+    };
+    const mission = {
+      id: "gen-water-0-0-d13",
+      seedId: "water-paddy-step-wells",
+      globalId: "water",
+      source: "curated",
+      startYear: 2026,
+      collapseYear: 2032,
+      considerationDeck: {
+        schema: "future-forge.considerations/v1",
+        questId: "water-paddy-step-wells",
+        predictionBankId: "future-forge-default",
+        considerations: [card],
+      },
+    };
+    const record = authoredRecord(card, 2026, "manual");
+    const wire = snapshotForWire({
+      questId: mission.id,
+      year: 2029,
+      board: buildWorkshopBoard(),
+      play: { mission, considerations: [record] },
+    });
+    assert.equal(wire.play.mission.seedId, "water-paddy-step-wells");
+    assert.equal(wire.play.mission.considerationDeck.questId, "water-paddy-step-wells");
+    const parsed = parseRunStateBody(wire);
+    assert.equal(parsed.ok, true);
+    const { play, year } = parsed.state;
+    assert.equal(play.mission.seedId, "water-paddy-step-wells");
+    assert.equal(play.mission.considerationDeck?.questId, "water-paddy-step-wells");
+    assert.deepEqual(
+      restoreAuthoredConsiderations(play.mission.considerationDeck, play.considerations, year),
+      [record]
+    );
+  });
+
   it("measures a realistic board, private reflection, and Unicode chat lanes in UTF-8 bytes", () => {
     const snapshot = (count, length) => snapshotForWire({
       questId: "unicode-workshop", year: 2028, board: buildWorkshopBoard(),

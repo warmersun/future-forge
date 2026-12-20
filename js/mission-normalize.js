@@ -18,7 +18,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /** Browser-safe normalization shared by catalog selection, starts, and Continue. */
-import { GAME, allTechIds, globalById, packRulesForMission } from "./data.js";
+import { GAME, allTechIds, globalById, packRulesForMission, resolveSeedIdForMission } from "./data.js";
 import { CAPS, normalizeMissionPressure, parseResourceOverrides } from "./quest-tile.js?v=authored-1";
 import { briefMdFromLivedStory, normalizeBriefBeats } from "./brief-beats.js";
 import { validateConsiderationDeck } from "./authored-considerations.js?v=authored-1";
@@ -31,10 +31,10 @@ import { validatePredictionsBank } from "./sim/world-foresight.js";
 
 // Keep reference tokens literally, including malformed ones: start validation
 // must reject them rather than silently converting a package into legacy play.
-function missionWorldFields(raw) {
+function missionWorldFields(raw, seedId = null) {
   const fields = {};
   if (raw.considerationDeck) {
-    const { deck } = validateConsiderationDeck(raw.considerationDeck, { questId: raw.id });
+    const { deck } = validateConsiderationDeck(raw.considerationDeck, { questId: seedId || raw.id });
     if (deck) fields.considerationDeck = deck;
   }
   if (raw.predictionBankId != null) fields.predictionBankId = structuredClone(raw.predictionBankId);
@@ -192,11 +192,16 @@ export function normalizeMission(raw, globalId) {
   const suggestedSafe = suggested.length ? suggested : ["ai", "iot", "networks"];
   const suggestedWhy = sanitizeSuggestedWhy(raw.suggestedWhy, new Set(suggestedSafe));
 
+  const seedId =
+    !raw.packageRef && source === "curated"
+      ? resolveSeedIdForMission({ ...raw, globalId, source })
+      : null;
   const character = raw.character && typeof raw.character === "object" && !Array.isArray(raw.character)
     ? raw.character
     : null;
   return {
-    ...missionWorldFields(raw),
+    ...missionWorldFields(raw, seedId),
+    ...(seedId ? { seedId } : {}),
     ...(focus === "personal" ? { focus: "personal" } : {}),
     ...(focus === "personal" && character ? { character } : {}),
     ...(["open", "account", "paid"].includes(raw.access) ? { access: raw.access } : {}),

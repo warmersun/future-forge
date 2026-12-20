@@ -99,6 +99,7 @@ export function slimMissionForContinue(m) {
   if (!m?.id) return null;
   return {
     id: m.id,
+    ...(m.seedId && !m.packageRef ? { seedId: m.seedId } : {}),
     ...(m.considerationDeck && (!m.packageRef || m.runWorld?.trust === "local-import")
       ? { considerationDeck: structuredClone(m.considerationDeck) } : {}),
     ...(m.packageRefError ? { packageRefError: m.packageRefError } : {}),

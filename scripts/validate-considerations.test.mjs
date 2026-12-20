@@ -164,3 +164,91 @@ it("rejects even surplus cards outside play and catches missing manual and final
   write(sidecar, { ...deck, considerations: [{ ...last, revealFrom: 2030 }, manual, first] });
   run(0);
 });
+
+function makeBuiltInDeck(seedId, bank, years) {
+  const sourceId = bank.predictions[0].id;
+  return {
+    schema: "future-forge.considerations/v1",
+    questId: seedId,
+    predictionBankId: bank.id,
+    considerations: years.map((year, idx) => ({
+      id: `card-${idx + 1}-${year}`,
+      revealFrom: year,
+      revealUntil: Math.min(year + 1, 2035),
+      headline: `Everyday shift ${idx + 1} for ${seedId}`,
+      shift: `Outside conditions change around ${year}.`,
+      connection: `Local assumptions in ${seedId} shift for residents.`,
+      question: `Which groups feel shift ${idx + 1} first?`,
+      sourceIds: [sourceId],
+    })),
+  };
+}
+
+it("validates built-in decks across all rotatable collapse years, orphans, and review-status.json", (t) => {
+  const { write, run, bank } = fixture(t);
+  const fullBank = {
+    schema: "future-forge.predictions/v2",
+    id: "future-forge-default",
+    title: "Synthetic default",
+    predictions: [
+      { id: "pred-2026", year: 2026, headline: "Near shift", detail: "Detail." },
+      { id: "pred-2030", year: 2030, headline: "Mid shift", detail: "Detail." },
+      { id: "pred-2035", year: 2035, headline: "Late shift", detail: "Detail." },
+    ],
+  };
+  write("predictions/default.json", fullBank);
+  assert.ok(bank);
+
+  const seedId = "water-paddy-step-wells";
+  const deckPath = `assets/considerations/water/${seedId}.json`;
+  const years12 = [2026, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2035];
+  const make12 = (id) => ({
+    schema: "future-forge.considerations/v1",
+    questId: id,
+    predictionBankId: fullBank.id,
+    considerations: years12.map((year, idx) => ({
+      id: `card-${idx + 1}`,
+      revealFrom: year,
+      revealUntil: year,
+      headline: `Shift ${idx + 1}`,
+      shift: `Shift description ${idx + 1}.`,
+      connection: `Connection ${idx + 1} for ${id}.`,
+      question: `Question ${idx + 1}?`,
+      sourceIds: [year <= 2027 ? "pred-2026" : year <= 2032 ? "pred-2030" : "pred-2035"],
+    })),
+  });
+
+  // Missing decks fail with --require-all, pass without it
+  assert.match(run(0, "--built-in", "--themes=water"), /Built-in Quests: 4; 0 valid decks; 4 missing; errors: 0/);
+  assert.match(run(1, "--built-in", "--themes=water", "--require-all"), /MISSING deck for water-paddy-step-wells/);
+
+  // Deck covering only 2032 (7 cards for 2026 manual + 2027..2031 auto) fails 2034/2036 coverage
+  write(deckPath, makeBuiltInDeck(seedId, fullBank, [2026, 2026, 2027, 2028, 2029, 2030, 2031]));
+  assert.match(run(1, "--built-in", "--themes=water"), /\[2034\].*2033|\[2036\].*2033/);
+
+  // Unreachable card at 2036 fails
+  const withLate = make12(seedId);
+  withLate.considerations.push({
+    ...withLate.considerations[0],
+    id: "too-late",
+    revealFrom: 2036,
+    revealUntil: 2036,
+  });
+  write(deckPath, withLate);
+  assert.match(run(1, "--built-in", "--themes=water"), /unreachable card too-late/);
+
+  // Valid 12-card deck passes
+  write(deckPath, make12(seedId));
+  assert.match(run(0, "--built-in", "--themes=water"), /OK water-paddy-step-wells.*12 cards/);
+
+  // Orphan file in wrong theme folder fails
+  write("assets/considerations/education/water-paddy-step-wells.json", make12(seedId));
+  assert.match(run(1, "--built-in"), /belongs in theme "water"/);
+
+  // Invalid review-status.json fails
+  write("assets/considerations/review-status.json", {
+    schema: "future-forge.considerations-review/v1",
+    themes: { water: { status: "bogus" } },
+  });
+  assert.match(run(1, "--built-in", "--themes=water"), /invalid status "bogus"/);
+});

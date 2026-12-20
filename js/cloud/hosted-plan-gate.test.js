@@ -97,6 +97,7 @@ function browser(options = {}) {
     $: (selector) => buttons[selector.slice(1)],
     validateContinueWorld: () => ({ ok: true }),
     refreshHostedQuests: async () => { calls.refresh++; },
+    predictionsLoadPromise: null,
     resolveContinueMission: async () => mission,
     promptCloudSignIn: () => { calls.signIn++; },
     paintAiUsageMeters: () => {},

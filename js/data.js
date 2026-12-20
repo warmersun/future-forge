@@ -1293,6 +1293,106 @@ export function localScenariosForGlobal(global, { count = 4, salt = 0 } = {}) {
 /** Bump when seed scenes change so generated ids never collide with old caches. */
 export const SCENARIO_PACK_REV = "d13";
 
+/** Supported collapse years produced by curated scenario rotation (2032, 2034, 2036). */
+export const CURATED_COLLAPSE_YEARS = [2032, 2034, 2036];
+export const CURATED_MAX_COLLAPSE_YEAR = 2036;
+export const CURATED_TARGET_CONSIDERATIONS = 12;
+
+let _curatedSeedCache = null;
+let _curatedSeedById = null;
+
+function ensureCuratedSeedIndex() {
+  if (_curatedSeedCache && _curatedSeedById) return;
+  const list = [];
+  const byId = new Map();
+  for (const g of GLOBALS) {
+    if (g.id === "other") continue;
+    const packs = SEED_ANGLE_PACKS[g.id];
+    if (!Array.isArray(packs)) continue;
+    for (let index = 0; index < packs.length; index++) {
+      const seed = packs[index];
+      const seedId = typeof seed?.seedId === "string" && seed.seedId.trim() ? seed.seedId.trim() : null;
+      if (!seedId) continue;
+      const entry = {
+        themeId: g.id,
+        themeTitle: g.title,
+        themeKind: g.kind,
+        index,
+        seedId,
+        seed,
+      };
+      list.push(entry);
+      if (!byId.has(seedId)) byId.set(seedId, entry);
+    }
+  }
+  _curatedSeedCache = list;
+  _curatedSeedById = byId;
+}
+
+/**
+ * List all curated seed entries in GLOBALS order (172 seeds across 43 themes).
+ * @returns {Array<{ themeId: string, themeTitle: string, themeKind: string, index: number, seedId: string, seed: object }>}
+ */
+export function listCuratedSeeds() {
+  ensureCuratedSeedIndex();
+  return [..._curatedSeedCache];
+}
+
+/**
+ * Look up a curated seed by its permanent authoring seedId.
+ * @param {unknown} seedId
+ * @returns {{ themeId: string, themeTitle: string, themeKind: string, index: number, seedId: string, seed: object }|null}
+ */
+export function curatedSeedById(seedId) {
+  if (typeof seedId !== "string" || !seedId.trim()) return null;
+  ensureCuratedSeedIndex();
+  return _curatedSeedById.get(seedId.trim()) || null;
+}
+
+const EXCLUDED_SEED_SOURCES = new Set(["imported", "hosted", "remote", "daily", "generated"]);
+
+/**
+ * Resolve the permanent curated seedId for a mission, or null if the mission is
+ * packaged, hosted, imported, AI-generated, or does not match a known curated seed.
+ * @param {object|null|undefined} mission
+ * @returns {string|null}
+ */
+export function resolveSeedIdForMission(mission) {
+  if (!mission || typeof mission !== "object") return null;
+  if (mission.packageRef) return null;
+  const source = typeof mission.source === "string" ? mission.source : "";
+  if (source && EXCLUDED_SEED_SOURCES.has(source)) return null;
+  if (typeof mission.seedId === "string" && mission.seedId.trim()) {
+    const entry = curatedSeedById(mission.seedId);
+    if (!entry) return null;
+    if (mission.globalId && entry.themeId !== mission.globalId) return null;
+    return entry.seedId;
+  }
+  // Fallback for legacy pre-seedId curated caches/saves.
+  if (source === "curated" && mission.globalId && mission.title) {
+    const packs = SEED_ANGLE_PACKS[mission.globalId];
+    if (Array.isArray(packs)) {
+      const pack = packs.find((p) => p && p.title === mission.title);
+      if (typeof pack?.seedId === "string" && pack.seedId.trim()) {
+        return pack.seedId.trim();
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Static asset path for a curated seed's authored Considerations JSON deck.
+ * @param {string} themeId
+ * @param {string} seedId
+ * @returns {string|null}
+ */
+export function curatedConsiderationPath(themeId, seedId) {
+  const hit = curatedSeedById(seedId);
+  if (!hit || hit.themeId !== themeId) return null;
+  return `assets/considerations/${hit.themeId}/${hit.seedId}.json`;
+}
+
 function buildLocalScenarioVariants(g, count, salt) {
   const packs = SCENARIO_ANGLE_PACKS[g.id] || SCENARIO_ANGLE_PACKS._default;
   const suggestedDefault = DEFAULT_SUGGESTED_BY_KIND[g.kind] || DEFAULT_SUGGESTED_BY_KIND.now;
@@ -1354,6 +1454,7 @@ function buildLocalScenarioVariants(g, count, salt) {
     ).trim();
     out.push({
       id: `gen-${g.id}-${i}-${salt}-${SCENARIO_PACK_REV}`,
+      ...(pack.seedId ? { seedId: pack.seedId } : {}),
       globalId: g.id,
       title,
       place,
@@ -1388,14 +1489,18 @@ function buildLocalScenarioVariants(g, count, salt) {
 }
 
 /**
- * Authored local rules for a generated/curated mission, looked up by theme + title.
+ * Authored local rules for a generated/curated mission, looked up by seedId, then theme + title.
  * Used when a cached scenario was slimmed without `rules`.
- * @param {{ globalId?: string, title?: string, id?: string }|null|undefined} mission
+ * @param {{ globalId?: string, title?: string, id?: string, seedId?: string }|null|undefined} mission
  * @returns {object[]|null}
  */
 export function packRulesForMission(mission) {
   if (!mission || typeof mission !== "object") return null;
   if (Array.isArray(mission.rules) && mission.rules.length) return mission.rules;
+  if (mission.seedId) {
+    const entry = curatedSeedById(mission.seedId);
+    if (Array.isArray(entry?.seed?.rules) && entry.seed.rules.length) return entry.seed.rules;
+  }
   const gid = mission.globalId;
   const title = mission.title;
   if (gid && title) {

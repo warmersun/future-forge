@@ -62,6 +62,7 @@ describe("static allowlist", () => {
     assert.equal(isPublicRel("js/server/cloud-gate.mjs"), false);
     assert.equal(isPublicRel("js/multiplayer/ui.js"), true);
     assert.equal(isPublicRel("assets/problems/x.jpg"), true);
+    assert.equal(isPublicRel("assets/considerations/water/water-paddy-step-wells.json"), true);
   });
 
   it("blocks secrets and server source", () => {

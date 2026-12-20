@@ -26,7 +26,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  *   node scripts/check-scenario-seeds.mjs --themes=asteroid,rogue-si,chem-bio,education
  */
 
-import { GLOBALS, TECHS } from "../js/data.js";
+import { GLOBALS, MISSIONS, TECHS } from "../js/data.js";
 import { SCENARIO_ANGLE_PACKS } from "../js/scenario-seeds.js";
 import {
   deriveBriefBeats,
@@ -36,6 +36,8 @@ import {
 } from "../js/brief-beats.js";
 
 const VALID_TECH_IDS = new Set(TECHS.map((t) => t.id));
+const VALID_SEED_ID_RE = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
+const FLAGSHIP_MISSION_IDS = new Set(MISSIONS.map((m) => m.id));
 const VALID_ROLES = ["local", "global", "support"];
 const EXPECTED_BEAT_ROLES = ["place", "obstacle", "strain", "job"];
 
@@ -99,6 +101,18 @@ export function lintSeedQuest(themeId, idx, q) {
   if (!q || typeof q !== "object") {
     fail("not_object", "quest is not an object");
     return issues;
+  }
+
+  // Permanent authoring seedId
+  const seedId = typeof q.seedId === "string" ? q.seedId.trim() : "";
+  if (!seedId) {
+    fail("missing_seedId", "permanent seedId is required");
+  } else if (!VALID_SEED_ID_RE.test(seedId)) {
+    fail("invalid_seedId", `seedId "${seedId}" must be a lowercase slug (1–80 chars)`);
+  } else if (!seedId.startsWith(`${themeId}-`)) {
+    fail("seedId_prefix", `seedId "${seedId}" must start with "${themeId}-"`);
+  } else if (FLAGSHIP_MISSION_IDS.has(seedId)) {
+    fail("seedId_mission_collision", `seedId "${seedId}" collides with flagship MISSIONS id`);
   }
 
   // Title, places, stakeholder
@@ -269,6 +283,7 @@ export function lintSeedQuest(themeId, idx, q) {
 export function lintThemePacks(themeIds) {
   const allIssues = [];
   let checkedQuests = 0;
+  const seenSeedIds = new Map();
   for (const tid of themeIds) {
     const pack = SCENARIO_ANGLE_PACKS[tid];
     if (!Array.isArray(pack) || pack.length !== 4) {
@@ -279,6 +294,16 @@ export function lintThemePacks(themeIds) {
     for (let i = 0; i < pack.length; i++) {
       checkedQuests += 1;
       const q = pack[i];
+      const seedId = typeof q?.seedId === "string" ? q.seedId.trim() : "";
+      if (seedId) {
+        if (seenSeedIds.has(seedId)) {
+          allIssues.push(
+            `${tid}[${i}] duplicate_seedId: "${seedId}" already used by ${seenSeedIds.get(seedId)}`
+          );
+        } else {
+          seenSeedIds.set(seedId, `${tid}[${i}]`);
+        }
+      }
       const t = String(q?.title || "").trim().toLowerCase();
       if (t && titles.has(t)) {
         allIssues.push(`${tid}[${i}] duplicate_title: "${q.title}"`);
