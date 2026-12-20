@@ -198,6 +198,9 @@ export function sanitizePlay(raw) {
     ...(optionalInt(raw.willCap, 0, 99) != null
       ? { willCap: optionalInt(raw.willCap, 0, 99) }
       : {}),
+    ...(optionalInt(raw.willSpent, 0, 99) != null
+      ? { willSpent: optionalInt(raw.willSpent, 0, 99) }
+      : {}),
     ...(optionalInt(raw.rdCount, 0, 99) != null
       ? { rdCount: optionalInt(raw.rdCount, 0, 99) }
       : {}),

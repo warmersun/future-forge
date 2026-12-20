@@ -1705,6 +1705,7 @@ export function createPathwayWorkshop(api) {
       crises,
       wires,
       rules: current?.rules || [],
+      budgetWillEnabled: api.budgetWillEnabled?.() !== false,
       sparks,
       sparkSlots,
       unused,
@@ -4800,6 +4801,7 @@ export function createPathwayWorkshop(api) {
     commit(pendingBoard, { bill: false, silent: true });
 
     const ch0 = pendingBoard.challengers?.[id];
+    const wasCleared = Boolean(ch0?.willGranted || (ch0?.lamp && ch0.lamp !== "red"));
     const pw0 = ch0 ? pendingBoard.pathways?.[ch0.pathwayId] : null;
     let quality = "glance";
     let feedback = "";
@@ -4844,6 +4846,8 @@ export function createPathwayWorkshop(api) {
     const ch = next.challengers[id];
     const pathway = next.pathways[ch.pathwayId];
     ch.lamp = resolveChallengerLamp(ch, pathway, ch.lamp, next);
+    const newlyCleared = !wasCleared && ch.lamp !== "red";
+    if (newlyCleared) ch.willGranted = true;
     if (ch.lamp !== "red") {
       openChallengerId = null;
       roadblockDraft = "";
@@ -4851,6 +4855,12 @@ export function createPathwayWorkshop(api) {
       roadblockDraft = answer;
     }
     commit(next, { bill: false });
+    if (newlyCleared) {
+      api.grantRoadblockWill?.({
+        challengerId: id,
+        verdict: quality === "hit" ? "pass" : "partial",
+      });
+    }
     logAction({
       title: `Answered ${ch?.angle || "challenger"}`,
       reply: answer,
@@ -7542,7 +7552,7 @@ export function createPathwayWorkshop(api) {
       }
       if (
         target?.closest?.(
-          "button, a, input, textarea, select, label, summary, details, canvas, .ontology-modal-scrim, .ontology-composer, .ontology-spark-card, .ontology-sparks-head, .ontology-workbench, .ontology-rules, .ontology-topbar, .ontology-trace-bar"
+          "button, a, input, textarea, select, label, summary, details, canvas, .ontology-modal-scrim, .ontology-composer, .ontology-spark-card, .ontology-sparks-head, .ontology-workbench, .ontology-rules, .ontology-rules-card, .ontology-topbar, .ontology-trace-bar"
         )
       ) {
         return;
@@ -7908,6 +7918,36 @@ export function createPathwayWorkshop(api) {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
       const lobby = api.$?.("#btn-lobby") || document.querySelector("#btn-lobby");
       lobby?.click?.();
+      return;
+    } else if (action === "read-rule") {
+      const ruleId = btn.getAttribute("data-rule-id");
+      if (!ruleId) return;
+      if (typeof api.openRule === "function") {
+        api.openRule(ruleId);
+      } else if (typeof document !== "undefined") {
+        const escaped =
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(ruleId)
+            : ruleId.replace(/["\\]/g, "\\$&");
+        document
+          .querySelector?.(`#policy-weather .policy-weather-pill[data-rule-id="${escaped}"]`)
+          ?.click?.();
+      }
+      return;
+    } else if (action === "remove-rule") {
+      const ruleId = btn.getAttribute("data-rule-id");
+      if (!ruleId) return;
+      if (typeof api.removeRule === "function") {
+        api.removeRule(ruleId);
+      } else if (typeof document !== "undefined") {
+        const escaped =
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(ruleId)
+            : ruleId.replace(/["\\]/g, "\\$&");
+        document
+          .querySelector?.(`#policy-weather .policy-weather-x[data-rule-id="${escaped}"]`)
+          ?.click?.();
+      }
       return;
     } else if (action === "tool-rd") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");

@@ -334,6 +334,7 @@ export function createHotseatBridge() {
     state.will = actor.will;
     if (actor.budgetCap != null) state.budgetCap = actor.budgetCap;
     if (actor.willCap != null) state.willCap = actor.willCap;
+    if (actor.willSpent != null) state.willSpent = actor.willSpent;
     if (actor.rdCount != null) state.rdCount = actor.rdCount;
     state.pathwayEasePaid = { ...(actor.pathwayEasePaid || {}) };
     state.apSpentThisTurn = actor.apSpentThisTurn || 0;
@@ -434,6 +435,7 @@ export function createHotseatBridge() {
     actor.will = state.will;
     if (state.budgetCap != null) actor.budgetCap = state.budgetCap;
     if (state.willCap != null) actor.willCap = state.willCap;
+    if (state.willSpent != null) actor.willSpent = state.willSpent;
     if (state.rdCount != null) actor.rdCount = state.rdCount;
     actor.pathwayEasePaid = { ...(state.pathwayEasePaid || {}) };
     actor.apSpentThisTurn = state.apSpentThisTurn || 0;

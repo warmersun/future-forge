@@ -621,7 +621,7 @@ describe("actions", () => {
     assert.equal(removed.sim.will, 3, "100% Goodwill freed across turns");
   });
 
-  it("lobby costs 1 Move and 0 Budget, growing Goodwill capacity by +1", () => {
+  it("lobby costs 1 Move and 1 Goodwill (0 Budget) without changing Goodwill cap", () => {
     const s = base();
     s.budget = 5;
     s.budgetCap = 5;
@@ -635,15 +635,52 @@ describe("actions", () => {
     );
     assert.equal(r.ok, true);
     assert.equal(r.sim.budget, 5, "Lobby costs 0 Budget");
-    assert.equal(r.sim.will, 4);
-    assert.equal(r.sim.willCap, 4);
+    assert.equal(r.sim.will, 2);
+    assert.equal(r.sim.willCap, 3);
+    assert.equal(r.sim.willSpent, 1);
     assert.equal(r.sim.ap, 2);
+
+    // Spent Goodwill stays spent even after adding and removing a tech
+    const ai = { id: "ai", readyYear: 2026, curve: "steep" }; // 1 Budget, 1 Goodwill
+    const added = applyAction(
+      r.sim,
+      { type: "select_tech", payload: { techId: "ai", tech: ai } },
+      { features: { actionPoints: true, budgetWill: true }, techById: () => ai }
+    );
+    assert.equal(added.ok, true, added.error);
+    assert.equal(added.sim.will, 1);
+    const removed = applyAction(
+      added.sim,
+      { type: "deselect_tech", payload: { techId: "ai" } },
+      { features: { actionPoints: true, budgetWill: true }, techById: () => ai }
+    );
+    assert.equal(removed.ok, true, removed.error);
+    assert.equal(removed.sim.will, 2, "Removing tech refunds tech Goodwill but keeps lobby spend");
   });
 
-  it("lobby can write a local rule without dropping pressure", () => {
+  it("lobby rejects when Goodwill is 0 without spending a Move", () => {
+    const s = base();
+    s.budget = 5;
+    s.budgetCap = 5;
+    s.will = 0;
+    s.willCap = 3;
+    s.willSpent = 3;
+    s.ap = 3;
+    const r = applyAction(
+      s,
+      { type: "lobby", payload: { write: { kind: "ban", label: "No idling" } } },
+      { features: { actionPoints: true, budgetWill: true } }
+    );
+    assert.equal(r.ok, false);
+    assert.equal(r.error, "no_will");
+    assert.equal(r.sim.ap, 3, "Move not spent on rejected lobby");
+  });
+
+  it("lobby can write a local rule without dropping pressure and spends 1 Goodwill", () => {
     const s = base();
     s.budget = 5;
     s.will = 3;
+    s.willCap = 3;
     s.ap = 3;
     s.pressure = { Jobs: 3 };
     const r = applyAction(
@@ -665,13 +702,16 @@ describe("actions", () => {
     assert.equal(r.sim.rules[0].kind, "ban");
     assert.equal(r.sim.rules[0].source, "lobby");
     assert.equal(r.sim.pressure.Jobs, 3);
-    assert.equal(r.sim.will, 4);
+    assert.equal(r.sim.will, 2);
+    assert.equal(r.sim.willCap, 3);
+    assert.equal(r.sim.willSpent, 1);
   });
 
-  it("lobby can remove a local rule without dropping pressure", () => {
+  it("lobby can remove a local rule without dropping pressure and spends 1 Goodwill", () => {
     const s = base();
     s.budget = 5;
     s.will = 3;
+    s.willCap = 3;
     s.ap = 3;
     s.pressure = { Jobs: 3 };
     s.rules = [
@@ -693,6 +733,9 @@ describe("actions", () => {
     assert.equal(r.ok, true, r.error);
     assert.equal(r.sim.rules.length, 0);
     assert.equal(r.sim.pressure.Jobs, 3);
+    assert.equal(r.sim.will, 2);
+    assert.equal(r.sim.willCap, 3);
+    assert.equal(r.sim.willSpent, 1);
     assert.equal(r.events.some((e) => e.op === "remove"), true);
   });
 
@@ -927,6 +970,41 @@ describe("actions", () => {
       { features: { budgetWill: true } }
     );
     assert.equal(backlash.sim.budget, 3);
+  });
+
+  it("pathway_income also pays +1 Budget for personal-quest crisis roles (livelihood, fulfillment, buyIn)", () => {
+    const s = base();
+    s.budget = 5;
+    s.budgetCap = 5;
+    const r = applyAction(
+      s,
+      {
+        type: "pathway_income",
+        payload: { crisisDelta: { livelihood: -1, fulfillment: -1, buyIn: 0 } },
+      },
+      { features: { budgetWill: true } }
+    );
+    assert.equal(r.ok, true, r.error);
+    assert.equal(r.sim.budget, 7);
+    assert.equal(r.sim.budgetCap, 7);
+    assert.deepEqual(r.sim.pathwayEasePaid, { livelihood: true, fulfillment: true });
+
+    const second = applyAction(
+      r.sim,
+      {
+        type: "pathway_income",
+        payload: { crisisDelta: { livelihood: -2, buyIn: -1 } },
+      },
+      { features: { budgetWill: true } }
+    );
+    assert.equal(second.ok, true, second.error);
+    assert.equal(second.sim.budget, 8);
+    assert.equal(second.sim.budgetCap, 8);
+    assert.deepEqual(second.sim.pathwayEasePaid, {
+      livelihood: true,
+      fulfillment: true,
+      buyIn: true,
+    });
   });
 });
 

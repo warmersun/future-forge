@@ -394,6 +394,7 @@ export function createRoomBridge() {
     state.will = me.will;
     if (me.budgetCap != null) state.budgetCap = me.budgetCap;
     if (me.willCap != null) state.willCap = me.willCap;
+    if (me.willSpent != null) state.willSpent = me.willSpent;
     if (me.rdCount != null) state.rdCount = me.rdCount;
     state.pathwayEasePaid = { ...(me.pathwayEasePaid || {}) };
     state.apSpentThisTurn = me.apSpentThisTurn || 0;

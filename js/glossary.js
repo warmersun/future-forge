@@ -130,7 +130,7 @@ export const GLOSSARY = {
   },
   "support-resource": {
     term: "Goodwill",
-    plain: "Backing allocated to early or frontier tech. Removing a pathway frees 100% immediately; Lobby or clearing roadblocks adds +1.",
+    plain: "Civic backing for frontier tech and Town Rules. Passing or removing a rule spends 1 Goodwill; clearing roadblocks expands capacity (+1).",
   },
   ap: {
     term: "Moves",
@@ -179,7 +179,7 @@ export const GLOSSARY = {
   },
   lobby: {
     term: "Lobby",
-    plain: "Write or remove a local rule (1 Move, 0 Budget) to shape local conditions and grow Goodwill (+1). It does not ease a crisis meter by itself.",
+    plain: "Write or remove a local rule (1 Move, 1 Goodwill, 0 Budget) to shape local conditions. It does not ease a crisis meter by itself.",
   },
   "art-of-the-possible": {
     term: "Art of the possible",

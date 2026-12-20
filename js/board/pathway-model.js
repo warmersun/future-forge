@@ -2115,8 +2115,10 @@ export function setPinnedRules(board, rules) {
     .map((rule) => ({
       id: rule.id,
       label: String(rule.label || rule.text || "").slice(0, 140),
-      body: String(rule.body || "").slice(0, 280),
+      body: String(rule.body || "").slice(0, 400),
       kind: rule.kind || "policy",
+      ...(rule.status ? { status: rule.status } : {}),
+      ...(rule.source ? { source: rule.source } : {}),
     }));
   return bump(next);
 }

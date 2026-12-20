@@ -108,19 +108,21 @@ export function formatHeavyTechCost(cost) {
 }
 
 /**
- * Compute currently allocated Budget & Goodwill across unique paid emTechs + active R&D boosts.
- * Removing a Pathway/tech/R&D frees 100% of its allocation immediately.
+ * Compute currently allocated Budget & Goodwill across unique paid emTechs, active R&D boosts,
+ * and Goodwill spent on Town Rules (Lobby).
+ * Removing a Pathway/tech/R&D frees 100% of its allocation immediately; spent Lobby Goodwill stays spent.
  *
- * @param {{ techIds?: string[], techById?: (id: string) => object|null, rdCount?: number }} [opts]
+ * @param {{ techIds?: string[], techById?: (id: string) => object|null, rdCount?: number, willSpent?: number }} [opts]
  * @returns {{ budget: number, will: number }}
  */
 export function allocatedCapacity(opts = {}) {
   const techIds = Array.isArray(opts.techIds) ? opts.techIds : [];
   const lookup = typeof opts.techById === "function" ? opts.techById : () => null;
   const rdCount = Math.max(0, Math.floor(Number(opts.rdCount) || 0));
+  const willSpent = Math.max(0, Math.floor(Number(opts.willSpent) || 0));
   const seen = new Set();
   let budget = rdCount;
-  let will = 0;
+  let will = willSpent;
   for (const id of techIds) {
     if (!id || seen.has(id)) continue;
     seen.add(id);
@@ -189,6 +191,7 @@ export function legacyWalletCaps(opts = {}) {
     techIds: paidSelectedTechIds(opts.selectedTechIds, opts.freeTechIds),
     techById: opts.techById,
     rdCount: opts.rdCount,
+    willSpent: opts.willSpent,
   });
   const maxBudget = opts.maxBudget ?? 10;
   const maxWill = opts.maxWill ?? 5;
@@ -212,8 +215,15 @@ export function readSyncRdCount(payload) {
   return Math.max(0, Math.floor(Number(raw) || 0));
 }
 
-/** Crisis roles a settled pathway can ease (and thus grow Budget capacity for). */
-export const PATHWAY_EASE_ROLES = ["local", "global", "support"];
+/** Crisis roles a settled pathway can ease (world + personal quests) to grow Budget capacity. */
+export const PATHWAY_EASE_ROLES = [
+  "local",
+  "global",
+  "support",
+  "livelihood",
+  "fulfillment",
+  "buyIn",
+];
 
 function roleDelta(v) {
   if (v && typeof v === "object") return Math.round(Number(v.delta) || 0);
@@ -235,7 +245,7 @@ export function clonePathwayEasePaid(paid) {
 }
 
 function crisisDeltaFromUnknown(cd) {
-  const out = { local: 0, global: 0, support: 0 };
+  const out = Object.fromEntries(PATHWAY_EASE_ROLES.map((role) => [role, 0]));
   if (!cd || typeof cd !== "object") return out;
   for (const role of PATHWAY_EASE_ROLES) {
     out[role] = roleDelta(cd[role]);
@@ -273,7 +283,7 @@ export function pathwayEaseGrant(opts = {}) {
  * @param {object|null|undefined} paid
  */
 export function pathwayEaseGrantFromImpacts(impacts, paid) {
-  const merged = { local: 0, global: 0, support: 0 };
+  const merged = Object.fromEntries(PATHWAY_EASE_ROLES.map((role) => [role, 0]));
   if (impacts && typeof impacts === "object") {
     for (const row of Object.values(impacts)) {
       if (!row || row.pending) continue;
