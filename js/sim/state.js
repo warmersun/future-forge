@@ -89,8 +89,9 @@ export function createSimState(mission, global = null, opts = {}) {
     budgetCap,
     will: willCap,
     willCap,
+    willSpent: 0,
     rdCount: 0,
-    /** Roles already granted +1 Budget capacity ({ local, global, support }). */
+    /** Roles already granted +1 Budget capacity (world + personal crisis roles). */
     pathwayEasePaid: {},
     actionsThisTurn: [],
     pendingAi: null,

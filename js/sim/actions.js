@@ -54,6 +54,7 @@ function ensureCapacityCaps(sim, techById) {
     techIds: paidTechIds(sim),
     techById,
     rdCount: sim.rdCount || 0,
+    willSpent: sim.willSpent || 0,
   });
   if (sim.budgetCap == null) {
     sim.budgetCap = (Number(sim.budget ?? GAME.startingBudget ?? 5) || 0) + used.budget;
@@ -70,6 +71,7 @@ function syncAllocatedCapacity(sim, techById) {
     techIds: paidTechIds(sim),
     techById,
     rdCount: sim.rdCount || 0,
+    willSpent: sim.willSpent || 0,
   });
   const avail = availableCapacity(
     { budget: sim.budgetCap, will: sim.willCap },
@@ -100,6 +102,7 @@ export function applyAction(sim, action, opts = {}) {
     selectedTechIds: [...(sim.selectedTechIds || [])],
     freeTechIds: [...(sim.freeTechIds || [])],
     rdCount: Math.max(0, Math.floor(Number(sim.rdCount) || 0)),
+    willSpent: Math.max(0, Math.floor(Number(sim.willSpent) || 0)),
   };
   const lookupTech = (id) =>
     (action?.payload?.tech && action.payload.tech.id === id ? action.payload.tech : null) ||
@@ -215,7 +218,7 @@ export function applyAction(sim, action, opts = {}) {
   }
 
   if (type === "lobby") {
-    // 1 Move, 0 Budget → write/suspend/restore/remove a local rule + +1 Goodwill capacity.
+    // 1 Move + 1 Goodwill (0 Budget) → write/suspend/restore/remove a local rule.
     const payload = action.payload || {};
     let rules = liveRulesOrSeed(next.rules, next.mission?.rules, next.year);
     let ruleEvent = null;
@@ -243,9 +246,14 @@ export function applyAction(sim, action, opts = {}) {
       rules = gone.rules;
       ruleEvent = { op: "remove", rule: gone.rule };
     }
+    if (apOn && (next.ap ?? 0) < 1) return { ok: false, error: "no_ap", sim };
+    if (bwOn) {
+      syncAllocatedCapacity(next, lookupTech);
+      if ((next.will ?? 0) < 1) return { ok: false, error: "no_will", sim };
+    }
     if (apOn && !spendMove(1)) return { ok: false, error: "no_ap", sim };
     if (bwOn) {
-      next.willCap = Math.min(maxWill, (next.willCap ?? GAME.startingWill ?? 3) + 1);
+      next.willSpent = (next.willSpent || 0) + 1;
       syncAllocatedCapacity(next, lookupTech);
     }
     next.rules = rules;
@@ -253,6 +261,7 @@ export function applyAction(sim, action, opts = {}) {
       type: "lobby",
       will: next.will,
       willCap: next.willCap,
+      willSpent: next.willSpent,
       budget: next.budget,
       budgetCap: next.budgetCap,
       ...(ruleEvent || {}),
@@ -524,6 +533,7 @@ export function simSliceFromState(state) {
     budgetCap,
     will: state.will ?? willCap,
     willCap,
+    willSpent: Math.max(0, Math.floor(Number(state.willSpent) || 0)),
     rdCount: Math.max(0, Math.floor(Number(state.rdCount) || 0)),
     pathwayEasePaid: clonePathwayEasePaid(state.pathwayEasePaid),
     lastYearBulletin: state.lastYearBulletin
@@ -560,6 +570,7 @@ export function applySimSliceToState(state, slice) {
   if (slice.budgetCap != null) state.budgetCap = slice.budgetCap;
   state.will = slice.will;
   if (slice.willCap != null) state.willCap = slice.willCap;
+  if (slice.willSpent != null) state.willSpent = slice.willSpent;
   if (slice.rdCount != null) state.rdCount = slice.rdCount;
   if ("pathwayEasePaid" in slice) {
     state.pathwayEasePaid = clonePathwayEasePaid(slice.pathwayEasePaid);

@@ -1747,30 +1747,39 @@ describe("mp-session pay_budget", () => {
 });
 
 describe("mp-session lobby", () => {
-  it("spends 1 Move and 0 Budget for +1 Goodwill capacity on active seat", () => {
+  it("spends 1 Move and 1 Goodwill (0 Budget) on active seat without changing cap", () => {
     let s = started();
     const f0 = s.invents["seat-0"];
     const ap0 = f0.ap;
     const budget0 = f0.budget;
     const will0 = f0.will;
+    const willCap0 = f0.willCap;
     const r = applyMpAction(s, { type: "lobby" });
     assert.equal(r.ok, true, r.error);
     s = r.session;
     assert.equal(s.invents["seat-0"].ap, ap0 - 1);
     assert.equal(s.invents["seat-0"].budget, budget0, "Lobby costs 0 Budget");
-    assert.equal(s.invents["seat-0"].will, will0 + 1);
-    assert.equal(s.invents["seat-0"].willCap, will0 + 1);
+    assert.equal(s.invents["seat-0"].will, will0 - 1);
+    assert.equal(s.invents["seat-0"].willCap, willCap0);
+    assert.equal(s.invents["seat-0"].willSpent, 1);
     assert.ok(r.events.some((e) => e.type === "lobby"));
     // Shared place unchanged
     assert.deepEqual(s.place.pressure, started().place.pressure);
   });
 
-  it("rejects lobby without Moves; works with 0 Budget; non-active cannot lobby", () => {
+  it("rejects lobby without Moves or Goodwill; works with 0 Budget; non-active cannot lobby", () => {
     let s = started();
     s.invents["seat-0"].ap = 0;
     let r = applyMpAction(s, { type: "lobby" });
     assert.equal(r.ok, false);
     assert.equal(r.error, "no_ap");
+
+    s = started();
+    s.invents["seat-0"].will = 0;
+    s.invents["seat-0"].willSpent = s.invents["seat-0"].willCap;
+    r = applyMpAction(s, { type: "lobby" });
+    assert.equal(r.ok, false);
+    assert.equal(r.error, "no_will");
 
     s = started();
     s.invents["seat-0"].budget = 0;
@@ -1784,19 +1793,29 @@ describe("mp-session lobby", () => {
     assert.equal(r.error, "not_active_seat");
   });
 
-  it("caps Goodwill at max", () => {
+  it("challenge_income expands Goodwill capacity by +1 up to maxWill", () => {
     let s = started();
-    s.invents["seat-0"].will = 5;
-    s.invents["seat-0"].willCap = 5;
-    const r = applyMpAction(s, { type: "lobby" });
+    s.invents["seat-0"].will = 2;
+    s.invents["seat-0"].willCap = 3;
+    s.invents["seat-0"].willSpent = 1;
+    let r = applyMpAction(s, { type: "challenge_income", payload: { verdict: "pass" } });
     assert.equal(r.ok, true, r.error);
-    assert.equal(r.session.invents["seat-0"].will, 5);
+    assert.equal(r.session.invents["seat-0"].willCap, 4);
+    assert.equal(r.session.invents["seat-0"].will, 3);
+
+    s = r.session;
+    s.invents["seat-0"].willCap = 5;
+    s.invents["seat-0"].will = 4;
+    r = applyMpAction(s, { type: "challenge_income", payload: { verdict: "pass" } });
+    assert.equal(r.ok, true, r.error);
     assert.equal(r.session.invents["seat-0"].willCap, 5);
+    assert.equal(r.session.invents["seat-0"].will, 4);
   });
 
-  it("writes a shared local rule onto place without dropping pressure", () => {
+  it("writes and removes a shared local rule onto place, spending 1 Goodwill each time", () => {
     let s = started();
     const pressure0 = { ...s.place.pressure };
+    const will0 = s.invents["seat-0"].will;
     const r = applyMpAction(s, {
       type: "lobby",
       payload: {
@@ -1806,6 +1825,7 @@ describe("mp-session lobby", () => {
     assert.equal(r.ok, true, r.error);
     s = r.session;
     assert.equal(s.place.rules.some((row) => row.label.includes("Logged override")), true);
+    assert.equal(s.invents["seat-0"].will, will0 - 1);
     assert.deepEqual(s.place.pressure, pressure0);
 
     const gone = applyMpAction(s, {
@@ -1817,6 +1837,7 @@ describe("mp-session lobby", () => {
       gone.session.place.rules.some((row) => row.label.includes("Logged override")),
       false
     );
+    assert.equal(gone.session.invents["seat-0"].will, will0 - 2);
   });
 
   it("seeds quest rules when place.rules was never set", () => {

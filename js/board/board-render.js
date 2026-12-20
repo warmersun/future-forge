@@ -27,6 +27,7 @@ import { techLearnCardHtml } from "../learn-stack.js";
 import { GENERAL_CAPABILITY_ID, buildModalUseCases } from "../ontology/index.js";
 import { buildFamilyCatalog, familyForTechId } from "../ontology/tech-families.js";
 import { SUPERHERO_DOMAINS, superpowerForTech, superheroForTech } from "../superpowers.js";
+import { RULE_KIND_LABELS } from "../sim/policy-rules.js";
 import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
 
 export function escapeHtml(value) {
@@ -911,12 +912,31 @@ export function renderOntologyBoard(view) {
       : "";
   const pathLane = `${inventCtaCard}${pathCardsHtml}${emptyPathHint}`;
 
+  const canManageRules = view?.budgetWillEnabled !== false;
+  const activeRuleCount = rules.filter((r) => r && r.status !== "suspended").length;
+  const ruleCountText = rules.length
+    ? activeRuleCount === rules.length
+      ? `${rules.length} active`
+      : `${activeRuleCount}/${rules.length} active`
+    : "Policy & norms";
   const ruleChips = rules.length
     ? rules
-        .map(
-          (rule) =>
-            `<button type="button" class="ontology-rule" data-action="tool-lobby" title="${escapeHtml(rule.body || rule.label || "Town rule")}">🏛️ ${escapeHtml(rule.label || rule.id || "Rule")}</button>`
-        )
+        .map((rule) => {
+          const ruleId = String(rule.id || "");
+          const kindLabel = RULE_KIND_LABELS[rule.kind] || "Policy";
+          const kindLower = kindLabel.toLowerCase();
+          const label = rule.label || ruleId || "Rule";
+          const bodyPreview = String(rule.body || "").trim();
+          const readTitle = bodyPreview
+            ? `Read full ${kindLower}: ${label} — ${bodyPreview}`
+            : `Read full ${kindLower}: ${label}`;
+          const sus = rule.status === "suspended";
+          const removeBtn =
+            canManageRules && ruleId
+              ? `<button type="button" class="ontology-rule-remove" data-action="remove-rule" data-rule-id="${escapeHtml(ruleId)}" title="Remove this ${escapeHtml(kindLower)} · Uses 1 Move · 1 Goodwill" aria-label="Remove ${escapeHtml(kindLabel)} ${escapeHtml(label)}">×</button>`
+              : "";
+          return `<span class="ontology-rule-item${sus ? " is-suspended" : ""}"><button type="button" class="ontology-rule" data-action="read-rule" data-rule-id="${escapeHtml(ruleId)}" title="${escapeHtml(readTitle)}" aria-label="Read ${escapeHtml(kindLabel)} ${escapeHtml(label)}"><span class="ontology-rule-kind">${escapeHtml(kindLabel)}</span> <span class="ontology-rule-label">${escapeHtml(label)}</span></button>${removeBtn}</span>`;
+        })
         .join("")
     : `<span class="ontology-rule is-empty">No town rules passed yet</span>`;
 
@@ -924,12 +944,12 @@ export function renderOntologyBoard(view) {
     `<div class="ontology-rules-card" aria-label="Town rules">
       <div class="ontology-rules-head">
         <span class="ontology-rules-kicker">🏛️ Town Rules</span>
-        <span class="ontology-rules-count">${rules.length ? `${rules.length} active` : "Policy & norms"}</span>
+        <span class="ontology-rules-count">${escapeHtml(ruleCountText)}</span>
       </div>
       <div class="ontology-rules-chips">${ruleChips}</div>
-      <button type="button" class="ontology-dashed-cta is-town-rule" data-action="tool-lobby" title="Lobby a local regulation or policy — uses 1 Move, builds +1 Goodwill">
+      <button type="button" class="ontology-dashed-cta is-town-rule" data-action="tool-lobby" title="Pass or lobby a local regulation, law, policy, or ban — uses 1 Move and 1 Goodwill">
         <span class="ontology-dashed-cta-title">🏛️ Pass / Lobby a Town Rule</span>
-        <span class="ontology-dashed-cta-sub">Shape local rules &amp; build +1 Goodwill</span>
+        <span class="ontology-dashed-cta-sub">Shape local rules · Uses 1 Move · 1 Goodwill</span>
       </button>
     </div>` +
     (crises

@@ -4879,4 +4879,141 @@ describe("co-inventor workshop actions", () => {
     // Restored selected Use Case remains selected in Lane 2
     assert.match(html, new RegExp(`data-action="toggle-use" data-id="${matUc.id}" aria-pressed="true"`));
   });
+
+  it("renders Town Rules with read-full-text and remove actions, preserves full 400-char body, and updates after removal", () => {
+    const longBody = "B".repeat(380);
+    let live = [
+      {
+        id: "ban-1",
+        kind: "ban",
+        label: "No diesel pumps",
+        body: longBody,
+        source: "lobby",
+        status: "active",
+      },
+      {
+        id: "reg-1",
+        kind: "regulation",
+        label: "Daily sluice log",
+        body: "Operators publish water-table readings every morning.",
+        source: "quest",
+        status: "active",
+      },
+    ];
+    const opened = [];
+    const removed = [];
+    const h = harness({
+      api: {
+        getRules: () => live,
+        openRule: (id) => opened.push(id),
+        removeRule: (id) => {
+          removed.push(id);
+          live = live.filter((r) => r.id !== id);
+          h.ws.afterRulesChange();
+        },
+      },
+    });
+    h.ws.wireDom();
+    h.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      pressure: { "Clean Water": 3 },
+      spotlight: { techId: "drones" },
+    });
+
+    // Full 380-char body is preserved on the board (not truncated at 280)
+    const banRule = h.board.rules.find((r) => r.id === "ban-1");
+    assert.equal(banRule?.body.length, 380);
+    assert.equal(banRule?.source, "lobby");
+    assert.equal(banRule?.status, "active");
+
+    // Chips show kind + label, expose read-rule and remove-rule actions with data-rule-id
+    assert.match(
+      h.root.innerHTML,
+      /data-action="read-rule" data-rule-id="ban-1"[\s\S]*ontology-rule-kind">Ban<\/span>[\s\S]*No diesel pumps/
+    );
+    assert.match(
+      h.root.innerHTML,
+      /data-action="remove-rule" data-rule-id="ban-1"/
+    );
+    assert.match(
+      h.root.innerHTML,
+      /data-action="read-rule" data-rule-id="reg-1"[\s\S]*ontology-rule-kind">Regulation<\/span>[\s\S]*Daily sluice log/
+    );
+    assert.match(h.root.innerHTML, /2 active/);
+
+    // Clicking a rule opens its full-text reader instead of the add-only dialog
+    h.click("read-rule", { "data-rule-id": "ban-1" });
+    assert.deepEqual(opened, ["ban-1"]);
+
+    // Clicking remove removes the rule and repaints Town Rules
+    h.click("remove-rule", { "data-rule-id": "ban-1" });
+    assert.deepEqual(removed, ["ban-1"]);
+    assert.equal(h.board.rules.length, 1);
+    assert.doesNotMatch(h.root.innerHTML, /data-rule-id="ban-1"/);
+    assert.match(h.root.innerHTML, /data-rule-id="reg-1"/);
+    assert.match(h.root.innerHTML, /1 active/);
+  });
+
+  it("grants +1 Goodwill capacity once when a 4-lane roadblock is cleared", async () => {
+    const willGrants = [];
+    let verdict = "miss";
+    const h = harness({
+      api: {
+        grantRoadblockWill: (opts) => willGrants.push(opts),
+        coInvent: async (mode) => {
+          if (mode === "pose-challenge") {
+            return { speech: "Who pays for upkeep?", question: "Name the local funding source." };
+          }
+          if (mode === "judge-challenge") {
+            return { verdict, message: verdict === "miss" ? "Too vague." : "Solid funding plan." };
+          }
+          return {};
+        },
+      },
+    });
+    let draftText = "";
+    h.root.querySelector = (sel) =>
+      sel === "[data-role='roadblock-text']" ? { value: draftText } : null;
+    h.ws.wireDom();
+    h.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      pressure: { "Clean Water": 3 },
+      spotlight: { techId: "drones" },
+    });
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      techId: "drones",
+      howText: "Drones inspect the sluice each morning and flag silt leaks.",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
+    const [pathwayId] = Object.keys(h.board.pathways);
+    assert.equal(await h.ws.plug(pathwayId, "crisis-local"), true);
+    await h.ws.summonNextChallenger();
+    const [challengerId] = Object.keys(h.board.challengers);
+    assert.ok(challengerId);
+
+    // Miss stays red and grants no Goodwill
+    draftText = "We will probably figure out funding later once it runs.";
+    h.click("roadblock-submit", { "data-challenger-id": challengerId });
+    await flush();
+    await flush();
+    assert.equal(willGrants.length, 0);
+
+    // Passing clears the roadblock and grants +1 Goodwill once
+    verdict = "pass";
+    draftText = "The town water board funds upkeep from its existing sluice maintenance budget.";
+    h.click("roadblock-submit", { "data-challenger-id": challengerId });
+    await flush();
+    await flush();
+    assert.equal(willGrants.length, 1);
+    assert.equal(willGrants[0].challengerId, challengerId);
+    assert.equal(willGrants[0].verdict, "pass");
+
+    // Re-answering the already-cleared roadblock does not grant a second time
+    draftText = "The water board also publishes an open quarterly maintenance ledger.";
+    h.click("roadblock-submit", { "data-challenger-id": challengerId });
+    await flush();
+    await flush();
+    assert.equal(willGrants.length, 1);
+  });
 });

@@ -246,7 +246,10 @@ describe("Continue workshop snapshots", () => {
       board: b,
       play: {
         focusedTechId: "materials",
-        pathwayEasePaid: { local: true },
+        willCap: 4,
+        willSpent: 2,
+        will: 2,
+        pathwayEasePaid: { local: true, livelihood: true },
         rules: [
           {
             id: "rule-lobby-1",
@@ -299,7 +302,9 @@ describe("Continue workshop snapshots", () => {
 
     const parsed = parseRunStateBody(wire);
     assert.equal(parsed.ok, true, parsed.error);
-    assert.deepEqual(parsed.state.play.pathwayEasePaid, { local: true });
+    assert.equal(parsed.state.play.willSpent, 2);
+    assert.equal(parsed.state.play.willCap, 4);
+    assert.deepEqual(parsed.state.play.pathwayEasePaid, { local: true, livelihood: true });
     assert.equal(parsed.state.play.rules.length, 1);
     assert.equal(parsed.state.play.rules[0].label, "15-minute preventive screen");
     assert.deepEqual(parsed.state.play.workbench.selectedUseCaseIds, [uc.id]);

@@ -391,6 +391,7 @@ function createInvent(seat, settings, mission = null) {
     budgetCap,
     will: willCap,
     willCap,
+    willSpent: 0,
     rdCount: 0,
     pathwayEasePaid: {},
     apSpentThisTurn: 0,
@@ -659,7 +660,7 @@ function countBoardRdPathways(board) {
 function seatAllocatedCapacity(session, seatId) {
   const seat = session?.invents?.[seatId];
   let budget = Math.max(0, Math.floor(Number(seat?.rdCount) || 0));
-  let will = 0;
+  let will = Math.max(0, Math.floor(Number(seat?.willSpent) || 0));
   for (const inv of Object.values(session?.invents || {})) {
     const seen = new Set();
     for (const entry of inv?.stack || []) {
@@ -1236,6 +1237,28 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
     return { ok: true, session: s, events };
   }
 
+  if (type === "challenge_income") {
+    if (actor.abandoned) return { ok: false, error: "abandoned", session };
+    if (!bwOn) {
+      s.version = (session.version || 0) + 1;
+      return { ok: true, session: s, events };
+    }
+    const verdict = action.payload?.verdict;
+    if (verdict === "pass" || verdict === "partial") {
+      actor.willCap = Math.min(maxWill, (actor.willCap ?? GAME.startingWill ?? 3) + 1);
+      syncSeatCapacity(s, activeId);
+      events.push({
+        type: "challenge_income",
+        kind: "success",
+        seatId: activeId,
+        will: actor.will,
+        willCap: actor.willCap,
+      });
+    }
+    s.version = (session.version || 0) + 1;
+    return { ok: true, session: s, events };
+  }
+
   // —— Move pay / refund + R&D allocation ——
   if (type === "pay_ap") {
     const mode = payload.mode;
@@ -1309,7 +1332,7 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
     return { ok: true, session: s, events };
   }
 
-  // —— Lobby: 1 Move, 0 Budget → local rules + +1 Goodwill capacity (cap maxWill) ——
+  // —— Lobby: 1 Move + 1 Goodwill (0 Budget) → local rules ——
   if (type === "lobby") {
     if (actor.abandoned) return { ok: false, error: "abandoned", session };
     const payload = action.payload || {};
@@ -1344,23 +1367,29 @@ export function applyMpAction(session, action, seatId = null, opts = {}) {
       rules = gone.rules;
       ruleEvent = { op: "remove", rule: gone.rule };
     }
+    if ((actor.ap ?? 0) < 1) return { ok: false, error: "no_ap", session };
+    if (bwOn) {
+      syncSeatCapacity(s, activeId);
+      if ((actor.will ?? 0) < 1) return { ok: false, error: "no_will", session };
+    }
     if (!spendAp(actor, 1)) return { ok: false, error: "no_ap", session };
     if (bwOn) {
-      actor.willCap = Math.min(maxWill, (actor.willCap ?? GAME.startingWill ?? 3) + 1);
+      actor.willSpent = (actor.willSpent || 0) + 1;
       syncSeatCapacity(s, activeId);
     }
     s.place.rules = rules;
     actor.lastNews =
       ruleEvent?.op === "write"
-        ? `Lobbied ${ruleEvent.rule?.label || "a rule"} — Goodwill ${actor.will}/${actor.willCap}.`
+        ? `Passed ${ruleEvent.rule?.label || "a rule"} — Goodwill ${actor.will}/${actor.willCap}.`
         : ruleEvent?.op === "remove"
-          ? `Took ${ruleEvent.rule?.label || "a rule"} off the books — Goodwill ${actor.will}/${actor.willCap}.`
-          : `Lobbied for local backing — Goodwill ${actor.will}/${actor.willCap}.`;
+          ? `Removed ${ruleEvent.rule?.label || "a rule"} — Goodwill ${actor.will}/${actor.willCap}.`
+          : `Lobbied town rules — Goodwill ${actor.will}/${actor.willCap}.`;
     events.push({
       type: "lobby",
       seatId: activeId,
       will: actor.will,
       willCap: actor.willCap,
+      willSpent: actor.willSpent,
       budget: actor.budget,
       budgetCap: actor.budgetCap,
       ap: actor.ap,
@@ -2103,6 +2132,7 @@ export function getOpenTable(session) {
       budgetCap: f?.budgetCap ?? f?.budget ?? 5,
       will: f?.will ?? 0,
       willCap: f?.willCap ?? f?.will ?? 3,
+      willSpent: f?.willSpent || 0,
       rdCount: f?.rdCount || 0,
       ap: f?.ap ?? 0,
       apMax: f?.apMax ?? 3,

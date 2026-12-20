@@ -562,7 +562,7 @@ function mpFriendlyError(err) {
     cannot_enter_challenge: "Cannot enter Challenge on this invent right now.",
     no_ap: "No Moves left this turn — advance the year or end your turn.",
     no_budget: "Not enough Budget capacity — remove a pathway to free Budget, or ease a crisis.",
-    no_will: "Not enough Goodwill capacity — Lobby or clear a roadblock to grow Goodwill.",
+    no_will: "Not enough Goodwill — clear a roadblock or remove a frontier tech to free Goodwill.",
     rules_full: "Too many local rules on the books.",
     rule_missing: "That rule is no longer on the books.",
     rule_empty_label: "Name the rule first.",
@@ -732,6 +732,7 @@ const state = {
   willCap: GAME.startingWill ?? 3,
   budget: GAME.startingBudget ?? 5,
   will: GAME.startingWill ?? 3,
+  willSpent: 0,
   rdCount: 0,
   freeTechIds: [],
   pathwayEasePaid: {},
@@ -1762,6 +1763,7 @@ function syncRoomResourcesFromSnapshot() {
     if (f.apMax != null) state.apMax = Number(f.apMax) || state.apMax;
     if (f.budgetCap != null) state.budgetCap = Number(f.budgetCap);
     if (f.willCap != null) state.willCap = Number(f.willCap);
+    if (f.willSpent != null) state.willSpent = Number(f.willSpent) || 0;
     if (f.rdCount != null) state.rdCount = Number(f.rdCount) || 0;
     state.ap = getSpendableAp();
     state.budget = getSpendableBudget();
@@ -1848,7 +1850,7 @@ function flashUnaffordableTech(id, error) {
     );
   } else if (error === "no_will") {
     flashToast(
-      `Need ${cost.will ?? 1} Goodwill for ${t?.name || "this"} (${state.will ?? 0} free). Lobby or clear a roadblock to grow Goodwill.`,
+      `Need ${cost.will ?? 1} Goodwill for ${t?.name || "this"} (${state.will ?? 0} free). Clear a roadblock or remove a frontier tech to free Goodwill.`,
       { resource: "will" }
     );
   } else if (error === "stack full" || error === "stack_full") {
@@ -2618,6 +2620,8 @@ function ensurePathwayWorkshop() {
     techsForCrisis: (where) => pickTechsForCrisis(state.mission, TECHS, where || {}, 3),
     focusTechFromBoard: (id) => focusTech(id),
     getRules: () => liveRules(),
+    openRule: (ruleId) => openLobbyRule(ruleId),
+    removeRule: (ruleId) => commitLobby({ remove: ruleId }),
     getGlobal: () => state.global || null,
     getGrounding: () => state.mission?.grounding || null,
     getSourceInquiryKey: () =>
@@ -2747,6 +2751,7 @@ function ensurePathwayWorkshop() {
       return Boolean(b.canFaceChallenge?.());
     },
     grantPathwayEase: (opts) => grantPathwayEase(opts),
+    grantRoadblockWill: (opts) => grantRoadblockWill(opts),
     commitBoard: (b) => {
       scheduleCloudRunState();
       try {
@@ -3131,7 +3136,7 @@ function syncInventActionButtons() {
       else if (busy) lobbyBtn.title = busyReason;
       else if (apEnabled() && spendableAp < 1)
         lobbyBtn.title = "No Moves left this turn — advance the year or end your turn";
-      else lobbyBtn.title = "Write a local rule — uses 1 Move, builds +1 Goodwill.";
+      else lobbyBtn.title = "Write a local rule — uses 1 Move and 1 Goodwill.";
     }
   }
 
@@ -4626,16 +4631,65 @@ function personalCollapseCopy(outcome, mission = state.mission) {
 }
 
 function pathwayEaseToast(roles, amount) {
-  const labels = { local: "local crisis", global: "root cause", support: "support" };
+  const labels = {
+    local: "local crisis",
+    global: "root cause",
+    support: "support",
+    livelihood: "livelihood",
+    fulfillment: "fulfillment",
+    buyIn: "buy-in",
+  };
   const names = (roles || []).map((r) => {
-    if (labels[r]) return labels[r];
     const crisis = Object.values(state.pathwayBoard?.crises || {}).find((c) => c.role === r);
-    return crisis?.name || r;
+    if (crisis?.name) return crisis.name;
+    return labels[r] || r;
   });
   if (amount === 1) {
-    return `Pathway eased the ${names[0] || "crisis"} — +1 Budget capacity.`;
+    return `Pathway eased ${names[0] || "the crisis"} — +1 Budget capacity.`;
   }
   return `Pathway eased ${names.join(" and ")} — +${amount} Budget capacity.`;
+}
+
+/**
+ * +1 Goodwill capacity when a roadblock is cleared on the 4-lane board (capped at maxWill).
+ */
+function grantRoadblockWill(opts = {}) {
+  if (!budgetWillEnabled()) return { amount: 0 };
+  const verdict = opts.verdict === "partial" ? "partial" : "pass";
+  const maxWill = GAME.maxWill ?? 5;
+  if (roomBridge.isRoom()) {
+    const prevCap = state.willCap ?? GAME.startingWill ?? 3;
+    const nextCap = Math.min(maxWill, prevCap + 1);
+    const gain = Math.max(0, nextCap - prevCap);
+    try {
+      roomBridge.send({ type: "challenge_income", payload: { verdict } });
+    } catch {
+      /* ignore */
+    }
+    if (gain > 0) {
+      state.willCap = nextCap;
+      state.will = Math.min(nextCap, (state.will ?? 0) + gain);
+      flashToast(`Cleared roadblock — +1 Goodwill capacity (${state.will}/${nextCap}).`, {
+        resource: "will",
+      });
+      renderHud();
+    }
+    return { amount: gain };
+  }
+  const prevCap = state.willCap ?? GAME.startingWill ?? 3;
+  const r = dispatchSim("challenge_income", { verdict });
+  if (r.ok) {
+    const nextCap = state.willCap ?? prevCap;
+    const gain = Math.max(0, nextCap - prevCap);
+    renderHud();
+    if (gain > 0) {
+      flashToast(`Cleared roadblock — +1 Goodwill capacity (${state.will}/${nextCap}).`, {
+        resource: "will",
+      });
+    }
+    return { amount: gain };
+  }
+  return { amount: 0 };
 }
 
 /**
@@ -5035,6 +5089,7 @@ function cloudRunStatePayload() {
       apMax: state.apMax,
       budgetCap: state.budgetCap,
       willCap: state.willCap,
+      willSpent: state.willSpent || 0,
       rdCount: state.rdCount || 0,
       budget: state.budget,
       will: state.will,
@@ -5191,6 +5246,7 @@ function applyRestoredPlay(play, board) {
   if (play.ap != null) state.ap = play.ap;
   if (play.apMax != null) state.apMax = play.apMax;
   if (play.rdCount != null) state.rdCount = Math.max(0, Math.floor(Number(play.rdCount) || 0));
+  if (play.willSpent != null) state.willSpent = Math.max(0, Math.floor(Number(play.willSpent) || 0));
   if (Array.isArray(play.freeTechIds)) {
     const selected = new Set(state.selectedTechIds);
     state.freeTechIds = [
@@ -5214,6 +5270,7 @@ function applyRestoredPlay(play, board) {
           selectedTechIds: state.selectedTechIds,
           freeTechIds: state.freeTechIds,
           rdCount: state.rdCount || 0,
+          willSpent: state.willSpent || 0,
           techById,
           maxBudget: GAME.maxBudget ?? 10,
           maxWill: GAME.maxWill ?? 5,
@@ -9791,6 +9848,7 @@ function startMission(mission, opts = {}) {
   state.willCap = res.startingWill ?? GAME.startingWill ?? 3;
   state.budget = state.budgetCap;
   state.will = state.willCap;
+  state.willSpent = 0;
   state.rdCount = 0;
   state.freeTechIds = [];
   state.pathwayEasePaid = {};
@@ -11056,7 +11114,7 @@ function renderHud() {
   const willEl = $("#hud-will");
   if (willEl && budgetWillEnabled()) {
     willEl.title =
-      "Available Goodwill capacity for early or frontier technologies. Removing a pathway frees 100% immediately; Lobby or clearing roadblocks expands capacity (+1).";
+      "Available Goodwill for frontier technologies and Town Rules. Removing a pathway frees its Goodwill immediately; passing or removing a Town Rule spends 1 Goodwill; clearing roadblocks expands capacity (+1).";
   }
   syncEconomyChromeVisibility();
   paintHudPressureMeters($("#hud-pressure"));
@@ -13024,7 +13082,12 @@ let lobbyReadRuleId = null;
 
 function ruleById(id) {
   const want = String(id || "");
-  return liveRules().find((r) => r && r.id === want) || null;
+  if (!want) return null;
+  return (
+    liveRules().find((r) => r && r.id === want) ||
+    (state.pathwayBoard?.rules || []).find((r) => r && r.id === want) ||
+    null
+  );
 }
 
 function ruleSourceLine(rule) {
@@ -13062,7 +13125,7 @@ function paintPolicyWeather() {
           )}</span> ${escapeHtml(r.label)}</button>
           <button type="button" class="policy-weather-x" data-rule-id="${escapeHtml(
             r.id
-          )}" title="Remove · Uses 1 Move · +1 Goodwill" aria-label="Remove ${escapeHtml(
+          )}" title="Remove · Uses 1 Move · 1 Goodwill" aria-label="Remove ${escapeHtml(
             name
           )}">×</button>
         </li>`;
@@ -13106,6 +13169,7 @@ function openLobbyRule(ruleId) {
   lobbyReadRuleId = String(ruleId || "") || null;
   paintLobbyDialog();
   showLobbyBackdrop();
+  $("#lobby-read-back")?.focus?.();
 }
 
 function paintLobbyDialog() {
@@ -13135,6 +13199,7 @@ function paintLobbyDialog() {
     const meta = $("#lobby-read-meta");
     const heading = $("#lobby-read-title");
     const body = $("#lobby-read-body");
+    const removeWrap = readEl.querySelector?.(".lobby-remove-wrap");
     if (meta) meta.textContent = ruleSourceLine(focused);
     if (heading) heading.textContent = focused.label || "";
     if (body) {
@@ -13142,6 +13207,7 @@ function paintLobbyDialog() {
         ? focused.body
         : "No further detail was written for this rule.";
     }
+    if (removeWrap) removeWrap.hidden = !budgetWillEnabled();
     return;
   }
   if (readEl) readEl.hidden = true;
@@ -13170,6 +13236,7 @@ function clearLobbyComposeFields() {
 function canAffordLobby() {
   if (!budgetWillEnabled()) return { ok: false, error: "off" };
   if (apEnabled() && getSpendableAp() < 1) return { ok: false, error: "no_ap" };
+  if (getSpendableWill() < 1) return { ok: false, error: "no_will" };
   return { ok: true };
 }
 
@@ -13193,6 +13260,10 @@ function commitLobby(payload = {}) {
   if (!afford.ok) {
     if (afford.error === "no_ap") {
       flashToast("No Moves left to lobby — advance the year or end your turn.", { resource: "ap" });
+    } else if (afford.error === "no_will") {
+      flashToast("Not enough Goodwill (need 1) — clear a roadblock or free Goodwill from a frontier tech.", {
+        resource: "will",
+      });
     }
     return false;
   }
@@ -13206,15 +13277,13 @@ function commitLobby(payload = {}) {
       return false;
     }
     if (apEnabled()) {
-      state.ap = Math.max(0, getSpendableAp() - 1);
+      pendingSpend.ap += 1;
       state.apSpentThisTurn = (state.apSpentThisTurn || 0) + 1;
+      getSpendableAp();
     }
-    const maxWill = GAME.maxWill ?? 5;
-    const prevWillCap = state.willCap ?? GAME.startingWill ?? 3;
-    const nextWillCap = Math.min(maxWill, prevWillCap + 1);
-    const gain = Math.max(0, nextWillCap - prevWillCap);
-    state.willCap = nextWillCap;
-    state.will = Math.min(nextWillCap, (state.will ?? 0) + gain);
+    state.willSpent = (state.willSpent || 0) + 1;
+    pendingSpend.will += 1;
+    getSpendableWill();
     applyLobbyPayloadLocally(payload);
     finishLobbyCommit(payload);
     return true;
@@ -13224,6 +13293,10 @@ function commitLobby(payload = {}) {
   if (!r.ok) {
     if (r.error === "no_ap") {
       flashToast("No Moves left to lobby — advance the year or end your turn.", { resource: "ap" });
+    } else if (r.error === "no_will") {
+      flashToast("Not enough Goodwill (need 1) — clear a roadblock or free Goodwill from a frontier tech.", {
+        resource: "will",
+      });
     } else if (r.error === "rule_empty_label") flashToast("Name the rule first.");
     else if (r.error === "rules_full") flashToast("Too many local rules on the books.");
     else if (r.error === "rule_missing") flashToast("That rule is no longer on the books.");
