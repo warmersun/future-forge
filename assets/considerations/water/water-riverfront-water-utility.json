@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "water-riverfront-water-utility",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "public-maps-reshape-repair-queue",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Public surface maps could decide which blocks get dug up first.",
+      "shift": "When frequent satellite and street-level environmental scans make ground settling and leak hotspots visible to civic groups and insurers, neighborhood comparisons may start driving council repair agendas rather than engineering triage alone.",
+      "connection": "At Riverfront Water Utility, Marcus Reed allocates scarce digging permits across a twenty-year backlog. If organized riverfront neighborhoods push to the front of the queue with public subsidence maps, quieter older blocks with lead lines could wait even longer.",
+      "question": "Which streets in Pittsburgh would gain political leverage first once hidden underground wear stops staying invisible?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "shuttle-corridors-tighten-dig-permits",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Mapped transit lanes could make street permits even harder to win.",
+      "shift": "As cities dedicate mapped corridors to automated shuttles and fixed-route transit, traffic departments may become stricter about closing or detouring those streets because unmapped trenches disrupt routine operations.",
+      "connection": "City traffic rules already cap how many blocks Marcus's crews can open at once. If busy Pittsburgh corridors carry mapped shuttle routes, excavating a century-old main beneath them could face tougher curfews and shorter overnight windows.",
+      "question": "What happens to a leaking main when the street above it becomes too sensitive to dig up during the day?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "property-sales-trigger-lead-checks",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Automated home-closing checks might flag unmapped lead lines overnight.",
+      "shift": "As narrow workflow assistants begin cross-checking municipal permits, tax rolls, and water records automatically during home sales and refinancing, lenders and insurers may start flagging addresses with missing service-line records before closing.",
+      "connection": "Riverfront Water Utility still relies on incomplete paper maps for thousands of older Pittsburgh homes. A wave of urgent verification requests from buyers and landlords could swamp Marcus's records desk — or push owners to demand private-side replacements on their own timetable.",
+      "question": "When a house cannot close without proof of its service line, who pays to dig the test hole?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "open-maintenance-bots-lower-entry-cost",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Smaller local contractors might compete for underground pipe inspection.",
+      "shift": "If shared open robotics designs lower the cost of supervised inspection tools, regional contractors may no longer need multimillion-dollar proprietary rigs to bid on utility work. Safety certification and union training rules still govern who enters a live street.",
+      "connection": "Marcus's utility faces a steep repair backlog partly because specialized trenchless contractors are scarce and expensive. A broader pool of certified local crews could shorten bid queues — though uneven tool quality could also create new oversight work for utility engineers.",
+      "question": "What separates a cheaper inspection bid from one Marcus's crews can actually trust beneath a busy avenue?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "civic-ledgers-tie-grants-to-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Federal pipe grants might pay out only after block-level proof.",
+      "shift": "As transparent public-procurement rails become ordinary for municipal infrastructure, state and federal funders may shift from upfront lump sums toward milestone releases tied to verifiable completion records.",
+      "connection": "Riverfront Water Utility loses a third of its treated water before it reaches a meter, draining operating cash. Pay-for-proof funding could restore public confidence after years of rate hikes, yet slow paperwork could squeeze cash flow when crews hit unexpected century-old valves.",
+      "question": "Which older neighborhoods lose out if funders reward easy, well-documented blocks first?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "district-twins-expose-sinkhole-clusters",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Shared street models could force water, gas, and road crews to coordinate.",
+      "shift": "When cities build partial operational models for flood and traffic districts, departments may finally see where resurfacing schedules collide with aging underground utilities. Political turf wars over whose budget moves first still slow real coordination.",
+      "connection": "Right now, Pittsburgh crews often dig blind from missing paper maps while leaks silently wash out roadways. A shared district model could let Marcus pair main replacements with planned paving — unless another department's delay holds a leaking street hostage for another winter.",
+      "question": "When two city agencies share one street schedule, whose emergency gets to break the calendar?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "wearables-shift-lead-concern-earlier",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Parents with home health tools might question tap water long before city notices.",
+      "shift": "As home health monitoring and local clinical aides become routine for families managing chronic risks, parent groups may compare symptoms and neighborhood test results online much faster than formal public-health bulletins.",
+      "connection": "Families in older Pittsburgh wards already spend heavily on bottled water out of distrust in aging lead pipes. Faster community-level health chatter could bring hidden clusters to Marcus's attention sooner — or spark panic over harmless pipe discoloration after routine flushing.",
+      "question": "What does it take to earn back a family's trust in kitchen tap water once bottled water becomes a habit?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "local-fabs-keep-odd-valves-serviceable",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Century-old pipe fittings might stop grounding repair crews for weeks.",
+      "shift": "If regional microfactories routinely produce small batches of out-of-production industrial spares, older utilities may wait days instead of months for odd-sized couplings and valve stems. Certification for potable water contact remains mandatory.",
+      "connection": "Riverfront Water Utility maintains mains laid a hundred years ago alongside newer branches, and one discontinued fitting can leave a trench barricaded for weeks. Faster certified spares could shrink how long each Pittsburgh block stays torn up under the city's road-closure cap.",
+      "question": "How much of the twenty-year repair backlog is digging time, and how much is waiting on parts and approvals?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "new-linings-still-wait-for-health-signoff",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Promising pipe coatings might wait years for drinking-water approval.",
+      "shift": "Even as faster screening shortlists durable polymers and corrosion barriers in labs, real-world safety testing and municipal drinking-water approvals still take years of wet-lab validation before any utility can legally put a material inside public pipes.",
+      "connection": "Councils and residents eager to end Pittsburgh's lead backlog may pressure Marcus to adopt headline-grabbing new coatings right away. Moving before long-term safety proof risks a second trust crisis if a lining flakes or leaches something unexpected later.",
+      "question": "How do you weigh years of waiting for proven pipe materials against the harm of leaving lead lines active today?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "private-meter-aggregates-ease-tenant-fears",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Anonymous block-level leak checks could win access to reluctant rentals.",
+      "shift": "On-device aggregation tools could let utilities spot abnormal overnight flow on a street segment without logging when a specific household showers or leaves town. Residents still have to agree to what gets installed at the curb.",
+      "connection": "Thousands of Pittsburgh's remaining lead service lines serve older rental properties where tenants fear utility notices could trigger eviction or landlord retaliation. Separating leak and lead diagnostics from household surveillance could unlock blocks that currently refuse inspections.",
+      "question": "Who has to give permission before a utility can even confirm whether a rented house still runs on lead?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "robotaxi-detours-raise-sinkhole-stakes",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Driverless fleets might route heavier traffic onto fragile side streets.",
+      "shift": "As autonomous ride fleets expand across select metro zones, routing software may steer vehicles around main-road construction onto narrower residential streets whose pavement and underground pipes were never built for steady heavy traffic.",
+      "connection": "Leaking mains under Riverfront Water Utility's territory already wash out soil beneath busy streets into sudden sinkholes. Concentrated fleet detours around one permitted trench could trigger fresh main breaks two blocks away before crews finish the first street.",
+      "question": "When detours shift wear onto older neighborhood mains, who notices the next weak block before the pavement drops?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "semi-autonomous-crews-still-need-veterans",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "New trenchless rigs could hit a wall when veteran map-keepers retire.",
+      "shift": "Even as semi-autonomous utility machines take on heavier digging and lining work under human command, crews still depend on experienced operators who know how to read eccentric local infrastructure and call a halt when reality disagrees with a blueprint.",
+      "connection": "In Pittsburgh, half the knowledge of where century-old lead branches actually bend lives in the heads of senior field supervisors rather than paper files. Buying faster machines without capturing that judgment before retirements could still leave crews breaking uncharted lines.",
+      "question": "What walks out the door at Riverfront Water Utility when the last crew chief who remembers the old mains retires?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

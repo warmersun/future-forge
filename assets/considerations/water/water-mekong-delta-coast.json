@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "water-mekong-delta-coast",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "salinity-maps-shift-orchard-land-values",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Coastal salt maps could change orchard land values years before trees die.",
+      "shift": "When frequent satellite monitoring lets regional buyers, banks, and insurers track soil moisture and salinity shifts season by season, land prices and collateral values may adjust well ahead of visible orchard collapse.",
+      "connection": "Families along the Ben Tre coast already drain savings buying trucked water jugs during dry months. If buyers and banks mark down coastal orchard plots early, growers who need credit to adapt or replant could find their land suddenly worth too little to borrow against.",
+      "question": "Who can still afford to invest in a coastal orchard once outsiders treat its soil as already lost to salt?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-sensors-bypass-dead-zones",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Outer river bends might warn inner communes days before salt arrives.",
+      "shift": "Cheaper satellite links for small field gauges could let outer estuary hamlets report salinity spikes directly without waiting for mobile towers or weekly boat visits. Someone still has to calibrate the probes and pay the recurring link fee.",
+      "connection": "Tran Van Minh saw salt levels climb past safe drinking limits two months early this year. Earlier readings from downstream river mouths could give Ben Tre water co-ops a narrow window to fill cisterns and shut intake gates before the tide turns brackish.",
+      "question": "Once a commune gets three days' warning of a salt tide, who has storage space to use that window and who does not?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028"
+      ]
+    },
+    {
+      "id": "fixed-route-haulers-cut-tanker-markups",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Cheaper electric trunk hauling might lower water prices only on paved roads.",
+      "shift": "Falling battery prices and automated scheduling along mapped highway corridors could trim fuel and dispatch costs for bulk water deliveries between inland depots and coastal town hubs. Narrow canal lanes and unpaved hamlets remain harder to reach.",
+      "connection": "Rural Ben Tre households spend a quarter of their monthly wages on trucked water jugs during the dry season. Lower wholesale prices at the main market road could relieve town families while leaving canal-side orchards paying the same steep last-mile markups.",
+      "question": "If bulk water gets cheaper at the highway junction, what still keeps the price high at a canal-side gate?",
+      "sourceIds": [
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "solar-brackish-pilots-prove-the-case",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Neighboring coastal towns might normalize solar water treatment — and brine rules.",
+      "shift": "As more coastal towns move solar-linked brackish treatment from small trials to routine community programs, provincial officials may offer templates and financing — alongside stricter rules on where concentrated leftover brine may be discharged.",
+      "connection": "In Ben Tre, standard desalination burns expensive grid power and dumps thick brine near fragile coastal farms. Growing regional experience could make co-op funding easier to win, yet strict brine rules could stall any unit that lacks a safe salt-disposal path.",
+      "question": "Where does concentrated salt go in a delta where every ditch touches somebody else's orchard or shrimp pond?",
+      "sourceIds": [
+        "trend:solar-grid-scale:desal-solar-2030"
+      ]
+    },
+    {
+      "id": "grid-forming-microgrids-hold-through-storms",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Co-op power could stay steady even when coastal feeders trip.",
+      "shift": "As grid-forming inverters and lower-cost batteries spread, small solar microgrids can ride through main-grid brownouts and restart locally instead of shutting off whenever the regional feeder falters.",
+      "connection": "Dry-season heat and coastal storms frequently strain provincial power lines across the Mekong Delta. A water co-op whose treatment pumps keep running through feeder outages stops forcing clinics and schools back onto emergency tanker deliveries every hot week.",
+      "question": "If the water co-op has the most reliable power in the hamlet, who else will expect to plug into it during a blackout?",
+      "sourceIds": [
+        "trend:renewable-grid-controls:grid-forming-inverters-2029",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "fermentation-shifts-specialty-crop-buyers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Food buyers might turn to alternative ingredients when orchard yields wobble.",
+      "shift": "As fermentation-derived flavors, dairy substitutes, and plant proteins gain steadier footing in regional food supply chains, large processors facing erratic coastal harvests may hedge with non-farm ingredient contracts rather than paying peak prices for scarce fruit.",
+      "connection": "Ben Tre families rely on orchard earnings to pay co-op water dues and household debt. If commercial buyers grow less willing to pay a scarcity premium after a salty season, a bad orchard year hits household water budgets even harder.",
+      "question": "When coastal fruit income grows less predictable, how can a water co-op price drinking water without pricing out its own members?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028",
+        "alt-protein-parity-2029"
+      ]
+    },
+    {
+      "id": "portable-id-follows-seasonal-migrants",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Easier city paperwork might pull more young adults off coastal farms.",
+      "shift": "If cities trial portable digital IDs and short-term housing programs that let rural migrants access urban clinics and jobs without losing home registration, dry-season migration from stressed deltas could turn into multi-year stays.",
+      "connection": "Tran Van Minh's co-op depends on local members both to pay monthly dues and to maintain pumps and pipes. More remittances from Ho Chi Minh City could help older parents pay water bills, yet fewer young hands in the commune leaves fewer people able to haul jugs or repair equipment.",
+      "question": "Who maintains a village water co-op when working-age members send money home instead of living beside the wells?",
+      "sourceIds": [
+        "urban-digital-id-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "regional-drought-funds-unlock-shared-gates",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Shared drought funds could tie coastal aid to upstream river agreements.",
+      "shift": "Where neighboring provinces and river-basin agencies build shared warning networks and pooled disaster funds, emergency payouts may come with formal rules about pumping limits and reservoir releases rather than ad-hoc relief trucks.",
+      "connection": "Ben Tre's wells turn salty early when low upstream river flows meet high tides and heavy local groundwater pumping. Joining a basin-wide compact could bring steadier relief funding — while asking Tran Van Minh's co-op to enforce unpopular dry-season pumping caps.",
+      "question": "Would co-op members accept strict pumping limits in exchange for guaranteed dry-season relief funds?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "local-spares-cut-membrane-wait-times",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Provincial workshops could keep salt-worn pumps running through peak dry season.",
+      "shift": "If delta towns operate small parts microfactories for critical industrial spares after supply disruptions, coastal co-ops may replace corroded brackets, seals, and housings in days rather than losing a whole dry season to import delays.",
+      "connection": "Brackish water eats through ordinary fittings fast in Ben Tre, and a single stalled pump sends dozens of families straight back to expensive water trucks. Local spare fabrication lowers downtime — though specialized membranes and strict food-grade seals still require trusted suppliers.",
+      "question": "Which parts of a coastal water system can a provincial workshop safely replace, and which still create a single point of failure?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "denser-batteries-stay-pricey-for-rural-coops",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Newer long-life batteries might remain out of reach for small water co-ops.",
+      "shift": "Even as safer, longer-duration storage packs scale beyond pilots, high upfront capital costs mean wealthier industrial zones and urban utilities adopt them first while rural cooperatives still finance older, shorter-lived packs.",
+      "connection": "A Ben Tre co-op serving indebted orchard households cannot easily absorb big upfront loans for premium storage. Relying on cheaper batteries keeps initial water tariffs affordable today, yet replacement costs every few dry seasons can quietly rebuild household debt.",
+      "question": "How does a small coastal co-op choose between a system it can afford this year and one that survives five dry seasons?",
+      "sourceIds": [
+        "trend:storage-deployment:solid-state-battery-2031",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "marine-power-hype-skips-muddy-deltas",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Coastal energy headlines might raise false hopes for river-mouth power.",
+      "shift": "High-profile tidal and harbor wave projects on steep rocky coasts can tempt outside planners to pitch marine power everywhere, even though shallow, silt-heavy deltas and storm-prone coasts remain poor fits for those turbines.",
+      "connection": "Tran Van Minh deals with a flat, muddy Mekong estuary where funding cycles already slip while waiting for grand regional projects. Chasing mismatched coastal energy proposals could delay practical solar and storage upgrades through another pair of salty dry seasons.",
+      "question": "When outside sponsors pitch a grand coastal project, what gets postponed in the villages waiting for clean taps this year?",
+      "sourceIds": [
+        "trend:tidal-island-power:marine-energy-2033",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    },
+    {
+      "id": "compute-gap-leaves-forecasting-centralized",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Provincial river models might stay in city offices rather than co-op hands.",
+      "shift": "As district water and flood twins mature while bandwidth, energy, and technical staff stay concentrated in major hubs, provincial agencies may hold sharper week-ahead salinity forecasts than the village co-ops living along the dikes.",
+      "connection": "In Ben Tre, knowing which canal sluice will open next Tuesday determines whether a village refills its tanks with fresh or brackish water. If model access stays inside provincial headquarters, small co-ops depend on timely phone calls from officials who answer to bigger towns first.",
+      "question": "Who decides which communes get the first call when a river model predicts an early salt surge?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    }
+  ]
+}

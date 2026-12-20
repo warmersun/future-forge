@@ -1,0 +1,159 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "water-chaco-rural-aqueduct-district",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "monitored-towns-win-grants-first",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Towns with steady records might win cleanup money while quiet hamlets stay invisible.",
+      "shift": "As routine environmental monitoring becomes affordable for towns that can pay and organize, provincial funders may direct water grants toward communities with documented runoff maps while equally exposed settlements with sparse records fall down the list.",
+      "connection": "Rosa Delgado covers scattered rural settlements across the Chaco district where shallow wells look crystal clear despite high arsenic and herbicides. If funding formulas reward towns that already submit regular monitoring data, the smallest hamlets without local technicians could remain last in line.",
+      "question": "How could a provincial water program tell the difference between a safe hamlet and one that simply has nobody testing its wells?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "offline-field-aids-help-non-specialists",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Local clinic aides might read test strips without waiting for city specialists.",
+      "shift": "Smaller offline phone assistants could guide trained community health workers through routine color-strip checks and logbook entries even far from cell towers, while leaving tricky readings and formal enforcement to certified inspectors.",
+      "connection": "Rural towns in Santa Fe lack trained treatment technicians, forcing Rosa Delgado to haul sample bottles to city labs three weeks away. Guided local screening could spot obvious herbicide spikes in minutes — though a confident-looking screen could also mislead families if strips go stale in summer heat.",
+      "question": "What kind of check can a village nurse safely handle on her own, and what still requires a certified inspector?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "satellite-links-connect-distant-pumps",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "Remote wellheads could send alerts across farms with no fiber or cell bars.",
+      "shift": "Lower-cost satellite uplinks and clearer community radio-mesh rules make it realistic for isolated rural sites to send brief status signals without building towers. Local maintenance and subscription funding still decide whether signals keep arriving after year one.",
+      "connection": "Three weeks of lab delay means Chaco families keep cooking with contaminated well water long after pesticide spraying drifts into shallow groundwater. Faster remote alerts from rural aqueduct nodes could shorten Rosa's blind window — if someone nearby actually has the authority to close a tap.",
+      "question": "When a remote wellhead sends a warning from forty kilometers away, who in the hamlet is allowed to shut the valve?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:satellite-iot-2028",
+        "mesh-offline-2027"
+      ]
+    },
+    {
+      "id": "telehealth-spots-chronic-patterns-sooner",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Remote doctors might connect rashes and kidney strain to local wells years earlier.",
+      "shift": "As hybrid remote consultations become normal for rural clinics and better clinical reference models help flag less common toxic patterns, specialists in provincial cities may notice clusters of arsenic-related skin lesions much sooner than isolated village nurses could alone.",
+      "connection": "Because Chaco well water looks clear and tastes normal, families often dismiss early health warnings until chronic illness fills rural clinics. Clear clinical links from a trusted doctor could finally persuade skeptical households to stop drinking straight from the tap — while flooding Rosa's office with urgent requests.",
+      "question": "What changes in a rural town the week a doctor tells three families their skin lesions trace back to the same clear tap?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+      ]
+    },
+    {
+      "id": "ai-screened-resins-still-need-field-proof",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "New arsenic-catching filter materials could outpace honest rural testing.",
+      "shift": "Faster lab screening is likely to generate a flood of claims about novel selective resins and sorbents, even though field validation in messy local groundwater — with varying pH, iron, and herbicides — still takes slow wet-lab and village trials.",
+      "connection": "Chaco families have already been burned by cheap charcoal pitchers that catch dirt and odor while letting dissolved arsenic slip straight through. If unregulated vendors sell unverified miracle cartridges to worried towns, another round of false safety could quietly deepen chronic poisoning.",
+      "question": "Who verifies whether a new filter cartridge actually stops dissolved arsenic in Santa Fe's specific groundwater before families buy it?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "open-records-expose-spray-drift-timing",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Transparent supply logs might turn herbicide drift into a verifiable record.",
+      "shift": "As simple public ledgers spread in agricultural supply chains and municipal procurement, commercial farms and exporters may keep timestamped records of chemical purchases and application dates to satisfy export buyers.",
+      "connection": "In the Chaco district, drifted agricultural herbicides mix with natural arsenic in shallow rural wells, yet disputes over when and where chemicals were sprayed usually end in a stalemate. Export-driven spray logs could help Rosa narrow down seasonal runoff spikes — or provoke pushback from large farms guarding commercial data.",
+      "question": "If export buyers get clean chemical records from big farms, what gives neighboring rural towns the right to see them too?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "wearable-tracking-widens-clinic-triage",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Ongoing home checkups could reveal who is absorbing toxins fastest.",
+      "shift": "As chronic-care programs pair simple wearable monitors with open local-language clinical tools, rural health posts may follow high-risk patients between infrequent doctor visits instead of waiting for emergency admissions.",
+      "connection": "Long-term arsenic and pesticide exposure fills Santa Fe's rural clinics with slow kidney and developmental illnesses. Closer monitoring could help clinics prioritize pregnant women and young children for safe-water deliveries — even when clean water cannot yet reach every tap in the district.",
+      "question": "If a rural clinic can see which households face the highest health risk today, how should scarce safe water be shared first?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
+      ]
+    },
+    {
+      "id": "supervised-lab-agents-trim-city-backlog",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "Regional water labs might clear paperwork faster without shortening rural roads.",
+      "shift": "Vision and workflow assistants operating inside supervised laboratories can automate bottle intake, instrument calibration logs, and routine report filing, trimming internal lab queues while physical transport still governs when samples arrive.",
+      "connection": "Rosa Delgado currently waits three weeks for city laboratory reports while families keep drinking toxic water. Faster lab turnaround could cut days off the wait — yet a bottle sitting at a rural bus stop until Friday still leaves small towns exposed after a storm.",
+      "question": "How much of the three-week testing delay happens inside the city lab, and how much happens on the road getting there?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "local-training-grows-homegrown-operators",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Self-paced courses could let rural residents train for water upkeep at home.",
+      "shift": "Where hybrid tutoring tools spread, motivated residents in small towns can study water chemistry and filter maintenance without moving to a city, though hands-on certification still requires a qualified instructor and reliable power and bandwidth.",
+      "connection": "Chaco rural towns lack trained technicians to run chemical treatment plants, leaving whole districts reliant on one traveling inspector. Homegrown part-time operators could keep village filtration running year-round — if provincial rules recognize local certificates and pay them reliably.",
+      "question": "Who pays a trained local resident to stay in a small Chaco town once their new certificate can earn more in the city?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "district-microfactories-supply-filter-housings",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Regional workshops could keep home filter units from sitting empty.",
+      "shift": "If provincial towns run small fabrication workshops for critical spares, rural districts may replace cracked tap adapters, cartridge housings, and valve clips quickly instead of abandoning whole home-filter units over one broken plastic ring.",
+      "connection": "In the Chaco district, families cannot taste when a filter stops working or a cracked seal lets raw arsenic bypass the cartridge. Reliable local spares keep household units functional — though the active chemical media inside still has to come from certified batches.",
+      "question": "When a household filter breaks on an invisible toxin, how do families know whether their replacement part actually sealed the leak?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "low-power-well-monitors-last-full-seasons",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Ultra-low-power well sensors might run an entire season on one small pack.",
+      "shift": "Niche ultra-low-power sensing chips paired with cheaper batteries could let field monitors sit in remote spots for months without solar panels large enough to invite theft or frequent technician visits. Calibration drift in real water still limits unattended accuracy.",
+      "connection": "Rosa's district stretches across sparse rural roads where nobody can swap batteries on dozens of shallow wells every fortnight. Longer-lived sensor packs could make continuous monitoring practical for small hamlets — provided someone still visits to recalibrate probes before silent drift hides a spike.",
+      "question": "Which fails more dangerously on an invisible poison: a monitor that stops working, or one that drifts and keeps showing green?",
+      "sourceIds": [
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "miracle-cure-rumors-delay-boring-filters",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Headlines about frontier breakthroughs might make routine water fixes harder to fund.",
+      "shift": "Even as nanoscale materials improve real filters and sensors, sensational news about futuristic medical swarms or limitless cheap energy can tempt officials and donors to wait for an effortless breakthrough that remains years away from municipal use.",
+      "connection": "Rural Chaco towns have waited decades for clean groundwater while chronic arsenic exposure quietly builds in residents' bodies. Waiting on speculative next-generation cures instead of funding dependable testing, filter media, and replacement budgets costs another generation of children.",
+      "question": "When a distant headline promises an effortless future fix, who speaks up for the ordinary maintenance budget needed this year?",
+      "sourceIds": [
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:emerging-energy-limits:fusion-not-yet-2036"
+      ]
+    }
+  ]
+}

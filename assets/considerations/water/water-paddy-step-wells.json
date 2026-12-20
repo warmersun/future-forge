@@ -1,0 +1,157 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "water-paddy-step-wells",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "crop-loans-tie-to-runoff",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Crop lenders might ask for runoff records before approving loans.",
+      "shift": "If routine satellite records make seasonal field runoff easier to track across small towns, agricultural lenders could begin checking water-compliance histories before renewing credit. Farmers already squeezed by debt might face tighter terms than neighbors on drier plots.",
+      "connection": "Upstream rice growers near Paddy Step Wells already resist cutting fertilizer because a weak harvest threatens their loan payments. New environmental conditions from lenders could either push them toward cleaner timing or drive them to unregulated moneylenders who ask fewer questions.",
+      "question": "Who would upstream growers trust if water records started affecting whether they qualify for next season's loan?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "remote-doctor-keeps-clinic-open",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "Parents might reach a doctor by phone when diarrhea hits.",
+      "shift": "As hybrid remote consultations become ordinary where mobile signal holds, mothers may get rehydration advice within an hour instead of losing a whole day traveling to a block clinic. Severe cases could still stall when monsoon storms knock out power or cell towers.",
+      "connection": "At Paddy Step Wells, children falling sick after the first rains is what forces the village to confront the algae on the steps. Faster remote care could save children from dangerous dehydration, yet quieter outbreaks might also reduce public urgency to fix the stone channels.",
+      "question": "If fewer families have to rush children to town, does pressure on upstream runoff grow weaker or steadier?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "water-tests-in-hours-not-days",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "District clinics could tell algae sickness from other fevers the same day.",
+      "shift": "When equipped clinics can identify pathogens in hours rather than days, health workers may be able to link a burst of childhood diarrhea to a specific water source before the rain clears. Someone still has to interpret results and explain them locally.",
+      "connection": "Sita Devi often hears upstream farmers argue that summer illnesses come from heat or spoiled food rather than fertilizer washing into the stone wells. Same-day clinic findings could settle that argument fast — or sharpen resentment if growers feel blamed before harvest.",
+      "question": "How differently would a village meeting go if the clinic could trace an outbreak to the steps before the next rain?",
+      "sourceIds": [
+        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
+      ]
+    },
+    {
+      "id": "village-mesh-keeps-sluice-alerts-local",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "Storm warnings could still reach the steps when mobile towers drop.",
+      "shift": "Clearer local radio-mesh rules and small offline phone tools could let neighboring hamlets share rainfall and channel alerts without paying for constant data or relying on a distant tower. Someone local still has to keep the relays charged and agreed upon.",
+      "connection": "Early monsoon cloudbursts wash nitrogen off upstream paddies into Paddy Step Wells before morning water-fetching begins. If families and sluice keepers hear about heavy rain uphill before dawn, routines around the steps could change faster than formal village rules.",
+      "question": "Whose phone or radio would people actually check before walking to the steps at dawn?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "transparent-fund-splits-cleanup-costs",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Shared village funds might face open accounting from every household.",
+      "shift": "As simple public-ledger tools become routine for local procurement and grant programs, district offices may require every rupee spent on rural water maintenance to be visible to residents. That can reduce quiet skimming while exposing old informal favors.",
+      "connection": "Sita's water committee balances households drawing drinking water against farmers who share the irrigation sluices. Open fee and compensation records could help convince upstream growers that money meant to offset yield risk is not disappearing at the panchayat office.",
+      "question": "What would families and farmers each want to see in an open ledger before paying into a shared water fund?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "cheaper-packs-quiet-diesel-pumps",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Cheaper solar pumping could change when farmers flood their paddies.",
+      "shift": "If falling battery and solar costs make daytime pumping cheaper than waiting for erratic night grid power, more growers may irrigate on their own schedule rather than when the feeder line switches on. Battery maintenance and disposal still fall on buyers.",
+      "connection": "Around Paddy Step Wells, synchronized irrigation pushes a sudden pulse of fertilized water down the stone channels right before storms. Independent pumping could spread water use out — or let larger upstream farms pump far more heavily during dry spells, pulling down the shared well.",
+      "question": "Who sets the pace of the stone sluices once individual fields no longer wait for the night power feeder?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "sick-days-hurt-school-less-unevenly",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Home study tools might help only the children whose homes stay powered.",
+      "shift": "As phone-based practice tools spread where teachers are stretched thin, kids kept home by illness may keep up with lessons more easily — provided their families can afford the data, electricity, and a spare screen.",
+      "connection": "Recurring diarrhea from the Paddy Step Wells keeps village children out of class during the monsoon months. If better-off farming families keep their children on track with home study while poorer day-labor families fall behind, clean drinking water becomes an even sharper divide.",
+      "question": "Which households around the wells would still pay the highest price for a week of missed school?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "local-workshop-cuts-pump-downtime",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "A broken sluice valve might take a day to replace instead of a season.",
+      "shift": "If district towns run small fabrication workshops that make critical mechanical spares locally after supply disruptions, rural committees may stop waiting months for imported gaskets, seals, or pump impellers. Quality still depends on having exact part specs.",
+      "connection": "Old stone channels and community water equipment around Telangana often sit idle all monsoon because one cracked fitting cannot be sourced locally. Faster access to replacement parts could keep maintenance promises credible with skeptical families.",
+      "question": "Which parts of the village water routine fail because of missing spares, and which fail because nobody holds the maintenance budget?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "new-fertilizer-coatings-reach-big-farms-first",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "Slower-leaching farm inputs might reach large estates years before smallholders.",
+      "shift": "Faster materials screening and fermentation supply chains could bring slower-release fertilizers and specialty soil additives to regional distributors, though factory scale-up lags the lab and early batches usually cost more.",
+      "connection": "Small rice growers upstream of Paddy Step Wells buy whatever bags the local dealer offers on seasonal credit. Even if cleaner inputs exist in the district market, a grower carrying last year's debt may stick with cheap urea unless the dealer changes credit terms too.",
+      "question": "What decides which fertilizer bag lands in an upstream field — the price on the shelf or the dealer who extends credit?",
+      "sourceIds": [
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "regional-rain-alerts-move-spreading-earlier",
+      "revealFrom": 2031,
+      "revealUntil": 2034,
+      "headline": "Better monsoon warnings could shift when farmers spread fertilizer.",
+      "shift": "As regional weather and watershed warning networks improve across cooperating districts, farmers may receive clearer multi-day notice of heavy rain bands. Cooperation across local agencies still varies widely from district to district.",
+      "connection": "At Paddy Step Wells, the worst algae blooms happen when heavy rain hits right after a fertilizer pass. Earlier storm warnings could give upstream growers a window to hold back application — or tempt them to rush field work early before the ground turns to mud.",
+      "question": "When a three-day storm warning arrives during planting week, what makes a farmer wait instead of rushing?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    },
+    {
+      "id": "private-summaries-ease-blame-fears",
+      "revealFrom": 2032,
+      "revealUntil": 2035,
+      "headline": "Runoff readings might flag a channel without naming a single family plot.",
+      "shift": "Low-power field sensors that summarize readings on the device could make it easier to publish aggregate water warnings without streaming continuous location logs of individual farms. Neighbors still have to consent to where anything gets placed.",
+      "connection": "Farmer pushback in Sita's village grows fast whenever upstream families suspect water monitoring is a trap for fines. Shared readings that warn the drinking steps without singling out one borrower could change who is willing to sit at the committee table.",
+      "question": "When does hiding which field caused a spike protect village peace, and when does it let the problem continue?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:neuromorphic-edge-2033"
+      ]
+    },
+    {
+      "id": "district-emergency-pools-backstop-bad-harvests",
+      "revealFrom": 2033,
+      "revealUntil": 2035,
+      "headline": "Standing district relief funds might soften the fear of a thin harvest.",
+      "shift": "If a few regions establish standing shared disaster and climate-shock funds with transparent payout rules, rural cooperatives may gain a partial buffer against sudden weather losses, even though coverage stays uneven and politicized.",
+      "connection": "The unbroken planting calendar at Paddy Step Wells is enforced as much by household fear of loan default as by custom. If a district buffer takes the worst sting out of an off-season yield dip, upstream growers might have more room to adjust practices without risking their land.",
+      "question": "How much income certainty would an upstream household need before treating well safety as part of its own harvest?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    }
+  ]
+}
