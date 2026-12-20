@@ -38,7 +38,7 @@ import {
   voiceWireContext,
   userTranscriptIsFinal,
   planVoiceContextFlush,
-} from "./voice-context.js?v=futurist-3";
+} from "./voice-context.js?v=authored-1";
 import { knownVoiceId } from "./voice-choices.js?v=voice-19";
 
 function cloudQuotaText(data) {

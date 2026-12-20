@@ -26,9 +26,9 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { validatePackageBanks } from "../quest-package.js";
+import { packageQuestTile, validatePackageBanks } from "../quest-package.js";
 import { packageRevision } from "../package-identity.js";
-import { parsePackageRef } from "./package-paths.mjs";
+import { considerationQuestId, parsePackageRef, safePackageMember } from "./package-paths.mjs";
 import { validateQuestDocument, catalogRecordFromValidated } from "../quest-tile.js";
 import { allTechIds } from "../data.js";
 
@@ -43,17 +43,12 @@ export function resolveQuestPackagesDir(root, env = process.env) {
   return path.isAbsolute(raw) ? raw : path.join(root, raw);
 }
 
-function sha256File(filePath) {
-  const data = fs.readFileSync(filePath);
-  return `sha256:${createHash("sha256").update(data).digest("hex")}`;
-}
-
 function walkFiles(dir, prefix = "") {
   /** @type {{ rel: string, abs: string }[]} */
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const name of fs.readdirSync(dir)) {
-    if (name.startsWith(".")) continue;
+    if (name.startsWith(".") && !/^considerations(?:\/|$)/i.test(prefix)) continue;
     const abs = path.join(dir, name);
     const rel = prefix ? `${prefix}/${name}` : name;
     const st = fs.lstatSync(abs);
@@ -89,13 +84,16 @@ export function loadVerifiedPackage(rawDir, opts = {}) {
   }
   const files = walkFiles(root).filter((row) => row.rel !== "manifest.json");
   const hashes = {};
+  const sources = new Map();
   for (const row of files) {
-    if (row.rel.split("/").some((part) => part === ".." || part === "")) {
+    if (!safePackageMember(row.rel)) {
       throw Object.assign(new Error(`package_integrity_failed: ${row.rel}`), {
         code: "package_integrity_failed",
       });
     }
-    hashes[row.rel] = sha256File(row.abs);
+    const bytes = fs.readFileSync(row.abs);
+    hashes[row.rel] = `sha256:${createHash("sha256").update(bytes).digest("hex")}`;
+    if (/^(quests|predictions|considerations)\/[^/]+\.json$/.test(row.rel)) sources.set(row.rel, bytes);
   }
   const listed = manifest.files || {};
   for (const [rel, digest] of Object.entries(listed)) {
@@ -126,27 +124,23 @@ export function loadVerifiedPackage(rawDir, opts = {}) {
 
   const quests = [];
   const banks = {};
-  for (const row of files) {
-    if (row.rel.startsWith("quests/") && row.rel.endsWith(".json") && row.rel.split("/").length === 2) {
-      const tile = JSON.parse(fs.readFileSync(row.abs, "utf8"));
-      quests.push({
-        id: tile.id,
-        kind: tile.kind || "quest",
-        file: row.rel,
-        tile,
-      });
+  const considerations = {};
+  const utf8 = new TextDecoder("utf-8", { fatal: true });
+  for (const [file, bytes] of sources) {
+    let doc;
+    try { doc = JSON.parse(utf8.decode(bytes)); }
+    catch {
+      throw Object.assign(new Error(`package_integrity_failed: ${file} is not JSON`), { code: "package_integrity_failed" });
     }
-    if (
-      row.rel.startsWith("predictions/") &&
-      row.rel.endsWith(".json") &&
-      row.rel.split("/").length === 2
-    ) {
-      banks[path.basename(row.rel)] = JSON.parse(fs.readFileSync(row.abs, "utf8"));
-    }
+    const id = considerationQuestId(file);
+    if (id) considerations[id] = doc;
+    else if (file.startsWith("predictions/")) banks[path.basename(file)] = doc;
+    else quests.push({ id: doc.id, kind: doc.kind || "quest", file, tile: doc });
   }
   const bound = validatePackageBanks({
     quests,
     banks,
+    considerations,
     techIds: opts.techIds ?? allTechIds(),
     requireBanks: true,
   });
@@ -171,7 +165,7 @@ export function loadVerifiedPackage(rawDir, opts = {}) {
       kind: quest.kind,
       file: quest.file,
       predictionBankId: quest.tile.predictionBankId || "",
-      tile: quest.tile,
+      tile: packageQuestTile(quest.tile, bound),
     })),
   };
 }
@@ -250,7 +244,7 @@ export function registerPackagesDir(packagesDir, opts = {}) {
   const releases = [];
   const names = fs.readdirSync(packagesDir).sort();
   for (const name of names) {
-    if (["quests", "lessons", "assets", "predictions"].includes(name)) continue;
+    if (["quests", "lessons", "assets", "predictions", "considerations"].includes(name)) continue;
     const abs = path.join(packagesDir, name);
     const stat = fs.lstatSync(abs);
     if (stat.isSymbolicLink()) {
@@ -286,7 +280,7 @@ export function resolveLocalPackage(registry, rawRef) {
   if (!release) return { ok: false, code: "package_revision_unavailable" };
   const quest = release.quests.find((entry) => entry.id === ref.questId);
   if (!quest) return { ok: false, code: "package_revision_unavailable" };
-  const validated = validateQuestDocument(quest.tile);
+  const validated = validateQuestDocument(structuredClone(quest.tile));
   if (!validated.ok) return { ok: false, code: "package_dependency_missing", details: validated.details };
   const bank = release.banks[quest.predictionBankId];
   if (quest.kind !== "module" && !bank) return { ok: false, code: "package_dependency_missing" };

@@ -46,7 +46,53 @@ function banks(...names) {
   return Object.fromEntries(names.map((name) => [name, readJson(`predictions/${name}.json`)]));
 }
 
+function ferryDeck() {
+  return {
+    schema: "future-forge.considerations/v1", questId: "kiln-ferry-test", predictionBankId: "kiln-ferry-bank",
+    considerations: [{ id: "shift-change", revealFrom: 2027, revealUntil: 2032,
+      headline: "A quieter shift change", shift: "Fewer dock workers might buy lunch by the pier.",
+      connection: "The café depends on the ferry crew.", question: "Who might still visit the pier?",
+      sourceIds: ["kiln-ferry-due-2026"] }],
+  };
+}
+
 describe("quest package banks", () => {
+  it("binds inline and sidecar considerations by quest, even on a shared bank", () => {
+    const ferry = quest("kiln-ferry-test"), shared = quest("kiln-shared-test");
+    shared.tile.considerationDeck = { ...ferryDeck(), questId: shared.id };
+    const result = validatePackageBanks({ quests: [ferry, shared, quest("plain-shelf-test")],
+      banks: banks("kiln-ferry-bank"), considerations: { [ferry.id]: ferryDeck() } });
+    assert.equal(result.ok, true, JSON.stringify(result.errors));
+    assert.deepEqual(result.considerations, { [ferry.id]: ferryDeck(), [shared.id]: shared.tile.considerationDeck });
+    assert.equal(ferry.tile.considerationDeck, undefined);
+  });
+
+  it("rejects malformed, orphan, misbound, duplicate and module considerations", () => {
+    const ferry = quest("kiln-ferry-test"), wrapper = quest("module-kiln");
+    const base = { quests: [ferry, wrapper, quest("harbor-clock-test")], banks: banks("kiln-ferry-bank", "harbor-clock-bank") };
+    const deck = ferryDeck();
+    const foreign = ferryDeck();
+    foreign.considerations[0].sourceIds = ["harbor-tide-due-2027"];
+    for (const considerations of [null, [], "bad", { unknown: { ...deck, questId: "unknown" } },
+      { [`${ferry.id}.json`]: deck }, { [wrapper.id]: { ...deck, questId: wrapper.id } },
+      { [ferry.id]: null }, { [ferry.id]: { ...deck, questId: "harbor-clock-test" } },
+      { [ferry.id]: { ...deck, predictionBankId: "harbor-clock-bank" } }, { [ferry.id]: foreign }]) {
+      const result = validatePackageBanks({ ...base, considerations });
+      assert.equal(result.ok, false, JSON.stringify(considerations));
+      assert.match(result.errors[0].message, /consideration/i);
+    }
+    wrapper.tile.considerationDeck = deck;
+    assert.equal(validatePackageBanks(base).ok, false);
+    delete wrapper.tile.considerationDeck;
+    ferry.tile.considerationDeck = deck;
+    assert.equal(validatePackageBanks({ ...base, considerations: { [ferry.id]: deck } }).ok, false);
+    ferry.tile.considerationDeck = foreign;
+    assert.equal(validatePackageBanks(base).ok, false);
+    delete ferry.tile.considerationDeck;
+    ferry.tile.mission = { considerationDeck: foreign };
+    assert.equal(validatePackageBanks(base).ok, false);
+  });
+
   it("selects each quest's complete bank and leaves the other calendar out", () => {
     const result = validatePackageBanks({
       quests: [quest("kiln-ferry-test"), quest("harbor-clock-test"), quest("plain-shelf-test")],

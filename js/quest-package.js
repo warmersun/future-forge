@@ -24,6 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { resolveScenarioPremise, scenarioGrantId } from "./companion-context.js";
+import { validateConsiderationDeck } from "./authored-considerations.js";
 import { validatePredictionsBank } from "./sim/world-foresight.js";
 
 export const PACKAGE_SCHEMA_V1 = "future-forge.quest-package/v1";
@@ -74,6 +75,7 @@ function validateBankDoc(doc, techIds) {
  * @param {{
  *   quests: { id?: string, kind?: string, file?: string, tile: object }[],
  *   banks: Record<string, unknown>,
+ *   considerations?: Record<string, unknown>, // sidecars keyed by exact quest id
  *   techIds?: string[]|null,
  *   requireBanks?: boolean,
  * }} input
@@ -82,6 +84,7 @@ function validateBankDoc(doc, techIds) {
  *   errors: { code: string, message: string }[],
  *   warnings: string[],
  *   banks: Record<string, object>,
+ *   considerations: Record<string, object>, // validated sidecars and inline decks
  *   bindings: { questId: string, predictionBankId: string }[],
  * }}
  */
@@ -94,6 +97,15 @@ export function validatePackageBanks(input) {
   const requireBanks = input?.requireBanks !== false;
   /** @type {Record<string, object>} */
   const banks = {};
+  const considerations = {};
+  const sidecars = input?.considerations === undefined ? {} : input.considerations;
+  const validMap = sidecars && typeof sidecars === "object" &&
+    [Object.prototype, null].includes(Object.getPrototypeOf(sidecars));
+  if (!validMap) {
+    errors.push({ code: "package_dependency_missing", message: "considerations must be an object keyed by quest id" });
+  }
+  const unbound = new Set(validMap ? Object.keys(sidecars) : []);
+  const questIds = new Set();
   /** @type {{ questId: string, predictionBankId: string }[]} */
   const bindings = [];
   const referenced = new Set();
@@ -119,7 +131,7 @@ export function validatePackageBanks(input) {
       });
       continue;
     }
-    if (banks[validated.bank.id]) {
+    if (Object.hasOwn(banks, validated.bank.id)) {
       errors.push({
         code: "package_dependency_missing",
         message: `duplicate bank id ${validated.bank.id}`,
@@ -131,11 +143,25 @@ export function validatePackageBanks(input) {
 
   for (const quest of quests) {
     const tile = quest?.tile;
-    const questId = String(quest?.id || tile?.id || "").trim();
+    const questId = quest?.id ?? tile?.id ?? "";
     const kind = quest?.kind || questKind(tile);
     const where = quest?.file || questId || "quest";
     const bankId = predictionBankIdOf(tile);
+    const inline = Object.hasOwn(tile ?? {}, "considerationDeck");
+    const sidecar = unbound.delete(questId);
+    const hasDeck = inline || sidecar;
+    if (questIds.has(questId)) {
+      errors.push({ code: "package_dependency_missing", message: `${where}: duplicate quest id ${questId}` });
+    }
+    questIds.add(questId);
+    if (Object.hasOwn(tile?.mission ?? {}, "considerationDeck")) {
+      errors.push({ code: "package_dependency_missing", message: `${where}: considerationDeck must be on the tile, not mission` });
+    }
+    if (inline && sidecar) {
+      errors.push({ code: "package_dependency_missing", message: `${where}: duplicate inline and sidecar considerationDeck` });
+    }
     if (kind === "module") {
+      if (hasDeck) errors.push({ code: "package_dependency_missing", message: `${where}: a module wrapper cannot have considerations` });
       if (bankId) {
         errors.push({
           code: "package_dependency_missing",
@@ -145,7 +171,7 @@ export function validatePackageBanks(input) {
       continue;
     }
     if (!bankId) {
-      if (requireBanks) {
+      if (requireBanks || hasDeck) {
         errors.push({
           code: "package_dependency_missing",
           message: `${where}: missing bank; playable quest requires predictionBankId`,
@@ -162,13 +188,25 @@ export function validatePackageBanks(input) {
     }
     referenced.add(bankId);
     bindings.push({ questId, predictionBankId: bankId });
-    const bank = banks[bankId];
+    const bank = Object.hasOwn(banks, bankId) ? banks[bankId] : null;
     if (!bank) {
       errors.push({
         code: "package_dependency_missing",
         message: `${where}: missing bank ${bankId}`,
       });
       continue;
+    }
+    if (hasDeck) {
+      const source = sidecar ? `considerations/${questId}.json` : `${where}: considerationDeck`;
+      const raw = sidecar ? sidecars[questId] : tile.considerationDeck;
+      const result = validateConsiderationDeck(raw, { questId, bank, bankId });
+      if (!result.ok || !result.deck) {
+        errors.push({ code: "package_dependency_missing", message: `${source}: ${result.errors.join("; ")}` });
+      } else if (tile?.id !== undefined && tile.id !== questId) {
+        errors.push({ code: "package_dependency_missing", message: `${source}: consideration quest id disagrees with tile` });
+      } else {
+        considerations[questId] = result.deck;
+      }
     }
     const companion = tile?.companion ?? tile?.mission?.companion;
     const premise = companion?.exploration?.premise;
@@ -190,6 +228,9 @@ export function validatePackageBanks(input) {
     }
   }
 
+  for (const id of unbound) {
+    errors.push({ code: "package_dependency_missing", message: `orphan considerations/${id}.json has no packaged quest` });
+  }
   if (requireBanks) {
     for (const bankId of Object.keys(banks)) {
       if (!referenced.has(bankId)) {
@@ -206,8 +247,16 @@ export function validatePackageBanks(input) {
     errors,
     warnings,
     banks,
+    considerations,
     bindings,
   };
+}
+
+/** Hydrate only after binding, leaving the hashed source document untouched. */
+export function packageQuestTile(tile, bound) {
+  return Object.hasOwn(bound.considerations, tile.id)
+    ? { ...tile, considerationDeck: bound.considerations[tile.id] }
+    : tile;
 }
 
 /**
@@ -216,7 +265,7 @@ export function validatePackageBanks(input) {
  * @param {string} bankId
  */
 export function selectPackageBank(banks, bankId) {
-  const bank = banks?.[bankId];
+  const bank = banks && Object.hasOwn(banks, bankId) ? banks[bankId] : null;
   if (!bank) return null;
   return structuredClone(bank);
 }

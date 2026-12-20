@@ -26,7 +26,7 @@ import { createEmptyBoard } from "../board/board-state.js";
 import { GAME } from "../data.js";
 import { clonePressure } from "./pressure.js";
 import { cloneRules, seedLiveRules } from "./policy-rules.js";
-import { cloneConsiderations } from "./considerations.js?v=futurist-3";
+import { cloneConsiderations } from "./considerations.js?v=authored-1";
 import { emptyRunWorld } from "./run-world.js";
 
 /**

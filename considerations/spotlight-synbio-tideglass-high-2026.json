@@ -1,0 +1,118 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "spotlight-synbio-tideglass-high-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "a-place-at-the-microphone",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "A polished entry might carry less weight at the fair.",
+      "shift": "If more pupils can rehearse with a tutor at home, judges might grow used to polished writing and spend longer talking to the students in front of them.",
+      "connection": "Nia leads the club, but she did not write every title in its shared document. The student who speaks for Tideglass might end up answering for words they never chose.",
+      "question": "Whose understanding of the club’s work might the judges hear?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "last-ride-home",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "More students might be able to stay after school.",
+      "shift": "A regular evening shuttle could give students on its route a ride home without asking a parent to leave work.",
+      "connection": "Tideglass could hear from classmates who used to miss every club meeting. Students who live beyond the last stop might still have to trust other people to speak for them.",
+      "question": "How might the conversation about the donor’s gift change with different students in the room?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "the-other-side-of-the-plaque",
+      "revealFrom": 2026,
+      "revealUntil": 2030,
+      "headline": "Families might hear the price of a school gift before they hear its purpose.",
+      "shift": "As more civic spending records become public, local reporters might start comparing the value of gifts and contracts across schools.",
+      "connection": "Principal Varga wants the plaque in the Reach Ledger. A family at another school might read the story as a question of who gets a chance at the university seat.",
+      "question": "What might the donation mean to a student competing against Tideglass?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "a-name-beside-the-prize",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "Adults might get more credit for a student’s entry.",
+      "shift": "If people get used to a named adult taking responsibility for work done with outside help, families may start judging a fair entry by who stood behind it.",
+      "connection": "Dr. Morrow is a visitor. Parents could read her name in a story about Tideglass and assume she knows every student’s plans.",
+      "question": "What might Nia and a parent each think the fellow’s presence means?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "a-seat-for-the-summer",
+      "revealFrom": 2027,
+      "revealUntil": 2031,
+      "headline": "A summer seat could come within reach of a student who recently moved.",
+      "shift": "If cities begin accepting the same proof of identity, a family that moves midyear might no longer spend the summer waiting for school records to catch up.",
+      "connection": "The prize at Kettle Reach means more to a student who expects the university to recognize their paperwork. A classmate without those records could still see the fair as a contest for somebody else.",
+      "question": "Who might start to see themselves as a serious contender for the prize?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "the-price-of-practice",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Free tutoring might still leave a gap between schools.",
+      "shift": "Even if lessons cost very little, students with reliable power and a quiet connection at home could get far more time to practise than classmates who share a device.",
+      "connection": "A Tideglass student might get a turn to rehearse only at the club. The fair could reward the ease of a well-rehearsed answer as much as the judgment behind it.",
+      "question": "What might confidence on stage tell the judges about life at home?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "a-photo-in-the-ledger",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "Some families might welcome the fair but decline the newspaper photo.",
+      "shift": "As people get used to public events where nobody keeps individual pictures, a permanent record of a child’s attendance could start to feel like a separate decision.",
+      "connection": "The plaque matters to Principal Varga. For Nia’s classmates, appearing beside it in the Reach Ledger could look like a public endorsement of the donor.",
+      "question": "What could be missing from the story if only families comfortable with publicity appear in it?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "a-different-kind-of-fame",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Local questions could start drawing the biggest crowds.",
+      "shift": "If small towns get a clearer view of changes along their shores, families might follow school projects about familiar places as closely as they follow the grand prize.",
+      "connection": "On the windy side of Kettle Reach, the students who can explain a change neighbours have noticed may earn attention that once went to the boldest title.",
+      "question": "How might Nia’s classmates describe a successful fair if neighbours and university judges admire different things?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "the-harbor-has-a-say",
+      "revealFrom": 2030,
+      "revealUntil": 2031,
+      "headline": "Harbor families might have a longer memory for promises.",
+      "shift": "If coastal power ventures attract headlines but only a few towns benefit, residents may grow more curious about who gains from the next local sponsorship.",
+      "connection": "The Tideglass plaque names a harbor startup. Parents who once saw a gift to their children might also wonder what the photograph is worth to the giver.",
+      "question": "How might past promises along the waterfront shape the welcome this gift receives?",
+      "sourceIds": [
+        "trend:tidal-island-power:tidal-baseload-islands-2031",
+        "trend:wave-power-harbors:wave-power-harbors-2032"
+      ]
+    }
+  ]
+}

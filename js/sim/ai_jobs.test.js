@@ -246,21 +246,7 @@ describe("ai_jobs quotas", () => {
     assert.equal(quota.roomCoInventUsed, 0);
   });
 
-  it("registers futurist-consider as a 0-Move non-pose/judge AI mode", () => {
-    assert.equal(KNOWN_AI_JOB_MODES.has("futurist-consider"), true);
-    const sim = freshSim();
-    const quota = createRoomAiQuotaState();
-    const startAp = sim.ap;
-    const r = reserveRoomAiJob(
-      sim,
-      quota,
-      "p1",
-      { mode: "futurist-consider", reservedAp: 1, clientActionId: "fut-1" },
-      { features: sim.featureFlags }
-    );
-    assert.equal(r.ok, true);
-    assert.equal(r.sim.ap, startAp);
-    assert.equal(r.sim.pendingAi.reservedAp, 0);
-    assert.equal(quota.poseJudgeBusy, false);
+  it("does not register Considerations as AI jobs", () => {
+    assert.equal(KNOWN_AI_JOB_MODES.has("futurist-consider"), false);
   });
 });

@@ -19,12 +19,12 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Validate package-local v2 banks and scenario grant targets for a quest source tree or extracted package.
+ * Validate banks, scenario grants and Consideration decks in a source tree or extracted package.
  * Usage: node scripts/validate-quest-package.mjs <srcdir>
  *
  * Prints one JSON object: { ok, errors, warnings, bindings }.
  * Exit 0 when the world bindings are closed. Exit 1 on a binding error.
- * A tree with no predictions/ and no predictionBankId is ok (v1).
+ * V1 may carry an inline default-bank deck but no sidecars.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -47,32 +47,62 @@ if (!fs.existsSync(abs)) {
   process.exit(2);
 }
 
-function readJsonDir(dir) {
+function readJsonDir(folder) {
+  const dir = path.join(abs, folder);
   if (!fs.existsSync(dir)) return [];
   return fs
-    .readdirSync(dir)
+    .readdirSync(dir, { withFileTypes: true })
+    .map((entry) => {
+      if (folder === "considerations" && (!entry.isFile() || !entry.name.endsWith(".json"))) {
+        throw new Error(`${folder}/${entry.name}: expected considerations/<playable-quest-id>.json`);
+      }
+      return entry.name;
+    })
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((name) => {
-      const file = path.join(dir, name);
-      return { name, file, doc: JSON.parse(fs.readFileSync(file, "utf8")) };
+      try {
+        const bytes = fs.readFileSync(path.join(dir, name));
+        const json = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+        return { name, doc: JSON.parse(json) };
+      } catch {
+        throw new Error(`${folder}/${name}: expected readable UTF-8 JSON`);
+      }
     });
 }
 
-const quests = readJsonDir(path.join(abs, "quests")).map((row) => ({
-  id: row.doc?.id,
-  kind: row.doc?.kind || "quest",
-  file: `quests/${row.name}`,
-  tile: row.doc,
-}));
-const bankRows = readJsonDir(path.join(abs, "predictions"));
-const banks = Object.fromEntries(bankRows.map((row) => [row.name, row.doc]));
-const hasWorld = bankRows.length > 0 || quests.some((quest) => predictionBankIdOf(quest.tile));
+function validateTree() {
+  const quests = readJsonDir("quests").map((row) => ({
+    id: row.doc?.id,
+    kind: row.doc?.kind || "quest",
+    file: `quests/${row.name}`,
+    tile: row.doc,
+  }));
+  const bankRows = readJsonDir("predictions");
+  const banks = Object.fromEntries(bankRows.map((row) => [row.name, row.doc]));
+  const sidecars = readJsonDir("considerations");
+  const considerations = Object.fromEntries(sidecars.map(({ name, doc }) => [path.basename(name, ".json"), doc]));
+  const requireBanks = sidecars.length > 0 || bankRows.length > 0 || quests.some((q) => predictionBankIdOf(q.tile));
+  if (!requireBanks) {
+    // V1 has no packaged calendar. Bind only inline decks to the repository
+    // default for this check, without changing the file or publishing a binding.
+    const inline = quests.filter((q) => q.kind !== "module" && Object.hasOwn(q.tile ?? {}, "considerationDeck"));
+    if (inline.length) {
+      const bankId = "future-forge-default";
+      banks[`${bankId}.json`] = JSON.parse(fs.readFileSync(path.join(root, "predictions/default.json"), "utf8"));
+      for (const q of inline) q.tile = { ...q.tile, predictionBankId: bankId };
+    }
+  }
+  const result = validatePackageBanks({ quests, banks, considerations, techIds: allTechIds(), requireBanks });
+  return requireBanks ? result : { ...result, bindings: [] };
+}
 
-const result = hasWorld
-  ? validatePackageBanks({ quests, banks, techIds: allTechIds(), requireBanks: true })
-  : { ok: true, errors: [], warnings: [], bindings: [] };
-
+let result;
+try {
+  result = validateTree();
+} catch (error) {
+  result = { ok: false, errors: [{ code: "package_dependency_missing", message: error.message }], warnings: [], bindings: [] };
+}
 const payload = {
   ok: result.ok,
   errors: result.errors,

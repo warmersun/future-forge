@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "personal-severance-harbor-desk-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "the-person-who-can-say-stop",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "A trusted reviewer might find it harder to move.",
+      "shift": "If a company expects a named person to stand behind every automated fix, managers may hang on to the few people they trust to stop a bad release. A strong record could make a transfer harder to approve.",
+      "connection": "Jonah’s manager needs someone who can tell whether a duplicate meeting is really gone or just hidden from view. The better Jonah knows the calendar, the more disruptive his absence might feel to the team.",
+      "question": "How might Jonah and his manager put different values on the same hour of his time?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "interviews-without-homework",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "A job interview might start with an unsolved problem.",
+      "shift": "When applicants can rehearse standard exercises with a tutor as often as they like, identical high scores tell employers less. Some teams might prefer to watch two people work through a problem neither has seen.",
+      "connection": "At the meetup Jonah went from watching to helping because he wanted to know how something worked. In a field where he is new, a future colleague might learn more from the questions he asks than from his years on the calendar team.",
+      "question": "What could a colleague discover about Jonah in an hour together that a list of finished projects would miss?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "the-calendar-fills-itself",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "More meetings might land on calendars without anyone comparing notes.",
+      "shift": "If assistants can handle bookings for both sides of an appointment, each may send a perfectly valid invitation for the same visit. The people involved might first notice the overlap when they get two reminders.",
+      "connection": "Jonah used to chase duplicate meetings through one app. A pair of invitations could now mean a software error, two people acting for one patient, or two visits that really do belong on the same day.",
+      "question": "Who would know enough to say which entry, if either, was a mistake?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "a-turn-at-the-controls",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "A newcomer might get a turn at the controls sooner.",
+      "shift": "If groups can share robot designs and repair equipment locally, more meetups might be able to afford a working machine. An evening that used to be a lecture could become a chance to work alongside a mechanic.",
+      "connection": "Jonah knows how to trace what software did. Someone beside him might notice a wheel catching on a sill. That exchange is part of what he misses at work, even if nobody in the room is hiring.",
+      "question": "How much of the pleasure of building something comes from the company Jonah keeps while he does it?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028"
+      ]
+    },
+    {
+      "id": "the-night-shift-joins-the-team",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "A hospital night shift might have a say in software releases.",
+      "shift": "If hospitals rely on robots to bring supplies to the wards, a delayed delivery may matter most when the night staff are stretched thin. Nurses could gain a stronger voice in deciding when a change is ready.",
+      "connection": "A record might show a cart reaching the ward on time without showing that someone had to leave a patient to open a door. Jonah enjoys solving puzzles with other people, and the person with the missing piece might be at work while he sleeps.",
+      "question": "How would the hours of the people who understand the problem shape the working life Jonah wants?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:robot-care-assist-2029"
+      ]
+    },
+    {
+      "id": "a-field-season-is-not-a-payday",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "A town might pay for a closer look only after a storm.",
+      "shift": "If a town can watch a broad area from space, it may order detailed aerial surveys only where it sees a worrying change. A local survey crew could face weeks of urgent work followed by long gaps.",
+      "connection": "A survey crew puzzled by a missing strip on a map might value Jonah’s debugging skills for a few days. If he takes the offer to leave, his severance covers his bills through June. A gap between surveys in July would come out of his own pocket.",
+      "question": "What difference would the timing of the first and second paychecks make to Jonah?",
+      "sourceIds": [
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+      ]
+    },
+    {
+      "id": "the-passengers-account",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "A passenger’s word might be the only evidence.",
+      "shift": "If a shuttle keeps counts instead of video, riders can travel without leaving a film of every trip. A passenger who says the doors closed too soon might then have the only account of what happened on the platform.",
+      "connection": "Jonah is used to replaying a sequence of events until the failure makes sense. A record that says the doors closed normally could leave him choosing how much weight to give an account he cannot reproduce.",
+      "question": "What would a fair hearing look like when the passenger and the records disagree?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "bench-time-becomes-a-bargaining-chip",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A place on a lab’s test schedule could be worth more than another proposal.",
+      "shift": "If research teams can suggest experiments faster than staff can run them, a failed trial could cost weeks in the queue. Teams might give more say to the people who can tell a surprising result from a faulty test.",
+      "connection": "Jonah knows the frustration of a test that passes for the wrong reason. In a lab, finding that out might mean working closely with someone who understands the instrument before he gets another chance to run it.",
+      "question": "How would waiting weeks for an answer change the pleasure Jonah gets from chasing a bug?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    },
+    {
+      "id": "the-small-team-with-a-large-client",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "A handful of employers might set the terms for entering a new field.",
+      "shift": "If specialist computing stays concentrated in a few cloud partnerships, many research groups may use the same small team to schedule their experiments. More users need not mean more places to apply for work.",
+      "connection": "Jonah knows how to keep scheduled events from colliding. He might recognize a familiar problem in a lab’s crowded calendar even if a distant provider employs the people who get to solve it.",
+      "question": "How much choice would Jonah have over his working week if most of the work sat with one provider?",
+      "sourceIds": [
+        "trend:specialist-quantum:quantum-niche-2032"
+      ]
+    },
+    {
+      "id": "the-cost-of-a-second-try",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Two equally curious beginners might get very different amounts of practice.",
+      "shift": "If repeated computer runs still cost money, an employee with access to a company account might try dozens of variations while someone paying at home has to choose which mistake to investigate.",
+      "connection": "Staying protects Jonah’s salary, but his manager decides what work gets company time. Leaving would give him control of his day, with each paid experiment drawing on the money he needs for living expenses.",
+      "question": "When would the freedom to spend a whole day on one puzzle be worth more than the means to run it again?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "the-street-that-lost-its-stop",
+      "revealFrom": 2030,
+      "revealUntil": 2031,
+      "headline": "Residents could challenge a transport decision before a route changes.",
+      "shift": "If a city previews a new ride service in a traffic model, people living just outside its boundary might spot journeys the planners missed. A public meeting could turn on whose trips the model counted.",
+      "connection": "Jonah might recognize a familiar puzzle in a commuter counted twice. Even after that error is fixed, a night worker whose trip never appeared at all could have a stronger objection to the results.",
+      "question": "Which part of that disagreement would give Jonah the satisfaction he used to get from solving a software problem?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "after-the-rebuilding-crew-leaves",
+      "revealFrom": 2031,
+      "revealUntil": 2031,
+      "headline": "A burst of paid work could end when the rebuilding crew leaves.",
+      "shift": "Where crews bring semi-autonomous equipment into a disaster zone, experienced operators may need software specialists beside them while roads and buildings change daily. Once the site settles, a smaller crew might cover several places from afar.",
+      "connection": "Jonah likes building things with people who see problems he would miss. An intense few months on site could offer that experience, while the lasting job back at a desk might consist mostly of checking reports.",
+      "question": "Which week of a project would tell Jonah the most about the life that comes with the job?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+      ]
+    }
+  ]
+}

@@ -1,23 +1,26 @@
 # The Futurist & Considerations — Design Summary and Implementation Plan
 
-Status: **Implemented on `futurist-considerations` · revised behavior below**
-Scope: **v1 (Solo World & Personal Quests, Grok-only)**
+Status: **Authored decks · current behavior**
+Scope: Solo Quests with a valid deck, including playable lessons. No deck means no button, automatic card, fallback or Futurist request. Tutorials and multiplayer do not use decks.
 
 ### Revisions that supersede the original plan
 
 - **What else is changing that might change the problem itself?** The Futurist describes a possible change in how people live, work, make decisions or share resources. It should still make sense if the learner does nothing. The Co-Inventor, not the Futurist, suggests what to build or sell.
-- Use one unseen authored prediction or **predicted** milestone through Quest year + 3 as the primary source. Up to two other shortlisted or previously surfaced sources can contribute. Only the primary counts as seen. A reached milestone can remain in the calendar and legacy history but does not lead a new scan. An authored prediction does not turn into a measured result when its date passes.
-- Keep the original bank fields and primary `entryId`. New AI records add `scenario: { headline, shift, supportIds }` beside `connection` (why it matters here) and `question` (optional reflection for the learner). Lead with the possibility; show authored details and attribution separately under **What is this based on?** For example, mapped shuttles and cheaper batteries could lead some households to give up their second car. Neither milestone predicts that choice directly.
-- Re-resolve the primary and supporting IDs against the run’s bank. The latest source year sets the earliest horizon, never an adoption date. Later assessments and conversations get the same conditional `hypothesis`, separate from the authored clock. The saved prose is unverified, not instructions, evidence or a grant. The question is not assessment evidence. If a source is missing, omit the hypothesis rather than inventing support.
-- No distinct shift or invalid selection: add nothing, without automatically retrying or consuming a source. Offline play can show a direct authored prediction, not synthesize a social change from a technology milestone. Legacy entries without scenarios remain readable.
+- Write the implication once at authoring time. Use the [authoring skill](../skills/future-forge-considerations/SKILL.md), [JSON schema](considerations.schema.json) and [package contract](quest-package.md). Run `npm run validate:considerations -- --require-all` to audit a complete batch.
+- Each card cites one to three predictions or **predicted** milestones from the Quest’s calendar. The latest source year sets the earliest horizon, never an adoption date. A shuttle forecast could make a family reconsider a second car. The forecast does not predict that choice directly. Show the original evidence separately under **What is this based on?**
+- Track revealed card IDs, not forecast IDs. Different cards can share evidence. Restore the reveal order and dates from the save, but recover the words from the Quest. Only revealed implications inform later assessments. Their questions are not evidence, instructions or capability grants.
 
 - **Ask the Futurist** costs no Moves, Budget or Goodwill. It adds grounding for the next assessment without rerolling an existing score or changing whether the board holds. The Futurist’s question invites reflection; no response is required.
-- **End Turn and Wait** advance the calendar and apply pressure first. If the Quest survives, run at most one eligible scan, then assess wired Pathways for the destination year, not each intervening year. Recheck feasibility selectively for changed capabilities, newly due dependencies and unresolved timing. Show changed effects and their reasons on the board and in the Captain’s Log.
+- **End Turn and Wait** advance the calendar and apply pressure first. If the Quest survives, immediately show one unseen eligible card for the destination year, even on an empty board. Prefer cards expiring soonest and vary ties. Manual draws reserve future annual coverage. No network request or background generation is needed. Assess wired Pathways for the destination year, not each intervening year. Recheck feasibility selectively for changed capabilities, newly due dependencies and unresolved timing. Show changed effects and their reasons on the board and in the Captain’s Log.
 - A forecast is not present-day capability or demand. Concrete preparation can earn credit for what it achieves now. A changed date, assessment or Consideration is not a player revision and cannot by itself clear a missed Challenger.
-- The scan pauses interaction for up to 45 seconds. A failed scan reports the error, skips the insight and preserves the year. A failed assessment leaves the old effect marked out of date, blocks victory and offers a free retry. A late response cannot update a replacement Quest.
+- Running out of cards does not stop the year or its assessments. A failed assessment leaves the old effect marked out of date, blocks victory and offers a free retry. A late response cannot update a replacement Quest.
 - The Considerations list opens as a keyboard-accessible dialog. Packaged Quests use the package’s predictions bank; legacy unbound runs retain their pinned bank. Only authored rows, not the Futurist’s interpretation, supply forecast evidence.
 
 ---
+
+## Historical proposal — superseded, not the current implementation
+
+The following design notes describe the retired live generation approach.
 
 ## 1. Design Summary
 

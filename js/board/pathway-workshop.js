@@ -79,7 +79,7 @@ import {
   renderOntologyBoard,
   resolveChainHighlight,
   syncOntologyWireGeometry,
-} from "./board-render.js?v=futurist-2";
+} from "./board-render.js?v=authored-1";
 import {
   isPathwayBoard,
   addTechTrack,
@@ -1288,6 +1288,11 @@ export function createPathwayWorkshop(api) {
     return !GAME.decisionsApiOnly && !api.isTutorial?.() && !api.isMultiplayer?.();
   }
 
+  function futuristToolbar() {
+    if (api.isTutorial?.() || api.isMultiplayer?.()) return null;
+    return api.getFuturistToolbarState?.();
+  }
+
   // A change in timing may also change the impact key. Compare only the same
   // player design, never a revised invention or a different Pathway.
   function priorEffect(snapshot, pathway, design, y, roles) {
@@ -1790,21 +1795,7 @@ export function createPathwayWorkshop(api) {
       argumentBusy,
       decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
       coInventorSupported: !GAME.decisionsApiOnly && Boolean(api.openCoInventor),
-      futurist: (() => {
-        const raw = api.getFuturistToolbarState?.();
-        if (!raw || typeof raw !== "object") {
-          return { visible: false, count: 0, busy: false };
-        }
-        return {
-          visible:
-            Boolean(raw.visible) &&
-            !GAME.decisionsApiOnly &&
-            !api.isTutorial?.() &&
-            !api.isMultiplayer?.(),
-          count: Math.max(0, Number(raw.count) || 0),
-          busy: Boolean(raw.busy),
-        };
-      })(),
+      futurist: futuristToolbar(),
       showSuperpowers: Boolean(api.isWishFirstActive?.()),
       wishFirstBanner: wishFirstBanner && !wishFirstBanner.dismissed ? { ...wishFirstBanner } : null,
       selectedUseCaseIds,
@@ -7586,10 +7577,6 @@ export function createPathwayWorkshop(api) {
   }
 
   function onClick(event) {
-    if (api.getFuturistToolbarState?.()?.busy) {
-      event?.preventDefault?.();
-      return;
-    }
     const target = event.target;
     if (target?.getAttribute?.("data-action") === "close-picker") {
       closeTechModal();
@@ -8264,7 +8251,7 @@ export function createPathwayWorkshop(api) {
       pruneUnused();
       return;
     } else if (action === "open-considerations") {
-      api.openConsiderations?.();
+      if (futuristToolbar()?.visible) api.openConsiderations?.();
       return;
     } else if (action === "tool-share") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
@@ -10194,36 +10181,18 @@ export function createPathwayWorkshop(api) {
     syncFuturistToolbar: () => {
       const root = rootEl();
       if (!root) return false;
-      const raw = api.getFuturistToolbarState?.();
-      const visible = Boolean(
-        raw?.visible &&
-          !GAME.decisionsApiOnly &&
-          !api.isTutorial?.() &&
-          !api.isMultiplayer?.()
-      );
-      const count = Math.max(0, Number(raw?.count) || 0);
-      const busy = Boolean(raw?.busy);
+      const raw = futuristToolbar();
       const btn = root.querySelector?.('[data-action="open-considerations"]');
-      const hasBanner = Boolean(root.querySelector?.("[data-futurist-board-banner]"));
-      if (!visible) {
-        if (btn || hasBanner) paint();
+      if (!raw?.visible) {
+        if (btn) paint();
         return false;
       }
-      if (!btn || hasBanner !== busy) {
+      if (!btn) {
         if (isPathwayBoard(board())) paint();
         return true;
       }
-      btn.classList?.toggle?.("is-busy", busy);
-      btn.title = busy
-        ? "The Futurist is scanning the horizon…"
-        : "View Considerations and ask the Futurist (0 Moves)";
-      btn.innerHTML = `✦ Considerations${
-        busy
-          ? ` <span class="ontology-considerations-busy" aria-hidden="true">…</span>`
-          : count > 0
-            ? ` <span class="ontology-considerations-count">${count}</span>`
-            : ""
-      }`;
+      const count = Math.max(0, Number(raw.count) || 0);
+      btn.innerHTML = `✦ Considerations${count ? ` <span class="ontology-considerations-count">${count}</span>` : ""}`;
       return true;
     },
     afterYearPressureRise,

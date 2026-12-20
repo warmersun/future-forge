@@ -36,3 +36,14 @@ it("rejects paths that an object or HTTP reader could reinterpret", () => {
   assert.equal(containedPackageFile("store/release", "quests/q.json"), "store/release/quests/q.json");
   assert.equal(packageObjectKey("store", { ...ref, packageId: "../x" }, "manifest.json"), "");
 });
+
+it("accepts only direct, exact quest slug JSON files under considerations", () => {
+  const valid = "considerations/quest-1.json";
+  assert.equal(containedPackageFile("root", valid), `root/${valid}`);
+  for (const file of ["considerations/Quest.json", "considerations/x/q.json", "considerations/x.json.json",
+    "considerations/x.JSON", "considerations/.json", "considerations/x.txt", "considerations/-x.json",
+    "Considerations/x.json", `considerations/${"a".repeat(81)}.json`]) {
+    assert.equal(containedPackageFile("root", file), "", file);
+    assert.equal(packageObjectKey("store", ref, file), "", file);
+  }
+});

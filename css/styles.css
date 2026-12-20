@@ -23863,13 +23863,6 @@ body.ontology-board .ontology-picker-grid.is-hero-domains,
    The Futurist & Considerations (calm luminous teal/indigo horizon accent)
    ========================================================================== */
 
-html[data-decisions-api-only="1"] #futurist-card,
-html[data-decisions-api-only="1"] #futurist-considerations,
-html[data-decisions-api-only="1"] [data-action="open-considerations"],
-html[data-decisions-api-only="1"] [data-futurist-board-banner] {
-  display: none !important;
-}
-
 /* Topbar Considerations button (alongside +1 yr / +2 yrs / Share puzzle) */
 body.ontology-board .ontology-mini-btn.is-considerations {
   display: inline-flex;
@@ -23887,11 +23880,6 @@ body.ontology-board .ontology-mini-btn.is-considerations:focus-visible {
   color: #ffffff;
 }
 
-body.ontology-board .ontology-mini-btn.is-considerations.is-busy {
-  border-color: rgba(129, 140, 248, 0.55);
-  color: #c7d2fe;
-}
-
 body.ontology-board .ontology-considerations-count {
   display: inline-flex;
   align-items: center;
@@ -23905,11 +23893,6 @@ body.ontology-board .ontology-considerations-count {
   font-size: 0.66rem;
   font-weight: 700;
   line-height: 1.35;
-}
-
-body.ontology-board .ontology-considerations-busy {
-  font-weight: 700;
-  color: #a5b4fc;
 }
 
 .futurist-card {
@@ -24412,35 +24395,5 @@ body.ontology-board .ontology-considerations-busy {
 
 .year-bulletin-item[data-kind="consideration"] {
   border-left-color: #2dd4bf;
-}
-
-/* Inline Futurist busy banners (board topbar & open Considerations modal, no fullscreen blur) */
-body.ontology-board .ontology-summon-banner.is-futurist {
-  background: linear-gradient(90deg, rgba(13, 148, 136, 0.24), rgba(99, 102, 241, 0.2));
-  border-color: rgba(45, 212, 191, 0.5);
-  color: var(--text);
-}
-
-body.ontology-board .ontology-summon-banner.is-futurist .ontology-spinner,
-.ontology-busy-banner.is-futurist .ontology-spinner {
-  border-color: rgba(45, 212, 191, 0.28);
-  border-top-color: #5eead4;
-}
-
-.ontology-busy-banner.is-futurist {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.48rem 0.72rem;
-  border-radius: 8px;
-  background: linear-gradient(90deg, rgba(13, 148, 136, 0.18), rgba(99, 102, 241, 0.14));
-  border: 1px solid rgba(45, 212, 191, 0.44);
-  color: #ccfbf1;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.futurist-modal-busy[hidden] {
-  display: none !important;
 }
 

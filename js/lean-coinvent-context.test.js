@@ -365,7 +365,7 @@ describe("leanCoInventContext arguments", () => {
   });
 });
 
-describe("leanCoInventContext Considerations and futurist-consider", () => {
+describe("leanCoInventContext Considerations", () => {
   it("retains 100 distinct IDs including long milestone suffixes, independently of recent prose", () => {
     const prefix = `trend:${"t".repeat(80)}:${"m".repeat(72)}`;
     const ids = [...Array.from({ length: 98 }, (_, i) => `p-${i}`), `${prefix}a`, `${prefix}b`];
@@ -374,12 +374,6 @@ describe("leanCoInventContext Considerations and futurist-consider", () => {
       const ctx = leanCoInventContext(mode, {}, { ...leftoverSnap, considerationIds: raw });
       assert.deepEqual(ctx.considerationIds, ids, mode);
     }
-    const priorConsiderations = ids.map((entryId) => ({ entryId, connection: "A reminder." }));
-    const ctx = leanCoInventContext("futurist-consider", { priorConsiderations }, leftoverSnap);
-    assert.deepEqual(ctx.considerationIds, ids);
-    assert.equal(ctx.priorConsiderations.length, 24);
-    assert.equal(ctx.priorConsiderations.at(-1).entryId, ids.at(-1));
-    assert.equal(ctx.priorConsiderations.at(-1).entryId.length, 160);
   });
 
   it("sends a prior comparison only for score-pathway, without reasons or extra state", () => {
@@ -415,64 +409,5 @@ describe("leanCoInventContext Considerations and futurist-consider", () => {
       assert.equal(Object.hasOwn(empty, "considerationIds"), false, mode);
       assert.equal(Object.hasOwn(empty, "considerationScenarios"), false, mode);
     }
-  });
-
-  it("shapes futurist-consider with boardPathways, boardTechIds, priorConsiderations, trigger, and personal context", () => {
-    const packageRef = {
-      packageId: "dock",
-      revision: `sha256:${"ab".repeat(32)}`,
-      questId: "dock",
-    };
-    const ctx = leanCoInventContext(
-      "futurist-consider",
-      {
-        trigger: "auto",
-        inventionName: "ShouldBeStripped",
-        considerationIds: ["pred-1"],
-        priorConsiderations: [
-          {
-            entryId: "pred-1",
-            year: 2027,
-            headline: "Remote work surge",
-            connection: "Shifts demand away from downtown.",
-            question: "What if commuters stay local?",
-          },
-        ],
-        boardPathways: [
-          {
-            id: "pw-1",
-            howText: "Solar microgrid powers cold storage.",
-            techIds: ["solar", "batteries"],
-            wiredCrisisIds: ["c-1", "c-2", "x".repeat(200), "overflow"],
-            wiredCrises: ["Food waste", "Blackouts", "y".repeat(200), "overflow"],
-            ingredients: [{ techId: "solar", title: "Solar", howText: "Roof panels." }],
-          },
-        ],
-        boardTechIds: ["solar", "batteries", "solar"],
-      },
-      {
-        ...leftoverSnap,
-        briefMd: "The town needs steady power.",
-        packageRef,
-        predictionsBank: { id: "bank", predictions: [{ id: "pred-1", detail: "huge" }] },
-        focus: "personal",
-        character: { name: "Nora", role: "Nurse", standing: "worker" },
-      }
-    );
-    assert.equal(Object.hasOwn(ctx, "inventionName"), false);
-    assert.equal(ctx.predictionsBank, undefined);
-    assert.deepEqual(ctx.packageRef, packageRef);
-    assert.deepEqual(ctx.considerationIds, ["pred-1"]);
-    assert.deepEqual(ctx.boardTechIds, ["solar", "batteries"]);
-    assert.equal(ctx.boardPathways.length, 1);
-    assert.equal(ctx.boardPathways[0].howText, "Solar microgrid powers cold storage.");
-    assert.deepEqual(ctx.boardPathways[0].wiredCrisisIds, ["c-1", "c-2", "x".repeat(80)]);
-    assert.deepEqual(ctx.boardPathways[0].wiredCrises, ["Food waste", "Blackouts", "y".repeat(120)]);
-    assert.equal(ctx.priorConsiderations.length, 1);
-    assert.equal(ctx.priorConsiderations[0].entryId, "pred-1");
-    assert.equal(ctx.trigger, "auto");
-    assert.equal(ctx.focus, "personal");
-    assert.equal(ctx.character.name, "Nora");
-    assert.match(ctx.briefMd, /steady power/);
   });
 });

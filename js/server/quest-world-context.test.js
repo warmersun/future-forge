@@ -214,64 +214,27 @@ describe("authoritative quest context", () => {
     assert.equal(applied.body.context.grounding, "Server grounding. The 2032 row is not granted.");
   });
 
-  it("whitelists Futurist/Consideration player fields and resolves Considerations strictly from the packaged bank", () => {
-    const result = authoritativeQuestContext(
-      {
-        year: 2026,
-        trigger: "auto",
-        boardTechIds: ["robots", "ai"],
-        boardPathways: [{ id: "pw-1", howText: "Dawn loader.", techIds: ["robots"] }],
-        considerationIds: ["kiln-ferry-due-2026", "forged-unknown-id"],
-        considerationScenarios: [
-          { entryId: "kiln-ferry-due-2026", scenario: { headline: "Night shifts may move", shift: "Morning crews could start later.", notBefore: 1999 } },
-          { entryId: "forged-unknown-id", scenario: { headline: "FORGED", shift: "Not bound." } },
-        ],
-        activeConsiderations: [
-          { id: "forged-direct", headline: "FORGED direct consideration", year: 2020, status: "due" },
-        ],
-        priorConsiderations: [
-          {
-            entryId: "kiln-ferry-due-2026",
-            year: 2020,
-            headline: "FORGED headline override",
-            detail: "FORGED detail",
-            connection: "Morning robots shift harbor work.",
-            question: "Who checks the manifests?",
-          },
-          {
-            entryId: "forged-prior-id",
-            year: 2026,
-            headline: "FORGED phantom entry",
-            connection: "FORGED connection",
-            question: "FORGED question",
-          },
-        ],
-      },
-      resolved
-    );
-    assert.equal(result.ok, true);
-    assert.equal(result.context.trigger, "auto");
-    assert.deepEqual(result.context.boardTechIds, ["robots", "ai"]);
-    assert.equal(result.context.boardPathways.length, 1);
-    assert.deepEqual(result.context.considerationIds, ["kiln-ferry-due-2026"]);
-    assert.equal(result.context.activeConsiderations.length, 1);
-    assert.equal(result.context.activeConsiderations[0].id, "kiln-ferry-due-2026");
-    assert.equal(result.context.activeConsiderations[0].headline, "TEST: morning robots");
-    assert.equal(result.context.activeConsiderations[0].status, "due");
-    assert.equal(result.context.considerationScenarios.length, 1);
-    assert.equal(result.context.considerationScenarios[0].scenario.notBefore, undefined);
-    assert.equal(result.context.activeConsiderations[0].hypothesis.notBefore, 2026);
-    assert.equal(result.context.activeConsiderations[0].hypothesis.shift, "Morning crews could start later.");
-    assert.equal(result.context.priorConsiderations.length, 1);
-    assert.equal(result.context.priorConsiderations[0].entryId, "kiln-ferry-due-2026");
-    assert.equal(result.context.priorConsiderations[0].headline, "TEST: morning robots");
-    assert.equal(result.context.priorConsiderations[0].year, 2026);
-    assert.equal(result.context.priorConsiderations[0].connection, "Morning robots shift harbor work.");
-    assert.equal(
-      result.context.worldClock.some((r) => r.id === "kiln-ferry-due-2026" && r.fromConsideration === true),
-      true
-    );
-    assert.equal(JSON.stringify(result.context).includes("FORGED"), false);
-    assert.equal(JSON.stringify(result.context).includes("forged"), false);
+  it("resolves only issued package cards, never client prose, bank IDs or future cards", () => {
+    const payload = {
+      year: 2028, considerationIds: ["crew", "shift", "later", "kiln-ferry-due-2026", "crew"],
+      considerationScenarios: [{ entryId: "crew", scenario: { headline: "FORGED", shift: "FORGED" } }],
+      activeConsiderations: [{ headline: "FORGED" }],
+    };
+    const empty = authoritativeQuestContext(payload, resolved).context;
+    assert.equal(empty.considerationIds, undefined);
+    assert.equal(empty.activeConsiderations, undefined);
+    const packed = structuredClone(resolved);
+    packed.record.mission.considerationDeck = { considerations: ["crew", "shift", "later"].map(id => ({
+      id, revealFrom: id === "later" ? 2029 : 2026, revealUntil: id === "later" ? 2030 : 2027,
+      headline: id, shift: "Morning crews could start later.", connection: "Fewer people might miss the ferry.",
+      sourceIds: ["kiln-ferry-due-2026"],
+    })) };
+    const { context } = authoritativeQuestContext(payload, packed);
+    assert.deepEqual(context.considerationIds, ["crew", "shift"]);
+    assert.deepEqual(context.activeConsiderations.map(row => row.cardId), ["crew", "shift"]);
+    assert.equal(context.activeConsiderations[0].hypothesis.notBefore, 2026);
+    assert.equal(context.activeConsiderations[0].hypothesis.connection, "Fewer people might miss the ferry.");
+    assert.equal(context.worldClock.filter(row => row.id === "kiln-ferry-due-2026" && row.fromConsideration).length, 1);
+    assert.equal(JSON.stringify(context).includes("FORGED"), false);
   });
 });

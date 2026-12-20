@@ -26,10 +26,13 @@ import { createHash } from "node:crypto";
 import { projectPackageDelivery } from "./package-delivery.mjs";
 import { allTechIds } from "../data.js";
 import { catalogRecordFromValidated, validateQuestDocument } from "../quest-tile.js";
-import { validatePackageBanks, selectPackageBank } from "../quest-package.js";
+import { packageQuestTile, validatePackageBanks, selectPackageBank } from "../quest-package.js";
 import { packageRevision } from "../package-identity.js";
 import { catalogCard } from "./cloud-gate.mjs";
-import { containedPackageFile, packageObjectKey, parsePackageRef } from "./package-paths.mjs";
+import { considerationQuestId, containedPackageFile, packageObjectKey, parsePackageRef } from "./package-paths.mjs";
+
+const utf8 = new TextDecoder("utf-8", { fatal: true });
+const parseJson = body => JSON.parse(typeof body === "string" ? body : utf8.decode(body));
 
 /**
  * @param {Record<string, string|Uint8Array>} files path -> immutable raw bytes
@@ -53,7 +56,7 @@ export function resolvePackageRelease(files, ref, opts = {}) {
   }
   let manifest;
   try {
-    manifest = JSON.parse(manifestRaw);
+    manifest = parseJson(manifestRaw);
   } catch {
     return { ok: false, code: "package_integrity_failed", message: "release manifest is not JSON" };
   }
@@ -90,6 +93,7 @@ export function resolvePackageRelease(files, ref, opts = {}) {
   }
   /** @type {{ path: string, digest: string }[]} */
   const hashed = [];
+  const sources = new Map();
   for (const [rel, digest] of Object.entries(listed)) {
     const key = containedPackageFile(root, rel);
     if (!key || !key.startsWith(`${root}/`)) {
@@ -104,6 +108,7 @@ export function resolvePackageRelease(files, ref, opts = {}) {
       return { ok: false, code: "package_integrity_failed", message: `hash mismatch for ${rel}` };
     }
     hashed.push({ path: rel, digest: actual });
+    if (/^(quests|predictions|considerations)\//.test(rel)) sources.set(rel, body);
   }
   const revision = packageRevision(manifest.schema, manifest.id, hashed, (bytes) =>
     createHash("sha256").update(bytes).digest("hex")
@@ -115,61 +120,34 @@ export function resolvePackageRelease(files, ref, opts = {}) {
   if (!questEntry) {
     return { ok: false, code: "package_revision_unavailable", message: "quest is not in this release" };
   }
-  const questKey = containedPackageFile(root, questEntry.file);
-  const questRaw = questKey ? files[questKey] : null;
-  if (!questRaw) {
-    return { ok: false, code: "package_dependency_missing", message: "quest file is missing" };
-  }
-  let tileDoc;
-  try {
-    tileDoc = JSON.parse(questRaw);
-  } catch {
-    return { ok: false, code: "package_integrity_failed", message: "quest file is not JSON" };
-  }
-  const validated = validateQuestDocument(tileDoc);
-  if (!validated.ok) {
-    return { ok: false, code: "package_dependency_missing", message: `invalid quest ${parsed.questId}: ${validated.details?.join(", ") || validated.error}` };
-  }
-  const record = catalogRecordFromValidated(validated, {
-    file: questEntry.file,
-    source: opts.trust === "local-import" ? "package" : "remote",
-    packageRef: parsed,
-  });
+  // Only parse the very bytes hashed above. Sidecars have no secondary index.
   const quests = [];
-  for (const row of manifest.quests || []) {
-    const key = containedPackageFile(root, row.file);
-    if (!key || files[key] == null) {
-      return { ok: false, code: "package_dependency_missing", message: `missing ${row.file}` };
-    }
-    let tile;
+  const banks = {};
+  const considerations = {};
+  for (const [rel, body] of sources) {
+    let doc;
     try {
-      tile = JSON.parse(files[key]);
+      doc = parseJson(body);
     } catch {
-      return { ok: false, code: "package_integrity_failed", message: `${row.file} is not JSON` };
+      return { ok: false, code: "package_integrity_failed", message: `${rel} is not JSON` };
     }
+    const id = considerationQuestId(rel);
+    if (id) considerations[id] = doc;
+    else if (rel.startsWith("predictions/")) banks[rel.slice("predictions/".length)] = doc;
+    else sources.set(rel, doc);
+  }
+  for (const row of manifest.quests) {
+    const tile = sources.get(row.file);
     if (!tile || tile.id !== row.id || (tile.kind || "quest") !== row.kind ||
         (row.kind !== "module" && row.predictionBankId !== tile.predictionBankId)) {
       return { ok: false, code: "package_integrity_failed", message: `quest index disagrees with ${row.file}` };
     }
-    const member = validateQuestDocument(tile);
-    if (!member.ok) return { ok: false, code: "package_dependency_missing", message: `invalid quest ${row.id}` };
     quests.push({ id: tile.id, kind: tile.kind || "quest", file: row.file, tile });
-  }
-  const banks = {};
-  for (const row of manifest.predictions || []) {
-    const key = containedPackageFile(root, row.file);
-    if (!key || files[key] == null) {
-      return { ok: false, code: "package_dependency_missing", message: `missing bank ${row.id}` };
-    }
-    try {
-      banks[`${row.id}.json`] = JSON.parse(files[key]);
-    } catch {
-      return { ok: false, code: "package_integrity_failed", message: `${row.file} is not JSON` };
-    }
   }
   const bound = validatePackageBanks({
     quests,
     banks,
+    considerations,
     techIds: opts.techIds ?? allTechIds(),
     requireBanks: true,
   });
@@ -180,7 +158,20 @@ export function resolvePackageRelease(files, ref, opts = {}) {
       message: bound.errors.map((item) => item.message).join("; "),
     };
   }
-  const bankId = record?.predictionBankId || tileDoc.predictionBankId || "";
+  let validated;
+  for (const { id, tile } of quests) {
+    const member = validateQuestDocument(packageQuestTile(tile, bound));
+    if (!member.ok) {
+      return { ok: false, code: "package_dependency_missing", message: `invalid quest ${id}: ${member.details?.join(", ") || member.error}` };
+    }
+    if (id === parsed.questId) validated = member;
+  }
+  const record = catalogRecordFromValidated(validated, {
+    file: questEntry.file,
+    source: opts.trust === "local-import" ? "package" : "remote",
+    packageRef: parsed,
+  });
+  const bankId = record?.predictionBankId || "";
   const bank = bankId ? selectPackageBank(bound.banks, bankId) : null;
   let delivery;
   try {

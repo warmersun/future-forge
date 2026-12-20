@@ -128,6 +128,8 @@ Fix every `WARN <code>` (codes and meanings: `references/schema.md` → Craft li
 
 ### 9. Package the quest
 
+For optional Futurist cards, follow the [Considerations authoring skill](../future-forge-considerations/SKILL.md) before packing. Write one deck per playable Quest, not per module. Stage `considerations/<questId>.json` with its bound v2 calendar in `predictions/<bankId>.json`. Without a deck the game hides the feature. The minimal layout below is for legacy unbound Quests.
+
 The hosted hand-off is one `<id>.ffquest`. A learning quest includes the lesson pages. A spotlight with no pages is the same zip with only `quests/` (and `assets/` when it has stills). Loose JSON is for local play (Library or Import Quest…), not the hosted catalog.
 
 Build a source directory. Do not write `manifest.json`. `pack` does.

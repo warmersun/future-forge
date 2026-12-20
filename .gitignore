@@ -44,5 +44,7 @@ assets/quests/*
 !assets/quests/companion-moonshots-304/
 !assets/quests/companion-moonshots-304/**
 quests/base-onchain-dollars*
+# Decks belong to the local-only Base lessons above, not to standalone Library tiles.
+considerations/spotlight-crypto-saltpier-*-2026.json
 quests/spotlight-drones-sorrel-creek-2026.ffquest
 my-video/

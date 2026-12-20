@@ -1,0 +1,92 @@
+---
+name: future-forge-considerations
+license: MIT
+description: Use when authoring Future Forge Quest Consideration decks.
+---
+
+# Future Forge Considerations author
+
+## Overview
+
+Write a deck for one playable Quest, or one deck per playable Quest in a batch. A Consideration is **a possible change in how people live, work, pay or decide** that puts a Quest assumption in a new light. The forecast is the evidence; the implication is yours. Do the reasoning once at authoring time. Play retrieves unseen cards, never generates them live. No deck means no feature.
+
+## When to use
+
+Use this for new decks, filling gaps, reviewing a collection or rebinding it after a calendar or Quest changes. For a new scenario use the [Quest skill](../future-forge-quest/SKILL.md); for new evidence use the [predictions skill](../future-forge-predictions/SKILL.md). Do not rewrite either input to make a card pass.
+
+## 1. Inventory the requested scope
+
+Work from a Future Forge checkout. Let `SRC` be the source root containing `quests/`, `predictions/` and, when present, `considerations/`. Use `SRC=.` for this repository. Run commands from the checkout, even for an external source root.
+
+```sh
+SRC=.
+node scripts/validate-considerations.mjs "$SRC"
+```
+
+- **One Quest:** find the JSON document by its top-level `id`, not its filename. Confirm the requested Quest, its bank and any existing deck. Leave unrelated decks alone.
+- **Many Quests:** inventory the selected tile IDs, filenames, bank IDs, playable years, existing decks and gaps. Skip `kind: "module"` wrappers, not their lessons. Treat each lesson as its own Quest. For a gap-fill, preserve completed decks. Keep a per-Quest checklist and process in batches; share a bank index but not stock prose. Reconcile the final list with the original scope.
+- **Ownership:** prefer a separate `considerations/<questId>.json` file. Use the tile ID even if the Quest filename differs. Alternatively put the entire deck in the tile's top-level `considerationDeck`, never on `mission`. Never define both. Do not edit a built archive or projected delivery copy.
+
+## 2. Read the full Quest and calendar
+
+1. Read the **whole tile**, including the brief, scene, characters, stakes, pressure descriptions, rules, grounding, honest limits, resources, clock, suggested technologies, companion premise and grants, lesson or personal context where present. Note what the people depend on today. Name specific assumptions about who has time, who pays first, who is trusted, who can participate and what is scarce. Respect the Quest's actual constraints; do not infer its problem from the spotlight or title alone.
+2. Resolve the Quest's `predictionBankId` against the bank document's actual `id`. For an unbound repository tile, read `predictions/default.json` and use its **internal ID**, not `default`. Never substitute a different bank for a missing explicit binding. Read the complete selected bank, not just rows tagged with the spotlight technology.
+3. Index dated `predictions[]` by exact `id` and `trends[].milestones[]` with `status: "predicted"` by `trend:<trendId>:<milestoneId>`. Track year, scope, conditions, limits and attribution. Prefer stable explicit milestone IDs. For legacy entries use the exact `entryId` from `listBankConsiderationEntries` in [the evidence reader](../../js/sim/considerations.js) after bank validation. Never invent IDs or cite an entire trend, a reached milestone, an assumed grant or an undated observation as a forecast.
+4. For each assumption, consider both direct and cross-domain evidence. Trace the link: **forecast or threshold → what could become easier or scarcer → whose routine or bargaining power might change → why that matters here**. A single forecast can support several genuinely different implications. If the evidence cannot support the requested coverage, report the missing years and what is unsupported instead of padding the deck.
+
+## 3. Write for the learner
+
+Start with the possible social change, not the technology. Name a person or group and an observable difference in everyday life. Use plain, conditional language. Include opportunities as well as disruptions. Keep the original claim, date and attribution in the bank for the evidence disclosure. Do not put your inference in the source's mouth.
+
+- `headline` (120 characters): the change a learner would notice.
+- `shift` (360): what could change outside the learner's control and why.
+- `connection` (600): the precise local assumption at stake and who could feel the difference. Make it specific enough that swapping in a different Quest would break the sentence.
+- `question` (360): one open question about the changed circumstances. It requires no reply. Leave solutions to the Co-Inventor.
+
+**Counterfactual check:** Would this still make sense if the learner did nothing? Reject claims that depend on their board, choices, progress or success. Reject a technology recap, a new product or service proposal, a prescription, an experiment to run, and advice disguised as “What if you built …?” A milestone date is not a guarantee of adoption. A card grants no capability and settles no score.
+
+## 4. Schedule and encode
+
+Follow the [closed JSON schema](../../docs/considerations.schema.json) and [shared validator and selector](../../js/authored-considerations.js). The deck has exactly `schema: "future-forge.considerations/v1"`, `questId`, `predictionBankId` and `considerations` (1–100 cards). Use lowercase alphanumeric slugs with internal hyphens, 1–80 characters, for the Quest, bank and unique card IDs. Preserve stable card IDs across copy edits. All card fields are required; use nonempty plain text without HTML, controls or extra metadata.
+
+Example **single card**, using the [synthetic dock bank](../../test/fixtures/predictions/companion-dock-test.json), not a complete deck:
+
+```json
+{
+  "id": "second-opinion",
+  "revealFrom": 2030,
+  "revealUntil": 2032,
+  "headline": "A damaged parcel might wait overnight for a second opinion.",
+  "shift": "If dispatch draws experienced sorters away, fewer people may be on hand at night to settle disputed damage claims.",
+  "connection": "A photo might flag a dent, but the dock still relies on a sorter to decide whether the contents can travel. A delay could cost a sender the morning sailing.",
+  "question": "Whose deliveries are most sensitive to a night's delay?",
+  "sourceIds": ["dock-staffing", "trend:dock-inspection:dock-inspection-2026"]
+}
+```
+
+- Use 1–3 distinct exact `sourceIds` per card (each at most 160 characters), primary first. Every source year must be **no later than `revealFrom + 3`**. The latest source sets the earliest horizon for the combined implication. An early reveal invites anticipation, not a claim that the change already happened. Forecasts remain conditional even after their dates.
+- Set inclusive integer windows `revealFrom` ≤ `revealUntil` within 2020–2300. Plan within `mission.startYear` through `mission.collapseYear - 1`. Every card must have a playable year. Do not count collapse itself.
+- Reserve **one manual Ask at the start** plus **one different annual card for each year from start + 1 through collapseYear - 1**. Supply extra options for further Asks and replay where justified. Overlap windows while the wording stays plausible. Counting cards is not enough: manual draws protect future coverage, automatic draws prefer earliest expiry and ties may vary. No card may depend on seeing another first.
+
+## 5. Validate, review and hand off
+
+```sh
+node scripts/validate-considerations.mjs "$SRC"
+# Only when every playable Quest in this root is meant to have a deck:
+node scripts/validate-considerations.mjs "$SRC" --require-all
+```
+
+Normal mode reports missing decks without failing; `--require-all` makes each gap an error. Fix invalid ownership, bindings, evidence, windows and uncovered draws. Re-read every card against its sources, both ends of its window and the Quest. Check the set for repeated implications, unsupported leaps, guarantees and hints that steer the learner. The CLI cannot judge those.
+
+**For v2 packaging**, stage a separate source tree. Name each tile `quests/<questId>.json`, set explicit top-level `predictionBankId` on each playable tile and include the complete bank as `predictions/<bankId>.json` matching its internal `id`, even when copied from `default.json`. Include `considerations/<questId>.json` unless the deck is inline. A wrapper has neither a bank nor a deck. Preserve lessons, assets and premise bindings. Sidecars require v2; an ordinary loose tile needs an inline deck to carry it by itself.
+
+```sh
+# Set STAGE to the v2 source root; OUT is the requested archive path outside it.
+node scripts/validate-considerations.mjs "$STAGE" --pack-v2
+node scripts/validate-quest-package.mjs "$STAGE"
+# Only when an archive is requested:
+python3 scripts/quest-package.py pack "$STAGE" -o "$OUT"
+python3 scripts/quest-package.py verify "$OUT"
+```
+
+Report the Quest IDs, files, bank IDs, card counts, manual and annual coverage, outstanding gaps and actual validation results. A successful source check is not package verification or a playtest. Do not publish or deploy without authorization.

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Future Forge authored Considerations v1",
+  "description": "A quest-specific collection. validateConsiderationDeck also checks quest and bank bindings, unique card IDs, window ordering and source eligibility against the selected calendar.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "questId", "predictionBankId", "considerations"],
+  "properties": {
+    "schema": { "const": "future-forge.considerations/v1" },
+    "questId": { "$ref": "#/$defs/slug" },
+    "predictionBankId": { "$ref": "#/$defs/slug" },
+    "considerations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/card" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$"
+    },
+    "year": { "type": "integer", "minimum": 2020, "maximum": 2300 },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "not": { "pattern": "[\\u0000-\\u001f\\u007f]|</?[a-zA-Z][^>]*>" }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revealFrom", "revealUntil", "headline", "shift", "connection", "question", "sourceIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Unique in this collection, independent of evidence IDs." },
+        "revealFrom": { "$ref": "#/$defs/year", "description": "First eligible year, inclusive." },
+        "revealUntil": { "$ref": "#/$defs/year", "description": "Last eligible year, inclusive; must be at least revealFrom." },
+        "headline": { "$ref": "#/$defs/text", "type": "string", "maxLength": 120 },
+        "shift": { "$ref": "#/$defs/text", "type": "string", "maxLength": 360 },
+        "connection": { "$ref": "#/$defs/text", "type": "string", "maxLength": 600 },
+        "question": { "$ref": "#/$defs/text", "type": "string", "maxLength": 360 },
+        "sourceIds": {
+          "description": "Primary evidence first, then supporting evidence. Use exact prediction IDs or trend:<trendId>:<milestoneId> for predicted milestones. Each must be dated no later than revealFrom + 3. Other cards may reuse these IDs.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text", "type": "string", "maxLength": 160, "pattern": "^\\S(?:.*\\S)?$" }
+        }
+      }
+    }
+  }
+}

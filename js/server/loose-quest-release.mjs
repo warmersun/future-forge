@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { allTechIds } from "../data.js";
 import { validateQuestDocument, catalogRecordFromValidated } from "../quest-tile.js";
-import { validatePackageBanks } from "../quest-package.js";
+import { packageQuestTile, validatePackageBanks } from "../quest-package.js";
 import { safePackageMember } from "./package-paths.mjs";
 
 const slug = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
@@ -45,8 +45,6 @@ export async function resolveLooseQuestRelease({ ref, readBytes, readBank, prefi
   if (!bankRef || typeof bankRef !== "object" || Array.isArray(bankRef) ||
       typeof bankRef.id !== "string" || !slug.test(bankRef.id) || typeof bankRef.sha256 !== "string" || !hex.test(bankRef.sha256) ||
       tile.predictionBankId !== bankRef.id) return fail("bank_reference_forbidden");
-  const valid = validateQuestDocument(tile);
-  if (!valid.ok) return fail("package_dependency_missing");
   let bankBytes, doc;
   try { bankBytes = Buffer.from(await readBank({ id: bankRef.id, sha256: bankRef.sha256 })); }
   catch { return fail("package_dependency_missing"); }
@@ -54,6 +52,8 @@ export async function resolveLooseQuestRelease({ ref, readBytes, readBank, prefi
   try { doc = JSON.parse(bankBytes.toString("utf8")); } catch { return fail("package_integrity_failed"); }
   const bound = validatePackageBanks({ quests: [{ id: tile.id, tile }], banks: { [`${bankRef.id}.json`]: doc }, techIds: techIds ?? allTechIds(), requireBanks: true });
   if (!bound.ok) return fail("package_dependency_missing");
+  const valid = validateQuestDocument(packageQuestTile(tile, bound));
+  if (!valid.ok) return fail("package_dependency_missing");
   const record = catalogRecordFromValidated(valid, { file: key, source: "remote", packageRef: ref });
   if (!record) return fail("package_dependency_missing");
   return { ok: true, packageRef: ref, revision: ref.revision, trust, record, bank: bound.banks[bankRef.id], predictionBankRef: { id: bankRef.id, sha256: bankRef.sha256 } };

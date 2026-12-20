@@ -23,7 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { workshopFailureText } from "./workshop-tools.js";
 import { getClientSessionId } from "./client-session.js";
-import { inventDraftFieldsForContext } from "./lean-coinvent-context.js?v=futurist-3";
+import { inventDraftFieldsForContext } from "./lean-coinvent-context.js?v=authored-1";
 import {
   apiFetch,
   isClerkReady,
@@ -45,7 +45,7 @@ import {
   sharedVoiceCallFor,
   hangupVoice,
   isVoiceLive,
-} from "./coinventor-voice.js?v=futurist-3";
+} from "./coinventor-voice.js?v=authored-1";
 import {
   beginAssistantSpeech,
   capVoiceHistory,
@@ -54,7 +54,7 @@ import {
   settleVoiceTurn,
   tutorToggleLocked,
   voiceBlocksModeSwitch,
-} from "./voice-context.js?v=futurist-3";
+} from "./voice-context.js?v=authored-1";
 import { VOICE_CHOICES, knownVoiceId } from "./voice-choices.js?v=voice-19";
 import {
   captureHowProvenance,

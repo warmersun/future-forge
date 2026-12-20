@@ -1,0 +1,120 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "companion-maras-robot-shift",
+  "predictionBankId": "mostaque-beyond-tomorrow-2026",
+  "considerations": [
+    {
+      "id": "friday-without-a-cheque",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "A school might owe the crew money for weeks.",
+      "shift": "If a district cuts its office staff, a payment that stalls during an outage could sit until someone has time to chase it down.",
+      "connection": "A desk could be back in a classroom on Monday while Mara is still waiting for Friday’s pay. The crew owes rent for the hours it used even if the school pays late.",
+      "question": "Whose household could afford to wait for the district to catch up?",
+      "sourceIds": [
+        "office-displacement",
+        "online-interruption"
+      ]
+    },
+    {
+      "id": "other-side-of-the-gate",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "More crews might be looking for the same evening work.",
+      "shift": "If other factories cut shifts before workers can get time on the machines, experienced hands could start competing for a few local repair jobs.",
+      "connection": "Mara’s crew has four hours at Larkspur Bend. A crew down the road might have the same skills and a longer list of willing customers, but nowhere to work.",
+      "question": "What might determine which former factory workers still earn a living from desks?",
+      "sourceIds": [
+        "physical-displacement",
+        "scarce-machines"
+      ]
+    },
+    {
+      "id": "first-job-on-the-floor",
+      "revealFrom": 2028,
+      "revealUntil": 2032,
+      "headline": "A school repair could count for more than a reference.",
+      "shift": "As graduate jobs with paid training get harder to find, employers might give more weight to work they can see for themselves.",
+      "connection": "A former student could point to a desk still in use at their old school. A crew member who spent the evening spotting bad frames might have just as much to show for it, yet leave no desk behind.",
+      "question": "Whose skill would a visitor to the classroom notice?",
+      "sourceIds": [
+        "entry-jobs"
+      ]
+    },
+    {
+      "id": "payday-on-the-road-crew",
+      "revealFrom": 2029,
+      "revealUntil": 2032,
+      "headline": "A public job could make a bad repair week easier to bear.",
+      "shift": "If towns hire people who lost factory shifts, some households might have a regular payday again, even during a school holiday.",
+      "connection": "A crew member with a day job could afford a night when nothing fits. After a day on a road crew, they might also be the first person who needs to go home.",
+      "question": "How might a steady wage elsewhere change who turns up for Mara’s evening shift?",
+      "sourceIds": [
+        "jobs-programmes"
+      ]
+    },
+    {
+      "id": "quoted-in-september",
+      "revealFrom": 2029,
+      "revealUntil": 2033,
+      "headline": "A school’s repair allowance might buy less by spring.",
+      "shift": "If prices rise faster than school budgets, a caretaker could open the same catalogue twice in one term and find that the money no longer covers the whole list.",
+      "connection": "The owner has named a price for the robot hour. Mara and the school still face the changing cost of parts, even for a desk they agreed on months ago.",
+      "question": "How might the school and the crew each feel the cost of a price rise before spring?",
+      "sourceIds": [
+        "money-moves"
+      ]
+    },
+    {
+      "id": "familiar-faces",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "One familiar face at school could outlast several suppliers.",
+      "shift": "If public jobs prove steadier than factory work, the same caretaker might still be at the school when families have changed employers several times.",
+      "connection": "A caretaker who remembers which desks lasted could carry that history into the next spending meeting. A crew’s reputation might survive the loss of its factory badge.",
+      "question": "Whose account of an old repair might carry the most weight with a new principal?",
+      "sourceIds": [
+        "public-sector-resilience"
+      ]
+    },
+    {
+      "id": "doorstep-delivery",
+      "revealFrom": 2030,
+      "revealUntil": 2033,
+      "headline": "A trip to the school could become a bigger share of a paid job.",
+      "shift": "If towns limit robots on public streets while factories cut shifts, people who collect and deliver bulky goods may still have a full working day.",
+      "connection": "The broken desks belong to schools scattered around Larkspur Bend. The evening rental clock says little about the hours someone spends getting them through the school doors.",
+      "question": "How much of a desk’s journey might still earn a person a wage?",
+      "sourceIds": [
+        "licensed-work",
+        "physical-displacement"
+      ]
+    },
+    {
+      "id": "desks-before-buildings",
+      "revealFrom": 2031,
+      "revealUntil": 2033,
+      "headline": "New classrooms could open before schools can furnish them.",
+      "shift": "A burst of public construction could give a growing district more rooms than its annual furniture allowance can cover.",
+      "connection": "A stack the caretaker once kept for spare parts might suddenly represent enough seats for a whole class. The school could have a use for every desk and still have only repair money to spend.",
+      "question": "How might the value of a worn desk change between the last day of term and opening day?",
+      "sourceIds": [
+        "new-material-demand",
+        "jobs-programmes"
+      ]
+    },
+    {
+      "id": "who-inherits-the-shift",
+      "revealFrom": 2032,
+      "revealUntil": 2033,
+      "headline": "The next generation might inherit a machine or a search for work.",
+      "shift": "If useful robots remain scarce and costly to buy, a family that owns one could pass on years of rental income along with the keys.",
+      "connection": "Mara’s crew keeps its evening earnings. Even after years of paying rent, the crew has no share of the factory to hand down.",
+      "question": "What might the owner’s children and the crew’s children each be able to count on when they leave school?",
+      "sourceIds": [
+        "scarce-machines",
+        "trend:bt-robot-price:later-optimus"
+      ]
+    }
+  ]
+}

@@ -49,7 +49,6 @@ export const KNOWN_AI_JOB_MODES = new Set([
   "draft-challenge",
   "fill-quest-summary",
   "fact-check-argument",
-  "futurist-consider",
 ]);
 
 /** Design defaults for friends rooms */

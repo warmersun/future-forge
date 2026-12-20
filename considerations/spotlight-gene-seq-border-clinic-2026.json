@@ -1,0 +1,117 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "spotlight-gene-seq-border-clinic-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "someone-else-answers",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "The person who answers may not be the patient",
+      "shift": "As remote visits become common, families who share one phone could start relying on a relative to take every call.",
+      "connection": "Amina might reach a household in minutes while the traveller who asked for privacy is already across the border.",
+      "question": "Whose permission does a familiar voice on the phone imply?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "last-bus",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "A missed bus might cost an hour instead of a day",
+      "shift": "If frequent shuttles run along a busy crossing route, commuters might stop planning the whole day around a single departure.",
+      "connection": "People in the queue could afford to wait longer, while families headed to villages off the route might still have to leave at dawn.",
+      "question": "Who gets time to spare, and who still watches the clock?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "child-interpreter",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "A child might no longer have to interpret for a parent",
+      "shift": "If speech translation works on ordinary phones without a signal, more parents could have private conversations in their own language.",
+      "connection": "Amina might hear concerns that a parent would never ask a child to repeat aloud.",
+      "question": "Whose account of the crossing has been missing from the conversation?",
+      "sourceIds": [
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "overnight-stop",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "A crossroads could become a place to spend the night",
+      "shift": "If local councils can open temporary housing near the border, families might pause together instead of splitting up to find a bed.",
+      "connection": "An overnight stay near Crossing Clinic 7 could make the morning queue look much more like yesterday’s queue.",
+      "question": "Does a longer line mean more arrivals or fewer people forced to leave?",
+      "sourceIds": [
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "two-queues",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "Fast lanes might leave a slower queue behind",
+      "shift": "If neighbouring towns start recognising the same digital identity, regular commuters might cross in minutes while newcomers wait to prove who they are.",
+      "connection": "The people Amina sees waiting longest might also be the least likely to have a permanent address.",
+      "question": "Who would disappear from a count based on registered travellers?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "paid-for-elsewhere",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "A town across the border might start paying for a seat here",
+      "shift": "If towns pool emergency funds, one council could help pay for shelter on the other side rather than bringing every family back home.",
+      "connection": "People waiting near the clinic might now answer to two different councils about how long they can stay.",
+      "question": "Which town counts a family sleeping on the far side of the crossing?",
+      "sourceIds": [
+        "shared-response-funds-2030",
+        "modular-shelter-2030"
+      ]
+    },
+    {
+      "id": "familiar-face",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A trusted voice could travel farther than a familiar face",
+      "shift": "If remote appointments become ordinary, travellers might keep seeing someone from home long after moving on.",
+      "connection": "A family could leave Amina’s queue and still speak to someone they trust that afternoon.",
+      "question": "When does leaving the queue mean the family has found help elsewhere?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "quiet-hours",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Cheap translation might still have opening hours",
+      "shift": "If people can afford automated translation but not the data or electricity to run it all day, conversations could cluster around places with charging points.",
+      "connection": "Two travellers with identical phones might have very different chances of understanding Amina after dark.",
+      "question": "What does it cost to keep a conversation going until morning?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "before-the-storm",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "A warning could move the rush to the previous evening",
+      "shift": "If neighbouring districts share storm warnings, bus companies might bring departures forward before a road closes.",
+      "connection": "The crossing could empty before dawn just when Amina expects to see the most people.",
+      "question": "Would a quiet morning mean fewer travellers needed help?",
+      "sourceIds": [
+        "global-early-warning-mesh-2032"
+      ]
+    }
+  ]
+}

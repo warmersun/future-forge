@@ -26,7 +26,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { boardForWire } from "../board/board-state.js?v=plain-1";
-import { normalizeMission } from "../mission-normalize.js";
+import { normalizeMission } from "../mission-normalize.js?v=authored-1";
 import { prepareRunWorld } from "../sim/run-world.js";
 import { parseCompanion } from "../companion.js";
 import { legacyWorldUnresolved } from "../companion-context.js";
@@ -99,6 +99,8 @@ export function slimMissionForContinue(m) {
   if (!m?.id) return null;
   return {
     id: m.id,
+    ...(m.considerationDeck && (!m.packageRef || m.runWorld?.trust === "local-import")
+      ? { considerationDeck: structuredClone(m.considerationDeck) } : {}),
     ...(m.packageRefError ? { packageRefError: m.packageRefError } : {}),
     ...(m.predictionsBankError ? { predictionsBankError: m.predictionsBankError } : {}),
     ...(m.predictionBankId != null ? { predictionBankId: structuredClone(m.predictionBankId) } : {}),
@@ -169,6 +171,10 @@ export function snapshotForWire(raw) {
   if (play?.mission?.id) play.mission = slimMissionForContinue(play.mission);
   const officialRef = play?.mission?.runWorld?.trust === "local-import"
     ? null : play?.packageRef || play?.mission?.packageRef;
+  if (Array.isArray(play?.considerations)) {
+    play.considerations = play.considerations.map(row => row?.scenario?.sourceId
+      ? { entryId: row.entryId, introducedYear: row.introducedYear, trigger: row.trigger } : row);
+  }
   if (officialRef) {
     play.packageRef = structuredClone(officialRef);
     delete play.predictionsBank;

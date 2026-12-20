@@ -130,7 +130,6 @@ import {
   reasoningEffortForCoInvent,
   worldClockContext,
   activeConsiderationsContext,
-  hasFuturistCandidates,
   WORLD_CLOCK_TIMING_LINE,
   WORLD_CLOCK_CONTEXT_LINE,
   CONSIDERATIONS_CONTEXT_LINE,
@@ -1850,19 +1849,6 @@ async function handleCoInvent(body, opts = {}) {
     }
   }
 
-  if (mode === "futurist-consider" && !hasFuturistCandidates(context)) {
-    const empty = {
-      source: "local",
-      consideration: null,
-      exhausted: true,
-      totalRemaining: 0,
-    };
-    return stampDeveloperLlm(
-      empty,
-      coInventLlm(composeCoInventCall(body), { sent: false, rawOutput: "", note: "exhausted" })
-    );
-  }
-
   let client = await getClient();
   if (!client) {
     if (!allowLocal) {
@@ -3421,6 +3407,8 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const tutorOn = Boolean(body?.tutor || body?.context?.tutorMode);
       const mode = body?.mode || "chat";
+      // Stale clients must not fall through to chat or spend a model turn.
+      if (mode === "futurist-consider") return sendJson(res, 410, { error: "considerations_are_authored" });
       const useJev = requestUsesJev(body);
       if (useJev && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
         return sendJson(res, 403, {
@@ -3643,6 +3631,9 @@ if (roomManager) {
       delete body.quotaGrant;
     }
     const mode = body?.mode || "chat";
+    if (mode === "futurist-consider") {
+      throw Object.assign(new Error("Considerations are authored."), { status: 410, code: "considerations_are_authored" });
+    }
     const useJev = requestUsesJev(body);
     if (useJev && !DECISIONS_API_ALLOWED_MODES.has(mode)) {
       throw Object.assign(

@@ -19,10 +19,13 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { packageRevision } from "../package-identity.js";
 import { packageObjectKey } from "./package-paths.mjs";
+import { createPackageRegistry, loadVerifiedPackage, resolveLocalPackage } from "./quest-package-resolver.mjs";
 import { createHostedPackageResolver, createHostedPackageResolverFromEnv, createApprovedRemoteObjectReader, readHostedPackageRelease } from "./hosted-package-resolver.mjs";
 import { createPublicRoutes } from "../../portal/functions/public-routes.mjs";
 import { createPublicBankReader } from "./loose-quest-release.mjs";
@@ -31,7 +34,7 @@ import { resolveStartPackageBinding, resolveRunPackageBinding } from "./run-pack
 
 const json = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
 const hash = (body) => createHash("sha256").update(body).digest("hex");
-function fixture(label = "Original", withLinks = false) {
+function fixture(label = "Original", withLinks = false, editMembers) {
   const prefix = "private";
   const template = json("../../test/fixtures/quests/companion-moonshots-304.json");
   const members = {};
@@ -64,6 +67,7 @@ function fixture(label = "Original", withLinks = false) {
   members["assets/binary.bin"] = Buffer.from([0, 255, 128, 13, 10]);
   if (withLinks) members["assets/chart.png"] = Buffer.from([137, 80, 78, 71, 255, 128]);
   if (withLinks) members["lessons/start.html"] = Buffer.from("<!doctype html><h1 id='begin'>Lesson</h1>");
+  editMembers?.(members);
   const hashes = Object.fromEntries(Object.entries(members).map(([name, body]) => [name, `sha256:${hash(body)}`]));
   const schema = "future-forge.quest-package/v2";
   const revision = packageRevision(schema, "test-worlds", Object.entries(hashes).map(([path, digest]) => ({ path, digest })), hash);
@@ -82,6 +86,83 @@ function setup(f = fixture(), options = {}) {
 }
 const guest = { enabled: true, signedIn: false };
 const signed = { enabled: true, signedIn: true, userId: "user_test" };
+
+const sidecar = "considerations/kiln-ferry-test.json";
+function deck(harbor = false) {
+  return { schema: "future-forge.considerations/v1",
+    questId: harbor ? "harbor-clock-test" : "kiln-ferry-test",
+    predictionBankId: harbor ? "harbor-clock-bank" : "kiln-ferry-bank",
+    considerations: [{ id: "night-shift", revealFrom: 2027, revealUntil: 2032,
+      headline: harbor ? "Paid harbor shift" : "Ferry shift", shift: "Fewer night crews might buy coffee at dawn.",
+      connection: "The café depends on early customers.", question: "Who else might arrive at dawn?",
+      sourceIds: [harbor ? "trend:harbor-tide-sensors:harbor-tide-due-2027" : "kiln-ferry-due-2026"] }] };
+}
+function withDecks(members) {
+  members[sidecar] = Buffer.from(`${JSON.stringify(deck(), null, 2)}\n`);
+  const path = "quests/harbor-clock-test.json";
+  members[path] = Buffer.from(JSON.stringify({ ...JSON.parse(members[path]), considerationDeck: deck(true) }));
+}
+
+test("hosted sidecar and inline considerations are pinned, selected and gated on cache hits", async () => {
+  const f = setup(fixture("Original", false, withDecks));
+  const key = packageObjectKey(f.prefix, f.ref, sidecar);
+  const bytes = Buffer.from(f.files[key]);
+  const first = await f.resolver.resolve({ ...f.ref, considerationDeck: deck(true) });
+  assert.equal(first.ok, true, first.message);
+  assert.deepEqual(first.record.mission.considerationDeck, deck());
+  assert.doesNotMatch(JSON.stringify(first), /Paid harbor shift/);
+  first.record.mission.considerationDeck.considerations[0].headline = "Forged";
+  assert.deepEqual((await f.resolver.resolve(f.ref)).record.mission.considerationDeck, deck());
+  assert.deepEqual(f.files[key], bytes);
+  const ref = { ...f.ref, questId: "harbor-clock-test" };
+  const paid = await f.resolver.resolve(ref, { identity: signed, entitled: true });
+  assert.deepEqual(paid.record.mission.considerationDeck, deck(true));
+  assert.doesNotMatch(JSON.stringify(paid), /Ferry shift/);
+  const denied = await f.resolver.resolve(ref, { identity: signed, entitled: false });
+  assert.equal(denied.code, "content_required");
+  assert.doesNotMatch(JSON.stringify(denied), /considerationDeck|Paid harbor shift|Ferry shift/);
+  const plain = fixture();
+  Object.assign(plain.files, f.files);
+  plain.catalog = f.catalog;
+  assert.equal((await setup(plain).resolver.resolve(plain.ref)).record.mission.considerationDeck, undefined);
+});
+
+test("missing, altered, malformed or orphan considerations invalidate the whole release", async () => {
+  const f = setup(fixture("Original", false, withDecks));
+  const key = packageObjectKey(f.prefix, f.ref, sidecar);
+  f.files[key] = Buffer.from(JSON.stringify(deck())); // Same JSON, different bytes.
+  assert.equal((await f.resolver.resolve(f.ref)).code, "package_integrity_failed");
+  delete f.files[key];
+  assert.equal((await f.resolver.resolve(f.ref)).code, "package_dependency_missing");
+  for (const [file, value, code] of [[sidecar, "{", "package_integrity_failed"],
+    [sidecar, JSON.stringify(deck(true)), "package_dependency_missing"],
+    ["considerations/missing.json", JSON.stringify(deck()), "package_dependency_missing"]]) {
+    const bad = setup(fixture("Bad", false, members => { members[file] = Buffer.from(value); }));
+    const result = await bad.resolver.resolve({ ...bad.ref, questId: "harbor-clock-test" }, { identity: signed, entitled: true });
+    assert.equal(result.code, code, file);
+    assert.equal(result.record, undefined);
+  }
+});
+
+test("local resolution projects the same verified considerations without rewriting quest files", t => {
+  const f = fixture("Local", false, withDecks);
+  const dir = mkdtempSync(join(tmpdir(), "local-considerations-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const root = packageObjectKey(f.prefix, f.ref);
+  for (const [key, bytes] of Object.entries(f.files)) {
+    const file = join(dir, key.slice(root.length + 1));
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, bytes);
+  }
+  const registry = createPackageRegistry();
+  registry.replaceAll([loadVerifiedPackage(dir)]);
+  const resolved = resolveLocalPackage(registry, f.ref);
+  assert.deepEqual(resolved.record.mission.considerationDeck, deck());
+  assert.deepEqual(resolveLocalPackage(registry, { ...f.ref, questId: "harbor-clock-test" }).record.mission.considerationDeck, deck(true));
+  assert.equal(JSON.parse(readFileSync(join(dir, "quests/kiln-ferry-test.json"))).considerationDeck, undefined);
+  writeFileSync(join(dir, sidecar), JSON.stringify(deck()));
+  assert.throws(() => loadVerifiedPackage(dir), /hash mismatch/);
+});
 
 test("hosted release keeps binary hashes and only selected quest world, immutable cached bytes cannot be changed through results", async () => {
   const f = setup();
@@ -239,14 +320,14 @@ test("loose quest revisions pin exact public bank bytes and recheck access", asy
   const quest = JSON.parse(f.files[packageObjectKey(f.prefix, f.ref, "quests/kiln-ferry-test.json")]);
   const bank = f.files[packageObjectKey(f.prefix, f.ref, "predictions/kiln-ferry-bank.json")];
   const objects = {}; const banks = {}; const urls = [];
-  function release(title, bankBody) {
+  function release(title, bankBody, considerationDeck) {
     const sha256 = hash(bankBody); banks[sha256] = bankBody;
-    const body = Buffer.from(JSON.stringify({ ...quest, title, predictionBankRef: { id: quest.predictionBankId, sha256 } }));
+    const body = Buffer.from(JSON.stringify({ ...quest, title, considerationDeck, predictionBankRef: { id: quest.predictionBankId, sha256 } }));
     const ref = { packageId: "loose-quest", questId: quest.id, revision: `sha256:${hash(body)}` };
     objects[`private/loose-quests/${ref.questId}/${hash(body)}.json`] = body;
     return ref;
   }
-  const old = release("Old", bank);
+  const old = release("Old", bank, deck());
   const newBank = Buffer.from(JSON.stringify({ ...JSON.parse(bank), name: "changed" }));
   const latest = release("New", newBank);
   let entry = { id: quest.id, title: "New", access: "open", storage: "loose-v2", packageRef: latest };
@@ -266,6 +347,11 @@ test("loose quest revisions pin exact public bank bytes and recheck access", asy
   const previous = await resolvePackage(old);
   assert.equal(previous.ok, true, JSON.stringify(previous));
   assert.equal(previous.record.title, "Old");
+  assert.deepEqual(previous.record.mission.considerationDeck, deck());
+  assert.equal((await resolvePackage(latest)).record.mission.considerationDeck, undefined);
+  const badDeck = deck();
+  badDeck.considerations[0].sourceIds = ["harbor-tide-due-2027"];
+  assert.equal((await resolvePackage(release("Wrong source", bank, badDeck))).code, "package_dependency_missing");
   assert.equal(previous.bank.id, quest.predictionBankId);
   assert.match(urls[0], new RegExp(`^https://warmersun\\.com/predictions/${quest.predictionBankId}/[0-9a-f]{64}\\.json$`));
   const routes = createPublicRoutes({ env: {}, loadCatalog: catalog, packageResolver: resolver });
@@ -277,6 +363,7 @@ test("loose quest revisions pin exact public bank bytes and recheck access", asy
     userId: "user_test", loadRun: async () => ({ quest_id: quest.id, packageRef: old }), resolvePackage });
   assert.equal(saved.ok, true, JSON.stringify(saved));
   assert.equal(saved.state.play.mission.title, "Old");
+  assert.deepEqual(saved.state.play.mission.considerationDeck, deck());
   assert.deepEqual(saved.packageRef, old);
   entry = { ...entry, access: "paid" };
   assert.equal((await resolvePackage(old)).ok, false);

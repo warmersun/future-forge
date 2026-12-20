@@ -21,6 +21,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
+import { authoredRecord, selectAuthoredConsideration } from "../authored-considerations.js";
+
 // Exercise the real game handlers, substituting only the browser and network boundaries.
 const game = readFileSync(new URL("../game.js", import.meta.url), "utf8");
 function between(start, end) {
@@ -31,118 +33,70 @@ function between(start, end) {
 }
 
 function session() {
-  const state = { mission: {}, year: 2028, screen: "workshop", considerations: [] };
-  const requests = [], scores = [], notices = [], cards = [], timers = new Set();
-  let locked = false;
+  const cards = [2026, 2027, 2028, 2029].map((year) => ({
+    id: `card-${year}`, revealFrom: 2026, revealUntil: year, sourceIds: ["shared"],
+    headline: `Card ${year}`, shift: "Work might move.", connection: "Buses might be empty.", question: "Who travels?",
+  }));
+  const state = { mission: { collapseYear: 2030, considerationDeck: { considerations: cards } },
+    year: 2026, screen: "workshop", considerations: [] };
+  const scores = [], shown = [], log = [];
   const pathwayWorkshop = {
+    setActiveConsiderations(ids) { state.ids = ids; },
     refreshAfterYearChange({ previousYear }) {
       scores.push({ previousYear, year: state.year, ids: [...(state.ids || [])] });
     },
   };
   const env = {
-    state, pathwayWorkshop, storyRunGeneration: 1,
-    ensurePathwayWorkshop: () => pathwayWorkshop,
-    isFuturistPanelAllowed: () => true,
-    shouldAutoTriggerFuturist: () => true,
-    countRemainingConsiderationCandidates: () => 3,
+    state, pathwayWorkshop, storyRunGeneration: 1, authoredRecord, selectAuthoredConsideration,
+    ensurePathwayWorkshop: () => pathwayWorkshop, collapsed: () => false,
+    mpBridge: () => null, hotseatBridge: { isHotseat: () => false }, roomBridge: { isRoom: () => false },
     isConsiderationsModalOpen: () => false,
-    setFuturistBlockingWait: (v) => { locked = v; },
-    trackPuzzleAi: (work) => work(),
-    apiCoInventRequest: (mode, _, extra) => new Promise((resolve) => {
-      requests.push({ mode, ...extra, answer: (entryId) => resolve({ consideration: { entryId } }) });
-    }),
-    setTimeout(fn, ms) {
-      assert.equal(ms, 45000);
-      timers.add(fn);
-      return fn;
-    },
-    clearTimeout: (fn) => timers.delete(fn),
     dispatchSim(type, { consideration }) {
       assert.equal(type, "add_consideration");
-      if (state.considerations.some((c) => c.entryId === consideration.entryId)) return { ok: true, events: [] };
       state.considerations.push(consideration);
       return { ok: true, events: [{ type: "consideration_added", consideration }] };
     },
-    syncConsiderationsToBoard() { state.ids = state.considerations.map((c) => c.entryId); },
-    renderFuturistCard: (card) => cards.push(card.entryId),
-    flashToast: (message) => notices.push(message),
-    $: () => null,
-    scheduleAiTimingAssess() {}, paintFuturistConsiderations() {}, appendCaptainLog() {}, scheduleCloudRunState() {},
+    renderFuturistCard: (card) => shown.push(card.entryId), appendCaptainLog: row => log.push(row),
+    scheduleAiTimingAssess() {}, paintFuturistConsiderations() {}, scheduleCloudRunState() {},
   };
   const handlers = new Function(...Object.keys(env), `
-    let futuristGen = 0, futuristBusy = false, futuristController = null;
-    ${between("const TIMED_WORKSHOP_MODES", "async function apiCoInventRequest(")}
-    ${between("function invalidateFuturistScan(", "function closeLobbyDialog(")}
+    ${between("function activeConsiderationIds(", "function dismissFuturistCard(")}
+    ${between("function summonFuturistConsideration(", "function closeLobbyDialog(")}
     ${between("async function refreshCalendarAssessments(", "function liveRules(")}
-    return { ask: summonFuturistConsideration, advance: refreshCalendarAssessments, cancel: invalidateFuturistScan };
+    return { ask: summonFuturistConsideration, advance: refreshCalendarAssessments, visible: isFuturistPanelAllowed };
   `)(...Object.values(env));
-  return { ...handlers, state, requests, scores, notices, cards, timers, locked: () => locked };
+  return { ...handlers, state, scores, shown, log };
 }
 
 describe("Futurist turn ordering", () => {
-  it("grounds the next assessment without rescoring or displaying a duplicate on manual Ask", async () => {
+  it("reveals synchronously before annual scoring even on an empty board, without consuming future slots", async () => {
     const h = session();
-    for (let i = 0; i < 2; i++) {
-      const ask = h.ask();
-      h.requests[i].answer("remote-work");
-      await ask;
+    assert.equal(h.visible(), true);
+    assert.equal(h.ask().entryId, "card-2026");
+    assert.equal(h.ask(), null);
+    assert.equal(h.scores.length, 0);
+    h.state.year = 2027;
+    await h.advance(2026);
+    assert.deepEqual(h.scores, [{ previousYear: 2026, year: 2027, ids: ["card-2026", "card-2027"] }]);
+    assert.equal(h.ask({ trigger: "auto" }), null);
+    h.state.year = 2029;
+    await h.advance(2027);
+    assert.deepEqual(h.shown, ["card-2026", "card-2027", "card-2029"]);
+    assert.equal(h.log.length, 3);
+    assert.equal(h.ask(), null);
+    assert.doesNotMatch(game, /["']futurist-consider["']/);
+  });
+
+  it("hides the feature without a deck, in tutorials and in multiplayer, but still assesses the year", async () => {
+    for (const disable of [s => delete s.mission.considerationDeck, s => s.mp = {}, s => s.tutorialRun = true]) {
+      const h = session();
+      disable(h.state);
+      assert.equal(h.visible(), false);
+      assert.equal(h.ask(), null);
+      h.state.year++;
+      await h.advance(2026);
+      assert.equal(h.scores.length, 1);
+      assert.deepEqual(h.shown, []);
     }
-    assert.deepEqual(h.cards, ["remote-work"]);
-    assert.deepEqual(h.state.ids, ["remote-work"]);
-    assert.deepEqual(h.scores, []);
-    assert.equal(h.timers.size, 0);
-    await h.advance(2027, false);
-    assert.deepEqual(h.scores, [{ previousYear: 2027, year: 2028, ids: ["remote-work"] }]);
-  });
-
-  it("waits for the scan and assesses the destination year only once", async () => {
-    const h = session();
-    const step = h.advance(2026);
-    assert.equal(h.locked(), true);
-    assert.equal(await h.ask(), null);
-    assert.deepEqual(h.scores, []);
-    assert.equal(h.requests.length, 1);
-    assert.equal(h.requests[0].trigger, "auto");
-    h.requests[0].answer("shuttles");
-    await step;
-    assert.deepEqual(h.scores, [{ previousYear: 2026, year: 2028, ids: ["shuttles"] }]);
-    assert.equal(h.locked(), false);
-  });
-
-  it("times out an uncooperative transport, unlocks, and ignores late answers without retrying", async () => {
-    const h = session();
-    const step = h.advance(2027);
-    for (const fire of h.timers) fire();
-    await step;
-    assert.equal(h.timers.size, 0);
-    assert.equal(h.requests[0].signal.aborted, true);
-    assert.match(h.notices[0], /timed out/);
-    assert.equal(h.locked(), false);
-    assert.deepEqual(h.scores, [{ previousYear: 2027, year: 2028, ids: [] }]);
-    assert.equal(h.requests.length, 1);
-    const retry = h.ask();
-    h.requests[0].answer("late");
-    h.requests[1].answer("fresh");
-    await retry;
-    assert.deepEqual(h.cards, ["fresh"]);
-    assert.equal(h.scores.length, 1);
-  });
-
-  it("does not settle or unlock a replacement Quest's request", async () => {
-    const h = session();
-    const step = h.advance(2027);
-    h.cancel();
-    h.state.mission = {};
-    const next = h.ask();
-    await step;
-    assert.equal(h.locked(), true);
-    assert.equal(h.requests[0].signal.aborted, true);
-    h.requests[0].answer("obsolete");
-    h.requests[1].answer("new");
-    await next;
-    assert.deepEqual(h.cards, ["new"]);
-    assert.deepEqual(h.notices, []);
-    assert.deepEqual(h.scores, []);
-    assert.equal(h.locked(), false);
   });
 });

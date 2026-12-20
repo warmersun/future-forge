@@ -32,19 +32,27 @@ Publication validates package integrity/world bindings, strict craft lint, and b
 
 The direct immutable-package publisher requires a verified atomic create/CAS storage adapter for live publication. The split production path instead retains quests in Neon and versioned prediction banks on the predictions Site; see [hosted loose quest resolution](loose-quest-resolution.md) for its deployment and concurrency limits.
 
+## Optional Considerations
+
+For each playable Quest, put a [deck](considerations.schema.json) in `considerations/<quest-id>.json` in a v2 package. Its `questId` and `predictionBankId` must match that Quest and its packaged bank. The sidecar is covered by `manifest.files` and the revision. The delivery copy embeds it as `considerationDeck` on the tile; the raw package remains unchanged. A standalone tile can instead carry that top-level field directly. Never use both forms, put a deck inside `mission`, or attach one to a module wrapper.
+
+Use the [bulk authoring skill](../skills/future-forge-considerations/SKILL.md). Check the staged source with `node scripts/validate-considerations.mjs <srcdir> --pack-v2`. Add `--require-all` for a batch where each playable member should have a deck. This checks playable year coverage as well as references. A Quest with no deck plays normally without the Futurist. The game never generates missing cards.
+
 ## Layout
 
 A source directory and the zip use the same paths. `pack` writes `manifest.json`; you do not.
 
 ```text
 quests/<quest-id>.json          one or more tiles; the file name is the id
+predictions/<bank-id>.json      complete calendar for each bank in v2
+considerations/<quest-id>.json optional v2 deck for a playable tile
 lessons/<folder>/index.html     zero or more lesson folders, as served at /lessons/<folder>/
 lessons/<folder>/NN-*.html
 lessons/<folder>/illustrations/…
 assets/…                        optional quest assets
 ```
 
-Only `quests/`, `lessons/`, and `assets/` are allowed in v1; v2 also permits `predictions/`. Quest JSON sits directly in `quests/`, not in a subdirectory. Lesson folder names are lowercase slugs and do not have to match the quest id (`cells-already-know` can belong to `spotlight-synbio-harborlane-rehab-2026`).
+Only `quests/`, `lessons/`, and `assets/` are allowed in v1; v2 also permits `predictions/` and `considerations/`. Quest JSON sits directly in `quests/`, not in a subdirectory. Lesson folder names are lowercase slugs and do not have to match the quest id (`cells-already-know` can belong to `spotlight-synbio-harborlane-rehab-2026`).
 
 Two shapes, one format:
 

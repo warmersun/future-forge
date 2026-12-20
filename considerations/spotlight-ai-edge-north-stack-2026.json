@@ -1,0 +1,120 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "spotlight-ai-edge-north-stack-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "the-exam-waiting-list",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "The longest wait might come after the studying is over.",
+      "shift": "If adults can practise more often but only a person can certify them, the queue for an exam date could stretch past the closing date for a job.",
+      "connection": "Omar’s learners need a certificate. Someone ready to sit the exam tonight could spend another month on the folding chairs just to keep from forgetting what they learned.",
+      "question": "What might another month of waiting cost a learner who already knows the material?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "harder-forms-at-the-table",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "The forms left on Omar’s table could take all evening.",
+      "shift": "As employers handle ordinary applications automatically, the people still asking for help might be those whose work histories never fit the standard boxes.",
+      "connection": "A learner with gaps in paid work may need to talk about years spent caring for a relative. Omar could see fewer forms in a night and hear much longer stories.",
+      "question": "What might a count of finished applications miss about the work in this room?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "an-evening-of-their-own",
+      "revealFrom": 2026,
+      "revealUntil": 2030,
+      "headline": "Some carers could have a regular evening to study again.",
+      "shift": "Where a family can attend a routine appointment from home, a relative who normally travels along might get back the hours between the end of work and supper.",
+      "connection": "That relative could reach North Stack in time for the start of a lesson. A neighbour who still makes the trip across town might arrive just as Omar puts the chairs away.",
+      "question": "Whose absence from night school might say more about a family timetable than a fear of the warden?",
+      "sourceIds": [
+        "telemedicine-default-2028",
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "a-credential-that-travels",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "An old certificate might count in a new city.",
+      "shift": "If cities accept one another’s records, some workers who move could prove their qualifications without sitting the same exam again.",
+      "connection": "A new arrival might stop coming to North Stack for exam practice and still have questions about the rights that come with a new job. Those are the questions the warden’s visit made hardest to ask.",
+      "question": "How might the need for night school change after a learner gets credit for past work?",
+      "sourceIds": [
+        "urban-digital-id-2030"
+      ]
+    },
+    {
+      "id": "counting-empty-chairs",
+      "revealFrom": 2027,
+      "revealUntil": 2031,
+      "headline": "A funder might know where the money went but much less about who came.",
+      "shift": "As public accounts become easier to inspect and more people expect their visits to stay private, residents might welcome a public receipt and object to a public roll of names.",
+      "connection": "At North Stack, three learners left after one question drew attention. A tidy account of spending on paper and toner could tell a very different story from the attendance sheet.",
+      "question": "What might each record leave a funder guessing about the empty chairs?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "the-price-of-a-quiet-hour",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A private hour of study could become a household expense.",
+      "shift": "Even if study help gets cheaper, families that share one device may still have to choose who gets the screen after supper.",
+      "connection": "The secondhand laptop at North Stack might be the only one a learner can borrow outside the family. A question they would never ask at home may be just as hard to ask in a crowded room.",
+      "question": "Who gets to finish a difficult question without someone else waiting for a turn?",
+      "sourceIds": [
+        "universal-basic-compute-2031",
+        "trend:local-inference:edge-inference-2027"
+      ]
+    },
+    {
+      "id": "late-shift-passengers",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "The last ride home might start shaping the class.",
+      "shift": "If cities run more evening shuttles on busy routes, shift workers near a stop could take a later job and still get home.",
+      "connection": "A learner who used to come straight to North Stack after work might take the extra paid hours instead. Another could finally stay for a whole lesson without losing a ride.",
+      "question": "How might the same new timetable fill one folding chair and empty another?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "when-the-lights-stay-on",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Families might start counting on an uninterrupted evening.",
+      "shift": "If long outages grow less common in better served districts, employers there might begin expecting job forms back by morning.",
+      "connection": "A deadline set across town could expire while Omar’s corridor is still dark. Learners who lose the same evening to a blackout could lose a job interview along with it.",
+      "question": "How much time does an overnight deadline really give a North Stack applicant?",
+      "sourceIds": [
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "a-neighbours-word",
+      "revealFrom": 2030,
+      "revealUntil": 2031,
+      "headline": "Neighbours might hear about a closure before the official notice arrives.",
+      "shift": "Where residents regularly pass along local warnings, people may begin to put more faith in a familiar neighbour’s word than in a delayed city announcement.",
+      "connection": "One learner’s account of a visit from the warden could shape a whole block’s opinion of Omar’s room. A former student’s account of a quiet term might travel just as far.",
+      "question": "Whose story might a newcomer believe before deciding to climb those stairs?",
+      "sourceIds": [
+        "mesh-offline-2027",
+        "global-early-warning-mesh-2032"
+      ]
+    }
+  ]
+}

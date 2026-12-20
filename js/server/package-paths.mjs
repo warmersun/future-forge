@@ -57,13 +57,15 @@ export function packageObjectKey(prefix, ref, rel = "") {
   return key;
 }
 
-/**
- * Refuse a file path that leaves the catalog origin or the storage prefix.
- * @param {string} root
- * @param {string} file
- */
+/** Sidecars have no manifest index. Only the exact member name selects a quest. */
+export function considerationQuestId(name) {
+  const id = /^considerations\/([^/]+)\.json$/.exec(name)?.[1];
+  return id && PACKAGE_REF_RE.test(id) ? id : "";
+}
+
 export function safePackageMember(name) {
   return typeof name === "string" && !!name &&
+    (!/^considerations(?:\/|$)/i.test(name) || !!considerationQuestId(name)) &&
     !/[\\\\%?#:\u0000-\u001f\u007f]/.test(name) &&
     !name.split("/").some((part) => !part || part === "." || part === "..");
 }

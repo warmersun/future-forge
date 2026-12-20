@@ -1010,16 +1010,6 @@ export function renderOntologyBoard(view) {
       })()
     : "";
 
-  const futuristBanner =
-    view?.futurist?.visible && view?.futurist?.busy && !view?.decisionsApiOnly
-      ? `<div class="ontology-summon-banner is-futurist" data-futurist-board-banner role="status" aria-live="polite">
-          <span class="ontology-spinner" aria-hidden="true"></span>
-          <div class="ontology-summon-copy">
-            <strong>✦ The Futurist</strong> is scanning the horizon…
-          </div>
-        </div>`
-      : "";
-
   const nums = isProblemFirst
     ? { problem: 1, pathway: 2, use: 3, tech: 4 }
     : { tech: 1, use: 2, pathway: 3, problem: 4 };
@@ -1142,17 +1132,9 @@ export function renderOntologyBoard(view) {
             : ""
         }
         ${
-          view?.futurist?.visible && !view?.decisionsApiOnly
-            ? `<button type="button" class="ontology-mini-btn is-considerations${view.futurist.busy ? " is-busy" : ""}" data-action="open-considerations" title="${escapeHtml(
-                view.futurist.busy
-                  ? "The Futurist is scanning the horizon…"
-                  : "View Considerations and ask the Futurist (0 Moves)"
-              )}">✦ Considerations${
-                view.futurist.busy
-                  ? ` <span class="ontology-considerations-busy" aria-hidden="true">…</span>`
-                  : view.futurist.count > 0
-                    ? ` <span class="ontology-considerations-count">${view.futurist.count}</span>`
-                    : ""
+          view?.futurist?.visible
+            ? `<button type="button" class="ontology-mini-btn is-considerations" data-action="open-considerations" title="View Considerations and ask the Futurist (0 Moves)">✦ Considerations${
+                view.futurist.count > 0 ? ` <span class="ontology-considerations-count">${Number(view.futurist.count)}</span>` : ""
               }</button>`
             : ""
         }
@@ -1161,7 +1143,6 @@ export function renderOntologyBoard(view) {
     </div>
     ${wishBanner}
     ${summonBanner}
-    ${futuristBanner}
     <div class="ontology-lanes-scroll" data-lanes-scroll>
     <div class="ontology-lanes-stage${highlight && !wbOpen ? " has-chain-highlight" : ""}${wbOpen ? " is-workbench-open" : ""}${isProblemFirst ? " is-problem-first" : ""}" data-lanes-stage>
       <svg class="ontology-wires" viewBox="0 0 1000 800" aria-hidden="true">${wbOpen ? "" : renderFallbackWires(wires, pathways, crises, highlight, "base", isProblemFirst)}</svg>

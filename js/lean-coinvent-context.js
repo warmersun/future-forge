@@ -23,7 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { crisisRoleKeys } from "./board/crisis-delta.js";
-import { considerationScenarios, MAX_CONSIDERATIONS } from "./sim/considerations.js?v=futurist-3";
+import { considerationScenarios, MAX_CONSIDERATIONS } from "./sim/considerations.js?v=authored-1";
 
 /**
  * Draft invent fields for conversational co-invent context.
@@ -81,36 +81,6 @@ export function boundedPreviousImpact(raw, year, roles, start = 1) {
     if (Number.isInteger(value) && value >= -2 && value <= 1) crisisDelta[role] = value;
   }
   return Object.keys(crisisDelta).length ? { year: raw.year, crisisDelta } : null;
-}
-
-function shortStrings(raw, count, length) {
-  if (!Array.isArray(raw)) return [];
-  return raw.slice(0, count).filter((v) => typeof v === "string")
-    .map((v) => clipField(v, length)).filter(Boolean);
-}
-
-/** Only the board's player-authored mechanism and wiring, not world facts. */
-export function leanFuturistPathways(raw) {
-  if (!Array.isArray(raw)) return [];
-  return raw.filter((p) => p && typeof p === "object" && !Array.isArray(p))
-    .slice(0, 12)
-    .map((p) => ({
-      ...(p.id ? { id: clipField(p.id, 80) } : {}),
-      ...(p.title ? { title: clipField(p.title, 100) } : {}),
-      howText: clipField(p.howText, 800),
-      techIds: [...new Set(shortStrings(p.techIds, 12, 60))],
-      wiredCrisisIds: shortStrings(p.wiredCrisisIds, 3, 80),
-      wiredCrises: shortStrings(p.wiredCrises, 3, 120),
-      ...(Array.isArray(p.ingredients) ? {
-        ingredients: p.ingredients.filter((ing) => ing && typeof ing === "object")
-          .slice(0, 8)
-          .map((ing) => ({
-            ...(ing.techId ? { techId: clipField(ing.techId, 60) } : {}),
-            ...(ing.title ? { title: clipField(ing.title, 80) } : {}),
-            howText: clipField(ing.howText, 400),
-          })),
-      } : {}),
-    }));
 }
 
 /** Bounded person for a personal quest. World quests send neither focus nor character. */
@@ -181,8 +151,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
   delete rest.runId;
   const consRaw =
     rest.considerationIds !== undefined ? rest.considerationIds : snap.considerationIds;
-  const priorRaw = mode === "futurist-consider" ? rest.priorConsiderations ?? snap.priorConsiderations : null;
-  const considerationIds = boundedConsiderationIds(consRaw, priorRaw);
+  const considerationIds = boundedConsiderationIds(consRaw);
   delete rest.considerationIds;
   const scenarios = considerationScenarios(rest.considerationScenarios ?? snap.considerationScenarios)
     .filter((row) => considerationIds.includes(row.entryId));
@@ -223,45 +192,6 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     ...rest,
     ...personal,
   };
-
-  if (mode === "futurist-consider") {
-    const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();
-    const priorConsiderations = Array.isArray(priorRaw)
-      ? priorRaw
-          .filter((item) => item && typeof item === "object")
-          .slice(-24)
-          .map((item) => {
-            const entryId = String(item.entryId || item.id || "").trim().slice(0, 160);
-            const y = Number(item.year);
-            return {
-              ...(entryId ? { entryId } : {}),
-              ...(Number.isFinite(y) ? { year: y } : {}),
-              headline: clipField(item.headline, 160),
-              connection: clipField(item.connection, 600),
-              question: clipField(item.question, 320),
-            };
-          })
-          .filter((item) => item.entryId || item.headline)
-      : [];
-    const boardPathways = leanFuturistPathways(rest.boardPathways ?? snap.boardPathways);
-    const boardTechRaw = rest.boardTechIds ?? snap.boardTechIds ?? snap.selectedTechIds;
-    const boardTechIds = Array.isArray(boardTechRaw)
-      ? [
-          ...new Set(
-            boardTechRaw.map((id) => String(id || "").trim().slice(0, 60)).filter(Boolean)
-          ),
-        ].slice(0, 24)
-      : [];
-    const trigger = rest.trigger === "auto" ? "auto" : "manual";
-    return {
-      ...base,
-      ...(briefMd ? { briefMd: briefMd.slice(0, 1500) } : {}),
-      priorConsiderations,
-      boardPathways,
-      boardTechIds,
-      trigger,
-    };
-  }
 
   if (mode === "score-pathway") {
     const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();

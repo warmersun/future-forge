@@ -238,7 +238,6 @@ import {
   reasoningEffortForCoInvent,
   worldClockContext,
   activeConsiderationsContext,
-  hasFuturistCandidates,
   WORLD_CLOCK_TIMING_LINE,
   WORLD_CLOCK_CONTEXT_LINE,
   CONSIDERATIONS_CONTEXT_LINE,
@@ -1592,19 +1591,6 @@ async function handleCoInvent(body, opts = {}) {
   const messages = Array.isArray(body.messages) ? body.messages : [];
   const sessionId = clientSessionFromBody(body);
   if (sessionId) usage.touchSession(sessionId);
-
-  if (mode === "futurist-consider" && !hasFuturistCandidates(context)) {
-    const empty = {
-      source: "local",
-      consideration: null,
-      exhausted: true,
-      totalRemaining: 0,
-    };
-    return stampDeveloperLlm(
-      empty,
-      coInventLlm(composeCoInventCall(body), { sent: false, rawOutput: "", note: "exhausted" })
-    );
-  }
 
   let client = await getClient();
   if (!client) {
@@ -3881,6 +3867,8 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readBody(req);
       const mode = body?.mode || "chat";
+      // Stale clients must not fall through to chat or spend a model turn.
+      if (mode === "futurist-consider") return sendJson(res, 410, { error: "considerations_are_authored" });
       const tutorOn = Boolean(body?.tutor || body?.context?.tutorMode);
       turnLatency = createTurnLatency({
         requestId: body?.requestId,

@@ -1,0 +1,153 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "personal-paris-boutique-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "the-dress-already-in-the-wardrobe",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "A wedding guest might wear the same dress twice.",
+      "shift": "If a tutor can walk beginners through a stitch at home as many times as they like, some might finally tackle a hem that has kept a favourite dress in the wardrobe.",
+      "connection": "A regular can love the shape of Camille’s new skirt and go home with a fresh idea for an old one. Camille enjoys seeing what people do with her designs, but that kind of enthusiasm leaves the till empty.",
+      "question": "What might still make a new dress worth the expense for someone who can alter her own?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "a-shopping-trip-by-shuttle",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "A small shop could become a regular stop for people across town.",
+      "shift": "If a frequent shuttle links two neighbourhoods that used to take several changes to reach, a shopper might come back for a second fitting on a lunch break instead of ruling out the trip.",
+      "connection": "Camille knows how her regulars like a waist to sit. A visitor who discovers the boutique on her way to work might have quite different tastes from the people Camille had in mind last season.",
+      "question": "Whose tastes might be missing when Camille’s regulars pick a favourite?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "the-second-owner-looks-at-the-label",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "A second owner might pay more for a dress with a history.",
+      "shift": "If the records used to trace goods for public buyers spread to clothing suppliers, a resale buyer might be able to check where a fabric came from. That could make a costly fabric less of a gamble for the first owner too.",
+      "connection": "Camille likes unusual cloth. A record tied to the actual dress could settle a question about its origin, though the buyer still has to see whether the elbows have gone shiny.",
+      "question": "Which parts of a dress’s value could survive the trip from Camille’s boutique to a stranger’s wardrobe?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "a-sleeve-over-a-sensor",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "A sleeve could decide which dress gets worn.",
+      "shift": "If more people wear a health monitor every day, a close sleeve that catches on an arm sensor could rule out an otherwise favourite dress. Some shoppers may prefer to find out without discussing their health in a shop.",
+      "connection": "The virtual model can raise an arm without feeling a seam press into a sensor. Camille might hear a regular say she prefers the looser sketch and never learn why.",
+      "question": "What private reasons might sit behind an apparently simple choice of cut?",
+      "sourceIds": [
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+      ]
+    },
+    {
+      "id": "a-swatch-before-a-roll",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "The same fabric might be hard to buy twice.",
+      "shift": "If more mills experiment with fibres made by fermentation, early batches may go to several designers as swatches before a mill knows which blends it can afford to keep making.",
+      "connection": "Camille loves trying unfamiliar materials. With money for one sample, she could end up with a dress everyone wants in a cloth she can no longer order. A substitute might hang quite differently from the shoulders.",
+      "question": "What would a customer think she had fallen in love with if the pattern stayed the same and the cloth changed?",
+      "sourceIds": [
+        "trend:fermentation-ingredients:precision-fermentation-2028"
+      ]
+    },
+    {
+      "id": "the-fitting-room-photo",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "Shoppers might draw a sharper line around fitting-room photos.",
+      "shift": "If shops can learn which garments people try on without keeping their pictures, customers may come to expect that privacy everywhere. A request to save a photo might then feel more personal than a request to note a sleeve length.",
+      "connection": "A regular who trusts Camille to pin a neckline might still hesitate to leave a picture of herself behind. Her willingness to look at a virtual model says little about being the model herself.",
+      "question": "Where might a customer draw the line between being remembered and being recorded?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
+      ]
+    },
+    {
+      "id": "a-parcel-instead-of-an-afternoon",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "Friends might compare dresses at home instead of in a fitting room.",
+      "shift": "If booking a collection takes little effort and electric delivery rounds keep fares low, shoppers might gather several dresses at one address for an evening and send most of them back.",
+      "connection": "A dress out for the evening is missing from Camille’s rack even if it comes back spotless. She might never hear the friend who spotted a pulling seam or the one who loved the back.",
+      "question": "What might Camille misread about her customers if she saw only what came back?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "the-colour-that-waits-for-sun",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A customer might wait longer for plum than for black.",
+      "shift": "If mills shift electric dyeing to hours when solar power is cheap, they may fill those hours with large orders first. A small order for an unusual shade might have to wait until another buyer wants it too.",
+      "connection": "Camille may have a date in mind for a collection, but a customer dressing for a wedding has a date she cannot move. A delay at the mill could put the decision in the hands of whoever has the right colour on the rack.",
+      "question": "How might a fixed occasion change what a customer is willing to compromise on?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
+      ]
+    },
+    {
+      "id": "an-ordinary-tuesday-on-the-rack",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "A calmer street might draw a different sort of shopper.",
+      "shift": "If Paris planners can try out traffic changes on a model before moving vehicles off a shopping street, they may make more room for people to linger. Friends on foot might stop to look even when neither came to buy clothes.",
+      "connection": "Camille could spend a busy afternoon talking about all three designs without earning enough to pay herself. A quiet hour with someone who came for a fitting could have a very different result.",
+      "question": "What could a full boutique tell Camille about the street rather than the dresses?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "the-price-of-being-seen",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "A slow connection could leave some shoppers out of the vote.",
+      "shift": "Even if the pictures cost less to make, a shopper with a slow connection may see one look and give up before the rest load. People who can browse all three may have more influence over which styles get made.",
+      "connection": "Camille can afford to cut just one sample. A design that comes last online might be the one her regulars love most when they see the three pictures side by side.",
+      "question": "Whose silence might look like a vote against a design?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "the-last-matching-button",
+      "revealFrom": 2030,
+      "revealUntil": 2031,
+      "headline": "An old dress might outlive its last matching button.",
+      "shift": "If local workshops that make scarce parts also take small orders from tailors, a missing button might be easy to match again. A customer who would have replaced a whole row to hide the gap could keep the detail that drew her to the dress.",
+      "connection": "Camille enjoys giving a dress a detail people remember. A customer might be more willing to wear it every day if losing one button no longer meant spoiling the whole effect.",
+      "question": "How might the ability to repair a distinctive detail change what a shopper dares to buy?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "the-room-where-the-dress-is-made",
+      "revealFrom": 2031,
+      "revealUntil": 2031,
+      "headline": "A designer might have less say over the last few centimetres.",
+      "shift": "If workshops can check routine details against a digital pattern as they work, they might ask designers to approve every measurement before cutting starts. Changing a cuff halfway through could mean losing a place in the production queue.",
+      "connection": "Camille sometimes learns what she wants from the way a customer moves in a dress. Being able to decide late where a cuff should end might matter to her as much as choosing the silhouette in the first place.",
+      "question": "Which decisions would Camille miss most if they all had to be made on paper?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    }
+  ]
+}

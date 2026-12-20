@@ -19,8 +19,9 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /** Browser-safe normalization shared by catalog selection, starts, and Continue. */
 import { GAME, allTechIds, globalById, packRulesForMission } from "./data.js";
-import { CAPS, normalizeMissionPressure, parseResourceOverrides } from "./quest-tile.js";
+import { CAPS, normalizeMissionPressure, parseResourceOverrides } from "./quest-tile.js?v=authored-1";
 import { briefMdFromLivedStory, normalizeBriefBeats } from "./brief-beats.js";
+import { validateConsiderationDeck } from "./authored-considerations.js?v=authored-1";
 import { parseCompanion } from "./companion.js";
 import { parseQuestRules } from "./sim/policy-rules.js";
 import { SCENE_CHAR_CAP } from "./scene-prose.js";
@@ -32,6 +33,10 @@ import { validatePredictionsBank } from "./sim/world-foresight.js";
 // must reject them rather than silently converting a package into legacy play.
 function missionWorldFields(raw) {
   const fields = {};
+  if (raw.considerationDeck) {
+    const { deck } = validateConsiderationDeck(raw.considerationDeck, { questId: raw.id });
+    if (deck) fields.considerationDeck = deck;
+  }
   if (raw.predictionBankId != null) fields.predictionBankId = structuredClone(raw.predictionBankId);
   if (raw.packageRef != null) fields.packageRef = structuredClone(raw.packageRef);
   if (raw.runWorld) {

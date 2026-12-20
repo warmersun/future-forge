@@ -25,6 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { snapshotForWire } from "../cloud/continue.js";
+import { authoredRecord, restoreAuthoredConsiderations } from "../authored-considerations.js";
 import {
   createPathwayBoard,
   migrateToPathwayBoard,
@@ -58,6 +59,33 @@ function buildWorkshopBoard() {
 }
 
 describe("Continue workshop snapshots", () => {
+  it("restores a revealed card from the local Quest deck even after its draw window closes", () => {
+    const card = {
+      id: "one-car", headline: "Some families might give up a car.",
+      shift: "A dependable shuttle could replace the morning drive.",
+      connection: "The second car may not be worth another repair.",
+      question: "Which trips still need a car?", revealFrom: 2026, revealUntil: 2028,
+      sourceIds: ["trend:mapped-autonomy:geofenced-shuttles-2028"],
+    };
+    const mission = {
+      id: "repair-shop", startYear: 2026, collapseYear: 2032,
+      considerationDeck: {
+        schema: "future-forge.considerations/v1", questId: "repair-shop",
+        predictionBankId: "future-forge-default", considerations: [card],
+      },
+    };
+    const record = authoredRecord(card, 2027, "manual");
+    const wire = snapshotForWire({
+      questId: mission.id, year: 2029, board: buildWorkshopBoard(),
+      play: { mission, considerations: [record] },
+    });
+    assert.deepEqual(wire.play.considerations, [{ entryId: card.id, introducedYear: 2027, trigger: "manual" }]);
+    const parsed = parseRunStateBody(wire);
+    assert.equal(parsed.ok, true);
+    const { play, year } = parsed.state;
+    assert.deepEqual(restoreAuthoredConsiderations(play.mission.considerationDeck, play.considerations, year), [record]);
+  });
+
   it("measures a realistic board, private reflection, and Unicode chat lanes in UTF-8 bytes", () => {
     const snapshot = (count, length) => snapshotForWire({
       questId: "unicode-workshop", year: 2028, board: buildWorkshopBoard(),

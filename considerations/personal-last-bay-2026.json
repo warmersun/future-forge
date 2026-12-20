@@ -1,0 +1,155 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "personal-last-bay-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "one-less-car-in-the-driveway",
+      "revealFrom": 2026,
+      "revealUntil": 2027,
+      "headline": "Some families might give up the second car.",
+      "shift": "If a reliable shuttle covers the trip to work, a couple might decide that keeping a car just for the days they go separate ways costs too much. A big repair bill could be the day they decide.",
+      "connection": "The driver who has trusted Luis for twelve years might still want his opinion on a worn suspension. An honest estimate could be the last conversation they have about that car.",
+      "question": "Which trips would still make a second car worth repairing for families near West Alder?",
+      "sourceIds": [
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
+      ]
+    },
+    {
+      "id": "one-signature-for-a-fleet",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "One person could choose the mechanic for a whole fleet.",
+      "shift": "Cheaper batteries could put electric vans within reach of more delivery companies. A company that buys all its vans together might negotiate the repair contract at the same time.",
+      "connection": "Luis might know every driver on a delivery route by name. If the company signs a service contract, even the tire work that falls outside the warranty could go to a shop the drivers have never visited.",
+      "question": "Whose trust would count when a van needs work and the person holding the keys cannot approve the bill?",
+      "sourceIds": [
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+      ]
+    },
+    {
+      "id": "the-first-open-appointment",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "The first open slot might win the booking.",
+      "shift": "If an assistant can check several garages and book a visit in one step, a driver in a hurry might accept the first opening before calling a familiar mechanic.",
+      "connection": "West Alder has the service records and Luis knows which noises worry his regulars. Neither advantage necessarily follows him to a different garage when someone else books the appointment.",
+      "question": "When might a driver wait for Luis even with an earlier appointment across town?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "a-line-for-the-practical-exam",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "The wait for a practical exam could outlast the class.",
+      "shift": "If more mechanics can study electrical theory on their own, more of them may reach the practical test together. A training center still needs qualified people to watch each candidate work safely.",
+      "connection": "Luis knows his way around a gas engine. Until he qualifies for high-voltage work, even a good result on a practice test leaves some paid jobs out of reach. Time waiting for a test counts against his savings if he is between jobs.",
+      "question": "Who could afford a long wait for a place at the workbench?",
+      "sourceIds": [
+        "education-ai-tutor-2027"
+      ]
+    },
+    {
+      "id": "one-more-week-without-the-car",
+      "revealFrom": 2027,
+      "revealUntil": 2029,
+      "headline": "A doctor’s visit from home could buy a driver time.",
+      "shift": "For someone who needs regular checkups, the next clinic visit can set a hard deadline for getting the car back. If some visits move home, a driver might have time to wait for the right part rather than replace the car.",
+      "connection": "A little more time could keep an older car worth fixing after the brand leaves. Luis gets paid by the job, though, and a car waiting for parts can occupy the only lift in the garage near his house.",
+      "question": "What would a week of waiting mean to the owner and to the mechanic?",
+      "sourceIds": [
+        "telemedicine-default-2028"
+      ]
+    },
+    {
+      "id": "less-lifting-in-the-bay",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "A sore shoulder need not end a mechanic’s career.",
+      "shift": "If shops can afford approved machines to lift and position heavy wheels, a mechanic with a sore shoulder might keep working full shifts instead of leaving the shop floor.",
+      "connection": "Luis takes pride in hands-on repairs. Having help with the heaviest part could give him more years at the bench, even if his boss still needs only two mechanics at West Alder.",
+      "question": "Which parts of a long day in the bay would Luis be glad to hand over?",
+      "sourceIds": [
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "the-cost-of-keeping-a-gas-car",
+      "revealFrom": 2028,
+      "revealUntil": 2030,
+      "headline": "A driver’s parking spot could decide when a gas car gets replaced.",
+      "shift": "If cheap daytime solar power reaches workplace chargers, commuters who can plug in on shift may save enough on fuel to switch cars sooner. A neighbor who parks on the street might keep the old engine running for years.",
+      "connection": "Two customers with the same aging sedan could make opposite decisions about a costly engine repair. Luis earns a living from the jobs people approve, not from the average age of cars on the road.",
+      "question": "Where might an engine repair still make more financial sense than a trade-in?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:storage-deployment:battery-cost-slide-2028"
+      ]
+    },
+    {
+      "id": "the-price-of-a-missing-part",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A car could stay on the road for the price of a clip.",
+      "shift": "If local workshops keep making scarce parts after a supply disruption, an owner might find a replacement for a discontinued clip that holds a side window up. A car that lets in the rain could be worth keeping again.",
+      "connection": "For Luis, the difference between a finished job and a car sitting in pieces can be a part worth a few dollars. A nearby workshop would still need the right specifications and permission to make it.",
+      "question": "Which repairs on the departing brand depend more on finding a part than on finding a skilled mechanic?",
+      "sourceIds": [
+        "trend:distributed-spare-parts:agile-microfactories-2031"
+      ]
+    },
+    {
+      "id": "a-shorter-parts-counter-line",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "More repairs could fit between school drop-off and pickup.",
+      "shift": "If parts warehouses can check and dispatch small orders throughout the day instead of waiting for a full batch, parents might get their cars back in time to pick up the kids.",
+      "connection": "A strut that arrives at noon instead of tomorrow could let Luis finish a suspension job and get paid that day. The difference matters most in a household with no spare car.",
+      "question": "Who gains the most from knowing exactly when the car will be ready?",
+      "sourceIds": [
+        "trend:applied-ai-agents:multimodal-agents-2030"
+      ]
+    },
+    {
+      "id": "where-the-miles-pile-up",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "A quieter street could mean more wear on vans one block over.",
+      "shift": "If a city uses traffic models to divert vans away from crowded streets, more drivers could spend their days crossing the same rough stretch of road. Repeated jolts may wear out suspension parts sooner.",
+      "connection": "A driver might blame the last repair when a familiar knock returns. Luis knows what he replaced, but the driver knows what changed on the route.",
+      "question": "What could the two of them learn from finding the same wear on several vans?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "the-edge-of-the-ride-zone",
+      "revealFrom": 2030,
+      "revealUntil": 2031,
+      "headline": "A late shift might keep a car in the family.",
+      "shift": "Even where driverless rides spread, operators might stop at a city boundary or suspend trips in bad weather. A worker who cannot miss a shift outside that boundary may still need a car every night.",
+      "connection": "Giving Luis the keys for an overnight repair could cost that worker a shift’s pay on top of the bill. A busy taxi service downtown might make little difference at the factory gate.",
+      "question": "How much of the real cost of a repair would show up on Luis’s invoice?",
+      "sourceIds": [
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    },
+    {
+      "id": "a-driverless-car-with-no-witness",
+      "revealFrom": 2031,
+      "revealUntil": 2031,
+      "headline": "A mechanic might lose the best witness to a fault.",
+      "shift": "If a driverless car carries different riders all day, nobody may notice a faint rattle getting louder. Fleets that keep only summaries to protect passenger privacy might have little to play back when someone finally reports it.",
+      "connection": "Luis can usually ask a regular whether the noise starts on a cold morning or only in a turn. Finding an intermittent fault without that history could take longer than the repair itself.",
+      "question": "Who bears the cost of tracking down a noise that disappears at the garage?",
+      "sourceIds": [
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
+      ]
+    }
+  ]
+}

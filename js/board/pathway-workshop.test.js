@@ -5058,8 +5058,8 @@ describe("co-inventor workshop actions", () => {
     assert.equal(reconcileCalls, reconcileBefore, "rescoreWiredPathways must not bill AP/stack");
   });
 
-  it("renders the topbar Considerations button with count/busy states, wires open-considerations click, and hides in decisionsApiOnly/tutorial/multiplayer", () => {
-    let toolbarState = { visible: true, count: 0, busy: false };
+  it("shows the authored deck count without blocking, including free solo play; hides without a deck, in tutorials and multiplayer", () => {
+    let toolbarState = { visible: true, count: 0 };
     let openCalls = 0;
     const h = harness({
       api: {
@@ -5083,25 +5083,20 @@ describe("co-inventor workshop actions", () => {
     h.click("open-considerations");
     assert.equal(openCalls, 1, "clicking topbar button invokes openConsiderations()");
 
-    toolbarState = { visible: true, count: 2, busy: false };
+    toolbarState = { visible: true, count: 2 };
     h.ws.paint();
     assert.match(h.root.innerHTML, /ontology-considerations-count">2</);
-
-    toolbarState = { visible: true, count: 2, busy: true };
-    h.ws.paint();
-    assert.match(h.root.innerHTML, /is-considerations is-busy/);
-    assert.match(h.root.innerHTML, /ontology-considerations-busy/);
-    assert.match(h.root.innerHTML, /data-futurist-board-banner/);
-    assert.match(h.root.innerHTML, /The Futurist<\/strong> is scanning the horizon/);
-    // Board interactions are blocked while Futurist is scanning
+    assert.doesNotMatch(h.root.innerHTML, /data-futurist-board-banner|ontology-considerations-busy/);
     h.click("open-considerations");
-    assert.equal(openCalls, 1, "board clicks are ignored while Futurist is busy");
+    assert.equal(openCalls, 2);
 
-    toolbarState = { visible: true, count: 2, busy: false };
+    toolbarState = { visible: false, count: 0 };
     h.ws.paint();
-    assert.doesNotMatch(h.root.innerHTML, /data-futurist-board-banner/);
+    assert.doesNotMatch(h.root.innerHTML, /data-action="open-considerations"/);
+    h.click("open-considerations");
+    assert.equal(openCalls, 2, "a stale click cannot open an absent deck");
 
-    // Hidden in decisionsApiOnly
+    // Reading a deck does not require the conversational provider.
     const hJev = harness({
       decisionsApiOnly: true,
       api: {
@@ -5113,7 +5108,7 @@ describe("co-inventor workshop actions", () => {
       spotlight: { techId: "drones" },
       pressure: { "Clean Water": 3 },
     });
-    assert.doesNotMatch(hJev.root.innerHTML, /data-action="open-considerations"/);
+    assert.match(hJev.root.innerHTML, /data-action="open-considerations"/);
     GAME.decisionsApiOnly = false;
 
     // Hidden in tutorial and multiplayer

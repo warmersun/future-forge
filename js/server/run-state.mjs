@@ -26,6 +26,7 @@ import { boardForWire } from "../board/board-state.js";
 import { parseCompanion } from "../companion.js";
 import { BANK_PIN_MAX_BYTES, isRefId } from "../companion-context.js";
 import { validatePredictionsBank } from "../sim/world-foresight.js";
+import { validateConsiderationDeck } from "../authored-considerations.js";
 import { sanitizeStoredConsiderations } from "../sim/considerations.js";
 import { prepareRunWorld } from "../sim/run-world.js";
 import { validateContinueWorld } from "../cloud/continue.js";
@@ -136,6 +137,10 @@ export function sanitizeMissionStub(raw) {
     if (pinned.error) stub.predictionsBankError = pinned.error;
     else if (!ready.ok) stub.packageRefError = ready.error;
     else stub.runWorld = ready.world;
+  }
+  if (raw.considerationDeck && (!raw.packageRef || stub.runWorld?.trust === "local-import")) {
+    const { deck } = validateConsiderationDeck(raw.considerationDeck, { questId: id, bank: stub.runWorld?.bank });
+    if (deck && !hasInlineData(deck)) stub.considerationDeck = deck;
   }
   if (Array.isArray(raw.crisisRoles)) {
     stub.crisisRoles = raw.crisisRoles.map((x) => clipStr(x, 40)).filter(Boolean).slice(0, 8);
@@ -315,6 +320,12 @@ function hasInlineData(val) {
 }
 
 function sanitizePlayConsiderations(raw) {
+  // Authored saves carry reveal references, not a second copy of every card.
+  // Retain support for legacy full records when round-tripping old snapshots.
+  if (raw.every(row => row?.headline == null)) {
+    return raw.slice(0, 100).filter(row => isRefId(row?.entryId) && Number.isInteger(row.introducedYear))
+      .map(({ entryId, introducedYear, trigger }) => ({ entryId, introducedYear, trigger: trigger === "manual" ? "manual" : "auto" }));
+  }
   const list = sanitizeStoredConsiderations(raw);
   return list.filter((item) => !hasInlineData(item));
 }

@@ -243,15 +243,19 @@ export function sanitizeConsiderationScenario(raw, entryId) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const headline = clipCompleteSentence(raw.headline, CAPS.headline);
   const shift = clipCompleteSentence(raw.shift, 360);
+  const sourceId = raw.sourceId;
+  if (sourceId !== undefined && (typeof sourceId !== "string" || !sourceId.trim() ||
+      sourceId.trim() !== sourceId || sourceId.length > CAPS.id)) return null;
   const ids = raw.supportIds ?? [];
   if (!headline || !shift || !Array.isArray(ids) || ids.length > 2) return null;
   const supportIds = [];
   for (const id of ids) {
     if (typeof id !== "string" || !id.trim() || id.length > CAPS.id ||
-        id.trim() === entryId || supportIds.includes(id.trim())) return null;
+        id.trim() === (sourceId || entryId) || supportIds.includes(id.trim())) return null;
     supportIds.push(id.trim());
   }
-  return { headline, shift, supportIds };
+  const connection = sourceId && clipCompleteSentence(raw.connection, CAPS.connection);
+  return { headline, shift, supportIds, ...(sourceId ? { sourceId } : {}), ...(connection ? { connection } : {}) };
 }
 
 /** Only the scenario travels with the primary ID. Never send saved dates, verdicts or advice. */
@@ -299,16 +303,17 @@ export function resolveActiveConsiderations(considerationIds, bank, questYear, s
   for (const rawId of considerationIds) {
     const id = clip(rawId, CAPS.id);
     if (!id || seen.has(id)) continue;
-    const row = byId.get(id);
+    const scenario = byPrimary.get(id);
+    const row = byId.get(scenario?.sourceId || id);
     if (!row) continue;
     seen.add(id);
-    const scenario = byPrimary.get(id);
     const supports = scenario?.supportIds.map((key) => byId.get(key));
     // A missing dependency invalidates the inference, not the original bank row.
     const hypothesis = supports && supports.every(Boolean) && row.authoredStatus !== "reached"
       ? {
           headline: scenario.headline,
           shift: scenario.shift,
+          ...(scenario.connection ? { connection: scenario.connection } : {}),
           notBefore: Math.max(row.year, ...supports.map((s) => s.year)),
           supportingRows: supports.map((s) => ({
             id: s.entryId, headline: s.headline, year: s.year,
@@ -319,6 +324,7 @@ export function resolveActiveConsiderations(considerationIds, bank, questYear, s
       : null;
     out.push({
       id: row.entryId,
+      ...(scenario?.sourceId ? { cardId: id } : {}),
       ...(hypothesis ? { hypothesis } : {}),
       ...(row.authoredStatus ? { authoredStatus: row.authoredStatus } : {}),
       kind: row.kind,

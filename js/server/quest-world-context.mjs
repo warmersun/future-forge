@@ -23,12 +23,13 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { selectPackageBank } from "../quest-package.js";
-import { boundedConsiderationIds, boundedPreviousImpact, leanFuturistPathways } from "../lean-coinvent-context.js";
+import { boundedConsiderationIds, boundedPreviousImpact } from "../lean-coinvent-context.js";
 import { worldClockContext } from "./fast-eval.mjs";
 import { buildSourceInquiry } from "../companion-context.js";
 import { parsePackageRef } from "./package-paths.mjs";
 import { sourceConstraintText } from "../companion.js";
-import { clipCompleteSentence, considerationScenarios, resolveActiveConsiderations, resolveBankEntryById } from "../sim/considerations.js";
+import { authoredRecord } from "../authored-considerations.js";
+import { considerationScenarios, resolveActiveConsiderations } from "../sim/considerations.js";
 
 const PLAYER_KEYS = [
   "invention", "inventionText", "inventionName", "inventionHow", "inventionImpact",
@@ -40,34 +41,7 @@ const PLAYER_KEYS = [
   "pathwayInvent", "pathwayBoard", "workshop", "pathways", "pressure", "pressureBase", "metricsPending",
   "budget", "will", "ap", "apMax", "focusTechId", "refresh", "avoidTitles",
   "tutorMode", "tutorProgress", "lessonProgress", "toolkit", "storyFace",
-  "considerationIds", "considerationScenarios", "priorConsiderations", "boardPathways", "boardTechIds", "trigger",
 ];
-
-/**
- * Re-hydrate priorConsiderations strictly against the authoritative package bank.
- * Never trusts client-supplied headline, detail, year, or unknown entryIds.
- */
-function sanitizeAuthoritativePriorConsiderations(raw, bank) {
-  if (!Array.isArray(raw) || !bank) return [];
-  const out = [];
-  const seen = new Set();
-  for (const row of raw.slice(-24)) {
-    if (!row || typeof row !== "object") continue;
-    const entryId = String(row.entryId || row.id || "").trim();
-    if (!entryId || seen.has(entryId)) continue;
-    const entry = resolveBankEntryById(bank, entryId);
-    if (!entry) continue;
-    seen.add(entryId);
-    out.push({
-      entryId: entry.entryId || entry.id,
-      year: entry.year,
-      headline: entry.headline,
-      connection: clipCompleteSentence(row.connection, 600),
-      question: clipCompleteSentence(row.question, 320),
-    });
-  }
-  return out;
-}
 
 /**
  * @param {object|null|undefined} clientContext
@@ -175,38 +149,17 @@ export function authoritativeQuestContext(clientContext, resolved) {
     concern: context.concern || context.sourceConcern,
     concerns: context.concerns,
   });
-  if (context.trigger !== undefined) {
-    context.trigger = context.trigger === "auto" ? "auto" : "manual";
-  }
-  if (context.boardPathways !== undefined) {
-    context.boardPathways = leanFuturistPathways(context.boardPathways);
-  }
-  if (context.mode === "futurist-consider" && Array.isArray(context.priorConsiderations)) {
-    // Capture seen IDs before trimming commentary; resolve only against this release.
-    context.considerationIds = boundedConsiderationIds(context.considerationIds, context.priorConsiderations);
-  }
-  const activeConsiderations = resolveActiveConsiderations(
-    context.considerationIds,
-    context.predictionsBank,
-    context.year,
-    context.considerationScenarios
-  );
-  if (context.considerationScenarios !== undefined) {
-    const verifiedSources = new Set(activeConsiderations.filter((row) => row.hypothesis).map((row) => row.id));
-    context.considerationScenarios = considerationScenarios(context.considerationScenarios)
-      .filter((row) => verifiedSources.has(row.entryId));
-  }
-  if (context.considerationIds !== undefined) {
-    context.considerationIds = activeConsiderations.map((row) => row.id);
-  }
-  if (activeConsiderations.length) {
-    context.activeConsiderations = activeConsiderations;
-  }
-  if (context.priorConsiderations !== undefined) {
-    context.priorConsiderations = sanitizeAuthoritativePriorConsiderations(
-      context.priorConsiderations,
-      context.predictionsBank
-    );
+  // A client can identify shown cards, but cannot supply package prose, timing or evidence.
+  // Expiry only limits first reveal: older cards still inform assessments.
+  const cards = mission.considerationDeck?.considerations;
+  if (cards?.length && bank) {
+    const eligible = new Map(cards.filter(card => card.revealFrom <= year).map(card => [card.id, card]));
+    const shown = boundedConsiderationIds(client.considerationIds).filter(id => eligible.has(id));
+    if (shown.length) {
+      context.considerationIds = shown;
+      context.considerationScenarios = considerationScenarios(shown.map(id => authoredRecord(eligible.get(id), year, "auto")));
+      context.activeConsiderations = resolveActiveConsiderations(shown, bank, year, context.considerationScenarios);
+    }
   }
   context.worldClock = worldClockContext(context, {
     predictionsBank: context.predictionsBank,

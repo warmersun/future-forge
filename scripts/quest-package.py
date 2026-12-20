@@ -18,9 +18,9 @@
 
 """Pack, verify, inspect, and unpack a Future Forge quest package (.ffquest).
 
-A package is a zip with manifest.json plus quests/, optional lessons/, and
-optional assets/. One package is either a single quest or one learning-module
-wrapper plus the lesson quests it lists.
+A package is a zip with manifest.json plus quests/, optional lessons/ and
+assets/. V2 adds predictions/ and optional considerations/. One package is
+either a single quest or one learning-module wrapper plus its lesson quests.
 
 Usage:
   python3 scripts/quest-package.py pack <srcdir> [-o out.ffquest] [--no-validate]
@@ -59,7 +59,7 @@ PATHS = {"lessons": "lessons/", "assets": "assets/"}
 # Game-server stills. They are not package files unless the zip actually has them.
 GAME_ASSET_PREFIXES = ("assets/problems/", "assets/quests/")
 TOP_LEVEL_V1 = frozenset({"quests", "lessons", "assets"})
-TOP_LEVEL = TOP_LEVEL_V1 | frozenset({"predictions"})
+TOP_LEVEL = TOP_LEVEL_V1 | frozenset({"predictions", "considerations"})
 MAX_ZIP_ENTRIES = 512
 MAX_ZIP_ENTRY_BYTES = 8_000_000
 MAX_ZIP_TOTAL_BYTES = 32_000_000
@@ -143,7 +143,7 @@ def read_tree_from_dir(src: Path) -> dict[str, bytes]:
             die(f"refusing path {rel}")
         top = rel.split("/", 1)[0]
         if top not in TOP_LEVEL:
-            die(f"unexpected file {rel} (only quests/, lessons/, assets/)")
+            die(f"unexpected file {rel} (allowed folders: {', '.join(sorted(TOP_LEVEL))})")
         tree[rel] = path.read_bytes()
     return tree
 
@@ -423,19 +423,25 @@ def prediction_index(tree: dict[str, bytes]) -> list[dict[str, str]]:
     return rows
 
 
-def run_world_validator(src: Path) -> list[str]:
-    """Call the shared Node bank binder. Not skipped by --no-validate."""
+def run_world_validator(tree: dict[str, bytes]) -> list[str]:
+    """Validate the exact snapshot being hashed, not a second read of the source."""
     script = Path(__file__).resolve().parent / "validate-quest-package.mjs"
     node = shutil.which("node")
     if node is None:
         return ["node is not on PATH; cannot validate package banks"]
     if not script.is_file():
         return [f"missing world validator {script}"]
-    result = subprocess.run(
-        [node, str(script), str(src)],
-        capture_output=True,
-        text=True,
-    )
+    with tempfile.TemporaryDirectory(prefix="ffquest-verify-") as work:
+        for rel, data in tree.items():
+            if rel.startswith(("quests/", "predictions/", "considerations/")):
+                target = Path(work) / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+        result = subprocess.run(
+            [node, str(script), work],
+            capture_output=True,
+            text=True,
+        )
     if result.returncode == 0:
         return []
     detail = (result.stdout or result.stderr or "").strip()
@@ -691,6 +697,15 @@ def check_tree(
     except PackageError as e:
         return {}, e.messages, []
 
+    sidecars = {
+        f"considerations/{q['id']}.json": q for q in quests if q["kind"] == "quest"
+    }
+    has_inline = any(
+        "considerationDeck" in q["tile"] or (
+            isinstance(q["tile"].get("mission"), dict)
+            and "considerationDeck" in q["tile"]["mission"]
+        ) for q in quests
+    )
     for rel in tree:
         if rel == "manifest.json":
             continue
@@ -699,6 +714,14 @@ def check_tree(
         top = rel.split("/", 1)[0]
         if top not in TOP_LEVEL:
             errors.append(f"unexpected file {rel}")
+        if top == "considerations":
+            owner = sidecars.get(rel)
+            if built["version"] != 2:
+                errors.append(f"{rel}: consideration sidecars require a v2 package")
+            elif not owner or owner["tile"].get("id") != owner["id"]:
+                errors.append(f"{rel}: expected considerations/<playable-quest-id>.json")
+            elif "considerationDeck" in owner["tile"]:
+                errors.append(f"{rel}: quest already has an inline considerationDeck")
 
     folders = lesson_folders(tree)
     for folder in folders:
@@ -723,6 +746,11 @@ def check_tree(
     canonical["files"] = files
     if built.get("version") == 2:
         canonical["revision"] = package_revision(SCHEMA_V2, built["id"], files)
+
+    # Apply the same dependency checks on pack, verify, inspect and unpack,
+    # including inline v1 decks. --no-validate only skips the craft validator.
+    if not errors and (built["version"] == 2 or has_inline):
+        errors.extend(run_world_validator(tree))
 
     if manifest is None:
         return canonical, errors, warnings
@@ -825,6 +853,8 @@ def content_tree(tree: dict[str, bytes]) -> dict[str, bytes]:
 def normalize_legacy_urls(tree: dict[str, bytes]) -> None:
     """Turn known production hosts into package paths before hashing."""
     for rel, data in list(tree.items()):
+        if rel.startswith("considerations/"):
+            continue  # Authored sidecars are hashed byte-for-byte.
         if PurePosixPath(rel).suffix.lower() not in TEXT_SUFFIXES:
             continue
         try:
@@ -845,10 +875,6 @@ def cmd_pack(args: argparse.Namespace) -> None:
     canonical, errors, warnings = check_tree(
         tree, None, args.allow_external_lessons, expect_hashes=False
     )
-    if canonical.get("version") == 2 or any(
-        rel.startswith("predictions/") for rel in tree
-    ):
-        errors = list(errors) + run_world_validator(src)
     if not args.no_validate:
         errors = list(errors) + run_validator(src)
     report(errors, warnings)
@@ -887,16 +913,6 @@ def cmd_verify(args: argparse.Namespace) -> None:
     _canonical, errors, warnings = check_tree(
         content_tree(tree), manifest, args.allow_external_lessons, expect_hashes=True
     )
-    if manifest.get("version") == 2:
-        work = Path(tempfile.mkdtemp(prefix="ffquest-verify-"))
-        try:
-            for rel, data in content_tree(tree).items():
-                target = work / rel
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(data)
-            errors = list(errors) + run_world_validator(work)
-        finally:
-            shutil.rmtree(work, ignore_errors=True)
     report(errors, warnings)
     print(f"ok: {manifest.get('id')} ({len(manifest.get('files') or {})} files)")
 
@@ -1034,6 +1050,15 @@ def cmd_unpack(args: argparse.Namespace) -> None:
     projected = dict(tree)
     if args.lesson_root or args.asset_root:
         bind_roots(projected, args.lesson_root or "", args.asset_root or "")
+        # Split delivery retains the projected quest, not a second deck file.
+        for quest in manifest["quests"]:
+            sidecar = f"considerations/{quest['id']}.json"
+            if sidecar not in projected:
+                continue
+            rel = quest["file"]
+            tile = load_json(projected[rel], rel)
+            tile["considerationDeck"] = load_json(projected.pop(sidecar), sidecar)
+            projected[rel] = (json.dumps(tile, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     elif manifest.get("version") == 2:
         print(f"unpacked {manifest.get('id')} raw bytes to {raw_dir}")
         return
@@ -1056,7 +1081,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Future Forge quest package (.ffquest)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    pack = sub.add_parser("pack", help="zip a quests/ lessons/ assets/ directory")
+    pack = sub.add_parser("pack", help="zip a quest package source directory")
     pack.add_argument("srcdir")
     pack.add_argument("-o", "--output", help="output .ffquest path")
     pack.add_argument(

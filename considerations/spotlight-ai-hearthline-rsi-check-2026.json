@@ -1,0 +1,117 @@
+{
+  "schema": "future-forge.considerations/v1",
+  "questId": "spotlight-ai-hearthline-rsi-check-2026",
+  "predictionBankId": "future-forge-default",
+  "considerations": [
+    {
+      "id": "the-night-signature",
+      "revealFrom": 2026,
+      "revealUntil": 2028,
+      "headline": "A night shift could carry a day’s worth of public blame.",
+      "shift": "If people come to expect a named person behind every automated decision, the worker on duty might be the one called to answer for choices made long before the shift began.",
+      "connection": "Imani can stop Job 441. She did not set the pace of the race across the river, yet her name could be the one the council remembers.",
+      "question": "Which decisions might the public think belonged to Imani that she never got to make?",
+      "sourceIds": [
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "a-week-for-an-answer",
+      "revealFrom": 2026,
+      "revealUntil": 2029,
+      "headline": "A week could start to feel like an unreasonable wait.",
+      "shift": "Residents who get permits and bookings confirmed overnight may grow impatient when a public office takes days to answer a more difficult question.",
+      "connection": "Hearthline can finish a run in a night. A resident asking what happened on that shift could read a week of silence as reluctance to answer, even while people are still checking.",
+      "question": "How might the council interpret the delay before anyone knows what happened?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agentic-workflows-2028"
+      ]
+    },
+    {
+      "id": "a-claim-across-the-river",
+      "revealFrom": 2026,
+      "revealUntil": 2030,
+      "headline": "A rival’s announcement could change the race before anyone confirms it.",
+      "shift": "If laboratories compete to claim a breakthrough, officials may invite the first team in the headlines to help set the city’s priorities.",
+      "connection": "Hearthline might finish its review of Job 441 to find the lab across the river already speaking for both floors. The rival could gain a public role even if its claim remains disputed.",
+      "question": "What might a night’s lead be worth at the next council meeting?",
+      "sourceIds": [
+        "trend:applied-ai-agents:agi-labs-2029"
+      ]
+    },
+    {
+      "id": "the-council-receipt",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "Residents might find it easier to question a public contract.",
+      "shift": "If people can follow public spending from the vote to the final payment, a neighbourhood group could discover that two apparently independent offices pay the same supplier.",
+      "connection": "Hearthline needs the council to believe an account of the night run. The financial ties of the person telling that story might matter as much to residents as their title.",
+      "question": "How might learning who pays whom change the weight of a public assurance?",
+      "sourceIds": [
+        "crypto-civic-rails-2028"
+      ]
+    },
+    {
+      "id": "the-day-job",
+      "revealFrom": 2027,
+      "revealUntil": 2031,
+      "headline": "Experienced reviewers might earn more teaching than working nights.",
+      "shift": "As more people learn on their own, employers could compete for the smaller pool of experts trusted to judge when a trainee is ready for responsibility.",
+      "connection": "The people qualified to question a night crew may also be the people a college wants in its classrooms. A week of review at Hearthline could depend on someone with a full teaching schedule.",
+      "question": "Who might still be available to give an independent opinion by morning?",
+      "sourceIds": [
+        "education-ai-tutor-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+      ]
+    },
+    {
+      "id": "the-cost-of-a-second-opinion",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "A few large labs could become the city’s only affordable experts.",
+      "shift": "If the price of computing falls faster than the cost of power and specialist staff, smaller civic groups may still have to borrow expertise from the organisations they question.",
+      "connection": "A councillor seeking another view of Job 441 might hear from a former employee of the lab across the river. That lab has a stake in what happens if Hearthline pauses.",
+      "question": "What might independence mean in a town where most experts have worked on one side of the river or the other?",
+      "sourceIds": [
+        "universal-basic-compute-2031"
+      ]
+    },
+    {
+      "id": "a-quieter-power-meeting",
+      "revealFrom": 2028,
+      "revealUntil": 2031,
+      "headline": "The neighbourhood argument over electricity could change.",
+      "shift": "Where new power supplies stretch further into the evening, residents might worry less about the lights going out and more about whose bill pays for the extra capacity.",
+      "connection": "Hearthline’s fans run through the night. A neighbour can welcome a steadier supply and still question why the civic floor gets a share of it.",
+      "question": "How might a household judge what it gets back for hosting the night run?",
+      "sourceIds": [
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:storage-deployment:grid-storage-hours-2031"
+      ]
+    },
+    {
+      "id": "whose-city-is-in-the-picture",
+      "revealFrom": 2029,
+      "revealUntil": 2031,
+      "headline": "Some neighbourhoods could gain a louder voice at city hall.",
+      "shift": "If the city can put a price on traffic delays and flood damage in some districts but not others, residents with figures to hand may find it easier to win a hearing.",
+      "connection": "When the council weighs the cost of stopping Hearthline, a district with a clear account of what it gains from civic computing could dominate the debate.",
+      "question": "Whose experience of living near the data centre might be missing from that account?",
+      "sourceIds": [
+        "trend:district-operational-twins:digital-twin-city-2031"
+      ]
+    },
+    {
+      "id": "the-prestige-of-waiting",
+      "revealFrom": 2030,
+      "revealUntil": 2031,
+      "headline": "The people who take time to check a claim might gain standing.",
+      "shift": "If research teams announce ideas faster than anyone can confirm them, reporters could start following the few people whose judgments have held up over time.",
+      "connection": "The lab across the river could still finish first. For Imani, a week of review might carry a different public cost if residents are waiting to hear from the reviewer rather than the winner.",
+      "question": "What might count as being ahead to the people who fund Hearthline?",
+      "sourceIds": [
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+      ]
+    }
+  ]
+}

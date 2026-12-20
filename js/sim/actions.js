@@ -47,7 +47,7 @@ import {
   MAX_CONSIDERATIONS,
   cloneConsiderations,
   sanitizeConsiderationRecord,
-} from "./considerations.js?v=futurist-3";
+} from "./considerations.js?v=authored-1";
 
 function paidTechIds(sim) {
   const freeSet = new Set(sim.freeTechIds || []);

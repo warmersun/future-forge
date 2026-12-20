@@ -44,7 +44,6 @@ import { localScrutinyProposals } from "../scrutiny-shared.js";
 import { heuristicConverges, clampPathwayScore } from "../board/evaluate.js";
 import { scopeCrisisScore } from "../board/crisis-delta.js";
 import { predictionsBankForContext, provisionalScenarioTiming, sanitizeSourceInquiry } from "../companion-context.js";
-import { sanitizeFast } from "./fast-eval.mjs";
 
 /** Appended to invent/challenge modeHints when capability truth matters. */
 const GROUNDING_HINT =
@@ -857,10 +856,6 @@ function localCoInvent({ mode, messages, context }) {
 
   if (mode === "fill-quest-summary") {
     return { source: "local", summary: "", proposals: base, teaching: [] };
-  }
-
-  if (mode === "futurist-consider") {
-    return sanitizeFast(mode, null, "local", context);
   }
 
 

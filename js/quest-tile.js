@@ -31,6 +31,7 @@ import {
 import { isSafeBriefImageUrl, normalizeBriefBeats, briefMdShapeIssues } from "./brief-beats.js";
 import { SUMMARY_CAP } from "./quest-summary.js";
 import { parseQuestRules } from "./sim/policy-rules.js";
+import { validateConsiderationDeck } from "./authored-considerations.js?v=authored-1";
 import { parseCompanion } from "./companion.js";
 
 export const QUEST_TILE_SCHEMA = "future-forge.quest-tile/v1";
@@ -711,6 +712,7 @@ export function validateQuestModule(tile, opts = {}) {
   const techIds = new Set(opts.techIds || allTechIds());
   const globalIds = new Set(opts.globalIds || GLOBALS.map((g) => g.id));
 
+  if (tile.considerationDeck !== undefined || tile.mission?.considerationDeck !== undefined) details.push("considerations_require_quest");
   const id = slugId(tile.id || tile.title);
   if (!id) details.push("missing_id");
 
@@ -959,6 +961,7 @@ export function catalogRecordFromValidated(v, extra = {}) {
     placement: v.tile.placement || { mode: "replace-daily" },
     mission,
     tile: { ...v.tile, mission },
+    ...(mission.considerationDeck ? { considerationDeck: mission.considerationDeck } : {}),
     ...(mission.predictionBankId ? { predictionBankId: mission.predictionBankId } : {}),
     ...extra,
   };
@@ -1290,6 +1293,14 @@ export function validateQuestTile(tile, opts = {}) {
     slugId(tile.id || missionIn.id || title) ||
     `imp-${globalId}-${Date.now().toString(36)}`;
 
+  const rawDeck = pickTileOrMissionField(tile, missionIn, "considerationDeck");
+  const checkedDeck = rawDeck === undefined ? null : validateConsiderationDeck(rawDeck, {
+    questId: id, bankId: predictionBankId || "future-forge-default",
+  });
+  if (checkedDeck && !checkedDeck.ok) {
+    return { ok: false, error: "validation_failed", details: checkedDeck.errors };
+  }
+
   const placementMode = String(tile.placement?.mode || "replace-daily");
   const placement = {
     mode: PLACEMENT_MODES.has(placementMode) ? placementMode : "replace-daily",
@@ -1374,6 +1385,7 @@ export function validateQuestTile(tile, opts = {}) {
   }
   if (titleImageUrl) mission.titleImageUrl = titleImageUrl;
   if (companion) mission.companion = companion;
+  if (checkedDeck) mission.considerationDeck = checkedDeck.deck;
   if (predictionBankId) mission.predictionBankId = predictionBankId;
   if (ontology) mission.ontology = ontology;
 
@@ -1418,6 +1430,7 @@ export function validateQuestTile(tile, opts = {}) {
   }
   if (titleImageUrl) normalizedTile.titleImageUrl = titleImageUrl;
   if (companion) normalizedTile.companion = companion;
+  if (checkedDeck) normalizedTile.considerationDeck = checkedDeck.deck;
   if (mission.predictionBankId) normalizedTile.predictionBankId = mission.predictionBankId;
   if (mission.focus === "personal") {
     normalizedTile.focus = "personal";

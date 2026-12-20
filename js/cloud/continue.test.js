@@ -24,7 +24,8 @@ import { parseRunStateBody, RUN_STATE_MAX_BYTES } from "../server/run-state.mjs"
 import { prepareRunWorld } from "../sim/run-world.js";
 import { boardForWire, createEmptyBoard, isBoardEntryPlaced } from "../board/board-state.js";
 import { isPathwayBoard, migrateToPathwayBoard, projectToTiles } from "../board/pathway-model.js";
-import { cloneConsiderations, sanitizeStoredConsiderations } from "../sim/considerations.js";
+import { restoreAuthoredConsiderations } from "../authored-considerations.js";
+import { cloneConsiderations } from "../sim/considerations.js";
 import * as continueModule from "./continue.js";
 import fs from "node:fs";
 
@@ -139,10 +140,13 @@ describe("Continue pathway board and Considerations", () => {
 
   function harness() {
     const state = { mission: { id: "quest-a" }, cloudRunId: "run-a", year: 2026 };
+    state.mission.considerationDeck = { considerations: ["A", "B"].map(id => ({
+      id, revealFrom: 2026, revealUntil: 2027, headline: `Card ${id}`, shift: "Demand could change.", sourceIds: ["ferry"],
+    })) };
     const storage = new Map();
     const localStorage = { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) };
     const deps = { state, localStorage, boardForWire, createEmptyBoard, isBoardEntryPlaced, isPathwayBoard, migrateToPathwayBoard,
-      projectToTiles, cloneConsiderations, sanitizeStoredConsiderations };
+      projectToTiles, cloneConsiderations, restoreAuthoredConsiderations };
     const methods = new Function(...Object.keys(deps), `
       let cloudRunStateTimer = null, restoringMissionBoard = false, focusedTechId = null;
       const console = { warn: (label, error) => { throw error; } };
@@ -190,7 +194,7 @@ describe("Continue pathway board and Considerations", () => {
     const h = harness();
     h.save(8, ["A", "B"]);
     assert.deepEqual(h.resume(board(7, "A"), ["A"]), [8, ["A", "B"]]);
-    assert.deepEqual(h.state.considerations, sanitizeStoredConsiderations(records("A", "B")));
+    assert.deepEqual(h.state.considerations.map(row => row.headline), ["Card A", "Card B"]);
     h.save(7, ["A"], true);
     h.save(1, []);
     assert.equal(h.mirror().board.rev, 8);
