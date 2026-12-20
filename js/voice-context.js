@@ -397,6 +397,8 @@ export function voiceContextFingerprint(context) {
       .join("|"),
     String(c.predictionsBankId || "").trim(),
     c.predictionsBank ? JSON.stringify(c.predictionsBank) : "",
+    // A manual Summon changes grounding without advancing the year or board revision.
+    JSON.stringify(Array.isArray(c.considerationIds) ? c.considerationIds : []),
   ].join("\u0001");
 }
 

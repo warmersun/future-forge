@@ -24099,6 +24099,17 @@ body.ontology-board .ontology-considerations-busy {
 /* Considerations Popup Modal (opened from .ontology-topbar) */
 .modal-backdrop.futurist-considerations-backdrop {
   z-index: 10110;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+}
+
+.futurist-considerations-backdrop::backdrop {
+  background: transparent;
 }
 
 .futurist-considerations-backdrop[hidden] {

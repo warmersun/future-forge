@@ -1,7 +1,15 @@
 # The Futurist & Considerations — Design Summary and Implementation Plan
 
-Status: **Approved design · Ready for implementation**  
+Status: **Implemented on `futurist-considerations` · revised behavior below**
 Scope: **v1 (Solo World & Personal Quests, Grok-only)**
+
+### Revisions that supersede the original plan
+
+- **Ask the Futurist** costs no Moves, Budget or Goodwill. It adds grounding for the next assessment without rerolling an existing score or changing whether the board holds. The Futurist’s question invites reflection; no response is required.
+- **End Turn and Wait** advance the calendar and apply pressure first. If the Quest survives, run at most one eligible scan, then assess wired Pathways for the destination year, not each intervening year. Recheck feasibility selectively for changed capabilities, newly due dependencies and unresolved timing. Show changed effects and their reasons on the board and in the Captain’s Log.
+- A forecast is not present-day capability or demand. Concrete preparation can earn credit for what it achieves now. A changed date, assessment or Consideration is not a player revision and cannot by itself clear a missed Challenger.
+- The scan pauses interaction for up to 45 seconds. A failed scan reports the error, skips the insight and preserves the year. A failed assessment leaves the old effect marked out of date, blocks victory and offers a free retry. A late response cannot update a replacement Quest.
+- The Considerations list opens as a keyboard-accessible dialog. Packaged Quests use the package’s predictions bank; legacy unbound runs retain their pinned bank. Only authored rows, not the Futurist’s interpretation, supply forecast evidence.
 
 ---
 

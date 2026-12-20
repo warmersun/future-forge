@@ -108,6 +108,17 @@ function signed(n) {
   return String(v);
 }
 
+function wireEffect(wire) {
+  if (wire.error || wire.timingUnavailable) return "";
+  if (Number.isFinite(wire.previousDelta)) return `${signed(wire.previousDelta)} → ${signed(wire.delta)}`;
+  return signed(wire.delta);
+}
+
+function wireReason(wire) {
+  const stale = Number.isFinite(wire.staleDelta) ? `Previous effect ${signed(wire.staleDelta)} is out of date. ` : "";
+  return stale + (wire.reason || "");
+}
+
 function roleLabel(role) {
   if (role === "local") return "Here & now";
   if (role === "global") return "Root cause";
@@ -1795,7 +1806,7 @@ function renderCrisisCard(
 
   const wireReads = inbound
     .map((w) => {
-      const delta = signed(w.delta);
+      const delta = wireEffect(w);
       const early = w.state === "early" ? `Too early (~${w.year || ""})` : "";
       const blocked = (w.challengers || []).some((ch) => ch.lamp === "red");
       const deltaCls =
@@ -1858,7 +1869,7 @@ function renderCrisisCard(
           }
           <button type="button" class="ontology-icon-btn is-remove" data-action="unplug" data-wire-id="${escapeHtml(w.id)}" title="Unplug wire" aria-label="Unplug ${escapeHtml(w.pathwayTitle)}">×</button>
         </div>
-        ${w.error ? `<span class="ff-eval-tag is-error">${escapeHtml(w.error)}</span>` : w.reason && !w.pending ? `<span class="ff-eval-tag ${deltaCls}">${escapeHtml(w.reason)}</span>` : ""}
+        ${w.error || w.timingUnavailable ? `<span class="ff-eval-tag is-error">${escapeHtml(wireReason(w))}</span>` : w.reason && !w.pending ? `<span class="ff-eval-tag ${deltaCls}">${escapeHtml(w.reason)}</span>` : ""}
         ${summoningPill}
         ${roadblocks}
       </div>`;
@@ -3499,7 +3510,7 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
     .filter((w) => w.pathwayId === activePw.id)
     .map((w) => {
       const crisis = crises.find((c) => c.id === w.crisisId);
-      const delta = signed(w.delta);
+      const delta = wireEffect(w);
       const early = w.state === "early" ? `Too early (~${w.year || ""})` : "";
       const deltaCls = w.pending
         ? "is-pending"
@@ -3534,11 +3545,11 @@ function renderWorkbenchDeliverStep(view, wb, pathways, crises, wires, enforceWo
             ${crisis?.level != null ? `<span class="ontology-meter-tag">${crisis.level}/5</span>` : ""}
           </div>
           <div class="ff-deliver-score-meta">
-            ${w.pending ? `<span class="ontology-delta-chip is-pending">Scoring…</span>` : delta ? `<span class="ontology-delta-chip ${deltaCls}">${escapeHtml(delta)}</span>` : ""}
+            ${w.error ? `<button type="button" class="btn btn-ghost btn-sm" data-action="retry-score" data-pathway-id="${escapeHtml(w.pathwayId)}">↻ Retry</button>` : w.pending ? `<span class="ontology-delta-chip is-pending">Scoring…</span>` : delta ? `<span class="ontology-delta-chip ${deltaCls}">${escapeHtml(delta)}</span>` : ""}
             <button type="button" class="ontology-icon-btn is-remove" data-action="unplug" data-wire-id="${escapeHtml(w.id)}" title="Unplug from ${escapeHtml(crisis?.name || "crisis")}">×</button>
           </div>
         </div>
-        <p class="ff-deliver-score-reason">${escapeHtml(w.pending ? "Evaluating how this pathway affects this crisis…" : w.reason || early || "Connected.")}</p>
+        <p class="ff-deliver-score-reason">${escapeHtml(w.pending ? "Evaluating how this pathway affects this crisis…" : wireReason(w) || early || "Connected.")}</p>
         ${roadblocks}
       </div>`;
     })

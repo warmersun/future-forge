@@ -1,5 +1,5 @@
 import { listInventionPathways, visionPathwaysFromBoard, reasonsForCrisisTile, pathwayContentFingerprint, pathwayScoreLabel, resolveIslandHow, boardPathwayPanel, boardPathwayReevaluating } from './board/evaluate.js?v=calm-stage-1';
-import { migrateToPathwayBoard, projectToTiles, composePathwayHow, effectiveTiming, formatRdFactor } from './board/pathway-model.js';
+import { migrateToPathwayBoard, projectToTiles, composePathwayHow, effectiveTiming, formatRdFactor } from './board/pathway-model.js?v=futurist-2';
 import { plainTextFromMarkdown } from './md-lite.js';
 import { crisisMeterLevel } from './sim/collapse.js';
 

@@ -35,12 +35,16 @@ import {
   seedCrises,
   summonChallenger,
   setChallengerAnswer,
+  challengerDesignChanged,
   resolveChallengerLamp,
   applyChallengerLamps,
   applyScoreToCrisis,
   refreshCrisisLamps,
   pathwayContentFingerprint,
+  pathwayDesignFingerprint,
   boardHolds,
+  setIngredientHow,
+  setPathwayHow,
   setIngredientTiming,
   effectiveTiming,
   effectiveIngredientTiming,
@@ -72,6 +76,7 @@ import {
 } from "./pathway-model.js";
 
 import { boardForWire } from "../board/board-state.js";
+import { semanticDigest } from "../semantic-digest.js";
 
 const milestone = {
   id: "ms-drones-2026",
@@ -210,6 +215,110 @@ describe("pathway board", () => {
     assert.equal(cleared.challengers[summoned.id].lamp, "green");
   });
 
+  function challengedPathway() {
+    const base = seedCrises(createPathwayBoard(), [{ id: "water", role: "local" }]);
+    const made = createPathway(base, {
+      techId: "drones", howText: "Map the sluices.", timingLevel: "yellow", useCaseIds: ["map"],
+    });
+    const plugged = plugWire(made.board, made.pathwayId, "water");
+    const { board, id } = summonChallenger(plugged.board, { wireId: plugged.wireId });
+    return { board, id, pathwayId: made.pathwayId, ingredientId: made.ingredientId };
+  }
+
+  it("keeps missed and unanswered challenges red through retiming, backcasts and world changes", () => {
+    const { board, id, pathwayId, ingredientId } = challengedPathway();
+    const ch = board.challengers[id];
+    const impactKey = pathwayContentFingerprint(board.pathways[pathwayId], board);
+    assert.equal(ch.posedAgainstFingerprint, pathwayDesignFingerprint(board.pathways[pathwayId], board));
+    let next = setIngredientTiming(board, pathwayId, ingredientId, {
+      timingLevel: "green", timingPct: 95, timingReason: "Ready this year.",
+    });
+    next = setPathwayTiming(next, pathwayId, { level: "green", pct: 95 });
+    next = applyBackcastLink(next, {
+      pathwayId, ingredientId, milestone: { id: "flight", year: 2029 },
+      useCase: { id: "inferred", title: "Survey by air" },
+    }).board;
+    next.questYear = 2030;
+    next.activeConsiderationIds = ["flight-costs-fall"];
+    next.pathways[pathwayId].ingredients[0].rdBoost = { factor: 2 };
+    next.pathways[pathwayId].rdBoost = { factor: 1.5 };
+    next = applyScoreToCrisis(next, "water", { delta: -1 });
+    const pw = next.pathways[pathwayId];
+    assert.notEqual(pathwayContentFingerprint(pw, next), impactKey);
+    assert.equal(challengerDesignChanged(ch, pw, next), false);
+    for (const answerQuality of [null, "miss"]) {
+      const attempted = setChallengerAnswer(next, id, {
+        answerQuality, playerAnswer: answerQuality ? "Someone pays." : "",
+      });
+      for (const stakeholder of ["green", "yellow"]) {
+        const scored = applyChallengerLamps(attempted, { stakeholder });
+        assert.equal(scored.challengers[id].lamp, "red");
+      }
+    }
+    assert.equal(resolveChallengerLamp({ ...ch, answerQuality: "hit" }, pw, "red", next), "green");
+  });
+
+  it("recognizes edits under custom how, chosen use cases, technology and accepted claims", () => {
+    const { board, id, pathwayId, ingredientId } = challengedPathway();
+    const ch = { ...board.challengers[id], answerQuality: "miss" };
+    const woven = setPathwayHow(board, pathwayId, "The co-op pays.", { preserveIngredients: true });
+    const edited = setIngredientHow(woven, pathwayId, ingredientId, "Map only on request.");
+    assert.notEqual(pathwayDesignFingerprint(woven.pathways[pathwayId], woven),
+      pathwayDesignFingerprint(edited.pathways[pathwayId], edited));
+    const pending = attachArgument(board, pathwayId, {
+      id: "grant", claim: "A grant covers the flights.", verdict: "pending",
+    }, { ingredientId });
+    assert.equal(challengerDesignChanged(ch, pending.pathways[pathwayId], pending), false);
+    const rejected = settleArgument(pending, "grant", "reject");
+    assert.equal(challengerDesignChanged(ch, rejected.pathways[pathwayId], rejected), false);
+    const accepted = settleArgument(pending, "grant", "accept");
+    const posed = summonChallenger(accepted, { wireId: ch.wireId, angle: "nature" });
+    assert.equal(challengerDesignChanged(posed.board.challengers[posed.id], accepted.pathways[pathwayId]), false);
+    const selected = structuredClone(board);
+    selected.pathways[pathwayId].ingredients[0].useCaseIds.push("survey");
+    const switched = structuredClone(board);
+    switched.pathways[pathwayId].ingredients[0].techId = "iot";
+    for (const revised of [woven, selected, switched, accepted]) {
+      const pw = revised.pathways[pathwayId];
+      assert.equal(challengerDesignChanged(ch, pw, revised), true);
+      assert.equal(resolveChallengerLamp(ch, pw, "green", revised), "green");
+    }
+  });
+
+  it("restores old active-forecast impacts and safely rebaselines legacy challenges", () => {
+    const { board, id, pathwayId, ingredientId } = challengedPathway();
+    const pw = board.pathways[pathwayId];
+    const fp = pathwayContentFingerprint(pw, board);
+    board.activeConsiderationIds = [" b ", "a", "b"];
+    const oldKey = semanticDigest("pathway-content-v1", [
+      [[ingredientId, "drones", "Map the sluices.", "yellow", null, ["map"]]],
+      "", [], null, "", ["a", "b"],
+    ]);
+    const impact = { pathwayId, crisisDelta: { local: -1 }, pending: false };
+    board.pathwayImpacts[oldKey] = impact;
+    const ch = board.challengers[id];
+    ch.posedAgainstFingerprint = oldKey;
+    ch.answerQuality = "miss";
+    assert.equal(challengerDesignChanged(ch, pw, board), false);
+    assert.equal(challengerDesignChanged({ ...ch, posedHowText: "" }, pw, board), false);
+    const restored = migrateToPathwayBoard(board);
+    assert.deepEqual(restored.pathwayImpacts[fp], impact);
+    assert.equal(restored.pathwayImpacts[oldKey], undefined);
+    assert.equal(board.pathwayImpacts[oldKey], impact);
+    assert.deepEqual(migrateToPathwayBoard(restored), restored);
+    const dated = structuredClone(board);
+    dated.pathwayImpacts[fp] = { ...impact, assessedYear: 2030 };
+    assert.deepEqual(migrateToPathwayBoard(dated).pathwayImpacts[fp], dated.pathwayImpacts[fp]);
+    const retimed = setIngredientTiming(restored, pathwayId, ingredientId, { timingLevel: "green" });
+    assert.equal(applyChallengerLamps(retimed, { stakeholder: "green" }).challengers[id].lamp, "red");
+    const revised = attachArgument(retimed, pathwayId, { claim: "The co-op pays.", verdict: "accept" });
+    assert.equal(applyChallengerLamps(revised, { stakeholder: "green" }).challengers[id].lamp, "green");
+    const edited = setIngredientHow(board, pathwayId, ingredientId, "Map on demand.");
+    const migrated = migrateToPathwayBoard(edited);
+    assert.equal(migrated.pathwayImpacts[pathwayContentFingerprint(edited.pathways[pathwayId], edited)], undefined);
+    assert.equal(challengerDesignChanged(migrated.challengers[id], migrated.pathways[pathwayId], migrated), true);
+  });
+
   it("holds only when crises, timing, and roadblocks are clear", () => {
     let board = seedCrises(createPathwayBoard(), [
       { id: "crisis-local", role: "local", name: "Clean Water", lamp: "green" },
@@ -242,6 +351,15 @@ describe("pathway board", () => {
     );
     assert.equal(scored.crises["crisis-local"].lamp, "green");
     assert.equal(boardHolds(scored, 2026), true);
+    assert.equal(boardHolds(scored, 2027), true, "unmarked assessments remain year-independent");
+    const impact = scored.pathwayImpacts[pathwayContentFingerprint(scored.pathways[made.pathwayId], scored)];
+    impact.assessedYear = "2026";
+    assert.equal(boardHolds(scored, 2026), true);
+    assert.equal(boardHolds(scored, 2027), false, "last year's assessment cannot win this year");
+    assert.equal(boardHolds(scored), true, "no year supplied");
+    impact.assessedYear = 2027;
+    assert.equal(boardHolds(scored, 2027), true);
+    delete impact.assessedYear;
     const early = dealMilestone(scored, "drones", forecast);
     const late = createPathway(early, { useCaseIds: ["uc-fleet"], timingLevel: "green", world: "atoms" });
     const lateWire = plugWire(late.board, late.pathwayId, "crisis-local");
@@ -1138,7 +1256,7 @@ describe("pathway board", () => {
     assert.equal(pruned.techTracks.solar, undefined, "truly unused solar tech pruned");
   });
 
-  it("keeps pathwayContentFingerprint unchanged when activeConsiderationIds is empty and updates deterministically when non-empty", () => {
+  it("keeps impact keys stable across manual Ask, forecast changes and year alone", () => {
     const base = createPathwayBoard();
     assert.deepEqual(base.activeConsiderationIds, []);
     const made = createPathway(base, {
@@ -1163,7 +1281,7 @@ describe("pathway board", () => {
       ...b,
       activeConsiderationIds: ["alt-protein-parity-2029"],
     });
-    assert.notEqual(fpOne, fpEmptyArr);
+    assert.equal(fpOne, fpEmptyArr);
 
     const fpTwoA = pathwayContentFingerprint(pw, {
       ...b,
@@ -1177,7 +1295,8 @@ describe("pathway board", () => {
         "alt-protein-parity-2029",
       ],
     });
-    assert.notEqual(fpTwoA, fpOne);
+    assert.equal(fpTwoA, fpOne);
     assert.equal(fpTwoA, fpTwoB);
+    assert.equal(pathwayContentFingerprint(pw, { ...b, questYear: 2030 }), fpEmptyArr);
   });
 });

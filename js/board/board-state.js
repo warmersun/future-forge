@@ -21,7 +21,7 @@ import { GAME, clampChallengerCount } from "../data.js";
 
 import { crisisRoleKeys, crisisDeltaValues, crisisDeltaReasons } from "./crisis-delta.js?v=crisis-role-3";
 
-import { createPathwayBoard, isPathwayBoard, projectToTiles, boardHolds as pathwayBoardHolds, CONVERGENCE_FACTOR } from "./pathway-model.js";
+import { createPathwayBoard, isPathwayBoard, projectToTiles, boardHolds as pathwayBoardHolds, CONVERGENCE_FACTOR } from "./pathway-model.js?v=futurist-2";
 
 export function isBoardEntryPlaced(entry) {
   return entry?.onBoard ?? (entry?.q != null && entry?.r != null);

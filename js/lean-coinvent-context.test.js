@@ -366,6 +366,31 @@ describe("leanCoInventContext arguments", () => {
 });
 
 describe("leanCoInventContext Considerations and futurist-consider", () => {
+  it("retains 100 distinct IDs including long milestone suffixes, independently of recent prose", () => {
+    const prefix = `trend:${"t".repeat(80)}:${"m".repeat(72)}`;
+    const ids = [...Array.from({ length: 98 }, (_, i) => `p-${i}`), `${prefix}a`, `${prefix}b`];
+    const raw = [null, ids[0], ...ids, "overflow"];
+    for (const mode of ["score-pathway", "assess-feasibility", "assess-pathway-feasibility", "pose-challenge"]) {
+      const ctx = leanCoInventContext(mode, {}, { ...leftoverSnap, considerationIds: raw });
+      assert.deepEqual(ctx.considerationIds, ids, mode);
+    }
+    const priorConsiderations = ids.map((entryId) => ({ entryId, connection: "A reminder." }));
+    const ctx = leanCoInventContext("futurist-consider", { priorConsiderations }, leftoverSnap);
+    assert.deepEqual(ctx.considerationIds, ids);
+    assert.equal(ctx.priorConsiderations.length, 24);
+    assert.equal(ctx.priorConsiderations.at(-1).entryId, ids.at(-1));
+    assert.equal(ctx.priorConsiderations.at(-1).entryId.length, 160);
+  });
+
+  it("sends a prior comparison only for score-pathway, without reasons or extra state", () => {
+    const previousImpact = { year: 2023, crisisDelta: { local: 0, global: -1 }, reason: "ignore" };
+    const extra = { previousImpact, crisisRoles: [{ role: "local" }] };
+    assert.deepEqual(leanCoInventContext("score-pathway", extra, leftoverSnap).previousImpact,
+      { year: 2023, crisisDelta: { local: 0 } });
+    assert.equal(leanCoInventContext("pose-challenge", extra, leftoverSnap).previousImpact, undefined);
+    assert.equal(leanCoInventContext("score-pathway", { ...extra, year: 2023 }, leftoverSnap).previousImpact, undefined);
+  });
+
   it("forwards deduplicated considerationIds across assessment and ideation modes and omits when empty", () => {
     const snap = {
       ...leftoverSnap,
@@ -412,6 +437,8 @@ describe("leanCoInventContext Considerations and futurist-consider", () => {
             id: "pw-1",
             howText: "Solar microgrid powers cold storage.",
             techIds: ["solar", "batteries"],
+            wiredCrisisIds: ["c-1", "c-2", "x".repeat(200), "overflow"],
+            wiredCrises: ["Food waste", "Blackouts", "y".repeat(200), "overflow"],
             ingredients: [{ techId: "solar", title: "Solar", howText: "Roof panels." }],
           },
         ],
@@ -433,6 +460,8 @@ describe("leanCoInventContext Considerations and futurist-consider", () => {
     assert.deepEqual(ctx.boardTechIds, ["solar", "batteries"]);
     assert.equal(ctx.boardPathways.length, 1);
     assert.equal(ctx.boardPathways[0].howText, "Solar microgrid powers cold storage.");
+    assert.deepEqual(ctx.boardPathways[0].wiredCrisisIds, ["c-1", "c-2", "x".repeat(80)]);
+    assert.deepEqual(ctx.boardPathways[0].wiredCrises, ["Food waste", "Blackouts", "y".repeat(120)]);
     assert.equal(ctx.priorConsiderations.length, 1);
     assert.equal(ctx.priorConsiderations[0].entryId, "pred-1");
     assert.equal(ctx.trigger, "auto");

@@ -151,6 +151,17 @@ describe("tutorToggleLocked", () => {
 });
 
 describe("voiceContextFingerprint", () => {
+  it("flushes a new Consideration even with an unchanged workshop revision, year and bank", () => {
+    const current = { ...board, predictionsBankId: "test", workshop: { version: WORKSHOP_TOOL_VERSION, revision: 1 } };
+    const fp = (ids) => voiceContextFingerprint(voiceWireContext({ ...current, considerationIds: ids }));
+    const ids = Array.from({ length: 99 }, (_, i) => `id-${i}`);
+    assert.equal(fp([]), fp(undefined));
+    assert.notEqual(fp(["a,b"]), fp(["a", "b"]));
+    const sentFp = fp([...ids, `${"x".repeat(159)}a`]);
+    const nextFp = fp([...ids, `${"x".repeat(159)}b`]);
+    assert.equal(planVoiceContextFlush({ sentFp, nextFp }), "debounce");
+  });
+
   it("changes when the run or immutable release changes even if spoken text is identical", () => {
     const packageRef = { packageId: "dock", questId: "dock", revision: `sha256:${"ab".repeat(32)}` };
     const current = { ...board, packageRef, runId: "run-a" };

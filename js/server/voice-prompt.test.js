@@ -370,6 +370,9 @@ describe("inventStateSnapshot / session.update", () => {
     const consBlock = activeConsiderationsVoiceBlock(ctxWithCons);
     assert.match(consBlock, /Active Considerations already brought into focus/);
     assert.match(consBlock, /Robots out-operate surgeons \(forecast for 2029, Elon Musk\)/);
+    assert.match(consBlock, /prepare for forecasts, never as if those conditions were already true/);
+    assert.match(activeConsiderationsVoiceBlock({ ...ctxWithCons, year: 2029 }),
+      /Robots out-operate surgeons \(due in 2029, Elon Musk\)/);
     assert.equal(consBlock.includes("forged"), false);
     const instructionsWithCons = buildVoiceInstructions(ctxWithCons);
     assert.equal(instructionsWithCons.includes("Robots out-operate surgeons (forecast for 2029, Elon Musk)"), true);

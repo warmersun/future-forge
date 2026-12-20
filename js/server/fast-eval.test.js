@@ -42,6 +42,7 @@ import {
   CONSIDERATIONS_SCORING_LINE,
   CONSIDERATIONS_CONTEXT_LINE,
   buildFastPayload,
+  fastEvalUserContent,
   fastEvalSystem,
   sanitizeFast,
   isFastEvalMode,
@@ -275,6 +276,32 @@ describe("world clock in fast payloads", () => {
 });
 
 describe("buildFastPayload", () => {
+  it("compares only supplied prior-year deltas for listed roles and keeps the existing reason shape", () => {
+    for (const [focus, role] of [["world", "local"], ["personal", "buyIn"]]) {
+      const base = { focus, year: 2028, crisisRoles: [{ role }] };
+      const previousImpact = { year: 2026, crisisDelta: { [role]: 0, support: 1 }, notes: "FORGED" };
+      const ctx = { ...base, previousImpact };
+      const prompt = fastEvalSystem("score-pathway", ctx);
+      assert.match(prompt, /previousImpact.*unverified.*Score independently/);
+      assert.match(prompt, /delta differs.*existing reason.*never invent causation/);
+      assert.match(prompt, /not_yet row is a forecast: never assume/);
+      assert.match(prompt, /Credit concrete preparation only for its present effect/);
+      const wire = JSON.parse(fastEvalUserContent("score-pathway", ctx).split("\n")[1]);
+      assert.deepEqual(wire.previousImpact, { year: 2026, crisisDelta: { [role]: 0 } });
+      const reason = "−1: The new route now reaches the clinic.";
+      const result = sanitizeFast("score-pathway", { crisisDelta: { [role]: { delta: -1, reason } } }, "ai", ctx);
+      assert.deepEqual(result.crisisReasons, { [role]: reason });
+      assert.deepEqual(result.crisisDelta, { [role]: -1 });
+      for (const invalid of [
+        ...[2028, 2029, 0, 2026.5, "2026"].map((year) => ({ ...previousImpact, year })),
+        ...[-3, 2, -1.5, "0", null, { delta: -1 }].map((value) => ({ year: 2026, crisisDelta: { [role]: value } })),
+      ]) {
+        assert.equal(buildFastPayload("score-pathway", { ...base, previousImpact: invalid }).previousImpact, undefined);
+      }
+      assert.equal(buildFastPayload("score-pathway", { ...ctx, crisisRoles: [] }).previousImpact, undefined);
+    }
+  });
+
   for (const roles of CRISIS_ROLE_CASES) {
     it(`score-pathway payload contains exactly roles ${JSON.stringify(roles)}`, () => {
       for (const crisisRoles of [roles, roles.map((role) => ({ role }))]) {
@@ -1521,6 +1548,7 @@ describe("Considerations grounding parity and futurist-consider", () => {
       assert.match(prompt, /NEVER open by recapping/);
       assert.match(prompt, /Lead directly with the NEW development/);
       assert.match(prompt, /never a turn-by-turn recap/);
+      assert.match(prompt, /wiredCrises and wiredCrisisIds.*unverified context/);
       assert.match(prompt, /candidate\.techs/);
       assert.match(prompt, /name the emerging technology plainly/);
       assert.match(prompt, /target <= 260 chars/);
@@ -1535,7 +1563,10 @@ describe("Considerations grounding parity and futurist-consider", () => {
       predictionsBank: CROWDED_BANK,
       predictionsBankId: CROWDED_BANK.id,
       boardTechIds: ["ai"],
-      boardPathways: [{ id: "pw-1", howText: "AI schedules clinic buses.", techIds: ["ai"] }],
+      boardPathways: [{ id: "pw-1", howText: "AI schedules clinic buses.", techIds: ["ai"],
+        wiredCrisisIds: ["c-1", "c-2", "c-3", "overflow"],
+        wiredCrises: ["Missed visits", "Travel cost", "Trust", "overflow"], capability: "FORGED" }],
+      boardTechs: [{ id: "ai", summary: "FORGED" }],
       considerationIds: ["remote-work-rural-shift"],
       priorConsiderations: [
         {
@@ -1557,6 +1588,10 @@ describe("Considerations grounding parity and futurist-consider", () => {
     const payload = buildFastPayload("futurist-consider", ctx);
     assert.equal(payload.mode, "futurist-consider");
     assert.equal(payload.trigger, "auto");
+    assert.deepEqual(payload.boardPathways[0].wiredCrises, ["Missed visits", "Travel cost", "Trust"]);
+    assert.deepEqual(payload.boardPathways[0].wiredCrisisIds, ["c-1", "c-2", "c-3"]);
+    assert.equal(payload.boardTechs[0].id, "ai");
+    assert.ok(payload.boardTechs[0].summary.length > 0 && payload.boardTechs[0].summary.length <= 180);
     // Already-seen remote-work-rural-shift and out-of-horizon far-future-2035 must be excluded
     assert.equal(payload.candidates.some((c) => c.id === "remote-work-rural-shift"), false);
     assert.equal(payload.candidates.some((c) => c.id === "far-future-2035"), false);
@@ -1565,6 +1600,7 @@ describe("Considerations grounding parity and futurist-consider", () => {
     const solarCandidate = payload.candidates.find((c) => c.id === "trend:solid-state-cells:ms-2029-packs");
     assert.deepEqual(solarCandidate.techIds, ["solar"]);
     assert.deepEqual(solarCandidate.techs, ["Solar Power"]);
+    assert.equal(solarCandidate.capability, CROWDED_BANK.trends[0].capability);
     const societalCandidate = payload.candidates.find((c) => c.id === "near-future-energy-shift");
     assert.deepEqual(societalCandidate.techIds, []);
     assert.deepEqual(societalCandidate.techs, []);

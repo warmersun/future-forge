@@ -25,7 +25,7 @@ export { clampPathwayScore };
 
 import { worseLevel } from "../sim/deploy.js";
 
-import { ingredientGroups, isImpactRolePending, pathwayContentFingerprint as modelFingerprint, pathwayForIngredientIds, composePathwayHow, effectiveTiming } from "../board/pathway-model.js";
+import { ingredientGroups, isImpactRolePending, pathwayContentFingerprint as modelFingerprint, pathwayForIngredientIds, composePathwayHow, effectiveTiming } from "../board/pathway-model.js?v=futurist-2";
 
 import { TILE_KIND, isBoardEntryPlaced, PATHWAY_TEXT_MAX } from "./board-state.js?v=plain-1";
 

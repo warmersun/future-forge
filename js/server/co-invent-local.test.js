@@ -66,6 +66,18 @@ describe("local score-pathway crisis-role scoping", () => {
     });
   }
 
+  it("does not ease a miss without an explicit design change, or an unanswered concern", () => {
+    const miss = { angle: "stakeholder", playerAnswer: "Someone pays.", answerQuality: "miss" };
+    for (const inventChanged of [false, undefined, "false", true]) {
+      const out = score({
+        pathway, year: 2030, crisisRoles: ["local"],
+        concerns: [{ ...miss, inventChanged }, { angle: "nature", inventChanged }],
+      });
+      assert.equal(out.concerns.stakeholder.level, inventChanged === true ? "yellow" : "red");
+      assert.equal(out.concerns.nature.level, "red");
+    }
+  });
+
   it("gives listed zero-delta meters reasons without claiming relief", () => {
     const out = score({
       crisisRoles: ["local", "global", "support"],

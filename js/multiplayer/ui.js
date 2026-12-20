@@ -39,7 +39,7 @@ import {
   hotseatApplyAction,
 } from "./hotseat.js?v=crisis-role-3";
 import { paintFieldLockElements } from "./locks-ui.js";
-import { MpSidePanel } from "./mp-side.js?v=hud-voice-2";
+import { MpSidePanel } from "./mp-side.js?v=futurist-2";
 import { paintScenarioBrief } from "./mission-picker.js";
 import {
   paintTechFilters,

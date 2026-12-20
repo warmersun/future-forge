@@ -28,7 +28,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
     />
     <title>Future Forge — Invent Tomorrow</title>
     <link rel="icon" href="assets/brand/ff-mark-hex.png" type="image/png" />
-    <link rel="stylesheet" href="css/styles.css?v=quest-sources-1" />
+    <link rel="stylesheet" href="css/styles.css?v=futurist-2" />
   </head>
   <body class="ontology-board">
     <div id="ff-account" hidden>
@@ -2350,7 +2350,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
     </div>
 
     <!-- The Futurist & Considerations popup modal -->
-    <div
+    <dialog
       id="futurist-considerations"
       class="modal-backdrop futurist-considerations-backdrop"
       role="dialog"
@@ -2361,7 +2361,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
       <div class="modal futurist-considerations-modal">
         <header class="futurist-modal-head">
           <div class="futurist-modal-title-group">
-            <h3 id="futurist-considerations-title">
+            <h3 id="futurist-considerations-title" tabindex="-1">
               Considerations <span class="futurist-considerations-count" id="futurist-considerations-count"></span>
             </h3>
             <p class="muted sm futurist-modal-lead">
@@ -2398,6 +2398,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           <span class="ontology-spinner" aria-hidden="true"></span>
           <span>The Futurist is scanning the horizon…</span>
         </div>
+        <p class="sm" role="alert" id="futurist-error" hidden></p>
         <div class="modal-body futurist-modal-body">
           <div id="futurist-considerations-list" class="futurist-considerations-list"></div>
           <p id="futurist-considerations-empty" class="futurist-considerations-empty muted sm" hidden>
@@ -2405,7 +2406,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <!-- Wait +2 years confirmation (full-viewport trends + implications) -->
     <div
@@ -2667,6 +2668,6 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
     <script src="js/vendor/chart.umd.min.js"></script>
     <script src="js/vendor/chartjs-plugin-annotation.min.js"></script>
-    <script type="module" src="js/main.js?v=quest-sources-1"></script>
+    <script type="module" src="js/main.js?v=futurist-2"></script>
   </body>
 </html>

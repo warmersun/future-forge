@@ -22,6 +22,9 @@ import assert from "node:assert/strict";
 import { slimMissionForContinue, snapshotForWire, resolvePackageContinueMission } from "./continue.js";
 import { parseRunStateBody, RUN_STATE_MAX_BYTES } from "../server/run-state.mjs";
 import { prepareRunWorld } from "../sim/run-world.js";
+import { boardForWire, createEmptyBoard, isBoardEntryPlaced } from "../board/board-state.js";
+import { isPathwayBoard, migrateToPathwayBoard, projectToTiles } from "../board/pathway-model.js";
+import { cloneConsiderations, sanitizeStoredConsiderations } from "../sim/considerations.js";
 import * as continueModule from "./continue.js";
 import fs from "node:fs";
 
@@ -122,6 +125,119 @@ describe("legacy Continue recovery", () => {
     assert.equal(checked.world.bank.id, legacyBank.id);
     assert.notEqual(checked.world.bank, legacyBank);
     assert.equal(continueModule.applyContinueSnapshot({}, snapshot).play.reflection, "My private observation");
+  });
+});
+
+describe("Continue pathway board and Considerations", () => {
+  const source = fs.readFileSync(new URL("../game.js", import.meta.url), "utf8");
+  const helpers = source.slice(source.indexOf("const PATHWAY_MIRROR_PREFIX"), source.indexOf("async function maybeOfferContinue()"));
+  const activeIds = source.slice(source.indexOf("function activeConsiderationIds()"), source.indexOf("function syncConsiderationsToBoard("));
+  const start = source.indexOf("closeConsiderationsModal({ force: true });", source.indexOf("function startMission("));
+  const restore = source.slice(start, source.indexOf("resetWorkshopScroll();", start));
+  const records = (...ids) => ids.map((entryId) => ({ entryId, headline: `News ${entryId}`, year: 2027, introducedYear: 2026 }));
+  const board = (rev, ...ids) => ({ ...createEmptyBoard(), rev, activeConsiderationIds: ids });
+
+  function harness() {
+    const state = { mission: { id: "quest-a" }, cloudRunId: "run-a", year: 2026 };
+    const storage = new Map();
+    const localStorage = { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) };
+    const deps = { state, localStorage, boardForWire, createEmptyBoard, isBoardEntryPlaced, isPathwayBoard, migrateToPathwayBoard,
+      projectToTiles, cloneConsiderations, sanitizeStoredConsiderations };
+    const methods = new Function(...Object.keys(deps), `
+      let cloudRunStateTimer = null, restoringMissionBoard = false, focusedTechId = null;
+      const console = { warn: (label, error) => { throw error; } };
+      const isClerkSignedIn = () => false, missionPickSession = null, mpBridge = () => null;
+      const closeConsiderationsModal = () => {}, resetDeployBayState = () => {};
+      const ensurePathwayWorkshop = () => ({
+        restoreFromBoard() { scheduleCloudRunState(); },
+        importSparkBatches() {}, syncPathwayScores() {}, refreshAfterYearChange() {},
+      });
+      ${helpers}
+      ${activeIds}
+      return { scheduleCloudRunState, flushCloudRunState, restore(restored) {
+        state.considerations = [];
+        state.pathwayBoard = createEmptyBoard();
+        state.cloudRunId = restored.cloudRunId;
+        ${restore}
+      } };`)(...Object.values(deps));
+    const key = "ff.pathwayContinue.v1:quest-a";
+    return {
+      state,
+      save(rev, ids, flush = false) {
+        state.pathwayBoard = board(rev, ...ids);
+        state.considerations = records(...ids);
+        if (flush) methods.flushCloudRunState({ keepalive: true });
+        else methods.scheduleCloudRunState();
+      },
+      mirror: () => JSON.parse(storage.get(key)),
+      replaceMirror: (value) => storage.set(key, JSON.stringify(value)),
+      resume(cloudBoard, ids, runId = "run-a") {
+        const snapshot = { questId: state.mission.id, runId, board: cloudBoard, play: { freeTechIds: [], turn: 3 } };
+        if (ids) snapshot.play.considerations = records(...ids);
+        const before = structuredClone(snapshot);
+        const localBefore = storage.get(key);
+        methods.restore(continueModule.applyContinueSnapshot({}, snapshot));
+        assert.deepEqual(snapshot, before);
+        assert.equal(storage.get(key), localBefore, "a save callback during restore must not rewrite the mirror");
+        assert.equal(state.turn, 3);
+        assert.deepEqual(state.pathwayBoard.activeConsiderationIds, state.considerations.map((row) => row.entryId));
+        return [state.pathwayBoard.rev, state.considerations.map((row) => row.entryId)];
+      },
+    };
+  }
+
+  it("restores a newer same-run mirror as one revision and protects it from stale saves", () => {
+    const h = harness();
+    h.save(8, ["A", "B"]);
+    assert.deepEqual(h.resume(board(7, "A"), ["A"]), [8, ["A", "B"]]);
+    assert.deepEqual(h.state.considerations, sanitizeStoredConsiderations(records("A", "B")));
+    h.save(7, ["A"], true);
+    h.save(1, []);
+    assert.equal(h.mirror().board.rev, 8);
+    assert.deepEqual(h.resume(null, ["A"]), [8, ["A", "B"]]);
+  });
+
+  it("keeps cloud on newer or tied revisions, including explicit empty and legacy absent lists", () => {
+    const h = harness();
+    h.save(7, ["A"]);
+    assert.deepEqual(h.resume(board(8, "B"), ["B"]), [8, ["B"]]);
+    assert.deepEqual(h.resume(board(7), []), [7, []]);
+    assert.deepEqual(h.resume(board(8), []), [8, []]);
+    assert.deepEqual(h.resume(board(9)), [9, []]);
+  });
+
+  it("persists empty lists, handles legacy mirrors and sanitizes only the winning records", () => {
+    const h = harness();
+    h.save(8, [], true);
+    assert.deepEqual(h.mirror().considerations, []);
+    assert.deepEqual(h.resume(board(7, "A"), ["A"]), [8, []]);
+    const legacy = h.mirror();
+    delete legacy.considerations;
+    h.replaceMirror(legacy);
+    assert.deepEqual(h.resume({ tiles: {} }), [8, []]);
+    h.replaceMirror({ ...legacy, considerations: [...records("B", "B"), {}] });
+    assert.deepEqual(h.resume(board(7, "A"), ["A"]), [8, ["B"]]);
+  });
+
+  it("rejects foreign quest and mismatched or one-sided run IDs before selecting either half", () => {
+    const h = harness();
+    h.save(8, ["B"]);
+    const local = h.mirror();
+    for (const foreign of [{ runId: "run-b" }, { runId: null }, { questId: "quest-b" }]) {
+      h.replaceMirror({ ...local, ...foreign });
+      assert.deepEqual(h.resume(board(7), []), [7, []]);
+    }
+    h.replaceMirror(local);
+    assert.deepEqual(h.resume(board(7), [], null), [7, []]);
+  });
+
+  it("keeps the invention compatibility check for legacy unbound saves", () => {
+    const h = harness();
+    h.state.cloudRunId = null;
+    h.save(8, ["B"]);
+    assert.deepEqual(h.resume({ tiles: {} }, [], null), [8, ["B"]]);
+    const other = { tiles: { x: { kind: "invention", id: "x" } } };
+    assert.deepEqual(h.resume(other, ["A"], null), [migrateToPathwayBoard(other).rev, ["A"]]);
   });
 });
 

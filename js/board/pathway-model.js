@@ -660,7 +660,48 @@ export function settledPathwayAssessments(board, focusPathwayId = null, opts = {
   };
 }
 
-export function pathwayContentFingerprint(pathway, board = null) {
+// Only the player's choices belong here. In particular, a timing assessment can
+// add or replace an inferred use case without the player editing the invention.
+const DESIGN_VERSION = "pathway-design-v1";
+
+export function pathwayDesignFingerprint(pathway, board = null) {
+  const parts = (pathway?.ingredients || [])
+    .map((ing) => [
+      ing.id,
+      ing.techId || "",
+      String(ing.howText || "").trim(),
+      selectedIngredientUseCaseIds(ing, board?.useCases).sort(),
+    ])
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const claims = acceptedArgumentsForPathway(board, pathway).sort();
+  const digest = semanticDigest(DESIGN_VERSION, [
+    parts,
+    String(pathway?.customHow || "").trim(),
+    claims,
+  ]);
+  return `${DESIGN_VERSION}:${digest}`;
+}
+
+function hasDesignFingerprint(ch) {
+  return String(ch?.posedAgainstFingerprint || "").startsWith(`${DESIGN_VERSION}:sha256:`);
+}
+
+export function challengerDesignChanged(ch, pathway, board = null) {
+  if (!pathway) return false;
+  // A caller without the board cannot resolve claim verdicts or legacy inferred
+  // use cases. Don't mistake that missing context for the player removing them.
+  const missingContext = !board && (pathway.argumentIds?.length || pathway.ingredients?.some(
+    (ing) => ing.argumentIds?.length || (ing.backcastUseCaseId === undefined && ing.linkedMilestoneId)
+  ));
+  if (hasDesignFingerprint(ch) && !missingContext) {
+    return ch.posedAgainstFingerprint !== pathwayDesignFingerprint(pathway, board);
+  }
+  // Old impact digests included assessments and cannot establish a revision.
+  const how = String(ch?.posedHowText || "").trim();
+  return Boolean(how) && how !== composePathwayHow(pathway);
+}
+
+function pathwayImpactPayload(pathway, board) {
   const parts = (pathway?.ingredients || [])
     .map((ing) => [
       ing.id,
@@ -677,20 +718,50 @@ export function pathwayContentFingerprint(pathway, board = null) {
         ...(pathway?.argumentIds || []),
         ...(pathway?.ingredients || []).flatMap((ing) => ing?.argumentIds || []),
       ];
-  const activeConsiderationIds = Array.isArray(board?.activeConsiderationIds)
-    ? [...new Set(board.activeConsiderationIds.map((id) => String(id || "").trim()).filter(Boolean))].sort(
-        (a, b) => a.localeCompare(b)
-      )
-    : [];
-  const payload = [
+  return [
     parts,
     String(pathway?.customHow || ""),
     acceptedClaims,
     pathway?.rdBoost?.factor || null,
     pathway?.pathwayTiming?.level || "",
   ];
-  if (activeConsiderationIds.length) payload.push(activeConsiderationIds);
-  return semanticDigest("pathway-content-v1", payload);
+}
+
+export function pathwayContentFingerprint(pathway, board = null) {
+  return semanticDigest("pathway-content-v1", pathwayImpactPayload(pathway, board));
+}
+
+// Continue calls this before replacing the saved forecast IDs with the live set.
+// Only move an exact match for the saved design, timing and active forecasts.
+function migrateSavedFingerprints(board) {
+  const ids = Array.isArray(board.activeConsiderationIds)
+    ? [...new Set(board.activeConsiderationIds.map((id) => String(id || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b))
+    : [];
+  if (ids.length && board.pathwayImpacts) {
+    for (const pathway of Object.values(board.pathways)) {
+      const payload = pathwayImpactPayload(pathway, board);
+      const oldKey = semanticDigest("pathway-content-v1", [...payload, ids]);
+      if (!board.pathwayImpacts[oldKey]) continue;
+      const key = semanticDigest("pathway-content-v1", payload);
+      // A dated result already uses the new cache; never replace it with an
+      // older, undated score if a previous design or forecast set recurs.
+      if (board.pathwayImpacts[key]?.assessedYear == null) {
+        board.pathwayImpacts[key] = board.pathwayImpacts[oldKey];
+      }
+      delete board.pathwayImpacts[oldKey];
+    }
+  }
+  for (const ch of Object.values(board.challengers || {})) {
+    const pathway = board.pathways[ch.pathwayId];
+    if (!pathway || hasDesignFingerprint(ch)) continue;
+    // Preserve demonstrable text edits. Otherwise start tracking further edits
+    // from the restored design, not the old timing-dependent digest.
+    if (!challengerDesignChanged(ch, pathway, board)) {
+      ch.posedAgainstFingerprint = pathwayDesignFingerprint(pathway, board);
+    }
+  }
+  return board;
 }
 
 export function addTechTrack(board, techId) {
@@ -1887,7 +1958,7 @@ export function summonChallenger(board, partial = {}) {
     answerFeedback: "",
     answerPending: false,
     posedHowText: pathway ? composePathwayHow(pathway) : "",
-    posedAgainstFingerprint: pathway ? pathwayContentFingerprint(pathway, next) : "",
+    posedAgainstFingerprint: pathway ? pathwayDesignFingerprint(pathway, next) : "",
   };
   next.concernsSummoned = true;
   if (!next.concernsRoster.includes(next.challengers[id].angle)) {
@@ -1916,8 +1987,7 @@ export function resolveChallengerLamp(ch, pathway, concernLamp, board = null) {
   const quality = String(ch?.answerQuality || "");
   if (quality === "hit") return "green";
   if (quality === "glance") return "yellow";
-  const fp = pathway ? pathwayContentFingerprint(pathway, board) : "";
-  const changed = Boolean(ch?.posedAgainstFingerprint) && fp !== ch.posedAgainstFingerprint;
+  const changed = challengerDesignChanged(ch, pathway, board);
   if (changed && (concernLamp === "yellow" || concernLamp === "green")) return concernLamp;
   if (quality === "miss" && !changed) return "red";
   return ch?.lamp === "yellow" || ch?.lamp === "green" ? ch.lamp : "red";
@@ -2044,6 +2114,9 @@ export function boardHolds(board, questYear, opts = {}) {
       const fp = pathwayContentFingerprint(pathway, board);
       const impact = board.pathwayImpacts?.[fp];
       if (!impact || impact.error || isImpactRolePending(impact, crisis.role || "local")) return false;
+      if (questYear != null && impact.assessedYear != null && Number(impact.assessedYear) !== Number(questYear)) {
+        return false;
+      }
     }
   }
   for (const pathwayId of wiredPathwayIds) {
@@ -2055,6 +2128,7 @@ export function boardHolds(board, questYear, opts = {}) {
       timing.early ||
       timing.beyondForecasts ||
       timing.pending ||
+      timing.failed ||
       timing.error
     ) {
       return false;
@@ -2160,7 +2234,7 @@ function savedInventionGroups(tiles, occupied) {
  * Convert a pre-redesign save to pathways and wires.
  */
 export function migrateToPathwayBoard(legacy) {
-  if (isPathwayBoard(legacy) && legacy.pathways) return clone(legacy);
+  if (isPathwayBoard(legacy) && legacy.pathways) return migrateSavedFingerprints(clone(legacy));
   const next = createPathwayBoard();
   const tiles = legacy?.tiles || {};
   const occupied = new Map(Object.values(tiles)
@@ -2255,7 +2329,7 @@ export function migrateToPathwayBoard(legacy) {
       posedAgainstFingerprint: String(t.posedAgainstFingerprint || t.posedHowText || ""),
     };
   }
-  return bump(next);
+  return migrateSavedFingerprints(bump(next));
 }
 
 export function setPathwayConvergenceError(board, pathwayId, message) {

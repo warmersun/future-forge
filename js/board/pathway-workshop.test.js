@@ -24,7 +24,7 @@ import { clearCaptainLog, listCaptainLog } from "../captain-log.js?v=crisis-role
 import { resolveWorkshopTool } from "../workshop-tools.js";
 import { voiceWireContext } from "../voice-context.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
-import { findUnusedItems } from "./pathway-model.js";
+import { findUnusedItems, pathwayContentFingerprint, boardHolds } from "./pathway-model.js";
 import { resolveTechTrack } from "../ontology/index.js";
 import { localCoInvent } from "../server/co-invent-local.mjs";
 import { milestonesForCapability, renderOntologyBoard, resolveChainHighlight, formatChainSentence, worldBadge } from "./board-render.js";
@@ -63,6 +63,7 @@ function harness(opts = {}) {
           }],
         };
       }
+      if (mode === "assess-feasibility" && opts.timing) return opts.timing;
       return {};
     },
     grantPathwayEase: () => {},
@@ -475,7 +476,7 @@ describe("pathway workshop", () => {
   });
 
   it("keeps a forecast predicted and skips the model until the year arrives", async () => {
-    const h = harness();
+    const h = harness({ timing: { level: "green", pct: 80, reason: "The forecast is due." } });
     h.ws.seedFromMission({ pressure: { "Clean Water": 3 } });
     const drones = resolveTechTrack("drones");
     const predicted = drones.milestones.find((m) => m.status === "predicted" && m.year > 2026);
@@ -4880,6 +4881,104 @@ describe("co-inventor workshop actions", () => {
     assert.match(html, new RegExp(`data-action="toggle-use" data-id="${matUc.id}" aria-pressed="true"`));
   });
 
+  it("keeps manual insights score-neutral and compares annual effects once, including after a timeout", async () => {
+    clearCaptainLog();
+    const scores = [];
+    const awards = [];
+    let offline = false;
+    const h = harness({ api: {
+      grantPathwayEase: (row) => awards.push(row),
+      coInvent: async (mode, _, context) => {
+        if (mode !== "score-pathway") return { level: "green", pct: 85, reason: "Ready." };
+        scores.push(context);
+        if (offline) throw new DOMException("Assessment timed out", "TimeoutError");
+        const delta = context.year === 2026 ? -2 : -1;
+        return { crisisDelta: { local: delta }, crisisReasons: { local: "Fewer canals still need mapping." } };
+      },
+    } });
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 }, spotlight: { techId: "drones" } });
+    const idea = h.ws.addPlayerWorkbenchIdea({ techId: "drones", howText: "Drones map the sluice after heavy rain and flag leaks." });
+    await flush();
+    h.ws.startPathwayFromIdea(idea.id);
+    const [id] = Object.keys(h.board.pathways);
+    await h.ws.plug(id, "crisis-local");
+    const impact = () => h.board.pathwayImpacts[pathwayContentFingerprint(h.board.pathways[id], h.board)];
+    const initial = impact();
+    const held = boardHolds(h.board, h.year, { decisionsApiOnly: true });
+    assert.equal(held, true);
+    h.ws.setActiveConsiderations(["mesh-offline-2027"]);
+    await h.ws.syncPathwayScores();
+    assert.deepEqual(impact(), initial);
+    assert.equal(boardHolds(h.board, h.year, { decisionsApiOnly: true }), held);
+    assert.equal(scores.length, 1);
+    h.year = 2027;
+    h.ws.afterYearPressureRise({ "Clean Water": 1 }, 1);
+    offline = true;
+    await h.ws.refreshAfterYearChange({ previousYear: 2026 });
+    assert.equal(scores.length, 2);
+    assert.match(impact().error, /timed out/i);
+    assert.match(h.root.innerHTML, /out of date/i);
+    assert.equal(boardHolds(h.board, h.year, { decisionsApiOnly: true }), false);
+    offline = false;
+    h.click("retry-score", { "data-pathway-id": id });
+    await flush();
+    assert.equal(scores.length, 3);
+    assert.deepEqual(scores[2].previousImpact, { year: 2026, crisisDelta: { local: -2 } });
+    assert.equal(impact().assessedYear, 2027);
+    assert.match(h.root.innerHTML, /-2 → -1/);
+    assert.ok(listCaptainLog({ filter: "all" }).some((row) =>
+      row.detail.includes("-2 → -1") && row.detail.includes("Fewer canals")));
+    assert.equal(awards.length, 1);
+    await h.ws.refreshAfterYearChange();
+    assert.equal(scores.length, 3);
+    h.year = 2029;
+    h.ws.afterYearPressureRise({}, 2);
+    await h.ws.refreshAfterYearChange({ previousYear: 2027 });
+    assert.equal(scores.length, 4);
+    assert.doesNotMatch(h.root.innerHTML, /-2 → -1/);
+  });
+
+  it("keeps the old effect visible but stale after a failed annual timing check, including a legacy save", async () => {
+    let timingCalls = 0;
+    let scores = 0;
+    let fail = false;
+    const h = harness({ api: {
+      coInvent: async (mode) => {
+        if (mode === "score-pathway") {
+          scores++;
+          return { crisisDelta: { local: -2 }, crisisReasons: { local: "The warning reaches the canal crew." } };
+        }
+        timingCalls++;
+        return fail ? {} : { level: "green", pct: 85, reason: "Ready." };
+      },
+    } });
+    h.ws.seedFromMission({ pressure: { "Clean Water": 3 }, spotlight: { techId: "drones" } });
+    const idea = h.ws.addPlayerWorkbenchIdea({ techId: "drones", howText: "Drones map leaks in canals and alert the crew." });
+    await flush();
+    h.ws.startPathwayFromIdea(idea.id);
+    const [id] = Object.keys(h.board.pathways);
+    await h.ws.plug(id, "crisis-local");
+    const previous = h.board.pathwayImpacts[pathwayContentFingerprint(h.board.pathways[id], h.board)];
+    delete previous.design;
+    delete previous.assessedYear;
+    h.board.pathways[id].ingredients[0].needsTimingAssess = true;
+    fail = true;
+    h.year = 2028;
+    h.ws.afterYearPressureRise({}, 2);
+    await h.ws.refreshAfterYearChange({ previousYear: 2026 });
+    assert.match(h.root.innerHTML, /Previous effect -2 is out of date/);
+    assert.match(h.root.innerHTML, /data-action="retry-timing"/);
+    assert.equal(scores, 1);
+    const calls = timingCalls;
+    await h.ws.refreshAfterYearChange();
+    assert.equal(timingCalls, calls, "Continue does not retry a failed check");
+    fail = false;
+    h.click("retry-timing", { "data-pathway-id": id });
+    await flush();
+    assert.equal(scores, 2);
+    assert.doesNotMatch(h.root.innerHTML, /out of date/);
+  });
+
   it("exposes Futurist helpers: hasAnyInvention, getBoardSummaryForFuturist, setActiveConsiderations, and rescoreWiredPathways without billing AP", async () => {
     let reconcileCalls = 0;
     let scoreCalls = 0;
@@ -4953,9 +5052,9 @@ describe("co-inventor workshop actions", () => {
     assert.equal(reconcileCalls, reconcileBefore, "setActiveConsiderations must not bill AP/stack");
     assert.equal(h.ws.setActiveConsiderations(["pred-remote-work"]), false, "unchanged list is a no-op");
 
-    // Re-scoring wired pathways sees the new consideration fingerprint and re-runs score-pathway without billing
+    // An explicit forced rescore remains available, but adding insights is not a reroll.
     await h.ws.rescoreWiredPathways();
-    assert.equal(scoreCalls, 2, "rescoreWiredPathways re-scores wired pathway after consideration changes fingerprint");
+    assert.equal(scoreCalls, 2, "explicitly requesting a rescore refreshes a wired pathway");
     assert.equal(reconcileCalls, reconcileBefore, "rescoreWiredPathways must not bill AP/stack");
   });
 

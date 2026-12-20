@@ -23,6 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { selectPackageBank } from "../quest-package.js";
+import { boundedConsiderationIds, boundedPreviousImpact, leanFuturistPathways } from "../lean-coinvent-context.js";
 import { worldClockContext } from "./fast-eval.mjs";
 import { buildSourceInquiry } from "../companion-context.js";
 import { parsePackageRef } from "./package-paths.mjs";
@@ -136,6 +137,11 @@ export function authoritativeQuestContext(clientContext, resolved) {
     const name = Object.keys(mission.pressure || {})[index] || "";
     return { role, name, meterKey: name, description: mission.pressureDesc?.[name] || "" };
   });
+  // Not a verified verdict. Never copy arbitrary keys or client-selected roles.
+  if (context.mode === "score-pathway") {
+    const prior = boundedPreviousImpact(client.previousImpact, year, context.crisisRoles, start);
+    if (prior) context.previousImpact = prior;
+  }
   context.winMax = structuredClone(mission.winMax || {});
   context.rules = structuredClone(mission.rules || []);
   context.grounding = mission.grounding || tile.grounding || "";
@@ -171,6 +177,13 @@ export function authoritativeQuestContext(clientContext, resolved) {
   });
   if (context.trigger !== undefined) {
     context.trigger = context.trigger === "auto" ? "auto" : "manual";
+  }
+  if (context.boardPathways !== undefined) {
+    context.boardPathways = leanFuturistPathways(context.boardPathways);
+  }
+  if (context.mode === "futurist-consider" && Array.isArray(context.priorConsiderations)) {
+    // Capture seen IDs before trimming commentary; resolve only against this release.
+    context.considerationIds = boundedConsiderationIds(context.considerationIds, context.priorConsiderations);
   }
   const activeConsiderations = resolveActiveConsiderations(
     context.considerationIds,

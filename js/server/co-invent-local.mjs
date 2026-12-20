@@ -1003,8 +1003,8 @@ function localCoInvent({ mode, messages, context }) {
       const angle = c?.angle;
       if (!angle) continue;
       const hasAnswer = Boolean(String(c.playerAnswer || "").trim());
-      const quality = String(c.answerQuality || "").toLowerCase();
-      const missBlocks = quality === "miss" && !c.inventChanged;
+      const quality = String(c.answerQuality || "").trim().toLowerCase();
+      const missBlocks = quality === "miss" && c.inventChanged !== true;
       const eased = hasAnswer && !missBlocks;
       concerns[angle] = {
         level: eased ? "yellow" : "red",

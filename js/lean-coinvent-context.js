@@ -22,6 +22,9 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * Never includes inventionName — omit the key; do not send null.
  */
 
+import { crisisRoleKeys } from "./board/crisis-delta.js";
+import { MAX_CONSIDERATIONS } from "./sim/considerations.js";
+
 /**
  * Draft invent fields for conversational co-invent context.
  * Pathway Workshop has no invention name/how/impact — those live on tiles / islands.
@@ -47,6 +50,67 @@ const CHARACTER_CAPS = {
 function clipField(value, max) {
   const text = String(value || "").trim();
   return text ? text.slice(0, max) : "";
+}
+
+// Shared with the server: keep the complete seen set even when we send only
+// recent commentary. Qualified trend + milestone IDs can be 160 characters.
+export function boundedConsiderationIds(ids, prior) {
+  const seen = new Set();
+  for (const list of [ids, prior]) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      const raw = list === ids ? item : item?.entryId || item?.id;
+      if (typeof raw !== "string") continue;
+      const id = raw.trim().slice(0, 160);
+      if (id) seen.add(id);
+      if (seen.size === MAX_CONSIDERATIONS) return [...seen];
+    }
+  }
+  return [...seen];
+}
+
+/** A player-reported comparison, never a verified score or a scoring floor. */
+export function boundedPreviousImpact(raw, year, roles, start = 1) {
+  if (!raw || Array.isArray(raw) || !Number.isSafeInteger(year) ||
+      !Number.isSafeInteger(raw.year) || raw.year < start || raw.year >= year) return null;
+  const deltas = raw.crisisDelta;
+  if (!deltas || typeof deltas !== "object" || Array.isArray(deltas)) return null;
+  const crisisDelta = {};
+  for (const role of crisisRoleKeys(roles)) {
+    const value = deltas[role];
+    if (Number.isInteger(value) && value >= -2 && value <= 1) crisisDelta[role] = value;
+  }
+  return Object.keys(crisisDelta).length ? { year: raw.year, crisisDelta } : null;
+}
+
+function shortStrings(raw, count, length) {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, count).filter((v) => typeof v === "string")
+    .map((v) => clipField(v, length)).filter(Boolean);
+}
+
+/** Only the board's player-authored mechanism and wiring, not world facts. */
+export function leanFuturistPathways(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((p) => p && typeof p === "object" && !Array.isArray(p))
+    .slice(0, 12)
+    .map((p) => ({
+      ...(p.id ? { id: clipField(p.id, 80) } : {}),
+      ...(p.title ? { title: clipField(p.title, 100) } : {}),
+      howText: clipField(p.howText, 800),
+      techIds: [...new Set(shortStrings(p.techIds, 12, 60))],
+      wiredCrisisIds: shortStrings(p.wiredCrisisIds, 3, 80),
+      wiredCrises: shortStrings(p.wiredCrises, 3, 120),
+      ...(Array.isArray(p.ingredients) ? {
+        ingredients: p.ingredients.filter((ing) => ing && typeof ing === "object")
+          .slice(0, 8)
+          .map((ing) => ({
+            ...(ing.techId ? { techId: clipField(ing.techId, 60) } : {}),
+            ...(ing.title ? { title: clipField(ing.title, 80) } : {}),
+            howText: clipField(ing.howText, 400),
+          })),
+      } : {}),
+    }));
 }
 
 /** Bounded person for a personal quest. World quests send neither focus nor character. */
@@ -117,16 +181,11 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
   delete rest.runId;
   const consRaw =
     rest.considerationIds !== undefined ? rest.considerationIds : snap.considerationIds;
-  const considerationIds = Array.isArray(consRaw)
-    ? [
-        ...new Set(
-          consRaw
-            .map((id) => String(id || "").trim().slice(0, 120))
-            .filter(Boolean)
-        ),
-      ].slice(0, 64)
-    : [];
+  const priorRaw = mode === "futurist-consider" ? rest.priorConsiderations ?? snap.priorConsiderations : null;
+  const considerationIds = boundedConsiderationIds(consRaw, priorRaw);
   delete rest.considerationIds;
+  const previousImpact = rest.previousImpact ?? snap.previousImpact;
+  delete rest.previousImpact;
   const year = rest.year ?? snap.year;
   const place = rest.place ?? snap.place;
   const globalId = rest.globalId ?? snap.globalId ?? null;
@@ -160,13 +219,12 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
 
   if (mode === "futurist-consider") {
     const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();
-    const priorRaw = rest.priorConsiderations ?? snap.priorConsiderations;
     const priorConsiderations = Array.isArray(priorRaw)
       ? priorRaw
           .filter((item) => item && typeof item === "object")
           .slice(-24)
           .map((item) => {
-            const entryId = String(item.entryId || item.id || "").trim().slice(0, 120);
+            const entryId = String(item.entryId || item.id || "").trim().slice(0, 160);
             const y = Number(item.year);
             return {
               ...(entryId ? { entryId } : {}),
@@ -178,36 +236,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
           })
           .filter((item) => item.entryId || item.headline)
       : [];
-    const pathwaysRaw = rest.boardPathways ?? snap.boardPathways;
-    const boardPathways = Array.isArray(pathwaysRaw)
-      ? pathwaysRaw
-          .filter((p) => p && typeof p === "object")
-          .slice(0, 12)
-          .map((p) => ({
-            ...(p.id ? { id: String(p.id).trim().slice(0, 80) } : {}),
-            ...(p.title ? { title: clipField(p.title, 100) } : {}),
-            howText: clipField(p.howText, 800),
-            techIds: Array.isArray(p.techIds)
-              ? [
-                  ...new Set(
-                    p.techIds.map((id) => String(id || "").trim().slice(0, 60)).filter(Boolean)
-                  ),
-                ].slice(0, 12)
-              : [],
-            ...(Array.isArray(p.ingredients)
-              ? {
-                  ingredients: p.ingredients
-                    .filter((ing) => ing && typeof ing === "object")
-                    .slice(0, 8)
-                    .map((ing) => ({
-                      ...(ing.techId ? { techId: String(ing.techId).trim().slice(0, 60) } : {}),
-                      ...(ing.title ? { title: clipField(ing.title, 80) } : {}),
-                      howText: clipField(ing.howText, 400),
-                    })),
-                }
-              : {}),
-          }))
-      : [];
+    const boardPathways = leanFuturistPathways(rest.boardPathways ?? snap.boardPathways);
     const boardTechRaw = rest.boardTechIds ?? snap.boardTechIds ?? snap.selectedTechIds;
     const boardTechIds = Array.isArray(boardTechRaw)
       ? [
@@ -229,8 +258,11 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
 
   if (mode === "score-pathway") {
     const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();
+    const prior = boundedPreviousImpact(previousImpact, year,
+      rest.crisisRoles ?? Object.keys(previousImpact?.crisisDelta || {}));
     return {
       ...base,
+      ...(prior ? { previousImpact: prior } : {}),
       challenge: snap.challenge || null,
       ...(briefMd ? { briefMd: briefMd.slice(0, 1500) } : {}),
     };

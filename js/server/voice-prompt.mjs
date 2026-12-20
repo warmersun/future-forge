@@ -367,11 +367,11 @@ export function activeConsiderationsVoiceBlock(context) {
   const rows = activeConsiderationsContext(context) || [];
   if (!rows.length) return "";
   const bits = rows.map((r) => {
-    const timing = r.status === "due" ? `active in ${r.year}` : `forecast for ${r.year}`;
+    const timing = r.status === "due" ? `due in ${r.year}` : `forecast for ${r.year}`;
     const attr = r.attribution ? `, ${r.attribution}` : "";
     return `${r.headline} (${timing}${attr})`;
   });
-  return `Active Considerations already brought into focus for this Quest: ${bits.join("; ")}. Respect their real implications when relevant without forcing mentions.`;
+  return `Active Considerations already brought into focus for this Quest: ${bits.join("; ")}. Use relevant due conditions within the Quest. Discuss what can be done now to prepare for forecasts, never as if those conditions were already true.`;
 }
 
 function voiceSourceBlock(context) {

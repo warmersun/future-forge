@@ -33,7 +33,7 @@ import { TECHS, DOMAINS } from "../data.js";
 import { techCost } from "../sim/economy.js";
 import { collectorInventionIsFree } from "../ontology/collector-ontology.js";
 import { EMTECH_FAMILIES } from "../ontology/tech-families.js";
-import { convergenceRows, isUseCaseEarly, needsBridgeWarning } from "./pathway-model.js";
+import { convergenceRows, isUseCaseEarly, needsBridgeWarning } from "./pathway-model.js?v=futurist-2";
 
 export const WORKBENCH_FLOWS = Object.freeze([
   {

@@ -56,13 +56,13 @@ import {
   initSecondScreen,
 } from "./second-screen.js?v=hud-voice-2";
 import { claimOverlay } from "./overlay-queue.js";
-import { CoInventor, hangupVoice } from "./coinventor.js?v=hud-voice-2";
-import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=voice-20";
+import { CoInventor, hangupVoice } from "./coinventor.js?v=futurist-2";
+import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=futurist-2";
 import { pathwayTilesForHow } from "./coinventor-how-apply.js?v=stream-1";
 import {
   leanCoInventContext as buildLeanCoInventContext,
   inventDraftFieldsForContext,
-} from "./lean-coinvent-context.js";
+} from "./lean-coinvent-context.js?v=futurist-2";
 import { bindPackageMediaUrls, mediaRootsFromRemoteUrl } from "./lesson-media.js?v=voice-18";
 import {
   pushAiTrace,
@@ -188,7 +188,7 @@ import {
   rotateLocalIdeaSparks,
 } from "./idea-cards.js";
 import { localPose } from "./challenge-pose.js";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=ontology-9";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=futurist-2";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -197,7 +197,7 @@ import {
   boardHolds as pathwayBoardHolds,
   isImpactRolePending,
   pathwayContentFingerprint,
-} from "./board/pathway-model.js";
+} from "./board/pathway-model.js?v=futurist-2";
 import {
   boardHolds,
   isBoardEntryPlaced,
@@ -282,6 +282,7 @@ import {
   applySimSliceToState,
 } from "./sim/actions.js";
 import {
+  MAX_CONSIDERATIONS,
   selectConsiderationCandidates,
   cloneConsiderations,
   sanitizeStoredConsiderations,
@@ -408,7 +409,7 @@ import {
   stopReadAloud,
   setReadAloudToast,
 } from "./read-aloud.js";
-import { initFriendsUi } from "./multiplayer/ui.js?v=hud-voice-2";
+import { initFriendsUi } from "./multiplayer/ui.js?v=futurist-2";
 import { createHotseatBridge } from "./multiplayer/hotseat-bridge.js?v=hotseat-summon-2";
 import { createRoomBridge } from "./multiplayer/room-bridge.js?v=crisis-role-3";
 import {
@@ -778,6 +779,7 @@ const state = {
 };
 
 let futuristBusy = false;
+let futuristController = null;
 let futuristGen = 0;
 let futuristWaitOverlayActive = false;
 let futuristLockedAiBusy = false;
@@ -975,6 +977,7 @@ function syncDecisionsApiMode() {
   if (on) renderDecisionsAssessmentOverview();
   if (on) {
     dismissFuturistCard();
+    invalidateFuturistScan();
     setFuturistBlockingWait(false);
     closeConsiderationsModal({ force: true });
   }
@@ -5161,6 +5164,8 @@ const PATHWAY_MIRROR_PREFIX = "ff.pathwayContinue.v1:";
 
 function saveLocalPathwayBoardMirror(questId, runId, board, considerations = null) {
   if (!questId || !isPathwayBoard(board) || typeof localStorage === "undefined") return;
+  // A reset or late flush must not replace a newer same-run recovery point.
+  if (restoringMissionBoard || readNewerPathwayMirror(questId, runId, board)) return;
   try {
     const payload = {
       questId: String(questId),
@@ -5168,27 +5173,11 @@ function saveLocalPathwayBoardMirror(questId, runId, board, considerations = nul
       rev: Number(board.rev) || 0,
       savedAt: Date.now(),
       board: boardForWire(board),
-      ...(Array.isArray(considerations) && considerations.length
-        ? { considerations: cloneConsiderations(considerations) }
-        : {}),
+      considerations: cloneConsiderations(considerations),
     };
     localStorage.setItem(`${PATHWAY_MIRROR_PREFIX}${questId}`, JSON.stringify(payload));
   } catch {
     /* private mode or storage quota */
-  }
-}
-
-function readLocalConsiderationsMirror(questId, runId) {
-  if (!questId || typeof localStorage === "undefined") return [];
-  try {
-    const raw = localStorage.getItem(`${PATHWAY_MIRROR_PREFIX}${questId}`);
-    if (!raw) return [];
-    const saved = JSON.parse(raw);
-    if (!saved || saved.questId !== String(questId)) return [];
-    if (runId && saved.runId && String(saved.runId) !== String(runId)) return [];
-    return sanitizeStoredConsiderations(saved.considerations);
-  } catch {
-    return [];
   }
 }
 
@@ -5201,31 +5190,23 @@ function clearLocalPathwayBoardMirror(questId) {
   }
 }
 
-function readLocalPathwayBoardMirror(questId, runId, cloudBoard) {
+function readNewerPathwayMirror(questId, runId, board) {
   if (!questId || typeof localStorage === "undefined") return null;
   try {
     const raw = localStorage.getItem(`${PATHWAY_MIRROR_PREFIX}${questId}`);
     if (!raw) return null;
     const saved = JSON.parse(raw);
     if (!saved || saved.questId !== String(questId) || !isPathwayBoard(saved.board)) return null;
-    const sameRun = Boolean(runId && saved.runId && String(saved.runId) === String(runId));
-    if (isPathwayBoard(cloudBoard)) {
-      if ((sameRun || !saved.runId) && (Number(saved.board.rev) || 0) > (Number(cloudBoard.rev) || 0)) {
-        return saved.board;
-      }
-      return null;
+    if ((saved.runId ?? null) !== (runId ? String(runId) : null)) return null;
+    if (isPathwayBoard(board)) {
+      return (Number(saved.board.rev) || 0) > (Number(board.rev) || 0) ? saved : null;
     }
-    if (sameRun) return saved.board;
-    if (!runId || !saved.runId) {
-      const cloudInvs = Object.values(cloudBoard?.tiles || {})
-        .filter((t) => t?.kind === "invention")
-        .map((t) => t.id);
-      const localTileIds = new Set(Object.keys(saved.board.tiles || {}));
-      if (!cloudInvs.length || cloudInvs.every((id) => localTileIds.has(id))) {
-        return saved.board;
-      }
-    }
-    return null;
+    if (runId) return saved;
+    // Legacy unbound saves have no revision. Keep the invention compatibility check.
+    if (!board) return null;
+    const localTileIds = new Set(Object.keys(saved.board.tiles || {}));
+    return Object.values(board.tiles || {}).every((t) => t?.kind !== "invention" || localTileIds.has(t.id))
+      ? saved : null;
   } catch {
     return null;
   }
@@ -5816,6 +5797,7 @@ function showScreen(id) {
   }
   if (id !== "workshop") {
     dismissFuturistCard();
+    invalidateFuturistScan();
     setFuturistBlockingWait(false);
     closeConsiderationsModal({ force: true });
     wishFirstUi.close();
@@ -9923,19 +9905,20 @@ function startMission(mission, opts = {}) {
     state.mission?.startYear ?? GAME.startYear ?? 2026
   );
   state.considerations = [];
-  futuristGen += 1;
-  futuristBusy = false;
+  invalidateFuturistScan();
   setFuturistBlockingWait(false);
   dismissFuturistCard();
   closeConsiderationsModal({ force: true });
-  applyRestoredPlay(restored.play, restored.pathwayBoard);
-  if (
-    restored.skipSeed &&
-    (!Array.isArray(state.considerations) || !state.considerations.length)
-  ) {
-    const mirroredCons = readLocalConsiderationsMirror(state.mission?.id, state.cloudRunId);
-    if (mirroredCons.length) state.considerations = mirroredCons;
+  // Select the board and its records together, before applying any board-derived play state.
+  const mirrored = restored.skipNewRun && readNewerPathwayMirror(
+    state.mission?.id, state.cloudRunId, restored.pathwayBoard
+  );
+  if (mirrored) {
+    restored.skipSeed = true;
+    restored.pathwayBoard = mirrored.board;
+    restored.play = { ...restored.play, considerations: mirrored.considerations ?? [] };
   }
+  applyRestoredPlay(restored.play, restored.pathwayBoard);
   state.lastWriteSnapshot = {
     name: state.inventionName || "",
     how: state.inventionHow || "",
@@ -9959,8 +9942,7 @@ function startMission(mission, opts = {}) {
       restoringMissionBoard = true;
       try {
         const saved = restored.pathwayBoard;
-        const mirrored = readLocalPathwayBoardMirror(state.mission?.id, state.cloudRunId, saved);
-        const incoming = migrateToPathwayBoard(mirrored || saved);
+        const incoming = migrateToPathwayBoard(saved);
         incoming.questYear = state.year;
         if (Array.isArray(restored.play?.rules)) {
           incoming.rules = cloneRules(state.rules);
@@ -13096,14 +13078,12 @@ async function endTurn() {
   }
   flashToast(`Year ${state.year} · Moves refilled`);
   const hadYearTick = (r.events || []).some((e) => e.type === "year_tick");
-  let refreshPromise = null;
   // Solo end_turn: +1 year and crisis rise — re-assess timing
   if (hadYearTick) {
-    onInventYearChangedForTiming();
+    state.aiTiming = null;
     try {
       const rise = state.mission?.pressureRise || {};
       ensurePathwayWorkshop().afterYearPressureRise?.(rise, 1);
-      refreshPromise = Promise.resolve(ensurePathwayWorkshop().refreshAfterYearChange());
     } catch {
       /* ignore */
     }
@@ -13124,6 +13104,8 @@ async function endTurn() {
     finishOutcome("collapse");
     return;
   }
+  const workshopTick = state.screen === "workshop";
+  if (hadYearTick && !workshopTick) await refreshCalendarAssessments(endYearBefore, false);
   if (state.screen === "challenge-step") {
     renderChallengeHud();
     return;
@@ -13133,22 +13115,31 @@ async function endTurn() {
     return;
   }
   renderWorkshop();
-  if (hadYearTick && shouldAutoTriggerFuturist()) {
-    setFuturistBlockingWait(true);
-    try {
-      if (refreshPromise) {
-        try {
-          await refreshPromise;
-        } catch {
-          /* ignore */
-        }
-      }
-      if (shouldAutoTriggerFuturist()) {
-        await summonFuturistConsideration({ trigger: "auto" });
-      }
-    } finally {
-      if (!futuristBusy) setFuturistBlockingWait(false);
+  if (hadYearTick && workshopTick && state.screen === "workshop") await refreshCalendarAssessments(endYearBefore);
+}
+
+// Resolve the year's one new insight before taking the assessment snapshot.
+// Neither a manual Ask nor a late response may schedule a second score pass.
+async function refreshCalendarAssessments(previousYear, scan = true) {
+  const mission = state.mission;
+  const year = state.year;
+  const workshop = ensurePathwayWorkshop();
+  const screen = state.screen;
+  const run = storyRunGeneration;
+  const current = () => mission === state.mission && year === state.year && workshop === pathwayWorkshop &&
+    state.screen === screen && storyRunGeneration === run;
+  try {
+    if (scan && shouldAutoTriggerFuturist()) await summonFuturistConsideration({ trigger: "auto" });
+    if (!current()) return;
+    scheduleAiTimingAssess();
+    await workshop.refreshAfterYearChange({ previousYear });
+  } catch (err) {
+    if (current()) {
+      console.warn("[annual assessment]", err);
+      flashToast("The assessment could not finish. Check your Pathways.");
     }
+  } finally {
+    if (current()) scheduleCloudRunState();
   }
 }
 
@@ -13268,6 +13259,7 @@ function isFuturistPanelAllowed() {
 }
 
 function countRemainingConsiderationCandidates() {
+  if (state.considerations?.length >= MAX_CONSIDERATIONS) return 0;
   const bank = activeWorkshopPredictionsBank();
   if (!bank) return 0;
   const summary = pathwayWorkshop?.getBoardSummaryForFuturist?.() || {
@@ -13448,15 +13440,21 @@ function openConsiderationsModal() {
   bd.hidden = false;
   bd.removeAttribute("hidden");
   bd.classList.add("open");
+  $("#futurist-error").hidden = true;
+  if (!bd.open) bd.showModal();
+  $("#btn-futurist-modal-close").focus();
 }
 
 function closeConsiderationsModal(opts = {}) {
   if ((futuristBusy || futuristWaitOverlayActive) && !opts.force) return;
   const bd = $("#futurist-considerations");
-  if (!bd) return;
+  if (!bd || bd.hidden) return;
+  if (bd.open) bd.close();
   bd.hidden = true;
   bd.setAttribute("hidden", "");
   bd.classList.remove("open");
+  // The Workshop may have repainted and replaced the original opener.
+  if (!opts.force) $('[data-action="open-considerations"]')?.focus({ preventScroll: true });
 }
 
 function paintFuturistConsiderations({ autoExpandLatest = false, highlightEntryId = null } = {}) {
@@ -13494,7 +13492,9 @@ function paintFuturistConsiderations({ autoExpandLatest = false, highlightEntryI
     } else if (remaining <= 0) {
       askBtn.disabled = true;
       askBtn.textContent = "Ask the Futurist";
-      askBtn.title = `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`;
+      askBtn.title = items.length >= MAX_CONSIDERATIONS
+        ? "The Considerations list is full for this Quest."
+        : `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`;
     } else {
       askBtn.disabled = false;
       askBtn.textContent = "Ask the Futurist";
@@ -13579,6 +13579,23 @@ function paintFuturistConsiderations({ autoExpandLatest = false, highlightEntryI
   }
 }
 
+function invalidateFuturistScan() {
+  ++futuristGen;
+  futuristBusy = false;
+  futuristController?.abort();
+  futuristController = null;
+}
+
+function reportFuturistError(message) {
+  const alert = $("#futurist-error");
+  if (alert && isConsiderationsModalOpen()) {
+    alert.textContent = message;
+    alert.hidden = false;
+  } else {
+    flashToast(message);
+  }
+}
+
 async function summonFuturistConsideration({ trigger = "manual" } = {}) {
   const modeTrigger = trigger === "auto" ? "auto" : "manual";
   if (!isFuturistPanelAllowed()) return null;
@@ -13586,9 +13603,9 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
   if (modeTrigger === "auto" && !shouldAutoTriggerFuturist()) return null;
   if (countRemainingConsiderationCandidates() <= 0) {
     if (modeTrigger === "manual") {
-      flashToast(
-        `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`
-      );
+      reportFuturistError(state.considerations?.length >= MAX_CONSIDERATIONS
+        ? "The Considerations list is full for this Quest."
+        : `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`);
     }
     paintFuturistConsiderations();
     return null;
@@ -13597,21 +13614,18 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
   futuristBusy = true;
   const gen = ++futuristGen;
   const missionAtStart = state.mission;
-  let released = false;
-  const releaseBlockingWait = () => {
-    if (released) return;
-    released = true;
-    if (gen === futuristGen) {
-      futuristBusy = false;
-      setFuturistBlockingWait(false);
-      paintFuturistConsiderations();
-    }
-  };
-
-  setFuturistBlockingWait(true);
-  paintFuturistConsiderations();
-
+  const yearAtStart = state.year;
+  const controller = new AbortController();
+  futuristController = controller;
+  const current = () => gen === futuristGen && state.mission === missionAtStart &&
+    state.year === yearAtStart && isFuturistPanelAllowed();
   try {
+    if (isConsiderationsModalOpen()) {
+      $("#futurist-error").hidden = true;
+      $("#futurist-considerations-title").focus();
+    }
+    setFuturistBlockingWait(true);
+    paintFuturistConsiderations();
     const workshop = ensurePathwayWorkshop();
     const summary = workshop.getBoardSummaryForFuturist?.() || {
       boardPathways: [],
@@ -13633,30 +13647,23 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
     );
 
     const data = await apiCoInvent("futurist-consider", "[Futurist consideration]", {
+      signal: controller.signal,
       trigger: modeTrigger,
       boardPathways,
       boardTechIds,
       priorConsiderations,
     });
 
-    if (gen !== futuristGen || state.mission !== missionAtStart || !isFuturistPanelAllowed()) {
+    if (!current()) return null;
+    if (data?.exhausted) {
+      if (modeTrigger === "manual") reportFuturistError(`No more predictions through ${state.year + 3}.`);
       return null;
     }
-
-    if (data?.exhausted || !data?.consideration) {
-      if (modeTrigger === "manual") {
-        flashToast(
-          data?.exhausted
-            ? `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`
-            : "The Futurist couldn't reach the horizon right now — try again."
-        );
-      }
-      return null;
-    }
+    if (!data?.consideration || data.error) throw new Error("No consideration received");
 
     const rawC = data.consideration;
     const entryId = String(rawC.entryId || rawC.id || "").trim();
-    if (!entryId) return null;
+    if (!entryId) throw new Error("Invalid consideration");
     const record = {
       ...rawC,
       id: String(rawC.id || entryId),
@@ -13668,12 +13675,11 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
     };
 
     const simRes = dispatchSim("add_consideration", { consideration: record });
-    const committed =
-      (Array.isArray(state.considerations)
-        ? state.considerations.find((c) => c.entryId === entryId)
-        : null) ||
-      (simRes?.events || []).find((e) => e.type === "consideration_added")?.consideration ||
-      record;
+    const committed = simRes?.events?.find((e) => e.type === "consideration_added")?.consideration;
+    if (!simRes?.ok || !committed) {
+      if (modeTrigger === "manual") reportFuturistError("No new Consideration was added.");
+      return null;
+    }
 
     syncConsiderationsToBoard();
     if (isConsiderationsModalOpen()) {
@@ -13693,30 +13699,25 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
     });
     scheduleCloudRunState();
 
-    // Release blocking wait immediately once the Consideration is committed & rendered
-    releaseBlockingWait();
-
-    void Promise.resolve(workshop.rescoreWiredPathways?.())
-      .then(() => {
-        if (gen === futuristGen && state.mission === missionAtStart) {
-          scheduleCloudRunState();
-        }
-      })
-      .catch((rescoreErr) => {
-        console.warn("[futurist rescore]", rescoreErr);
-      });
-
     return committed;
   } catch (err) {
-    if (modeTrigger === "auto") {
-      console.warn("[futurist auto]", err);
-    } else {
-      console.warn("[futurist manual]", err);
-      flashToast("The Futurist couldn't reach the horizon right now — try again.");
+    if (current()) {
+      reportFuturistError(err?.name === "TimeoutError"
+        ? "The Futurist timed out. No new Consideration was added."
+        : "The Futurist is unavailable. No new Consideration was added.");
     }
     return null;
   } finally {
-    releaseBlockingWait();
+    if (gen === futuristGen) {
+      futuristController = null;
+      futuristBusy = false;
+      setFuturistBlockingWait(false);
+      paintFuturistConsiderations();
+      if (isConsiderationsModalOpen()) {
+        const ask = $("#btn-ask-futurist");
+        (ask.disabled ? $("#btn-futurist-modal-close") : ask).focus({ preventScroll: true });
+      }
+    }
   }
 }
 
@@ -14100,7 +14101,7 @@ async function waitTurn(opts = {}) {
     <span class="bad">Crisis rose:</span> ${escapeHtml(crisisLine)}<br/>
     <span class="muted">${escapeHtml(news)}</span>`;
   state.lastNews = `→ ${state.year}. ${horizon}. Crisis tightened. ${news}`.trim();
-  onInventYearChangedForTiming(); // re-evaluate claims in new year (monotonic vs last settle)
+  state.aiTiming = null;
 
   // Keep workshop pressureBase in sync with years jumped, then re-apply pathway deltas
   const years = m.yearsPerTurn || GAME.yearsPerTurn || 2;
@@ -14129,12 +14130,6 @@ async function waitTurn(opts = {}) {
   }
 
   flashToast(`Clock → ${state.year} · crisis rose · Moves refilled`);
-  let refreshPromise = null;
-  try {
-    refreshPromise = Promise.resolve(ensurePathwayWorkshop().refreshAfterYearChange());
-  } catch {
-    /* ignore */
-  }
   renderWorkshop();
   updateVision({ immediate: true });
   state.coInventor?.pushAssistant?.(
@@ -14150,23 +14145,7 @@ async function waitTurn(opts = {}) {
     },
     { local: true }
   );
-  if ((r.events || []).some((e) => e.type === "year_tick") && shouldAutoTriggerFuturist()) {
-    setFuturistBlockingWait(true);
-    try {
-      if (refreshPromise) {
-        try {
-          await refreshPromise;
-        } catch {
-          /* ignore */
-        }
-      }
-      if (shouldAutoTriggerFuturist()) {
-        await summonFuturistConsideration({ trigger: "auto" });
-      }
-    } finally {
-      if (!futuristBusy) setFuturistBlockingWait(false);
-    }
-  }
+  await refreshCalendarAssessments(prevYear);
 }
 
 function challengeAnglePool() {
@@ -14796,8 +14775,37 @@ function recordAiTrace(info) {
   pushAiTrace(info);
 }
 
+const TIMED_WORKSHOP_MODES = new Set([
+  "futurist-consider", "score-pathway", "assess-feasibility", "assess-pathway-feasibility", "assess-plain",
+]);
+
+// A stalled auth preflight may not observe the fetch signal. Bound the caller
+// as well as aborting the transport, and never apply a response after timeout.
+async function withWorkshopDeadline(work, parentSignal, timeoutMs = 45000) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const cancel = () => controller.abort(parentSignal.reason);
+  if (parentSignal?.aborted) cancel();
+  signal.throwIfAborted();
+  parentSignal?.addEventListener("abort", cancel, { once: true });
+  const timer = setTimeout(() => controller.abort(
+    new DOMException("Assessment timed out — retry", "TimeoutError")
+  ), timeoutMs);
+  try {
+    const stopped = new Promise((_, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+    return await Promise.race([stopped, work(signal)]);
+  } finally {
+    clearTimeout(timer);
+    parentSignal?.removeEventListener("abort", cancel);
+  }
+}
+
 function apiCoInvent(mode, userContent, extra = {}) {
-  return trackPuzzleAi(() => apiCoInventRequest(mode, userContent, extra));
+  return trackPuzzleAi(() => TIMED_WORKSHOP_MODES.has(mode) && isFuturistPanelAllowed()
+    ? withWorkshopDeadline((signal) => apiCoInventRequest(mode, userContent, { ...extra, signal }), extra.signal)
+    : apiCoInventRequest(mode, userContent, extra));
 }
 
 async function apiCoInventRequest(mode, userContent, extra = {}) {
@@ -25227,6 +25235,21 @@ function bind() {
     }
   });
   $("#btn-futurist-dismiss")?.addEventListener("click", () => dismissFuturistCard());
+  const considerationsDialog = $("#futurist-considerations");
+  considerationsDialog?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeConsiderationsModal();
+  });
+  considerationsDialog?.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const controls = [...considerationsDialog.querySelectorAll("button:enabled, summary, a[href], [tabindex='0']")]
+      .filter((el) => el.getClientRects().length);
+    const index = controls.indexOf(document.activeElement);
+    if (index === -1 || (event.shiftKey ? index === 0 : index === controls.length - 1)) {
+      event.preventDefault();
+      controls.at(event.shiftKey ? -1 : 0)?.focus();
+    }
+  });
   $("#btn-futurist-modal-close")?.addEventListener("click", () => closeConsiderationsModal());
   $("#futurist-considerations")?.addEventListener("click", (e) => {
     if (e.target?.id === "futurist-considerations") closeConsiderationsModal();
