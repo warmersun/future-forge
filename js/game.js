@@ -56,13 +56,13 @@ import {
   initSecondScreen,
 } from "./second-screen.js?v=hud-voice-2";
 import { claimOverlay } from "./overlay-queue.js";
-import { CoInventor, hangupVoice } from "./coinventor.js?v=futurist-2";
-import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=futurist-2";
+import { CoInventor, hangupVoice } from "./coinventor.js?v=futurist-3";
+import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=futurist-3";
 import { pathwayTilesForHow } from "./coinventor-how-apply.js?v=stream-1";
 import {
   leanCoInventContext as buildLeanCoInventContext,
   inventDraftFieldsForContext,
-} from "./lean-coinvent-context.js?v=futurist-2";
+} from "./lean-coinvent-context.js?v=futurist-3";
 import { bindPackageMediaUrls, mediaRootsFromRemoteUrl } from "./lesson-media.js?v=voice-18";
 import {
   pushAiTrace,
@@ -272,7 +272,7 @@ import {
   crisisHoldNeedLabel,
 } from "./sim/collapse.js";
 import { inventYear } from "./sim/mp-session.js?v=crisis-role-3";
-import { cloudRunKind, missionForFriendsPlay } from "./sim/state.js";
+import { cloudRunKind, missionForFriendsPlay } from "./sim/state.js?v=futurist-3";
 import { bankForRun, emptyRunWorld, prepareRunWorld } from "./sim/run-world.js";
 import { normalizeMission } from "./mission-normalize.js";
 import { scoreRun, starLabel } from "./sim/scoring.js";
@@ -280,13 +280,15 @@ import {
   applyAction,
   simSliceFromState,
   applySimSliceToState,
-} from "./sim/actions.js";
+} from "./sim/actions.js?v=futurist-3";
 import {
   MAX_CONSIDERATIONS,
+  considerationScenarios,
+  listBankConsiderationEntries,
   selectConsiderationCandidates,
   cloneConsiderations,
   sanitizeStoredConsiderations,
-} from "./sim/considerations.js";
+} from "./sim/considerations.js?v=futurist-3";
 import {
   techCost as techCostRaw,
   isHeavyTechCost,
@@ -409,7 +411,7 @@ import {
   stopReadAloud,
   setReadAloudToast,
 } from "./read-aloud.js";
-import { initFriendsUi } from "./multiplayer/ui.js?v=futurist-2";
+import { initFriendsUi } from "./multiplayer/ui.js?v=futurist-3";
 import { createHotseatBridge } from "./multiplayer/hotseat-bridge.js?v=hotseat-summon-2";
 import { createRoomBridge } from "./multiplayer/room-bridge.js?v=crisis-role-3";
 import {
@@ -13317,16 +13319,45 @@ function considerationTechBadgesHtml(consideration) {
     .join("");
 }
 
+// Render the interpretation first. Resolve source copy, dates and attribution
+// from the current run's bank, never from generated or saved scenario fields.
+function considerationSources() {
+  return new Map(listBankConsiderationEntries(activeWorkshopPredictionsBank()).map((row) => [row.id, row]));
+}
+
+function considerationView(record, sources) {
+  const scenario = record.scenario;
+  const basis = [record.entryId, ...(scenario?.supportIds || [])].map((id) => sources.get(id));
+  const complete = basis.every(Boolean);
+  const year = complete ? Math.max(...basis.map((row) => row.year)) : record.year;
+  const headline = scenario?.headline || record.headline || "Consideration";
+  const detail = scenario?.shift || record.detail || "";
+  const horizon = scenario
+    ? (complete ? `Possible from ${year}` : "Possible change")
+    : `Forecast · ${year}`;
+  const evidence = scenario ? `<details class="futurist-evidence">
+    <summary>What is this based on?</summary>
+    <p>The Futurist inferred this possibility from the following sources. Their dates don’t guarantee the outcome.</p>
+    ${basis.map((row) => {
+      if (!row) return "<p>Source unavailable in this Quest.</p>";
+      const label = row.kind === "prediction" ? "Prediction" :
+        row.authoredStatus === "reached" ? "Reached milestone" : "Predicted milestone";
+      return `<p><strong>${escapeHtml(label)} · ${row.year} · ${escapeHtml(row.headline)}</strong>
+        ${row.detail ? `<br>${escapeHtml(row.detail)}` : ""}
+        ${row.attribution ? `<br>— ${escapeHtml(row.attribution)}` : ""}</p>`;
+    }).join("")}
+  </details>` : "";
+  return { headline, detail, horizon, evidence, year };
+}
+
 function renderFuturistCard(consideration) {
   const card = $("#futurist-card");
   if (!card || !consideration || !isFuturistPanelAllowed()) return;
   const introducedYear = Number.isFinite(Number(consideration.introducedYear))
     ? Number(consideration.introducedYear)
     : Number(state.year) || 2026;
-  const authoredYear = Number.isFinite(Number(consideration.year))
-    ? Number(consideration.year)
-    : introducedYear;
-  const isForecast = authoredYear > Number(state.year);
+  const view = considerationView(consideration, considerationSources());
+  const isForecast = view.year > Number(state.year);
 
   const kicker = $("#futurist-card-kicker");
   const horizon = $("#futurist-card-horizon");
@@ -13339,19 +13370,19 @@ function renderFuturistCard(consideration) {
 
   if (kicker) kicker.textContent = `THE FUTURIST · ${introducedYear}`;
   if (horizon) {
-    horizon.textContent = isForecast ? `Forecast · ${authoredYear}` : `Active now · ${authoredYear}`;
+    horizon.textContent = view.horizon;
     horizon.classList.toggle("is-forecast", isForecast);
   }
-  if (headline) headline.textContent = String(consideration.headline || "").trim();
-  if (techsEl) techsEl.innerHTML = considerationTechBadgesHtml(consideration);
+  if (headline) headline.textContent = view.headline;
+  if (techsEl) techsEl.innerHTML = consideration.scenario ? "" : considerationTechBadgesHtml(consideration);
   if (meta) {
-    const attrib = String(consideration.attribution || "").trim();
-    const metaText = attrib ? `— ${attrib} · ${authoredYear}` : String(authoredYear);
-    meta.textContent = metaText;
-    meta.hidden = !metaText;
-    if (metaText) meta.removeAttribute("hidden");
-    else meta.setAttribute("hidden", "");
+    meta.textContent = consideration.scenario ? "" : consideration.attribution || "";
+    meta.hidden = !meta.textContent;
   }
+  const detail = $("#futurist-card-detail");
+  detail.textContent = view.detail;
+  detail.hidden = !view.detail;
+  $("#futurist-card-evidence").innerHTML = view.evidence;
   const connText = String(consideration.connection || "").trim();
   const qText = String(consideration.question || "").trim();
   if (connection) {
@@ -13372,7 +13403,7 @@ function renderFuturistCard(consideration) {
       getText: () =>
         [
           `The Futurist, ${introducedYear}.`,
-          consideration.headline || "",
+          view.headline, view.horizon, view.detail,
           connText,
           qText,
         ]
@@ -13509,55 +13540,58 @@ function paintFuturistConsiderations({ autoExpandLatest = false, highlightEntryI
         .filter(Boolean)
     );
     const ordered = [...items].reverse();
+    const sources = considerationSources();
+    const views = ordered.map((c) => considerationView(c, sources));
     listEl.innerHTML = ordered
       .map((c, idx) => {
         const entryId = String(c.entryId || c.id || "");
-        const yr = Number.isFinite(Number(c.year)) ? Number(c.year) : state.year;
-        const isForecast = yr > Number(state.year);
+        const view = views[idx];
+        const isForecast = view.year > Number(state.year);
         const justArrived = Boolean(highlightEntryId && entryId === highlightEntryId);
         const isOpen = autoExpandLatest
           ? idx === 0
           : openIds.has(entryId) || justArrived;
-        const attrib = String(c.attribution || "").trim();
-        const detail = String(c.detail || "").trim();
+        const attrib = c.scenario ? "" : String(c.attribution || "").trim();
+        const detail = view.detail;
         const conn = String(c.connection || "").trim();
         const q = String(c.question || "").trim();
-        const techBadges = considerationTechBadgesHtml(c);
+        const techBadges = c.scenario ? "" : considerationTechBadgesHtml(c);
         return `<details class="futurist-consideration-row${idx === 0 ? " is-latest" : ""}${justArrived ? " is-just-arrived" : ""}" data-consideration-id="${escapeHtml(entryId)}"${isOpen ? " open" : ""}>
           <summary class="futurist-consideration-summary">
-            <span class="futurist-consideration-headline">${escapeHtml(c.headline || "Consideration")}</span>
+            <span class="futurist-consideration-headline">${escapeHtml(view.headline)}</span>
             <span class="futurist-consideration-badges">
               ${techBadges}
-              <span class="futurist-consideration-year${isForecast ? " is-forecast" : ""}">${escapeHtml(String(yr))}</span>
+              <span class="futurist-consideration-year${isForecast ? " is-forecast" : ""}">${escapeHtml(view.horizon)}</span>
               <svg class="futurist-consideration-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </summary>
           <div class="futurist-consideration-body">
             <div class="futurist-consideration-copy">
               ${detail ? `<p class="futurist-consideration-detail">${escapeHtml(detail)}</p>` : ""}
-              ${attrib ? `<p class="futurist-consideration-attrib">— ${escapeHtml(attrib)} · ${escapeHtml(String(yr))}</p>` : ""}
+              ${attrib ? `<p class="futurist-consideration-attrib">— ${escapeHtml(attrib)}</p>` : ""}
               ${conn ? `<p class="futurist-consideration-connection">${escapeHtml(conn)}</p>` : ""}
               ${q ? `<p class="futurist-consideration-question">${escapeHtml(q)}</p>` : ""}
             </div>
+            ${view.evidence}
           </div>
         </details>`;
       })
       .join("");
 
-    ordered.forEach((c) => {
+    ordered.forEach((c, idx) => {
       const entryId = String(c.entryId || c.id || "");
       const rowEl = [...listEl.querySelectorAll("details[data-consideration-id]")].find(
         (el) => el.getAttribute("data-consideration-id") === entryId
       );
       const copyEl = rowEl?.querySelector(".futurist-consideration-copy");
       if (!copyEl) return;
-      const yr = Number.isFinite(Number(c.year)) ? Number(c.year) : state.year;
+      const view = views[idx];
       syncReadAloud(copyEl, {
         minChars: 20,
         getText: () =>
           [
-            c.headline ? `${c.headline} (${yr}).` : "",
-            c.detail || "",
+            `${view.headline}. ${view.horizon}.`,
+            view.detail,
             c.connection || "",
             c.question || "",
           ]
@@ -13659,6 +13693,12 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
       if (modeTrigger === "manual") reportFuturistError(`No more predictions through ${state.year + 3}.`);
       return null;
     }
+    if (data?.consideration === null && data.exhausted === false && !data.error) {
+      reportFuturistError(data.source === "local"
+        ? "No more social predictions are available offline. A live Futurist can explore the remaining milestones."
+        : "The Futurist found no distinct wider change this time. No Consideration was added.");
+      return null;
+    }
     if (!data?.consideration || data.error) throw new Error("No consideration received");
 
     const rawC = data.consideration;
@@ -13694,8 +13734,8 @@ async function summonFuturistConsideration({ trigger = "manual" } = {}) {
     appendCaptainLog({
       kind: "action",
       tone: "neutral",
-      title: `The Futurist · ${committed.headline || "Consideration"}`,
-      detail: [committed.connection, committed.question].filter(Boolean).join("\n"),
+      title: `The Futurist · ${committed.scenario?.headline || committed.headline || "Consideration"}`,
+      detail: [committed.scenario?.shift, committed.connection, committed.question].filter(Boolean).join("\n"),
     });
     scheduleCloudRunState();
 
@@ -14714,6 +14754,8 @@ function sourceConstraintFields(mode = "chat", extra = {}) {
   const considerationIds = activeConsiderationIds();
   if (considerationIds.length > 0) {
     out.considerationIds = considerationIds;
+    const scenarios = considerationScenarios(state.considerations);
+    if (scenarios.length) out.considerationScenarios = scenarios;
   }
   return out;
 }
@@ -23837,8 +23879,18 @@ function showYearBulletinModal(bulletin, opts = {}) {
     if (activeCons.length > 0 && !GAME.decisionsApiOnly) {
       consSection.hidden = false;
       consSection.removeAttribute("hidden");
+      const sources = considerationSources();
       consList.innerHTML = activeCons
         .map((c) => {
+          if (c.scenario) {
+            const view = considerationView(c, sources);
+            return `<li class="year-bulletin-item" data-kind="consideration">
+              <span class="year-bulletin-kind">${escapeHtml(view.horizon)}</span>
+              <strong>${escapeHtml(view.headline)}</strong>
+              <span class="year-bulletin-detail">${escapeHtml(view.detail)}</span>
+              ${view.evidence}
+            </li>`;
+          }
           const kindLabel = c.kind === "milestone" ? "Milestone" : "Prediction";
           const yr = Number.isFinite(Number(c.year)) ? Number(c.year) : toY;
           const statusLabel = yr <= toY ? "Due" : "Forecast";

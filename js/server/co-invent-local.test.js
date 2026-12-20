@@ -289,6 +289,17 @@ describe("co-invent local engine", () => {
     assert.equal(sanitizeHowTechId(null, ["ai"]), null);
   });
 
+  it("does not pass off a technical milestone as an offline social inference", () => {
+    const bank = JSON.parse(fs.readFileSync(path.join(root, "predictions/default.json"), "utf8"));
+    bank.predictions = [];
+    const result = localCoInvent({ mode: "futurist-consider", context: {
+      year: 2026, predictionsBank: bank, predictionsBankId: bank.id,
+    } });
+    assert.equal(result.consideration, null);
+    assert.equal(result.exhausted, false);
+    assert.ok(result.totalRemaining > 0);
+  });
+
   it("handles futurist-consider locally with cross-domain selection and exhaustion", () => {
     const bank = {
       schema: "future-forge.predictions/v2",

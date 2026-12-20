@@ -366,6 +366,8 @@ describe("inventStateSnapshot / session.update", () => {
     const ctxWithCons = {
       ...pathwayCtx,
       considerationIds: ["robot-surgeons", "forged-consideration"],
+      considerationScenarios: [{ entryId: "robot-surgeons", scenario: {
+        headline: "Surgery closer to home", shift: "Patients may travel less.", supportIds: [] } }],
     };
     const consBlock = activeConsiderationsVoiceBlock(ctxWithCons);
     assert.match(consBlock, /Active Considerations already brought into focus/);
@@ -374,6 +376,7 @@ describe("inventStateSnapshot / session.update", () => {
     assert.match(activeConsiderationsVoiceBlock({ ...ctxWithCons, year: 2029 }),
       /Robots out-operate surgeons \(due in 2029, Elon Musk\)/);
     assert.equal(consBlock.includes("forged"), false);
+    assert.match(consBlock, /unverified scenarios.*Patients may travel less/);
     const instructionsWithCons = buildVoiceInstructions(ctxWithCons);
     assert.equal(instructionsWithCons.includes("Robots out-operate surgeons (forecast for 2029, Elon Musk)"), true);
     const snapWithCons = inventStateSnapshot(ctxWithCons);

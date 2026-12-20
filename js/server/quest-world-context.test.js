@@ -222,6 +222,10 @@ describe("authoritative quest context", () => {
         boardTechIds: ["robots", "ai"],
         boardPathways: [{ id: "pw-1", howText: "Dawn loader.", techIds: ["robots"] }],
         considerationIds: ["kiln-ferry-due-2026", "forged-unknown-id"],
+        considerationScenarios: [
+          { entryId: "kiln-ferry-due-2026", scenario: { headline: "Night shifts may move", shift: "Morning crews could start later.", notBefore: 1999 } },
+          { entryId: "forged-unknown-id", scenario: { headline: "FORGED", shift: "Not bound." } },
+        ],
         activeConsiderations: [
           { id: "forged-direct", headline: "FORGED direct consideration", year: 2020, status: "due" },
         ],
@@ -254,6 +258,10 @@ describe("authoritative quest context", () => {
     assert.equal(result.context.activeConsiderations[0].id, "kiln-ferry-due-2026");
     assert.equal(result.context.activeConsiderations[0].headline, "TEST: morning robots");
     assert.equal(result.context.activeConsiderations[0].status, "due");
+    assert.equal(result.context.considerationScenarios.length, 1);
+    assert.equal(result.context.considerationScenarios[0].scenario.notBefore, undefined);
+    assert.equal(result.context.activeConsiderations[0].hypothesis.notBefore, 2026);
+    assert.equal(result.context.activeConsiderations[0].hypothesis.shift, "Morning crews could start later.");
     assert.equal(result.context.priorConsiderations.length, 1);
     assert.equal(result.context.priorConsiderations[0].entryId, "kiln-ferry-due-2026");
     assert.equal(result.context.priorConsiderations[0].headline, "TEST: morning robots");

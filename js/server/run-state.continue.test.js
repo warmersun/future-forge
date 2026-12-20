@@ -273,6 +273,7 @@ describe("Continue workshop snapshots", () => {
             headline: "Remote work frees clinic parking and midday hours",
             detail: "More residents can visit clinics between shifts.",
             attribution: "Test Forecast",
+            scenario: { headline: "Daytime crowds may shift", shift: "Workers could spread errands across the day.", supportIds: [] },
             connection: "Midday availability changes who shows up for screening.",
             question: "Could mobile clinics visit neighborhoods at noon?",
             trigger: "manual",
@@ -331,6 +332,7 @@ describe("Continue workshop snapshots", () => {
     assert.equal(parsed.state.play.considerations[0].connection, "Midday availability changes who shows up for screening.");
     assert.equal(parsed.state.play.considerations[0].question, "Could mobile clinics visit neighborhoods at noon?");
     assert.equal(parsed.state.play.considerations[0].trigger, "manual");
+    assert.equal(parsed.state.play.considerations[0].scenario.shift, "Workers could spread errands across the day.");
     assert.deepEqual(parsed.state.play.workbench.selectedUseCaseIds, [uc.id]);
     assert.equal(parsed.state.play.workbench.ideateTechId, "materials");
     assert.equal(parsed.state.play.workbench.ideas.length, 1);

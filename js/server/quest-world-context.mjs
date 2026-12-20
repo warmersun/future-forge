@@ -28,7 +28,7 @@ import { worldClockContext } from "./fast-eval.mjs";
 import { buildSourceInquiry } from "../companion-context.js";
 import { parsePackageRef } from "./package-paths.mjs";
 import { sourceConstraintText } from "../companion.js";
-import { clipCompleteSentence, resolveActiveConsiderations, resolveBankEntryById } from "../sim/considerations.js";
+import { clipCompleteSentence, considerationScenarios, resolveActiveConsiderations, resolveBankEntryById } from "../sim/considerations.js";
 
 const PLAYER_KEYS = [
   "invention", "inventionText", "inventionName", "inventionHow", "inventionImpact",
@@ -40,7 +40,7 @@ const PLAYER_KEYS = [
   "pathwayInvent", "pathwayBoard", "workshop", "pathways", "pressure", "pressureBase", "metricsPending",
   "budget", "will", "ap", "apMax", "focusTechId", "refresh", "avoidTitles",
   "tutorMode", "tutorProgress", "lessonProgress", "toolkit", "storyFace",
-  "considerationIds", "priorConsiderations", "boardPathways", "boardTechIds", "trigger",
+  "considerationIds", "considerationScenarios", "priorConsiderations", "boardPathways", "boardTechIds", "trigger",
 ];
 
 /**
@@ -188,8 +188,14 @@ export function authoritativeQuestContext(clientContext, resolved) {
   const activeConsiderations = resolveActiveConsiderations(
     context.considerationIds,
     context.predictionsBank,
-    context.year
+    context.year,
+    context.considerationScenarios
   );
+  if (context.considerationScenarios !== undefined) {
+    const verifiedSources = new Set(activeConsiderations.filter((row) => row.hypothesis).map((row) => row.id));
+    context.considerationScenarios = considerationScenarios(context.considerationScenarios)
+      .filter((row) => verifiedSources.has(row.entryId));
+  }
   if (context.considerationIds !== undefined) {
     context.considerationIds = activeConsiderations.map((row) => row.id);
   }

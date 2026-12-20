@@ -54,10 +54,14 @@ describe("CoInventor._buildRequestContext", () => {
   it("keeps immutable run/package identity for text and voice without duplicating the bank", () => {
     const packageRef = { packageId: "dock", questId: "dock", revision: `sha256:${"ab".repeat(32)}` };
     const runId = "11111111-1111-4111-8111-111111111111";
+    const considerationScenarios = [{ entryId: "ferry", scenario: { headline: "Late crossings", shift: "Commuters may return later." } }];
     const sent = CoInventor.prototype._buildRequestContext.call({
-      getContext: () => ({ year: 2026, packageRef, runId, predictionsBank: { id: "not-authority" } }),
+      getContext: () => ({ year: 2026, packageRef, runId, predictionsBank: { id: "not-authority" },
+        considerationIds: ["ferry"], considerationScenarios }),
     });
     assert.deepEqual(sent.packageRef, packageRef);
+    assert.deepEqual(sent.considerationIds, ["ferry"]);
+    assert.deepEqual(sent.considerationScenarios, considerationScenarios);
     assert.equal(sent.runId, runId);
     assert.equal(sent.predictionsBank, undefined);
   });

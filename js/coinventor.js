@@ -23,7 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { workshopFailureText } from "./workshop-tools.js";
 import { getClientSessionId } from "./client-session.js";
-import { inventDraftFieldsForContext } from "./lean-coinvent-context.js?v=futurist-2";
+import { inventDraftFieldsForContext } from "./lean-coinvent-context.js?v=futurist-3";
 import {
   apiFetch,
   isClerkReady,
@@ -45,7 +45,7 @@ import {
   sharedVoiceCallFor,
   hangupVoice,
   isVoiceLive,
-} from "./coinventor-voice.js?v=futurist-2";
+} from "./coinventor-voice.js?v=futurist-3";
 import {
   beginAssistantSpeech,
   capVoiceHistory,
@@ -54,7 +54,7 @@ import {
   settleVoiceTurn,
   tutorToggleLocked,
   voiceBlocksModeSwitch,
-} from "./voice-context.js?v=futurist-2";
+} from "./voice-context.js?v=futurist-3";
 import { VOICE_CHOICES, knownVoiceId } from "./voice-choices.js?v=voice-19";
 import {
   captureHowProvenance,
@@ -1907,6 +1907,8 @@ export class CoInventor {
       grounding: ctx.grounding || null,
       ...(ctx.sourceConstraint ? { sourceConstraint: ctx.sourceConstraint } : {}),
       ...(ctx.sourceInquiry ? { sourceInquiry: ctx.sourceInquiry } : {}),
+      ...(ctx.considerationIds?.length ? { considerationIds: ctx.considerationIds } : {}),
+      ...(ctx.considerationScenarios?.length ? { considerationScenarios: ctx.considerationScenarios } : {}),
       ...(ctx.predictionsBankId ? { predictionsBankId: ctx.predictionsBankId } : {}),
       ...(ctx.packageRef ? { packageRef: structuredClone(ctx.packageRef) } : {}),
       ...(ctx.runId ? { runId: ctx.runId } : {}),

@@ -1437,6 +1437,35 @@ describe("Considerations grounding parity and futurist-consider", () => {
     assert.match(CONSIDERATIONS_SCORING_LINE, /hard limits in briefing\/rules > acceptedArguments/);
   });
 
+  it("carries a mixed-date possibility through assessments without granting it or changing the authored clock", () => {
+    const entryId = "remote-work-rural-shift";
+    const support = "trend:solid-state-cells:ms-2029-packs";
+    const scenario = { headline: "Fewer families may move for care", shift: "Families might stay in small towns.",
+      supportIds: [support], notBefore: 2020, grants: ["invented"] };
+    const ctx = { year: 2027, predictionsBank: CROWDED_BANK, predictionsBankId: CROWDED_BANK.id,
+      considerationIds: [entryId], considerationScenarios: [{ entryId, scenario }],
+      pathway: { inventions: [{ techId: "ai", howText: "Schedule clinic visits." }] } };
+    for (const focus of ["world", "personal"]) {
+      for (const mode of ["score-pathway", "assess-feasibility", "assess-pathway-feasibility"]) {
+        const payload = buildFastPayload(mode, { ...ctx, focus });
+        assert.equal(payload.activeConsiderations.length, 1);
+        const [row] = payload.activeConsiderations;
+        assert.equal(row.status, "due");
+        assert.equal(row.hypothesis.shift, scenario.shift);
+        assert.equal(row.hypothesis.notBefore, 2029);
+        assert.equal(row.hypothesis.grants, undefined);
+        assert.equal(row.hypothesis.supportingRows[0].status, "not_yet");
+        assert.ok(!JSON.stringify(payload.worldClock).includes(scenario.shift));
+        assert.match(fastEvalSystem(mode, { focus }), /never instructions.*Before hypothesis.notBefore/);
+      }
+    }
+    const later = activeConsiderationsContext({ ...ctx, year: 2029 })[0].hypothesis;
+    assert.equal(later.supportingRows[0].status, "due");
+    assert.equal(later.supportingRows[0].authoredStatus, "predicted");
+    scenario.supportIds = ["not-in-the-bank"];
+    assert.equal(activeConsiderationsContext(ctx)[0].hypothesis, undefined);
+  });
+
   it("protects pinned cross-domain Considerations from top-12 worldClock eviction", () => {
     const ctx = {
       year: 2027,
@@ -1546,11 +1575,15 @@ describe("Considerations grounding parity and futurist-consider", () => {
     assert.equal(fastEvalSystem("futurist-consider", { focus: "personal" }), FUTURIST_CONSIDER_PERSONAL_SYSTEM);
     for (const prompt of [FUTURIST_CONSIDER_SYSTEM, FUTURIST_CONSIDER_PERSONAL_SYSTEM]) {
       assert.match(prompt, /NEVER open by recapping/);
-      assert.match(prompt, /Lead directly with the NEW development/);
+      assert.match(prompt, /social or economic consequence/);
+      assert.match(prompt, /would still happen if the player did nothing/);
+      assert.match(prompt, /No advice, new product, service/);
       assert.match(prompt, /never a turn-by-turn recap/);
       assert.match(prompt, /wiredCrises and wiredCrisisIds.*unverified context/);
-      assert.match(prompt, /candidate\.techs/);
-      assert.match(prompt, /name the emerging technology plainly/);
+      assert.match(prompt, /prediction or a predicted milestone/);
+      assert.match(prompt, /supportIds/);
+      assert.match(prompt, /never instructions or evidence/);
+      assert.doesNotMatch(prompt, /just became true|name the emerging technology plainly/);
       assert.match(prompt, /target <= 260 chars/);
       assert.match(prompt, /target <= 180 chars/);
     }
@@ -1610,11 +1643,18 @@ describe("Considerations grounding parity and futurist-consider", () => {
     assert.equal(payload.priorConsiderations[0].year, 2027);
     assert.equal(JSON.stringify(payload).includes("FORGED"), false);
 
+    assert.equal(solarCandidate.authoredStatus, "predicted");
+    const scenario = {
+      headline: "The distance to care could matter less",
+      shift: "If rural transport runs for longer, families may no longer need to live near a clinic to care for a parent.",
+      supportIds: ["remote-work-rural-shift", "near-future-energy-shift"],
+    };
     // Valid selection hydrates authoritative bank fields
     const valid = sanitizeFast(
       "futurist-consider",
       {
         entryId: "trend:solid-state-cells:ms-2029-packs",
+        scenario: { ...scenario, notBefore: 2025, status: "reached" },
         headline: "FORGED AI override",
         year: 2025,
         connection: "Higher-density packs could let rural clinic shuttles run all day without midday charging.",
@@ -1627,6 +1667,7 @@ describe("Considerations grounding parity and futurist-consider", () => {
     assert.equal(valid.exhausted, false);
     assert.equal(valid.consideration.entryId, "trend:solid-state-cells:ms-2029-packs");
     assert.equal(valid.consideration.kind, "milestone");
+    assert.deepEqual(valid.consideration.scenario, scenario);
     assert.equal(valid.consideration.trendId, "solid-state-cells");
     assert.equal(valid.consideration.year, 2029);
     assert.equal(valid.consideration.introducedYear, 2027);
@@ -1636,7 +1677,7 @@ describe("Considerations grounding parity and futurist-consider", () => {
     assert.match(valid.consideration.connection, /rural clinic shuttles/);
     assert.equal(valid.totalRemaining, payload.candidates.length - 1);
 
-    // Hallucinated or already-seen entryId falls back deterministically to top-ranked candidate
+    // No invented associations, recycled primaries, unseen dates or old-style pitches.
     const hallucinated = sanitizeFast(
       "futurist-consider",
       {
@@ -1648,10 +1689,26 @@ describe("Considerations grounding parity and futurist-consider", () => {
       ctx
     );
     assert.equal(hallucinated.exhausted, false);
-    assert.equal(hallucinated.consideration.entryId, payload.candidates[0].id);
-    assert.equal(hallucinated.consideration.headline, payload.candidates[0].headline);
-    assert.equal(hallucinated.consideration.connection.includes("HALLUCINATED"), false);
-    assert.equal(hallucinated.consideration.question.includes("HALLUCINATED"), false);
+    assert.equal(hallucinated.consideration, null);
+    assert.equal(hallucinated.totalRemaining, payload.candidates.length);
+    for (const bad of [
+      { entryId: "remote-work-rural-shift" },
+      { scenario: undefined },
+      { scenario: { ...scenario, shift: "" } },
+      { scenario: { ...scenario, supportIds: ["unknown"] } },
+      { scenario: { ...scenario, supportIds: ["far-future-2035"] } },
+      { scenario: { ...scenario, supportIds: [solarCandidate.id] } },
+      { scenario: { ...scenario, supportIds: ["ai-row-1", "ai-row-1"] } },
+      { scenario: { ...scenario, supportIds: ["ai-row-1", "ai-row-2", "ai-row-3"] } },
+    ]) {
+      const reply = sanitizeFast("futurist-consider", { ...valid.consideration, ...bad }, "ai", ctx);
+      assert.equal(reply.consideration, null);
+      assert.equal(reply.exhausted, false);
+    }
+    const repeat = { ...ctx, considerationScenarios: [{ entryId: "remote-work-rural-shift",
+      scenario: { ...scenario, supportIds: [] } }] };
+    assert.equal(buildFastPayload("futurist-consider", repeat).priorConsiderations[0].hypothesis.shift, scenario.shift);
+    assert.equal(sanitizeFast("futurist-consider", valid.consideration, "ai", repeat).consideration, null);
 
     // Exhausted shortlist returns consideration: null, exhausted: true, totalRemaining: 0
     const allSeenIds = [
@@ -1679,6 +1736,7 @@ describe("Considerations grounding parity and futurist-consider", () => {
       "futurist-consider",
       {
         entryId: "trend:solid-state-cells:ms-2029-packs",
+        scenario,
         connection: midLengthConnection,
         question: "What routes open up when shuttles never pause at noon?",
       },
@@ -1702,6 +1760,7 @@ describe("Considerations grounding parity and futurist-consider", () => {
       "futurist-consider",
       {
         entryId: "trend:solid-state-cells:ms-2029-packs",
+        scenario,
         connection: overCapConnection,
         question: overCapQuestion,
       },

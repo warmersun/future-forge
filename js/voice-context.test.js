@@ -156,6 +156,10 @@ describe("voiceContextFingerprint", () => {
     const fp = (ids) => voiceContextFingerprint(voiceWireContext({ ...current, considerationIds: ids }));
     const ids = Array.from({ length: 99 }, (_, i) => `id-${i}`);
     assert.equal(fp([]), fp(undefined));
+    const revised = { ...current, considerationIds: ["a"], considerationScenarios: [
+      { entryId: "a", scenario: { headline: "Fewer commutes", shift: "People may work remotely." } },
+    ] };
+    assert.notEqual(fp(["a"]), voiceContextFingerprint(voiceWireContext(revised)));
     assert.notEqual(fp(["a,b"]), fp(["a", "b"]));
     const sentFp = fp([...ids, `${"x".repeat(159)}a`]);
     const nextFp = fp([...ids, `${"x".repeat(159)}b`]);

@@ -291,6 +291,31 @@ describe("selectConsiderationCandidates", () => {
     );
   });
 
+  it("uses predictions and predicted milestones, not reached milestones, even as the Quest year advances", () => {
+    const reached = "trend:distributed-spare-parts:print3d-spares-2026";
+    const future = "trend:local-inference:edge-inference-2027";
+    assert.equal(resolveBankEntryById(DEFAULT_BANK, reached).authoredStatus, "reached");
+    for (const year of [2026, 2027, 2029]) {
+      const { candidates } = selectConsiderationCandidates({ bank: DEFAULT_BANK, year, limit: 100 });
+      assert.ok(candidates.some((row) => row.kind === "prediction"));
+      assert.ok(candidates.some((row) => row.entryId === future && row.authoredStatus === "predicted"));
+      assert.ok(!candidates.some((row) => row.entryId === reached));
+      assert.equal(resolveActiveConsiderations([reached], DEFAULT_BANK, year).length, 1, "legacy history");
+    }
+  });
+
+  it("keeps generated possibilities separate through saves and independent simulation clones", () => {
+    const row = DEFAULT_BANK.predictions[0];
+    const scenario = { headline: "Dinner habits may change", shift: "More families might share a meal.", supportIds: ["another"] };
+    const [clean] = sanitizeStoredConsiderations([{ ...row, scenario: { ...scenario, status: "due" } }]);
+    assert.deepEqual(clean.scenario, scenario);
+    const [copy] = cloneConsiderations([clean]);
+    copy.scenario.supportIds.push("third");
+    assert.deepEqual(clean.scenario, scenario);
+    assert.equal(clean.headline, row.headline);
+    assert.equal(sanitizeConsiderationRecord({ ...row, scenario: { shift: "partial" } }).scenario, undefined);
+  });
+
   it("works cleanly on musk-abundance.json and unlocks more items as year advances", () => {
     const at2026 = selectConsiderationCandidates({ bank: MUSK_BANK, year: 2026 });
     // 2027 (3) + 2029 (1) = 4 items <= 2029

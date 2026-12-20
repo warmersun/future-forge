@@ -23,7 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { crisisRoleKeys } from "./board/crisis-delta.js";
-import { MAX_CONSIDERATIONS } from "./sim/considerations.js";
+import { considerationScenarios, MAX_CONSIDERATIONS } from "./sim/considerations.js?v=futurist-3";
 
 /**
  * Draft invent fields for conversational co-invent context.
@@ -184,6 +184,13 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
   const priorRaw = mode === "futurist-consider" ? rest.priorConsiderations ?? snap.priorConsiderations : null;
   const considerationIds = boundedConsiderationIds(consRaw, priorRaw);
   delete rest.considerationIds;
+  const scenarios = considerationScenarios(rest.considerationScenarios ?? snap.considerationScenarios)
+    .filter((row) => considerationIds.includes(row.entryId));
+  delete rest.considerationScenarios;
+  const considerationFields = {
+    ...(considerationIds.length ? { considerationIds } : {}),
+    ...(scenarios.length ? { considerationScenarios: scenarios } : {}),
+  };
   const previousImpact = rest.previousImpact ?? snap.previousImpact;
   delete rest.previousImpact;
   const year = rest.year ?? snap.year;
@@ -210,7 +217,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     ...(packageRef ? { packageRef } : {}),
     ...(runId ? { runId } : {}),
     ...(predictionsBank && !packageRef ? { predictionsBank } : {}),
-    ...(considerationIds.length ? { considerationIds } : {}),
+    ...considerationFields,
     missionTitle: rest.missionTitle ?? (snap.missionTitle || ""),
     missionScene: rest.missionScene ?? scene,
     ...rest,
@@ -380,7 +387,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
       ...(packageRef ? { packageRef } : {}),
       ...(runId ? { runId } : {}),
       ...(predictionsBank && !packageRef ? { predictionsBank } : {}),
-      ...(considerationIds.length ? { considerationIds } : {}),
+      ...considerationFields,
       missionTitle: rest.missionTitle ?? (snap.missionTitle || ""),
       missionScene: rest.missionScene ?? scene,
       inventionHow: rest.inventionHow ?? snap.inventionHow,

@@ -23928,6 +23928,27 @@ body.ontology-board .ontology-considerations-busy {
   animation: futuristCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.futurist-evidence {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.futurist-evidence > summary {
+  cursor: pointer;
+  color: #99f6e4;
+}
+
+.futurist-evidence > p {
+  margin: 0.45rem 0;
+}
+
+.futurist-card:has(.futurist-evidence[open]) {
+  max-height: 55dvh;
+  overflow-y: auto;
+}
+
 .futurist-card[hidden] {
   display: none !important;
 }

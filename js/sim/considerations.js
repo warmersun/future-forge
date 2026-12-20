@@ -210,6 +210,7 @@ export function listBankConsiderationEntries(bank) {
         id: entryId,
         entryId,
         kind: "milestone",
+        authoredStatus: ms.status,
         trendId,
         techIds,
         globalIds,
@@ -236,6 +237,35 @@ export function resolveBankEntryById(bank, entryId) {
   return entries.find((entry) => entry.entryId === id) || null;
 }
 
+/** A possible consequence is separate from the author's forecast and the reflection question.
+ * supportIds are additional sources; the record's entryId is always the primary source. */
+export function sanitizeConsiderationScenario(raw, entryId) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const headline = clipCompleteSentence(raw.headline, CAPS.headline);
+  const shift = clipCompleteSentence(raw.shift, 360);
+  const ids = raw.supportIds ?? [];
+  if (!headline || !shift || !Array.isArray(ids) || ids.length > 2) return null;
+  const supportIds = [];
+  for (const id of ids) {
+    if (typeof id !== "string" || !id.trim() || id.length > CAPS.id ||
+        id.trim() === entryId || supportIds.includes(id.trim())) return null;
+    supportIds.push(id.trim());
+  }
+  return { headline, shift, supportIds };
+}
+
+/** Only the scenario travels with the primary ID. Never send saved dates, verdicts or advice. */
+export function considerationScenarios(records) {
+  const out = [];
+  if (!Array.isArray(records)) return out;
+  for (const row of records.slice(0, MAX_CONSIDERATIONS)) {
+    const entryId = clip(row?.entryId, CAPS.id);
+    const scenario = sanitizeConsiderationScenario(row?.scenario, entryId);
+    if (entryId && scenario) out.push({ entryId, scenario });
+  }
+  return out;
+}
+
 /**
  * Resolve unique valid `considerationIds` strictly from `bank`, recomputing
  * `due` vs `not_yet` against `questYear`. Unknown or forged IDs are dropped.
@@ -243,6 +273,7 @@ export function resolveBankEntryById(bank, entryId) {
  * @param {unknown} considerationIds
  * @param {object|null|undefined} bank
  * @param {number} questYear
+ * @param {object[]} [scenarios] Optional unverified scenarios, never part of the authored clock.
  * @returns {Array<{
  *   id: string,
  *   kind: "prediction"|"milestone",
@@ -254,13 +285,14 @@ export function resolveBankEntryById(bank, entryId) {
  *   attribution?: string,
  * }>}
  */
-export function resolveActiveConsiderations(considerationIds, bank, questYear) {
+export function resolveActiveConsiderations(considerationIds, bank, questYear, scenarios = []) {
   if (!Array.isArray(considerationIds) || !considerationIds.length) return [];
   if (!bank || typeof bank !== "object") return [];
   const entries = listBankConsiderationEntries(bank);
   if (!entries.length) return [];
   const byId = new Map(entries.map((entry) => [entry.entryId, entry]));
   const y = Number(questYear);
+  const byPrimary = new Map(considerationScenarios(scenarios).map((r) => [r.entryId, r.scenario]));
   const seen = new Set();
   const out = [];
 
@@ -270,8 +302,25 @@ export function resolveActiveConsiderations(considerationIds, bank, questYear) {
     const row = byId.get(id);
     if (!row) continue;
     seen.add(id);
+    const scenario = byPrimary.get(id);
+    const supports = scenario?.supportIds.map((key) => byId.get(key));
+    // A missing dependency invalidates the inference, not the original bank row.
+    const hypothesis = supports && supports.every(Boolean) && row.authoredStatus !== "reached"
+      ? {
+          headline: scenario.headline,
+          shift: scenario.shift,
+          notBefore: Math.max(row.year, ...supports.map((s) => s.year)),
+          supportingRows: supports.map((s) => ({
+            id: s.entryId, headline: s.headline, year: s.year,
+            status: s.year <= y ? "due" : "not_yet",
+            ...(s.authoredStatus ? { authoredStatus: s.authoredStatus } : {}),
+          })),
+        }
+      : null;
     out.push({
       id: row.entryId,
+      ...(hypothesis ? { hypothesis } : {}),
+      ...(row.authoredStatus ? { authoredStatus: row.authoredStatus } : {}),
       kind: row.kind,
       year: row.year,
       status: row.year <= y ? "due" : "not_yet",
@@ -367,7 +416,8 @@ export function selectConsiderationCandidates({
   const cap = Math.max(0, Math.min(MAX_CONSIDERATIONS, Number.isFinite(Number(limit)) ? Math.floor(Number(limit)) : 18));
 
   const eligible = listBankConsiderationEntries(bank).filter(
-    (entry) => !seenSet.has(entry.entryId) && entry.year <= horizonMax
+    (entry) => (entry.kind === "prediction" || entry.authoredStatus === "predicted") &&
+      !seenSet.has(entry.entryId) && entry.year <= horizonMax
   );
 
   const scoreEntry = (entry) => {
@@ -378,7 +428,7 @@ export function selectConsiderationCandidates({
     if (!overlapsBoardTech) score += 6;
     // Societal forecast bonus (+4)
     if (entry.kind === "prediction") score += 4;
-    // Horizon freshness: this year (+5), near future +1..+3 (+3), already true (+2)
+    // Horizon freshness: this year (+5), near future +1..+3 (+3), earlier forecast (+2)
     if (entry.year === y) score += 5;
     else if (entry.year > y && entry.year <= horizonMax) score += 3;
     else score += 2;
@@ -437,6 +487,7 @@ export function sanitizeConsiderationRecord(raw, opts = {}) {
   const attribution = attributionName(r.attribution);
   const connection = clipCompleteSentence(r.connection, CAPS.connection);
   const question = clipCompleteSentence(r.question, CAPS.question);
+  const scenario = sanitizeConsiderationScenario(r.scenario, entryId);
   const trigger = r.trigger === "manual" ? "manual" : "auto";
 
   return {
@@ -451,6 +502,7 @@ export function sanitizeConsiderationRecord(raw, opts = {}) {
     headline,
     detail,
     ...(attribution ? { attribution } : {}),
+    ...(scenario ? { scenario } : {}),
     connection,
     question,
     trigger,
@@ -467,6 +519,7 @@ export function cloneConsiderations(list) {
   for (const item of list) {
     if (!item || typeof item !== "object" || Array.isArray(item)) continue;
     const attribution = attributionName(item.attribution);
+    const scenario = sanitizeConsiderationScenario(item.scenario, item.entryId);
     out.push({
       id: String(item.id ?? item.entryId ?? ""),
       entryId: String(item.entryId ?? item.id ?? ""),
@@ -479,6 +532,7 @@ export function cloneConsiderations(list) {
       headline: String(item.headline ?? ""),
       detail: String(item.detail ?? ""),
       ...(attribution ? { attribution } : {}),
+      ...(scenario ? { scenario } : {}),
       connection: String(item.connection ?? ""),
       question: String(item.question ?? ""),
       trigger: item.trigger === "manual" ? "manual" : "auto",

@@ -395,6 +395,10 @@ describe("leanCoInventContext Considerations and futurist-consider", () => {
     const snap = {
       ...leftoverSnap,
       considerationIds: ["cons-a", "cons-a", "cons-b", ""],
+      considerationScenarios: [
+        { entryId: "cons-a", scenario: { headline: "New hours", shift: "Shops may open later.", supportIds: ["cons-b"] } },
+        { entryId: "orphan", scenario: { headline: "Another", shift: "Unrelated." } },
+      ],
     };
     for (const mode of [
       "score-pathway",
@@ -406,8 +410,10 @@ describe("leanCoInventContext Considerations and futurist-consider", () => {
     ]) {
       const ctx = leanCoInventContext(mode, {}, snap);
       assert.deepEqual(ctx.considerationIds, ["cons-a", "cons-b"], mode);
+      assert.deepEqual(ctx.considerationScenarios, snap.considerationScenarios.slice(0, 1), mode);
       const empty = leanCoInventContext(mode, { considerationIds: [] }, snap);
       assert.equal(Object.hasOwn(empty, "considerationIds"), false, mode);
+      assert.equal(Object.hasOwn(empty, "considerationScenarios"), false, mode);
     }
   });
 
