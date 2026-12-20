@@ -67,6 +67,9 @@ export function createPathwayBoard(opts = {}) {
     pathwayImpacts: {},
     paidEaseRoles: {},
     rules: Array.isArray(opts.rules) ? opts.rules.map((r) => ({ ...r })) : [],
+    activeConsiderationIds: Array.isArray(opts.activeConsiderationIds)
+      ? [...new Set(opts.activeConsiderationIds.map((id) => String(id || "").trim()).filter(Boolean))]
+      : [],
   };
 }
 
@@ -674,13 +677,20 @@ export function pathwayContentFingerprint(pathway, board = null) {
         ...(pathway?.argumentIds || []),
         ...(pathway?.ingredients || []).flatMap((ing) => ing?.argumentIds || []),
       ];
-  return semanticDigest("pathway-content-v1", [
+  const activeConsiderationIds = Array.isArray(board?.activeConsiderationIds)
+    ? [...new Set(board.activeConsiderationIds.map((id) => String(id || "").trim()).filter(Boolean))].sort(
+        (a, b) => a.localeCompare(b)
+      )
+    : [];
+  const payload = [
     parts,
     String(pathway?.customHow || ""),
     acceptedClaims,
     pathway?.rdBoost?.factor || null,
     pathway?.pathwayTiming?.level || "",
-  ]);
+  ];
+  if (activeConsiderationIds.length) payload.push(activeConsiderationIds);
+  return semanticDigest("pathway-content-v1", payload);
 }
 
 export function addTechTrack(board, techId) {

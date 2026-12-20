@@ -26,6 +26,7 @@ import { createEmptyBoard } from "../board/board-state.js";
 import { GAME } from "../data.js";
 import { clonePressure } from "./pressure.js";
 import { cloneRules, seedLiveRules } from "./policy-rules.js";
+import { cloneConsiderations } from "./considerations.js";
 import { emptyRunWorld } from "./run-world.js";
 
 /**
@@ -121,6 +122,8 @@ export function createSimState(mission, global = null, opts = {}) {
     waitReport: "",
     /** Live policy weather (quest-seeded + lobby-written). */
     rules: seedLiveRules(mission?.rules, mission?.startYear ?? GAME.startYear ?? 2026),
+    /** Accumulated Futurist Considerations for this Quest run. */
+    considerations: [],
     featureFlags: {
       actionPoints: Boolean(features.actionPoints),
       budgetWill: Boolean(features.budgetWill),
@@ -223,6 +226,7 @@ export function cloneSimState(sim) {
     outcome: sim.outcome ? { ...sim.outcome } : null,
     featureFlags: { ...(sim.featureFlags || {}) },
     rules: cloneRules(sim.rules),
+    considerations: cloneConsiderations(sim.considerations),
   };
 }
 

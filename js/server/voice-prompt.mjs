@@ -31,7 +31,7 @@ import {
 import { knownVoiceId } from "../voice-choices.js";
 import { isPlacedVoiceConcern } from "../voice-context.js";
 import { listLessonMedia, tutorNotesForVoice } from "../lesson-media.js";
-import { worldClockContext } from "./fast-eval.mjs";
+import { activeConsiderationsContext, worldClockContext } from "./fast-eval.mjs";
 import { predictionsBankForContext, sanitizeSourceInquiry, scenarioGrantId, scenarioGrantSuffix } from "../companion-context.js";
 
 export const VOICE_MODEL = "grok-voice-latest";
@@ -363,6 +363,17 @@ export function worldClockVoiceBlock(context) {
   return `World clock for this year. ${parts.join(" ")} ${tail}`.trim();
 }
 
+export function activeConsiderationsVoiceBlock(context) {
+  const rows = activeConsiderationsContext(context) || [];
+  if (!rows.length) return "";
+  const bits = rows.map((r) => {
+    const timing = r.status === "due" ? `active in ${r.year}` : `forecast for ${r.year}`;
+    const attr = r.attribution ? `, ${r.attribution}` : "";
+    return `${r.headline} (${timing}${attr})`;
+  });
+  return `Active Considerations already brought into focus for this Quest: ${bits.join("; ")}. Respect their real implications when relevant without forcing mentions.`;
+}
+
 function voiceSourceBlock(context) {
   const inquiry = voiceInquiry(context);
   if (!inquiry) return "";
@@ -435,6 +446,7 @@ export function inventStateSnapshot(context = {}) {
     sourceInquiry: voiceInquiry(context),
     predictionsBankId: clip(context.predictionsBankId, 80) || null,
     worldClock: voiceWorldClock(context, 8),
+    activeConsiderations: activeConsiderationsContext(context) || [],
   };
 }
 
@@ -477,6 +489,7 @@ export function buildVoiceInstructions(context = {}) {
   const convergenceLine = convergenceVoiceBlock(context);
   const concernLine = concernVoiceBlock(context);
   const clockLine = worldClockVoiceBlock(context);
+  const considerationsLine = activeConsiderationsVoiceBlock(context);
   const sourceLine = voiceSourceBlock(context);
   const workshop = workshopSnapshot(context);
   const workshopLiveSummary = workshop ? buildVoiceWorkshopSummary(workshop) : "";
@@ -512,6 +525,7 @@ ${problem ? `The situation: ${problem}` : ""}
 ${guidance ? `Quest note: ${guidance}` : ""}
 ${spotlight ? `Spotlight emTech id: ${spotlight}. Prefer that capability when it honestly fits this year.` : ""}
 ${clockLine}
+${considerationsLine ? `${considerationsLine}` : ""}
 ${sourceLine ? `${sourceLine}` : ""}
 ${tutorBlock}
 ${!workshopLiveSummary ? (how ? `How it works so far: ${how}` : "They have not written how it works yet.") : ""}

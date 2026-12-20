@@ -1137,4 +1137,47 @@ describe("pathway board", () => {
     assert.ok(pruned.techTracks.ai, "ai retained because of Pathway");
     assert.equal(pruned.techTracks.solar, undefined, "truly unused solar tech pruned");
   });
+
+  it("keeps pathwayContentFingerprint unchanged when activeConsiderationIds is empty and updates deterministically when non-empty", () => {
+    const base = createPathwayBoard();
+    assert.deepEqual(base.activeConsiderationIds, []);
+    const made = createPathway(base, {
+      techId: "ai",
+      title: "AI Triage",
+      howText: "Local AI flags early shifts.",
+      world: "bits",
+    });
+    const b = made.board;
+    const pw = b.pathways[made.pathwayId];
+
+    const fpEmptyArr = pathwayContentFingerprint(pw, b);
+    const bWithoutField = structuredClone(b);
+    delete bWithoutField.activeConsiderationIds;
+    assert.equal(pathwayContentFingerprint(pw, bWithoutField), fpEmptyArr);
+    assert.equal(
+      pathwayContentFingerprint(pw, { ...b, activeConsiderationIds: ["", "  "] }),
+      fpEmptyArr
+    );
+
+    const fpOne = pathwayContentFingerprint(pw, {
+      ...b,
+      activeConsiderationIds: ["alt-protein-parity-2029"],
+    });
+    assert.notEqual(fpOne, fpEmptyArr);
+
+    const fpTwoA = pathwayContentFingerprint(pw, {
+      ...b,
+      activeConsiderationIds: ["alt-protein-parity-2029", "trend:applied-ai-agents:agentic-workflows-2028"],
+    });
+    const fpTwoB = pathwayContentFingerprint(pw, {
+      ...b,
+      activeConsiderationIds: [
+        "trend:applied-ai-agents:agentic-workflows-2028",
+        "alt-protein-parity-2029",
+        "alt-protein-parity-2029",
+      ],
+    });
+    assert.notEqual(fpTwoA, fpOne);
+    assert.equal(fpTwoA, fpTwoB);
+  });
 });

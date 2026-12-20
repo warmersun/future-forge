@@ -27,6 +27,7 @@ import { worldClockContext } from "./fast-eval.mjs";
 import { buildSourceInquiry } from "../companion-context.js";
 import { parsePackageRef } from "./package-paths.mjs";
 import { sourceConstraintText } from "../companion.js";
+import { clipCompleteSentence, resolveActiveConsiderations, resolveBankEntryById } from "../sim/considerations.js";
 
 const PLAYER_KEYS = [
   "invention", "inventionText", "inventionName", "inventionHow", "inventionImpact",
@@ -38,7 +39,34 @@ const PLAYER_KEYS = [
   "pathwayInvent", "pathwayBoard", "workshop", "pathways", "pressure", "pressureBase", "metricsPending",
   "budget", "will", "ap", "apMax", "focusTechId", "refresh", "avoidTitles",
   "tutorMode", "tutorProgress", "lessonProgress", "toolkit", "storyFace",
+  "considerationIds", "priorConsiderations", "boardPathways", "boardTechIds", "trigger",
 ];
+
+/**
+ * Re-hydrate priorConsiderations strictly against the authoritative package bank.
+ * Never trusts client-supplied headline, detail, year, or unknown entryIds.
+ */
+function sanitizeAuthoritativePriorConsiderations(raw, bank) {
+  if (!Array.isArray(raw) || !bank) return [];
+  const out = [];
+  const seen = new Set();
+  for (const row of raw.slice(-24)) {
+    if (!row || typeof row !== "object") continue;
+    const entryId = String(row.entryId || row.id || "").trim();
+    if (!entryId || seen.has(entryId)) continue;
+    const entry = resolveBankEntryById(bank, entryId);
+    if (!entry) continue;
+    seen.add(entryId);
+    out.push({
+      entryId: entry.entryId || entry.id,
+      year: entry.year,
+      headline: entry.headline,
+      connection: clipCompleteSentence(row.connection, 600),
+      question: clipCompleteSentence(row.question, 320),
+    });
+  }
+  return out;
+}
 
 /**
  * @param {object|null|undefined} clientContext
@@ -141,6 +169,26 @@ export function authoritativeQuestContext(clientContext, resolved) {
     concern: context.concern || context.sourceConcern,
     concerns: context.concerns,
   });
+  if (context.trigger !== undefined) {
+    context.trigger = context.trigger === "auto" ? "auto" : "manual";
+  }
+  const activeConsiderations = resolveActiveConsiderations(
+    context.considerationIds,
+    context.predictionsBank,
+    context.year
+  );
+  if (context.considerationIds !== undefined) {
+    context.considerationIds = activeConsiderations.map((row) => row.id);
+  }
+  if (activeConsiderations.length) {
+    context.activeConsiderations = activeConsiderations;
+  }
+  if (context.priorConsiderations !== undefined) {
+    context.priorConsiderations = sanitizeAuthoritativePriorConsiderations(
+      context.priorConsiderations,
+      context.predictionsBank
+    );
+  }
   context.worldClock = worldClockContext(context, {
     predictionsBank: context.predictionsBank,
     predictionsBankId: bankId,

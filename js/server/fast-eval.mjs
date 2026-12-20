@@ -29,7 +29,19 @@ import {
 } from "../board/workbench-methods.js";
 import { applyIndependentBuyInClamp, crisisRoleKeys, focusOf, parseStance, scopeCrisisScore, PERSONAL_CRISIS_ROLES } from "../board/crisis-delta.js";
 import { FILL_QUEST_SUMMARY_SYSTEM, clipSummary } from "../quest-summary.js";
-import { worldClockForYear } from "../sim/world-foresight.js";
+import { TECHS } from "../data.js";
+import { getWorldForesightBank, worldClockForYear } from "../sim/world-foresight.js";
+import {
+  clipCompleteSentence,
+  clockWithConsiderationRows,
+  resolveActiveConsiderations,
+  resolveBankEntryById,
+  selectConsiderationCandidates,
+} from "../sim/considerations.js";
+
+const TECH_NAME_BY_ID = new Map(
+  (Array.isArray(TECHS) ? TECHS : []).map((t) => [String(t.id), String(t.name || t.id)])
+);
 import {
   clockWithPremiseRows,
   predictionsBankForContext,
@@ -53,11 +65,19 @@ export const ASSESS_GROUNDING_LINE =
 
 /** Binding timing calendar from the active predictions bank. */
 export const WORLD_CLOCK_TIMING_LINE =
-  "worldClock (if present) is the binding calendar for this game year. Rows with trendId are capability milestones. A due milestone counts as demonstrated by year; do not score a claim that rests on it harsher than yellow for timing alone. A not_yet milestone is still ahead: if the claim depends on it being routine now, score yellow for a partial or pilot-scale use, or red for routine use at scale. Forecasts without trendId describe societal or economic conditions; they do not unlock capabilities. Name the row headline and its attribution in the reason when it drives a call. The clock takes precedence over model knowledge and search on timing, and explicit grounding contradictions take precedence over the clock.";
+  "worldClock (if present) is the binding calendar for this game year. Rows with trendId are capability milestones. A due milestone counts as demonstrated by year; do not score a claim that rests on it harsher than yellow for timing alone. A not_yet milestone is still ahead: if the claim depends on it being routine now, score yellow for a partial or pilot-scale use, or red for routine use at scale. Forecasts without trendId describe societal or economic conditions; they do not unlock capabilities. Name the row headline and its attribution in the reason when it drives a call. The clock takes precedence over model knowledge and search on timing, and explicit grounding contradictions take precedence over the clock. activeConsiderations (if present) follow the exact same due vs not_yet timing rule: a due capability milestone (trendId present, year <= year) counts as demonstrated; a not_yet milestone (year > year) does not unlock routine capability early; societal predictions without trendId describe world conditions without unlocking technical capabilities.";
 
 /** Soft world-clock line for creative/tutor modes. */
 export const WORLD_CLOCK_CONTEXT_LINE =
   "worldClock (if present) describes this game year. Rows with trendId are capability milestones. Build on due milestones and treat not_yet milestones as projections. Other rows describe societal or economic conditions. Mention attribution when you cite a forecast.";
+
+/** World-clock and Considerations scoring rule for score-pathway (World & Personal). */
+export const CONSIDERATIONS_SCORING_LINE =
+  "worldClock and activeConsiderations (if present) describe technological and societal conditions in this world calendar. Rows with status \"due\" (year <= year) are already in effect; rows with status \"not_yet\" (year > year) are anticipated near-future shifts. activeConsiderations are developments already brought into focus for this Quest — weigh their real, concrete implications on whether this pathway relieves or worsens each crisis meter (for example, changing demand, costs, user behavior, or relevance). Never reward a pathway merely for mentioning a Consideration, and never penalize a pathway for ignoring one that does not genuinely affect its mechanism or outcomes. Conflict order still holds: hard limits in briefing/rules > acceptedArguments > explicit Quest grounding contradictions > worldClock/activeConsiderations.";
+
+/** Shared guidance for Challenger, Workbench, Spark, and conversational modes. */
+export const CONSIDERATIONS_CONTEXT_LINE =
+  "activeConsiderations (if present) are authored world developments already brought into focus for this Quest. Respect them as part of this world's context when relevant, without rewarding mere name-dropping or forcing irrelevant mentions.";
 
 function clockTechIds(context, stack) {
   const ids = (context?.selectedTechIds || []).map(String).filter(Boolean);
@@ -65,10 +85,35 @@ function clockTechIds(context, stack) {
   return (stack || []).map((t) => t?.id).filter(Boolean);
 }
 
+function resolvedBankForContext(context, opts = {}) {
+  const bank = predictionsBankForContext(context, opts);
+  if (bank === null) return null;
+  return bank ?? getWorldForesightBank();
+}
+
+/**
+ * Server-resolved active Considerations from the validated predictions bank.
+ * Never trusts client-supplied Consideration text, year, or status.
+ * @param {object} context
+ * @param {{ predictionsBank?: object, predictionsBankId?: string }} [opts]
+ */
+export function activeConsiderationsContext(context, opts = {}) {
+  const year = Number(context?.year);
+  if (!Number.isFinite(year) || year <= 0) return null;
+  const ids = context?.considerationIds;
+  if (!Array.isArray(ids) || !ids.length) return null;
+  const bank = resolvedBankForContext(context, opts);
+  if (!bank) return null;
+  const resolved = resolveActiveConsiderations(ids, bank, year);
+  return resolved.length ? resolved : null;
+}
+
 /**
  * World-clock slice for AI payloads; null when there is no year or no rows.
+ * Pinned active Considerations are merged via clockWithConsiderationRows() so
+ * they are never evicted by the top-N ranking cap.
  * @param {object} context
- * @param {{ techIds?: string[], limit?: number }} [opts]
+ * @param {{ techIds?: string[], limit?: number, globalId?: string|null, premise?: object|null, predictionsBank?: object, predictionsBankId?: string }} [opts]
  */
 export function worldClockContext(context, opts = {}) {
   const year = Number(context?.year);
@@ -92,7 +137,14 @@ export function worldClockContext(context, opts = {}) {
     bank,
     year,
   })?.premise;
-  const merged = clockWithPremiseRows(rows, premise);
+  const mergedWithPremise = clockWithPremiseRows(rows, premise);
+  const resolvedBank = bank ?? getWorldForesightBank();
+  const activeConsiderations = resolveActiveConsiderations(
+    context?.considerationIds,
+    resolvedBank,
+    year
+  );
+  const merged = clockWithConsiderationRows(mergedWithPremise, activeConsiderations);
   return merged.length ? merged : null;
 }
 
@@ -271,6 +323,7 @@ If a crisis role includes a non-empty description, that text is what the meter m
 concerns: for each listed angle, judge ALL inventions in THIS pathway PLUS playerAnswer if present, against challengeSpeech/challengeQuestion. Docking/touching is NOT addressing. If inventChanged is false, answerQuality miss stays red. Yellow or green requires answerQuality hit or glance, or a pathway that honestly answers this critic better than posedHowText. posedHowText is the invent as it was when this critic was raised — improve yellow/green ONLY if the new pathway honestly answers this critic better than that snapshot. Weakening the invent must not luck into a better lamp. yellow = partial honest address. Green only if the pathway honestly holds the answer. Do not prefer yellow over an honest green. reason is one everyday sentence that cites the mechanism or the unanswered question.
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
+${CONSIDERATIONS_SCORING_LINE}
 acceptedArguments (if present) are cases the player made against an earlier assessment. A fact-check already accepted them. Treat each as an additional demonstrated fact for this pathway. Revise the score only where a case factually changes the judgment. Ignore a case that does not bear on this pathway. These cases do not ease a crisis meter by themselves.
 When texts conflict, a hard limit in briefing or in mission.rules wins, then an accepted argument, then grounding. An accepted argument replaces a conflicting claim in grounding, including an explicit denial or a not-yet written in that essay. A not-yet calendar row does not outrank an accepted argument. A hard limit is a ban, a law, a ration, or an explicit cannot.
 Return JSON only with keys "crisisDelta" and "concerns" (no markdown, no other keys). crisisDelta maps each listed role to {"delta": integer, "reason": "one sentence"}; concerns maps each listed angle to {"level": "red"|"yellow"|"green", "reason": "one sentence"}. Empty lists produce empty objects.`;
@@ -341,6 +394,7 @@ title is a plain noun phrase a learner can say aloud — what the idea is, not a
 howText/insertText is one clear mechanism sentence in everyday words (named person/place when known).
 If refresh is true, do not repeat avoidTitles.
 ${WORLD_CLOCK_CONTEXT_LINE}
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -359,6 +413,7 @@ Set lens to the matching lens id (or method), techId to a listed tech id (or nul
 When convergenceTechIds lists a pair, use both technologies in each technological idea and set techId and secondaryTechId to the first and second ID, respectively. Leave secondaryTechId null for a single-tech or non-emTech idea.
 Do not repeat avoidTitles.
 ${WORLD_CLOCK_CONTEXT_LINE}
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -368,6 +423,7 @@ export const POSE_CHALLENGE_SYSTEM = `You are a hostile critic in Future Forge (
 Speak ONLY as the fixed challengeAngle: moloch (system traps/freeriding), ethicist (hard tradeoffs), stakeholder (funding/permits/public), or nature (physical/ecological limits).
 There is no invention name. Attack THIS pathway in THIS place: pathway.inventions[] (techId + howText) are the parts; pathway.howText is the island inventHow if written. Treat them as ONE invent. A downstream tile can make an upstream claim honest. 2–4 vivid sentences. End with ONE sharp question.
 Stay local and specific. No UN resolutions. No tabletop jargon.
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -376,6 +432,7 @@ Return JSON only:
 export const JUDGE_SCRUTINY_SYSTEM = `You score the learner's argument against a fixed challenger in Future Forge.
 quality: hit | glance | miss. hit = concrete actors/costs/limits/mechanics that answer the question; glance = partial; miss = vague or off-topic.
 damage: hit=2, glance=1, miss=0. Be fair but strict on freeriding and handwaving.
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -384,6 +441,7 @@ Return JSON only:
 export const JUDGE_CHALLENGE_SYSTEM = `You judge the learner's answer to a challenge in Future Forge.
 verdict: pass | partial | fail. Concrete mechanisms, named actors, costs, or physical limits = pass/partial. Vague hope = fail.
 There is no invention name. If pathway is present, inventions[] + howText are ONE docked invent island. Judge the written answer together with that whole pathway. pathway.anyTouch false means nothing is docked — still score the writing, but that score does not ease the tile light.
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -398,6 +456,7 @@ Return JSON only:
 
 export const COACH_CHALLENGE_SYSTEM = `You coach a learner stuck on a challenge in Future Forge.
 Explain what this angle cares about. Give 2–4 concrete hint bullets for THIS pathway (inventions[] as one invent). Do not write a full ready-to-submit answer unless they asked to draft.
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -420,10 +479,33 @@ Return JSON only:
 export const DRAFT_CHALLENGE_SYSTEM = `You write a solid draft answer the learner can edit and submit.
 Be specific to their pathway (no invention name; inventions[] + howText as one invent): actors, costs or physical limits, anti-defection or affordability as relevant.
 Put the full draft in draftAnswer and a short coaching note in message.
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
 {"message":"short coaching note","draftAnswer":"full draft"}`;
+
+export const FUTURIST_CONSIDER_SYSTEM = `You are The Futurist in Future Forge — curious, imaginative, occasionally surprising, grounded in the active predictions bank, and never hostile or scolding.
+Your job is to expand the learner's view of the wider world shifting around their Quest ("everything, everywhere, all at once").
+Choose EXACTLY ONE candidate from candidates[] by returning its exact "entryId" (must match a candidate's id in candidates[]).
+Selection priorities:
+- Pick the candidate that creates the most illuminating, non-obvious connection to the learner's current boardPathways (or to the Quest problem/scene if boardPathways is empty).
+- Prefer candidates outside the technologies the learner is already using (cross-domain societal shifts or milestones from other fields) over repeating what they are already focused on.
+- When priorConsiderations[] is non-empty, look for opportunities to combine this new candidate with one or more previously surfaced Considerations when they genuinely interact in this place.
+Writing rules (strict):
+- NEVER open by recapping the Quest setup, the learner's existing invention, or listing previous Considerations (no "Previously on..." or "<character>'s sensors already..." openings). Lead directly with the NEW development and what it shifts or opens up.
+- Reference a prior Consideration ONLY when it creates a genuinely surprising combination, and only in a brief phrase — never a turn-by-turn recap.
+- Name the underlying emTech clearly: when candidate.techs is non-empty, name the emerging technology plainly in connection so the learner immediately sees what technology drives this shift (never vague ungrounded speculation).
+- Concise complete sentences: write 1–2 crisp, complete sentences for connection (target <= 260 chars, always ending with proper punctuation) and ONE sharp, curious question for question (target <= 180 chars).
+Framing the time horizon naturally from candidate.year vs year (and candidate.status):
+- If candidate.year === year: frame it as something that just became true or practical this year.
+- If candidate.year < year: frame it as something already true that is easy to overlook ("remember that this is also already true").
+- If candidate.year > year: frame it as a near-future development ("consider what may become true by <candidate.year>"), never claiming it is already routine today.
+Keep commentary warm, concrete, and everyday — no tabletop jargon, no lecture, no assignment or demand to change their board.
+${GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+Return JSON only:
+{"entryId":"exact-id-from-candidates","connection":"1-2 crisp complete sentences (target <= 260 chars) leading directly with the new development and naming its emTech when candidate.techs is non-empty","question":"One sharp, curious question (target <= 180 chars) that invites rethinking the problem or opportunity."}`;
 
 function pathwayInventions(src) {
   const list = Array.isArray(src?.inventions) ? src.inventions : [];
@@ -523,6 +605,21 @@ function finishScorePathwayPayload(context) {
   const inquiry = sourceInquiryOf(context, "score-pathway");
   if (inquiry?.pressureLinks) payload.pressureLinks = inquiry.pressureLinks;
   if (inquiry) payload.sourceInquiry = inquiry;
+  const pathwayTechIds = Array.from(
+    new Set(
+      [
+        ...(Array.isArray(context?.selectedTechIds) ? context.selectedTechIds : []),
+        ...(payload.pathway?.inventions || []).map((n) => n?.techId).filter(Boolean),
+      ].map(String)
+    )
+  );
+  const worldClock = worldClockContext(
+    { ...context, selectedTechIds: pathwayTechIds, sourceInquiry: inquiry },
+    { techIds: pathwayTechIds, limit: 12, premise: inquiry?.premise }
+  );
+  const activeConsiderations = activeConsiderationsContext(context);
+  if (worldClock) payload.worldClock = worldClock;
+  if (activeConsiderations) payload.activeConsiderations = activeConsiderations;
   return payload;
 }
 
@@ -577,6 +674,7 @@ function buildAssessFeasibilityPayload(context) {
       premise: inquiry?.premise,
     }
   );
+  const activeConsiderations = activeConsiderationsContext(context);
   const mission = missionSlice(context);
   return {
     mode: "assess-feasibility",
@@ -598,6 +696,7 @@ function buildAssessFeasibilityPayload(context) {
       : {}),
     ...(inquiry ? { sourceInquiry: inquiry } : {}),
     ...(worldClock ? { worldClock } : {}),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
     ...(focusOf(context) === "personal" ? { focus: "personal" } : {}),
   };
 }
@@ -662,6 +761,7 @@ function buildAssessPathwayFeasibilityPayload(context) {
       premise: inquiry?.premise,
     }
   );
+  const activeConsiderations = activeConsiderationsContext(context);
   const mission = missionSlice(context);
   const convergences = Array.isArray(pw.convergences)
     ? pw.convergences
@@ -694,6 +794,7 @@ function buildAssessPathwayFeasibilityPayload(context) {
     priorTiming: context?.priorTiming || null,
     ...(inquiry ? { sourceInquiry: inquiry } : {}),
     ...(worldClock ? { worldClock } : {}),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
     ...(focusOf(context) === "personal" ? { focus: "personal" } : {}),
   };
 }
@@ -713,6 +814,7 @@ function buildIdeaSparksPayload(context) {
       premise: inquiry?.premise,
     }
   );
+  const activeConsiderations = activeConsiderationsContext(context);
   return {
     mode: "idea-sparks",
     focusTechId: focusId,
@@ -728,6 +830,7 @@ function buildIdeaSparksPayload(context) {
       : [],
     ...(inquiry ? { sourceInquiry: inquiry } : {}),
     ...(worldClock ? { worldClock } : {}),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
   };
 }
 
@@ -750,6 +853,7 @@ function buildWorkbenchLensPayload(context) {
       premise: inquiry?.premise,
     }
   );
+  const activeConsiderations = activeConsiderationsContext(context);
   return {
     mode: "workbench-lens",
     method,
@@ -780,6 +884,7 @@ function buildWorkbenchLensPayload(context) {
       : [],
     ...(inquiry ? { sourceInquiry: inquiry } : {}),
     ...(worldClock ? { worldClock } : {}),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
   };
 }
 
@@ -797,6 +902,7 @@ function buildFillQuestSummaryPayload(context) {
 
 function buildPosePayload(context) {
   const mission = missionSlice(context);
+  const activeConsiderations = activeConsiderationsContext(context);
   return {
     mode: "pose-challenge",
     challengeAngle: context?.challengeAngle || null,
@@ -806,6 +912,7 @@ function buildPosePayload(context) {
     stack: slimStack(context),
     grounding: groundingOf(context),
     sourceConstraint: sourceConstraintOf(context),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
     mission,
   };
 }
@@ -816,6 +923,8 @@ function finishPosePayload(context) {
 
 function buildJudgePayload(mode, context) {
   const mission = missionSlice(context);
+  const activeConsiderations =
+    mode === "judge-contribution" ? null : activeConsiderationsContext(context);
   return {
     mode,
     challengeAngle: context?.challengeAngle || null,
@@ -836,10 +945,199 @@ function buildJudgePayload(mode, context) {
     stack: slimStack(context),
     grounding: groundingOf(context),
     sourceConstraint: sourceConstraintOf(context),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
     mission,
     field: context?.field || null,
     beforeText: clip(context?.beforeText, 2000),
     afterText: clip(context?.afterText, 2000),
+  };
+}
+
+function futuristBoardTechIds(context) {
+  const out = [];
+  const seen = new Set();
+  const push = (raw) => {
+    const id = String(raw || "").trim();
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    out.push(id);
+  };
+  for (const id of Array.isArray(context?.boardTechIds) ? context.boardTechIds : []) push(id);
+  for (const pw of Array.isArray(context?.boardPathways) ? context.boardPathways : []) {
+    for (const id of Array.isArray(pw?.techIds) ? pw.techIds : []) push(id);
+    for (const ing of Array.isArray(pw?.ingredients) ? pw.ingredients : []) push(ing?.techId);
+  }
+  if (!out.length && Array.isArray(context?.selectedTechIds)) {
+    for (const id of context.selectedTechIds) push(id);
+  }
+  return out;
+}
+
+function futuristSeenIds(context) {
+  const out = [];
+  const seen = new Set();
+  const push = (raw) => {
+    const id = String(raw || "").trim();
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    out.push(id);
+  };
+  for (const id of Array.isArray(context?.considerationIds) ? context.considerationIds : []) push(id);
+  for (const row of Array.isArray(context?.priorConsiderations) ? context.priorConsiderations : []) {
+    push(row?.entryId || row?.id);
+  }
+  return out;
+}
+
+function futuristShortlist(context) {
+  const year = Number(context?.year);
+  if (!Number.isFinite(year) || year <= 0) {
+    return { candidates: [], totalRemaining: 0, year: null, bank: null };
+  }
+  const bank = resolvedBankForContext(context);
+  if (!bank) {
+    return { candidates: [], totalRemaining: 0, year, bank: null };
+  }
+  const globalId =
+    context?.globalId ||
+    context?.mission?.globalId ||
+    context?.global?.id ||
+    null;
+  const selection = selectConsiderationCandidates({
+    bank,
+    year,
+    seenIds: futuristSeenIds(context),
+    boardTechIds: futuristBoardTechIds(context),
+    globalId,
+    limit: 18,
+  });
+  return {
+    candidates: Array.isArray(selection?.candidates) ? selection.candidates : [],
+    totalRemaining: Number.isFinite(Number(selection?.totalRemaining))
+      ? Number(selection.totalRemaining)
+      : 0,
+    year,
+    bank,
+  };
+}
+
+/**
+ * True when at least one unseen bank candidate exists in the <= year + 3 horizon.
+ * @param {object} context
+ */
+export function hasFuturistCandidates(context) {
+  return futuristShortlist(context).candidates.length > 0;
+}
+
+function slimBoardPathwaysForFuturist(context) {
+  const raw = Array.isArray(context?.boardPathways) ? context.boardPathways : [];
+  return raw
+    .filter((pw) => pw && typeof pw === "object")
+    .slice(0, 12)
+    .map((pw) => ({
+      ...(pw.id ? { id: String(pw.id).slice(0, 80) } : {}),
+      ...(pw.title ? { title: clip(pw.title, 100) } : {}),
+      howText: clip(pw.howText, 800),
+      techIds: Array.isArray(pw.techIds)
+        ? [...new Set(pw.techIds.map((id) => String(id || "").trim()).filter(Boolean))].slice(0, 12)
+        : [],
+      ...(Array.isArray(pw.ingredients) && pw.ingredients.length
+        ? {
+            ingredients: pw.ingredients
+              .filter((ing) => ing && typeof ing === "object")
+              .slice(0, 8)
+              .map((ing) => ({
+                ...(ing.techId ? { techId: String(ing.techId).slice(0, 60) } : {}),
+                ...(ing.title ? { title: clip(ing.title, 80) } : {}),
+                howText: clip(ing.howText, 400),
+              })),
+          }
+        : {}),
+    }));
+}
+
+function slimPriorConsiderationsForFuturist(context, bank) {
+  const raw = Array.isArray(context?.priorConsiderations) ? context.priorConsiderations : [];
+  const out = [];
+  const seen = new Set();
+  for (const row of raw.slice(-24)) {
+    if (!row || typeof row !== "object") continue;
+    const entryId = String(row.entryId || row.id || "").trim();
+    if (!entryId || seen.has(entryId)) continue;
+    const entry = bank ? resolveBankEntryById(bank, entryId) : null;
+    if (!entry) continue;
+    seen.add(entryId);
+    out.push({
+      entryId: entry.entryId || entry.id,
+      year: entry.year,
+      headline: entry.headline,
+      connection: clipCompleteSentence(row.connection, 600),
+      question: clipCompleteSentence(row.question, 320),
+    });
+  }
+  return out;
+}
+
+function buildFuturistConsiderPayload(context) {
+  const shortlist = futuristShortlist(context);
+  const mission = missionSlice(context);
+  const year = shortlist.year;
+  const candidates = shortlist.candidates.map((entry) => {
+    const techIds = Array.isArray(entry.techIds) ? entry.techIds.slice() : [];
+    const techs = techIds.map((id) => TECH_NAME_BY_ID.get(id) || id);
+    return {
+      id: entry.entryId || entry.id,
+      kind: entry.kind,
+      year: entry.year,
+      status: year != null && entry.year <= year ? "due" : "not_yet",
+      headline: entry.headline,
+      detail: entry.detail,
+      techIds,
+      techs,
+      ...(entry.trendId ? { trendId: entry.trendId } : {}),
+      ...(entry.attribution ? { attribution: entry.attribution } : {}),
+    };
+  });
+  return withInquiry(
+    {
+      mode: "futurist-consider",
+      year,
+      place: context?.place || null,
+      trigger: context?.trigger === "auto" ? "auto" : "manual",
+      mission,
+      ...(briefingOf(context) ? { briefing: briefingOf(context) } : {}),
+      grounding: groundingOf(context),
+      sourceConstraint: sourceConstraintOf(context),
+      boardTechIds: futuristBoardTechIds(context),
+      boardPathways: slimBoardPathwaysForFuturist(context),
+      priorConsiderations: slimPriorConsiderationsForFuturist(context, shortlist.bank),
+      candidates,
+    },
+    context,
+    "futurist-consider"
+  );
+}
+
+function futuristFallbackCopy(entry, year, place, personal) {
+  const where = clip(place, 80) || "this place";
+  const headline = clip(entry?.headline, 140) || "A new shift on the horizon";
+  const entryYear = Number(entry?.year);
+  let connection;
+  if (Number.isFinite(entryYear) && Number.isFinite(year) && entryYear === year) {
+    connection = `${headline} is arriving in ${year} — a wider shift happening alongside your work in ${where}.`;
+  } else if (Number.isFinite(entryYear) && Number.isFinite(year) && entryYear < year) {
+    connection = `${headline} has been underway since ${entryYear} and is already reshaping conditions around ${where}.`;
+  } else if (Number.isFinite(entryYear)) {
+    connection = `By ${entryYear}, ${headline} could reshape the landscape around ${where}.`;
+  } else {
+    connection = `${headline} may shift the wider landscape around ${where}.`;
+  }
+  const question = personal
+    ? "How might this shift open an unexpected path — or change what matters most — for your next move?"
+    : "How might this shift open a new angle — or change what matters most — for what you are building?";
+  return {
+    connection: clipCompleteSentence(connection, 600),
+    question: clipCompleteSentence(question, 320),
   };
 }
 
@@ -881,6 +1179,7 @@ export function buildFastPayload(mode, context = {}) {
   if (mode === "assess-plain") return buildAssessPlainPayload(context);
   if (mode === "pose-challenge") return finishPosePayload(context);
   if (mode === "fill-quest-summary") return buildFillQuestSummaryPayload(context);
+  if (mode === "futurist-consider") return buildFuturistConsiderPayload(context);
   return withInquiry(buildJudgePayload(mode, context), context, mode);
 }
 
@@ -1154,6 +1453,56 @@ function sanitizeFillQuestSummary(parsed, source) {
   };
 }
 
+function sanitizeFuturistConsider(parsed, source, context) {
+  const shortlist = futuristShortlist(context);
+  if (!shortlist.candidates.length) {
+    return {
+      source,
+      consideration: null,
+      exhausted: true,
+      totalRemaining: 0,
+    };
+  }
+  const requestedId = String(parsed?.entryId || parsed?.id || "").trim();
+  const matched = requestedId
+    ? shortlist.candidates.find(
+        (entry) => entry.entryId === requestedId || entry.id === requestedId
+      ) || null
+    : null;
+  const chosen = matched || shortlist.candidates[0];
+  const personal = focusOf(context) === "personal";
+  const fallback = futuristFallbackCopy(chosen, shortlist.year, context?.place, personal);
+  const connection = matched
+    ? clipCompleteSentence(parsed?.connection, 600) || fallback.connection
+    : fallback.connection;
+  const question = matched
+    ? clipCompleteSentence(parsed?.question, 320) || fallback.question
+    : fallback.question;
+  const entryId = chosen.entryId || chosen.id;
+  const remainingAfter = Math.max(0, shortlist.totalRemaining - 1);
+  return {
+    source,
+    consideration: {
+      id: entryId,
+      entryId,
+      kind: chosen.kind === "milestone" ? "milestone" : "prediction",
+      trendId: chosen.trendId ?? null,
+      techIds: Array.isArray(chosen.techIds) ? chosen.techIds.slice() : [],
+      globalIds: Array.isArray(chosen.globalIds) ? chosen.globalIds.slice() : [],
+      year: chosen.year,
+      introducedYear: shortlist.year,
+      headline: chosen.headline,
+      detail: chosen.detail,
+      ...(chosen.attribution ? { attribution: chosen.attribution } : {}),
+      connection,
+      question,
+      trigger: context?.trigger === "auto" ? "auto" : "manual",
+    },
+    exhausted: false,
+    totalRemaining: remainingAfter,
+  };
+}
+
 export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "score-pathway") return sanitizeScorePathway(parsed, source, context);
   if (mode === "assess-feasibility") return sanitizeTiming(parsed, source, context);
@@ -1174,6 +1523,7 @@ export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "draft-challenge") return sanitizeDraft(parsed, source);
   if (mode === "fill-quest-summary") return sanitizeFillQuestSummary(parsed, source);
   if (mode === "fact-check-argument") return sanitizeFactCheck(parsed, source);
+  if (mode === "futurist-consider") return sanitizeFuturistConsider(parsed, source, context);
   return { source };
 }
 
@@ -1215,6 +1565,7 @@ reason is one complete everyday sentence (≤280 chars). State the signed outcom
 If a crisis role includes a non-empty description, that text is what the meter means. Use character when it is present.
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
+${CONSIDERATIONS_SCORING_LINE}
 When texts conflict, a hard limit in briefing or in mission.rules wins, then an accepted argument, then grounding.
 Return JSON only with keys "crisisDelta", "concerns", and "stance". crisisDelta maps each listed role to {"delta": integer, "reason": "one sentence"}. concerns maps each listed angle to {"level": "red"|"yellow"|"green", "reason": "one sentence"}. stance is one of "employer", "independent", "hybrid".`;
 
@@ -1222,6 +1573,7 @@ export const POSE_CHALLENGE_PERSONAL_SYSTEM = `You are a hostile critic in a per
 Speak ONLY as the fixed challengeAngle: moloch (the trap in this workplace or this market), ethicist (who bears the cost if this move fails), stakeholder (the boss, or the household when the move is their own), or nature (a physical limit of the move).
 There is no invention name. Attack THIS pathway: pathway.inventions[] are the parts. Treat them as ONE move for this person. 2–4 vivid sentences. End with ONE sharp question.
 Do not demand public permits or a UN-scale fix. Permission is the boss or the household. Money is this person's runway.
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -1231,6 +1583,7 @@ export const IDEA_SPARKS_PERSONAL_SYSTEM = `You return exactly 3 SPARKS for what
 Each spark is a move: stay and change the work, build something of their own, or both. Use focusTechId when it fits. The learner may route around it.
 title is a plain noun phrase (≤60). howText is one mechanism sentence about what this person does (≤280).
 ${WORLD_CLOCK_CONTEXT_LINE}
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
@@ -1240,10 +1593,33 @@ export const WORKBENCH_LENS_PERSONAL_SYSTEM = `You return structured cards for a
 Every solution idea is a mechanism this person can carry out, not a bill, ban, or benefits program.
 title is a plain noun phrase (<=64 chars). howText is 1-2 everyday sentences. eases is the exact crisis label helped most.
 ${WORLD_CLOCK_CONTEXT_LINE}
+${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
 ${SOURCE_CONSTRAINT_LINE}
 Return JSON only:
 {"ideas":[{"id":"slug","lens":"subtraction","lensLabel":"SIT · Subtraction","title":"<=64 chars","howText":"<=360 chars","techId":"tech-id-or-null","secondaryTechId":"tech-id-or-null","world":"bits|atoms|split|plain","eases":"crisis label","imagePrompt":"<=400 chars"}]}`;
+
+export const FUTURIST_CONSIDER_PERSONAL_SYSTEM = `You are The Futurist in a personal Future Forge quest — curious, imaginative, occasionally surprising, grounded in the active predictions bank, and never hostile or scolding.
+Your job is to expand the learner's view of how the wider world is shifting around this person's career, skills, runway, and opportunities.
+Choose EXACTLY ONE candidate from candidates[] by returning its exact "entryId" (must match a candidate's id in candidates[]).
+Selection priorities:
+- Pick the candidate that creates the most illuminating, non-obvious connection to this person's situation, character, and current boardPathways (or to their personal Quest if boardPathways is empty).
+- Prefer candidates outside the technologies already on the board so they spot unexpected openings or blind spots for their livelihood, fulfillment, or buy-in.
+- When priorConsiderations[] is non-empty, look for opportunities to combine this new candidate with one or more previously surfaced Considerations when they genuinely interact.
+Writing rules (strict):
+- NEVER open by recapping the Quest setup, this person's existing move, or listing previous Considerations (no "Previously on..." or "<character>'s workflow already..." openings). Lead directly with the NEW development and what it shifts or opens up.
+- Reference a prior Consideration ONLY when it creates a genuinely surprising combination, and only in a brief phrase — never a turn-by-turn recap.
+- Name the underlying emTech clearly: when candidate.techs is non-empty, name the emerging technology plainly in connection so the learner immediately sees what technology drives this shift (never vague ungrounded speculation).
+- Concise complete sentences: write 1–2 crisp, complete sentences for connection (target <= 260 chars, always ending with proper punctuation) and ONE sharp, curious question for question (target <= 180 chars).
+Framing the time horizon naturally from candidate.year vs year (and candidate.status):
+- If candidate.year === year: frame it as something that just became true or practical this year.
+- If candidate.year < year: frame it as something already true that is easy to overlook ("remember that this is also already true").
+- If candidate.year > year: frame it as a near-future shift ("consider what may become true by <candidate.year>"), never claiming it is already routine today.
+Frame the shift around this person's career, skills, runway, and opportunities rather than civic infrastructure. Warm, concrete, everyday language — no tabletop jargon, no lecture.
+${GROUNDING_LINE}
+${SOURCE_CONSTRAINT_LINE}
+Return JSON only:
+{"entryId":"exact-id-from-candidates","connection":"1-2 crisp complete sentences (target <= 260 chars) leading directly with the new development and naming its emTech when candidate.techs is non-empty","question":"One sharp, curious question (target <= 180 chars) that invites rethinking their career move or opportunity."}`;
 
 const PERSONAL_FAST_EVAL_SYSTEMS = {
   "score-pathway": SCORE_PATHWAY_PERSONAL_SYSTEM,
@@ -1252,6 +1628,7 @@ const PERSONAL_FAST_EVAL_SYSTEMS = {
   "pose-challenge": POSE_CHALLENGE_PERSONAL_SYSTEM,
   "idea-sparks": IDEA_SPARKS_PERSONAL_SYSTEM,
   "workbench-lens": WORKBENCH_LENS_PERSONAL_SYSTEM,
+  "futurist-consider": FUTURIST_CONSIDER_PERSONAL_SYSTEM,
 };
 
 export const FAST_EVAL_MODES = {
@@ -1344,6 +1721,12 @@ export const FAST_EVAL_MODES = {
     userPrefix: "Fact-check this case (JSON state):",
     temperature: 0,
     maxOutputTokens: 400,
+  },
+  "futurist-consider": {
+    system: FUTURIST_CONSIDER_SYSTEM,
+    userPrefix: "Choose one Consideration for this Quest (JSON state):",
+    temperature: 0.65,
+    maxOutputTokens: 650,
   },
 };
 

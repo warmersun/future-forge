@@ -26,6 +26,7 @@ import { boardForWire } from "../board/board-state.js";
 import { parseCompanion } from "../companion.js";
 import { BANK_PIN_MAX_BYTES, isRefId } from "../companion-context.js";
 import { validatePredictionsBank } from "../sim/world-foresight.js";
+import { sanitizeStoredConsiderations } from "../sim/considerations.js";
 import { prepareRunWorld } from "../sim/run-world.js";
 import { validateContinueWorld } from "../cloud/continue.js";
 
@@ -209,6 +210,9 @@ export function sanitizePlay(raw) {
       ? { pathwayEasePaid: sanitizePathwayEasePaid(raw.pathwayEasePaid) }
       : {}),
     ...(Array.isArray(raw.rules) ? { rules: sanitizeRules(raw.rules) } : {}),
+    ...(Array.isArray(raw.considerations)
+      ? { considerations: sanitizePlayConsiderations(raw.considerations) }
+      : {}),
     ...(raw.workbench && typeof raw.workbench === "object"
       ? { workbench: sanitizeWorkbench(raw.workbench) }
       : {}),
@@ -298,6 +302,18 @@ function sanitizeRules(raw) {
     out.push(rule);
   }
   return out;
+}
+
+function hasInlineData(val) {
+  if (typeof val === "string") return looksInline(val.trim()) || /^data:/i.test(val.trim());
+  if (Array.isArray(val)) return val.some(hasInlineData);
+  if (val && typeof val === "object") return Object.values(val).some(hasInlineData);
+  return false;
+}
+
+function sanitizePlayConsiderations(raw) {
+  const list = sanitizeStoredConsiderations(raw);
+  return list.filter((item) => !hasInlineData(item));
 }
 
 function sanitizeWorkbenchArguments(raw) {

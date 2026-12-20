@@ -99,6 +99,7 @@ export function resetRunWorld(state) {
   if (!state || typeof state !== "object") return state;
   state.runWorld = emptyRunWorld();
   state.pinnedPredictionsBank = null;
+  state.considerations = [];
   if (state.mission && typeof state.mission === "object") {
     delete state.mission.pinnedPredictionsBank;
     delete state.mission.reflection;

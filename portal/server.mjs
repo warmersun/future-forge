@@ -237,8 +237,11 @@ import {
   sanitizeFast,
   reasoningEffortForCoInvent,
   worldClockContext,
+  activeConsiderationsContext,
+  hasFuturistCandidates,
   WORLD_CLOCK_TIMING_LINE,
   WORLD_CLOCK_CONTEXT_LINE,
+  CONSIDERATIONS_CONTEXT_LINE,
 } from "../js/server/fast-eval.mjs";
 import {
   coInventStreamRequested,
@@ -606,6 +609,7 @@ Hard rules:
 - No tabletop jargon. No UI lectures.
 - Never say a category is locked until a year.
 - ${WORLD_CLOCK_CONTEXT_LINE} For assess-feasibility: ${WORLD_CLOCK_TIMING_LINE}
+- ${CONSIDERATIONS_CONTEXT_LINE}
 - If context.grounding is set, treat it as the authoritative source of truth for this Quest along the chain: emTech enables product category → capabilities → trends → predictions → milestones unlock use cases → inventable applications (+ honest limits). Prefer product-category grain over generic tech-id encyclopedia when advising or assessing.
 - If context.sourceConstraint is set, it is a separate limit on the cited episode or post. It is not part of grounding and it is not capability truth. An idea, opinion, trend, or prediction is not current capability. A milestone is only as firm as its evidence status. Disagreement with the speaker is a valid invention. Do not say the game verified the source. Do not require agreement or a product purchase.
 
@@ -664,6 +668,7 @@ Role:
 - If context.spotlightAdvance is set, this lesson is pegged to a real recent advance (title, summary, asOf). The player-facing story deliberately never names it. Once the learner has the story (they have read the briefing, or asked about the place or what could help), name the advance, the emTech family it belongs to, and where it sits on its curve: what just became possible, and what is still years out. Say it in plain words first, then the term. Do not lead with the advance before the story, and never present it as the answer to invent — it is what makes the invent possible here.
 - Stay local to this place/year. emTech categories are always pickable; feasibility timing judges CLAIMS vs year/grounding, not card locks.
 - ${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.
+- ${CONSIDERATIONS_CONTEXT_LINE}
 
 Tutor style (hard rules for teaching):
 - Follow the learner’s explicit request over default pacing or curriculum sequence. Never require them to suggest ideas or demonstrate understanding before answering or sharing lesson content.
@@ -892,6 +897,10 @@ function buildUserPayload({ messages, context, mode }) {
   }
 
   const worldClock = WORLD_CLOCK_SKIP_MODES.has(mode) ? null : worldClockContext(context);
+  const activeConsiderations =
+    mode === "generate-scenarios" || mode === "judge-contribution"
+      ? null
+      : activeConsiderationsContext(context);
 
   const payload = {
     mode: mode || "chat",
@@ -949,6 +958,7 @@ function buildUserPayload({ messages, context, mode }) {
       : null,
     priorTiming: context?.priorTiming || null,
     ...(worldClock ? { worldClock } : {}),
+    ...(activeConsiderations ? { activeConsiderations } : {}),
     refresh: Boolean(context?.refresh),
     avoidTitles: Array.isArray(context?.avoidTitles)
       ? context.avoidTitles.slice(0, 12)
@@ -1187,8 +1197,8 @@ function composeCoInventCall(body) {
       pathwayInvent: Boolean(context.pathwayInvent),
       workshopTools: Boolean(workshop),
       worldClockLine: isTutor
-        ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead.`
-        : WORLD_CLOCK_CONTEXT_LINE,
+        ? `${WORLD_CLOCK_CONTEXT_LINE} When teaching forecasts, state whether each belongs to the current Quest year or is still ahead. ${CONSIDERATIONS_CONTEXT_LINE}`
+        : `${WORLD_CLOCK_CONTEXT_LINE} ${CONSIDERATIONS_CONTEXT_LINE}`,
       searchLine: searchTools ? searchSystemLineForMode(mode) : "",
       focus: context.focus === "personal" ? "personal" : "world",
     });
@@ -1582,6 +1592,19 @@ async function handleCoInvent(body, opts = {}) {
   const messages = Array.isArray(body.messages) ? body.messages : [];
   const sessionId = clientSessionFromBody(body);
   if (sessionId) usage.touchSession(sessionId);
+
+  if (mode === "futurist-consider" && !hasFuturistCandidates(context)) {
+    const empty = {
+      source: "local",
+      consideration: null,
+      exhausted: true,
+      totalRemaining: 0,
+    };
+    return stampDeveloperLlm(
+      empty,
+      coInventLlm(composeCoInventCall(body), { sent: false, rawOutput: "", note: "exhausted" })
+    );
+  }
 
   let client = await getClient();
   if (!client) {

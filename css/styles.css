@@ -23780,3 +23780,557 @@ body.ontology-board .ontology-picker-grid.is-hero-domains,
   color: var(--text-dim);
   margin-left: auto;
 }
+
+/* ==========================================================================
+   The Futurist & Considerations (calm luminous teal/indigo horizon accent)
+   ========================================================================== */
+
+html[data-decisions-api-only="1"] #futurist-card,
+html[data-decisions-api-only="1"] #futurist-considerations,
+html[data-decisions-api-only="1"] [data-action="open-considerations"],
+html[data-decisions-api-only="1"] [data-futurist-board-banner] {
+  display: none !important;
+}
+
+/* Topbar Considerations button (alongside +1 yr / +2 yrs / Share puzzle) */
+body.ontology-board .ontology-mini-btn.is-considerations {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-color: rgba(45, 212, 191, 0.38);
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(99, 102, 241, 0.1));
+  color: #99f6e4;
+}
+
+body.ontology-board .ontology-mini-btn.is-considerations:hover,
+body.ontology-board .ontology-mini-btn.is-considerations:focus-visible {
+  border-color: rgba(94, 234, 212, 0.72);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.24), rgba(99, 102, 241, 0.18));
+  color: #ffffff;
+}
+
+body.ontology-board .ontology-mini-btn.is-considerations.is-busy {
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #c7d2fe;
+}
+
+body.ontology-board .ontology-considerations-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.26);
+  color: #ccfbf1;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+body.ontology-board .ontology-considerations-busy {
+  font-weight: 700;
+  color: #a5b4fc;
+}
+
+.futurist-card {
+  flex: 0 0 auto;
+  margin: 0.15rem 0 0.25rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid rgba(45, 212, 191, 0.42);
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 55%),
+    linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(15, 23, 42, 0.92));
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.14) inset,
+    0 10px 26px rgba(2, 6, 23, 0.34);
+  color: var(--text);
+  animation: futuristCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.futurist-card[hidden] {
+  display: none !important;
+}
+
+@keyframes futuristCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.futurist-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.38rem;
+}
+
+.futurist-card-kicker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.futurist-card-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+
+.futurist-card-horizon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: rgba(13, 148, 136, 0.18);
+  color: #99f6e4;
+}
+
+.futurist-card-horizon.is-forecast {
+  border-color: rgba(129, 140, 248, 0.45);
+  background: rgba(99, 102, 241, 0.18);
+  color: #c7d2fe;
+}
+
+.futurist-card-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.futurist-card-dismiss {
+  border-color: rgba(94, 234, 212, 0.35);
+  color: #ccfbf1;
+}
+
+.futurist-card-dismiss:hover,
+.futurist-card-dismiss:focus-visible {
+  border-color: rgba(94, 234, 212, 0.7);
+  background: rgba(20, 184, 166, 0.18);
+  color: #ffffff;
+}
+
+.futurist-card-authored {
+  margin-bottom: 0.4rem;
+}
+
+.futurist-card-authored-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.futurist-card-techs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.futurist-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.46rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  white-space: nowrap;
+}
+
+.futurist-tech-pill.is-societal {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.34);
+}
+
+.futurist-card-headline {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.futurist-card-meta {
+  margin: 0.18rem 0 0;
+  font-size: 0.73rem;
+  color: var(--text-dim, #94a3b8);
+}
+
+.futurist-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.futurist-card-connection {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.futurist-card-question {
+  margin: 0;
+  padding: 0.38rem 0.58rem;
+  border-left: 2px solid #5eead4;
+  border-radius: 0 6px 6px 0;
+  background: rgba(15, 23, 42, 0.42);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #ccfbf1;
+}
+
+.futurist-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.42rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(94, 234, 212, 0.16);
+}
+
+.futurist-card-grounding {
+  font-size: 0.72rem;
+  color: var(--text-dim, #94a3b8);
+}
+
+/* Considerations Popup Modal (opened from .ontology-topbar) */
+.modal-backdrop.futurist-considerations-backdrop {
+  z-index: 10110;
+}
+
+.futurist-considerations-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal.futurist-considerations-modal {
+  width: min(52rem, calc(100vw - 2.5rem));
+  max-width: none;
+  max-height: min(84vh, 48rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 52%),
+    linear-gradient(160deg, rgba(13, 148, 136, 0.1), rgba(15, 23, 42, 0.97));
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.14) inset,
+    0 20px 50px rgba(2, 6, 23, 0.62);
+}
+
+.futurist-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.futurist-modal-title-group {
+  min-width: 0;
+}
+
+.futurist-modal-title-group h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.futurist-modal-lead {
+  margin: 0.22rem 0 0;
+}
+
+.futurist-modal-close {
+  flex: 0 0 auto;
+  min-width: 2rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.futurist-modal-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.18);
+}
+
+.futurist-considerations-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.06rem 0.46rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5eead4;
+  background: rgba(13, 148, 136, 0.18);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+}
+
+.futurist-considerations-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.76rem;
+  color: #99f6e4;
+}
+
+.futurist-considerations-status[hidden] {
+  display: none !important;
+}
+
+.futurist-modal-actions-bar #btn-ask-futurist {
+  font-weight: 600;
+  border-color: rgba(94, 234, 212, 0.42);
+  background: rgba(13, 148, 136, 0.16);
+  color: #ccfbf1;
+}
+
+.futurist-modal-actions-bar #btn-ask-futurist:hover:not(:disabled),
+.futurist-modal-actions-bar #btn-ask-futurist:focus-visible:not(:disabled) {
+  border-color: rgba(94, 234, 212, 0.78);
+  background: rgba(20, 184, 166, 0.26);
+  color: #ffffff;
+}
+
+.futurist-modal-actions-bar #btn-ask-futurist:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.futurist-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.futurist-considerations-empty {
+  margin: 0.35rem 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.futurist-considerations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.futurist-considerations-list:empty {
+  display: none;
+}
+
+.futurist-consideration-row {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  overflow: hidden;
+}
+
+.futurist-consideration-row.is-latest {
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.futurist-consideration-row.is-just-arrived {
+  border-color: rgba(94, 234, 212, 0.75);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.28) inset;
+  animation: futuristCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.futurist-consideration-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.52rem 0.72rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.futurist-consideration-summary::-webkit-details-marker {
+  display: none;
+}
+
+.futurist-consideration-summary:hover {
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.futurist-consideration-headline {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.futurist-consideration-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+}
+
+.futurist-consideration-chevron {
+  display: block;
+  flex: 0 0 auto;
+  color: #5eead4;
+  opacity: 0.82;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.futurist-consideration-row[open] .futurist-consideration-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.futurist-consideration-year {
+  padding: 0.08rem 0.44rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #5eead4;
+  background: rgba(13, 148, 136, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+}
+
+.futurist-consideration-year.is-forecast {
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.36);
+}
+
+.futurist-consideration-body {
+  padding: 0.52rem 0.75rem 0.65rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.futurist-consideration-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.futurist-consideration-detail {
+  margin: 0;
+  color: var(--text-dim, #cbd5e1);
+}
+
+.futurist-consideration-attrib {
+  margin: 0;
+  font-size: 0.73rem;
+  color: var(--text-mute, #94a3b8);
+}
+
+.futurist-consideration-connection {
+  margin: 0.12rem 0 0;
+  color: var(--text);
+}
+
+.futurist-consideration-question {
+  margin: 0;
+  padding: 0.36rem 0.56rem;
+  border-left: 2px solid #5eead4;
+  border-radius: 0 6px 6px 0;
+  background: rgba(15, 23, 42, 0.45);
+  color: #ccfbf1;
+  font-weight: 600;
+}
+
+/* World Clock modal: Active Considerations section */
+.year-bulletin-considerations {
+  margin: 0.65rem 0 0.8rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  background: rgba(13, 148, 136, 0.08);
+}
+
+.year-bulletin-considerations[hidden] {
+  display: none !important;
+}
+
+.year-bulletin-considerations-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+
+.year-bulletin-considerations-list {
+  margin: 0;
+}
+
+.year-bulletin-item[data-kind="consideration"] {
+  border-left-color: #2dd4bf;
+}
+
+/* Inline Futurist busy banners (board topbar & open Considerations modal, no fullscreen blur) */
+body.ontology-board .ontology-summon-banner.is-futurist {
+  background: linear-gradient(90deg, rgba(13, 148, 136, 0.24), rgba(99, 102, 241, 0.2));
+  border-color: rgba(45, 212, 191, 0.5);
+  color: var(--text);
+}
+
+body.ontology-board .ontology-summon-banner.is-futurist .ontology-spinner,
+.ontology-busy-banner.is-futurist .ontology-spinner {
+  border-color: rgba(45, 212, 191, 0.28);
+  border-top-color: #5eead4;
+}
+
+.ontology-busy-banner.is-futurist {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.72rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(13, 148, 136, 0.18), rgba(99, 102, 241, 0.14));
+  border: 1px solid rgba(45, 212, 191, 0.44);
+  color: #ccfbf1;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.futurist-modal-busy[hidden] {
+  display: none !important;
+}
+

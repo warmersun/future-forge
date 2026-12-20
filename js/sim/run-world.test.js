@@ -86,10 +86,11 @@ describe("run world", () => {
     assert.equal(bankForRun(state).predictions[0].id, "a-row");
   });
 
-  it("clears private reflection and both banks on a mode change", () => {
+  it("clears private reflection, considerations, and both banks on a mode change", () => {
     const state = {
       runWorld: createRunWorld({ bank: { id: "old", predictions: [] } }),
       pinnedPredictionsBank: { id: "old" },
+      considerations: [{ id: "c1", entryId: "c1", year: 2028, headline: "Old" }],
       mission: {
         pinnedPredictionsBank: { id: "old" },
         reflection: "private note",
@@ -98,6 +99,7 @@ describe("run world", () => {
     resetRunWorld(state);
     assert.equal(state.runWorld.bank, null);
     assert.equal(state.pinnedPredictionsBank, null);
+    assert.deepEqual(state.considerations, []);
     assert.equal(state.mission.pinnedPredictionsBank, undefined);
     assert.equal(state.mission.reflection, undefined);
     assert.equal(bankForRun(state), null);

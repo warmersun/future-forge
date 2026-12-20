@@ -25,6 +25,33 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 import { GAME } from "../data.js";
 import { aiMoveCost } from "./economy.js";
 
+/** Known AI job modes across solo and room play (all non-commitment modes cost 0 Moves). */
+export const KNOWN_AI_JOB_MODES = new Set([
+  "chat",
+  "vision",
+  "sit",
+  "scamper",
+  "draft-how",
+  "draft-impact",
+  "generate-scenarios",
+  "score-pathway",
+  "assess-feasibility",
+  "assess-pathway-feasibility",
+  "evaluate-convergence",
+  "idea-sparks",
+  "workbench-lens",
+  "assess-plain",
+  "pose-challenge",
+  "judge-scrutiny-move",
+  "judge-challenge",
+  "judge-contribution",
+  "coach-challenge",
+  "draft-challenge",
+  "fill-quest-summary",
+  "fact-check-argument",
+  "futurist-consider",
+]);
+
 /** Design defaults for friends rooms */
 export const ROOM_AI_QUOTAS = {
   roomSessionCoInvent: 80,

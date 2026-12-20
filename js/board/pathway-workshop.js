@@ -1754,6 +1754,21 @@ export function createPathwayWorkshop(api) {
       argumentBusy,
       decisionsApiOnly: Boolean(GAME.decisionsApiOnly),
       coInventorSupported: !GAME.decisionsApiOnly && Boolean(api.openCoInventor),
+      futurist: (() => {
+        const raw = api.getFuturistToolbarState?.();
+        if (!raw || typeof raw !== "object") {
+          return { visible: false, count: 0, busy: false };
+        }
+        return {
+          visible:
+            Boolean(raw.visible) &&
+            !GAME.decisionsApiOnly &&
+            !api.isTutorial?.() &&
+            !api.isMultiplayer?.(),
+          count: Math.max(0, Number(raw.count) || 0),
+          busy: Boolean(raw.busy),
+        };
+      })(),
       showSuperpowers: Boolean(api.isWishFirstActive?.()),
       wishFirstBanner: wishFirstBanner && !wishFirstBanner.dismissed ? { ...wishFirstBanner } : null,
       selectedUseCaseIds,
@@ -2350,6 +2365,7 @@ export function createPathwayWorkshop(api) {
     resetWorkbenchMemory(true);
 
     let next = seedCrisisBoard(mission);
+    next.activeConsiderationIds = [];
     next = setPinnedRules(next, api.getRules?.() || mission?.rules || []);
     const starterIds = api.isTutorial?.()
       ? ["drones"]
@@ -7494,6 +7510,10 @@ export function createPathwayWorkshop(api) {
   }
 
   function onClick(event) {
+    if (api.getFuturistToolbarState?.()?.busy) {
+      event?.preventDefault?.();
+      return;
+    }
     const target = event.target;
     if (target?.getAttribute?.("data-action") === "close-picker") {
       closeTechModal();
@@ -8136,6 +8156,9 @@ export function createPathwayWorkshop(api) {
       }
     } else if (action === "prune-unused") {
       pruneUnused();
+      return;
+    } else if (action === "open-considerations") {
+      api.openConsiderations?.();
       return;
     } else if (action === "tool-share") {
       btn.closest?.("details.ontology-tools")?.removeAttribute?.("open");
@@ -9924,6 +9947,135 @@ export function createPathwayWorkshop(api) {
       scoreWired(board())
         .then((scored) => commit(scored, { bill: false }))
         .catch((e) => console.warn(e));
+    },
+    setActiveConsiderations: (ids, opts = {}) => {
+      const current = board();
+      if (!isPathwayBoard(current)) return false;
+      const nextIds = Array.isArray(ids)
+        ? [...new Set(ids.map((id) => String(id || "").trim()).filter(Boolean))]
+        : [];
+      const prevIds = Array.isArray(current.activeConsiderationIds)
+        ? current.activeConsiderationIds.map((id) => String(id || "").trim()).filter(Boolean)
+        : [];
+      if (
+        prevIds.length === nextIds.length &&
+        prevIds.every((id, idx) => id === nextIds[idx])
+      ) {
+        return false;
+      }
+      const next = structuredClone(current);
+      next.activeConsiderationIds = nextIds;
+      next.rev = (Number(next.rev) || 0) + 1;
+      return commit(next, { bill: false, silent: Boolean(opts.silent) });
+    },
+    hasAnyInvention: () => {
+      const current = board();
+      if (!isPathwayBoard(current)) return false;
+      return Object.values(current.pathways || {}).some(
+        (pw) =>
+          pw &&
+          ((Array.isArray(pw.ingredients) && pw.ingredients.length > 0) ||
+            String(pw.customHow || "").trim().length > 0)
+      );
+    },
+    getBoardSummaryForFuturist: () => {
+      const current = board();
+      if (!isPathwayBoard(current)) {
+        return { boardPathways: [], boardTechIds: [] };
+      }
+      const wires = Object.values(current.wires || {});
+      const techIdSet = new Set();
+      for (const tid of Object.keys(current.techTracks || {})) {
+        if (tid && tid !== "plain") techIdSet.add(tid);
+      }
+      for (const uc of Object.values(current.useCases || {})) {
+        if (uc?.techId && uc.techId !== "plain") techIdSet.add(uc.techId);
+      }
+      const boardPathways = Object.values(current.pathways || {})
+        .filter((pw) => pw && (pw.ingredients?.length > 0 || String(pw.customHow || "").trim()))
+        .slice(0, 8)
+        .map((pw) => {
+          const pwTechIds = [
+            ...new Set(
+              (pw.ingredients || [])
+                .map((ing) => String(ing?.techId || "").trim())
+                .filter((id) => id && id !== "plain")
+            ),
+          ];
+          for (const tid of pwTechIds) techIdSet.add(tid);
+          const pwWires = wires.filter((w) => w && w.pathwayId === pw.id);
+          const title =
+            (pw.ingredients || [])
+              .map((ing) => String(ing?.title || "").trim())
+              .filter(Boolean)
+              .slice(0, 3)
+              .join(" + ") || "Pathway";
+          return {
+            id: pw.id,
+            title: title.slice(0, 140),
+            howText: String(composePathwayHow(pw) || "").trim().slice(0, 400),
+            techIds: pwTechIds,
+            ingredients: (pw.ingredients || [])
+              .filter(Boolean)
+              .slice(0, 8)
+              .map((ing) => ({
+                ...(ing.techId ? { techId: String(ing.techId).trim() } : {}),
+                ...(ing.title ? { title: String(ing.title).trim().slice(0, 80) } : {}),
+                howText: String(ing.howText || "").trim().slice(0, 240),
+              })),
+            wiredCrisisIds: pwWires.map((w) => w.crisisId).filter(Boolean),
+            wiredCrises: pwWires
+              .map((w) => String(current.crises?.[w.crisisId]?.name || w.crisisId || "").trim())
+              .filter(Boolean),
+          };
+        });
+      return {
+        boardPathways,
+        boardTechIds: [...techIdSet],
+      };
+    },
+    rescoreWiredPathways: async () => {
+      const current = board();
+      if (!isPathwayBoard(current)) return null;
+      if (!Object.keys(current.wires || {}).length) return current;
+      const scored = await scoreWired(current);
+      commit(scored, { bill: false });
+      return scored;
+    },
+    syncFuturistToolbar: () => {
+      const root = rootEl();
+      if (!root) return false;
+      const raw = api.getFuturistToolbarState?.();
+      const visible = Boolean(
+        raw?.visible &&
+          !GAME.decisionsApiOnly &&
+          !api.isTutorial?.() &&
+          !api.isMultiplayer?.()
+      );
+      const count = Math.max(0, Number(raw?.count) || 0);
+      const busy = Boolean(raw?.busy);
+      const btn = root.querySelector?.('[data-action="open-considerations"]');
+      const hasBanner = Boolean(root.querySelector?.("[data-futurist-board-banner]"));
+      if (!visible) {
+        if (btn || hasBanner) paint();
+        return false;
+      }
+      if (!btn || hasBanner !== busy) {
+        if (isPathwayBoard(board())) paint();
+        return true;
+      }
+      btn.classList?.toggle?.("is-busy", busy);
+      btn.title = busy
+        ? "The Futurist is scanning the horizon…"
+        : "View Considerations and ask the Futurist (0 Moves)";
+      btn.innerHTML = `✦ Considerations${
+        busy
+          ? ` <span class="ontology-considerations-busy" aria-hidden="true">…</span>`
+          : count > 0
+            ? ` <span class="ontology-considerations-count">${count}</span>`
+            : ""
+      }`;
+      return true;
     },
     afterYearPressureRise,
     afterWaitPressureRise: (rise) => afterYearPressureRise(rise, 2),

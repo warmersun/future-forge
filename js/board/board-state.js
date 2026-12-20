@@ -64,6 +64,7 @@ export function createEmptyBoard() {
     concernTargetCount: clampChallengerCount(GAME.challengerCount),
     concernRoster: null,
     pressureBase: null,
+    activeConsiderationIds: [],
   };
 }
 
@@ -171,6 +172,9 @@ export function cloneBoard(board) {
     islandHow: cloneIslandHow(board.islandHow),
     rulesWeatherKey: String(board.rulesWeatherKey ?? ""),
     sourceInquiryKey: String(board.sourceInquiryKey ?? ""),
+    activeConsiderationIds: Array.isArray(board.activeConsiderationIds)
+      ? board.activeConsiderationIds.map(String)
+      : [],
   };
   return next;
 }

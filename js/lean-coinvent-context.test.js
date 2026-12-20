@@ -364,3 +364,80 @@ describe("leanCoInventContext arguments", () => {
     assert.deepEqual(wbCtx.techIds, []);
   });
 });
+
+describe("leanCoInventContext Considerations and futurist-consider", () => {
+  it("forwards deduplicated considerationIds across assessment and ideation modes and omits when empty", () => {
+    const snap = {
+      ...leftoverSnap,
+      considerationIds: ["cons-a", "cons-a", "cons-b", ""],
+    };
+    for (const mode of [
+      "score-pathway",
+      "assess-feasibility",
+      "assess-pathway-feasibility",
+      "pose-challenge",
+      "idea-sparks",
+      "workbench-lens",
+    ]) {
+      const ctx = leanCoInventContext(mode, {}, snap);
+      assert.deepEqual(ctx.considerationIds, ["cons-a", "cons-b"], mode);
+      const empty = leanCoInventContext(mode, { considerationIds: [] }, snap);
+      assert.equal(Object.hasOwn(empty, "considerationIds"), false, mode);
+    }
+  });
+
+  it("shapes futurist-consider with boardPathways, boardTechIds, priorConsiderations, trigger, and personal context", () => {
+    const packageRef = {
+      packageId: "dock",
+      revision: `sha256:${"ab".repeat(32)}`,
+      questId: "dock",
+    };
+    const ctx = leanCoInventContext(
+      "futurist-consider",
+      {
+        trigger: "auto",
+        inventionName: "ShouldBeStripped",
+        considerationIds: ["pred-1"],
+        priorConsiderations: [
+          {
+            entryId: "pred-1",
+            year: 2027,
+            headline: "Remote work surge",
+            connection: "Shifts demand away from downtown.",
+            question: "What if commuters stay local?",
+          },
+        ],
+        boardPathways: [
+          {
+            id: "pw-1",
+            howText: "Solar microgrid powers cold storage.",
+            techIds: ["solar", "batteries"],
+            ingredients: [{ techId: "solar", title: "Solar", howText: "Roof panels." }],
+          },
+        ],
+        boardTechIds: ["solar", "batteries", "solar"],
+      },
+      {
+        ...leftoverSnap,
+        briefMd: "The town needs steady power.",
+        packageRef,
+        predictionsBank: { id: "bank", predictions: [{ id: "pred-1", detail: "huge" }] },
+        focus: "personal",
+        character: { name: "Nora", role: "Nurse", standing: "worker" },
+      }
+    );
+    assert.equal(Object.hasOwn(ctx, "inventionName"), false);
+    assert.equal(ctx.predictionsBank, undefined);
+    assert.deepEqual(ctx.packageRef, packageRef);
+    assert.deepEqual(ctx.considerationIds, ["pred-1"]);
+    assert.deepEqual(ctx.boardTechIds, ["solar", "batteries"]);
+    assert.equal(ctx.boardPathways.length, 1);
+    assert.equal(ctx.boardPathways[0].howText, "Solar microgrid powers cold storage.");
+    assert.equal(ctx.priorConsiderations.length, 1);
+    assert.equal(ctx.priorConsiderations[0].entryId, "pred-1");
+    assert.equal(ctx.trigger, "auto");
+    assert.equal(ctx.focus, "personal");
+    assert.equal(ctx.character.name, "Nora");
+    assert.match(ctx.briefMd, /steady power/);
+  });
+});

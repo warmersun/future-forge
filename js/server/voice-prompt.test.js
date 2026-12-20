@@ -32,6 +32,7 @@ import {
   listVoiceConcerns,
   voiceToolSchemas,
   worldClockVoiceBlock,
+  activeConsiderationsVoiceBlock,
 } from "./voice-prompt.mjs";
 import { setWorldForesightBank } from "../sim/world-foresight.js";
 
@@ -358,6 +359,26 @@ describe("inventStateSnapshot / session.update", () => {
         ["kelp-farms", "due"],
         ["robot-surgeons", "not_yet"],
       ]
+    );
+    assert.equal(activeConsiderationsVoiceBlock(pathwayCtx), "");
+    assert.deepEqual(snap.activeConsiderations, []);
+
+    const ctxWithCons = {
+      ...pathwayCtx,
+      considerationIds: ["robot-surgeons", "forged-consideration"],
+    };
+    const consBlock = activeConsiderationsVoiceBlock(ctxWithCons);
+    assert.match(consBlock, /Active Considerations already brought into focus/);
+    assert.match(consBlock, /Robots out-operate surgeons \(forecast for 2029, Elon Musk\)/);
+    assert.equal(consBlock.includes("forged"), false);
+    const instructionsWithCons = buildVoiceInstructions(ctxWithCons);
+    assert.equal(instructionsWithCons.includes("Robots out-operate surgeons (forecast for 2029, Elon Musk)"), true);
+    const snapWithCons = inventStateSnapshot(ctxWithCons);
+    assert.equal(snapWithCons.activeConsiderations.length, 1);
+    assert.equal(snapWithCons.activeConsiderations[0].id, "robot-surgeons");
+    assert.equal(
+      snapWithCons.worldClock.some((r) => r.id === "robot-surgeons" && r.fromConsideration === true),
+      true
     );
   });
 

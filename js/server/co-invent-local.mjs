@@ -44,6 +44,8 @@ import { localScrutinyProposals } from "../scrutiny-shared.js";
 import { heuristicConverges, clampPathwayScore } from "../board/evaluate.js";
 import { scopeCrisisScore } from "../board/crisis-delta.js";
 import { predictionsBankForContext, provisionalScenarioTiming, sanitizeSourceInquiry } from "../companion-context.js";
+import { getWorldForesightBank } from "../sim/world-foresight.js";
+import { clipCompleteSentence, selectConsiderationCandidates } from "../sim/considerations.js";
 
 /** Appended to invent/challenge modeHints when capability truth matters. */
 const GROUNDING_HINT =
@@ -783,6 +785,102 @@ function localFactCheckArgument() {
   return { source: "local", verdict: "reject", reason, message: reason };
 }
 
+function localFuturistConsider(context = {}) {
+  const year = Number(context?.year);
+  if (!Number.isFinite(year) || year <= 0) {
+    return { source: "local", consideration: null, exhausted: true, totalRemaining: 0 };
+  }
+  const boundBank = predictionsBankForContext(context);
+  if (boundBank === null) {
+    return { source: "local", consideration: null, exhausted: true, totalRemaining: 0 };
+  }
+  const bank = boundBank ?? getWorldForesightBank();
+  if (!bank) {
+    return { source: "local", consideration: null, exhausted: true, totalRemaining: 0 };
+  }
+  const seenIds = [];
+  for (const id of Array.isArray(context?.considerationIds) ? context.considerationIds : []) {
+    if (id) seenIds.push(String(id));
+  }
+  for (const row of Array.isArray(context?.priorConsiderations) ? context.priorConsiderations : []) {
+    const id = row?.entryId || row?.id;
+    if (id) seenIds.push(String(id));
+  }
+  const boardTechIds = [];
+  for (const id of Array.isArray(context?.boardTechIds) ? context.boardTechIds : []) {
+    if (id) boardTechIds.push(String(id));
+  }
+  for (const pw of Array.isArray(context?.boardPathways) ? context.boardPathways : []) {
+    for (const id of Array.isArray(pw?.techIds) ? pw.techIds : []) {
+      if (id) boardTechIds.push(String(id));
+    }
+    for (const ing of Array.isArray(pw?.ingredients) ? pw.ingredients : []) {
+      if (ing?.techId) boardTechIds.push(String(ing.techId));
+    }
+  }
+  if (!boardTechIds.length && Array.isArray(context?.selectedTechIds)) {
+    for (const id of context.selectedTechIds) {
+      if (id) boardTechIds.push(String(id));
+    }
+  }
+  const globalId =
+    context?.globalId ||
+    context?.mission?.globalId ||
+    context?.global?.id ||
+    null;
+  const selection = selectConsiderationCandidates({
+    bank,
+    year,
+    seenIds,
+    boardTechIds,
+    globalId,
+    limit: 18,
+  });
+  const candidates = Array.isArray(selection?.candidates) ? selection.candidates : [];
+  const totalRemaining = Number.isFinite(Number(selection?.totalRemaining))
+    ? Number(selection.totalRemaining)
+    : 0;
+  if (!candidates.length) {
+    return { source: "local", consideration: null, exhausted: true, totalRemaining: 0 };
+  }
+  const chosen = candidates[0];
+  const place = String(context?.place || "this place").trim().slice(0, 80) || "this place";
+  const personal = context?.focus === "personal" || context?.mission?.focus === "personal";
+  let connection;
+  if (chosen.year === year) {
+    connection = `${chosen.headline} is arriving in ${year} — a wider shift happening alongside your work in ${place}.`;
+  } else if (chosen.year < year) {
+    connection = `${chosen.headline} has been underway since ${chosen.year} and is already reshaping conditions around ${place}.`;
+  } else {
+    connection = `By ${chosen.year}, ${chosen.headline} could reshape the landscape around ${place}.`;
+  }
+  const question = personal
+    ? "How might this shift open an unexpected path — or change what matters most — for your next move?"
+    : "How might this shift open a new angle — or change what matters most — for what you are building?";
+  const entryId = chosen.entryId || chosen.id;
+  return {
+    source: "local",
+    consideration: {
+      id: entryId,
+      entryId,
+      kind: chosen.kind === "milestone" ? "milestone" : "prediction",
+      trendId: chosen.trendId ?? null,
+      techIds: Array.isArray(chosen.techIds) ? chosen.techIds.slice() : [],
+      globalIds: Array.isArray(chosen.globalIds) ? chosen.globalIds.slice() : [],
+      year: chosen.year,
+      introducedYear: year,
+      headline: chosen.headline,
+      detail: chosen.detail,
+      ...(chosen.attribution ? { attribution: chosen.attribution } : {}),
+      connection: clipCompleteSentence(connection, 600),
+      question: clipCompleteSentence(question, 320),
+      trigger: context?.trigger === "auto" ? "auto" : "manual",
+    },
+    exhausted: false,
+    totalRemaining: Math.max(0, totalRemaining - 1),
+  };
+}
+
 function localCoInvent({ mode, messages, context }) {
   const map = techMap(context);
   const selected = context.selectedTechIds || [];
@@ -856,6 +954,10 @@ function localCoInvent({ mode, messages, context }) {
 
   if (mode === "fill-quest-summary") {
     return { source: "local", summary: "", proposals: base, teaching: [] };
+  }
+
+  if (mode === "futurist-consider") {
+    return localFuturistConsider(context);
   }
 
 

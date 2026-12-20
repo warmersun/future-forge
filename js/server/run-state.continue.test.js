@@ -257,6 +257,24 @@ describe("Continue workshop snapshots", () => {
             effects: ["screening_access"],
           },
         ],
+        considerations: [
+          {
+            id: "remote-work-shift",
+            entryId: "remote-work-shift",
+            kind: "prediction",
+            trendId: null,
+            techIds: [],
+            globalIds: ["health"],
+            year: 2027,
+            introducedYear: 2026,
+            headline: "Remote work frees clinic parking and midday hours",
+            detail: "More residents can visit clinics between shifts.",
+            attribution: "Test Forecast",
+            connection: "Midday availability changes who shows up for screening.",
+            question: "Could mobile clinics visit neighborhoods at noon?",
+            trigger: "manual",
+          },
+        ],
         workbench: {
           boardFlow: "tech-first",
           started: true,
@@ -302,6 +320,12 @@ describe("Continue workshop snapshots", () => {
     assert.deepEqual(parsed.state.play.pathwayEasePaid, { local: true });
     assert.equal(parsed.state.play.rules.length, 1);
     assert.equal(parsed.state.play.rules[0].label, "15-minute preventive screen");
+    assert.equal(parsed.state.play.considerations.length, 1);
+    assert.equal(parsed.state.play.considerations[0].entryId, "remote-work-shift");
+    assert.equal(parsed.state.play.considerations[0].headline, "Remote work frees clinic parking and midday hours");
+    assert.equal(parsed.state.play.considerations[0].connection, "Midday availability changes who shows up for screening.");
+    assert.equal(parsed.state.play.considerations[0].question, "Could mobile clinics visit neighborhoods at noon?");
+    assert.equal(parsed.state.play.considerations[0].trigger, "manual");
     assert.deepEqual(parsed.state.play.workbench.selectedUseCaseIds, [uc.id]);
     assert.equal(parsed.state.play.workbench.ideateTechId, "materials");
     assert.equal(parsed.state.play.workbench.ideas.length, 1);
@@ -314,5 +338,24 @@ describe("Continue workshop snapshots", () => {
     assert.equal(idea.rdBoost.factor, 1.5);
     assert.equal(idea.arguments.length, 1);
     assert.equal(idea.arguments[0].verdict, "accept");
+
+    // Server parseRunStateBody also drops inline data: payloads even if a raw client bypasses snapshotForWire
+    const rawWithInline = structuredClone(wire);
+    rawWithInline.play.considerations.push({
+      id: "bad-inline-cons",
+      entryId: "bad-inline-cons",
+      kind: "prediction",
+      year: 2027,
+      introducedYear: 2026,
+      headline: "Contains inline image",
+      detail: "data:image/png;base64,AAAA",
+      connection: "Should be dropped.",
+      question: "Should be dropped?",
+      trigger: "manual",
+    });
+    const parsedInline = parseRunStateBody(rawWithInline);
+    assert.equal(parsedInline.ok, true, parsedInline.error);
+    assert.equal(parsedInline.state.play.considerations.length, 1);
+    assert.equal(parsedInline.state.play.considerations[0].entryId, "remote-work-shift");
   });
 });

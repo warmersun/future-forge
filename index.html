@@ -1335,6 +1335,45 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
             <div id="year-advance-banner" class="year-advance-banner" hidden aria-live="polite"></div>
           </div>
 
+          <section
+            id="futurist-card"
+            class="futurist-card"
+            role="status"
+            aria-live="polite"
+            aria-label="The Futurist consideration"
+            hidden
+          >
+            <div class="futurist-card-head">
+              <div class="futurist-card-kicker-group">
+                <span class="futurist-card-kicker" id="futurist-card-kicker">THE FUTURIST</span>
+                <span class="futurist-card-horizon" id="futurist-card-horizon"></span>
+              </div>
+              <div class="futurist-card-head-actions">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm futurist-card-dismiss"
+                  id="btn-futurist-dismiss"
+                >
+                  Got it
+                </button>
+              </div>
+            </div>
+            <div class="futurist-card-authored">
+              <div class="futurist-card-authored-head">
+                <h3 class="futurist-card-headline" id="futurist-card-headline"></h3>
+                <div class="futurist-card-techs" id="futurist-card-techs"></div>
+              </div>
+              <p class="futurist-card-meta" id="futurist-card-meta" hidden></p>
+            </div>
+            <div class="futurist-card-copy" id="futurist-card-copy">
+              <p class="futurist-card-connection" id="futurist-card-connection"></p>
+              <p class="futurist-card-question" id="futurist-card-question"></p>
+            </div>
+            <div class="futurist-card-foot">
+              <span class="futurist-card-grounding">Added to this Quest's active world grounding.</span>
+            </div>
+          </section>
+
           <div
             id="workshop-challenger-draw"
             class="challenger-draw workshop-challenger-draw"
@@ -2306,6 +2345,64 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
               <p class="muted sm lobby-read-cost">Uses 1 Move · +1 Goodwill</p>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Futurist & Considerations popup modal -->
+    <div
+      id="futurist-considerations"
+      class="modal-backdrop futurist-considerations-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="futurist-considerations-title"
+      hidden
+    >
+      <div class="modal futurist-considerations-modal">
+        <header class="futurist-modal-head">
+          <div class="futurist-modal-title-group">
+            <h3 id="futurist-considerations-title">
+              Considerations <span class="futurist-considerations-count" id="futurist-considerations-count"></span>
+            </h3>
+            <p class="muted sm futurist-modal-lead">
+              Wider world shifts brought into this Quest's active grounding.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm futurist-modal-close"
+            id="btn-futurist-modal-close"
+            aria-label="Close Considerations"
+            title="Close"
+          >
+            ×
+          </button>
+        </header>
+        <div class="futurist-modal-actions-bar">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            id="btn-ask-futurist"
+            title="Ask the Futurist what else is happening in this world (0 Moves)"
+          >
+            Ask the Futurist
+          </button>
+        </div>
+        <div
+          class="ontology-busy-banner is-futurist futurist-modal-busy"
+          id="futurist-considerations-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span class="ontology-spinner" aria-hidden="true"></span>
+          <span>The Futurist is scanning the horizon…</span>
+        </div>
+        <div class="modal-body futurist-modal-body">
+          <div id="futurist-considerations-list" class="futurist-considerations-list"></div>
+          <p id="futurist-considerations-empty" class="futurist-considerations-empty muted sm" hidden>
+            None yet. Advance a year or ask the Futurist to bring wider world shifts into this Quest.
+          </p>
         </div>
       </div>
     </div>

@@ -213,4 +213,57 @@ describe("authoritative quest context", () => {
     assert.equal(applied.ok, true);
     assert.equal(applied.body.context.grounding, "Server grounding. The 2032 row is not granted.");
   });
+
+  it("whitelists Futurist/Consideration player fields and resolves Considerations strictly from the packaged bank", () => {
+    const result = authoritativeQuestContext(
+      {
+        year: 2026,
+        trigger: "auto",
+        boardTechIds: ["robots", "ai"],
+        boardPathways: [{ id: "pw-1", howText: "Dawn loader.", techIds: ["robots"] }],
+        considerationIds: ["kiln-ferry-due-2026", "forged-unknown-id"],
+        activeConsiderations: [
+          { id: "forged-direct", headline: "FORGED direct consideration", year: 2020, status: "due" },
+        ],
+        priorConsiderations: [
+          {
+            entryId: "kiln-ferry-due-2026",
+            year: 2020,
+            headline: "FORGED headline override",
+            detail: "FORGED detail",
+            connection: "Morning robots shift harbor work.",
+            question: "Who checks the manifests?",
+          },
+          {
+            entryId: "forged-prior-id",
+            year: 2026,
+            headline: "FORGED phantom entry",
+            connection: "FORGED connection",
+            question: "FORGED question",
+          },
+        ],
+      },
+      resolved
+    );
+    assert.equal(result.ok, true);
+    assert.equal(result.context.trigger, "auto");
+    assert.deepEqual(result.context.boardTechIds, ["robots", "ai"]);
+    assert.equal(result.context.boardPathways.length, 1);
+    assert.deepEqual(result.context.considerationIds, ["kiln-ferry-due-2026"]);
+    assert.equal(result.context.activeConsiderations.length, 1);
+    assert.equal(result.context.activeConsiderations[0].id, "kiln-ferry-due-2026");
+    assert.equal(result.context.activeConsiderations[0].headline, "TEST: morning robots");
+    assert.equal(result.context.activeConsiderations[0].status, "due");
+    assert.equal(result.context.priorConsiderations.length, 1);
+    assert.equal(result.context.priorConsiderations[0].entryId, "kiln-ferry-due-2026");
+    assert.equal(result.context.priorConsiderations[0].headline, "TEST: morning robots");
+    assert.equal(result.context.priorConsiderations[0].year, 2026);
+    assert.equal(result.context.priorConsiderations[0].connection, "Morning robots shift harbor work.");
+    assert.equal(
+      result.context.worldClock.some((r) => r.id === "kiln-ferry-due-2026" && r.fromConsideration === true),
+      true
+    );
+    assert.equal(JSON.stringify(result.context).includes("FORGED"), false);
+    assert.equal(JSON.stringify(result.context).includes("forged"), false);
+  });
 });

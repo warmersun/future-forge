@@ -4879,4 +4879,169 @@ describe("co-inventor workshop actions", () => {
     // Restored selected Use Case remains selected in Lane 2
     assert.match(html, new RegExp(`data-action="toggle-use" data-id="${matUc.id}" aria-pressed="true"`));
   });
+
+  it("exposes Futurist helpers: hasAnyInvention, getBoardSummaryForFuturist, setActiveConsiderations, and rescoreWiredPathways without billing AP", async () => {
+    let reconcileCalls = 0;
+    let scoreCalls = 0;
+    const h = harness({
+      api: {
+        reconcileStackFromBoard: () => {
+          reconcileCalls += 1;
+          return { ok: true };
+        },
+        coInvent: async (mode) => {
+          if (mode === "score-pathway") {
+            scoreCalls += 1;
+            return {
+              crisisDelta: { local: scoreCalls === 1 ? -1 : -2 },
+              crisisReasons: { local: `Score pass #${scoreCalls}` },
+            };
+          }
+          if (mode === "assess-feasibility" || mode === "assess-pathway-feasibility") {
+            return { level: "green", pct: 85, reason: "Feasible now." };
+          }
+          return {};
+        },
+      },
+    });
+
+    h.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      spotlight: { techId: "drones" },
+      pressure: { "Clean Water": 3 },
+    });
+
+    assert.equal(h.ws.hasAnyInvention(), false);
+    const emptySummary = h.ws.getBoardSummaryForFuturist();
+    assert.deepEqual(emptySummary.boardPathways, []);
+    assert.deepEqual(emptySummary.boardTechIds, ["drones"]);
+
+    // rescoreWiredPathways on unwired board does not call score-pathway
+    await h.ws.rescoreWiredPathways();
+    assert.equal(scoreCalls, 0);
+
+    // Add an invention pathway and wire it to the crisis
+    const idea = h.ws.addPlayerWorkbenchIdea({
+      techId: "drones",
+      title: "Sluice Mapper",
+      howText: "Autonomous drones map silt plumes across village canals after each monsoon.",
+    });
+    await flush();
+    assert.equal(h.ws.startPathwayFromIdea(idea.id), true);
+    assert.equal(h.ws.hasAnyInvention(), true);
+
+    const [pwId] = Object.keys(h.board.pathways);
+    const [crisisId] = Object.keys(h.board.crises);
+    assert.equal(await h.ws.plug(pwId, crisisId), true);
+    await flush();
+    assert.equal(scoreCalls, 1);
+
+    const wiredSummary = h.ws.getBoardSummaryForFuturist();
+    assert.equal(wiredSummary.boardPathways.length, 1);
+    assert.equal(wiredSummary.boardPathways[0].id, pwId);
+    assert.deepEqual(wiredSummary.boardPathways[0].techIds, ["drones"]);
+    assert.deepEqual(wiredSummary.boardPathways[0].wiredCrisisIds, [crisisId]);
+    assert.deepEqual(wiredSummary.boardPathways[0].wiredCrises, ["Clean Water"]);
+    assert.ok(wiredSummary.boardTechIds.includes("drones"));
+
+    // Syncing active considerations updates board without billing, and is idempotent
+    const revBefore = h.board.rev;
+    const reconcileBefore = reconcileCalls;
+    assert.equal(h.ws.setActiveConsiderations(["pred-remote-work", "pred-remote-work", "  "]), true);
+    assert.deepEqual(h.board.activeConsiderationIds, ["pred-remote-work"]);
+    assert.ok(h.board.rev > revBefore, "rev bumps when activeConsiderationIds changes");
+    assert.equal(reconcileCalls, reconcileBefore, "setActiveConsiderations must not bill AP/stack");
+    assert.equal(h.ws.setActiveConsiderations(["pred-remote-work"]), false, "unchanged list is a no-op");
+
+    // Re-scoring wired pathways sees the new consideration fingerprint and re-runs score-pathway without billing
+    await h.ws.rescoreWiredPathways();
+    assert.equal(scoreCalls, 2, "rescoreWiredPathways re-scores wired pathway after consideration changes fingerprint");
+    assert.equal(reconcileCalls, reconcileBefore, "rescoreWiredPathways must not bill AP/stack");
+  });
+
+  it("renders the topbar Considerations button with count/busy states, wires open-considerations click, and hides in decisionsApiOnly/tutorial/multiplayer", () => {
+    let toolbarState = { visible: true, count: 0, busy: false };
+    let openCalls = 0;
+    const h = harness({
+      api: {
+        getFuturistToolbarState: () => toolbarState,
+        openConsiderations: () => {
+          openCalls += 1;
+        },
+      },
+    });
+
+    h.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      spotlight: { techId: "drones" },
+      pressure: { "Clean Water": 3 },
+    });
+
+    assert.match(h.root.innerHTML, /data-action="open-considerations"/);
+    assert.match(h.root.innerHTML, /Considerations/);
+    assert.doesNotMatch(h.root.innerHTML, /ontology-considerations-count/);
+
+    h.click("open-considerations");
+    assert.equal(openCalls, 1, "clicking topbar button invokes openConsiderations()");
+
+    toolbarState = { visible: true, count: 2, busy: false };
+    h.ws.paint();
+    assert.match(h.root.innerHTML, /ontology-considerations-count">2</);
+
+    toolbarState = { visible: true, count: 2, busy: true };
+    h.ws.paint();
+    assert.match(h.root.innerHTML, /is-considerations is-busy/);
+    assert.match(h.root.innerHTML, /ontology-considerations-busy/);
+    assert.match(h.root.innerHTML, /data-futurist-board-banner/);
+    assert.match(h.root.innerHTML, /The Futurist<\/strong> is scanning the horizon/);
+    // Board interactions are blocked while Futurist is scanning
+    h.click("open-considerations");
+    assert.equal(openCalls, 1, "board clicks are ignored while Futurist is busy");
+
+    toolbarState = { visible: true, count: 2, busy: false };
+    h.ws.paint();
+    assert.doesNotMatch(h.root.innerHTML, /data-futurist-board-banner/);
+
+    // Hidden in decisionsApiOnly
+    const hJev = harness({
+      decisionsApiOnly: true,
+      api: {
+        getFuturistToolbarState: () => ({ visible: true, count: 2, busy: false }),
+      },
+    });
+    hJev.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      spotlight: { techId: "drones" },
+      pressure: { "Clean Water": 3 },
+    });
+    assert.doesNotMatch(hJev.root.innerHTML, /data-action="open-considerations"/);
+    GAME.decisionsApiOnly = false;
+
+    // Hidden in tutorial and multiplayer
+    const hTut = harness({
+      api: {
+        isTutorial: () => true,
+        getFuturistToolbarState: () => ({ visible: true, count: 1, busy: false }),
+      },
+    });
+    hTut.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      spotlight: { techId: "drones" },
+      pressure: { "Clean Water": 3 },
+    });
+    assert.doesNotMatch(hTut.root.innerHTML, /data-action="open-considerations"/);
+
+    const hMp = harness({
+      api: {
+        isMultiplayer: () => true,
+        getFuturistToolbarState: () => ({ visible: true, count: 1, busy: false }),
+      },
+    });
+    hMp.ws.seedFromMission({
+      place: "Paddy Step Wells",
+      spotlight: { techId: "drones" },
+      pressure: { "Clean Water": 3 },
+    });
+    assert.doesNotMatch(hMp.root.innerHTML, /data-action="open-considerations"/);
+  });
 });

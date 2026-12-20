@@ -282,6 +282,11 @@ import {
   applySimSliceToState,
 } from "./sim/actions.js";
 import {
+  selectConsiderationCandidates,
+  cloneConsiderations,
+  sanitizeStoredConsiderations,
+} from "./sim/considerations.js";
+import {
   techCost as techCostRaw,
   isHeavyTechCost,
   aiMoveCost,
@@ -736,6 +741,7 @@ const state = {
   freeTechIds: [],
   pathwayEasePaid: {},
   rules: [],
+  considerations: [],
   /** G3 multi-encounter scrutiny (null when essay mode) */
   scrutiny: null,
   elegancePivotPenalty: false,
@@ -769,6 +775,11 @@ const state = {
   /** @type {{ stage: string, ok: boolean, pct: number, roll: number, level: string }|null} */
   lastDeployRoll: null,
 };
+
+let futuristBusy = false;
+let futuristGen = 0;
+let futuristWaitOverlayActive = false;
+let futuristLockedAiBusy = false;
 
 /** v16: drop pre-overhaul scenario packs so 4-beat d13 quests and negative-polarity meters load cleanly. */
 const STORAGE_SCENARIOS = "future-forge:scenarioCache:v16";
@@ -961,6 +972,12 @@ function syncDecisionsApiMode() {
     applyInventSidePanes();
   }
   if (on) renderDecisionsAssessmentOverview();
+  if (on) {
+    dismissFuturistCard();
+    setFuturistBlockingWait(false);
+    closeConsiderationsModal({ force: true });
+  }
+  paintFuturistConsiderations();
 }
 
 function applyAiTierMode(nextTier, opts = {}) {
@@ -2594,6 +2611,12 @@ function ensurePathwayWorkshop() {
     getMissionTitle: () => state.mission?.title || "",
     getMission: () => state.mission || null,
     sharePuzzle: () => shareCurrentPuzzle(),
+    getFuturistToolbarState: () => ({
+      visible: isFuturistPanelAllowed(),
+      count: Array.isArray(state.considerations) ? state.considerations.length : 0,
+      busy: Boolean(futuristBusy || futuristWaitOverlayActive),
+    }),
+    openConsiderations: () => openConsiderationsModal(),
     isTutorial: () => Boolean(state.tutorialRun),
     isWishFirstActive: () => isWishFirstActive(),
     canFocusDialogControl: (el) => tutorialCtl.canFocusDialogControl(el),
@@ -2963,7 +2986,13 @@ function isMpContributionLocked() {
  * Challenge pose/judge locks use isChallengeCombatBlocking instead.
  */
 function isInventActionBusy() {
-  return Boolean(state.aiBusy) || writeCommitInFlight || isMpContributionLocked();
+  return (
+    Boolean(state.aiBusy) ||
+    futuristBusy ||
+    futuristWaitOverlayActive ||
+    writeCommitInFlight ||
+    isMpContributionLocked()
+  );
 }
 
 /**
@@ -3004,6 +3033,9 @@ function inventActionBusyReason() {
   }
   if (state.challengerSummonPending) {
     return "Challengers are still reading your pathway — wait.";
+  }
+  if (futuristBusy || futuristWaitOverlayActive) {
+    return "The Futurist is scanning the horizon — wait a moment.";
   }
   if (state.aiBusy) {
     return "AI is still working — wait until it finishes.";
@@ -5040,6 +5072,7 @@ function cloudRunStatePayload() {
       will: state.will,
       pathwayEasePaid: clonePathwayEasePaid(state.pathwayEasePaid),
       rules: cloneRules(state.rules),
+      considerations: cloneConsiderations(state.considerations),
       tutorSessionActive: Boolean(state.tutorSessionActive),
       mission: slimMissionForContinue(state.mission),
       ...(state.mission.packageRef && state.runWorld?.trust !== "local-import"
@@ -5071,7 +5104,7 @@ function cloudRunStatePayload() {
 
 const PATHWAY_MIRROR_PREFIX = "ff.pathwayContinue.v1:";
 
-function saveLocalPathwayBoardMirror(questId, runId, board) {
+function saveLocalPathwayBoardMirror(questId, runId, board, considerations = null) {
   if (!questId || !isPathwayBoard(board) || typeof localStorage === "undefined") return;
   try {
     const payload = {
@@ -5080,10 +5113,27 @@ function saveLocalPathwayBoardMirror(questId, runId, board) {
       rev: Number(board.rev) || 0,
       savedAt: Date.now(),
       board: boardForWire(board),
+      ...(Array.isArray(considerations) && considerations.length
+        ? { considerations: cloneConsiderations(considerations) }
+        : {}),
     };
     localStorage.setItem(`${PATHWAY_MIRROR_PREFIX}${questId}`, JSON.stringify(payload));
   } catch {
     /* private mode or storage quota */
+  }
+}
+
+function readLocalConsiderationsMirror(questId, runId) {
+  if (!questId || typeof localStorage === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(`${PATHWAY_MIRROR_PREFIX}${questId}`);
+    if (!raw) return [];
+    const saved = JSON.parse(raw);
+    if (!saved || saved.questId !== String(questId)) return [];
+    if (runId && saved.runId && String(saved.runId) !== String(runId)) return [];
+    return sanitizeStoredConsiderations(saved.considerations);
+  } catch {
+    return [];
   }
 }
 
@@ -5129,7 +5179,12 @@ function readLocalPathwayBoardMirror(questId, runId, cloudBoard) {
 function scheduleCloudRunState() {
   if (!state.mission?.id) return;
   if (isPathwayBoard(state.pathwayBoard) && !state.tutorialRun) {
-    saveLocalPathwayBoardMirror(state.mission.id, state.cloudRunId, state.pathwayBoard);
+    saveLocalPathwayBoardMirror(
+      state.mission.id,
+      state.cloudRunId,
+      state.pathwayBoard,
+      state.considerations
+    );
   }
   if (!isClerkSignedIn()) return;
   const mission = state.mission;
@@ -5233,6 +5288,9 @@ function applyRestoredPlay(play, board) {
     state.pathwayEasePaid = clonePathwayEasePaid(play.pathwayEasePaid);
   }
   if (Array.isArray(play.rules)) state.rules = cloneRules(play.rules);
+  if (Array.isArray(play.considerations)) {
+    state.considerations = sanitizeStoredConsiderations(play.considerations);
+  }
   if (typeof play.tutorSessionActive === "boolean") {
     state.tutorSessionActive = play.tutorSessionActive;
   }
@@ -5256,7 +5314,12 @@ function applyRestoredPlay(play, board) {
 function flushCloudRunState({ keepalive = false } = {}) {
   if (!state.mission?.id) return false;
   if (isPathwayBoard(state.pathwayBoard) && !state.tutorialRun) {
-    saveLocalPathwayBoardMirror(state.mission.id, state.cloudRunId, state.pathwayBoard);
+    saveLocalPathwayBoardMirror(
+      state.mission.id,
+      state.cloudRunId,
+      state.pathwayBoard,
+      state.considerations
+    );
   }
   const hadTimer = Boolean(cloudRunStateTimer);
   if (cloudRunStateTimer) {
@@ -5695,6 +5758,9 @@ function showScreen(id) {
     resetTutorVisionDock($("#screen-workshop .workshop-layout"));
   }
   if (id !== "workshop") {
+    dismissFuturistCard();
+    setFuturistBlockingWait(false);
+    closeConsiderationsModal({ force: true });
     wishFirstUi.close();
     try {
       guidedTour.close();
@@ -9798,7 +9864,20 @@ function startMission(mission, opts = {}) {
     state.mission?.rules || merged.rules,
     state.mission?.startYear ?? GAME.startYear ?? 2026
   );
+  state.considerations = [];
+  futuristGen += 1;
+  futuristBusy = false;
+  setFuturistBlockingWait(false);
+  dismissFuturistCard();
+  closeConsiderationsModal({ force: true });
   applyRestoredPlay(restored.play, restored.pathwayBoard);
+  if (
+    restored.skipSeed &&
+    (!Array.isArray(state.considerations) || !state.considerations.length)
+  ) {
+    const mirroredCons = readLocalConsiderationsMirror(state.mission?.id, state.cloudRunId);
+    if (mirroredCons.length) state.considerations = mirroredCons;
+  }
   state.lastWriteSnapshot = {
     name: state.inventionName || "",
     how: state.inventionHow || "",
@@ -9830,6 +9909,7 @@ function startMission(mission, opts = {}) {
         } else if (Array.isArray(incoming.rules) && incoming.rules.length) {
           state.rules = cloneRules(incoming.rules);
         }
+        incoming.activeConsiderationIds = activeConsiderationIds();
         state.pathwayBoard = projectToTiles(incoming);
         const savedIdeas = Object.values(saved.tiles || {}).filter(
           (row) => row?.kind === "invention" && !isBoardEntryPlaced(row)
@@ -10020,6 +10100,7 @@ function renderWorkshop() {
   ensureMissionSummary($("#ws-mission-summary"));
   paintQuestJob($("#ws-quest-job"), m, { summary: m.summary });
   paintPolicyWeather();
+  paintFuturistConsiderations();
   if (GAME.decisionsApiOnly) renderDecisionsAssessmentOverview();
   const progressEl = $("#ws-lesson-progress");
   if (progressEl) {
@@ -12867,7 +12948,7 @@ function applyDeployWatchOnlyLock() {
   }
 }
 
-function endTurn() {
+async function endTurn() {
   if (blockIfMpTurnGate("ending your turn")) return;
   if (isInventActionBusy() || isChallengeCombatBlocking()) {
     flashToast(inventActionBusyReason());
@@ -12956,13 +13037,15 @@ function endTurn() {
     return;
   }
   flashToast(`Year ${state.year} · Moves refilled`);
+  const hadYearTick = (r.events || []).some((e) => e.type === "year_tick");
+  let refreshPromise = null;
   // Solo end_turn: +1 year and crisis rise — re-assess timing
-  if ((r.events || []).some((e) => e.type === "year_tick")) {
+  if (hadYearTick) {
     onInventYearChangedForTiming();
     try {
       const rise = state.mission?.pressureRise || {};
       ensurePathwayWorkshop().afterYearPressureRise?.(rise, 1);
-      ensurePathwayWorkshop().refreshAfterYearChange();
+      refreshPromise = Promise.resolve(ensurePathwayWorkshop().refreshAfterYearChange());
     } catch {
       /* ignore */
     }
@@ -12992,6 +13075,23 @@ function endTurn() {
     return;
   }
   renderWorkshop();
+  if (hadYearTick && shouldAutoTriggerFuturist()) {
+    setFuturistBlockingWait(true);
+    try {
+      if (refreshPromise) {
+        try {
+          await refreshPromise;
+        } catch {
+          /* ignore */
+        }
+      }
+      if (shouldAutoTriggerFuturist()) {
+        await summonFuturistConsideration({ trigger: "auto" });
+      }
+    } finally {
+      if (!futuristBusy) setFuturistBlockingWait(false);
+    }
+  }
 }
 
 function liveRules() {
@@ -13073,6 +13173,487 @@ function paintPolicyWeather() {
     empty.hidden = rules.length > 0;
     if (rules.length) empty.setAttribute("hidden", "");
     else empty.removeAttribute("hidden");
+  }
+}
+
+function activeConsiderationIds() {
+  return (Array.isArray(state.considerations) ? state.considerations : [])
+    .map((c) => String(c?.entryId || "").trim())
+    .filter(Boolean);
+}
+
+function syncConsiderationsToBoard(opts = {}) {
+  const ids = activeConsiderationIds();
+  if (pathwayWorkshop?.setActiveConsiderations) {
+    pathwayWorkshop.setActiveConsiderations(ids, opts);
+  } else if (isPathwayBoard(state.pathwayBoard)) {
+    state.pathwayBoard.activeConsiderationIds = [...ids];
+  }
+}
+
+function isMultiplayerOrHotseat() {
+  return Boolean(mpBridge() || state.mp || roomBridge.isRoom() || hotseatBridge.isHotseat());
+}
+
+function isFuturistPanelAllowed() {
+  return Boolean(
+    state.mission &&
+      !GAME.decisionsApiOnly &&
+      !isMultiplayerOrHotseat() &&
+      !state.tutorialRun
+  );
+}
+
+function countRemainingConsiderationCandidates() {
+  const bank = activeWorkshopPredictionsBank();
+  if (!bank) return 0;
+  const summary = pathwayWorkshop?.getBoardSummaryForFuturist?.() || {
+    boardPathways: [],
+    boardTechIds: [],
+  };
+  const boardTechIds = summary.boardTechIds?.length
+    ? summary.boardTechIds
+    : [...(state.selectedTechIds || [])];
+  const res = selectConsiderationCandidates({
+    bank,
+    year: state.year,
+    seenIds: activeConsiderationIds(),
+    boardTechIds,
+    globalId: state.global?.id || state.mission?.globalId || null,
+    limit: 1,
+  });
+  return Number(res?.totalRemaining) || 0;
+}
+
+function shouldAutoTriggerFuturist() {
+  if (!isFuturistPanelAllowed()) return false;
+  if (state.mission?.isLearningModule) return false;
+  if (collapsed()) return false;
+  if (futuristBusy) return false;
+  if (!pathwayWorkshop?.hasAnyInvention?.()) return false;
+  return countRemainingConsiderationCandidates() > 0;
+}
+
+function dismissFuturistCard() {
+  const card = $("#futurist-card");
+  if (!card || card.hidden) return;
+  card.hidden = true;
+  card.setAttribute("hidden", "");
+}
+
+function considerationTechBadgesHtml(consideration) {
+  const ids = Array.isArray(consideration?.techIds) ? consideration.techIds : [];
+  const names = [];
+  const seen = new Set();
+  for (const rawId of ids) {
+    const id = String(rawId || "").trim();
+    if (!id || id === "plain") continue;
+    const label = String(techById(id)?.name || id).trim();
+    if (label && !seen.has(label)) {
+      seen.add(label);
+      names.push(label);
+    }
+  }
+  if (!names.length) {
+    return `<span class="futurist-tech-pill is-societal">Societal shift</span>`;
+  }
+  return names
+    .map((label) => `<span class="futurist-tech-pill">${escapeHtml(label)}</span>`)
+    .join("");
+}
+
+function renderFuturistCard(consideration) {
+  const card = $("#futurist-card");
+  if (!card || !consideration || !isFuturistPanelAllowed()) return;
+  const introducedYear = Number.isFinite(Number(consideration.introducedYear))
+    ? Number(consideration.introducedYear)
+    : Number(state.year) || 2026;
+  const authoredYear = Number.isFinite(Number(consideration.year))
+    ? Number(consideration.year)
+    : introducedYear;
+  const isForecast = authoredYear > Number(state.year);
+
+  const kicker = $("#futurist-card-kicker");
+  const horizon = $("#futurist-card-horizon");
+  const headline = $("#futurist-card-headline");
+  const techsEl = $("#futurist-card-techs");
+  const meta = $("#futurist-card-meta");
+  const copy = $("#futurist-card-copy");
+  const connection = $("#futurist-card-connection");
+  const question = $("#futurist-card-question");
+
+  if (kicker) kicker.textContent = `THE FUTURIST · ${introducedYear}`;
+  if (horizon) {
+    horizon.textContent = isForecast ? `Forecast · ${authoredYear}` : `Active now · ${authoredYear}`;
+    horizon.classList.toggle("is-forecast", isForecast);
+  }
+  if (headline) headline.textContent = String(consideration.headline || "").trim();
+  if (techsEl) techsEl.innerHTML = considerationTechBadgesHtml(consideration);
+  if (meta) {
+    const attrib = String(consideration.attribution || "").trim();
+    const metaText = attrib ? `— ${attrib} · ${authoredYear}` : String(authoredYear);
+    meta.textContent = metaText;
+    meta.hidden = !metaText;
+    if (metaText) meta.removeAttribute("hidden");
+    else meta.setAttribute("hidden", "");
+  }
+  const connText = String(consideration.connection || "").trim();
+  const qText = String(consideration.question || "").trim();
+  if (connection) {
+    connection.textContent = connText;
+    connection.hidden = !connText;
+  }
+  if (question) {
+    question.textContent = qText;
+    question.hidden = !qText;
+  }
+
+  card.hidden = false;
+  card.removeAttribute("hidden");
+
+  if (copy) {
+    syncReadAloud(copy, {
+      minChars: 20,
+      getText: () =>
+        [
+          `The Futurist, ${introducedYear}.`,
+          consideration.headline || "",
+          connText,
+          qText,
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+    });
+  }
+}
+
+function setFuturistBlockingWait(active) {
+  const on = Boolean(active);
+  futuristWaitOverlayActive = on;
+  const statusEl = $("#futurist-considerations-status");
+  if (statusEl) {
+    statusEl.hidden = !on;
+    if (on) statusEl.removeAttribute("hidden");
+    else statusEl.setAttribute("hidden", "");
+  }
+  const closeBtn = $("#btn-futurist-modal-close");
+  if (closeBtn) closeBtn.disabled = on;
+  if (on) {
+    if (!state.aiBusy) {
+      state.aiBusy = true;
+      futuristLockedAiBusy = true;
+    }
+  } else if (futuristLockedAiBusy) {
+    state.aiBusy = false;
+    futuristLockedAiBusy = false;
+  }
+  try {
+    pathwayWorkshop?.syncFuturistToolbar?.();
+  } catch {
+    /* ignore */
+  }
+  try {
+    syncInventActionButtons();
+  } catch {
+    /* ignore */
+  }
+  try {
+    applyEndTurnChrome();
+  } catch {
+    /* ignore */
+  }
+  try {
+    updateEndTurnButton();
+  } catch {
+    /* ignore */
+  }
+}
+
+function isConsiderationsModalOpen() {
+  const bd = $("#futurist-considerations");
+  return Boolean(bd && !bd.hidden && bd.classList.contains("open"));
+}
+
+function openConsiderationsModal() {
+  if (!isFuturistPanelAllowed()) return;
+  if (futuristBusy || futuristWaitOverlayActive) return;
+  claimOverlay("modal");
+  dismissFuturistCard();
+  paintFuturistConsiderations({ autoExpandLatest: true });
+  const bd = $("#futurist-considerations");
+  if (!bd) return;
+  bd.hidden = false;
+  bd.removeAttribute("hidden");
+  bd.classList.add("open");
+}
+
+function closeConsiderationsModal(opts = {}) {
+  if ((futuristBusy || futuristWaitOverlayActive) && !opts.force) return;
+  const bd = $("#futurist-considerations");
+  if (!bd) return;
+  bd.hidden = true;
+  bd.setAttribute("hidden", "");
+  bd.classList.remove("open");
+}
+
+function paintFuturistConsiderations({ autoExpandLatest = false, highlightEntryId = null } = {}) {
+  pathwayWorkshop?.syncFuturistToolbar?.();
+  const host = $("#futurist-considerations");
+  if (!host) return;
+  if (!isFuturistPanelAllowed()) {
+    closeConsiderationsModal({ force: true });
+    return;
+  }
+
+  const items = Array.isArray(state.considerations) ? state.considerations : [];
+  const countEl = $("#futurist-considerations-count");
+  const statusEl = $("#futurist-considerations-status");
+  const askBtn = $("#btn-ask-futurist");
+  const closeBtn = $("#btn-futurist-modal-close");
+  const listEl = $("#futurist-considerations-list");
+  const emptyEl = $("#futurist-considerations-empty");
+
+  if (countEl) countEl.textContent = `(${items.length})`;
+  const busyNow = Boolean(futuristBusy || futuristWaitOverlayActive);
+  if (closeBtn) closeBtn.disabled = busyNow;
+  if (statusEl) {
+    statusEl.hidden = !busyNow;
+    if (busyNow) statusEl.removeAttribute("hidden");
+    else statusEl.setAttribute("hidden", "");
+  }
+
+  const remaining = countRemainingConsiderationCandidates();
+  if (askBtn) {
+    if (busyNow) {
+      askBtn.disabled = true;
+      askBtn.textContent = "Scanning…";
+      askBtn.title = "The Futurist is scanning the horizon…";
+    } else if (remaining <= 0) {
+      askBtn.disabled = true;
+      askBtn.textContent = "Ask the Futurist";
+      askBtn.title = `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`;
+    } else {
+      askBtn.disabled = false;
+      askBtn.textContent = "Ask the Futurist";
+      askBtn.title = "Ask the Futurist what else is happening in this world (0 Moves)";
+    }
+  }
+
+  if (listEl) {
+    const openIds = new Set(
+      [...listEl.querySelectorAll("details[open][data-consideration-id]")]
+        .map((d) => d.getAttribute("data-consideration-id"))
+        .filter(Boolean)
+    );
+    const ordered = [...items].reverse();
+    listEl.innerHTML = ordered
+      .map((c, idx) => {
+        const entryId = String(c.entryId || c.id || "");
+        const yr = Number.isFinite(Number(c.year)) ? Number(c.year) : state.year;
+        const isForecast = yr > Number(state.year);
+        const justArrived = Boolean(highlightEntryId && entryId === highlightEntryId);
+        const isOpen = autoExpandLatest
+          ? idx === 0
+          : openIds.has(entryId) || justArrived;
+        const attrib = String(c.attribution || "").trim();
+        const detail = String(c.detail || "").trim();
+        const conn = String(c.connection || "").trim();
+        const q = String(c.question || "").trim();
+        const techBadges = considerationTechBadgesHtml(c);
+        return `<details class="futurist-consideration-row${idx === 0 ? " is-latest" : ""}${justArrived ? " is-just-arrived" : ""}" data-consideration-id="${escapeHtml(entryId)}"${isOpen ? " open" : ""}>
+          <summary class="futurist-consideration-summary">
+            <span class="futurist-consideration-headline">${escapeHtml(c.headline || "Consideration")}</span>
+            <span class="futurist-consideration-badges">
+              ${techBadges}
+              <span class="futurist-consideration-year${isForecast ? " is-forecast" : ""}">${escapeHtml(String(yr))}</span>
+              <svg class="futurist-consideration-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </summary>
+          <div class="futurist-consideration-body">
+            <div class="futurist-consideration-copy">
+              ${detail ? `<p class="futurist-consideration-detail">${escapeHtml(detail)}</p>` : ""}
+              ${attrib ? `<p class="futurist-consideration-attrib">— ${escapeHtml(attrib)} · ${escapeHtml(String(yr))}</p>` : ""}
+              ${conn ? `<p class="futurist-consideration-connection">${escapeHtml(conn)}</p>` : ""}
+              ${q ? `<p class="futurist-consideration-question">${escapeHtml(q)}</p>` : ""}
+            </div>
+          </div>
+        </details>`;
+      })
+      .join("");
+
+    ordered.forEach((c) => {
+      const entryId = String(c.entryId || c.id || "");
+      const rowEl = [...listEl.querySelectorAll("details[data-consideration-id]")].find(
+        (el) => el.getAttribute("data-consideration-id") === entryId
+      );
+      const copyEl = rowEl?.querySelector(".futurist-consideration-copy");
+      if (!copyEl) return;
+      const yr = Number.isFinite(Number(c.year)) ? Number(c.year) : state.year;
+      syncReadAloud(copyEl, {
+        minChars: 20,
+        getText: () =>
+          [
+            c.headline ? `${c.headline} (${yr}).` : "",
+            c.detail || "",
+            c.connection || "",
+            c.question || "",
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+      });
+    });
+
+    if (highlightEntryId) {
+      const modalBody = host.querySelector(".futurist-modal-body");
+      if (modalBody) modalBody.scrollTop = 0;
+    }
+  }
+
+  if (emptyEl) {
+    emptyEl.hidden = items.length > 0;
+    if (items.length > 0) emptyEl.setAttribute("hidden", "");
+    else emptyEl.removeAttribute("hidden");
+  }
+}
+
+async function summonFuturistConsideration({ trigger = "manual" } = {}) {
+  const modeTrigger = trigger === "auto" ? "auto" : "manual";
+  if (!isFuturistPanelAllowed()) return null;
+  if (futuristBusy) return null;
+  if (modeTrigger === "auto" && !shouldAutoTriggerFuturist()) return null;
+  if (countRemainingConsiderationCandidates() <= 0) {
+    if (modeTrigger === "manual") {
+      flashToast(
+        `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`
+      );
+    }
+    paintFuturistConsiderations();
+    return null;
+  }
+
+  futuristBusy = true;
+  const gen = ++futuristGen;
+  const missionAtStart = state.mission;
+  let released = false;
+  const releaseBlockingWait = () => {
+    if (released) return;
+    released = true;
+    if (gen === futuristGen) {
+      futuristBusy = false;
+      setFuturistBlockingWait(false);
+      paintFuturistConsiderations();
+    }
+  };
+
+  setFuturistBlockingWait(true);
+  paintFuturistConsiderations();
+
+  try {
+    const workshop = ensurePathwayWorkshop();
+    const summary = workshop.getBoardSummaryForFuturist?.() || {
+      boardPathways: [],
+      boardTechIds: [],
+    };
+    const boardPathways = Array.isArray(summary.boardPathways) ? summary.boardPathways : [];
+    const boardTechIds =
+      Array.isArray(summary.boardTechIds) && summary.boardTechIds.length
+        ? summary.boardTechIds
+        : [...(state.selectedTechIds || [])];
+    const priorConsiderations = (Array.isArray(state.considerations) ? state.considerations : []).map(
+      (c) => ({
+        entryId: c.entryId,
+        year: c.year,
+        headline: c.headline,
+        connection: c.connection,
+        question: c.question,
+      })
+    );
+
+    const data = await apiCoInvent("futurist-consider", "[Futurist consideration]", {
+      trigger: modeTrigger,
+      boardPathways,
+      boardTechIds,
+      priorConsiderations,
+    });
+
+    if (gen !== futuristGen || state.mission !== missionAtStart || !isFuturistPanelAllowed()) {
+      return null;
+    }
+
+    if (data?.exhausted || !data?.consideration) {
+      if (modeTrigger === "manual") {
+        flashToast(
+          data?.exhausted
+            ? `All predictions through ${state.year + 3} have been considered — advance the calendar to unlock more.`
+            : "The Futurist couldn't reach the horizon right now — try again."
+        );
+      }
+      return null;
+    }
+
+    const rawC = data.consideration;
+    const entryId = String(rawC.entryId || rawC.id || "").trim();
+    if (!entryId) return null;
+    const record = {
+      ...rawC,
+      id: String(rawC.id || entryId),
+      entryId,
+      introducedYear: Number.isFinite(Number(rawC.introducedYear))
+        ? Number(rawC.introducedYear)
+        : state.year,
+      trigger: modeTrigger,
+    };
+
+    const simRes = dispatchSim("add_consideration", { consideration: record });
+    const committed =
+      (Array.isArray(state.considerations)
+        ? state.considerations.find((c) => c.entryId === entryId)
+        : null) ||
+      (simRes?.events || []).find((e) => e.type === "consideration_added")?.consideration ||
+      record;
+
+    syncConsiderationsToBoard();
+    if (isConsiderationsModalOpen()) {
+      paintFuturistConsiderations({
+        autoExpandLatest: true,
+        highlightEntryId: committed.entryId,
+      });
+    } else {
+      renderFuturistCard(committed);
+      paintFuturistConsiderations();
+    }
+    appendCaptainLog({
+      kind: "action",
+      tone: "neutral",
+      title: `The Futurist · ${committed.headline || "Consideration"}`,
+      detail: [committed.connection, committed.question].filter(Boolean).join("\n"),
+    });
+    scheduleCloudRunState();
+
+    // Release blocking wait immediately once the Consideration is committed & rendered
+    releaseBlockingWait();
+
+    void Promise.resolve(workshop.rescoreWiredPathways?.())
+      .then(() => {
+        if (gen === futuristGen && state.mission === missionAtStart) {
+          scheduleCloudRunState();
+        }
+      })
+      .catch((rescoreErr) => {
+        console.warn("[futurist rescore]", rescoreErr);
+      });
+
+    return committed;
+  } catch (err) {
+    if (modeTrigger === "auto") {
+      console.warn("[futurist auto]", err);
+    } else {
+      console.warn("[futurist manual]", err);
+      flashToast("The Futurist couldn't reach the horizon right now — try again.");
+    }
+    return null;
+  } finally {
+    releaseBlockingWait();
   }
 }
 
@@ -13274,7 +13855,7 @@ function lobbyAction() {
 /**
  * @param {{ skipConfirm?: boolean }} [opts]
  */
-function waitTurn(opts = {}) {
+async function waitTurn(opts = {}) {
   if (blockIfMpTurnGate("Waiting")) return;
   if (isInventActionBusy()) {
     flashToast(inventActionBusyReason());
@@ -13475,8 +14056,9 @@ function waitTurn(opts = {}) {
   }
 
   flashToast(`Clock → ${state.year} · crisis rose · Moves refilled`);
+  let refreshPromise = null;
   try {
-    ensurePathwayWorkshop().refreshAfterYearChange();
+    refreshPromise = Promise.resolve(ensurePathwayWorkshop().refreshAfterYearChange());
   } catch {
     /* ignore */
   }
@@ -13495,6 +14077,23 @@ function waitTurn(opts = {}) {
     },
     { local: true }
   );
+  if ((r.events || []).some((e) => e.type === "year_tick") && shouldAutoTriggerFuturist()) {
+    setFuturistBlockingWait(true);
+    try {
+      if (refreshPromise) {
+        try {
+          await refreshPromise;
+        } catch {
+          /* ignore */
+        }
+      }
+      if (shouldAutoTriggerFuturist()) {
+        await summonFuturistConsideration({ trigger: "auto" });
+      }
+    } finally {
+      if (!futuristBusy) setFuturistBlockingWait(false);
+    }
+  }
 }
 
 function challengeAnglePool() {
@@ -13998,6 +14597,7 @@ const LEAN_EVAL_MODES = new Set([
   "draft-challenge",
   "fill-quest-summary",
   "fact-check-argument",
+  "futurist-consider",
 ]);
 
 function slimTechForEval(t) {
@@ -14058,6 +14658,10 @@ function sourceConstraintFields(mode = "chat", extra = {}) {
   if (bank?.id) {
     out.predictionsBankId = bank.id;
     if (!state.runWorld?.packageRef) out.predictionsBank = bank;
+  }
+  const considerationIds = activeConsiderationIds();
+  if (considerationIds.length > 0) {
+    out.considerationIds = considerationIds;
   }
   return out;
 }
@@ -23099,6 +23703,10 @@ function showYearBulletinModal(bulletin, opts = {}) {
           <p class="market-news-kicker" id="year-bulletin-kicker">World clock</p>
           <h3 id="year-bulletin-title">Capabilities shift</h3>
           <p id="year-bulletin-body" class="market-news-body"></p>
+          <section class="year-bulletin-considerations" id="year-bulletin-considerations" hidden>
+            <h4 class="year-bulletin-considerations-title">Active Considerations (in grounding)</h4>
+            <ul class="year-bulletin-list year-bulletin-considerations-list" id="year-bulletin-considerations-list"></ul>
+          </section>
           <ul class="year-bulletin-list" id="year-bulletin-list"></ul>
           <p class="market-news-note muted">The Quest year determines when capabilities are available. Societal forecasts describe the world around them.</p>
           <button type="button" class="btn btn-primary" id="year-bulletin-ok">Got it</button>
@@ -23125,6 +23733,8 @@ function showYearBulletinModal(bulletin, opts = {}) {
   const kicker = el.querySelector("#year-bulletin-kicker");
   const title = el.querySelector("#year-bulletin-title");
   const body = el.querySelector("#year-bulletin-body");
+  const consSection = el.querySelector("#year-bulletin-considerations");
+  const consList = el.querySelector("#year-bulletin-considerations-list");
   const list = el.querySelector("#year-bulletin-list");
   const okBtn = el.querySelector("#year-bulletin-ok");
   if (kicker) {
@@ -23140,6 +23750,34 @@ function showYearBulletinModal(bulletin, opts = {}) {
     body.textContent = opts.userOpen
       ? "Capability milestones, trends, and forecasts for this Quest."
       : "The calendar advanced. Here are the current capabilities, trends, and forecasts.";
+  }
+  if (consSection && consList) {
+    const activeCons = Array.isArray(state.considerations) ? state.considerations : [];
+    if (activeCons.length > 0 && !GAME.decisionsApiOnly) {
+      consSection.hidden = false;
+      consSection.removeAttribute("hidden");
+      consList.innerHTML = activeCons
+        .map((c) => {
+          const kindLabel = c.kind === "milestone" ? "Milestone" : "Prediction";
+          const yr = Number.isFinite(Number(c.year)) ? Number(c.year) : toY;
+          const statusLabel = yr <= toY ? "Due" : "Forecast";
+          return `<li class="year-bulletin-item" data-kind="consideration">
+            <span class="year-bulletin-kind">${escapeHtml(kindLabel)} · ${escapeHtml(String(yr))} · ${escapeHtml(statusLabel)}</span>
+            <strong>${escapeHtml(c.headline || "")}</strong>
+            <span class="year-bulletin-detail">${escapeHtml(c.detail || "")}</span>
+            ${
+              c.attribution
+                ? `<span class="year-bulletin-attribution">— ${escapeHtml(c.attribution)}</span>`
+                : ""
+            }
+          </li>`;
+        })
+        .join("");
+    } else {
+      consSection.hidden = true;
+      consSection.setAttribute("hidden", "");
+      consList.innerHTML = "";
+    }
   }
   if (list) {
     const rows = bulletin.highlights || [];
@@ -23161,15 +23799,17 @@ function showYearBulletinModal(bulletin, opts = {}) {
           .join("")
       : `<li class="year-bulletin-item"><strong>Quiet year</strong><span class="year-bulletin-detail">No major curated highlights — keep claims pilot-honest.</span></li>`;
   }
-  // Read aloud: title + intro + highlight list
+  // Read aloud: title + intro + active considerations + highlight list
   if (body) {
     syncReadAloud(body, {
       getText: () => {
         const intro = body.textContent || "";
+        const consText = consSection && !consSection.hidden ? consSection.innerText || "" : "";
         const items = list?.innerText || "";
         return [
           title?.textContent ? formatHeadingForSpeech(title.textContent) : "",
           intro,
+          consText,
           items,
         ]
           .filter(Boolean)
@@ -24490,13 +25130,36 @@ function bind() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    if (futuristBusy || futuristWaitOverlayActive) {
+      e.preventDefault();
+      return;
+    }
     const lobbyBd = $("#lobby-backdrop");
     if (lobbyBd && lobbyBd.classList.contains("open")) {
       closeLobbyDialog();
       return;
     }
     const bd = $("#wait-confirm-backdrop");
-    if (bd && bd.classList.contains("open")) closeWaitConfirm();
+    if (bd && bd.classList.contains("open")) {
+      closeWaitConfirm();
+      return;
+    }
+    if (isConsiderationsModalOpen()) {
+      closeConsiderationsModal();
+      return;
+    }
+    const futuristCard = $("#futurist-card");
+    if (futuristCard && !futuristCard.hidden) {
+      dismissFuturistCard();
+    }
+  });
+  $("#btn-futurist-dismiss")?.addEventListener("click", () => dismissFuturistCard());
+  $("#btn-futurist-modal-close")?.addEventListener("click", () => closeConsiderationsModal());
+  $("#futurist-considerations")?.addEventListener("click", (e) => {
+    if (e.target?.id === "futurist-considerations") closeConsiderationsModal();
+  });
+  $("#btn-ask-futurist")?.addEventListener("click", () => {
+    void summonFuturistConsideration({ trigger: "manual" });
   });
   $("#btn-end-turn")?.addEventListener("click", () => endTurn());
   $("#btn-lobby")?.addEventListener("click", () => lobbyAction());

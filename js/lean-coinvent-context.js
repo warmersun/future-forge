@@ -115,6 +115,18 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
   delete rest.packageRef;
   const runId = rest.runId ?? snap.runId ?? null;
   delete rest.runId;
+  const consRaw =
+    rest.considerationIds !== undefined ? rest.considerationIds : snap.considerationIds;
+  const considerationIds = Array.isArray(consRaw)
+    ? [
+        ...new Set(
+          consRaw
+            .map((id) => String(id || "").trim().slice(0, 120))
+            .filter(Boolean)
+        ),
+      ].slice(0, 64)
+    : [];
+  delete rest.considerationIds;
   const year = rest.year ?? snap.year;
   const place = rest.place ?? snap.place;
   const globalId = rest.globalId ?? snap.globalId ?? null;
@@ -139,11 +151,81 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     ...(packageRef ? { packageRef } : {}),
     ...(runId ? { runId } : {}),
     ...(predictionsBank && !packageRef ? { predictionsBank } : {}),
+    ...(considerationIds.length ? { considerationIds } : {}),
     missionTitle: rest.missionTitle ?? (snap.missionTitle || ""),
     missionScene: rest.missionScene ?? scene,
     ...rest,
     ...personal,
   };
+
+  if (mode === "futurist-consider") {
+    const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();
+    const priorRaw = rest.priorConsiderations ?? snap.priorConsiderations;
+    const priorConsiderations = Array.isArray(priorRaw)
+      ? priorRaw
+          .filter((item) => item && typeof item === "object")
+          .slice(-24)
+          .map((item) => {
+            const entryId = String(item.entryId || item.id || "").trim().slice(0, 120);
+            const y = Number(item.year);
+            return {
+              ...(entryId ? { entryId } : {}),
+              ...(Number.isFinite(y) ? { year: y } : {}),
+              headline: clipField(item.headline, 160),
+              connection: clipField(item.connection, 600),
+              question: clipField(item.question, 320),
+            };
+          })
+          .filter((item) => item.entryId || item.headline)
+      : [];
+    const pathwaysRaw = rest.boardPathways ?? snap.boardPathways;
+    const boardPathways = Array.isArray(pathwaysRaw)
+      ? pathwaysRaw
+          .filter((p) => p && typeof p === "object")
+          .slice(0, 12)
+          .map((p) => ({
+            ...(p.id ? { id: String(p.id).trim().slice(0, 80) } : {}),
+            ...(p.title ? { title: clipField(p.title, 100) } : {}),
+            howText: clipField(p.howText, 800),
+            techIds: Array.isArray(p.techIds)
+              ? [
+                  ...new Set(
+                    p.techIds.map((id) => String(id || "").trim().slice(0, 60)).filter(Boolean)
+                  ),
+                ].slice(0, 12)
+              : [],
+            ...(Array.isArray(p.ingredients)
+              ? {
+                  ingredients: p.ingredients
+                    .filter((ing) => ing && typeof ing === "object")
+                    .slice(0, 8)
+                    .map((ing) => ({
+                      ...(ing.techId ? { techId: String(ing.techId).trim().slice(0, 60) } : {}),
+                      ...(ing.title ? { title: clipField(ing.title, 80) } : {}),
+                      howText: clipField(ing.howText, 400),
+                    })),
+                }
+              : {}),
+          }))
+      : [];
+    const boardTechRaw = rest.boardTechIds ?? snap.boardTechIds ?? snap.selectedTechIds;
+    const boardTechIds = Array.isArray(boardTechRaw)
+      ? [
+          ...new Set(
+            boardTechRaw.map((id) => String(id || "").trim().slice(0, 60)).filter(Boolean)
+          ),
+        ].slice(0, 24)
+      : [];
+    const trigger = rest.trigger === "auto" ? "auto" : "manual";
+    return {
+      ...base,
+      ...(briefMd ? { briefMd: briefMd.slice(0, 1500) } : {}),
+      priorConsiderations,
+      boardPathways,
+      boardTechIds,
+      trigger,
+    };
+  }
 
   if (mode === "score-pathway") {
     const briefMd = String(rest.briefMd ?? snap.briefMd ?? "").trim();
@@ -266,6 +348,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
       ...(packageRef ? { packageRef } : {}),
       ...(runId ? { runId } : {}),
       ...(predictionsBank && !packageRef ? { predictionsBank } : {}),
+      ...(considerationIds.length ? { considerationIds } : {}),
       missionTitle: rest.missionTitle ?? (snap.missionTitle || ""),
       missionScene: rest.missionScene ?? scene,
       inventionHow: rest.inventionHow ?? snap.inventionHow,

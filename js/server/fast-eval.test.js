@@ -26,23 +26,31 @@ import fs from "node:fs";
 import {
   FAST_EVAL_MODES,
   SCORE_PATHWAY_SYSTEM,
+  SCORE_PATHWAY_PERSONAL_SYSTEM,
   ASSESS_FEASIBILITY_SYSTEM,
   FACT_CHECK_ARGUMENT_SYSTEM,
   EVALUATE_CONVERGENCE_SYSTEM,
   IDEA_SPARKS_SYSTEM,
   POSE_CHALLENGE_SYSTEM,
+  FUTURIST_CONSIDER_SYSTEM,
+  FUTURIST_CONSIDER_PERSONAL_SYSTEM,
   GROUNDING_LINE,
   ASSESS_GROUNDING_LINE,
   CONVERGENCE_GROUNDING_LINE,
   WORLD_CLOCK_TIMING_LINE,
   WORLD_CLOCK_CONTEXT_LINE,
+  CONSIDERATIONS_SCORING_LINE,
+  CONSIDERATIONS_CONTEXT_LINE,
   buildFastPayload,
   fastEvalSystem,
   sanitizeFast,
   isFastEvalMode,
   reasoningEffortForCoInvent,
   worldClockContext,
+  activeConsiderationsContext,
+  hasFuturistCandidates,
 } from "./fast-eval.mjs";
+import { DECISIONS_API_ALLOWED_MODES } from "../data.js";
 import { AI_SEARCH_MODES, SEARCH_SYSTEM_LINE, searchToolsForMode } from "./ai-search.mjs";
 import { setWorldForesightBank, validatePredictionsBank } from "../sim/world-foresight.js";
 import { buildSourceInquiry } from "../companion-context.js";
@@ -110,6 +118,7 @@ describe("FAST_EVAL_MODES", () => {
       "draft-challenge",
       "fill-quest-summary",
       "fact-check-argument",
+      "futurist-consider",
     ]) {
       assert.equal(isFastEvalMode(m), true, m);
     }
@@ -198,7 +207,10 @@ describe("FAST_EVAL_MODES", () => {
     assert.match(WORLD_CLOCK_TIMING_LINE, /takes precedence over model knowledge and search/);
     assert.equal(IDEA_SPARKS_SYSTEM.includes(WORLD_CLOCK_CONTEXT_LINE), true);
     assert.equal(POSE_CHALLENGE_SYSTEM.includes("worldClock"), false);
-    assert.equal(SCORE_PATHWAY_SYSTEM.includes("worldClock"), false);
+    assert.equal(SCORE_PATHWAY_SYSTEM.includes(CONSIDERATIONS_SCORING_LINE), true);
+    assert.equal(SCORE_PATHWAY_PERSONAL_SYSTEM.includes(CONSIDERATIONS_SCORING_LINE), true);
+    assert.match(SCORE_PATHWAY_SYSTEM, /worldClock/);
+    assert.match(SCORE_PATHWAY_SYSTEM, /activeConsiderations/);
     assert.match(SCORE_PATHWAY_SYSTEM, /hard limit in briefing or in mission\.rules wins/);
     assert.match(ASSESS_FEASIBILITY_SYSTEM, /hard limit in briefing or in rules wins/);
     assert.match(ASSESS_FEASIBILITY_SYSTEM, /outranks a not_yet worldClock row/);
@@ -1289,5 +1301,381 @@ describe("workbench-lens fast-eval", () => {
     });
     assert.equal(redOut.timing.level, "red");
     assert.equal(redOut.timing.pct, 39);
+  });
+});
+
+describe("Considerations grounding parity and futurist-consider", () => {
+  const CROWDED_BANK = {
+    schema: "future-forge.predictions/v2",
+    id: "crowded-considerations-bank",
+    title: "Crowded Considerations Test Bank",
+    attribution: { name: "Bank Author" },
+    predictions: [
+      ...Array.from({ length: 14 }, (_, idx) => ({
+        id: `ai-row-${idx + 1}`,
+        year: 2026,
+        techIds: ["ai"],
+        globalIds: ["climate"],
+        headline: `AI clinic tool ${idx + 1}`,
+        detail: `In-stack AI prediction ${idx + 1}.`,
+      })),
+      {
+        id: "remote-work-rural-shift",
+        year: 2027,
+        headline: "Remote work shifts families to small towns",
+        detail: "Distributed teams settle outside major metros.",
+        attribution: { name: "Societal Analyst" },
+      },
+      {
+        id: "near-future-energy-shift",
+        year: 2029,
+        headline: "Neighborhood micro-storage cuts peak bills",
+        detail: "Shared local batteries shave evening peaks.",
+      },
+      {
+        id: "far-future-2035",
+        year: 2035,
+        headline: "Far horizon beyond +3 window",
+        detail: "Too far ahead for 2027.",
+      },
+    ],
+    trends: [
+      {
+        id: "solid-state-cells",
+        techId: "solar",
+        axis: "scale",
+        name: "Solid-state battery packs",
+        capability: "Store higher-density energy in regional vehicles and microgrids.",
+        summary: "Solid-state packs move from lab cells to regional commercial fleets.",
+        trendSummary: "Solid-state packs move from lab cells to regional commercial fleets.",
+        milestones: [
+          {
+            id: "ms-2029-packs",
+            label: "400 Wh/kg solid-state packs in regional fleets",
+            date: "2029",
+            status: "predicted",
+            detail: "High-density packs reach regional commercial vehicles.",
+            useCases: [
+              {
+                title: "All-day clinic shuttle fleet",
+                blurb: "Run rural shuttle routes without midday charging stops.",
+                world: "atoms",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
+  it("gives score-pathway worldClock + activeConsiderations for both World and Personal quests", () => {
+    const baseCtx = {
+      year: 2027,
+      place: "Harbor Town",
+      globalId: "climate",
+      predictionsBank: CROWDED_BANK,
+      predictionsBankId: CROWDED_BANK.id,
+      considerationIds: ["remote-work-rural-shift", "trend:solid-state-cells:ms-2029-packs"],
+      crisisRoles: [{ role: "local", name: "Heat", meterKey: "Heat" }],
+      pathway: {
+        inventions: [{ techId: "ai", howText: "AI forecasts evening clinic spikes.", timingLevel: "green" }],
+        howText: "AI forecasts evening clinic spikes.",
+      },
+    };
+    const worldPayload = buildFastPayload("score-pathway", baseCtx);
+    assert.ok(Array.isArray(worldPayload.worldClock) && worldPayload.worldClock.length > 0);
+    assert.equal(worldPayload.activeConsiderations.length, 2);
+    assert.deepEqual(
+      worldPayload.activeConsiderations.map((c) => [c.id, c.status]),
+      [
+        ["remote-work-rural-shift", "due"],
+        ["trend:solid-state-cells:ms-2029-packs", "not_yet"],
+      ]
+    );
+    assert.equal(worldPayload.activeConsiderations[0].attribution, "Societal Analyst");
+    assert.equal(worldPayload.activeConsiderations[1].trendId, "solid-state-cells");
+    assert.equal(worldPayload.activeConsiderations[1].attribution, "Bank Author");
+
+    const personalPayload = buildFastPayload("score-pathway", {
+      ...baseCtx,
+      focus: "personal",
+      character: { name: "Nora", role: "Nurse", standing: "worker" },
+      crisisRoles: [{ role: "livelihood", name: "Runway", meterKey: "Runway" }],
+    });
+    assert.ok(Array.isArray(personalPayload.worldClock) && personalPayload.worldClock.length > 0);
+    assert.equal(personalPayload.activeConsiderations.length, 2);
+    const personalSys = fastEvalSystem("score-pathway", { focus: "personal" });
+    assert.equal(personalSys.includes(CONSIDERATIONS_SCORING_LINE), true);
+    assert.match(CONSIDERATIONS_SCORING_LINE, /Never reward a pathway merely for mentioning/);
+    assert.match(CONSIDERATIONS_SCORING_LINE, /hard limits in briefing\/rules > acceptedArguments/);
+  });
+
+  it("protects pinned cross-domain Considerations from top-12 worldClock eviction", () => {
+    const ctx = {
+      year: 2027,
+      globalId: "climate",
+      selectedTechIds: ["ai"],
+      predictionsBank: CROWDED_BANK,
+      predictionsBankId: CROWDED_BANK.id,
+      considerationIds: ["remote-work-rural-shift", "trend:solid-state-cells:ms-2029-packs"],
+    };
+    const withoutCons = worldClockContext(
+      { ...ctx, considerationIds: [] },
+      { techIds: ["ai"], limit: 12 }
+    );
+    assert.equal(withoutCons.length, 12);
+    assert.equal(withoutCons.some((r) => r.id === "remote-work-rural-shift"), false);
+
+    const clock = worldClockContext(ctx, { techIds: ["ai"], limit: 12 });
+    assert.ok(clock.length > 12, `expected pinned Consideration to extend beyond top-12 cap, got ${clock.length}`);
+    const pinnedPred = clock.find((r) => r.id === "remote-work-rural-shift");
+    const pinnedMs = clock.find((r) => r.id === "trend:solid-state-cells:ms-2029-packs");
+    assert.equal(pinnedPred?.fromConsideration, true);
+    assert.equal(pinnedPred?.status, "due");
+    assert.equal(pinnedMs?.fromConsideration, true);
+    assert.equal(pinnedMs?.status, "not_yet");
+
+    for (const mode of ["score-pathway", "assess-feasibility", "assess-pathway-feasibility"]) {
+      const payload = buildFastPayload(mode, {
+        ...ctx,
+        inventionHow: "AI forecasts clinic shifts.",
+        pathway: {
+          inventions: [{ techId: "ai", howText: "AI forecasts clinic shifts." }],
+          ingredients: [{ id: "i1", techId: "ai", howText: "AI forecasts clinic shifts." }],
+          howText: "AI forecasts clinic shifts.",
+        },
+        crisisRoles: [{ role: "local", name: "Heat", meterKey: "Heat" }],
+      });
+      assert.equal(
+        payload.worldClock.some((r) => r.id === "remote-work-rural-shift" && r.fromConsideration === true),
+        true,
+        mode
+      );
+      assert.equal(
+        payload.worldClock.some((r) => r.id === "trend:solid-state-cells:ms-2029-packs" && r.fromConsideration === true),
+        true,
+        mode
+      );
+      assert.equal(payload.activeConsiderations.length, 2, mode);
+    }
+  });
+
+  it("rejects forged entryIds and fails closed on mismatched bound banks", () => {
+    const ctx = {
+      year: 2027,
+      predictionsBank: CROWDED_BANK,
+      predictionsBankId: CROWDED_BANK.id,
+      considerationIds: ["forged-entry-1", "remote-work-rural-shift", "forged-entry-2"],
+    };
+    const resolved = activeConsiderationsContext(ctx);
+    assert.equal(resolved.length, 1);
+    assert.equal(resolved[0].id, "remote-work-rural-shift");
+    assert.equal(resolved[0].headline, "Remote work shifts families to small towns");
+
+    const mismatched = activeConsiderationsContext({
+      ...ctx,
+      predictionsBankId: "wrong-bank-id",
+    });
+    assert.equal(mismatched, null);
+    assert.equal(worldClockContext({ ...ctx, predictionsBankId: "wrong-bank-id" }), null);
+  });
+
+  it("passes activeConsiderations to Challenger, Workbench, and Spark modes while keeping judge-contribution/assess-plain clean", () => {
+    const ctx = {
+      year: 2027,
+      place: "Harbor Town",
+      focusTechId: "ai",
+      selectedTechIds: ["ai"],
+      availableTechs: [{ id: "ai", name: "AI" }],
+      predictionsBank: CROWDED_BANK,
+      predictionsBankId: CROWDED_BANK.id,
+      considerationIds: ["remote-work-rural-shift"],
+      challengeAngle: "stakeholder",
+      pathway: { inventions: [{ techId: "ai", howText: "AI triage." }], howText: "AI triage." },
+    };
+    for (const mode of [
+      "pose-challenge",
+      "judge-challenge",
+      "judge-scrutiny-move",
+      "coach-challenge",
+      "draft-challenge",
+      "workbench-lens",
+      "idea-sparks",
+    ]) {
+      const payload = buildFastPayload(mode, ctx);
+      assert.equal(payload.activeConsiderations?.length, 1, mode);
+      assert.equal(payload.activeConsiderations[0].id, "remote-work-rural-shift", mode);
+      assert.equal(FAST_EVAL_MODES[mode].system.includes(CONSIDERATIONS_CONTEXT_LINE), true, mode);
+    }
+    assert.equal("activeConsiderations" in buildFastPayload("judge-contribution", ctx), false);
+    assert.equal("activeConsiderations" in buildFastPayload("assess-plain", ctx), false);
+    assert.equal("activeConsiderations" in buildFastPayload("fact-check-argument", ctx), false);
+  });
+
+  it("builds futurist-consider payloads, selects World vs Personal prompts, and sanitizes strictly against the candidate shortlist", () => {
+    assert.equal(DECISIONS_API_ALLOWED_MODES.has("futurist-consider"), false);
+    assert.equal(FAST_EVAL_MODES["futurist-consider"].maxOutputTokens, 650);
+    assert.equal(fastEvalSystem("futurist-consider", { focus: "world" }), FUTURIST_CONSIDER_SYSTEM);
+    assert.equal(fastEvalSystem("futurist-consider", { focus: "personal" }), FUTURIST_CONSIDER_PERSONAL_SYSTEM);
+    for (const prompt of [FUTURIST_CONSIDER_SYSTEM, FUTURIST_CONSIDER_PERSONAL_SYSTEM]) {
+      assert.match(prompt, /NEVER open by recapping/);
+      assert.match(prompt, /Lead directly with the NEW development/);
+      assert.match(prompt, /never a turn-by-turn recap/);
+      assert.match(prompt, /candidate\.techs/);
+      assert.match(prompt, /name the emerging technology plainly/);
+      assert.match(prompt, /target <= 260 chars/);
+      assert.match(prompt, /target <= 180 chars/);
+    }
+
+    const ctx = {
+      year: 2027,
+      place: "Harbor Town",
+      globalId: "climate",
+      trigger: "auto",
+      predictionsBank: CROWDED_BANK,
+      predictionsBankId: CROWDED_BANK.id,
+      boardTechIds: ["ai"],
+      boardPathways: [{ id: "pw-1", howText: "AI schedules clinic buses.", techIds: ["ai"] }],
+      considerationIds: ["remote-work-rural-shift"],
+      priorConsiderations: [
+        {
+          entryId: "remote-work-rural-shift",
+          year: 2020,
+          headline: "FORGED client headline",
+          connection: "Families move out of metros.",
+          question: "What changes for local transit?",
+        },
+        {
+          entryId: "forged-prior-id",
+          headline: "FORGED phantom",
+          connection: "FORGED",
+          question: "FORGED",
+        },
+      ],
+    };
+    assert.equal(hasFuturistCandidates(ctx), true);
+    const payload = buildFastPayload("futurist-consider", ctx);
+    assert.equal(payload.mode, "futurist-consider");
+    assert.equal(payload.trigger, "auto");
+    // Already-seen remote-work-rural-shift and out-of-horizon far-future-2035 must be excluded
+    assert.equal(payload.candidates.some((c) => c.id === "remote-work-rural-shift"), false);
+    assert.equal(payload.candidates.some((c) => c.id === "far-future-2035"), false);
+    assert.equal(payload.candidates.some((c) => c.id === "near-future-energy-shift"), true);
+    assert.equal(payload.candidates.some((c) => c.id === "trend:solid-state-cells:ms-2029-packs"), true);
+    const solarCandidate = payload.candidates.find((c) => c.id === "trend:solid-state-cells:ms-2029-packs");
+    assert.deepEqual(solarCandidate.techIds, ["solar"]);
+    assert.deepEqual(solarCandidate.techs, ["Solar Power"]);
+    const societalCandidate = payload.candidates.find((c) => c.id === "near-future-energy-shift");
+    assert.deepEqual(societalCandidate.techIds, []);
+    assert.deepEqual(societalCandidate.techs, []);
+    // priorConsiderations re-hydrated strictly from bank, dropping forged entries & headlines
+    assert.equal(payload.priorConsiderations.length, 1);
+    assert.equal(payload.priorConsiderations[0].headline, "Remote work shifts families to small towns");
+    assert.equal(payload.priorConsiderations[0].year, 2027);
+    assert.equal(JSON.stringify(payload).includes("FORGED"), false);
+
+    // Valid selection hydrates authoritative bank fields
+    const valid = sanitizeFast(
+      "futurist-consider",
+      {
+        entryId: "trend:solid-state-cells:ms-2029-packs",
+        headline: "FORGED AI override",
+        year: 2025,
+        connection: "Higher-density packs could let rural clinic shuttles run all day without midday charging.",
+        question: "What new routes open if your buses never pause at noon?",
+      },
+      "ai",
+      ctx
+    );
+    assert.equal(valid.source, "ai");
+    assert.equal(valid.exhausted, false);
+    assert.equal(valid.consideration.entryId, "trend:solid-state-cells:ms-2029-packs");
+    assert.equal(valid.consideration.kind, "milestone");
+    assert.equal(valid.consideration.trendId, "solid-state-cells");
+    assert.equal(valid.consideration.year, 2029);
+    assert.equal(valid.consideration.introducedYear, 2027);
+    assert.equal(valid.consideration.headline, "400 Wh/kg solid-state packs in regional fleets");
+    assert.equal(valid.consideration.attribution, "Bank Author");
+    assert.equal(valid.consideration.trigger, "auto");
+    assert.match(valid.consideration.connection, /rural clinic shuttles/);
+    assert.equal(valid.totalRemaining, payload.candidates.length - 1);
+
+    // Hallucinated or already-seen entryId falls back deterministically to top-ranked candidate
+    const hallucinated = sanitizeFast(
+      "futurist-consider",
+      {
+        entryId: "hallucinated-flying-cars",
+        connection: "HALLUCINATED flying car text that must not leak.",
+        question: "HALLUCINATED question?",
+      },
+      "ai",
+      ctx
+    );
+    assert.equal(hallucinated.exhausted, false);
+    assert.equal(hallucinated.consideration.entryId, payload.candidates[0].id);
+    assert.equal(hallucinated.consideration.headline, payload.candidates[0].headline);
+    assert.equal(hallucinated.consideration.connection.includes("HALLUCINATED"), false);
+    assert.equal(hallucinated.consideration.question.includes("HALLUCINATED"), false);
+
+    // Exhausted shortlist returns consideration: null, exhausted: true, totalRemaining: 0
+    const allSeenIds = [
+      "remote-work-rural-shift",
+      "near-future-energy-shift",
+      "trend:solid-state-cells:ms-2029-packs",
+      ...Array.from({ length: 14 }, (_, i) => `ai-row-${i + 1}`),
+    ];
+    const exhaustedCtx = { ...ctx, considerationIds: allSeenIds };
+    assert.equal(hasFuturistCandidates(exhaustedCtx), false);
+    const exhausted = sanitizeFast("futurist-consider", { entryId: "near-future-energy-shift" }, "ai", exhaustedCtx);
+    assert.deepEqual(exhausted, {
+      source: "ai",
+      consideration: null,
+      exhausted: true,
+      totalRemaining: 0,
+    });
+
+    // Sentence-safe clipping: preserves >360-char connections up to 600 chars, and never slices mid-word/mid-sentence above cap
+    const midLengthConnection =
+      "Solar Power paired with 400 Wh/kg solid-state battery packs lets regional clinic shuttles run full-day loops across hill towns without pausing at midday to recharge. " +
+      "That turns mobile outreach from a once-a-week visit into a daily neighborhood rhythm that reaches elder households and night-shift workers right at their doorsteps before small symptoms escalate.";
+    assert.ok(midLengthConnection.length > 360 && midLengthConnection.length < 600);
+    const preserved = sanitizeFast(
+      "futurist-consider",
+      {
+        entryId: "trend:solid-state-cells:ms-2029-packs",
+        connection: midLengthConnection,
+        question: "What routes open up when shuttles never pause at noon?",
+      },
+      "ai",
+      ctx
+    );
+    assert.equal(preserved.consideration.connection, midLengthConnection);
+
+    const overCapConnection =
+      "Solar Power with 400 Wh/kg solid-state packs lets regional vehicles run twice as far per charge. " +
+      "Local clinics can shift from fixed buildings to daily roving vans covering every hillside hamlet before noon. " +
+      "Cold-chain deliveries for vaccines and fresh produce can ride the exact same electric chassis without extra diesel generators. " +
+      "Meanwhile municipal depots can buffer cheap daytime solar electricity inside parked shuttle packs overnight for neighborhood emergency lighting. " +
+      "This final extra sentence pushes the total well past six hundred characters so that sentence-safe clipping must stop cleanly at the previous period without slicing mid-word.";
+    assert.ok(overCapConnection.length > 600);
+    const overCapQuestion =
+      "How could roving clinic vans redesign care across every hillside neighborhood when midday charging stops disappear? " +
+      "Would pairing those electric shuttles with neighborhood cold-chain food drops change who pays for the fleet and who trusts the service enough to join every week without waiting for an emergency in the middle of winter storms?";
+    assert.ok(overCapQuestion.length > 320);
+    const clipped = sanitizeFast(
+      "futurist-consider",
+      {
+        entryId: "trend:solid-state-cells:ms-2029-packs",
+        connection: overCapConnection,
+        question: overCapQuestion,
+      },
+      "ai",
+      ctx
+    );
+    assert.ok(clipped.consideration.connection.length <= 600);
+    assert.match(clipped.consideration.connection, /[.!?…]$/);
+    assert.equal(clipped.consideration.connection.includes("final extra sentence"), false);
+    assert.ok(clipped.consideration.question.length <= 320);
+    assert.match(clipped.consideration.question, /[?.!…]$/);
   });
 });

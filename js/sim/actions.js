@@ -43,6 +43,11 @@ import {
   setRuleStatus,
   removeLobbyRule,
 } from "./policy-rules.js";
+import {
+  MAX_CONSIDERATIONS,
+  cloneConsiderations,
+  sanitizeConsiderationRecord,
+} from "./considerations.js";
 
 function paidTechIds(sim) {
   const freeSet = new Set(sim.freeTechIds || []);
@@ -100,6 +105,9 @@ export function applyAction(sim, action, opts = {}) {
     selectedTechIds: [...(sim.selectedTechIds || [])],
     freeTechIds: [...(sim.freeTechIds || [])],
     rdCount: Math.max(0, Math.floor(Number(sim.rdCount) || 0)),
+    ...(Array.isArray(sim.considerations)
+      ? { considerations: cloneConsiderations(sim.considerations) }
+      : {}),
   };
   const lookupTech = (id) =>
     (action?.payload?.tech && action.payload.tech.id === id ? action.payload.tech : null) ||
@@ -484,6 +492,30 @@ export function applyAction(sim, action, opts = {}) {
     return { ok: true, events: [{ type: "challenge_attempt" }], sim: next };
   }
 
+  if (type === "add_consideration") {
+    // Always 0 Moves, 0 Budget, 0 Goodwill; idempotent on entryId.
+    const raw = action.payload?.consideration ?? action.payload;
+    const record = sanitizeConsiderationRecord(raw, {
+      defaultIntroducedYear: next.year,
+    });
+    if (!record) return { ok: false, error: "invalid_consideration", sim };
+    const existing = cloneConsiderations(next.considerations);
+    if (existing.some((c) => c.entryId === record.entryId)) {
+      next.considerations = existing;
+      return { ok: true, events: [], sim: next };
+    }
+    if (existing.length >= MAX_CONSIDERATIONS) {
+      return { ok: false, error: "considerations_full", sim };
+    }
+    existing.push(record);
+    next.considerations = existing;
+    events.push({
+      type: "consideration_added",
+      consideration: cloneConsiderations([record])[0],
+    });
+    return { ok: true, events, sim: next };
+  }
+
   if (type === "deploy") {
     const apCost = action.payload?.apCost ?? 1;
     if (apOn && apCost > 0 && !spendMove(apCost)) {
@@ -537,6 +569,7 @@ export function simSliceFromState(state) {
     pinnedPredictionsBank: state.pinnedPredictionsBank || null,
     globalId: state.global?.id || state.globalId || null,
     ...(Array.isArray(state.rules) ? { rules: cloneRules(state.rules) } : {}),
+    considerations: cloneConsiderations(state.considerations),
   };
 }
 
@@ -574,5 +607,8 @@ export function applySimSliceToState(state, slice) {
   }
   if ("rules" in slice) {
     state.rules = cloneRules(slice.rules);
+  }
+  if ("considerations" in slice) {
+    state.considerations = cloneConsiderations(slice.considerations);
   }
 }
