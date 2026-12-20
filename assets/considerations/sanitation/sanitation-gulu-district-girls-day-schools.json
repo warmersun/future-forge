@@ -146,12 +146,11 @@
       "revealFrom": 2033,
       "revealUntil": 2035,
       "headline": "Self-cleaning building hype could divert donors from soap, locks, and emptying.",
-      "shift": "Nanoscale material tests and ultra-low-power sensing chips advance in niches, yet buildings that heal or clean themselves stay fiction far from everyday streets and schoolyards.",
+      "shift": "Even as durable materials improve in labs, buildings and washrooms that heal or clean themselves stay frontier fiction far from everyday streets and schoolyards.",
       "connection": "Headline promises of maintenance-free smart school blocks tempt outside sponsors to fund flashy one-off pilots at Beatrice's compound while skipping recurring budgets for soap, discreet pad disposal, pit emptying, and sturdy door locks. Keeping girls in class before national exams still depends on dependable unglamorous upkeep.",
-      "question": "When a donor offers a shiny smart-toilet prototype without a soap or emptying budget, what should a headteacher ask for instead?",
+      "question": "When a donor funds a prototype washroom without soap or emptying money, what quietly breaks first before national exams arrive?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:programmable-matter-2036",
-        "trend:local-inference:neuromorphic-edge-2033"
+        "trend:nanoscale-material-performance:programmable-matter-2036"
       ]
     }
   ]

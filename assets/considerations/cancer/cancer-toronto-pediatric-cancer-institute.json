@@ -129,12 +129,12 @@
       "id": "quantum-links-stay-narrow-research-trials",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Early quantum links may guard select lab pairs before broad hospital sharing.",
-      "shift": "Limited point-to-point quantum networking trials are leaving laboratories between carefully prepared endpoints, while city-scale or global clinical backbones remain frontier efforts.",
-      "connection": "Sharing whole-tumor genomic profiles of young patients across borders raises heightened privacy concerns for Canadian families and ethics boards. Pilot links could eventually reassure flagship research pairs exchanging raw mutation files — yet smaller hospitals stay reliant on conventional agreements and encryption for years.",
-      "question": "When privacy headlines spotlight elite point-to-point links, what practical safeguards keep everyday hospital sharing moving today?",
+      "headline": "Short-run fixtures could cut bench downtime on Toronto's living-biopsy rigs.",
+      "shift": "Small regional microfactories are producing more approved non-sterile brackets, housings, and specialty fixtures quickly after supply disruptions, though certified vendors still control clinical-grade components.",
+      "connection": "When Amira Patel's pediatric oncology lab tests rare sarcoma drug pairings in living organoid rigs, a single cracked manifold clamp or custom bench mount can stall validation weeks while families wait. Nearby fabrication shops can replace approved external hardware fast — yet sterile cartridges and tissue-contact plates stay strictly tied to certified suppliers.",
+      "question": "Which stalled bench days at a pediatric cancer lab stem from simple missing mounts, and which must wait for certified sterile supply chains?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034"
+        "trend:distributed-spare-parts:agile-microfactories-2031"
       ]
     },
     {

@@ -7,10 +7,10 @@
       "id": "digital-hospital-logs-narrow-leak-suspects",
       "revealFrom": 2026,
       "revealUntil": 2027,
-      "headline": "Connected clinic workflows could make shortage leaks easier to trace.",
-      "shift": "Hybrid telemedicine and connected local devices normalize where connectivity holds, turning routine supply requests and patient triage into timestamped digital entries. Blackouts still disrupt last-mile service without dedicated fallback plans.",
-      "connection": "Elena Morales reports on public hospital shortages in Caracas, where three doctors and civil servants were already exposed by spyware on a colleague's phone. As clinic inventory checks leave tighter digital trails, hospital managers can narrow down who viewed a shortage sheet even before inspecting anyone's handset.",
-      "question": "When routine supply spreadsheets record who opened every page, how much risk does a doctor take just by checking stock levels?",
+      "headline": "Telehealth triage logs could make shortage leaks easier to trace.",
+      "shift": "Hybrid remote consultations and connected triage portals become routine where connectivity holds, turning patient referrals and follow-ups into timestamped digital records. Blackouts still disrupt last-mile care without fallback plans.",
+      "connection": "Elena Morales reports on public hospital shortages in Caracas, where three doctors and civil servants were already exposed by spyware on a colleague's phone. When clinicians route urgent referrals or follow-up notes through digital telehealth portals instead of hallway talks or paper charts, ordinary care records inadvertently show which wards turned patients away—raising exposure risk for insiders.",
+      "question": "When routine telehealth referrals document which wards turned patients away, how much risk does a doctor take just by filing a follow-up?",
       "sourceIds": [
         "telemedicine-default-2028"
       ]
@@ -58,7 +58,7 @@
       "revealUntil": 2030,
       "headline": "Auditable procurement records could back up tips without naming sources.",
       "shift": "As transparent ledger tools settle into routine procurement and public-fund tracking, supply proofs become easier to audit from the outside—though bad actors still try to route sensitive spending off-ledger.",
-      "connection": "When hospital whistleblowers go silent out of Source Silencing fears, Elena Morales struggles to prove corruption or missing medicine using human interviews alone. Stronger public supply trails across regional vendors and international donors let reporters corroborate shortages independently—unless officials hide cash buys outside audited books.",
+      "connection": "When hospital whistleblowers go silent out of fear of source silencing, Elena Morales struggles to prove corruption or missing medicine using human interviews alone. Stronger public supply trails across regional vendors and international donors let reporters corroborate shortages independently—unless officials hide cash buys outside audited books.",
       "question": "When a newsroom can verify missing hospital supplies on an external ledger, how much lighter is the burden on a single insider?",
       "sourceIds": [
         "crypto-civic-rails-2028"
@@ -106,12 +106,11 @@
       "revealFrom": 2030,
       "revealUntil": 2033,
       "headline": "Local workshops can mend device shells—not guarantee clean silicon.",
-      "shift": "Agile microfactories and open-source robotics kits help towns produce small mechanical parts and repairable frames locally, lowering barriers for maintenance without replacing global chip supply chains.",
-      "connection": "Small Caracas newsrooms lack spare budgets to replace phones or import specialized security gear whenever Spyware Intrusion strikes. Local workshops could print protective housings, tamper seals, or repairable desk rigs discreetly, yet reporters still depend on distant, trusted manufacturers for the chips inside.",
+      "shift": "Agile microfactories help towns fabricate reviewed small mechanical parts and enclosures locally after supply shocks, shortening repair waits without replacing global chip supply chains.",
+      "connection": "Small Caracas newsrooms lack spare budgets to replace phones or import specialized security gear whenever spyware intrusion strikes. Local workshops could print protective housings or tamper seals discreetly, yet reporters still depend on distant, trusted manufacturers for the chips inside.",
       "question": "Where does local self-reliance help a small newsroom protect hardware, and where does dependence on foreign chip makers stay unavoidable?",
       "sourceIds": [
-        "trend:distributed-spare-parts:agile-microfactories-2031",
-        "trend:supervised-service-robotics:open-source-robotics-2028"
+        "trend:distributed-spare-parts:agile-microfactories-2031"
       ]
     },
     {
@@ -144,9 +143,9 @@
       "id": "quantum-links-miss-the-compromised-screen",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Early quantum links protect wires—not a reporter's hacked screen.",
-      "shift": "Limited point-to-point quantum networking trials move cautiously out of research labs between carefully prepared endpoints, while city-scale entanglement backbones stay well beyond everyday budgets.",
-      "connection": "Cross-border editorial hubs sometimes pitch tamper-evident quantum links as the future shield for investigative newsrooms. Even if two distant partner offices trial such a fiber link, Elena's Caracas collective still faces the core everyday rule: once spyware reads a whistleblower's phone screen, no stronger wire stops the leak.",
+      "headline": "Early quantum links focus on wires—not a reporter's hacked screen.",
+      "shift": "Early point-to-point quantum link trials only connect specially prepared research sites over tightly scoped hops, with city-scale backbones still frontier work; they do nothing against spyware reading text before it leaves a compromised phone or laptop.",
+      "connection": "Cross-border editorial hubs sometimes pitch experimental quantum links as the future shield for investigative newsrooms. Even if two distant partner offices trial such a fiber link, Elena's Caracas collective still faces the core everyday rule: once spyware reads a whistleblower's phone screen, no stronger wire stops the leak.",
       "question": "What keeps high-profile security headlines from distracting a small Caracas newsroom away from the unglamorous endpoints already in its pockets?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034"

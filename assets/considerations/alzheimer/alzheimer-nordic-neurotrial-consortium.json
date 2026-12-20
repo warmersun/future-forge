@@ -119,12 +119,13 @@
       "id": "specialist-quantum-partners-stay-upstream-in-labs",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "Hosted quantum chemistry may speed early discovery without shortening trials.",
-      "shift": "Cloud-hosted quantum tools settle into specialized materials and optimization niches via research partners, remaining far from everyday hospital operations or general clinical computing.",
-      "connection": "Headlines about quantum-assisted drug design can tempt consortium sponsors to expect sudden shortcuts to Alzheimer's approvals. Yet in Gothenburg, faster upstream molecular modeling still hits the exact same slow human wall of enrollment, consent, and multi-year brain tracking.",
-      "question": "When upstream science speeds up sharply, why do funders still underestimate the slow human months needed to prove a drug helps?",
+      "headline": "Local spares and cheaper packs could keep Gothenburg sleep headbands out of the drawer.",
+      "shift": "Short-run regional microfactories can turn out approved replacement clasps and housings quickly after supply delays, while cheaper battery packs lower the cost of swapping worn cells without scrapping whole monitoring kits.",
+      "connection": "Multi-year Alzheimer's studies lose precious home data whenever one snapped band clip or dead battery sends an older volunteer waiting weeks for an imported replacement. Faster local servicing in Gothenburg keeps gentle EEG and sleep headbands running quietly between scans — though internal electronics and calibration still depend on certified vendors.",
+      "question": "When a volunteer's home headband breaks in year two of a five-year study, how many missing nights does it take before the whole cohort loses statistical trust?",
       "sourceIds": [
-        "trend:specialist-quantum:quantum-niche-2032"
+        "trend:distributed-spare-parts:agile-microfactories-2031",
+        "trend:storage-deployment:battery-cost-slide-2028"
       ]
     },
     {
@@ -132,9 +133,9 @@
       "revealFrom": 2032,
       "revealUntil": 2035,
       "headline": "Early quantum links may excite consortium boards before fixing ethics hurdles.",
-      "shift": "Limited point-to-point quantum networking trials leave the lab between carefully prepared endpoints, while city-scale or broad multi-hospital backbones stay frontier experiments.",
-      "connection": "Nordic Alzheimer's trials need bigger shared cohorts across countries without leaking private health histories. Talk of unbreakable quantum channels may sound like an instant fix, yet Dr. Lindholm's real pooling bottlenecks are ethics-board approvals, consent wording, and legal trust between hospitals.",
-      "question": "Between encrypted lines and agreed hospital rules, which hurdle actually slows cross-border dementia trials down more?",
+      "shift": "When Nordic consortia hear about experimental links connecting two carefully prepared lab sites, full multi-hospital entanglement networks across borders still lie far beyond routine trial infrastructure.",
+      "connection": "Nordic Alzheimer's trials need bigger shared cohorts across countries without exposing private health histories. Even as early point-to-point research links attract attention, Dr. Lindholm's real pooling bottlenecks remain ethics-board approvals, plain consent wording, and legal trust between participating hospitals.",
+      "question": "Between experimental research links and agreed cross-border hospital rules, which hurdle actually slows multi-country dementia trials down more?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034"
       ]

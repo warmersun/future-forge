@@ -35,7 +35,7 @@
       "revealUntil": 2029,
       "headline": "On-device processing could speed gate checks—and offline worker records.",
       "shift": "Smaller models running on local chips reduce the need for constant cloud links, allowing narrow field tools to operate reliably even in disconnected buildings. The same convenience lowers friction for both institutional checkpoints and private notes.",
-      "connection": "When Timur Bekov's factory safety reps avoid connected apps out of Dragnet Surveillance fears, offline tools let them log broken ventilation or unsafe lifts without sending queries over monitored networks. At the factory gate, though, local chips also keep automated matching running smoothly even during internet slowdowns.",
+      "connection": "When Timur Bekov's factory safety reps avoid connected apps out of dragnet surveillance fears, offline tools let them log broken ventilation or unsafe lifts without sending queries over monitored networks. At the factory gate, though, local chips also keep automated matching running smoothly even during internet slowdowns.",
       "question": "Does keeping processing off distant servers protect workers' meeting notes, or simply make local checkpoints less dependent on the network?",
       "sourceIds": [
         "trend:local-inference:edge-inference-2027"
@@ -47,7 +47,7 @@
       "revealUntil": 2029,
       "headline": "Clearer neighborhood mesh rules could aid lawful groups—and spotlight radio use.",
       "shift": "Experiments in spectrum governance make short-range local mesh tools more practical for neighborhood alerts and disaster notices, though they do not offer universal invisible coverage and stay sensitive to local radio rules.",
-      "connection": "Clinic volunteers and union safety reps in Timur's city hesitate to text about meeting times over cellular towers linked to phone sniffers. Clearer local mesh practices could let blocks pass routine safety updates off-grid, yet unusual bursts of peer-to-peer radio traffic outside a community hall could draw Retaliation Exposure of their own.",
+      "connection": "Clinic volunteers and union safety reps in Timur's city hesitate to text about meeting times over cellular towers linked to phone sniffers. Clearer local mesh practices could let blocks pass routine safety updates off-grid, yet unusual bursts of peer-to-peer radio traffic outside a community hall could draw retaliation exposure of their own.",
       "question": "When ordinary neighbors start using short-range mesh for weather or water alerts, does lawful civic organizing blend in better or stand out more?",
       "sourceIds": [
         "mesh-offline-2027"
@@ -83,7 +83,7 @@
       "revealUntil": 2031,
       "headline": "On-device summaries could track crowds without saving every face.",
       "shift": "Privacy-preserving sensing tools aggregate counts locally so operators receive totals instead of raw video dumps. Real protection still depends on community consent and whether authorities agree to delete raw feeds.",
-      "connection": "Community halls and factory clinics in Timur's city need basic headcounts for fire codes and oxygen supplies without exposing visitors to automated blacklisting. Summary-only sensing could help break Civic Chill if residents verify no identities are stored—yet skeptical workers will doubt the promise if street cameras keep recording outside the door.",
+      "connection": "Community halls and factory clinics in Timur's city need basic headcounts for fire codes and oxygen supplies without exposing visitors to automated blacklisting. Summary-only sensing could help ease civic chill if residents verify no identities are stored—yet skeptical workers will doubt the promise if street cameras keep recording outside the door.",
       "question": "What proof would factory workers need before believing a room counter actually discards faces instead of hiding a second log?",
       "sourceIds": [
         "trend:distributed-sensing:privacy-preserving-sensing-2030"
@@ -118,12 +118,11 @@
       "revealFrom": 2031,
       "revealUntil": 2034,
       "headline": "Smart factory assistants could prove safety faults—and log breakroom talks.",
-      "shift": "Supervised multimodal agents and repairable open-robotics kits expand inside controlled factories and warehouses to flag defects and guide maintenance, while human supervisors stay in charge of exceptions.",
+      "shift": "Supervised multimodal agents expand inside controlled factories and warehouses to flag defects and guide maintenance, while human supervisors stay in charge of exceptions.",
       "connection": "Timur Bekov's safety committees struggle to prove ignored hazards when supervisors dismiss verbal complaints. Always-on shop-floor vision tools could produce hard records of leaky seals or jammed guards that help workers argue their case—yet the same cameras might capture who pauses beside a machine to discuss union safety rules.",
       "question": "Who controls the archive when a factory's safety assistant records both the broken press and the workers warning each other about it?",
       "sourceIds": [
-        "trend:applied-ai-agents:multimodal-agents-2030",
-        "trend:supervised-service-robotics:open-source-robotics-2028"
+        "trend:applied-ai-agents:multimodal-agents-2030"
       ]
     },
     {
@@ -143,13 +142,13 @@
       "id": "compute-gaps-split-privacy-across-districts",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Uneven metro tech could leave factory blocks under heavier logging.",
-      "shift": "Autonomous ride zones spread unevenly across wealthy corridors, and cheaper inference still hits limits of energy, bandwidth, and skilled maintenance—keeping broad free access to protective tools out of reach.",
-      "connection": "While upscale business districts negotiate strict privacy rules around newer transit zones, industrial neighborhoods like Timur's rarely have legal leverage or local engineers to audit automated tracking systems. Without broader parity, everyday civic freedom risks becoming a neighborhood perk rather than a citywide right.",
-      "question": "Why might residents in an industrial ward accept street tracking conditions that wealthier metro neighborhoods quietly push back against?",
+      "headline": "Community solar and batteries could keep civic halls open through shutoffs.",
+      "shift": "Utility-scale solar growth and sliding battery pack costs make modest on-site energy backup more attainable for small neighborhood buildings, though fire safety and recycling still require practical upkeep.",
+      "connection": "Timur Bekov's mutual-aid clinics and lawful safety committees often lose space when municipal power cuts shut down shared halls after dark. Independent solar-and-battery backup gives worker clinics and neighborhood gathering rooms steady lighting, heating, and phone charging that cannot be switched off remotely from a single utility desk.",
+      "question": "What shifts inside a pressured industrial ward when neighborhood clinics and civic halls can keep the lights on without relying on municipal feeders?",
       "sourceIds": [
-        "universal-basic-compute-2031",
-        "trend:mapped-autonomy:open-road-robotaxi-2033"
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:storage-deployment:battery-cost-slide-2028"
       ]
     }
   ]

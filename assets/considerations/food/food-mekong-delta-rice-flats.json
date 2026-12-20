@@ -19,12 +19,12 @@
       "id": "faster-sequencing-screens-wild-rice-sooner",
       "revealFrom": 2026,
       "revealUntil": 2028,
-      "headline": "Provincial stations could screen hardy rice traits in weeks instead of seasons.",
-      "shift": "As sample-to-sequence turnarounds shrink to hours in equipped labs and offline tools reach field teams, regional stations may flag useful genetic markers faster — though turning lab hits into trusted crop seed still takes experts and full field cycles.",
-      "connection": "Conventional cross-breeding takes Linh's station ten years while seawater already pushes forty kilometers inland. Quicker screening narrows down salt- and heat-hardy candidates faster, yet growers still reject any line that cooks mushy or misses local replanting calendars.",
-      "question": "Which traits can a fast lab screen lock in early, and which still wait on a family's rice pot to judge?",
+      "headline": "Offline field assistants could speed salt-plot scoring while breeders stay in charge.",
+      "shift": "Narrow offline field assistants let agronomy teams log leaf stress and plot scores directly in muddy paddies without live signal, while designs that keep human specialists accountable leave final line selection squarely with the breeder.",
+      "connection": "Conventional cross-breeding takes Linh Nguyen's station ten years while seawater already pushes forty kilometers inland. Faster on-device plot scoring trims paperwork across hundreds of trial paddies — yet Linh and local growers still reject any line that cooks mushy or misses replanting calendars.",
+      "question": "Which trial-plot checks can an offline field tool speed up, and which still depend on a breeder and a family's rice pot to judge?",
       "sourceIds": [
-        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
         "trend:local-inference:edge-inference-2027"
       ]
     },
@@ -84,12 +84,11 @@
       "revealFrom": 2029,
       "revealUntil": 2031,
       "headline": "Easier urban paperwork could turn one bad harvest into permanent departure.",
-      "shift": "Trials of portable digital IDs and modular housing reduce the legal friction of working in growing industrial cities, making multi-year migration easier for rural families hit by debt or weather shocks.",
+      "shift": "Trials of portable digital IDs reduce the administrative friction of registering for city services and factory payrolls, making multi-year migration easier for rural families hit by debt or weather shocks.",
       "connection": "Linh's breeding program depends on committed farming families to run on-farm test plots and multiply approved seed locally. If back-to-back salty harvests push young adults into steady factory jobs, fewer households remain to keep traditional delta paddies planted.",
       "question": "Once moving to a city carries less legal penalty, what convinces the next generation to stay in a salty rice flat?",
       "sourceIds": [
-        "urban-digital-id-2030",
-        "modular-shelter-2030"
+        "urban-digital-id-2030"
       ]
     },
     {
@@ -122,10 +121,10 @@
       "id": "district-twins-centralize-planting-calendars",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "River models might stay inside city offices while farmers plant by guesswork.",
-      "shift": "Partial district operational twins improve flood and salinity forecasts, yet unequal compute, bandwidth, and analyst staffing keep access concentrated inside major provincial headquarters.",
-      "connection": "Timing a rice sowing window around spring-tide salinity in the Mekong Delta separates a full harvest from yellow stunted stalks. If detailed canal forecasts stay locked inside city offices, well-connected cooperatives get planting shifts first while remote smallholders hear too late.",
-      "question": "Who gets the earliest call to sow or hold seed once week-ahead canal forecasts become routine?",
+      "headline": "Salt-surge models could give export-rice co-ops the jump over smallholder seed-savers.",
+      "shift": "Partial district operational twins sharpen canal-salinity forecasts, yet uneven compute, bandwidth, and analyst budgets keep live runs in the hands of larger institutional partners before smaller villages see them.",
+      "connection": "Timing a sowing window around spring-tide salinity separates a full Mekong harvest from yellow stunted stalks. If detailed canal forecasts flow first to commercial export-rice cooperatives and seed dealers, smallholders saving heritage seed risk planting into salt weeks after bigger neighbors pivoted.",
+      "question": "When week-ahead salinity forecasts become routine, do smallholder seed-savers get the planting shift as early as export co-ops?",
       "sourceIds": [
         "trend:district-operational-twins:digital-twin-city-2031",
         "universal-basic-compute-2031"

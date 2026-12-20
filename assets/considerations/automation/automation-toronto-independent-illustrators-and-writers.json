@@ -145,13 +145,13 @@
       "id": "exotic-links-stay-far-from-indie-studios",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Frontier link hype will not rescue creators from ordinary contract fights.",
-      "shift": "Late-decade quantum networking trials remain confined to tightly prepared lab endpoints, and orbital data centers stay mostly speculative. Commercial AI hosting and media delivery remain anchored on ordinary terrestrial clouds and everyday web standards.",
-      "connection": "Creators sometimes hear vendors promise futuristic, uncrackable hosting that will supposedly solve piracy overnight. In practice, Toronto's independent guild will still be tracking portfolio misuse, fighting buyout language, and enforcing attribution using familiar terrestrial servers, contracts, and collective audits.",
-      "question": "Which boring enforcement habit matters more to a freelancer's rent next decade: a futuristic security promise or a clear union contract clause?",
+      "headline": "Lightweight provenance signals could back human origin without exposing raw drafts.",
+      "shift": "Ultra-low-power edge chips handle narrow local event sensing on tiny power budgets, while privacy-preserving aggregation tools let systems release summary verification proofs instead of dumping raw files or feeds. Even with cleaner capture signals, legal adoption still decides what counts as evidence.",
+      "connection": "Toronto illustrators and writers under Claire Dubois's opt-in licensing rules refuse to upload unpublished client drafts or full voice sessions just to prove human authorship. Combining minimal capture logs on recording or studio gear with summary-only provenance checks could protect working files — though small freelancers still face friction if big ad buyers refuse to honor guild-verified tags.",
+      "question": "When a creator can verify human origin from summary signals without sharing raw working files, who still has power to reject the proof at contract time?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034",
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
       ]
     }
   ]

@@ -69,10 +69,10 @@
       "id": "paved-route-automation-skips-mud-tracks",
       "revealFrom": 2028,
       "revealUntil": 2031,
-      "headline": "Cheaper electric hauling on paved corridors might leave muddy side roads behind.",
-      "shift": "Falling battery prices and fixed-route autonomy improve reliability first on mapped, predictable highway loops between large depots, leaving rough, unpaved last-mile routes dependent on conventional transport.",
-      "connection": "Sudden fighting pushes displaced families down washed-out dirt tracks far from Goma's paved main corridor after dark. Faster trunk deliveries between regional warehouses help keep main hubs full, yet still do nothing to cross a flooded gully where families camp without tarps or clean water.",
-      "question": "When main depots fill faster, what keeps aid from pooling on the pavement while families wait past the mud?",
+      "headline": "Automated trunk schedules could flood Goma staging yards faster than muddy tracks clear.",
+      "shift": "Mapped depot-to-depot loops paired with lower-cost electric fleets accelerate high-volume warehouse restocking between secure hubs, creating a pacing mismatch where dirt-track feeder convoys still move at rain-soaked speed.",
+      "connection": "Along the Goma Border Reception Corridor, sudden fighting sends displaced families down washed-out footpaths and side tracks far off the paved highway after dark. Faster, steadier restocking into main border depots risks piling blankets and rations higher at congested staging yards while Celine Mukamana's off-road outreach teams struggle across flooded gullies.",
+      "question": "If border depots replenish twice as fast as mud-track convoys can unload them, where does excess aid pile up while roadside settlements wait?",
       "sourceIds": [
         "trend:mapped-autonomy:autonomy-fixed-routes-2027",
         "trend:storage-deployment:battery-cost-slide-2028"

@@ -143,7 +143,7 @@
       "revealUntil": 2035,
       "headline": "Hardened lab links could secure orbit data while feeding secrecy suspicions.",
       "shift": "Point-to-point quantum networking trials are moving out of pure labs between tightly prepared endpoints, while hosted specialist quantum clouds stay limited to niche materials and optimization problems.",
-      "connection": "Linking Pasadena with a partner space agency over an experimental encrypted line might protect unconfirmed asteroid positions from spoofing or premature leaks. Yet shifting technical handoffs onto closed, ultra-specialized channels risks convincing an anxious public that insiders are hiding bad odds before markets close.",
+      "connection": "Linking Pasadena with a partner space agency over an experimental point-to-point research link might limit premature leaks of unconfirmed asteroid positions. Yet shifting technical handoffs onto closed, ultra-specialized channels risks convincing an anxious public that insiders are hiding bad odds before markets close.",
       "question": "Where does hardening warning channels against rumors cross the line into looking like a cover-up?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034",

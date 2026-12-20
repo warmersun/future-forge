@@ -32,9 +32,9 @@
       "id": "fluent-comment-swarms-outpace-docket-rules",
       "revealFrom": 2026,
       "revealUntil": 2029,
-      "headline": "More adaptive writing tools may break copy-paste rules and CAPTCHAs alike.",
-      "shift": "Labs debate broadly capable agents while real governance and safety rules lag well behind the pace of everyday automated content creation.",
-      "connection": "Forty thousand distinct, fluent essays hit Sacramento's energy docket in six hours and defeated simple duplicate filters. As automated writing grows even more varied, adding stricter grammar hurdles or endless CAPTCHAs drives away tired working-class voters far more reliably than it slows a rented astroturf campaign.",
+      "headline": "Broad agent debates put fresh pressure on docket rules for human input.",
+      "shift": "Uncertain lab debates over broadly capable agents run far ahead of civic governance, pushing public agencies to rethink how they verify real human participation without heavy barriers.",
+      "connection": "Forty thousand distinct, fluent essays hit Sacramento's energy docket in six hours and defeated simple duplicate filters. As expectations around automated writing keep climbing, adding stricter formatting hurdles or clunky screening steps drives away tired working-class voters far more reliably than it slows a rented astroturf campaign.",
       "question": "When fluent prose stops proving human effort, what civic friction slows down paid swarms without locking out busy residents?",
       "sourceIds": [
         "trend:applied-ai-agents:agi-labs-2029"
@@ -118,37 +118,37 @@
       "revealFrom": 2031,
       "revealUntil": 2034,
       "headline": "Technical grid models could quietly replace messy open public hearings.",
-      "shift": "Partial district operational twins and grid-forming renewable controls improve local planning, though live models remain partial and deeply political.",
-      "connection": "Exhausted by bot-swamped dockets, California utility regulators may lean harder on technical transmission and microgrid models instead of open public testimony. That cuts exposure to synthetic astroturfing, yet risks elevating neat engineering metrics over lived rural stories of smoke, noise, or crop shading that never show up on a grid simulation.",
+      "shift": "Partial district operational twins improve local planning for infrastructure and traffic, though live models remain partial and deeply political.",
+      "connection": "Exhausted by bot-swamped dockets, California utility regulators may lean harder on technical transmission simulations instead of open public testimony. That cuts exposure to synthetic astroturfing, yet risks elevating neat engineering metrics over lived rural stories of smoke, noise, or crop shading that never show up on a district model.",
       "question": "If an engineering model starts outweighing a flooded comment box, where do neighbors bring concerns the simulation leaves blank?",
       "sourceIds": [
-        "trend:district-operational-twins:digital-twin-city-2031",
-        "trend:renewable-grid-controls:grid-forming-inverters-2029"
+        "trend:district-operational-twins:digital-twin-city-2031"
       ]
     },
     {
       "id": "nuclear-siting-fights-multiply-docket-pressure",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "New power-plant siting fights could draw even bigger comment floods.",
-      "shift": "First commercial small modular reactors come online only where politics allow, bringing long lead times and intense local trust fights wherever siting dockets open.",
-      "connection": "If California utility dockets expand from rural solar lines into long-horizon power-plant siting battles, the stakes behind public comment portals climb sharply. Each multi-year trust fight invites well-funded national campaigns to flood Sacramento hearings with synthetic essays — drowning out nearby residents worried about water, land, and local safety.",
-      "question": "When a local energy docket turns into a national politics battle, who still keeps space for the families living beside the site?",
+      "headline": "Battery-backed libraries could keep offline hearing access steady in outages.",
+      "shift": "Falling battery pack costs and expanding multi-hour storage make dependable backup power more practical for public buildings during heatwaves and grid shutoffs, while recycling and fire safety stay manageable local duties.",
+      "connection": "When summer shutoffs darken rural California towns during tight comment windows, offline residents lose their easiest chance to read filings and testify in person. Steadier battery backup helps county libraries and town halls stay reliably open as local intake desks — letting Hannah Cho's portal welcome grounded community voices without forcing anyone online.",
+      "question": "When county libraries stay open through heatwaves and shutoffs, which residents finally get heard on California utility dockets?",
       "sourceIds": [
-        "trend:modular-nuclear-power:smr-first-power-2032"
+        "trend:storage-deployment:battery-cost-slide-2028",
+        "trend:storage-deployment:grid-storage-hours-2031"
       ]
     },
     {
       "id": "exotic-compute-hype-skips-governance-fights",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "New computing hype cannot settle who gets anonymous speech in a hearing.",
-      "shift": "Quantum computing stays confined to specialist cloud niches and orbital data centers remain marketing hype rather than everyday municipal infrastructure.",
-      "connection": "Vendors pitching futuristic hardware breakthroughs still cannot resolve Sacramento's core civic trade-off: welcoming anonymous workers and whistleblowers while blocking rented bot swarms. Even faster terrestrial systems leave Hannah's portal facing the same political choices over privacy, disclosure rules, and lobbyist accountability.",
-      "question": "What hard legal rules about anonymity and paid lobbying stay postponed whenever agencies hold out for a sharper technical filter?",
+      "headline": "Library primers and pooled reporting could help neighbors read dense filings.",
+      "shift": "Hybrid human-and-AI tutoring widens routine learning support where staff are stretched, and standing regional response funds show how pooled, transparent budgets can sustain public-interest work across cooperating counties.",
+      "connection": "Dense California utility filings intimidate busy homeowners, renters, and farmworkers long before bots ever enter the inbox. Pairing plain-language library primers with pooled regional fact-checking support lets Hannah Cho's newsroom help ordinary residents grasp real land and rate trade-offs — turning anonymous submissions into concrete, locally informed testimony.",
+      "question": "How differently does a Sacramento hearing record read when local residents get plain-language help unpacking the filing before writing?",
       "sourceIds": [
-        "trend:specialist-quantum:quantum-niche-2032",
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+        "education-ai-tutor-2027",
+        "shared-response-funds-2030"
       ]
     }
   ]

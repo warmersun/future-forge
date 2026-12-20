@@ -84,10 +84,10 @@
       "id": "portable-ids-reshape-who-draws-relief-cash",
       "revealFrom": 2029,
       "revealUntil": 2031,
-      "headline": "Portable digital IDs could speed relief — or lock out undocumented kin.",
-      "shift": "More cities and relief agencies are piloting portable digital identities to deliver targeted benefits directly to residents. Because exclusion risks are political as much as technical, small enrollment gaps can keep vulnerable groups outside the gate.",
-      "connection": "If county relief and cooperative savings shift onto portable digital IDs, named recipients in Machakos could collect drought cash directly without losing cuts to informal brokers. At the same time, elderly caretakers or women-headed households tending inherited plots without formal land titles risk missing payouts during the exact week school fees come due.",
-      "question": "Who loses their claim to drought cash when a cooperative aid list starts requiring a formal digital ID?",
+      "headline": "Drought payouts tied to digital IDs could skip informal caretakers.",
+      "shift": "More relief schemes and cooperatives attach emergency cash transfers to portable digital credentials, promising fewer middleman cuts. Yet rules over who holds formal enrollment — land titles, clan rosters, or proof of residence — turn technical rollouts into local allocation fights.",
+      "connection": "If county relief and cooperative savings shift onto formal digital IDs, titled members in Machakos could collect drought cash directly without losing cuts to informal brokers. At the same time, elderly caretakers or women-headed households tending inherited plots without formal land titles risk missing payouts during the exact week school fees come due.",
+      "question": "Who vouches for a household tending inherited dryland when a cooperative drought payout requires a formal title-linked ID?",
       "sourceIds": [
         "urban-digital-id-2030"
       ]
@@ -135,13 +135,12 @@
       "revealFrom": 2032,
       "revealUntil": 2035,
       "headline": "Cheaper alternative proteins could nudge regional dairy prices sideways.",
-      "shift": "Plant and fermentation-based proteins are reaching price parity in more institutional kitchens, while cultured meat stays costly and niche. Broad diet replacement remains limited, yet specialty ingredient shifts still ripple through wholesale dairy pricing.",
-      "connection": "Local goat meat and milk remain central to Machakos diets and savings, far from urban lab-grown food aisles. Still, if regional processors blend cheaper fermentation milk proteins into commercial products, soft wholesale dairy prices could shave off the thin dry-season margin that keeps smallholders from borrowing at predatory interest.",
+      "shift": "Plant and fermentation-based proteins are reaching price parity in more institutional kitchens. Broad diet replacement remains limited, yet specialty ingredient shifts still ripple through wholesale dairy pricing.",
+      "connection": "Local goat meat and milk remain central to Machakos diets and savings, far from distant urban specialty-protein markets. Still, if regional processors blend cheaper fermentation milk proteins into commercial products, soft wholesale dairy prices could shave off the thin dry-season margin that keeps smallholders from borrowing at predatory interest.",
       "question": "How exposed are Machakos goat-keepers' cash savings to ingredient shifts inside city food factories far from the county?",
       "sourceIds": [
         "trend:fermentation-ingredients:precision-fermentation-2028",
-        "alt-protein-parity-2029",
-        "cultured-meat-scale-2032"
+        "alt-protein-parity-2029"
       ]
     },
     {

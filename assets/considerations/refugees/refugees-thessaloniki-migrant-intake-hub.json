@@ -142,12 +142,13 @@
       "id": "quantum-link-buzz-misses-today-risk",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Ultra-secure network trials stay in labs while ordinary outreach still exposes families.",
-      "shift": "Early point-to-point quantum networking trials move only cautiously outside research labs, leaving city-scale secure backbones far beyond ordinary municipal hiring desks or intake centers.",
-      "connection": "Years from now, headlines about unbreakable links may sound tailor-made for refugee privacy. Yet the real threat at the Thessaloniki Migrant Intake Hub stays painfully ordinary: a rushed email, phone call, or unredacted PDF querying a hostile home registry that puts a worker's relatives in danger today.",
-      "question": "What simple human habits protect families right now, long before futuristic security networks ever reach an intake desk?",
+      "headline": "Shared regional alerts raise the stakes on Thessaloniki's no-home-contact wall.",
+      "shift": "Patchy early-warning and alert meshes link cooperating agencies across borders, while ultra-low-power edge chips handle narrow offline status checks on small battery budgets. Wider regional sharing makes strict boundaries around unsafe queries more urgent than ever.",
+      "connection": "Under Thessaloniki's ban on contacting home-country registries, Tariq Al-Mansoor's intake hub cannot risk a stray automated lookup reaching hostile ministries. Even as European partners share faster labor-shortage notices and local devices verify narrow queue ticks offline, one rushed email or unredacted query across a partner desk can still put a worker's relatives in danger.",
+      "question": "As cooperating European hubs exchange faster placement alerts, what stops a single hurried lookup from brushing past Thessaloniki's no-home-contact rule?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034"
+        "trend:local-inference:neuromorphic-edge-2033",
+        "global-early-warning-mesh-2032"
       ]
     }
   ]

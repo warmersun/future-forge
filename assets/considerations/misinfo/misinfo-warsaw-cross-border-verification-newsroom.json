@@ -8,11 +8,10 @@
       "revealFrom": 2026,
       "revealUntil": 2027,
       "headline": "Quicker satellite imagery speeds checks — mostly for desks that can pay.",
-      "shift": "Denser Earth observation constellations make timely surface imagery more routine for paying buyers, while cheaper satellite links widen remote sensor reporting.",
+      "shift": "Denser Earth observation constellations make timely surface imagery more routine for paying buyers who can act quickly on overhead evidence.",
       "connection": "Marek Nowak's tiny Warsaw desk spends hours comparing rooflines, weather, and smoke against stale maps while three hundred border-crisis clips arrive every hour. Faster commercial passes could cut geolocation backlogs sharply, yet recurring licensing fees often put the sharpest frames out of reach for small independent Eastern European newsrooms.",
       "question": "When fresh satellite proof goes to the highest bidder, which independent newsrooms stay stuck checking yesterday's maps?",
       "sourceIds": [
-        "trend:earth-observation-and-uplinks:satellite-iot-2028",
         "trend:earth-observation-and-uplinks:space-eo-towns-2029"
       ]
     },
@@ -58,10 +57,10 @@
       "id": "claims-of-perfect-fakes-strengthen-denial-tactics",
       "revealFrom": 2028,
       "revealUntil": 2030,
-      "headline": "Hype about flawless fakes makes genuine eyewitness clips easier to dismiss.",
-      "shift": "Prominent lab debates over broadly capable AI amplify assumptions that synthetic media can mimic anything effortlessly, even while reliability and governance lag.",
-      "connection": "Marek's biggest crisis risk is not only publishing a fake; it is watching authentic border-crisis footage lose credibility when bad actors wave away real evidence as 'AI-generated.' Loud hype about effortless fabrication turns ordinary video compression glitches into ready-made excuses that erode public belief in documented events.",
-      "question": "Once audiences assume any clip might be fake, what plain detail still persuades a skeptical reader that a real event occurred?",
+      "headline": "Broad agent hype tempts funders to cut human fact-checking too soon.",
+      "shift": "Prominent lab debates over broadly capable agents raise expectations that automated verification should run unsupervised, even while editorial accountability and high-stakes governance lag far behind.",
+      "connection": "Marek's Warsaw desk verifies hundreds of hourly border-crisis clips where a rushed error destroys credibility overnight. When platforms or donors assume near-future AI agents can replace slow newsroom checks on their own, small independent verification teams face premature budget cuts right when disciplined human sign-off matters most.",
+      "question": "When outside funders expect automated agents to shoulder verification alone, who still catches subtle border-crisis context that ruins a story?",
       "sourceIds": [
         "trend:applied-ai-agents:agi-labs-2029"
       ]

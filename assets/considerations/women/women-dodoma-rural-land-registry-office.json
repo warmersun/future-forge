@@ -75,8 +75,7 @@
       "connection": "Amina assists divorced and widowed women who leave a husband's compound only to face banks demanding documents tied to a male head of household. Portable credentials could let women verify co-ownership independently — unless registration still defaults to a husband's phone or home address.",
       "question": "When a land office shifts to digital identity, what happens to a widow whose only historic papers carry her late husband's name?",
       "sourceIds": [
-        "urban-digital-id-2030",
-        "modular-shelter-2030"
+        "urban-digital-id-2030"
       ]
     },
     {
@@ -133,25 +132,26 @@
       "id": "aerial-mapping-hype-skips-routine-parcel-work",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "High-profile aviation news might pull donor focus away from slow village surveys.",
-      "shift": "Even as urban air-mobility corridors remain rare and limited to medical or VIP trials, flashy aircraft announcements can tempt outside sponsors to chase dramatic tech pilots over modest field staffing.",
-      "connection": "In rural Dodoma, mapping a field's four corners takes hours; getting neighbors and family elders to agree on a widow's joint title takes patience and trusted paralegals. Funding hype for advanced flight hardware risks stalling the unglamorous community walk-throughs that prevent eviction.",
-      "question": "When a funder pays for faster cameras in the sky, who still pays for the quiet afternoon meetings where neighbors agree on the corners?",
+      "headline": "Sharper imagery and cheap survey kits still cannot settle family corners alone.",
+      "shift": "Denser Earth-observation constellations make routine parcel imagery affordable for small districts, while open-source hardware designs lower the barrier for repairable survey and field rigs. Turning crisp outlines into undisputed deeds still hinges on local witnesses and legal sign-off.",
+      "connection": "Around rural Dodoma, drawing a field's four corners from orbit or a local rig takes hours; winning agreement between a widow, neighboring farmers, and skeptical in-laws takes patient community walk-throughs and paralegals Amina Juma trusts. Faster maps shorten technical delays without replacing the neighborhood meetings that actually prevent eviction.",
+      "question": "When crisp parcel outlines take an afternoon to capture, what still funds the patient community walk-throughs where neighbors agree on the corners?",
       "sourceIds": [
-        "trend:fixed-route-flight:urban-air-mobility-2033"
+        "trend:earth-observation-and-uplinks:space-eo-towns-2029",
+        "trend:supervised-service-robotics:open-source-robotics-2028"
       ]
     },
     {
       "id": "quantum-security-talk-distracts-from-paper-binders",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Promises of future unbreakable registries might stall plain backups today.",
-      "shift": "Early quantum-networking trials leave the lab for narrow research links, while practical specialist quantum tools stay cloud-bound rather than everyday municipal systems.",
-      "connection": "Amina Juma's district still loses women's land claims to rain-damaged paper pages and disputed handwritten entries. Waiting on distant headline security promises instead of funding durable, backed-up joint deeds leaves another generation of Dodoma widows exposed to eviction.",
-      "question": "How much damage happens in the gap between ordinary paper protection today and a futuristic system that may never reach a rural desk?",
+      "headline": "Low-power archive monitors and private logs could shield fragile village deeds.",
+      "shift": "Ultra-low-power event detectors stretch modest battery budgets inside off-grid rooms, while on-device aggregation produces summary verification counts without exposing raw household disputes. Everyday storage care and community consent still carry the weight.",
+      "connection": "Amina Juma's ward registry still loses Dodoma widows' inheritance claims to leaky roofs, torn binders, and altered margin notes. Simple humidity alerts protecting archive shelves alongside summary-only deed-check logs give district offices realistic durability and tamper deterrence without broadcasting sensitive family quarrels onto open feeds.",
+      "question": "If a rural ward office can prove a backup binder stayed dry and untouched without publishing family disputes, who holds authority to trigger an audit?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034",
-        "trend:specialist-quantum:quantum-niche-2032"
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "trend:local-inference:neuromorphic-edge-2033"
       ]
     }
   ]

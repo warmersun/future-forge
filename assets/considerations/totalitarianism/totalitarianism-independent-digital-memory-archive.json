@@ -9,7 +9,7 @@
       "revealUntil": 2027,
       "headline": "Study tutors could repeat rewritten textbooks in a friendly voice.",
       "shift": "Where teachers are stretched thin, hybrid human-and-AI tutoring tools take on more routine practice and homework explanations. High-stakes certification still relies on human graders, yet daily lessons absorb whatever text feeds the tool.",
-      "connection": "Students in Olena Savchenko's Eastern European region already receive quietly altered digital textbooks after state orders wiped domestic news archives. When classroom tutors turn those updated texts into conversational answers, young readers may absorb History Distortion effortlessly without ever seeing a blank page or a crossed-out paragraph.",
+      "connection": "Students in Olena Savchenko's Eastern European region already receive quietly altered digital textbooks after state orders wiped domestic news archives. When classroom tutors turn those updated texts into conversational answers, young readers may absorb distorted history effortlessly without ever seeing a blank page or a crossed-out paragraph.",
       "question": "How does a student notice a deleted chapter when an automated tutor explains the revised version cleanly on the first try?",
       "sourceIds": [
         "education-ai-tutor-2027"
@@ -34,7 +34,7 @@
       "revealUntil": 2029,
       "headline": "Offline search tools could unlock pocket archives without alerting firewalls.",
       "shift": "Smaller models and on-device processors make narrow offline assistants practical on modest laptops and handheld hardware, cutting the need to send every question to a monitored online server.",
-      "connection": "Ordinary students and families blocked by Firewall Cutoff can already struggle to reach diaspora mirrors of Olena's wiped newspapers. Being able to search decades of local journalism stored offline on ordinary micro-SD cards lets residents check what actually happened yesterday without leaving a flagged lookup trail.",
+      "connection": "Ordinary students and families blocked by firewall cutoffs can already struggle to reach diaspora mirrors of Olena's wiped newspapers. Being able to search decades of local journalism stored offline on ordinary micro-SD cards lets residents check what actually happened yesterday without leaving a flagged lookup trail.",
       "question": "What changes in a family's dinner-table conversation when checking a disputed news event no longer leaves a search query on a monitored network?",
       "sourceIds": [
         "trend:local-inference:edge-inference-2027"
@@ -46,7 +46,7 @@
       "revealUntil": 2029,
       "headline": "Neighborhood sharing could keep old articles moving—without outside checks.",
       "shift": "Clearer governance experiments for local wireless meshes make short-range community exchange more dependable for offline notices, though they do not guarantee broad, reliable global access.",
-      "connection": "When diaspora archive sites sit behind a national firewall, dorms and neighborhood reading circles may pass deleted editions person to person over local links. That keeps Record Erasure from winning completely, yet it also leaves readers vulnerable to doctored copies whenever nobody can verify the original against an external mirror.",
+      "connection": "When diaspora archive sites sit behind a national firewall, dorms and neighborhood reading circles may pass deleted editions person to person over local links. That keeps record erasure from winning completely, yet it also leaves readers vulnerable to doctored copies whenever nobody can verify the original against an external mirror.",
       "question": "When an archived newspaper article arrives offline from a neighbor's phone, what makes a skeptical reader believe it was never altered?",
       "sourceIds": [
         "mesh-offline-2027"
@@ -82,7 +82,7 @@
       "revealUntil": 2031,
       "headline": "Automated research tools could flood archives faster than staff can check.",
       "shift": "Broadly capable AI systems spark intense debate in labs, while evidence workflows show that software generates candidates and summaries far faster than humans can verify truth in the field or physical records.",
-      "connection": "As Olena's collective reconstructs wiped court databases and municipal histories from scattered screenshots and diaspora copies, rapid drafting tools help compare claims quickly. Still, verification stays stubbornly human: one misattributed clipping can weaken an entire independent archive's credibility against state History Distortion.",
+      "connection": "As Olena's collective reconstructs wiped court databases and municipal histories from scattered screenshots and diaspora copies, rapid drafting tools help compare claims quickly. Still, verification stays stubbornly human: one misattributed clipping can weaken an entire independent archive's credibility against state history distortion.",
       "question": "How does an archive keep its reputation spotless when software can produce plausible summaries ten times faster than staff can check original sources?",
       "sourceIds": [
         "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
@@ -107,7 +107,7 @@
       "revealUntil": 2033,
       "headline": "Digital ID gates could shrink anonymous access to diaspora libraries.",
       "shift": "As portable digital IDs expand and computing access stays unequal across bandwidth and budgets, more online portals replace open browsing with verified logins and paid tiers to manage cost and abuse.",
-      "connection": "Olena Savchenko's readers already risk Firewall Cutoff just to double-check a deleted court ruling. If international university archives and news mirrors add mandatory login or identity checks to fend off heavy scraping, ordinary citizens at home lose safe anonymous ways to verify history while well-funded state offices stay logged in.",
+      "connection": "Olena Savchenko's readers already risk firewall cutoffs just to double-check a deleted court ruling. If international university archives and news mirrors add mandatory login or identity checks to fend off heavy scraping, ordinary citizens at home lose safe anonymous ways to verify history while well-funded state offices stay logged in.",
       "question": "When an open foreign library locks its doors behind verified logins to cut bot traffic, who silently loses the ability to read safely?",
       "sourceIds": [
         "urban-digital-id-2030",
@@ -142,9 +142,9 @@
       "id": "quantum-and-space-hype-leave-vaults-earthbound",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Specialist quantum and orbital clouds won't rescue erased town records.",
+      "headline": "Specialist quantum and orbital clouds still leave erased town records earthbound.",
       "shift": "Quantum computing stays confined to narrow cloud-partner niches, and orbital data centers remain speculative marketing rather than municipal infrastructure. Durable public memory remains a practical Earth-bound job.",
-      "connection": "Faced with sweeping Record Erasure, residents sometimes hope futuristic vaults in orbit or quantum networks will place history beyond any regime's reach. In reality, Olena Savchenko's forty years of local newspapers and court filings will survive only through mundane terrestrial drives, paper backups, and cross-border stewards willing to maintain them.",
+      "connection": "Faced with sweeping record erasure, residents sometimes hope futuristic vaults in orbit or quantum networks will place history beyond any regime's reach. In reality, Olena Savchenko's forty years of local newspapers and court filings will survive only through mundane terrestrial drives, paper backups, and cross-border stewards willing to maintain them.",
       "question": "If no futuristic cloud keeps history permanently out of reach, who carries the quiet daily burden of keeping ordinary copies alive?",
       "sourceIds": [
         "trend:specialist-quantum:quantum-niche-2032",

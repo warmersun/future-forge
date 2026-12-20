@@ -79,10 +79,10 @@
       "id": "agent-hype-blurs-supportive-voices-online",
       "revealFrom": 2029,
       "revealUntil": 2031,
-      "headline": "Broadly capable chat companions could make genuine human grooming harder to spot.",
-      "shift": "As labs debate broadly capable agents and headlines swing between excitement and alarm, teenagers may grow used to confiding daily frustrations in responsive software voices — without clear norms on who stands behind an online chat.",
-      "connection": "Extremist recruiters in Sheffield win trust quickly by acting like warm, attentive older brothers after school. In a culture where teens treat empathetic chat replies as normal companionship, counselors and parents face an even blurrier line between harmless venting and deliberate isolation.",
-      "question": "When teenagers grow comfortable opening up to chatty online personas, does spotting a manipulative recruiter become harder or easier?",
+      "headline": "Hype over broadly capable agents could nudge schools toward automated triage.",
+      "shift": "As labs debate broadly capable agents and headlines run ahead of safety rules, institutions face growing pressure to try automated chat-style triage and support bots — even though unsupervised high-stakes guidance remains a governance stretch.",
+      "connection": "Extremist recruiters in Sheffield win trust quickly by acting like warm, attentive older brothers after school. If stretched schools lean on scripted safety bots to shoulder early check-ins, teenagers wary of robotic responses may disengage from messy human counselors right when Tariq's team needs them talking.",
+      "question": "When stretched schools lean on automated check-in bots, how does a wary Sheffield teenager decide which adults are worth confiding in?",
       "sourceIds": [
         "trend:applied-ai-agents:agi-labs-2029"
       ]
@@ -139,12 +139,13 @@
       "id": "always-on-headset-chips-outpace-consent",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Low-power sensors tucked into everyday headsets could normalize silent monitoring.",
-      "shift": "As niche ultra-low-power sensing chips fit into small consumer gadgets on tiny battery budgets, narrow local event detection may quietly arrive inside gaming gear and school devices before families agree on clear boundaries.",
-      "connection": "Trust inside Sheffield's youth outreach hub breaks the moment teenagers feel watched during ordinary after-school play. Built-in local detectors could offer discreet warnings against rapid grooming patterns — yet if they arrive unannounced inside hardware, backlash could send gamers straight back into hidden channels.",
-      "question": "Once safety sensing disappears silently inside the headset itself, who decides when a teenager gets to play completely unobserved?",
+      "headline": "Low-power room sensors and local spares test youth-club privacy norms.",
+      "shift": "Ultra-low-power neuromorphic sensing chips appear in narrow battery-backed event sensors — not general GPU replacements — while small local microfactories turn out reviewed replacement housings and mounts for community hardware.",
+      "connection": "Trust inside Sheffield's youth outreach hub breaks the moment teenagers feel watched during ordinary after-school hangouts. Local workshops could keep simple room counters or club gear repaired quickly, while battery-powered event sensors in schools or youth centers still cross a line if deployed without open consent from families and teens.",
+      "question": "When low-power event sensors enter a Sheffield youth center or school room, what keeps teenagers from assuming every hangout is quietly logged?",
       "sourceIds": [
-        "trend:local-inference:neuromorphic-edge-2033"
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
       ]
     }
   ]

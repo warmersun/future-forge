@@ -32,10 +32,10 @@
       "id": "electric-freight-stops-at-paved-junction",
       "revealFrom": 2026,
       "revealUntil": 2029,
-      "headline": "Cheaper electric hauling might lower freight costs only up to the paved junction.",
-      "shift": "Falling battery prices and mapped-route fleet scheduling could trim transport costs along reliable regional highways between depots and district towns, while rough, unmapped dirt feeders remain stuck with older diesel trucks.",
-      "connection": "Cassava growers across Kigoma's eight villages already absorb steep transport losses when heavy diesel trucks carve deep ruts through wet clay. Lower wholesale freight rates in town could sharpen the price gap between farms on asphalt and highland growers stuck behind twenty kilometers of mud.",
-      "question": "If electric haulers make the paved highway cheaper, what happens to crop prices at a farm gate twenty kilometers up a dirt road?",
+      "headline": "Battery-swap junctions could ease rutting — or bottleneck cassava at the roadhead.",
+      "shift": "Lower pack prices make lightweight electric utility vehicles and local battery-swap charging more practical, while mapped-route freight favors paved trunk schedules. Together, they trim diesel spend and heavy-truck rutting — shifting pressure onto where cargo transfers between dirt and asphalt.",
+      "connection": "Cassava growers across Kigoma's eight villages already lose crops when heavy diesel trucks carve waist-deep ruts in wet clay. Lighter local electric runs linking farms to cheaper electric haulers at the paved junction could cut spoilage and road damage — if shaded transfer yards keep crates moving instead of baking crops in queues.",
+      "question": "If lighter electric runs cut mud damage on the feeder road, who keeps the paved transfer yard from becoming the new cassava bottleneck?",
       "sourceIds": [
         "trend:storage-deployment:battery-cost-slide-2028",
         "trend:mapped-autonomy:autonomy-fixed-routes-2027"

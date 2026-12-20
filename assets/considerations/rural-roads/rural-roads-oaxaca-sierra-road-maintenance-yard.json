@@ -119,10 +119,10 @@
       "id": "compute-and-skill-gap-stays-rural",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "Cheaper analysis tools still won't close Oaxaca's rural technician and signal gap.",
-      "shift": "Although AI inference gets cheaper and hybrid tutoring tools broaden training access, uneven bandwidth, electricity, and local pay mean specialized staff still cluster in major cities rather than rural maintenance yards.",
-      "connection": "Even if satellite radar and bus-mounted sensors generate rich maps of Oaxaca's Sierra, Mateo's small yard needs people who can interpret slope warnings without moving to Oaxaca City. Without steady local training and fair pay, analytical tools can end up locked inside distant contractor offices.",
-      "question": "Who interprets a mountain road dataset if trained local staff keep leaving rural yards for better-paid jobs in the city?",
+      "headline": "Hybrid tutoring lets local Sierra crews learn culvert inspection close to home.",
+      "shift": "Hybrid tutoring and falling inference costs let technicians in mountain towns practice culvert inspection and sensor triage without leaving the district, though uneven bandwidth, power, and local pay still decide who stays staffed.",
+      "connection": "Even when satellite radar and bus-mounted sensors generate rich maps of Oaxaca's Sierra, Mateo's two-truck yard gains lasting strength only if local staff can interpret slope warnings on-site. Homegrown training opens a real path for rural talent — provided fair district pay competes with jobs in Oaxaca City.",
+      "question": "Once local crews can learn sensor triage right in the Sierra, what keeps trained staff from leaving for better-paid jobs in Oaxaca City?",
       "sourceIds": [
         "universal-basic-compute-2031",
         "education-ai-tutor-2027"

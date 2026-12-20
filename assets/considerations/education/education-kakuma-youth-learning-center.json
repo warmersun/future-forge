@@ -145,13 +145,13 @@
       "id": "quantum-security-buzz-stalls-ordinary-credits",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Security upgrade debates could pause recognition of today's camp transcripts.",
-      "shift": "Early quantum link trials leave labs and niche cloud workloads emerge, tempting some technology buyers to hold off on current digital-trust standards while waiting for next-generation encryption.",
-      "connection": "Kakuma's teenagers do not have years to wait for ministries to argue over frontier cryptographic standards. A practical, widely accepted credit signed today gets an eighteen-year-old into a Kenyan trade college; stalling over perfect future security locks another cohort out of skilled work.",
-      "question": "Whose delay costs more: adopting an ordinary credential standard now, or waiting years for an unbreakable one?",
+      "headline": "Minimal-disclosure transcripts could satisfy boards without exposing camp histories.",
+      "shift": "Privacy-preserving summary proofs and plain civic ledger rails make it practical to confirm specific facts without handing over raw files. Institutional trust and issuer approval still decide whether a third party accepts the proof.",
+      "connection": "Displaced teens at Kakuma Youth Learning Center need Kenyan high schools and trade colleges to verify completed coursework without broadcasting sensitive camp-status or family details. Summary-only proofs lower the privacy risk of sharing credits across borders — shifting the bottleneck away from encryption toward which ministries agree to stand behind the issuer.",
+      "question": "When a transcript can confirm a teen's math level without exposing her flight history, what still makes an admissions office hesitate to accept it?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034",
-        "trend:specialist-quantum:quantum-niche-2032"
+        "trend:distributed-sensing:privacy-preserving-sensing-2030",
+        "crypto-civic-rails-2028"
       ]
     }
   ]

@@ -82,7 +82,7 @@
       "revealFrom": 2029,
       "revealUntil": 2031,
       "headline": "Promises of wonder coatings could tempt councils to punt steel repairs again.",
-      "shift": "AI-assisted materials screening shortlists promising alloys and protective liners faster, yet pilot manufacturing and real-world durability testing still lag years behind digital models.",
+      "shift": "Digital screening tools push dozens of candidate bridge liners past early lab filters, but municipal procurement still stalls on multi-winter qualification tests, DOT sign-offs, and small-batch fabrication bottlenecks.",
       "connection": "Pittsburgh budgets already favor postponing hard repairs past the next election. Headlines about longer-lasting bridge coatings give hesitant council members a convenient talking point to delay proven bearing and water-main replacements two more years — betting public safety on materials that have not yet survived a decade of freeze-thaw salt.",
       "question": "How many more winters can a corroded bridge wait while leaders hold out for a coating that only exists in a lab screen?",
       "sourceIds": [
@@ -118,13 +118,12 @@
       "id": "smr-and-energy-headlines-compete-for-capital-bonds",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "Flashy clean-power projects could pull voter appetite away from old pipes.",
-      "shift": "First small modular reactors and deeper geothermal pilots are reaching early commercial testing where politics and financing align, carrying long lead times, big price tags, and public-trust debates.",
-      "connection": "Denise Kowalczyk competes for finite municipal and state matching dollars in a region proud of industrial reinvention. High-profile clean-energy ribbon-cuttings can draw grant writers, press cameras, and taxpayer excitement away from silent, unglamorous bridge joints and century-old water mains — even though commuters still depend on those spans to reach tomorrow's economy.",
-      "question": "When a state capital bill favors futuristic power pilots over buried maintenance, who makes the boring case for holding up today's bridges?",
+      "headline": "Vertiport and air-taxi pitches could pull bond dollars away from old mains.",
+      "shift": "Even as urban air mobility stays limited to rare VIP and medical corridors, flashy landing-pad proposals still compete for municipal capital attention, zoning staff, and matching state transit grants.",
+      "connection": "Denise Kowalczyk already watches Pittsburgh's buried water mains and corroded river crossings lose capital votes to visible park ribbon-cuttings. Glossy regional pitches for electric air-shuttle pads offer elected leaders a futuristic photo-op before the next vote — drawing scarce bond capacity away from underground breaks that double in cost every year they wait.",
+      "question": "When a pilot landing pad wins more headline praise than a replaced water main, who defends borrowing for repairs nobody can photograph?",
       "sourceIds": [
-        "trend:modular-nuclear-power:smr-first-power-2032",
-        "trend:deeper-geothermal:geothermal-drill-2029"
+        "trend:fixed-route-flight:urban-air-mobility-2033"
       ]
     },
     {

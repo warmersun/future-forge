@@ -119,12 +119,11 @@
       "revealFrom": 2031,
       "revealUntil": 2034,
       "headline": "Widely spoken languages may get polished tools while smaller dialects lag.",
-      "shift": "Cheaper computing does not remove gaps in bandwidth, local skills, and training investment, and governance standards still lag behind lab debates over broadly capable agents.",
+      "shift": "Cheaper computing still leaves gaps in bandwidth, local skills, and training investment, so commercial language tools tend to polish widely spoken languages well before smaller regional dialects.",
       "connection": "Domestic workers in Amman come from varied countries and speak regional dialects that rarely receive top priority in commercial voice tools. Strong accuracy in Arabic or English helps agencies process paperwork quickly — while small community hotlines supporting underrepresented languages risk slower updates and higher error rates.",
       "question": "Whose safety suffers first when commercial translation tools handle major national languages well and minority home dialects poorly?",
       "sourceIds": [
-        "universal-basic-compute-2031",
-        "trend:applied-ai-agents:agi-labs-2029"
+        "universal-basic-compute-2031"
       ]
     },
     {

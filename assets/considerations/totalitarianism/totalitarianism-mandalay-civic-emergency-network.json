@@ -9,7 +9,7 @@
       "revealUntil": 2027,
       "headline": "Clearer disaster-mesh rules could help volunteers—and draw closer scrutiny.",
       "shift": "As spectrum and governance experiments give disaster-response networks clearer norms, community groups may spend less time guessing what short-range links can safely do. At the same time, widely documented radio habits also show regulators what patterns to look for.",
-      "connection": "In Mandalay, Daw Aye Myint's medics rely on low-profile gear that blends into everyday phones because patrols spot conspicuous rooftop hardware fast. Shared neighborhood mesh playbooks could help volunteers coordinate ambulance runs during blackouts, yet predictable relay routines might also increase Detection Risk if authorities copy the same manuals.",
+      "connection": "In Mandalay, Daw Aye Myint's medics rely on low-profile gear that blends into everyday phones because patrols spot conspicuous rooftop hardware fast. Shared neighborhood mesh playbooks could help volunteers coordinate ambulance runs during blackouts, yet predictable relay routines might also increase detection risk if authorities copy the same manuals.",
       "question": "When emergency mesh practices become widely known, what changes first for a volunteer carrying a relay phone past a checkpoint?",
       "sourceIds": [
         "mesh-offline-2027"
@@ -21,7 +21,7 @@
       "revealUntil": 2028,
       "headline": "Routine phone triage could make Mandalay blackouts sting harder.",
       "shift": "Where mobile service holds, clinics and pharmacies increasingly rely on hybrid remote consultations and digital queues to route care. When a regional shutdown hits, last-mile patients lose habits that used to function without live connections.",
-      "connection": "Mandalay clinics already lose oxygen-delivery coordination and family contact whenever authorities flip off mobile towers during unrest or flooding. If surrounding hospitals shift even more intake calls onto online platforms, sudden Censorship Kill-Switches leave neighborhoods stranded with fewer paper backup routines to fall back on.",
+      "connection": "Mandalay clinics already lose oxygen-delivery coordination and family contact whenever authorities flip off mobile towers during unrest or flooding. If surrounding hospitals shift even more intake calls onto online platforms, sudden censorship kill-switches leave neighborhoods stranded with fewer paper backup routines to fall back on.",
       "question": "Which clinic referrals in Daw Aye Myint's ward silently stop working the moment mobile data disappears?",
       "sourceIds": [
         "telemedicine-default-2028"
@@ -122,7 +122,7 @@
       "revealUntil": 2034,
       "headline": "Faster regional storm alerts still hit a wall inside silenced cities.",
       "shift": "Patchy global early-warning meshes improve alert sharing among cooperating neighboring regions, yet they cannot force last-mile delivery across borders where authorities restrict networks or distrust outside data.",
-      "connection": "Stronger cross-border monsoon and outbreak alerts along Myanmar's neighbors could give diaspora coordinators hours of extra warning before floods strike Mandalay. Inside a Censorship Kill-Switch zone, however, that lead time vanishes unless news still crosses the final block without official cell towers.",
+      "connection": "Stronger cross-border monsoon and outbreak alerts along Myanmar's neighbors could give diaspora coordinators hours of extra warning before floods strike Mandalay. Inside a censorship kill-switch zone, however, that lead time vanishes unless news still crosses the final block without official cell towers.",
       "question": "What is a two-day regional flood warning worth to a Mandalay family whose phone loses signal the night before the water rises?",
       "sourceIds": [
         "global-early-warning-mesh-2032"
@@ -134,7 +134,7 @@
       "revealUntil": 2035,
       "headline": "Ultra-low-power chips could shrink charging trips—mostly in wealthier wards.",
       "shift": "Niche neuromorphic sensing chips and denser solid-state battery packs stretch runtime for small field electronics, though steep early costs keep both technologies out of reach for low-budget grids and clinics.",
-      "connection": "Volunteer relay hosts in Mandalay face repeated Detection Risk when gathering around noisy charging hubs or shared solar strips during long blackouts. Longer-lasting, pocket-sized hardware could cut those risky trips—yet unequal pricing could protect well-funded central clinics while poorer outer wards stay dark first.",
+      "connection": "Volunteer relay hosts in Mandalay face repeated detection risk when gathering around noisy charging hubs or shared solar strips during long blackouts. Longer-lasting, pocket-sized hardware could cut those risky trips—yet unequal pricing could protect well-funded central clinics while poorer outer wards stay dark first.",
       "question": "If quieter, longer-lasting gear arrives at premium prices, which Mandalay neighborhoods stay exposed longest during a shutdown?",
       "sourceIds": [
         "trend:local-inference:neuromorphic-edge-2033",
@@ -145,7 +145,7 @@
       "id": "space-clouds-stay-hype-compute-stays-earthbound",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Promises of space-based clouds won't lift Mandalay's computing off the ground.",
+      "headline": "Promises of space-based clouds still keep Mandalay's computing on the ground.",
       "shift": "Orbital data centers remain speculative marketing rather than practical civic infrastructure, keeping most computing anchored on Earth. Cheaper inference still hits walls of local energy, bandwidth, and technical skills.",
       "connection": "When regional gateways go dark in Mandalay, rumors often promise unreachable orbital clouds that no local kill switch can touch. Because real computing stays terrestrial and resource-bound, Daw Aye Myint's network still faces physical choke points—power, spare phones, and trained local keepers—inside the city itself.",
       "question": "How do expectations shift for neighborhood volunteers once they know reliable computing still lives in physical hardware nearby?",

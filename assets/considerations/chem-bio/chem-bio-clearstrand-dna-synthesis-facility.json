@@ -131,10 +131,10 @@
       "id": "local-fabrication-shifts-small-batch-demand",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Stronger local lab tooling could pull some small jobs out of central hubs.",
-      "shift": "Regional microfactories make critical mechanical spares easier to source after supply shocks, while nanoscale manufacturing improves selected industrial sensors — even as autonomous medical nanobot swarms stay firmly speculative.",
-      "connection": "ClearStrand improves its own quality checks with better precision sensors, yet easier local upkeep of specialized lab hardware also lets some institutions handle more small workflows in-house. Every shift away from big centralized facilities narrows how much order traffic passes under Hannah's screened roof.",
-      "question": "If fewer routine orders pass through big commercial synthesis centers, where does community oversight live next?",
+      "headline": "Faster spare parts and inline sensors push more traffic through ClearStrand's screen.",
+      "shift": "Regional microfactories shorten waits for approved mechanical spares such as pumps, valve blocks, and sensor mounts after supply shocks, while nanoscale manufacturing improves controlled inline industrial sensors rather than autonomous nanobot swarms.",
+      "connection": "Quickly replacing worn fluidic mounts and sensor housings cuts equipment downtime at ClearStrand and at partner Boston labs during supply disruptions. Combined with sharper inline verification sensors on production lines, reliable hardware keeps customer order throughput high — raising steady pressure on Dr. Hannah Cho's screening queue instead of diverting work away.",
+      "question": "When partner labs stay running with fewer hardware shutdowns, how does Hannah's review desk keep screening rigor ahead of faster order flow?",
       "sourceIds": [
         "trend:distributed-spare-parts:agile-microfactories-2031",
         "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
@@ -144,13 +144,13 @@
       "id": "terrestrial-limits-bind-screening-growth",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Screening centers still face earthly power bills, not effortless space clouds.",
-      "shift": "Despite loud marketing around orbital data centers, most serious computing stays on the ground, and ultra-low-power neuromorphic chips fit only narrow sensing niches rather than replacing heavy server racks.",
-      "connection": "As AI-assisted biology keeps pushing harder screening workloads onto ClearStrand, Boston electricity prices, local cooling, and data-governance rules stay the real constraints on Hannah's facility. Betting on frictionless off-world compute would leave ordinary terrestrial budgets unprepared.",
-      "question": "If compute stays firmly anchored on Earth, how should a city hub balance screening power demand against fast customer turnaround?",
+      "headline": "Boston biotech siting fights bind screening growth even as clean power expands.",
+      "shift": "Off-planet data centers stay speculative pitch decks, leaving heavy screening clusters competing on local land and substations. Meanwhile, large solar-plus-storage buildouts grow regional clean supply unevenly — easing grid stress in leading zones before dense urban corridors.",
+      "connection": "Around Kendall Square and Greater Boston, ClearStrand competes with hospital wings, biopharma labs, and commercial AI tenants for limited substation feeders, rooftop space, and chilled-water hookups. As AI-redesigned gene orders demand heavier function-level checks, local power siting and utility waitlists shape Dr. Hannah Cho's screening headroom far more than off-world cloud promises.",
+      "question": "When Boston substation capacity is rationed across hospitals, startups, and compute halls, who backs priority power for biosecurity screening?",
       "sourceIds": [
         "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
-        "trend:local-inference:neuromorphic-edge-2033"
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
       ]
     }
   ]

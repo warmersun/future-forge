@@ -56,10 +56,10 @@
       "id": "agi-debates-feed-universal-fake-doubt",
       "revealFrom": 2028,
       "revealUntil": 2031,
-      "headline": "Talk of hyper-capable agents makes it easier to brush off real footage.",
-      "shift": "Uncertain lab claims about broadly capable agents fuel public skepticism about whether any digital media can be trusted, even while reliable verification standards lag behind the headlines.",
-      "connection": "Armed factions in the Fergana Valley already flood social channels with recycled and altered clips to muddle real abuses. Rising public cynicism makes it cheaper for perpetrators to label every genuine neighborhood video a synthetic fake, raising the evidentiary burden on Aizada's hub before talks move forward.",
-      "question": "How does a small documentation hub keep ordinary neighbors believing real witness clips when every side shouts 'fake'?",
+      "headline": "Broad agent hype could undercut trust in plain human-reviewed archives.",
+      "shift": "Uncertain lab debates over broadly capable agents raise pressure for hands-off automated verification, even while reliable governance and high-stakes accountability standards lag far behind the headlines.",
+      "connection": "Armed factions in the Fergana Valley already muddy real abuses with recycled clips and competing claims. Loud expectations that all-purpose AI should settle truth automatically make it easier to dismiss patient human-verified archives as outdated or biased — raising the evidentiary burden on Aizada's hub before talks move forward.",
+      "question": "When outside audiences expect instant automated verdicts, what keeps neighbors trusting slow, human-reviewed witness archives in Osh?",
       "sourceIds": [
         "trend:applied-ai-agents:agi-labs-2029"
       ]
@@ -94,12 +94,11 @@
       "revealFrom": 2029,
       "revealUntil": 2032,
       "headline": "Summary proofs shield identities yet still test traditional courtroom norms.",
-      "shift": "On-device aggregation reduces raw camera dumps and automated tools propose links faster, yet real-world validation and institutional acceptance remain the bottleneck for settling disputed facts.",
+      "shift": "On-device aggregation reduces raw camera and sensor dumps, yet community consent and institutional acceptance remain the bottleneck for settling disputed facts.",
       "connection": "Revealing unblurred faces, accents, or street landmarks in Osh documentation risks retaliation against neighbors who stayed behind. Privacy-preserving verification proofs let Aizada show a pattern of targeted sweeps without circulating raw clips — though judges trained on full video exhibits may hesitate before trusting distilled proofs.",
       "question": "Will mediators and courts accept a privacy-shielded proof quickly enough to halt ongoing sweeps, or demand exposed witnesses first?",
       "sourceIds": [
-        "trend:distributed-sensing:privacy-preserving-sensing-2030",
-        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+        "trend:distributed-sensing:privacy-preserving-sensing-2030"
       ]
     },
     {
@@ -132,9 +131,9 @@
       "id": "quantum-anxiety-distracts-from-roadblocks",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Lab quantum trials stir encryption fears while roadblocks cause real loss.",
-      "shift": "Specialized quantum computing stays limited to cloud niches and quantum links remain early point-to-point lab trials — far from routine civic networks or mass decryption tools.",
-      "connection": "News of quantum advances can prompt distant donors to obsess over future mathematical attacks on encrypted archives. At Aizada's hub, however, the urgent threat to evidence and witness lives remains painfully ordinary: manual phone searches at roadblocks, confiscated handsets, and deleted clips before upload.",
+      "headline": "Lab quantum trials stir security fears while roadblocks cause real loss.",
+      "shift": "Quantum links remain early point-to-point networking trials between research sites, and specialist quantum computing stays limited to cloud-hosted optimization and materials niches — far from routine civic networks.",
+      "connection": "News of quantum advances can prompt distant donors to obsess over future security threats to encrypted archives. At Aizada's hub, however, the urgent threat to evidence and witness lives remains painfully ordinary: manual phone searches at roadblocks, confiscated handsets, and deleted clips before upload.",
       "question": "When distant tech worries reshape donor security checklists, who keeps the focus on an ordinary guard unlocking a phone at dusk?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034",

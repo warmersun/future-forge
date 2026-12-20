@@ -145,13 +145,13 @@
       "id": "future-kit-hype-delays-routine-upkeep",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Flashy disaster-robot news might distract donors from ordinary tanker and pump bills.",
-      "shift": "Even late in the decade, semi-autonomous disaster machines still require human crews and physical transport stays strictly bound to roads and trucks. Headline-chasing programs can tempt funders to pause boring maintenance while waiting for effortless drops.",
-      "connection": "Kora Valley families do not wait for next-generation gear when diesel runs dry or washrooms back up tonight. If outside sponsors delay unglamorous spare parts, water hauling, and staff stipends to fund pilot showcases, Nadia's team absorbs another cycle of avoidable outages on the ground.",
-      "question": "When donors chase a headline-friendly camp pilot, who defends the quiet budget that keeps tonight's lights and pumps working?",
+      "headline": "Crew-led site gear eases surge labor — tankers and lease rules still govern uptime.",
+      "shift": "Semi-autonomous earthmoving and utility machines under human command cut heavy setup labor during displacement surges, while open-source designs lower barriers for repairable maintenance gear. Physical safety certification and supply lines still decide what stays running.",
+      "connection": "When Kora Valley's population doubles in six weeks on leased northern Jordan land, Nadia Haddad's crew struggles to grade drainage, swap pump parts, and expand removable rows without pouring concrete. Repairable open kits and crew-led machinery shorten heavy setup work — yet steady water tankers, diesel budgets, and host-lease limits remain what keep lights and washrooms working.",
+      "question": "When crew-led machines cut the heavy labor of setting up removable sectors, what still keeps Kora Valley vulnerable to one missed tanker week?",
       "sourceIds": [
         "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
-        "trend:specialist-quantum:teleport-never-2036"
+        "trend:supervised-service-robotics:open-source-robotics-2028"
       ]
     }
   ]

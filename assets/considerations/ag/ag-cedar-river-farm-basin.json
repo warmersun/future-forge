@@ -83,10 +83,10 @@
       "id": "faster-water-labs-pin-lake-closures",
       "revealFrom": 2029,
       "revealUntil": 2031,
-      "headline": "Town health labs could trace summer bloom illnesses days sooner.",
-      "shift": "Shorter sample-to-sequence turnaround at equipped clinics and supervised lab assistants handling intake and logs can trim diagnostic delays from weeks to hours or days. Experts still have to interpret findings and communicate them carefully.",
-      "connection": "Downstream treatment plants in the Cedar River Basin already spend millions scrubbing nitrates while toxic algae blooms close summer lakes. Faster confirmation when bloom-linked illness hits town clinics gives Hanna Lindholm sharper public urgency — and risks deepening grower pushback if farmers feel blamed before harvest.",
-      "question": "How does a basin meeting shift when downstream towns arrive with same-week clinic evidence after a summer algae closure?",
+      "headline": "Town health labs could distinguish waterborne microbes days sooner.",
+      "shift": "Shorter pathogen sample-to-sequence turnaround at equipped clinics and supervised lab assistants handling intake can identify microbial or bacterial species — separating cyanobacteria or waterborne bacteria from other summer gut illnesses, without directly measuring dissolved chemical toxins.",
+      "connection": "Downstream treatment plants in the Cedar River Basin already spend millions scrubbing nitrates while summer algae blooms close lakes. Faster microbial confirmation when illness hits town clinics gives Hanna Lindholm sharper public urgency — and risks deepening grower pushback if farmers feel blamed before harvest.",
+      "question": "How does a basin meeting shift when downstream towns arrive with same-week microbial evidence after a summer lake closure?",
       "sourceIds": [
         "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
         "trend:applied-ai-agents:multimodal-agents-2030"

@@ -1,9 +1,177 @@
 {
   "schema": "future-forge.considerations-review/v1",
   "themes": {
+    "ag": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (3 cards edited: removed maternal-remote-monitor-2028 misuse on spray drift, tightened engineered carbon-removal framing, clarified microbial sequencing scope)."
+    },
+    "ageing": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: deduplicated Basel/Valley and Bayside/Suncrest shifts, removed precision-fermentation-2028 stretch to drug carriers, replaced Valley quantum card)."
+    },
+    "air": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted C5-02 tightening (1 card edited: separated supervised maternal escalation signs from telehealth smoke follow-ups in Highland Valley)."
+    },
+    "alzheimer": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: removed unstated quantum encryption/unbreakable phrasing, broke C1-15 shift template, broke 3-card late-window limit stack)."
+    },
+    "amr": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: removed maternal-remote-monitor-2028 misuse on sepsis card, dropped unrelated quantum/fusion pairings, reframed Kano border alert scope)."
+    },
+    "asteroid": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: re-angled Osaka reunification portals per C1-07 and tightened Pasadena quantum-link-trials-bypass-public-comms connection wording)."
+    },
+    "automation": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: replaced Toronto quantum-hosting closer and Bologna programmable-matter stretch)."
+    },
+    "cancer": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: removed unstated quantum security/unhackable claims in Midlands, broke C1-15 shift template and stacked quantum card in Toronto)."
+    },
+    "chem-bio": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (5 cards edited: removed teleport-never-2036, removed unhackable phrasing in Rotterdam, dropped unused hydrogen source, fixed ClearStrand synthesis leap and C1-14 Boston siting)."
+    },
+    "child": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: removed maternal-remote-monitor-2028 misuse in Mwanza pediatric clinic, fixed C1-03 harvest-migration framing, replaced Sylhet closer, deduplicated Mwanza headline)."
+    },
+    "cities": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted C1-10 revision (1 card edited: reframed Omonia night-heat averages away from water benchmark phrasing)."
+    },
+    "climate": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (5 cards edited: narrowed Juniper Wells maternal-remote-monitor-2028 strictly to pregnant residents, dropped unused urban-air-mobility source, added shared-response-funds upside, fixed C1-08 Permian headline and dropped digital-twin stretch)."
+    },
+    "coord": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: reduced crypto-civic-rails-2028 from 7x to 4x, removed teleport-never-2036 from African Medicines hub)."
+    },
+    "eco": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: aligned Everglades pathogen-seq-hours-2027 to waterborne/wildlife disease and grounded gene-therapy-access-2028 in mobile outbreak-response vans)."
+    },
+    "education": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: replaced Kakuma quantum closer, Kilolo/Sylhet orbital/programmable-matter closers per C1-06, and Sylhet eVTOL packet-drop mismatch)."
+    },
+    "energy-access": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (1 card edited: swapped precision-fermentation-2028/alt-protein-parity-2029 off Kigoma maize-milling card onto shared-response-funds-2030 and global-early-warning-mesh-2032)."
+    },
+    "fgm": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: narrowed Banjul fermentation protein scope, separated non-consumable fittings in Garissa, softened declarative headlines)."
+    },
+    "food": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (7 cards edited: scoped Lagos maternal-remote-monitor-2028 strictly to maternal anemia, cleaned Lagos/Mekong/Tamale source stretches, fixed C1-04 Mekong and C1-13 Tamale echoes)."
+    },
+    "genocide": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (5 cards edited: replaced Kivu orbital-cloud strawman, fixed Darfur eVTOL scope, tightened Osh agi-labs/quantum/privacy-proofs cards)."
+    },
+    "homeless": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: switched Southside ER-bill card off maternal-remote-monitor-2028, replaced Downtown quantum, Riverward programmable-matter, and Southside fusion closers)."
+    },
+    "infectious": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (1 card edited: replaced maternal-remote-monitor-2028 with wearable-continuous-care-2029 on Recife mild-dengue card)."
+    },
+    "maternal": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: replaced Kasese nanobot/fusion closer and C1-05 Kurigram marine-power card)."
+    },
+    "memory": {
+      "status": "approved",
+      "notes": "Phase D approved clean (0 blocking defects; 4 Quests, 48 Considerations)."
+    },
+    "mental": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (3 cards edited: replaced brain-upload-never-2036 and orbital-data-centers-2035 stretches, broke C4-01 4/4 pos-12 hype monotony to 1/4)."
+    },
+    "mideast": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: aligned pediatric transfer secondary sources, trimmed Blue Line programmable-matter tag, narrowed Haifa-Irbid food-processing sensor scope)."
+    },
+    "misinfo": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (8 cards edited: rebalanced Sacramento opportunities, separated Lahore Urdu cards, tightened Warsaw/Sacramento agi-labs and secondary sources, fixed C1-11 Kochi mesh headline)."
+    },
+    "nuclear": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (3 cards edited: fixed Hotline orbital-compute/cables conflation, replaced agile-microfactories-2031 slot, reworked C1-14 Joint Missile-Warning polar storm card)."
+    },
+    "poverty": {
+      "status": "approved",
+      "notes": "Phase D approved clean (0 blocking defects; 4 Quests, 48 Considerations)."
+    },
+    "radicalization": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: tightened Sheffield neuromorphic/agi-labs cards, replaced Eastern Ohio agi-labs card, rewrote second-person residency-ID question)."
+    },
+    "refugees": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (3 cards edited: replaced Thessaloniki quantum-link unbreakable claim, dropped Kora Valley teleport-never-2036, re-angled C1-09 Goma staging congestion)."
+    },
+    "reproductive": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (3 cards edited: C1-01 Cusco card renamed local-spares-keep-screening-gear-alive, Midlands pathogen-seq-hours-2027 stretch fixed, and Recife quantum-privacy-hype-misses-real-leaks stripped of 'unhackable'/'exotic encryption' claims)."
+    },
+    "rogue-si": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revision (Geneva quantum-links-reach-only-elite-capitals updated for C1-15 and stripped of unstated 'encrypted' wording on quantum-internet-2034)."
+    },
+    "rural-roads": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (5 cards edited: rebalanced late-horizon opportunities across Kigoma/Oaxaca/Batanes/Trishuli, fixed C1-09 Kigoma transfer-yard framing and Trishuli modular-shelter scope)."
+    },
+    "sanitation": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (1 card edited: dropped unused neuromorphic-edge-2033 and rewrote leading question in Gulu girls' day schools)."
+    },
+    "short-termism": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: fixed C1-02 Machakos digital-ID framing, trimmed Machakos cultured-meat wording/source, deduplicated Pittsburgh SMR and alloys cards)."
+    },
+    "slavery": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (2 cards edited: trimmed Amman agi-labs-2029 tag and Rotterdam medical-swarm clause)."
+    },
+    "smoking": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (3 cards edited: dropped Maple Court nano-swarm stretch, swapped Kibera border-alert source, fixed C1-12 Gdansk headline)."
+    },
+    "totalitarianism": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (20 cards edited: removed all 15 capitalized raw pressure-label leaks, fixed Caracas telemedicine spreadsheet stretch and open-robotics tags, added Urban Civic Rights Watch opportunity, rewrote C1-15 Caracas endpoint framing and tightened quantum-internet-2034 wording)."
+    },
+    "waste": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (1 card edited: reframed Agbogbloshie shared-response-funds-2030 to toxic-site remediation/relief pools)."
+    },
     "water": {
       "status": "approved",
       "notes": "Phase B pilot approved as Phase C benchmark (4 Quests, 48 Considerations)."
+    },
+    "weather": {
+      "status": "approved",
+      "notes": "Phase D approved clean (0 blocking defects; 4 Quests, 48 Considerations)."
+    },
+    "women": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted revisions (4 cards edited: replaced Dodoma and Dhaka quantum unbreakable-security claims, dropped stray modular-shelter-2030 ID, replaced Dodoma eVTOL mapping mismatch)."
+    },
+    "women-stem": {
+      "status": "approved",
+      "notes": "Phase D approved after targeted C5-01 revision (1 card edited: swapped Stuttgart off quantum-internet-2034 onto quantum-niche-2032 and ai-scientific-discovery-2030)."
     }
   }
 }

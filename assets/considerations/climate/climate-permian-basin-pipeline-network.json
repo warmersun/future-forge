@@ -32,7 +32,7 @@
       "id": "satellite-uplinks-watch-unmanned-valves",
       "revealFrom": 2026,
       "revealUntil": 2029,
-      "headline": "Remote wellheads could send leak alerts without waiting on fiber or trucks.",
+      "headline": "Unmanned valve sites could ping methane spikes long before twice-yearly truck rounds.",
       "shift": "Lower-cost satellite IoT uplinks and clearer community radio-mesh rules let isolated field instruments phone home short status alerts across empty regions, though subscription fees and hardware upkeep still decide longevity.",
       "connection": "Invisible methane plumes in West Texas often pour uninterrupted for months because unmanned pads lack broadband links. Continuous fence-line reporting could close the six-month gap between Jordan's manual truck sweeps — if operators and orphan-well funds agree on who pays for upkeep.",
       "question": "On an abandoned wellhead with no active owner, who keeps paying the data link bill after the first alert fires?",
@@ -109,12 +109,11 @@
       "revealFrom": 2030,
       "revealUntil": 2033,
       "headline": "Plume-rate models could flag fines faster than crews confirm broken hatches.",
-      "shift": "AI-assisted scientific workflows and partial operational twins generate emission-rate estimates faster than physical field teams can validate them, leaving courtroom proof tied to verified ground measurements.",
+      "shift": "AI-assisted scientific workflows propose models and emission-rate estimates faster than field teams can verify them, leaving wet-lab and on-site ground checks as the bottleneck for proof that holds up.",
       "connection": "Small West Texas operators already contest penalty bills when estimates lack rapid, site-specific proof. As wind-plume models estimate massive methane losses remotely, Jordan Hale risks seeing legal challenges freeze repairs whenever shifting desert gusts make model math disagree with handheld meters.",
       "question": "When a wind model and a handheld sniffer disagree on leak size, how fast must repairs happen before lawyers settle the number?",
       "sourceIds": [
-        "trend:ai-evidence-workflows:ai-scientific-discovery-2030",
-        "trend:district-operational-twins:digital-twin-city-2031"
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
       ]
     },
     {

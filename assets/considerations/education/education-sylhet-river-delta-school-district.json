@@ -135,12 +135,12 @@
       "id": "air-drops-cannot-replace-local-coaching",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Rare supply flights might land dry packets without holding teens in class.",
-      "shift": "Aerial corridors remain narrow and mostly medical or VIP, while uneven power, bandwidth, and coaching costs keep abundant computing out of reach for low-income areas.",
-      "connection": "Sealed lesson bundles dropped onto cut-off Sylhet river islands solve a paper problem for a week, not the underlying economic strain. Older students who cannot afford mobile data or dry transport still face strong pressure from household budgets to take informal monsoon wages unless steady human check-ins keep them anchored to school.",
-      "question": "When a waterproof packet lands on an island dock, what else has to be waiting there so a teenager actually opens it?",
+      "headline": "Automated packet runs cannot hold Sylhet teens in class without human check-ins.",
+      "shift": "Through the late 2020s, bounded automated delivery and study tools still rely on accountable people to handle exceptions, while uneven power, bandwidth, and coaching costs keep abundant computing out of reach for low-income districts.",
+      "connection": "Even when sealed lesson bundles reach cut-off Sylhet river islands during monsoon closures, paper alone cannot offset two months of lost teacher guidance. Older students who lack mobile data or boat fare face steady pressure to leave school for informal monsoon wages unless local mentors and community radios keep checking in week after week.",
+      "question": "When a waterproof lesson bundle reaches a flooded island dock, what else has to be waiting there so a teenager actually stays enrolled?",
       "sourceIds": [
-        "trend:fixed-route-flight:urban-air-mobility-2033",
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
         "universal-basic-compute-2031"
       ]
     },
@@ -148,13 +148,13 @@
       "id": "miracle-building-talk-delays-mundane-repairs",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Talk of self-healing walls or space clouds could stall ordinary flood proofing.",
-      "shift": "Programmable city-scale materials and orbital data centers remain speculative marketing rather than practical infrastructure, even while real construction materials and terrestrial networks improve gradually.",
-      "connection": "Farhana's 28 village schools lose six to eight weeks every monsoon to soaked supplies, knocked-out towers, and rising family debt. Chasing dazzling stories about futuristic self-healing classrooms or space-based cloud computing delays ordinary elevated floors, waterproof cases, and teacher check-in budgets that save real terms today.",
-      "question": "What gets postponed along the Sylhet delta whenever planners hold out for a breakthrough material instead of funding raised floors now?",
+      "headline": "Moisture-resistant coatings still face brutal monsoon tests across delta classrooms.",
+      "shift": "AI-assisted screening shortlists tougher waterproof coatings and housings faster than labs can verify field life, while ultra-low-power sensing chips run narrow humidity and water-level monitors on tiny batteries. Real-world wet-season durability lags well behind vendor data sheets.",
+      "connection": "Farhana Akter's 28 village schools lose supplies to six to eight weeks of standing floodwater and relentless delta humidity every year. Better-sealed cases and low-power dampness alerts could stretch shared audio kits across multiple monsoons — yet if district budgets buy untested coatings without multi-season trials or replacement reserves, gear still fails mid-term.",
+      "question": "When suppliers promise monsoon-proof cases built from faster lab screening, who pays when seals fail halfway through July's floods?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:programmable-matter-2036",
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:local-inference:neuromorphic-edge-2033"
       ]
     }
   ]

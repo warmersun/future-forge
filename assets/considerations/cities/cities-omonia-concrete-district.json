@@ -96,7 +96,7 @@
       "id": "private-indoor-counts-win-renter-trust",
       "revealFrom": 2029,
       "revealUntil": 2032,
-      "headline": "Anonymous indoor heat logs could unlock access to reluctant rentals.",
+      "headline": "Block-wide night-heat averages could expose deadly flats without naming tenants.",
       "shift": "On-device aggregation lets environmental sensors share block-level temperature extremes without exposing household occupancy or daily routines. Residents still must agree to what sits inside their homes.",
       "connection": "Top-floor flats in Omonia trap the worst nighttime heat, yet tenants and small shopkeepers may reject city heat monitors if they fear occupancy checks or landlord retaliation. Publishing aggregated block curves could reveal deadly pockets while respecting household privacy.",
       "question": "What keeps a landlord from ignoring dangerous heat readings once block data stops naming specific flats?",

@@ -142,9 +142,9 @@
       "id": "quantum-privacy-hype-misses-real-leaks",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Headlines about quantum-safe networks ignore where teen privacy actually breaks.",
-      "shift": "Limited quantum-networking trials leave research labs for point-to-point links, while city-scale backbones stay frontier infrastructure far from everyday consumer apps.",
-      "connection": "Reports about unhackable future networks can reassure officials that digital privacy is handled automatically. Inside Recife, real leaks still happen on ordinary shared family devices, commercial ad trackers, and loud clinic check-in desks — long before exotic encryption ever touches a teenager's health question.",
+      "headline": "Headlines about quantum-link trials ignore where teen privacy actually breaks.",
+      "shift": "Limited quantum-networking trials leave research labs for point-to-point links between prepared research sites, while city-scale backbones stay frontier infrastructure far from everyday consumer apps.",
+      "connection": "Oversold stories about early point-to-point quantum-link trials between prepared research sites can distract officials into treating digital privacy as solved by lab hardware. Inside Recife, real leaks still happen on ordinary shared family devices, commercial ad trackers, and loud clinic check-in desks — far removed from distant research links.",
       "question": "When future network security dominates policy talk, who keeps guarding the ordinary everyday places where teen privacy actually leaks?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034"

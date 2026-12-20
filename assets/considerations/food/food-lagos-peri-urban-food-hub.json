@@ -31,9 +31,9 @@
       "id": "maternal-monitors-spotlight-iron-gaps",
       "revealFrom": 2026,
       "revealUntil": 2029,
-      "headline": "Remote clinic kits could turn childhood anemia into a louder supply crisis.",
-      "shift": "As supervised maternal monitors and hybrid telehealth spread through busy clinics, health staff track iron deficits and growth dips earlier and more consistently across low-income neighborhoods.",
-      "connection": "Lagos clinics already report worsening childhood stunting as families stretch plain starch meals without eggs, fish, or beef. Sharper monitoring data could push state health budgets to back affordable peri-urban protein hubs — instead of treating malnutrition only in emergency wards.",
+      "headline": "Remote maternal monitors could turn pregnancy iron gaps into a louder food crisis.",
+      "shift": "Supervised home maternal monitors give clinics clearer tracking of pregnancy warning signs and maternal anemia between visits, while hybrid telehealth expands broader household and childhood nutrition follow-up across low-income neighborhoods.",
+      "connection": "Lagos clinics already report worsening maternal anemia and childhood stunting as families stretch plain starch meals without eggs, fish, or beef. Sharper monitoring data from pregnancy programs and telehealth visits could push state health budgets to back affordable peri-urban protein hubs — instead of treating malnutrition only in emergency wards.",
       "question": "When clinic data links missed protein straight to maternal anemia, does nutrition win transport and power priority?",
       "sourceIds": [
         "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
@@ -148,12 +148,11 @@
       "id": "miracle-food-claims-test-public-patience",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Frontier tech promises might distract donors from ordinary stew affordability.",
-      "shift": "Even late in the decade, nanoscale tool breakthroughs stay niche and fusion power remains research-only rather than becoming cheap municipal energy for everyday food processing.",
-      "connection": "Lagos families cannot feed growing children on decade-away promises of effortless abundance while eggs and beef stay out of reach. Steady investment in safe byproduct fermentation, reliable local mills, and culturally familiar taste still decides whether malnutrition falls on street corners.",
-      "question": "When big headlines promise effortless future power or miracle sensors, who defends the budget for affordable nutrition this rainy season?",
+      "headline": "Distant fusion-energy promises won't cut power bills for Lagos food hubs today.",
+      "shift": "Even late in the decade, commercial fusion stays research-only rather than becoming cheap municipal power for everyday fermentation tanks or grain mills, leaving off-grid food processors tied to solar, batteries, and diesel.",
+      "connection": "Lagos families cannot wait on decade-away promises of cheap abundant energy to power peri-urban micro-breweries while eggs and beef stay out of reach. Steady investment in solar-backed byproduct fermentation, reliable local mills, and culturally familiar taste still decides whether malnutrition falls on street corners.",
+      "question": "When big headlines promise effortless future power, who defends the budget for affordable nutrition and solar tanks this rainy season?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
         "trend:emerging-energy-limits:fusion-not-yet-2036"
       ]
     }

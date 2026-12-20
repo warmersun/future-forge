@@ -121,13 +121,12 @@
       "revealFrom": 2031,
       "revealUntil": 2034,
       "headline": "Harbor traffic models could isolate suspect lots without freezing quays.",
-      "shift": "Partial district operational twins assist traffic and disruption planning, while geofenced shuttles expand on mapped loops and heavy fleets run niche hydrogen pilots — though full live twins remain partial and political.",
+      "shift": "Partial district operational twins assist traffic and disruption planning, while geofenced shuttles expand on mapped loops — though full live twins remain partial and political.",
       "connection": "Rotterdam's port throughput rule leaves little room for bottlenecks when inspectors divert a container. Linking partial harbor models with mapped yard loops lets terminals route flagged chemical loads straight into side inspection bays while keeping thousands of legitimate industrial shipments moving past.",
       "question": "When a dockside model recommends routing a suspect drum aside, which terminal operator agrees to give up scarce yard space?",
       "sourceIds": [
         "trend:district-operational-twins:digital-twin-city-2031",
-        "trend:mapped-autonomy:geofenced-shuttles-2028",
-        "trend:emerging-energy-limits:hydrogen-buses-2029"
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
       ]
     },
     {
@@ -136,7 +135,7 @@
       "revealUntil": 2035,
       "headline": "Quantum security pilots will not fix forged dock paperwork anytime soon.",
       "shift": "Limited point-to-point quantum links leave research labs and hosted quantum partners handle specialist materials or optimization workloads — neither scales into ordinary municipal or customs infrastructure.",
-      "connection": "Port boards hearing about unhackable quantum links between agency headquarters may be tempted to treat future encryption as a cure for chemical diversion. Meanwhile, Nadia's real vulnerability stays physical on the quay: mislabeled drums, shell buyers, and stolen manifests long before data hits a fiber trunk.",
+      "connection": "Port boards hearing about specialized point-to-point quantum link trials between headquarters labs may be tempted to treat future encryption as a cure for chemical diversion. Meanwhile, Nadia's real vulnerability stays physical on the quay: mislabeled drums, shell buyers, and stolen manifests long before data hits a fiber trunk.",
       "question": "If the weakest link in precursor control is a forged bill of lading at a small broker, how much does quantum networking change on the pier?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034",
@@ -147,13 +146,13 @@
       "id": "cargo-stays-physical-despite-sensor-hype",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Verifying drums stays gritty physical work with no sci-fi shortcuts.",
-      "shift": "Cargo movement stays strictly physical with no teleportation shortcuts, and while nanoscale tools sharpen real industrial sensors, autonomous scanning swarms remain speculative fiction.",
-      "connection": "Even in the mid-2030s, every restricted phosphorus shipment crossing Rotterdam still weighs tons and rides on steel hulls. Reliable trace-marker sensors help inspectors work faster, yet honest trade protection still hinges on disciplined sampling, trained chemists, and clear end-user accountability.",
-      "question": "When every shipment stays stubbornly physical, which human checkpoint at Rotterdam matters most for catching real diversion?",
+      "headline": "Trace-marker sensors and niche heavy fleets change dockside checks gradually.",
+      "shift": "Nanoscale tools sharpen industrial line sensors while autonomous scanning swarms stay speculative; meanwhile, hydrogen heavy-fleet trials stay niche behind battery trucks on mapped port loops.",
+      "connection": "Across Rotterdam's chemical berths, Nadia Vermeer's team may gain steadier trace-marker sensors at drum sampling bays without waiting on speculative swarm tech. At the same time, mixed electric and pilot hydrogen drayage fleets add new hazardous-cargo rules inside dockside inspection lanes alongside routine phosphorus checks.",
+      "question": "As berth sensors sharpen and heavy port trucks diversify, which physical sampling step still catches a mislabeled drum first?",
       "sourceIds": [
-        "trend:specialist-quantum:teleport-never-2036",
-        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
+        "trend:emerging-energy-limits:hydrogen-buses-2029"
       ]
     }
   ]

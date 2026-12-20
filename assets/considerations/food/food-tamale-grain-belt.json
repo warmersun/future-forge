@@ -45,10 +45,10 @@
       "id": "clinic-testing-flags-mold-toxins-sooner",
       "revealFrom": 2027,
       "revealUntil": 2029,
-      "headline": "Rural clinics could link seasonal gut illness to damp grain much faster.",
-      "shift": "As faster clinic pathogen sequencing and hybrid remote consults shorten how long equipped health teams wait to trace foodborne and fungal contamination outbreaks, alerts may point toward spoiled grain lots weeks earlier than in past seasons.",
-      "connection": "Woven sacks in Northern Ghana let night humidity feed mold and spoilage long before kernels turn visibly green. Faster clinic links could protect families during lean-season hunger — yet public warnings could also crash local prices overnight for every cooperative sharing a depot.",
-      "question": "When a clinic traces an outbreak back to stored grain, who absorbs the loss of the condemned sacks before lean season?",
+      "headline": "Rural clinics could confirm foodborne and fungal pathogens days sooner.",
+      "shift": "Shorter pathogen sample-to-sequence turnaround at equipped clinics and hybrid remote consults help health teams confirm infectious foodborne or fungal pathogens faster — though sequencing does not directly measure dissolved chemical mycotoxins like aflatoxin.",
+      "connection": "Woven sacks in Northern Ghana let night humidity foster spoilage and fungal growth weeks before lean season. Faster clinic confirmation of linked infectious illness could alert villages sooner while underscoring why direct grain-moisture and chemical-toxin checks still matter at the depot.",
+      "question": "When a clinic confirms fungal or foodborne illness sooner, who absorbs the loss of suspected sacks before lean season?",
       "sourceIds": [
         "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
         "telemedicine-default-2028"
@@ -112,7 +112,7 @@
       "headline": "Young co-op members could learn depot upkeep without moving south to cities.",
       "shift": "Where hybrid tutoring spreads, rural residents can practice equipment maintenance, solar care, and bookkeeping close to home — though formal certification, stable electricity, and mobile data fees still limit who finishes.",
       "connection": "Off-grid rules in the Tamale Grain Belt leave depots vulnerable whenever equipment depends on scarce traveling mechanics. Homegrown trainees could keep simple solar gear and storage seals running year-round — if cooperative margins pay enough to keep skilled youth in the village.",
-      "question": "What keeps a newly trained young technician at a Tamale grain shed instead of taking a city job in Accra?",
+      "question": "Can a Tamale grain depot share drying-season fees fast enough to pay a certified repair apprentice year-round?",
       "sourceIds": [
         "education-ai-tutor-2027",
         "universal-basic-compute-2031"

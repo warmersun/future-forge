@@ -121,10 +121,10 @@
       "id": "air-taxis-wont-lower-rice-freight",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "Medical air-corridor buzz won't lower ferry markups on rice, fuel, or staples.",
-      "shift": "Even as restricted eVTOL corridors run rare VIP and hospital transfers elsewhere, passenger-scale air mobility remains expensive and limited — keeping everyday bulk goods tied to ships, barges, and roads.",
-      "connection": "Small urgent vials might ride a light aerial link across rough Batanes straits, yet two thousand residents still face triple markups on bulk fuel, rice, and building supplies when cargo ferries stall. Confusing emergency air headlines with affordable island supply leaves everyday poverty untouched.",
-      "question": "If urgent medicine flies in above rough surf, what still fixes the isolation tax on heavy food and fuel?",
+      "headline": "Restricted medical air links could cut urgent insulin waits during typhoon halts.",
+      "shift": "Even as eVTOL passenger fleets stay rare and costly, restricted medical air corridors along controlled routes open a narrow lifeline for urgent hospital transfers and small critical vials when rough weather cuts surface crossings.",
+      "connection": "During three-week ferry cancellations, Elena Bautista's toughest nights involve empty insulin shelves for two thousand outer-island residents. Emergency air transfers could close life-threatening gaps between calm windows — even while heavy rice, fuel, and building supplies remain tied to cargo ferries and triple isolation markups.",
+      "question": "If restricted medical flights save urgent patients during typhoon cutoffs, what still eases the ferry tax on everyday rice and fuel?",
       "sourceIds": [
         "trend:fixed-route-flight:urban-air-mobility-2033"
       ]

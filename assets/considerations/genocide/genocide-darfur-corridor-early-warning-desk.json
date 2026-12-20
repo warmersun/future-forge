@@ -134,10 +134,10 @@
       "id": "air-mobility-hype-skips-border-corridors",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Electric air-corridor news focuses on rich hubs, not dusty borderlands.",
-      "shift": "Even as denser solid-state batteries scale past pilots, electric air-mobility corridors stay limited to rare medical and VIP routes in well-funded cities — capital-heavy options that rarely reach remote crisis zones.",
-      "connection": "Humanitarian desks along the Chad border often face outside hopes that next-generation aircraft will cheaply close cloud-covered blind spots over Darfur. In practice, high costs and tight operating limits leave isolated districts waiting on basic satellite passes, local scouts, and affordable ground gear.",
-      "question": "Which practical warning upgrades stay underfunded while partners wait for expensive aircraft built for wealthy metro corridors?",
+      "headline": "Medical air corridors stay concentrated in rich hubs, not dusty borderlands.",
+      "shift": "Even as denser solid-state batteries scale past pilots, electric air-mobility corridors remain limited to rare medical transfer and VIP routes in well-funded cities — capital-heavy options that rarely reach remote crisis zones.",
+      "connection": "Emergency evacuations and urgent medical referrals between Darfur settlements and Chad clinics cannot count on next-generation passenger aircraft bypassing washed-out routes. High capital costs and tight operating limits leave displaced families and border watch teams dependent on ground roads, basic vehicles, and local dispatch.",
+      "question": "Which basic road-ambulance and vehicle-repair upgrades stay underfunded when partners focus on air corridors built for wealthy metro hospitals?",
       "sourceIds": [
         "trend:fixed-route-flight:urban-air-mobility-2033",
         "trend:storage-deployment:solid-state-battery-2031"

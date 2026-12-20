@@ -72,12 +72,11 @@
       "revealFrom": 2028,
       "revealUntil": 2031,
       "headline": "Open medical models could translate scans faster yet leave liability unresolved.",
-      "shift": "Stronger open-weight models improve local-language clinical drafts and synthetic data supports rare-condition training, though real patient validation cohorts and clear liability rules remain mandatory.",
+      "shift": "Stronger open-weight models improve local-language clinical drafting aids, though local medical validation and clear liability rules remain mandatory before relying on translated records.",
       "connection": "Incompatible hospital software across the Levant often leaves receiving surgeons missing lab histories, forcing sick children through repeated blood draws and scans after long waits. Faster translated handoff notes could close routine record gaps for Dr. Haddad's team — provided receiving hospitals legally accept and verify those summaries.",
       "question": "Who carries responsibility if a translated discharge note drops a critical pediatric allergy or dosing detail at handoff?",
       "sourceIds": [
-        "trend:clinical-ai-validation:open-source-medical-ai-2029",
-        "trend:clinical-ai-validation:synthetic-data-clinics-2029"
+        "trend:clinical-ai-validation:open-source-medical-ai-2029"
       ]
     },
     {
@@ -98,12 +97,11 @@
       "revealFrom": 2029,
       "revealUntil": 2032,
       "headline": "Chronic-care wearables could turn some follow-up drives into remote check-ins.",
-      "shift": "Hospitals adopt supervised supply robots inside wards while chronic-care teams expand wearable monitoring with human clinic escalation, still far short of autonomous diagnosis.",
+      "shift": "Chronic-care teams expand continuous wearable monitoring with human clinic escalation for follow-up care, still far short of autonomous diagnosis across every condition.",
       "connection": "After major cardiac surgery or ongoing cancer cycles, families often repeat exhausting border crossings just for routine vital checks. Supervised chronic-care tracking back home could alert Nadia's partner surgeons earlier when a child needs attention — saving fragile trips for families with stable chargers and data links.",
       "question": "When a remote monitor triggers an urgent escalation at night, how does that guarantee an open crossing lane by morning?",
       "sourceIds": [
-        "trend:clinical-remote-monitoring:wearable-continuous-care-2029",
-        "trend:supervised-service-robotics:robot-care-assist-2029"
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
       ]
     },
     {

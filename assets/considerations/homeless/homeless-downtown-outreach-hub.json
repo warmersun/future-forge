@@ -140,13 +140,13 @@
       "id": "quantum-privacy-hype-misses-daily-gaps",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Futuristic encryption news does little for stolen wallets or missed calls.",
-      "shift": "Limited point-to-point quantum links begin leaving research labs for specialized trials, yet city-scale entanglement backbones remain far from ordinary municipal services. Practical privacy still rides on plain consent rules, backups, and access controls.",
-      "connection": "At Toronto's Downtown Outreach Hub, residents lose housing spots over mundane breaks — stolen backpacks, clunky paper renewals, and agencies that refuse to talk — not exotic eavesdroppers. Chasing headlines about unbreakable future networks distracts from the everyday revocable consent promise Nadia makes across her desk.",
-      "question": "When headlines spotlight exotic encryption, who keeps attention on the ordinary consent promise a resident relies on today?",
+      "headline": "Faster document recovery still hinges on revocable consent across ten desks.",
+      "shift": "Supervised multimodal agents handle document scanning and form routing inside controlled offices, while ultra-low-power edge chips appear in narrow low-battery status devices. Open-world access and strict privacy governance remain the real gatekeepers.",
+      "connection": "At Toronto's Downtown Outreach Hub, Nadia Patel watches clients lose vouchers when stolen backpacks erase paper files. Controlled-desk document tools could rebuild missing packets faster and low-power beacon reminders could flag expiring deadlines — yet under strict client consent rules, every shortcut fails if a shared kiosk or unapproved lookup exposes a veteran's shelter history.",
+      "question": "When faster document tools help rebuild a stolen packet, who holds the switch to revoke every agency's view the moment a client withdraws consent?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034",
-        "trend:specialist-quantum:quantum-niche-2032"
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:applied-ai-agents:multimodal-agents-2030"
       ]
     }
   ]

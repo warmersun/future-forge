@@ -7,13 +7,13 @@
       "id": "faster-assays-still-wait-on-experts",
       "revealFrom": 2026,
       "revealUntil": 2027,
-      "headline": "Faster clinic lab runs could shrink wait times while diagnostic judgment stays scarce.",
-      "shift": "Equipped clinics can process biological samples faster than before, yet human specialists remain the honest bottleneck for interpreting complex findings and guiding high-stakes care decisions.",
-      "connection": "At the Midlands Women's Pain Registry in Birmingham, patients average seven years and ten doctor visits before endometriosis is confirmed. Quicker lab turnaround helps research clinics test candidate saliva or blood samples faster — yet primary doctors still struggle to read ambiguous results without clear specialist guidance.",
-      "question": "Once a clinic lab returns sample data in hours, who helps a busy GP decide whether pelvic pain warrants urgent referral?",
+      "headline": "Assisted clinic intake may speed triage while diagnostic judgment stays scarce.",
+      "shift": "Narrow on-device checklists and supervised clinical assistants can help clinics organize intake notes and sample logistics faster without cloud waits. Even so, human specialists remain the honest bottleneck for interpreting ambiguous findings and guiding high-stakes care decisions.",
+      "connection": "At the Midlands Women's Pain Registry in Birmingham, patients average seven years and ten doctor visits before endometriosis is confirmed. Quicker intake and sample-routing tools help research clinics track symptom histories alongside candidate saliva or blood test workflows — yet primary doctors still rely on specialist judgment before reading complex pelvic-pain evidence.",
+      "question": "Once clinic intake moves faster on-device, who helps a busy GP decide whether ambiguous pelvic pain warrants urgent referral?",
       "sourceIds": [
-        "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027",
-        "trend:applied-ai-agents:supervised-autonomy-default-2027"
+        "trend:applied-ai-agents:supervised-autonomy-default-2027",
+        "trend:local-inference:edge-inference-2027"
       ]
     },
     {

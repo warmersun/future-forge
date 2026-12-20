@@ -144,13 +144,13 @@
       "id": "offline-kiosks-outpace-quantum-security-promises",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Plain offline safety beats headline promises of unbreakable future links.",
-      "shift": "Ultra-low-power edge devices enter niche field monitoring while early quantum-networking trials stay confined to carefully prepared lab endpoints, far from everyday municipal or worker services.",
-      "connection": "Taslima's clinic does not lose cases to futuristic code-breaking; it loses them when plant cameras, badge readers, or leaky HR desks expose who filed a complaint. Modest, disconnected intake tools outside factory walls protect Dhaka stitchers far better than waiting on exotic security networks.",
-      "question": "Where does a worker's real exposure happen — inside encrypted math, or in plain sight walking past the supervisor's door?",
+      "headline": "Discreet battery alert buttons outside gates protect workers better than camera walls.",
+      "shift": "Ultra-low-power detector chips handle narrow local trigger events while sliding battery costs keep small off-grid clinic and transit fixtures powered through outages — avoiding the heavy wiring, cloud feeds, and video logs that carry high surveillance risk.",
+      "connection": "For Dhaka stitchers visiting Taslima Akter's clinic, exposure rarely begins with code-breaking; it happens walking past factory cameras, badge readers, or leaky HR rooms. Simple battery-backed status alerts and quiet clinic-door triggers outside plant walls lower the visibility of asking for help — though safe maintenance and clear response protocols still decide who answers.",
+      "question": "When off-factory clinic spaces run quiet, battery-powered alert triggers instead of monitored cameras, who keeps those devices maintained and trusted on night shifts?",
       "sourceIds": [
         "trend:local-inference:neuromorphic-edge-2033",
-        "trend:quantum-link-trials:quantum-internet-2034"
+        "trend:storage-deployment:battery-cost-slide-2028"
       ]
     }
   ]

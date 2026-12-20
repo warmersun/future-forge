@@ -144,12 +144,12 @@
       "id": "neuro-gadget-hype-distracts-from-human-hiring",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Classroom brain-sensing hype could siphon funds away from ordinary counseling.",
-      "shift": "Ultra-low-power chips enable narrow, quiet sensing devices in niches, yet exaggerated media claims about mind-reading or effortless mood fixes remain far from real public infrastructure. Procurement hype can still tempt decision-makers.",
-      "connection": "Facing relentless waitlist headlines, Eastside school boards could feel pressured to spend scarce dollars on flashy neuro-wellness gadgets pitched as quick fixes for teen anxiety. Investing in unproven mood-reading hardware would heighten privacy backlash while leaving twelve counselors stretched across nine thousand students.",
-      "question": "When a bold gadget promises to measure every student's mood, who defends the quieter budget for trusted human adults?",
+      "headline": "Clinical speech implants and tiny sensors pull school boards into different consent debates.",
+      "shift": "Narrow clinical speech and motor implants serve selected patients under specialist oversight, while ultra-low-power chips run small local detectors on coin-cell budgets — neither supports general consumer mood-sensing claims.",
+      "connection": "For Eastside students with severe speech or motor disabilities, clinical communication aids open real classroom access. Yet vendors pitching classroom 'mood-sensing' wearables borrow that medical glow to sell Tessa's school board unvalidated tracking across nine thousand teens, colliding head-on with student privacy rules and trust.",
+      "question": "When medical implants and classroom tracking wearables share the same vendor showcase, how does a school board draw a clear line between access aid and surveillance?",
       "sourceIds": [
-        "trend:restorative-bci:brain-upload-never-2036",
+        "trend:restorative-bci:bci-clinical-routine-2030",
         "trend:local-inference:neuromorphic-edge-2033"
       ]
     }

@@ -146,13 +146,13 @@
       "id": "orbital-cloud-talk-misses-rural-dialects",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Space-cloud headlines will not solve earthly power and dialect shortages.",
-      "shift": "Promotional claims about orbital data centers outpace reality, leaving almost all computing firmly on the ground where electricity, connectivity, and skilled local staff still govern who benefits.",
-      "connection": "Talk of effortless off-world computing can distract donors from the unglamorous realities keeping Kivu counter-warnings alive: dry batteries, rural FM reach, safe rest for elders, and translation work across a dozen local dialects. Grounded budgets remain the difference between timely calm and unchecked panic.",
-      "question": "When distant tech headlines promise effortless capacity, who defends the everyday budget for batteries, radio time, and tired translators?",
+      "headline": "Regional solar and lab AI gains may still skip off-grid Kivu stations.",
+      "shift": "Utility-scale solar paired with storage grows rapidly in leading regions and multimodal AI tools run inside supervised labs and warehouses, yet both advance unevenly and leave disconnected rural districts behind.",
+      "connection": "Even in the mid-2030s, booming regional power buildouts and supervised urban AI centers do not automatically reach eastern DRC hills. Keeping Kivu counter-warnings alive still depends on funding dry batteries, reliable FM airtime, safe rest for elders, and human translators across a dozen local dialects.",
+      "question": "When regional grids and city AI hubs expand faster than rural access, who defends everyday budgets for batteries, radio time, and tired translators?",
       "sourceIds": [
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
-        "universal-basic-compute-2031"
+        "trend:applied-ai-agents:multimodal-agents-2030",
+        "trend:solar-grid-scale:solar-meets-current-demand-2030"
       ]
     }
   ]

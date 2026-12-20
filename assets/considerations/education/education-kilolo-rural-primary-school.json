@@ -145,12 +145,13 @@
       "id": "space-cloud-talk-sidelines-dusty-roofs",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Promises of space-based clouds could distract donors from basic classroom fixes.",
-      "shift": "Speculative headlines about orbital data centers attract attention even as real computing remains grounded on terrestrial power grids, supply chains, and maintenance budgets.",
-      "connection": "Kilolo Primary still needs dust-proof shelves, shade, intact books, and reliable local power today so ten-year-olds do not leave primary school unable to read a simple story. Waiting on futuristic cloud infrastructure from far outside Tanzania risks postponing the unglamorous upkeep Grace's students need this term.",
-      "question": "When a distant headline promises effortless space-based clouds tomorrow, who defends the budget for sturdy shelves and books today?",
+      "headline": "Tougher dust-proof casings may enter catalogs while spare-parts budgets stay thin.",
+      "shift": "AI-accelerated materials screening brings heat- and wear-resistant polymers into supplier catalogs faster than field durability gets proven, while open-source hardware designs lower barriers to repairable maintenance gear. Procurement rules still determine whether small buyers can actually repair what they buy.",
+      "connection": "Under Kilolo Primary School's dusty, off-grid conditions, sixty-five students burn through fragile donated tablets within weeks. Tougher shells and documented open-design latches could finally extend classroom gear past a single term — yet Grace Mbeki's room still loses out whenever district grants pay for one-off boxed donations instead of repairable kits and spare shelves.",
+      "question": "When rugged, repairable classroom casings finally hit supply catalogs, what keeps rural Tanzanian schools stuck with sealed one-off donations?",
       "sourceIds": [
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+        "trend:supervised-service-robotics:open-source-robotics-2028",
+        "trend:ai-materials-screening:materials-design-ai-2029"
       ]
     }
   ]

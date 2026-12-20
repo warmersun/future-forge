@@ -20,12 +20,11 @@
       "revealFrom": 2026,
       "revealUntil": 2028,
       "headline": "Remote health records could turn spray-drift complaints into clinic patterns.",
-      "shift": "Hybrid remote consultations and supervised home maternal monitoring spread where mobile coverage holds, helping provincial doctors compare seasonal symptoms across scattered rural towns faster than paper clinic ledgers.",
-      "connection": "Heavier chemical passes against herbicide-resistant weeds already spark health complaints in villages bordering Sofia Benitez's soybean blocks. Clearer medical records linking respiratory or pregnancy concerns to spray weeks could speed up tougher local buffer rules before farms feel ready to switch away from spraying.",
+      "shift": "Hybrid remote consultations spread where mobile coverage holds, helping provincial doctors log and compare seasonal respiratory complaints across scattered rural towns faster than paper clinic ledgers.",
+      "connection": "Heavier chemical passes against herbicide-resistant weeds already spark health complaints in villages bordering Sofia Benitez's soybean blocks. Clearer medical records linking respiratory symptoms to spray weeks could speed up tougher local buffer rules before farms feel ready to switch away from spraying.",
       "question": "When nearby clinics start logging spray-week symptoms consistently, who gets brought into the argument first — growers, regulators, or applicators?",
       "sourceIds": [
-        "telemedicine-default-2028",
-        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+        "telemedicine-default-2028"
       ]
     },
     {
@@ -148,10 +147,10 @@
       "id": "carbon-buyers-test-soil-permanence-claims",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Strict carbon permanence rules could stall bridge money for soil rebuilding.",
-      "shift": "Engineered carbon-removal pilots expand slowly as buyers demand tougher permanence proof before paying out credits. Early offset promises stay smaller and more fragile than marketing brochures suggest.",
-      "connection": "Rebuilding living earthworm-rich Pampas soil takes seasons that indebted farms struggle to survive, and brokers sometimes pitch soil-carbon payments as an easy bridge. If buyers claw back or freeze payouts after one windy season disturbs thin crust, growers may abandon regenerative shifts right when erosion peaks.",
-      "question": "When rebuilding living topsoil takes four seasons but farm debt falls due in one, what bridge stops a Pampas grower from plowing bare again?",
+      "headline": "Strict permanence rules for engineered removal chill fragile farm offset offers.",
+      "shift": "Engineered carbon-removal pilots expand slowly as buyers demand strict durability proof. That scrutiny keeps offset markets in general small and skeptical of reversible credits, well short of brochure promises.",
+      "connection": "Rebuilding living Pampas topsoil takes seasons that indebted farms struggle to survive, and brokers sometimes pitch carbon offsets as an easy bridge. Because engineered-removal benchmarks set a high bar for permanence, voluntary buyers treat easily disturbed farm credits cautiously — leaving growers exposed when windy seasons hit.",
+      "question": "If permanence standards keep offset payouts small and slow, what bridge stops a Pampas grower from plowing bare when farm debt falls due?",
       "sourceIds": [
         "trend:engineered-removal-pilots:carbon-removal-2032"
       ]

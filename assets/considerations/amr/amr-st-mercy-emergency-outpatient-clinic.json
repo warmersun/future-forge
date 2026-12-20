@@ -72,11 +72,10 @@
       "revealFrom": 2028,
       "revealUntil": 2031,
       "headline": "Supervised home monitors might flag worsening patients before blind pills feel necessary.",
-      "shift": "As remote maternal kits and chronic-care wearable loops grow more routine, outpatient clinics gain ways to track rising risk between visits with human escalation. Device cost, false alarms, and uneven connectivity still narrow who gets covered.",
-      "connection": "Dr. Okafor worries that sending a truly septic patient home without broad-spectrum drugs can turn dangerous long before three-day lab cultures return. Home warning loops could give clinics a safety net for fragile patients — while piling new triage alerts onto an already stretched outpatient desk.",
+      "shift": "As continuous chronic-care wearable loops grow more routine, outpatient clinics gain ways to track rising risk trends between visits with human escalation. Device cost, false alarms, and uneven connectivity still narrow who gets covered.",
+      "connection": "Dr. Okafor worries that sending a high-risk chronic-care or fragile outpatient home without broad-spectrum drugs can turn dangerous long before three-day lab cultures return. Wearable follow-up loops could give clinics a safety net for vulnerable patients — while piling new triage alerts onto an already stretched outpatient desk.",
       "question": "If remote alerts arrive during an eighty-patient shift, who pauses seeing the queue in front of them to call the family at home?",
       "sourceIds": [
-        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028",
         "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
       ]
     },
@@ -150,12 +149,11 @@
       "revealFrom": 2033,
       "revealUntil": 2035,
       "headline": "Talk of futuristic cures could weaken patience for ordinary clinic testing.",
-      "shift": "Even as nanoscale sensors mature and lab networking trials widen between research sites, sensational claims about self-guided medical nanobots and instant breakthroughs remain years outside routine clinic care.",
+      "shift": "Even as nanoscale tools improve controlled sensors and lab materials, sensational claims about self-guided medical nanobots that clear infection on their own remain years outside routine clinic care.",
       "connection": "St. Mercy faces rising drug-resistant infections right now because patients and providers trade three days of waiting for a fast broad-spectrum script. Headlines promising effortless future fixes can sap hospital budgets and public patience for the plain discipline of testing before prescribing on every Lagos shift.",
       "question": "When families hear rumors of next-decade wonder cures, how does a doctor defend refusing an unnecessary pill today?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
-        "trend:quantum-link-trials:quantum-internet-2034"
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
       ]
     }
   ]

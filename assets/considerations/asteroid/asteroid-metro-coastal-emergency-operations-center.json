@@ -70,10 +70,10 @@
       "id": "portable-ids-reshape-shelter-access",
       "revealFrom": 2028,
       "revealUntil": 2031,
-      "headline": "Digital shelter check-ins could speed lines while locking out some residents.",
-      "shift": "Cities are piloting portable digital identities and modular crisis shelters together, promising faster service delivery where funding and trust hold. Yet design choices carry real risk of excluding people without phones, papers, or connectivity.",
-      "connection": "Osaka Bay pulls in millions of daily commuters, elderly residents, international tourists, and shift workers who may be miles from home when a 72-hour warning drops. Faster digital registration at temporary shelters helps reunite families and route supplies — unless rigid phone checks slow down panicked crowds or shut out older residents carrying dead handsets.",
-      "question": "Who gets pushed to the back of a shelter line when entry speeds up for people with charged phones and digital IDs?",
+      "headline": "Cross-ward reunification portals could sort airburst crowds — or strand dead-phone commuters.",
+      "shift": "Pairing modular crisis shelters with portable digital identities lets metro agencies track occupancy across dispersed recovery zones where trust and funding hold. Enrollment gaps and dead handsets still decide who gets routed smoothly between intact wards and damaged districts.",
+      "connection": "An Osaka Bay airburst leaves intact inland wards absorbing displaced commuters, school groups, and tourists whose homes or offices sit inside the shattered glass zone. Linked digital shelter rosters could reunite separated families across modular sites faster — yet strict app-based check-in gates risk stranding injured residents whose phones died or cracked in the shockwave.",
+      "question": "How do Osaka ward desks match separated families across glass-damaged and intact districts when half the crowd has no working screen?",
       "sourceIds": [
         "urban-digital-id-2030",
         "modular-shelter-2030"

@@ -146,13 +146,13 @@
       "id": "cheap-materials-hype-vs-repairable-basics",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Promises of self-healing goods could tempt buyers to keep tossing today's gear.",
-      "shift": "While AI-accelerated screening shortlists tougher alloys and coatings in labs, validation lags behind and futuristic programmable matter that repairs itself remains far off city streets.",
-      "connection": "Bologna's fight against electronic and textile waste faces a steady cultural headwind whenever shoppers expect next year's coated gadget or cheap garment to last forever or cost pennies to replace. Marco's guild still has to win trust through honest local durability, fair spare-parts access, and visible craft skill.",
-      "question": "When headlines promise effortlessly durable goods tomorrow, who reminds neighbors that ordinary repair keeps today's streets alive?",
+      "headline": "Faster lab alloys still lag real-world wear — giving repairers an edge in trust.",
+      "shift": "AI-accelerated materials screening and automated experiment shortlists move new alloys, coatings, and composites into pilot runs faster, yet field testing under messy daily wear remains the slow bottleneck before anyone knows what genuinely lasts.",
+      "connection": "As giant retail chains cycle trendy, thinly validated gadgets and fabrics into Bologna homes overnight, neighborhood repairers and tailors in Marco Ferretti's guild see firsthand which coatings peel and which fasteners snap after six months of ordinary use. That street-level durability knowledge gives small shops credible standing when recommending repairable goods over disposable bargains.",
+      "question": "As lab-screened coatings and alloys hit retail shelves faster, who turns real repair-bench failure records into trusted buying advice for Bologna neighbors?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:programmable-matter-2036",
-        "trend:ai-materials-screening:materials-design-ai-2029"
+        "trend:ai-materials-screening:materials-design-ai-2029",
+        "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
       ]
     }
   ]

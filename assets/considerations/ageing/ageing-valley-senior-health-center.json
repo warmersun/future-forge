@@ -46,7 +46,7 @@
       "revealFrom": 2027,
       "revealUntil": 2029,
       "headline": "Faster metabolism tests might reach private-pay patients long before public queues.",
-      "shift": "Equipped clinics can shorten sample-to-sequence turnaround from days to hours while expert interpretation remains the bottleneck, and broader gene-based medical tools widen slowly at high cost.",
+      "shift": "Rapid pathogen sequencing in equipped clinics is setting expectations for same-day genetic turnarounds, even while targeted genomic therapies and dosing tools roll out slowly and remain costly for public prescribing budgets.",
       "connection": "Aging livers and kidneys clear heart and pain medications far more slowly than younger trial volunteers. Rapid pharmacogenomic panels could show Dr. Bellini which Valley Senior Health Center patients metabolize specific drugs poorly — yet scarce public interpretation slots risk giving tailored dosing first to wealthier private patients.",
       "question": "Who gets first claim on tailored dosing checks when fast lab hardware arrives ahead of the pharmacists trained to interpret it?",
       "sourceIds": [
@@ -134,13 +134,13 @@
       "id": "specialist-quantum-hype-skips-routine-prescribing",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Headlines about quantum drug tools could distract from basic record sharing.",
-      "shift": "Quantum computing stays confined to specialized hosted simulations for chemistry and optimization, and early quantum links remain point-to-point lab trials rather than everyday hospital infrastructure.",
-      "connection": "Announcements about ultra-fast molecular simulation and unhackable hospital links can tempt regional committees in Milan to hold out for next-generation platforms. Meanwhile Dr. Bellini still faces Friday's appointments without one plain shared medication list linking four neighboring specialist clinics.",
-      "question": "Which unglamorous chart-sharing fix gets pushed to next year's budget while leaders wait for futuristic hospital networks?",
+      "headline": "Heat alerts and custom trays help Milan clinics adjust pills before summer surges.",
+      "shift": "Patchy regional early-warning networks deliver earlier extreme-heat alerts across cooperating cities without automating follow-up, while small local microfactories turn out approved short-run aids for clinics and homes.",
+      "connection": "When Lombard heatwaves dehydrate older Milan adults taking diuretics and blood-pressure drugs, Dr. Bellini's team only sees the clash once dizziness hits the ER. Earlier regional heat alerts paired with easy-grip, color-coded pill trays printed nearby for arthritic hands give Valley Senior Health Center time to review risky combinations before summer peaks.",
+      "question": "When a city heat warning arrives three days ahead, who actually reaches homebound Milan seniors juggling ten daily pills before dehydration strikes?",
       "sourceIds": [
-        "trend:specialist-quantum:quantum-niche-2032",
-        "trend:quantum-link-trials:quantum-internet-2034"
+        "global-early-warning-mesh-2032",
+        "trend:distributed-spare-parts:agile-microfactories-2031"
       ]
     },
     {

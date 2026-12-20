@@ -144,13 +144,12 @@
       "id": "frontier-cures-tempt-donors-to-delay-basics",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Breakthrough headlines might make ordinary blood-bank upkeep harder to fund.",
-      "shift": "Even as nanoscale sensors advance inside factories and research labs, sensational claims about futuristic medical swarms or effortless future power can nudge donors and officials to postpone unglamorous operating budgets.",
-      "connection": "Mothers arriving at Kasese Rural Health Center cannot wait years for speculative treatments or grid revolutions. Every budget cycle paused for a distant headline means another quarter where Grace faces night emergencies with fragile power, thin staffing, and a blood bank three hours away.",
-      "question": "When a funder holds back waiting for the next breakthrough, who carries the cost of this year's empty night fridge?",
+      "headline": "Ultra-low-power fridge and blood-loss alerts could ride out weekly grid blackouts.",
+      "shift": "Niche neuromorphic chips run narrow event detectors for months on tiny battery budgets without relying on heavy cloud power — useful for quiet threshold alerts rather than general clinical computing.",
+      "connection": "At Kasese Rural Health Center, weekly power drops spoil clotting drugs and strain Grace Kabugo's small night team three hours from the nearest blood bank. Long-running bedside temperature or bleeding alerts could catch trouble early through blackouts — yet silent sensor drift and alarm fatigue would still demand careful checks by overworked midwives.",
+      "question": "When a tiny battery-powered monitor keeps running through every blackout, who catches the day its reading quietly drifts out of calibration?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
-        "trend:emerging-energy-limits:fusion-not-yet-2036"
+        "trend:local-inference:neuromorphic-edge-2033"
       ]
     }
   ]

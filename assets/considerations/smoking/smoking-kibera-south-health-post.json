@@ -130,12 +130,13 @@
       "id": "patchy-border-alerts-leave-smuggling-routes-open",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Regional alert networks may flag some smuggling routes while leaving thin borders open.",
-      "shift": "Cooperating agencies are building better shared early-warning meshes across borders, yet enforcement stays patchy wherever customs incentives, shared budgets, or trust fall short. Illicit flows adapt quickly toward whichever corridor has weaker checks.",
-      "connection": "Kibera's illicit tobacco flood depends on regional supply leaks that undercut local excise gains long before cartons reach Nairobi kiosks. Partial cross-border sharing could slow certain brands briefly — while cheaper untaxed substitutes quietly step into the same street stalls outside Grace Otieno's clinic.",
-      "question": "When cross-border enforcement catches one illicit brand, what stops a cheaper untaxed pack from filling the same Kibera kiosk overnight?",
+      "headline": "Automated customs checks could slow select routes while informal trade adapts.",
+      "shift": "Narrow workflow agents speed routine excise and customs paperwork along funded border posts, while rare cross-border response funds cover only cooperating corridors. Where budgets and coordination stay patchy, informal flows shift quickly toward weaker crossings.",
+      "connection": "Kibera's illicit tobacco flood depends on regional supply leaks that undercut local excise gains long before cartons reach Nairobi kiosks. Tighter automated screening along major routes could slow certain brands briefly — while cheaper untaxed substitutes quietly step into the same street stalls outside Grace Otieno's clinic.",
+      "question": "When automated border checks catch one illicit brand, what stops a cheaper untaxed pack from filling the same Kibera kiosk overnight?",
       "sourceIds": [
-        "global-early-warning-mesh-2032"
+        "shared-response-funds-2030",
+        "trend:applied-ai-agents:agentic-workflows-2028"
       ]
     },
     {

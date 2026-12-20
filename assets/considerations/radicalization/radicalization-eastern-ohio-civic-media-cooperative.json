@@ -79,12 +79,13 @@
       "id": "media-cynicism-gives-paper-bulletins-new-weight",
       "revealFrom": 2029,
       "revealUntil": 2031,
-      "headline": "Rising distrust of everything online might revive modest printed town bulletins.",
-      "shift": "As headline debates over broadly capable agents intensify worries about automated persuasion, ordinary residents may grow weary of trusting anything on a video feed — pulling some back toward familiar offline sources while pushing others out of civic life.",
-      "connection": "In Youngstown, residents already inhabit competing realities shaped by hostile algorithms. Deepening cynicism could burn out forum attendance even further — or unexpectedly turn a plain paper recap picked up at Brenda's library desk into the last artifact neighbors across the aisle both accept.",
-      "question": "When residents assume any online video might be manipulated, how much quiet trust returns to a printed flyer stamped by the local library?",
+      "headline": "Solar-backed library hubs could anchor trusted offline talk during outages.",
+      "shift": "Utility-scale solar paired with storage and grid-forming inverters lets local microgrids ride through regional grid faults and restart independently, keeping neighborhood civic buildings lit when nearby feeders trip.",
+      "connection": "In Youngstown, residents often drift into hostile online feeds partly because shared in-person rooms feel unreliable or cut short. A solar-backed library cooperative that stays warm, lit, and open through storms and evening outages gives Brenda Kowalski a dependable place to hand out plain paper bulletins and host calm neighborhood talks.",
+      "question": "When power faults shut down surrounding blocks, how much civic weight returns to a brightly lit library desk still handing out printed notes?",
       "sourceIds": [
-        "trend:applied-ai-agents:agi-labs-2029"
+        "trend:solar-grid-scale:solar-meets-current-demand-2030",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
       ]
     },
     {
@@ -106,7 +107,7 @@
       "headline": "Residency checks could quiet outside noise while shutting out wary seniors.",
       "shift": "As cities trial portable digital IDs for civic participation, forums gain tools to separate actual residents from distant agitators — yet exclusion and privacy fears turn sign-in design into a fierce local argument.",
       "connection": "Brenda Kowalski sees town-hall evenings hijacked by national culture-war talking points imported from outside Mahoning Valley. Verifying residency for digital forum input could pull attention back to local schools and roads, yet risks silencing critics who fear retaliation or older neighbors who prefer paper ballots.",
-      "question": "How do you keep distant outrage accounts out of a Youngstown forum without locking out an older neighbor who distrusts digital logins?",
+      "question": "When a Youngstown forum weighs residency verification against easy access, which neighbors quietly stop showing up first?",
       "sourceIds": [
         "urban-digital-id-2030"
       ]

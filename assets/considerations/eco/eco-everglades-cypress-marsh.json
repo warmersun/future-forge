@@ -7,10 +7,10 @@
       "id": "same-day-sequencing-maps-hidden-snakes",
       "revealFrom": 2026,
       "revealUntil": 2027,
-      "headline": "Equipped labs could read marsh water DNA in hours instead of days.",
-      "shift": "As sample-to-sequence turnaround shrinks toward hours at equipped labs, field teams may trace trace genetic sheddings much closer to when water samples were pulled — though expert interpretation still governs every alert.",
-      "connection": "In Florida's Everglades Cypress Marsh, Keisha Grant's foot patrols find fewer than one Burmese python in twenty across knee-deep water and dense roots. Faster DNA reads could tell crews which canal holds breeding females before juveniles spill toward coastal parks, while lab bottlenecks still govern how many channels get checked.",
-      "question": "When a fast water test detects trace python DNA in a remote cypress slough, how much search crew time does that signal justify?",
+      "headline": "Equipped labs could test marsh water pathogens in hours instead of days.",
+      "shift": "Hours-not-days pathogen sequencing becomes more realistic for equipped clinics and partner labs, though trained specialists still have to interpret what each sample actually means.",
+      "connection": "In Florida's Everglades Cypress Marsh, Keisha Grant protects wading-bird rookeries and drinking-water recharge while her foot patrols still find fewer than one Burmese python in twenty. Same-day waterborne pathogen checks could flag emerging wildlife disease or contamination risks sooner — without telling crews which dense cypress slough hides a breeding snake.",
+      "question": "When fast lab tests catch a marsh pathogen hours after sampling, how does that shift patrol focus when hidden pythons keep emptying nearby nests?",
       "sourceIds": [
         "trend:clinic-sequencing-turnaround:pathogen-seq-hours-2027"
       ]
@@ -71,10 +71,10 @@
       "id": "biotech-debates-clash-with-toxin-ban",
       "revealFrom": 2028,
       "revealUntil": 2031,
-      "headline": "Mobile sequencing and lab AI may spark sharper debates over biological control.",
-      "shift": "Mobile sequencing vans become more common for outbreak response while AI copilots help researchers shortlist experiments faster — yet targeted genetic interventions remain rare, expensive, and bottled up by wet-lab proof and public scrutiny.",
-      "connection": "Because broad poisons and herbicides are strictly banned in Everglades drinking-water recharge marshes, frustration over losing ninety percent of marsh rabbits could fuel public pressure for bold genetic tools. Still, strict zero-harm rules and fear of unintended wildlife spillover keep any release far from settled.",
-      "question": "Who earns the public's trust to decide whether a biological intervention counts as safer than letting pythons empty the marsh?",
+      "headline": "Mobile outbreak vans and lab AI could speed wildlife-disease checks, not snake fixes.",
+      "shift": "Mobile sequencing vans grow more common for outbreak response and AI copilots propose lab experiments faster, while real-world validation in wet labs and swamps still moves slowly — and human gene-therapy approvals stay narrow, costly medical treatments.",
+      "connection": "Because broad poisons and herbicides remain strictly banned in Everglades drinking-water recharge marshes, Keisha Grant's team still fights Burmese pythons by hand even as native marsh rabbits vanish. Mobile sequencing vans and faster experiment queues could help regional partners contain sudden wildlife-disease outbreaks near stressed rookeries, yet they still offer no shortcut for clearing entrenched snakes without collateral harm.",
+      "question": "If mobile outbreak labs make sudden marsh diseases easier to track, how does a toxin-free reserve keep public focus on the slow manual work of removing predators?",
       "sourceIds": [
         "gene-therapy-access-2028",
         "trend:ai-evidence-workflows:ai-scientific-discovery-2030"

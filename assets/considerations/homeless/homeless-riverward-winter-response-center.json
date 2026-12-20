@@ -145,13 +145,13 @@
       "id": "self-deploying-pod-hype-misses-crew-needs",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Pop-up warming spaces will still rely on human crews, not magic tents.",
-      "shift": "Semi-autonomous site machines operate under human command during emergency rebuilds, while unsupervised robot swarms and self-healing, shape-shifting structures remain frontier fiction. Staffing, permits, and warm trust still govern every night a site opens.",
-      "connection": "At Riverward Winter Response Center, setting up extra Minneapolis warming rooms takes days of human staffing, safety checks, and neighborhood coordination before midnight wind chills hit. Waiting for self-erecting pods or futuristic fabrics does nothing to save frostbite victims when real crews remain the hinge that opens the door.",
-      "question": "What keeps Minneapolis staffing enough trained night crews once headlines promise machines can deploy overflow shelter on their own?",
+      "headline": "Crew-led gear and local spares speed storm prep — staffed shifts still open doors.",
+      "shift": "Semi-autonomous clearing machines working under human command speed heavy snow and debris prep, while local microfactories turn out critical latches, brackets, and vent parts on short notice. Unsupervised shelter deployment stays fiction, leaving staffing and site permits as the real choke points.",
+      "connection": "Around Minneapolis, Tom Kowalski's Riverward Winter Response Center loses precious hours before sub-zero snaps to frozen latches, plowed-in lots, and waiting on shipped pod hardware. Faster lot clearing and regional replacement spares cut setup friction for fold-flat warming pods — yet trained night staff and ward approvals still govern whether doors open before midnight.",
+      "question": "Once faster machines clear snow and local shops print spare pod latches, what still delays opening warm Minneapolis beds before minus twenty?",
       "sourceIds": [
         "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034",
-        "trend:nanoscale-material-performance:programmable-matter-2036"
+        "trend:distributed-spare-parts:agile-microfactories-2031"
       ]
     }
   ]

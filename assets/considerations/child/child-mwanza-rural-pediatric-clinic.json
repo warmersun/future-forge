@@ -46,12 +46,12 @@
       "revealFrom": 2027,
       "revealUntil": 2029,
       "headline": "Regional referral rules might assume remote check-ins that fail in rural blackouts.",
-      "shift": "As hybrid telemedicine and home maternal-monitoring kits become ordinary in connected clinics, health ministries may streamline referral pathways around remote consults that quietly depend on steady power and mobile bars.",
-      "connection": "Mwanza Rural Pediatric Clinic loses power every day and lacks steady cell coverage, yet parents already hesitate to make the three-hour hospital trip without clear assurance. A referral system built around video confirmation could stall transfers during outages instead of speeding them up.",
-      "question": "What happens to a rural child's referral when a policy assumes a nurse can always reach a doctor by phone first?",
+      "shift": "As hybrid telemedicine consults and narrow automated booking workflows become standard in connected clinics, health ministries may build referral steps around live forms and remote approvals that stall whenever power or mobile bars drop.",
+      "connection": "Mwanza Rural Pediatric Clinic loses power every day and lacks steady cell coverage, yet parents already hesitate to make the three-hour hospital trip without clear assurance. A referral system built around video confirmation or online slot booking could delay transfers for breathless toddlers during outages instead of speeding them up.",
+      "question": "What happens to a rural child's referral when a policy assumes a nurse can always reach a doctor or online booking desk first?",
       "sourceIds": [
         "telemedicine-default-2028",
-        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+        "trend:applied-ai-agents:agentic-workflows-2028"
       ]
     },
     {
@@ -95,8 +95,8 @@
       "id": "district-microfactories-fix-broken-clips",
       "revealFrom": 2029,
       "revealUntil": 2032,
-      "headline": "Regional parts workshops could stop one cracked clip from shelving clinic gear.",
-      "shift": "If more towns operate small microfactories for critical replacement parts after supply disruptions, rural facilities may source durable housings, mounts, and sensor clips locally instead of waiting months for imports.",
+      "headline": "Local fabrication shops could restore broken oximeter clips without waiting on overseas shipments.",
+      "shift": "As town-scale microfactories begin supplying critical replacement hardware after import delays, dusty rural clinics can replace worn finger clips, covers, and mounts locally instead of retiring otherwise working gear.",
       "connection": "Mwanza's single pulse oximeter broke months ago, leaving nurses guessing oxygen levels by ear and sight through rural dust. Faster access to tough replacement shells could keep simple tools working year-round — though sensitive internal sensors and calibration still require trusted suppliers.",
       "question": "Which clinic breakdowns happen because a spare part is too far away, and which happen because no budget covers repairs at all?",
       "sourceIds": [

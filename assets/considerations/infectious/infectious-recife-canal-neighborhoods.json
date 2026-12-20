@@ -45,12 +45,12 @@
       "revealFrom": 2027,
       "revealUntil": 2029,
       "headline": "Home check-ins could keep mild dengue patients out of overcrowded emergency rooms.",
-      "shift": "Hybrid remote consultations and supervised home monitoring kits — including maternal follow-up tools — let clinics track warning signs from home where connectivity holds, escalating serious cases to staff.",
-      "connection": "Explosive dengue surges overwhelm Recife's emergency and pediatric wards along the canals. Remote follow-up lets doctors watch expectant mothers and recovering kids safely at home, easing bed bottlenecks — though households with dropped power or shared phones still face uneven access.",
+      "shift": "Hybrid remote consultations and continuous outpatient wearable care loops let clinics track fever and dehydration warning signs between visits where connectivity holds, escalating worsening trends to staff without claiming autonomous diagnosis.",
+      "connection": "Explosive dengue surges overwhelm Recife's emergency wards along the canals. Remote follow-up lets doctors watch recovering patients safely at home instead of holding every borderline fever in a crowded corridor — though households with dropped power, shared phones, or patchy data still face uneven escalation.",
       "question": "When mild dengue shifts to home monitoring, who checks on families in canal blocks with unreliable phones or no caregiver home?",
       "sourceIds": [
         "telemedicine-default-2028",
-        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
       ]
     },
     {

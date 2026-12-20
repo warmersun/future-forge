@@ -149,13 +149,12 @@
       "id": "terrestrial-trust-beats-orbital-cloud-hype",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Neutral truce verification will still run on ground servers, not space clouds.",
-      "shift": "Most computing stays firmly terrestrial as orbital data centers remain speculative marketing, and city-scale self-healing materials stay outside real street infrastructure.",
-      "connection": "Even in the mid-2030s, futuristic pitches about orbital compute clouds or self-repairing border towns do not solve Amira's core challenge. Keeping a Blue Line ceasefire intact still depends on mundane, neutral terrestrial custody, power-backed local rooms, trusted human mediators, and transparent daylight inspection.",
+      "headline": "Neutral truce verification still depends on ground servers, not space clouds.",
+      "shift": "Most serious computing stays firmly terrestrial as orbital data centers remain speculative marketing rather than practical civic or monitoring infrastructure.",
+      "connection": "Even in the mid-2030s, futuristic pitches about orbital compute clouds do not solve Amira's core challenge. Keeping a Blue Line ceasefire intact still depends on mundane, neutral terrestrial custody, power-backed local rooms, trusted human mediators, and transparent daylight inspection.",
       "question": "Which unglamorous terrestrial safeguards deserve priority when vendors pitch futuristic remote systems for neutral monitoring?",
       "sourceIds": [
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
-        "trend:nanoscale-material-performance:programmable-matter-2036"
+        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
       ]
     }
   ]

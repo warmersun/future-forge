@@ -107,10 +107,10 @@
       "id": "portable-ids-test-remote-benefit-access",
       "revealFrom": 2030,
       "revealUntil": 2033,
-      "headline": "Portable digital IDs could speed stipends — or lock out undocumented parents.",
-      "shift": "More regions trial portable digital identities to keep cash transfers and clinic records linked across moves, yet exclusion risks make design political as much as technical.",
-      "connection": "Farming families in Huehuetenango often travel seasonally for harvest work, interrupting clinic weigh-ins and nutrition vouchers for young children. Portable records could keep a toddler's iron supplements uninterrupted on the road — unless strict app or paper rules shut out families without phones.",
-      "question": "Who gets left off the voucher roll when a nutrition program trades paper village cards for a portable digital ID?",
+      "headline": "Mobile clinic cards could follow harvest migrations — if parents carry phones.",
+      "shift": "Pilot portable identity programs aim to carry vaccination, supplement, and benefit histories across district lines when families relocate seasonally — though uneven phone ownership and enrollment rules still leave gaps on the road.",
+      "connection": "Farming families in Huehuetenango often travel seasonally for harvest work, interrupting clinic weigh-ins and nutrition vouchers for young children. Mobile records could keep a toddler's iron supplements uninterrupted between highland plots and lowland farms — unless strict app rules shut out parents sharing one handset or carrying none at all.",
+      "question": "When a harvest-migrant family crosses into a new district without a working phone, how does the toddler's iron record follow them?",
       "sourceIds": [
         "urban-digital-id-2030"
       ]

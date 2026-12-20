@@ -44,10 +44,10 @@
       "id": "telehealth-catches-dehydration-at-home",
       "revealFrom": 2027,
       "revealUntil": 2029,
-      "headline": "Remote check-ins might keep fragile patients off baked afternoon bus stops.",
-      "shift": "Hybrid remote visits and supervised home monitoring kits become normal where mobile signal holds, letting clinics check high-risk patients without midday travel — yet last-mile access still fails when evening outages knock out home routers.",
-      "connection": "Juniper Wells seniors and pregnant residents face dangerous exposure just crossing unshaded blacktop streets to reach urgent care. Routine telehealth check-ins could catch early dehydration at home — until the very dusk transformer trips that overheat apartments also silence phone lines.",
-      "question": "Who gets left unreachable when a clinic relies on home monitoring during the exact hours neighborhood power drops?",
+      "headline": "Home check-ins could spare pregnant residents and seniors baked midday bus rides.",
+      "shift": "Hybrid telemedicine becomes normal where mobile signal holds, while more programs ship supervised maternal-monitoring kits with clinic escalation for expectant mothers — not automated midwifery. Last-mile links still fail in dusk blackouts without backup design.",
+      "connection": "Juniper Wells seniors and pregnant residents face dangerous heat just crossing unshaded blacktop streets to reach urgent care. Routine video visits let clinics check older adults' hydration at home, and supervised maternal kits escalate warning signs for expectant mothers — until the dusk transformer trips that overheat apartments also knock out home routers.",
+      "question": "Who keeps home-based prenatal escalations and senior heat check-ins reachable during the exact dusk hours when neighborhood power drops?",
       "sourceIds": [
         "telemedicine-default-2028",
         "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
@@ -121,26 +121,26 @@
       "id": "longer-storage-splits-utility-from-renters",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "Premium grid batteries might relieve rich districts before old feeders.",
-      "shift": "Denser, longer-duration storage packs scale past pilots toward multi-hour reliability, yet steep capital costs steer upgrades toward high-value commercial hubs and newer grids while cash-strapped districts keep older, shorter-lived equipment.",
-      "connection": "Diego's heat-response team confronts aging neighborhood transformers alongside renters already burdened by energy debt. Even if utility press releases tout gleaming multi-hour storage nearby, older Juniper Wells blocks could face the same dusk shutoffs and utility-bill trade-offs for years.",
-      "question": "When a city installs major new storage, who gets guaranteed cooling hours first when transformers still hit their dusk limit?",
+      "headline": "Regional heat funds and multi-hour batteries could keep cooling rooms lit past dusk.",
+      "shift": "A few regions establish standing shared disaster-response funds with transparent payout rails, while multi-hour to seasonal storage mixes improve beyond early pilots — still not free baseload or automatic coordination everywhere.",
+      "connection": "Diego Morales's heat-response team watches older Juniper Wells apartments lose cooling together when afternoon demand trips aging transformers. Pairing pre-funded regional emergency pools with multi-hour neighborhood storage could finally keep public cooling centers and vulnerable rental feeders running through the hottest dusk peaks — provided cities agree on priority blocks and ongoing battery upkeep.",
+      "question": "When a standing heat-response pool funds multi-hour backup storage, which neighborhood blocks get guaranteed evening cooling first — and who covers replacement costs later?",
       "sourceIds": [
         "trend:storage-deployment:grid-storage-hours-2031",
-        "trend:storage-deployment:solid-state-battery-2031"
+        "shared-response-funds-2030"
       ]
     },
     {
       "id": "driverless-shuttles-reshape-cooling-access",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Mapped ride loops might reach downtown cooling centers but skip edge blocks.",
-      "shift": "Autonomous shuttle zones expand selectively in metro areas where mapped roads and liability terms align, while patchy boundaries and weather limits leave sprawling low-income edges less reliably served.",
-      "connection": "Juniper Wells seniors without cars risk heatstroke walking across unshaded streets to clinics and public cooling centers. Geofenced electric loops could lower that afternoon hazard along core avenues — unless fixed pickup stops force vulnerable renters to wait outdoors in full sun.",
-      "question": "If automated shuttles stick to core mapped avenues, how do residents on the hottest edge blocks safely reach a cooling room?",
+      "headline": "Geofenced shuttles could link core cooling centers while edge blocks stay harder to reach.",
+      "shift": "Fixed-route geofenced shuttles become routine in some cities while open-road robotaxi zones expand unevenly — weather, liability, and patchy boundaries still leave universal door-to-door autonomy out of reach.",
+      "connection": "Juniper Wells seniors without cars risk heatstroke crossing unshaded streets to reach clinics and public cooling centers. Mapped electric shuttle loops could safely carry riders along main avenues without personal driving — yet fixed pickup stops and narrow operating zones could still leave the hottest edge rental blocks walking in full sun.",
+      "question": "When geofenced shuttles reliably serve main cooling avenues, what keeps residents on unmapped outer blocks from still crossing exposed blacktop on foot?",
       "sourceIds": [
         "trend:mapped-autonomy:open-road-robotaxi-2033",
-        "trend:fixed-route-flight:urban-air-mobility-2033"
+        "trend:mapped-autonomy:geofenced-shuttles-2028"
       ]
     },
     {

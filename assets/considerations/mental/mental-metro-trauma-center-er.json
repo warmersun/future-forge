@@ -142,13 +142,13 @@
       "id": "neuro-tech-hype-tests-stigma-firewalls",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Headlines about instant brain resets could erode trust in anonymous staff care.",
-      "shift": "Even late in the decade, mind-reading and autonomous medical nanobot claims remain frontier hype, yet aggressive workplace neuro-tech marketing can still blur the line between voluntary recovery aids and intrusive monitoring.",
-      "connection": "In an ER where three clinicians leave each month and licensing fear runs deep, pitches for brain-wave dashboards or instant stress-erasing gadgets threaten to backfire sharply. Real retention at Metro Trauma Center depends less on futuristic promises than on protected hours, fair caseloads, and strictly private peer recovery.",
-      "question": "When outside vendors pitch bold neural tools for frontline stress, how do staff tell real support apart from a new compliance check?",
+      "headline": "Home helpers ease chores unevenly while clinical neuro-aids stay strictly separate from ER shifts.",
+      "shift": "Household robots handle bounded chores inside tidy, pre-set apartments rather than unpredictable family homes, and restorative brain implants remain narrow clinical tools under specialist care rather than workplace wellness gear.",
+      "connection": "After twelve-hour trauma rotations, Metro Trauma Center staff need real off-shift rest, not employer-linked recovery gadgets that threaten licensing firewalls. Even as controlled home automation takes small chores off better-paid households, Devon's nurses juggling caregiving, rent, and grief still rely on voluntary peer support and protected time away from the floor.",
+      "question": "If off-shift chores lighten only for clinicians who can afford smart home gear, how does a trauma bay keep night-shift recovery fair across its whole crew?",
       "sourceIds": [
-        "trend:restorative-bci:brain-upload-never-2036",
-        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
+        "trend:restorative-bci:bci-clinical-routine-2030",
+        "trend:supervised-service-robotics:general-household-robot-2034"
       ]
     }
   ]

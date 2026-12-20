@@ -142,13 +142,13 @@
       "id": "terrestrial-rooms-keep-the-fusion-load",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Heavy sensor-fusion computing still stays on Earth rather than moving into orbit.",
-      "shift": "Despite promotional talk of space-based clouds, orbital data centers remain speculative and most heavy computation stays terrestrial. Ultra-low-power neuromorphic chips appear only in narrow sensing niches rather than replacing full compute halls.",
-      "connection": "Even as orbital traffic grows noisier, the hard cross-checking work behind Rachel's six-minute ceiling remains anchored in ground rooms like Colorado Springs — tied to terrestrial power, cooling, and uplink latency. Tiny low-power chips may assist narrow detectors, not eliminate the vulnerability of the ground desk.",
-      "question": "When heavy verification stays on the ground, which physical bottlenecks matter most during a fast alert?",
+      "headline": "Denser station batteries and low-power detectors shift how crews handle polar storms.",
+      "shift": "Ultra-low-power neuromorphic chips fit narrow event-detection duties at constrained sensors, while denser solid-state battery packs scale beyond pilots — still capital-heavy, yet better suited for compact, fire-safe backup rooms.",
+      "connection": "When a severe geomagnetic storm rattles polar relays, Rachel Vance's Colorado Springs watch floor faces both blackout anxiety and noisy cloud glare inside its six-minute ceiling. Pairing low-power local event filters with longer-endurance, safer batteries at cramped northern posts trims sudden sensor dropouts — letting crews focus on ambiguous tracks instead of scrambling through manual link resets.",
+      "question": "When remote Arctic posts stay steadier during solar storms, does that lower watch-floor fatigue or raise pressure to run leaner shifts?",
       "sourceIds": [
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035",
-        "trend:local-inference:neuromorphic-edge-2033"
+        "trend:local-inference:neuromorphic-edge-2033",
+        "trend:storage-deployment:solid-state-battery-2031"
       ]
     }
   ]

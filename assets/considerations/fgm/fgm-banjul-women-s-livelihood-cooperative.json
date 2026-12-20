@@ -55,10 +55,10 @@
       "id": "protein-shifts-test-small-food-sellers",
       "revealFrom": 2028,
       "revealUntil": 2030,
-      "headline": "Cheaper commercial ingredients could squeeze co-op dried-produce prices.",
-      "shift": "Precision fermentation ingredients and plant proteins are entering institutional supply chains and reaching price parity with conventional options in more commercial kitchens.",
-      "connection": "Fatou Jallow's cooperative hopes city markets and caterers in Banjul will buy high-grade dried foods reliably every month. If big buyers begin blending cheaper standardized ingredients into bulk menus, small women's enterprises competing strictly on lowest price face thinner margins — pushing them to lean on local quality and trusted origin.",
-      "question": "What makes a Banjul buyer keep paying a cooperative's price when cheaper standardized bulk inputs hit town?",
+      "headline": "Cheaper protein inputs could squeeze co-op fortified pantry staples.",
+      "shift": "Precision fermentation dairy proteins and specialty ingredients enter institutional supply chains alongside plant proteins reaching price parity in more commercial kitchens.",
+      "connection": "Fatou Jallow's cooperative hopes Banjul caterers and markets will buy locally processed, protein-rich pantry mixes and dairy-style ingredients reliably every month. If big institutional buyers shift budgets toward cheaper standardized bulk proteins, small women's enterprises competing strictly on lowest price face thinner margins — pushing them to lean on local taste and trusted origin.",
+      "question": "What makes a Banjul caterer keep paying a cooperative's price when cheaper standardized protein inputs hit town?",
       "sourceIds": [
         "trend:fermentation-ingredients:precision-fermentation-2028",
         "alt-protein-parity-2029"

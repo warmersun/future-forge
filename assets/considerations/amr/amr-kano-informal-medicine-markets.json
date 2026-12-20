@@ -109,10 +109,10 @@
       "id": "cross-border-alerts-track-counterfeit-crates",
       "revealFrom": 2030,
       "revealUntil": 2033,
-      "headline": "Regional alert networks could flag bad drug batches before crates hit Kano stalls.",
-      "shift": "Patchy global early-warning meshes and occasional cross-border response funds let cooperating regulators share alerts and coordinate batch recalls faster, though border enforcement stays uneven.",
-      "connection": "Many counterfeit and under-dosed antibiotic strips reach northern Nigerian markets along wide regional wholesale corridors rather than single back-street shops. Earlier shared warnings could cut fake supply upstream before Zainab has to test thousands of loose packs by hand — provided honest wholesalers feel safe reporting bad crates.",
-      "question": "If a Kano wholesaler discovers an imported crate is half-strength, what makes reporting it safer than quietly selling it on?",
+      "headline": "Shared outbreak alerts could prompt faster checks on Kano wholesale corridors.",
+      "shift": "Patchy global early-warning meshes and occasional cross-border response funds let cooperating health agencies share alerts on resistant-infection clusters faster, prompting joint quality investigations along trade corridors — though enforcement still lags.",
+      "connection": "Clusters of drug-resistant typhoid or tuberculosis along northern Nigerian trade routes often reflect substandard antibiotic strips entering through wide wholesale corridors rather than one stall. Faster regional outbreak warnings give Zainab's district clearer signals to inspect upstream supplies — provided honest wholesalers feel safe cooperating when bad stock is traced.",
+      "question": "If a regional outbreak alert traces resistance back to an imported wholesale corridor, what makes honest reporting safer than quietly selling remaining stock?",
       "sourceIds": [
         "shared-response-funds-2030",
         "global-early-warning-mesh-2032"
@@ -149,12 +149,11 @@
       "revealFrom": 2033,
       "revealUntil": 2035,
       "headline": "Talk of wonder drugs cannot substitute for helping families finish seven genuine days.",
-      "shift": "Even as nanoscale sensors improve testing, autonomous medical nanobots and cheap-energy-driven miracle production stay far outside near-term public-health clinics.",
+      "shift": "Even as nanoscale sensors improve controlled testing, claims about autonomous medical nanobots and effortless miracle cures stay far outside near-term public-health clinics.",
       "connection": "Drug-resistant TB and typhoid around Kano grow stronger from mundane failures: under-dosed street strips, chalk fillers, and working parents forced to stop halfway because money ran out. Banking on distant breakthrough medicines leaves communities facing today's substandard-drug crisis without reliable, affordable cures.",
       "question": "When donors chase futuristic treatments, who keeps paying to ensure a plain seven-day antibiotic course in Kano is real and affordable?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:nano-swarm-frontier-2035",
-        "trend:emerging-energy-limits:fusion-not-yet-2036"
+        "trend:nanoscale-material-performance:nano-swarm-frontier-2035"
       ]
     }
   ]

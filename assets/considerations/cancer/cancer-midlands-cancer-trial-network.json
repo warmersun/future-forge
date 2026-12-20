@@ -141,10 +141,10 @@
       "id": "quantum-link-demos-stay-far-from-trusts",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Quantum security demos remain lab projects, not fixes for NHS privacy friction.",
-      "shift": "Early quantum networking links are beginning limited point-to-point trials between prepared research endpoints, while broad regional backbones remain far from everyday public infrastructure.",
-      "connection": "Headlines about unhackable links may tempt sponsors to treat privacy friction at the Midlands Cancer Trial Network as a hardware problem waiting for next-decade cables. In practice, district trusts withhold charts over everyday legal accountability, messy consent forms, and data-leak liability — issues no research link settles on its own.",
-      "question": "When futuristic security headlines promise zero-risk transfers later, what mundane legal trust still has to be built between district hospitals today?",
+      "headline": "Early quantum-link demos remain lab projects, not fixes for NHS privacy friction.",
+      "shift": "Experimental point-to-point quantum networking links are being tested between prepared research sites, while broad regional backbones remain far from everyday hospital infrastructure.",
+      "connection": "Attention around experimental point-to-point research links may tempt sponsors to treat privacy friction at the Midlands Cancer Trial Network as a hardware problem waiting for next-decade cables. In practice, district trusts withhold charts over everyday legal accountability, messy consent forms, and data-leak liability — issues no research link settles on its own.",
+      "question": "When lab teams demonstrate a narrow point-to-point quantum link, what mundane legal trust still has to be built between district hospitals today?",
       "sourceIds": [
         "trend:quantum-link-trials:quantum-internet-2034"
       ]

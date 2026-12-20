@@ -116,12 +116,12 @@
       "id": "custom-terminal-parts-survive-supply-shocks",
       "revealFrom": 2030,
       "revealUntil": 2033,
-      "headline": "Local spare-part shops could shield hotline consoles from supply bottlenecks.",
-      "shift": "Small regional microfactories produce limited inventories of approved critical spares after disruptions, shrinking repair waits for specialized gear without ending dependence on complex chip supply chains.",
-      "connection": "Hardened consoles inside Washington's operations room depend on aging brackets, connectors, and housings that cannot simply be swapped for retail hardware. Faster domestic fabrication of vetted mechanical spares reduces repair downtime while letting Evelyn avoid risky off-the-shelf imports inside sensitive command spaces.",
-      "question": "Which console failures come from scarce physical spares versus fragile specialized components no local shop can make?",
+      "headline": "Hybrid drill tutors could speed authentication training while humans keep the call.",
+      "shift": "Where specialist instructors are scarce, hybrid human-and-AI tutoring increasingly covers repetitive drill scenarios — though high-stakes certification and live crisis judgment remain strictly human.",
+      "connection": "Washington's hotline room rotates duty officers and translators who must recognize subtle authentication protocols under intense stress. Structured simulation tutors let Evelyn Park run more frequent spoof-call and voice-stress drills between rare live exercises, while keeping actual crisis call sign-off and final certification firmly with senior human officers.",
+      "question": "When automated drills make new duty officers faster at spotting standard scripts, how does the room prepare them for an unscripted crisis?",
       "sourceIds": [
-        "trend:distributed-spare-parts:agile-microfactories-2031"
+        "education-ai-tutor-2027"
       ]
     },
     {
@@ -141,13 +141,12 @@
       "id": "quantum-link-trials-cover-only-short-hops",
       "revealFrom": 2032,
       "revealUntil": 2035,
-      "headline": "Long-haul crisis lines still rely on earthly cables despite quantum and space pitches.",
-      "shift": "Early quantum links work only between tightly prepared short-range endpoints, while space-based data centers remain speculative marketing rather than dependable operational clouds.",
-      "connection": "Bold vendor decks may claim quantum backbones or orbital compute will soon replace exposed commercial cables. For Evelyn Park, intercontinental hotlines into the mid-2030s still depend on physical undersea trunks, terrestrial relays, and disciplined human verification — keeping outage and tampering resilience grounded right here on Earth.",
-      "question": "When flagship promises stay lab-bound, which unglamorous maintenance gaps on today's hotline routes carry the biggest risk?",
+      "headline": "Long-haul crisis lines still rely on earthly cables despite short-range quantum pilots.",
+      "shift": "Early quantum-link experiments validate tightly controlled short-hop connections between prepared laboratories, leaving intercontinental crisis paths dependent on conventional fiber, undersea trunks, and satellite relays.",
+      "connection": "Bold vendor decks may claim point-to-point quantum link trials will soon replace exposed commercial cables. For Evelyn Park, Washington's direct hotlines into the mid-2030s still ride vulnerable physical trunks and commercial landing stations — keeping route diversity, tap detection, and calm human verification at the center of crisis readiness.",
+      "question": "While quantum links stay short-range trials, which maintenance or routing gaps on today's commercial hotline trunks carry the biggest risk?",
       "sourceIds": [
-        "trend:quantum-link-trials:quantum-internet-2034",
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+        "trend:quantum-link-trials:quantum-internet-2034"
       ]
     }
   ]

@@ -147,13 +147,13 @@
       "id": "air-taxi-hype-misses-everyday-rural-crises",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Future rescue headlines might overshadow the quiet local safety net rural towns need.",
-      "shift": "Restricted medical air corridors remain rare, expensive transfers into the mid-2030s, and space-based compute clouds remain speculative marketing rather than everyday rural infrastructure.",
-      "connection": "News stories about flying ambulances and orbital data centers can tempt officials to skip unglamorous county investments in local stabilization rooms, grounded winter power, and steady peer staffing. Across four Montana counties, rare helicopters will never replace an open, ordinary door down the road when someone reaches out.",
-      "question": "When shiny rescue tech promises to cross a hundred miles fast, who funds the steady local care a county needs every ordinary night?",
+      "headline": "Metro transport gains leave three-hour winter crisis drives tied to county crews.",
+      "shift": "Restricted medical air corridors serve rare, controlled hops between major hospitals, and driverless robotaxis expand only inside mapped urban zones — weather, liability, and dirt roads keep universal coverage out of reach.",
+      "connection": "Faster transfers inside major cities can cut wait times for well-funded trauma hubs, yet Claire Redhawk's four Montana ranching counties still confront drifting snow, unmapped gravel roads, and subzero distances to the nearest psychiatric bed. Without local stabilization rooms and trained county EMTs, urban mobility gains widen the distance between city and plains care.",
+      "question": "As automated rides and hospital air hops speed up inside metro centers, what practical investment shortens a January crisis drive across four Montana counties?",
       "sourceIds": [
         "trend:fixed-route-flight:urban-air-mobility-2033",
-        "trend:earth-observation-and-uplinks:orbital-data-centers-2035"
+        "trend:mapped-autonomy:open-road-robotaxi-2033"
       ]
     }
   ]

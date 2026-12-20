@@ -120,13 +120,13 @@
       "id": "marine-power-pilots-bypass-silted-deltas",
       "revealFrom": 2031,
       "revealUntil": 2034,
-      "headline": "Coastal wave and tidal headlines might distract from simple river-landing power.",
-      "shift": "Successful tidal and sheltered-harbor wave pilots cluster on steep rocky sites and calm breakwaters, not flat silt-heavy estuaries. Outside sponsors sometimes pitch mismatched marine schemes regardless of local river physics.",
-      "connection": "Kurigram's shifting monsoon channels move heavy mud and debris every summer, making delicate current turbines hard to keep alive. Chasing grand water-power grants could stall modest solar lights and charging posts at dark ferry landings that night emergency transfers actually need.",
-      "question": "When outside donors favor dramatic river-power projects, who keeps funding plain lighting at night boat landings?",
+      "headline": "Longer-duration landing packs could keep night radios lit while live matching lags at char posts.",
+      "shift": "Multi-hour to seasonal storage mixes expand local backup power for remote sites without offering free energy everywhere, while power, bandwidth, and skill gaps keep real-time computing uneven across rural offices.",
+      "connection": "During Kurigram's flood season, dark ferry ramps and dead handsets trap obstructed-labor transfers before crews even reach the district hospital. Deeper battery banks at raised boat landings could keep emergency lights and dispatch radios running across multi-day outages — yet Dr. Farhana Begum's live operating-room board still reaches district hubs long before remote river-island union posts.",
+      "question": "When raised river landings stay powered through a three-day flood outage, what keeps char union posts synced to the same live surgical board as town hospitals?",
       "sourceIds": [
-        "trend:tidal-island-power:marine-energy-2033",
-        "trend:wave-power-harbors:wave-power-harbors-2032"
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "universal-basic-compute-2031"
       ]
     },
     {

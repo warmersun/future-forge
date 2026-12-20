@@ -56,12 +56,12 @@
       "revealFrom": 2028,
       "revealUntil": 2030,
       "headline": "Earlier remote care could prevent a few medical bills that spark eviction.",
-      "shift": "Hybrid telemedicine and supervised home maternal monitoring become standard options where connectivity holds, catching worsening symptoms before an ambulance ride. High out-of-pocket costs and blackout or dead-zone gaps still expose uninsured families.",
-      "connection": "Many families reaching Lydia Brooks's Southside desk fell one month behind after a single urgent ER visit wiped out rent money. Earlier phone consults and home monitoring could keep some routine crises from turning into crushing hospital bills — though uninsured hourly workers still face sudden costs when a clinic escalates.",
+      "shift": "Hybrid telemedicine and continuous wearable chronic-care monitoring with clinic escalation become standard options where connectivity holds, catching worsening symptoms before an ambulance ride. High out-of-pocket costs and blackout or dead-zone gaps still expose uninsured families.",
+      "connection": "Many families reaching Lydia Brooks's Southside desk fell one month behind after a single urgent ER visit wiped out rent money. Earlier phone consults and chronic-care wearable review loops could keep some flare-ups from turning into crushing hospital bills — though uninsured hourly workers still face sudden costs when a clinic escalates.",
       "question": "How many ten-day eviction notices in Southside Phoenix actually begin as a delayed clinic checkup weeks earlier?",
       "sourceIds": [
         "telemedicine-default-2028",
-        "trend:clinical-remote-monitoring:maternal-remote-monitor-2028"
+        "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
       ]
     },
     {
@@ -143,12 +143,13 @@
       "id": "fusion-headlines-dont-pay-summer-cooling",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Distant energy breakthroughs won't rescue next July's unpaid utility bill.",
-      "shift": "Even late into the decade, commercial fusion remains at research and pilot scale rather than ordinary municipal power. News of far-off abundance can still tempt leaders to postpone practical cooling, weatherization, and bill-assistance budgets.",
-      "connection": "In Phoenix, brutal summer cooling spikes push working Southside renters from a brief paycheck dip straight toward ten-day eviction filings. Waiting for miraculous cheap power does nothing to keep apartments affordable or fund the plain one-month bridge aid that stops families from losing their keys today.",
-      "question": "When big energy breakthroughs stay years away from Phoenix homes, who defends the ordinary utility and bridge-rent budgets needed this summer?",
+      "headline": "Stronger summer grids still leave Phoenix renters exposed to peak cooling bills.",
+      "shift": "Multi-hour battery storage mixes and grid-forming inverters improve local resilience during peak afternoon demand and feeder trips, though neither delivers free baseload power or lowers bills automatically inside older leased apartments.",
+      "connection": "Extreme July heat pushes Southside Phoenix renters from a brief paycheck dip straight toward ten-day eviction notices when air-conditioning arrears spike. Steadier neighborhood grids may cut frightening summer outages, yet landlord insulation choices and utility rate tiers still decide whether working families can afford to cool an apartment and pay rent in the same month.",
+      "question": "When multi-hour storage steadies Phoenix's summer grid, what keeps utility savings from stopping at the meter while Southside renters absorb peak rates?",
       "sourceIds": [
-        "trend:emerging-energy-limits:fusion-not-yet-2036"
+        "trend:storage-deployment:grid-storage-hours-2031",
+        "trend:renewable-grid-controls:grid-forming-inverters-2029"
       ]
     }
   ]

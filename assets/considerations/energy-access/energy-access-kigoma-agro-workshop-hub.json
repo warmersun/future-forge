@@ -84,13 +84,13 @@
       "id": "regional-food-buyers-tighten-milling-specs",
       "revealFrom": 2029,
       "revealUntil": 2031,
-      "headline": "Food buyers may stop accepting raw grain as quality standards climb.",
-      "shift": "As fermentation-derived ingredients and alt proteins achieve steadier price parity in institutional kitchens, larger regional food buyers compete harder on consistency, cleanliness, and predictable processed inputs rather than raw bulk commodities.",
-      "connection": "Every time the Kigoma hub's maize grinder cuts out mid-shift, local farmers lose the chance to sell cleaner, higher-value milled flour directly to schools and wholesalers. Rising quality bars reward reliable urban mills while squeezing raw-crop sellers whose cooperatives cannot guarantee uninterrupted processing.",
-      "question": "How can small farmers bargain for fair crop prices when buyers expect uniform flour that a stalling village mill cannot deliver?",
+      "headline": "Weather warnings and relief pools could raise urgency for local grain milling after erratic rains.",
+      "shift": "Stronger shared early-warning meshes between cooperating regions and rare standing disaster-response funds with transparent rails help flag threats sooner and move emergency cash faster — still uneven and far from automatic global coordination.",
+      "connection": "When erratic rains threaten damp maize around Kigoma, Samuel Mbeki's cooperative faces faster spoilage if the hub's grinder keeps tripping out on heavy startup surges. Regional warning alerts and pooled food-security funds could channel emergency drying and milling orders toward reliable local hubs — leaving stalls without surge-ready power watching raw harvests spoil or truck out to distant towns.",
+      "question": "When regional flood or harvest warnings trigger relief funds for faster grain milling, which rural cooperatives can handle the surge without tripping their inverters?",
       "sourceIds": [
-        "trend:fermentation-ingredients:precision-fermentation-2028",
-        "alt-protein-parity-2029"
+        "shared-response-funds-2030",
+        "global-early-warning-mesh-2032"
       ]
     },
     {

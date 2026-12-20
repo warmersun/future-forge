@@ -57,10 +57,10 @@
       "id": "open-medical-models-lower-urdu-draft-costs",
       "revealFrom": 2028,
       "revealUntil": 2030,
-      "headline": "Open medical models could speed local Urdu replies — and raise review stakes.",
-      "shift": "Stronger open-weight medical models improve local-language clinical drafting aids, while local medical validation and clear liability rules remain mandatory.",
-      "connection": "Formal health bulletins often arrive in stiff translated prose weeks after a fabricated clip spreads through Lahore family chats in Urdu or Punjabi. Open local-language models could help Dr. Bilal's team draft warmer, clearer explanations in hours — yet a single sloppy mistranslation of side-effect risk could be screenshotted as fresh proof of harm.",
-      "question": "Who signs off on a locally translated health reply when waiting for central approval hands the whole week to a viral hoax?",
+      "headline": "Open-weight clinical tools shift validation and liability onto local hospitals.",
+      "shift": "Stronger open-weight medical models let local health bodies inspect and adapt guidance directly, though formal validation and legal liability remain mandatory before any recommendation reaches patients.",
+      "connection": "Many Lahore parents dismiss health guidance written inside opaque foreign apps or distant ministries. Open-weight clinical references allow Pakistani medical colleges and public hospitals to audit, localize, and legally vouch for the exact immunization standards Dr. Bilal's clinics follow — shifting public accountability closer to home while raising the cost of signing off.",
+      "question": "When local medical colleges can inspect and approve open health guidance directly, how much does that shift family trust in clinic advice?",
       "sourceIds": [
         "trend:clinical-ai-validation:open-source-medical-ai-2029"
       ]

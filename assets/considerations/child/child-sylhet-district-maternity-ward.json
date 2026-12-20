@@ -142,13 +142,13 @@
       "id": "self-healing-hype-skips-ordinary-screws",
       "revealFrom": 2033,
       "revealUntil": 2035,
-      "headline": "Promises of self-healing gear and limitless power stay far from real wards.",
-      "shift": "Even late in the decade, programmable self-healing materials and municipal fusion power stay research-grade stories rather than deployable clinic tools.",
-      "connection": "Families giving birth at Sylhet District Maternity Ward cannot wait for machines that fix themselves or run on mythical free power. Protecting fragile newborns still hinges on rugged designs opened with ordinary screwdrivers, documented parts, and modest local budgets that keep warmth steady.",
-      "question": "What practical repairability promise matters more to a district physician than any headline about self-fixing future machines?",
+      "headline": "Monsoon alerts tied to standing funds could pre-position ward spares before roads flood.",
+      "shift": "Patchy regional early-warning networks paired with rare standing response funds give cooperating districts earlier notice to move equipment and funding before severe weather cuts off transport routes.",
+      "connection": "When seasonal flooding or winter cold snaps isolate Sylhet District Maternity Ward, broken heater bulbs, dead batteries, and short warming wraps leave preterm newborns chilled for days. Early warning tied to pre-approved district funds could stock simple, screwdriver-serviceable spares ahead of the storm — provided local maintenance rules clear disbursement fast enough.",
+      "question": "If Sylhet gets forty-eight hours of flood warning, which low-cost spare part keeps more preterm newborns warm than any emergency shipment afterward?",
       "sourceIds": [
-        "trend:nanoscale-material-performance:programmable-matter-2036",
-        "trend:emerging-energy-limits:fusion-not-yet-2036"
+        "global-early-warning-mesh-2032",
+        "shared-response-funds-2030"
       ]
     }
   ]
