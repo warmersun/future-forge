@@ -105,6 +105,9 @@ test("wish chip → matched powers → art, styles and reference bytes change ar
   assert.equal(check([{ ...cards[0], targetCrisisIds: ["bad"] }, ...cards.slice(1)]), null);
   assert.equal(check([{ ...cards[0], draftHow: undefined }, ...cards.slice(1)]), null);
   const itemRef = save("wish-match", check(cards).result, 1);
+  const assessment = await prepare("assess-feasibility", { itemRef }, { deps: { searchEnabled: false } });
+  assert.equal(assessment.context.inventionHow, cards[1].draftHow);
+  assert.deepEqual(assessment.context.selectedTechIds, [cards[1].techId]);
   const art = await prepare("card-art", { itemRef, superheroMode: true }, { context: { year: 2028 } });
   assert.ok(art.imageBody.prompt.includes(cards[1].draftHow));
   assert.equal(art.positionless, true);
@@ -114,6 +117,63 @@ test("wish chip → matched powers → art, styles and reference bytes change ar
   assert.notEqual(art.family, edited.family);
   await assert.rejects(prepare("wish-match", { wishItemRef: itemRef }), { status: 409 });
   await assert.rejects(prepare("wish-match", { wishItemRef: { ...wishItemRef, index: 3 } }), { status: 409 });
+});
+
+test("a curated pack variant keeps the same Quest scope for Quick Invent and its first assessment", async () => {
+  const variant = localScenariosForGlobal("infectious").find(row => row.seedId === "infectious-san-lucas-general-hospital");
+  const m = normalizeMission(variant, "infectious");
+  const context = { packageRef: null, questId: m.id, year: m.startYear, pressure: m.pressure, seedId: m.seedId };
+  const seed = await prepare("workbench-lens/seed", wb("seed"), { context });
+  const result = publish(seed, drafts("seed").map(row => ({ ...row, eases: "" }))).result;
+  const itemRef = save(seed.operation, result);
+  sets.get(itemRef.setRef).receiptDay = "2026-12-20";
+  const spec = await prepare("assess-feasibility", { itemRef }, { context, deps: { searchEnabled: true } });
+  assert.equal(spec.scope, seed.scope);
+  assert.equal(spec.context.inventionHow, result.ideas[0].howText);
+});
+
+test("initial feasibility is derived only from the purchased draft, starting world and search receipt day", async () => {
+  const mode = "assess-feasibility";
+  const seed = await prepare("workbench-lens/seed", wb("seed"));
+  const itemRef = save(seed.operation, publish(seed, drafts("seed")).result);
+  const parent = sets.get(itemRef.setRef);
+  parent.receiptDay = "2026-12-20";
+  const selection = { itemRef };
+  const opts = { portal: true, deps: { searchEnabled: true } };
+  const spec = await prepare(mode, selection, opts);
+  assert.equal(spec.positionless, true);
+  assert.deepEqual(spec.parents, [itemRef.setRef]);
+  const payload = buildFastPayload(mode, spec.context);
+  assert.equal(payload.inventionHow, drafts("seed")[0].howText);
+  assert.equal(payload.stack[0].id, "drones");
+  assert.equal(payload.grounding, mission.grounding);
+  assert.equal(payload.year, mission.startYear);
+  assert.equal(payload.priorTiming, null);
+  assert.equal((await prepare(mode, selection, opts)).family, spec.family);
+  assert.notEqual((await prepare(mode, { itemRef: { ...itemRef, index: 1 } }, opts)).family, spec.family);
+  assert.notEqual((await prepare(mode, selection, { ...opts, mission: { grounding: "New limits" } })).family, spec.family);
+  const noSearch = { deps: { searchEnabled: false } };
+  const offline = await prepare(mode, selection, noSearch);
+  assert.notEqual(offline.family, spec.family);
+  parent.receiptDay = "2026-12-21";
+  assert.notEqual((await prepare(mode, selection, opts)).family, spec.family);
+  assert.equal((await prepare(mode, selection, noSearch)).family, offline.family);
+  for (const context of [{ year: 2028 }, { considerationIds: ["seen"] }, { pressure: {} }, { rules: ["new"] }]) {
+    assert.equal(await prepare(mode, selection, { ...opts, context }), null);
+  }
+  for (const key of ["inventionHow", "acceptedArguments", "priorTiming", "backcastCandidates", "grounding", "receiptDay"]) {
+    await assert.rejects(prepare(mode, { ...selection, [key]: "private" }, opts), { status: 400 });
+    await assert.rejects(prepare(mode, selection, { ...opts, context: { [key]: "private" } }), { status: 400 });
+  }
+  await assert.rejects(prepare(mode, { itemRef: save("wish-sparks", { source: "ai", wishes }) }, opts), { status: 409 });
+  const timing = { level: "green", reason: "Ready." };
+  const check = (value, source = "ai") => validateCacheResult(mode, sanitizeFast(mode, { timing: value }, source, spec.context), spec.context);
+  assert.equal(check(timing).result.timing.level, "green");
+  assert.equal(check(timing, "local"), null);
+  assert.equal(validateCacheResult(mode, { source: "ai", timing }, spec.context), null);
+  for (const bad of [null, {}, { level: "green" }, { ...timing, level: "maybe" }, { ...timing, reason: "<b>Ready</b>" }]) {
+    assert.equal(check(bad), null);
+  }
 });
 
 test("only missing summary and authored Imagine beats qualify", async () => {

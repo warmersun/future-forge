@@ -172,7 +172,7 @@ export function authoritativeQuestContext(clientContext, resolved) {
     focus: context.focus,
     ...(context.character ? { character: context.character } : {}),
   };
-  if (["wish-sparks", "wish-match", "workbench-lens", "idea-sparks", "fill-quest-summary", "idea-image"].includes(context.mode)) {
+  if (["wish-sparks", "wish-match", "workbench-lens", "idea-sparks", "fill-quest-summary", "idea-image", "assess-feasibility"].includes(context.mode)) {
     Object.assign(context, privateIdeationInputs(context.mode, client));
     context.globalTitle = globalById(context.globalId)?.title || tile.globalTitle || "";
     context.themeName = context.globalTitle;

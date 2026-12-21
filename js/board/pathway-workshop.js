@@ -3301,8 +3301,26 @@ export function createPathwayWorkshop(api) {
     const draftCases = (Array.isArray(draft.arguments) ? draft.arguments : [])
       .filter((a) => a && a.verdict === "accept" && a.claim)
       .map((a) => a.claim);
+    // Only an untouched, newly delivered card (or retry of its first check).
+    // Never share backcasts, arguments, later judgments or a player's wording.
+    const source = opts.initialCard && draft.itemRef && api.sharedAssessment &&
+      !isPlainHuman && !backcastCandidates && !opts.annual && !priorTiming && !priorSettled &&
+      !draft.assessedYear && !draft.arguments?.length && !draft.rdBoost && !draft.secondaryTechId &&
+      !current?.activeConsiderationIds?.length && !GAME.decisionsApiOnly && !api.isTutorial?.()
+      ? draft.itemRef : null;
+    const stillOriginal = () => currentDelivery(signal) && run === workshopToolRun && year() === y &&
+      wbDrafts.includes(draft) && draft.itemRef === source && draft.howText === assessedHow &&
+      draft.techId === assessmentTechId && !draft.arguments?.length && !draft.rdBoost &&
+      !board()?.activeConsiderationIds?.length;
     try {
-      const data = await api.coInvent(
+      let data = null;
+      if (source) {
+        data = await api.sharedAssessment(ideaItemRef(source), signal);
+        if (!stillOriginal()) return null;
+        // Only an explicit pre-purchase bypass permits a private call.
+        if (data !== null && !data?.timing?.level) throw new Error("Assessment unavailable — retry");
+      }
+      if (data === null) data = await api.coInvent(
         isPlainHuman ? "assess-plain" : "assess-feasibility",
         isPlainHuman ? "[Filter nonsense]" : "[Assess idea feasibility]",
         isPlainHuman
@@ -3336,7 +3354,7 @@ export function createPathwayWorkshop(api) {
         );
       }
     } catch (e) {
-      if (GAME.decisionsApiOnly || e?.name === "TimeoutError" || opts.annual) {
+      if (source || GAME.decisionsApiOnly || e?.name === "TimeoutError" || opts.annual) {
         timingError = String(e?.message || "Assessment unavailable — retry").slice(0, 220);
       } else {
         result = failedFeasibilityResult(null);
@@ -3344,6 +3362,7 @@ export function createPathwayWorkshop(api) {
     }
     if (opts.annual && result?.failed) timingError = "Assessment unavailable — retry";
 
+    if (source && !stillOriginal()) return null;
     if (!currentDelivery(signal) || run !== workshopToolRun || year() !== y) return null;
     const liveDraft = wbDrafts.find((d) => d.id === draftId);
     if (!liveDraft || String(liveDraft.howText || "") !== assessedHow) return null;
@@ -6993,7 +7012,7 @@ export function createPathwayWorkshop(api) {
       for (const row of stamped) {
         if (!currentDelivery(signal) || year() !== y || api.canEditBoard?.() === false) return [];
         const keepUnbound = row.techStatus === "unbound" && !row.techId;
-        await assessWorkbenchDraft(row.id, keepUnbound ? { skipBackcast: true } : {});
+        await assessWorkbenchDraft(row.id, { skipBackcast: keepUnbound, initialCard: true });
       }
       if (!currentDelivery(signal)) return [];
       if (needArt) {
@@ -8130,7 +8149,12 @@ export function createPathwayWorkshop(api) {
       return;
     } else if (action === "retry-draft-timing") {
       const did = btn.getAttribute("data-draft-id");
-      if (did) assessWorkbenchDraft(did).catch((e) => console.warn(e));
+      const draft = wbDrafts.find(d => d.id === did);
+      if (draft) {
+        const initialCard = Boolean(draft.itemRef && draft.timingError && !draft.assessedYear);
+        const skipBackcast = initialCard && draft.techStatus === "unbound" && !draft.techId;
+        assessWorkbenchDraft(did, { initialCard, skipBackcast }).catch((e) => console.warn(e));
+      }
       return;
     } else if (action === "retry-ingredient-timing") {
       const pid = btn.getAttribute("data-pathway-id");
@@ -9886,6 +9910,8 @@ export function createPathwayWorkshop(api) {
       return res;
     });
     for (const draft of wbDrafts) {
+      // An unrelated tool action must not turn a failed shared check into a paid private retry.
+      if (draft?.itemRef && draft.timingError) continue;
       if (draft?.author === "ai" && draft.needsTimingAssess && !draft.timingPending) {
         void assessWorkbenchDraft(draft.id).catch((e) => console.warn("[assess-idea]", e));
       }
@@ -9983,7 +10009,7 @@ export function createPathwayWorkshop(api) {
     }
 
     // 3. Evaluate feasibility through the real evaluator. One call only.
-    await assessWorkbenchDraft(draft.id);
+    await assessWorkbenchDraft(draft.id, { initialCard: true });
 
     const y = year();
     const assessedDraft = wbDrafts.find((d) => d.id === draft.id);

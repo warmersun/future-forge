@@ -19,7 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { setTimeout as sleep } from "node:timers/promises";
 
-const operations = new Set(["wish-sparks", "wish-match", "idea-sparks", "fill-quest-summary",
+const operations = new Set(["wish-sparks", "wish-match", "idea-sparks", "fill-quest-summary", "assess-feasibility",
   "card-art", "briefing-still", ...["seed", "discover", "define", "sit", "scamper"].map(m => `workbench-lens/${m}`)]);
 export function cacheOperations(env = process.env) {
   if (!["observe", "read", "fill"].includes(env.FF_AI_CACHE_MODE)) return [];

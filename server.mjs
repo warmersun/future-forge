@@ -551,7 +551,8 @@ function logAiCache(event) {
   if (!safe) return;
   const { operation, verdict, chargedHalfPoints, reason, elapsedMs } = safe;
   const label = {
-    generated: "MISS - generated", reused: "HIT - reused", replay: "REPLAY - no new charge",
+    // Successful reuse and replay are usage metrics only, not console diagnostics.
+    generated: "MISS - generated",
     joined: "WAIT - generation in progress", denied: "ERROR", collision: "ERROR - collision",
     private: searchToolsForMode(operation, AI_SEARCH_ENABLED) ? "BYPASS - live search" : "BYPASS - private request",
     eligible: CACHE_MODE === "observe" ? "BYPASS - observe only" : null,
@@ -582,7 +583,7 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
   const observe = (verdict, chargedHalfPoints, reason) => {
     const event = { type: "ai_cache", operation, verdict, chargedHalfPoints, reason, elapsedMs: Date.now() - saved.started };
     usage.record(event);
-    cacheLog = logAiCache(event) ?? cacheLog;
+    cacheLog = logAiCache(event);
   };
   try {
     const account = req ? await roomPortalUser(req) : player;

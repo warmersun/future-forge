@@ -1264,7 +1264,11 @@ export const fastCandidate = result => fastCandidates.get(result);
 
 export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "score-pathway") return sanitizeScorePathway(parsed, source, context);
-  if (mode === "assess-feasibility") return sanitizeTiming(parsed, source, context);
+  if (mode === "assess-feasibility") {
+    const result = sanitizeTiming(parsed, source, context);
+    if (source === "ai") fastCandidates.set(result, { mode, parsed });
+    return result;
+  }
   if (mode === "assess-pathway-feasibility") {
     return sanitizePathwayFeasibility(parsed, source, context);
   }

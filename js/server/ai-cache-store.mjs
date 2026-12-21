@@ -40,7 +40,7 @@ function descriptor(input) {
     .some(method => operation === `workbench-lens/${method}`);
   valid(isHash(i.family) && i.kind === (image ? "image" : "text") && Number.isInteger(position));
   valid(competitive ? position >= 1 && position <= 6 : solo ? position === 1 :
-    (image || operation === "fill-quest-summary") && position === 0);
+    (image || operation === "fill-quest-summary" || operation === "assess-feasibility") && position === 0);
   valid(intent === "open" ? previousSetRef == null :
     (intent === "resume" || (competitive && intent === "more")) && isId(previousSetRef));
   valid(i.readOnly === undefined || typeof i.readOnly === "boolean");
@@ -117,7 +117,8 @@ async function lineage(cx, i, refs, { unpaidRoot = false, resume = false, asPare
     ) SELECT v.version_id, v.slot_key, v.original_charge_points, v.blocked_at, v.retired_at,
       v.result_schema, v.pricing_version, s.quest_scope, s.current_version_id, s.family_key,
       s.position, s.page, s.kind, s.operation, s.recipe_version, a.depth,
-      r.version_id AS purchased, r.charged_half_points, r.attempt_id AS producer
+      r.version_id AS purchased, r.charged_half_points, r.attempt_id AS producer,
+      to_char(r.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS receipt_day
     FROM ancestors a JOIN ai_cache_versions v ON v.version_id = a.id
     JOIN ai_cache_slots s ON s.slot_key = v.slot_key
     LEFT JOIN ai_cache_receipts r ON r.slot_key = v.slot_key AND r.clerk_user_id = $2 AND r.run_key = $3 AND r.actor = $4
@@ -294,9 +295,10 @@ async function verifyParents(cx, i) {
   const parents = await lineage(cx, i, i.parents, { asParents: true });
   if (i.operation === "wish-match") {
     current(parents.length === 1 && parents[0].operation === "wish-sparks");
-  } else if (i.operation === "card-art") {
-    current(parents.length === 1 && ["wish-match", "idea-sparks", "workbench-lens/seed",
-      "workbench-lens/sit", "workbench-lens/scamper"].includes(parents[0].operation));
+  } else if (i.operation === "card-art" || i.operation === "assess-feasibility") {
+    const allowed = ["wish-match", "workbench-lens/seed", "workbench-lens/sit", "workbench-lens/scamper"];
+    if (i.operation === "card-art") allowed.push("idea-sparks");
+    current(parents.length === 1 && allowed.includes(parents[0].operation));
   } else if (i.operation.startsWith("workbench-lens/")) {
     const method = i.operation.split("/")[1];
     const clues = parents.filter(p => p.operation === "workbench-lens/discover").length;
@@ -448,7 +450,8 @@ export function createAiCacheStore(pool) {
       return transaction(pool, async cx => {
         const [row] = await lineage(cx, i, [i.setRef], { resume: true });
         current(row.kind === "text");
-        return { setRef: i.setRef, operation: row.operation, page: row.page, result: await payload(cx, row) };
+        return { setRef: i.setRef, operation: row.operation, page: row.page, result: await payload(cx, row),
+          ...(i.operation === "assess-feasibility" ? { receiptDay: row.receipt_day } : {}) };
       });
     },
     async block({ setRef } = {}) {

@@ -98,6 +98,15 @@ export function validCacheResult(operation, result) {
   if (operation === "wish-sparks") return onlyFields(result, ["source", "wishes"]) &&
     Array.isArray(result.wishes) && result.wishes.length === 3 && result.wishes.every(title);
   if (operation === "fill-quest-summary") return onlyFields(result, ["source", "summary"]) && title(result.summary);
+  if (operation === "assess-feasibility") {
+    const t = result.timing;
+    if (result.source !== "ai" || !onlyFields(result, ["source", "timing"]) ||
+        !onlyFields(t, ["level", "reason", "basis", "assumedPredictionIds"])) return false;
+    const ids = t.assumedPredictionIds;
+    return ["green", "yellow", "red"].includes(t.level) && title(t.reason) && t.reason.length <= 400 &&
+      Array.isArray(ids) && ids.every(title) && new Set(ids).size === ids.length &&
+      (t.basis === "ordinary" || (t.basis === "scenario" && ids.length > 0));
+  }
   const card = operation === "wish-match";
   const remix = ["workbench-lens/sit", "workbench-lens/scamper"].includes(operation);
   if (!card && !remix && !["idea-sparks", "workbench-lens/seed", "workbench-lens/discover", "workbench-lens/define"].includes(operation)) return false;
@@ -116,9 +125,15 @@ export function validCacheReply(action, input, data) {
   if (!Number.isSafeInteger(data.page) || data.page < 1 || data.page > 2147483647 ||
       (input.intent === "open" && data.page !== 1) || (input.intent === "more" && data.page === 1)) return false;
   if (input.intent === "resume" && (data.state !== "ready" || data.setRef !== input.previousSetRef)) return false;
-  if (action === "resolve") return onlyFields(data, ["setRef", "operation", "result", "page"]) &&
-    cacheRef(data.setRef) && data.setRef === input.setRef && typeof data.operation === "string" &&
-    validCacheResult(data.operation, data.result);
+  if (action === "resolve") {
+    const fields = ["setRef", "operation", "result", "page"];
+    if (input.operation === "assess-feasibility") {
+      fields.push("receiptDay");
+      if (typeof data.receiptDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.receiptDay)) return false;
+    }
+    return onlyFields(data, fields) && cacheRef(data.setRef) && data.setRef === input.setRef &&
+      typeof data.operation === "string" && validCacheResult(data.operation, data.result);
+  }
   if (!cacheHash(data.slot) || (input.slot && data.slot !== input.slot)) return false;
   const base = ["state", "slot", "page"];
   if (action === "claim" || action === "status") {

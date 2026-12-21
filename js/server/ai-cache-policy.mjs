@@ -5,8 +5,8 @@ import { isDeepStrictEqual } from "node:util";
 import { originalQuestContext } from "./quest-request-authority.mjs";
 import { authoritativeQuestContext } from "./quest-world-context.mjs";
 import { parsePackageRef } from "./package-paths.mjs";
-import { resolveAiSearchEnabled, searchToolsForMode } from "./ai-search.mjs";
-import { buildFastPayload, fastEvalSystem, fastCandidate, sanitizeFast } from "./fast-eval.mjs";
+import { resolveAiSearchEnabled, searchSystemLineForMode, searchToolsForMode } from "./ai-search.mjs";
+import { buildFastPayload, fastEvalSystem, fastEvalUserContent, fastCandidate, sanitizeFast } from "./fast-eval.mjs";
 import { buildWishMatchPrompt, buildWishSparksPrompt, wishCandidate, sanitizeWishSparks, sanitizeWishMatch } from "./wish-first.mjs";
 import { curatedSeedById, localScenariosForGlobal, TECHS } from "../data.js";
 import { normalizeMission } from "../mission-normalize.js";
@@ -21,7 +21,7 @@ const IMAGES = ["briefing-still", "card-art"];
 const REMIX = ["sit", "scamper"];
 const METHODS = ["discover", "define", "seed", ...REMIX];
 const SOLUTIONS = ["seed", ...REMIX].map(method => `workbench-lens/${method}`);
-const OPERATIONS = new Set(["wish-sparks", "wish-match", "idea-sparks", "fill-quest-summary", ...IMAGES,
+const OPERATIONS = new Set(["wish-sparks", "wish-match", "idea-sparks", "fill-quest-summary", "assess-feasibility", ...IMAGES,
   ...METHODS.map(method => `workbench-lens/${method}`)]);
 const techs = new Map(TECHS.map(t => [t.id, t]));
 const uuid = value => typeof value === "string" && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value);
@@ -112,7 +112,7 @@ function parentLoader(scope, resolve) {
       const key = deal.operation === "wish-sparks" ? "wishes" : deal.operation === "wish-match" ? "cards" : "ideas";
       const rows = deal.result[key];
       requireValid(Array.isArray(rows) && rows[ref.index], 409, "invalid_cache_parent");
-      return { item: rows[ref.index], operation: deal.operation };
+      return { item: rows[ref.index], operation: deal.operation, receiptDay: deal.receiptDay };
     },
   };
 }
@@ -234,6 +234,26 @@ async function imageRequest(operation, selection, mission, loader, imageRecipe) 
     prompt: digest(recipe.prompt), reference: recipe.heroRefDataUrl ? digest(recipe.heroRefDataUrl) : null } };
 }
 
+// A verdict belongs to one immutable card, not to the player's copy of its text.
+// The parent receipt pins the search window across retries and midnight.
+async function initialAssessment(context, selection, loader, tools) {
+  keys(selection, ["itemRef"]);
+  const { item, operation, receiptDay } = await loader.item(selection.itemRef, ["wish-match", ...SOLUTIONS]);
+  const wish = operation === "wish-match";
+  const unbound = !wish && item.techStatus === "unbound" && item.techId === null;
+  requireValid(unbound || (techs.has(item.techId) && (wish || item.techStatus === "committed")), 409, "invalid_cache_parent");
+  context.inventionHow = wish ? item.draftHow : item.howText;
+  requireValid(safe(context.inventionHow, wish ? 500 : 360), 409, "invalid_cache_parent");
+  context.selectedTechIds = unbound ? [] : [item.techId];
+  context.availableTechs = selectedTechs(context.selectedTechIds, 1);
+  const mode = context.mode;
+  const system = fastEvalSystem(mode, context);
+  const user = fastEvalUserContent(mode, context);
+  if (!tools) return { system, user };
+  requireValid(typeof receiptDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(receiptDay), 409, "invalid_cache_parent");
+  return { system: `${system}\n${searchSystemLineForMode(mode)}`, user, tools, receiptDay };
+}
+
 export async function prepareCacheRequest({ body, request, authority, resolve, imageRecipe,
   searchEnabled = resolveAiSearchEnabled(process.argv.slice(2)) }) {
   requireValid(authority?.ok && authority.body?.context, 403, "cache_authority_required");
@@ -241,7 +261,9 @@ export async function prepareCacheRequest({ body, request, authority, resolve, i
   const { operation, intent, previousSetRef } = request;
   requireValid(request.v === 1 && OPERATIONS.has(operation) && record(request.selection));
   const image = IMAGES.includes(operation);
-  const positionless = image || operation === "fill-quest-summary";
+  const assessment = operation === "assess-feasibility";
+  const common = image || operation === "fill-quest-summary";
+  const positionless = common || assessment;
   const [mode, method] = image ? ["idea-image"] : operation.split("/");
   requireValid(body.mode === mode && (intent === "open" ? previousSetRef == null :
     (intent === "resume" || (intent === "more" && (method || operation === "idea-sparks"))) && uuid(previousSetRef)));
@@ -251,9 +273,10 @@ export async function prepareCacheRequest({ body, request, authority, resolve, i
   keys(raw, ["questId", "packageRef", "seedId", "year", "pressure", "rules", "considerations", "considerationIds",
     "activeConsiderationIds", "runId", "cloudRunId"]);
   requireValid(Buffer.byteLength(canonical(request)) <= 32768);
-  if (searchToolsForMode(mode, searchEnabled) || (body.aiEngine && body.aiEngine !== "grok")) return null;
+  const tools = searchToolsForMode(mode, searchEnabled);
+  if ((tools && !assessment) || (body.aiEngine && body.aiEngine !== "grok")) return null;
   const world = root(authority, raw, mode);
-  if (!world || (!positionless && !initialWorld(raw, world.ctx.mission))) return null;
+  if (!world || (!common && !initialWorld(raw, world.ctx.mission))) return null;
   const { ctx, scope } = world;
   const selection = structuredClone(request.selection);
   const loader = parentLoader(scope, resolve);
@@ -265,6 +288,10 @@ export async function prepareCacheRequest({ body, request, authority, resolve, i
     spec.imageBody = art.imageBody;
     spec.imageRecipe = art.recipe;
     descriptor.recipe = art.rendering;
+  } else if (assessment) {
+    spec.context = textContext(ctx, mode);
+    const prompt = await initialAssessment(spec.context, selection, loader, tools);
+    descriptor.recipe = { text: 1, result: 1, prompt: hash(prompt) };
   } else {
     const context = textContext(ctx, mode);
     if (method) {
@@ -310,6 +337,12 @@ export function validateCacheResult(operation, output, context) {
   const evidence = wishCandidate(output) || fastCandidate(output);
   if (!OPERATIONS.has(operation) || evidence?.mode !== mode || !record(evidence.parsed)) return null;
   const raw = evidence.parsed;
+  if (mode === "assess-feasibility") {
+    if (!record(raw.timing) || !["green", "yellow", "red"].includes(raw.timing.level) ||
+        !safe(raw.timing.reason, 400) || context.backcastCandidates) return null;
+    const result = sanitizeFast(mode, raw, "ai", context);
+    return result.timing ? checkedSet(result, [], []) : null;
+  }
   if (mode === "fill-quest-summary") {
     if (!safe(raw.summary, SUMMARY_CAP)) return null;
     return checkedSet(sanitizeFast(mode, raw, "ai", context), [], []);

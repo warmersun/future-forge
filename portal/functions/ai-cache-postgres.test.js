@@ -354,6 +354,33 @@ test("Postgres: verify an illustration before charging half, retry missing bytes
   assert.equal((await pool.query("SELECT * FROM ai_cache_receipts")).rowCount, 3);
 });
 
+test("Postgres: first feasibility follows the actor's dated parent receipt and charges half once", options, async t => {
+  const { pool, store, prepared, spent } = await fixture(t);
+  const parent = { ...input, operation: "workbench-lens/seed" };
+  const seed = await prepared(parent);
+  const ideas = seed.titles.map(title => ({ title, method: "seed", lens: "seed", author: "ai", techId: "drones",
+    techStatus: "committed", howText: `Fly ${title} over the bay.`, useCaseIds: [] }));
+  const set = await store.publish({ ...seed, result: { source: "ai", ideas } });
+  const check = { ...input, operation: "assess-feasibility", family: hex("check"), position: 0 };
+  const result = { source: "ai", timing: { level: "green", reason: "Ready.", basis: "ordinary", assumedPredictionIds: [] } };
+  const candidate = { ...await prepared(check, [], [set.setRef]), result };
+  await assert.rejects(store.publish({ ...candidate, parents: [] }), { status: 409 });
+  await assert.rejects(store.publish({ ...candidate, result: { ...result, timing: { ...result.timing, prompt: "private" } } }), { status: 400 });
+  const { slot, setRef } = await store.publish(candidate);
+  const buyer = { ...check, userId: bob.userId, slot, setRef };
+  await assert.rejects(store.acquire(buyer), { status: 409 });
+  assert.equal(await spent(bob), 0);
+  await store.acquire({ ...parent, userId: bob.userId, slot: set.slot, setRef: set.setRef });
+  await pool.query(`UPDATE ai_cache_receipts SET created_at='2026-12-20T23:59:59Z' WHERE clerk_user_id=$1`, [bob.userId]);
+  assert.equal((await store.resolve({ ...buyer, setRef: set.setRef })).receiptDay, "2026-12-20");
+  const before = await spent(bob);
+  assert.deepEqual((await store.acquire(buyer)).result, result);
+  assert.equal((await store.acquire(buyer)).replay, true);
+  assert.equal(await spent(bob) - before, 7);
+  await store.block({ setRef: set.setRef });
+  await assert.rejects(store.acquire(buyer), { status: 409 });
+});
+
 test("Postgres: an authored brief may use purchased Discover clues; a remix still requires a seed", options, async t => {
   const { store, prepared } = await fixture(t);
   async function candidate(method, parents) {

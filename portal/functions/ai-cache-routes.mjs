@@ -35,7 +35,7 @@ function validInput(action, input) {
       !cacheHash(family) || !["open", "more", "resume"].includes(intent) ||
       !(intent === "open" ? previousSetRef === undefined : cacheRef(previousSetRef))) return false;
   const image = ["card-art", "briefing-still"].includes(operation);
-  const positionless = image || operation === "fill-quest-summary";
+  const positionless = image || operation === "fill-quest-summary" || operation === "assess-feasibility";
   if (kind !== (image ? "image" : "text") || !Number.isInteger(position) ||
       (positionless ? position !== 0 : position < 1 || position > 6) ||
       (operation.startsWith("wish-") && position !== 1) ||
@@ -95,9 +95,9 @@ export function createAiCacheRoutes({ env = process.env, db, verifyClerk = verif
   async function execute(action, input) {
     store ??= (await import("../../js/server/ai-cache-store.mjs")).createAiCacheStore(db);
     if (action === "resolve") {
-      const { operation, page, setRef, result } = await store.resolve(input);
+      const { operation, page, setRef, result, receiptDay } = await store.resolve(input);
       if (!cacheOperations(env).includes(operation)) throw forbidden();
-      return { operation, page, setRef, result };
+      return { operation, page, setRef, result, ...(input.operation === "assess-feasibility" ? { receiptDay } : {}) };
     }
     if (input.kind === "image" && (action === "publish" || action === "acquire")) {
       assets ??= (await import("../../js/server/ai-cache-assets.mjs")).createAiCacheAssets({ env });

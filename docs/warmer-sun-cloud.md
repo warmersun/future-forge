@@ -185,7 +185,9 @@ Lessons are quest tiles with a tutor (`isLearningModule`, `module`, `lesson`, `t
 
 #### Shared AI content pricing (hosted, off by default)
 
-Only approved, reproducible game content qualifies. The player who generates a set pays the normal **settled** charge once. Each new purchase of that version costs **half its original price**, never half the previous sale or a new tariff. A 7-point set costs 3.5 points on every reuse. Price each illustration separately. Private edits, assessments, Jev and gameplay action costs keep their existing rules.
+Only approved, reproducible game content qualifies. The player who generates a set pays the normal **settled** charge once. Each new purchase of that version costs **half its original price**, never half the previous sale or a new tariff. A 7-point set costs 3.5 points on every reuse. Each illustration and eligible initial feasibility check is priced separately.
+
+Only the first check of an untouched shared Workbench or Superhero idea in the starting world qualifies. The server reconstructs the idea from its purchase receipt. With live search enabled, reuse requires the same UTC purchase date for the idea in each run. A retry keeps that date even after midnight. Edits, later assessments, player-specific evidence, Jev and gameplay actions keep their existing rules.
 
 The portal records a private receipt per payer, run, actor and slot. Polls cost nothing; an authorized retry or Continue replays the same purchase without another debit, even at zero remaining balance. A new run is a new use. Receipts count integer half-points; balances include `.5`. Top-ups add to the balance without cancelling holds or rounding away half a point.
 

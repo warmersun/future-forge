@@ -189,7 +189,7 @@ import {
   rotateLocalIdeaSparks,
 } from "./idea-cards.js?v=deals-1";
 import { localPose } from "./challenge-pose.js";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=deals-3";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=deals-5";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -2715,6 +2715,11 @@ function ensurePathwayWorkshop() {
     getDraftScope: aiDeals.draftScope,
     getDraftSession: aiDeals.draftSession,
     sharedDeal: aiDeals.send,
+    sharedAssessment(itemRef, signal) {
+      // Unpackaged, pinned calendars cannot be reconstructed from a seed ID.
+      if (!state.mission?.packageRef && activePinnedBank()) return null;
+      return aiDeals.send({ operation: "assess-feasibility", selection: { itemRef }, signal });
+    },
     sharedArt,
     getRequestIdentity: () => !roomBridge.isRoom() && hotseatBridge.isHotseat()
       ? hotseatBridge.getRequestIdentity() : null,

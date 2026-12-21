@@ -131,7 +131,7 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     assert.doesNotMatch(root.innerHTML, /wish-first-reveal-banner/);
   });
 
-  function workshopHarness({ coInvent, canPlaceInventions } = {}) {
+  function workshopHarness({ coInvent, canPlaceInventions, sharedAssessment } = {}) {
     let clickHandler = null;
     const root = {
       innerHTML: "",
@@ -163,6 +163,7 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       reconcileStackFromBoard: () => ({ ok: true }),
       grantPathwayEase: () => {},
       coInvent,
+      sharedAssessment,
     });
     ws.seedFromMission(mission);
     const choice = {
@@ -181,6 +182,21 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
       useCaseIds: () => Object.keys(board?.useCases || {}).sort(),
     };
   }
+
+  it("only shares the selected superpower's first check when backed by a wish-match receipt", async () => {
+    GAME.decisionsApiOnly = false;
+    const ref = { setRef: "powers", index: 1 };
+    for (const itemRef of [ref, null]) {
+      const calls = [];
+      const verdict = { source: "ai", timing: { level: "green", reason: "Ready." } };
+      const h = workshopHarness({
+        sharedAssessment: async item => { calls.push(item); return verdict; },
+        coInvent: async mode => { if (mode === "assess-feasibility") calls.push(mode); return verdict; },
+      });
+      assert.equal((await h.ws.applyWishFirstChoice({ ...h.choice, itemRef })).ok, true);
+      assert.deepEqual(calls, [itemRef || "assess-feasibility"]);
+    }
+  });
 
   it("leaves the board and Quick Invent unchanged when feasibility fails, including on retry", async () => {
     GAME.decisionsApiOnly = false;

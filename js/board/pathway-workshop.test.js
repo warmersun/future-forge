@@ -118,7 +118,53 @@ describe("shared Workshop deliveries", () => {
     return { ...h, h, deals, art, raw };
   }
 
-  it("uses references for all Quick Invent images, not assessments, and preserves them until an edit", async () => {
+  it("checks shared drafts one at a time before art and never sends private drafts for reuse", async () => {
+    const order = [];
+    const pending = Promise.withResolvers();
+    const { ws, calls } = shared({
+      sharedAssessment: async ref => {
+        order.push(`check ${ref.index}`);
+        if (!ref.index) await pending.promise;
+        return { source: "ai", timing: { level: "green", reason: `Ready ${ref.index}.` } };
+      },
+      sharedArt: async ref => { order.push(`art ${ref.index}`); return "data:image/png;base64,AA=="; },
+    });
+    const result = ws.dealWorkbenchAiIdeas();
+    await flush();
+    assert.deepEqual(order, ["check 0"]);
+    pending.resolve();
+    const rows = await result;
+    await flush();
+    assert.deepEqual(order, ["check 0", "check 1", "check 2", "art 0", "art 1", "art 2"]);
+    assert.deepEqual(rows.map(r => r.timingLevel), ["green", "green", "green"]);
+    assert.deepEqual(calls, []);
+    ws.addPlayerWorkbenchIdea({ techId: "drones", howText: rows[0].howText });
+    await flush();
+    assert.deepEqual(calls, ["assess-feasibility"]);
+    assert.equal(order.length, 6);
+  });
+
+  it("retries a failed first assessment by reference; only an explicit bypass may call the private evaluator", async () => {
+    const attempts = [];
+    const { ws, h, calls } = shared({ sharedAssessment: async ref => {
+      attempts.push(ref.index);
+      if (attempts.length === 1) throw new Error("Unavailable");
+      if (ref.index === 1) return null;
+      return { source: "ai", timing: { level: "yellow", reason: "Not at scale." } };
+    } });
+    const rows = await ws.dealWorkbenchAiIdeas();
+    assert.ok(rows[0].timingError);
+    ws.runWorkshopToolActions([]);
+    await flush();
+    assert.ok(rows[0].timingError);
+    h.click("retry-draft-timing", { "data-draft-id": rows[0].id });
+    await flush();
+    assert.deepEqual(attempts, [0, 1, 2, 0]);
+    assert.equal(rows[0].timingLevel, "yellow");
+    assert.deepEqual(calls, ["assess-feasibility"]);
+  });
+
+  it("uses references for Quick Invent images when assessment sharing is off and preserves them until an edit", async () => {
     const { h, ws, deals, art, raw } = shared();
     const rows = await ws.dealWorkbenchAiIdeas();
     await flush();

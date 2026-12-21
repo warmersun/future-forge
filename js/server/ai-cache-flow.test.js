@@ -5,6 +5,9 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { Readable } from "node:stream";
 import sharp from "sharp";
 import { createDealClient } from "../ai-deal-client.js";
@@ -18,7 +21,7 @@ const env = { FF_SKIP_GAME_ENV_FILE: "1", HOME: "/nonexistent", FF_GROK_HOME: "/
   FF_HOST: "127.0.0.1", FF_PORTAL_URL: "https://portal.invalid", FF_CLOUD_AI: "1", FF_XAI_API_KEY: "fixture",
   FF_API_SECRET: "fixture-service", FF_AI_CACHE_SECRET: "fixture-cache", FF_AI_CACHE_MODE: "fill",
   FF_QUESTS_REMOTE_URL: "off", FF_TRENDS_REMOTE_URL: "off", FF_ENABLE_ROOMS: "0",
-  FF_AI_CACHE_OPERATIONS: "wish-sparks,wish-match,card-art,workbench-lens/seed,idea-sparks,briefing-still,fill-quest-summary" };
+  FF_AI_CACHE_OPERATIONS: "wish-sparks,wish-match,card-art,workbench-lens/seed,idea-sparks,briefing-still,fill-quest-summary,assess-feasibility" };
 const portalEnv = { ...env, FF_PORTAL_SESSION_SECRET: "fixture-session" };
 const mission = { id: "island", packageRef: { questId: "island", packageId: "island", revision: `sha256:${"ab".repeat(32)}` },
   globalId: "water", title: "Crossing", place: "Bay", scene: "The ferry broke.", startYear: 2026, collapseYear: 2032,
@@ -61,9 +64,10 @@ async function boot() {
   await import("./server.mjs");
 }
 
-async function game(t, service, mode = "fill", search = false) {
+async function game(t, service, mode = "fill", search = false, usageDir) {
   const child = spawn(process.execPath, ["--input-type=module", "-e", `await (${boot})()`], {
-    cwd: new URL("../../", import.meta.url), env: { ...env, FF_AI_CACHE_MODE: mode, FF_AI_SEARCH: search ? "1" : "0" },
+    cwd: new URL("../../", import.meta.url), env: { ...env, FF_AI_CACHE_MODE: mode, FF_AI_SEARCH: search ? "1" : "0",
+      ...(usageDir && { FF_USAGE_ENABLED: "1", FF_USAGE_DIR: usageDir }) },
     stdio: ["ignore", "pipe", "pipe", "ipc"],
   });
   let stdout = "";
@@ -155,7 +159,7 @@ function fixture() {
     resolve(i) {
       const row = refs.get(i.setRef);
       if (!row || !receipts.has(receipt(i, row.slot)) || row.scope !== i.scope) stale();
-      return row;
+      return { ...row, receiptDay: "2026-12-20" };
     },
     peek: i => refs.get(i.setRef),
     acquire(i) {
@@ -233,6 +237,49 @@ const art = async (client, deal) => Promise.all(deal.content.items.map(({ itemRe
   client.send({ operation: "card-art", selection: { itemRef, superheroMode: false } }).then(row => row.imageUrl)));
 const counts = f => [f.text.length, f.images.length, f.assessments.length];
 
+test("search-enabled Quick Invent reuses all three assessments across games and replays without another charge", { timeout: 15000 }, async t => {
+  const f = fixture();
+  const usageDir = await mkdtemp(join(tmpdir(), "ff-cache-usage-"));
+  t.after(() => rm(usageDir, { recursive: true, force: true }));
+  const browserLog = [];
+  t.mock.method(console, "info", line => browserLog.push(line));
+  const server = await game(t, f, "fill", true, usageDir);
+  const alice = server.browser("user_alice"), bob = server.browser("user_bob");
+  const set = await alice.send(seed);
+  const requests = set.content.items.map(({ itemRef }) => ({ operation: "assess-feasibility", selection: { itemRef } }));
+  await assert.rejects(bob.send(requests[0]));
+  assert.deepEqual(counts(f), [1, 0, 0]);
+  for (const [i, req] of requests.entries()) {
+    const result = await alice.send(req);
+    assert.equal(result.timing.level, "green");
+    assert.ok(f.assessments[i].input[1].content.includes(set.ideas[i].howText));
+    assert.deepEqual(f.assessments[i].tools.map(t => t.type), ["web_search", "x_search"]);
+  }
+  assert.deepEqual(await bob.send(seed), set);
+  f.deny = true;
+  await assert.rejects(bob.send(requests[0]), { code: "quota_spent" });
+  f.deny = false;
+  for (const req of requests) {
+    const reused = await bob.send(req);
+    assert.deepEqual(await bob.send(req), reused);
+  }
+  assert.deepEqual(counts(f), [1, 0, 3]);
+  assert.deepEqual(f.charges.map(([, half]) => half), [14, 14, 14, 14, 7, 7, 7, 7]);
+  assert.equal(bob.snapshot().series.length, 1);
+  await server.stop();
+  const assessments = [];
+  for (const file of await readdir(usageDir)) {
+    if (!file.endsWith(".jsonl")) continue;
+    const events = (await readFile(join(usageDir, file), "utf8")).trim().split("\n").map(JSON.parse);
+    assessments.push(...events.filter(e => e.type === "ai_cache" && e.operation === "assess-feasibility"));
+  }
+  for (const verdict of ["generated", "reused", "replay"]) {
+    assert.equal(assessments.filter(e => e.verdict === verdict).length, 3);
+  }
+  assert.deepEqual(assessments.filter(e => e.verdict === "reused").map(e => e.chargedHalfPoints), [7, 7, 7]);
+  assert.doesNotMatch([...browserLog, ...server.cacheLogs()].join("\n"), /: (HIT|REPLAY)/);
+});
+
 test("real game restart: Quick Invent, every illustration and independent live assessments", { timeout: 15000 }, async t => {
   const browserLog = [];
   t.mock.method(console, "info", line => browserLog.push(line));
@@ -280,11 +327,9 @@ test("real game restart: Quick Invent, every illustration and independent live a
   assert.match(lines[0], /^\[ai-cache\] fill \| /);
   assert.equal(lines.filter(s => s.includes("assess-feasibility: BYPASS")).length, 6);
   assert.equal(browserLog.filter(s => s.includes("workbench-lens/seed: MISS - generated | 7 credits")).length, 2);
-  assert.equal(browserLog.filter(s => s.includes("workbench-lens/seed: HIT - reused | 3.5 credits")).length, 2);
   assert.equal(browserLog.filter(s => s.includes("card-art: MISS - generated | 20 credits")).length, 3);
-  assert.equal(browserLog.filter(s => s.includes("card-art: HIT - reused | 10 credits")).length, 3);
-  assert.equal(browserLog.filter(s => s.includes("card-art: REPLAY - no new charge")).length, 6);
-  assert.deepEqual(browserLog.sort(), lines.filter(s => /: (MISS|HIT|REPLAY)/.test(s)).sort());
+  assert.doesNotMatch([...browserLog, ...lines].join("\n"), /: (HIT|REPLAY)/);
+  assert.deepEqual(browserLog.sort(), lines.filter(s => s.includes(": MISS")).sort());
   assert.doesNotMatch(lines.join("\n"), /user_alice|user_bob|Dock 1|fixture|island|Bearer/);
 });
 
