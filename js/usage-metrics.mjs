@@ -40,7 +40,7 @@ const cacheReasons = new Set(["quota_spent", "subscription_required", "cache_una
 
 // Apply at the persistence boundary, including callers of the generic record()
 // method. No player, room, request, family or asset identifiers in these events.
-function cacheEvent({ operation, verdict, reason, elapsedMs, chargedHalfPoints }) {
+export function cacheEvent({ operation, verdict, reason, elapsedMs, chargedHalfPoints }) {
   if (!cacheOperations.has(operation) || !cacheVerdicts.has(verdict)) return null;
   const event = { type: "ai_cache", operation, verdict };
   if (cacheReasons.has(reason)) event.reason = reason;

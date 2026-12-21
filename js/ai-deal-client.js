@@ -75,6 +75,10 @@ export function createDealClient({ apiFetch, current, onQuota, onChange, onDeliv
   async function post(path, body, signal) {
     const res = await apiFetch(path, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body), signal });
+    // One line per actual request, not per caller sharing the pending promise.
+    // Only the game server knows whether an open was a hit or a free replay.
+    const cacheLog = res.headers?.get?.("X-FF-AI-Cache");
+    if (cacheLog) console.info(`[ai-cache] ${cacheLog}`);
     const data = await res.json();
     if (!res.ok || data?.error || !data) {
       if (res.status === 402 || ["subscription_required", "quota_spent"].includes(data?.error)) onQuota(data, res.status);
@@ -84,12 +88,18 @@ export function createDealClient({ apiFetch, current, onQuota, onChange, onDeliv
   }
   async function send({ operation, selection, more, signal }) {
     const start = scope(operation);
-    if (!start) return null;
+    if (!start) {
+      console.info(`[ai-cache] ${operation}: BYPASS - ${enabled.has(operation) ? "not eligible" : "disabled"}`);
+      return null;
+    }
     const { mission, binding, context, initial, canAct, pendingRun } = current();
     const common = operation === "briefing-still" || operation === "fill-quest-summary";
     const image = operation === "card-art" || operation === "briefing-still";
     if (!common && !canAct) throw new Error("Wait for your turn.");
-    if (!initial && !common && !image) return null;
+    if (!initial && !common && !image) {
+      console.info(`[ai-cache] ${operation}: BYPASS - world changed`);
+      return null;
+    }
     const instance = deals;
     const active = () => !signal?.aborted && instance === deals && start === scope(operation) && (common || current().canAct);
     const result = await deals.send({ operation, selection, more, seat: binding.position || 1 }, async contentRequest => {

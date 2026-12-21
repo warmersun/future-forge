@@ -61,15 +61,19 @@ async function boot() {
   await import("./server.mjs");
 }
 
-async function game(t, service, mode = "fill") {
+async function game(t, service, mode = "fill", search = false) {
   const child = spawn(process.execPath, ["--input-type=module", "-e", `await (${boot})()`], {
-    cwd: new URL("../../", import.meta.url), env: { ...env, FF_AI_CACHE_MODE: mode }, stdio: ["ignore", "ignore", "pipe", "ipc"],
+    cwd: new URL("../../", import.meta.url), env: { ...env, FF_AI_CACHE_MODE: mode, FF_AI_SEARCH: search ? "1" : "0" },
+    stdio: ["ignore", "pipe", "pipe", "ipc"],
   });
+  let stdout = "";
+  child.stdout.on("data", chunk => { stdout += chunk; });
+  const drained = once(child.stdout, "end");
   let log = "";
   child.stderr.on("data", chunk => { log += chunk; });
   const errors = [];
   const exited = once(child, "exit");
-  async function stop() { if (child.exitCode === null) child.kill(); await exited; }
+  async function stop() { if (child.exitCode === null) child.kill(); await exited; await drained; }
   t.after(async () => { await stop(); assert.deepEqual(errors, [], log); });
   const [{ port }] = await Promise.race([once(child, "message"), exited.then(() => { throw Error(log); })]);
   child.on("message", async msg => {
@@ -92,7 +96,7 @@ async function game(t, service, mode = "fill") {
       return { status: res.status, data: await res.json() };
     } };
   }
-  return { stop, browser };
+  return { stop, browser, cacheLogs: () => stdout.split("\n").filter(line => line.startsWith("[ai-cache]")) };
 }
 
 // Only the databases, bucket and providers are test doubles. Use the real
@@ -230,6 +234,8 @@ const art = async (client, deal) => Promise.all(deal.content.items.map(({ itemRe
 const counts = f => [f.text.length, f.images.length, f.assessments.length];
 
 test("real game restart: Quick Invent, every illustration and independent live assessments", { timeout: 15000 }, async t => {
+  const browserLog = [];
+  t.mock.method(console, "info", line => browserLog.push(line));
   const f = fixture();
   const cold = await game(t, f);
   const alice = cold.browser("user_alice");
@@ -269,6 +275,34 @@ test("real game restart: Quick Invent, every illustration and independent live a
   assert.deepEqual(await bob.send({ ...seed, more: true }), page2);
   assert.match(f.text[1].input[1].content, /Dock 1-0/);
   assert.deepEqual(counts(f), [2, 3, 6]);
+  await warm.stop();
+  const lines = [...cold.cacheLogs(), ...warm.cacheLogs()];
+  assert.match(lines[0], /^\[ai-cache\] fill \| /);
+  assert.equal(lines.filter(s => s.includes("assess-feasibility: BYPASS")).length, 6);
+  assert.equal(browserLog.filter(s => s.includes("workbench-lens/seed: MISS - generated | 7 credits")).length, 2);
+  assert.equal(browserLog.filter(s => s.includes("workbench-lens/seed: HIT - reused | 3.5 credits")).length, 2);
+  assert.equal(browserLog.filter(s => s.includes("card-art: MISS - generated | 20 credits")).length, 3);
+  assert.equal(browserLog.filter(s => s.includes("card-art: HIT - reused | 10 credits")).length, 3);
+  assert.equal(browserLog.filter(s => s.includes("card-art: REPLAY - no new charge")).length, 6);
+  assert.deepEqual(browserLog.sort(), lines.filter(s => /: (MISS|HIT|REPLAY)/.test(s)).sort());
+  assert.doesNotMatch(lines.join("\n"), /user_alice|user_bob|Dock 1|fixture|island|Bearer/);
+});
+
+test("live search and observe-only requests report bypass, not a miss or hit", { timeout: 15000 }, async t => {
+  const f = fixture();
+  const browserLog = [];
+  t.mock.method(console, "info", line => browserLog.push(line));
+  const server = await game(t, f, "observe", true);
+  const client = server.browser("user_alice");
+  assert.equal(await client.send({ operation: "idea-sparks", selection: { techIds: ["drones"] } }), null);
+  assert.equal(await client.send(seed), null);
+  assert.equal(await client.send(seed), null);
+  await server.stop();
+  assert.match(browserLog[0], /idea-sparks: BYPASS - live search/);
+  assert.equal(browserLog.filter(s => s.includes("BYPASS - observe only")).length, 2);
+  assert.deepEqual(server.cacheLogs().slice(1), browserLog);
+  assert.deepEqual(f.cache, []);
+  assert.deepEqual(counts(f), [0, 0, 0]);
 });
 
 test("only the chosen wish, four pictures, both Sparks callers, common summary and beat reuse", { timeout: 15000 }, async t => {
@@ -341,7 +375,7 @@ test("same hotseat positions reuse across games; competing identical mechanisms 
 
 test("private wishes and raw art bypass lookups and joins even for identical browser ids", { timeout: 15000 }, async t => {
   const f = fixture();
-  const { browser } = await game(t, f);
+  const { browser, stop, cacheLogs } = await game(t, f);
   f.match = true;
   for (const user of ["user_alice", "user_bob"]) {
     const client = browser(user);
@@ -358,6 +392,10 @@ test("private wishes and raw art bypass lookups and joins even for identical bro
   assert.deepEqual(counts(f), [2, 2, 0]);
   assert.deepEqual(f.cache, []);
   assert.equal(f.objects.size, 0);
+  await stop();
+  assert.equal(cacheLogs().filter(s => s.includes("wish-match: BYPASS")).length, 2);
+  assert.equal(cacheLogs().filter(s => s.includes("card-art: BYPASS")).length, 2);
+  assert.doesNotMatch(cacheLogs().join("\n"), /canary|user_alice|user_bob|same-id/);
 });
 
 test("denied cold, warm, revoked and mixed requests never trigger private generation", { timeout: 15000 }, async t => {
