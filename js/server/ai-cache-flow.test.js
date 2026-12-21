@@ -168,9 +168,18 @@ function fixture() {
       if (svc.deny) throw Object.assign(new Error(), { status: 429, code: "quota_spent" });
       return deliver(i, row, row.price);
     },
+    finish(i) {
+      const row = slots.get(i.slot);
+      assert.equal(row.reservationId, i.reservationId);
+      assert.ok(holds.get(i.reservationId).settled);
+      assert.equal(i.result, undefined);
+      slots.delete(i.slot);
+      return { state: "private" };
+    },
     fail(i) { if (!slots.get(i.slot)?.setRef) slots.delete(i.slot); },
   };
   const assets = createAiCacheAssets({ s3: { async send({ input }) {
+    if (input.Body && svc.storageFailure) throw new Error("storage unavailable");
     if (input.Body) { objects.set(input.Key, input); return {}; }
     const saved = objects.get(input.Key);
     return { ContentType: saved.ContentType, Body: Readable.from([saved.Body]) };
@@ -285,6 +294,8 @@ test("search-enabled Quick Invent reuses all three assessments across games and 
   await assert.rejects(bob.send(requests[0]));
   assert.deepEqual(counts(f), [1, 0, 0]);
   for (const [i, req] of requests.entries()) {
+    f.raw = JSON.stringify([{ level: "Green", reason: "Ready." }, { timing: { level: "green", reason: "Losses <50%." } },
+      { timing: { level: "green", reason: "Ready for field trials. ".repeat(30) } }][i]);
     const result = await alice.send(req);
     assert.equal(result.timing.level, "green");
     assert.ok(f.assessments[i].input[1].content.includes(set.ideas[i].howText));
@@ -408,6 +419,43 @@ test("only the chosen wish, four pictures, both Sparks callers, common summary a
   assert.deepEqual(await play(browser("user_bob")), first);
   assert.deepEqual(counts(f), [4, 8, 0]);
   assert.equal(f.charges.length, 24);
+});
+
+test("uncacheable answers and failed art writes deliver once, without receipts or automatic redispatch", { timeout: 15000 }, async t => {
+  const f = fixture();
+  const { browser } = await game(t, f);
+  const client = browser("user_alice");
+  const offered = await client.send({ operation: "wish-sparks" });
+  f.raw = JSON.stringify({ cards: cards.slice(0, 2) });
+  const powers = await client.send({ operation: "wish-match", selection: { wishItemRef: offered.content.items[0].itemRef } });
+  assert.equal(powers.cards.length, 2);
+  assert.equal(powers.privateDelivery, true);
+  assert.equal(powers.content, undefined);
+  f.raw = JSON.stringify({ ideas: draftRows("solo").slice(0, 2) });
+  const drafts = await client.send(seed);
+  assert.equal(drafts.ideas.length, 2);
+  assert.equal(drafts.content, undefined);
+  assert.equal(client.snapshot().series.length, 0);
+  f.raw = JSON.stringify({ ideas: [{ title: "Crossing", insertText: "Use a ferry." }] });
+  const sparks = await client.send({ operation: "idea-sparks", selection: { focusTechId: "drones" } });
+  assert.equal(sparks.ideas[0].title, "Crossing");
+  assert.equal(sparks.privateDelivery, true);
+  assert.equal(client.snapshot().series.length, 0);
+  f.raw = null;
+  const set = await client.send(seed);
+  f.storageFailure = true;
+  for (const [operation, selection] of [["card-art", { itemRef: set.content.items[0].itemRef, superheroMode: false }],
+    ["briefing-still", { superheroMode: false, beatIndex: 0 }]]) {
+    const answer = await client.send({ operation, selection });
+    assert.equal(answer.privateDelivery, true);
+    assert.match(answer.imageUrl, /^data:image\/jpeg;base64,/);
+    assert.equal(answer.content, undefined);
+  }
+  assert.deepEqual(counts(f), [5, 2, 0]);
+  assert.equal(f.settlements.length, 7);
+  assert.equal(f.cache.filter(([name]) => name === "finish").length, 5);
+  assert.equal(f.cache.some(([name]) => name === "fail"), false);
+  assert.equal(f.charges.length, 2);
 });
 
 test("two simultaneous cold opens: status-only joining, one reserve and one discounted acquisition", { timeout: 15000 }, async t => {

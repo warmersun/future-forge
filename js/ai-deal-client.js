@@ -1,6 +1,6 @@
 // Copyright © 2026 Warmer Sun Education, a sole proprietorship by Tamas Simon
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { createDealState } from "./ai-deal-state.js?v=deals-2";
+import { createDealState } from "./ai-deal-state.js?v=deals-6";
 
 // Positions are fixed by the starting roster, not by the order turns are
 // taken. The game server independently checks the token and derives the seat.

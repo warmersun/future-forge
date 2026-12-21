@@ -68,5 +68,5 @@ export function bindActor({ binding, userId, mission, secret, room, player, runI
     else deny();
   }
   return { runKey: digest([binding.type, userId, run, quest(mission)]),
-    actor: digest([userId, binding.type, player?.id || position]), position, active };
+    actor: digest([userId, binding.type, player?.id || position]), position, active, competitive: binding.type !== "solo" };
 }

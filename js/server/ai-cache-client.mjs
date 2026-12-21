@@ -7,7 +7,7 @@ import { subscribeUrl } from "./cloud-quota-client.mjs";
 
 // Shared wire contract. The internal namespace is deliberately not an inference API.
 export const CACHE_PATH = "/api/internal/ai-cache/v1/";
-export const CACHE_ACTIONS = Object.freeze(["claim", "status", "renew", "dispatch", "fail", "publish", "acquire", "resolve"]);
+export const CACHE_ACTIONS = Object.freeze(["claim", "status", "renew", "dispatch", "fail", "publish", "finish", "acquire", "resolve"]);
 export const CONTROL_BYTES = 32 * 1024;
 export const TEXT_BYTES = 128 * 1024;
 export const IMAGE_BYTES = 4 * Math.ceil(5 * 1024 * 1024 / 3) + 32;
@@ -121,6 +121,7 @@ export function validCacheResult(operation, result) {
 export function validCacheReply(action, input, data) {
   if (!record(data)) return false;
   if (["dispatch", "renew", "fail"].includes(action)) return !Object.keys(data).length;
+  if (action === "finish" && data.state === "private") return onlyFields(data, ["state"]);
   if (data.state === "unavailable") return ["status", "claim"].includes(action) && onlyFields(data, ["state"]);
   if (!Number.isSafeInteger(data.page) || data.page < 1 || data.page > 2147483647 ||
       (input.intent === "open" && data.page !== 1) || (input.intent === "more" && data.page === 1)) return false;
@@ -136,6 +137,9 @@ export function validCacheReply(action, input, data) {
   }
   if (!cacheHash(data.slot) || (input.slot && data.slot !== input.slot)) return false;
   const base = ["state", "slot", "page"];
+  if (data.state === "vacant") return action === "status" && input.slot === data.slot && onlyFields(data, base);
+  if (action === "finish") return data.state === "ready" && onlyFields(data, [...base, "setRef", "originalChargePoints"]) &&
+    cacheRef(data.setRef) && points(data.originalChargePoints);
   if (action === "claim" || action === "status") {
     if (data.state === "pending") return onlyFields(data, base);
     if (data.state === "owner") return action === "claim" && onlyFields(data, [...base, "attemptId", "avoidTitles"]) &&
@@ -168,6 +172,12 @@ export function createAiCacheClient({ env = process.env, authorization, userId, 
     const res = await fetchImpl(`${url.origin}${CACHE_PATH}${action}`, {
       method: "POST", body, headers, signal, redirect: "error", credentials: "omit",
     });
+    // Even a proxy-generated denial without a JSON body is not a write outage.
+    if (["publish", "finish"].includes(action) && res.status >= 400 && res.status < 500) {
+      const data = await readCacheJson(res, CONTROL_BYTES, signal).catch(() => null);
+      const error = safeCacheError(res.status, data?.error);
+      return error.status === 503 ? cacheError("cache_forbidden", 403) : error;
+    }
     const delivery = ["resolve", "acquire", "publish"].includes(action);
     const { ok, ...data } = await readCacheJson(res, delivery && res.status === 200 ? limit : CONTROL_BYTES, signal);
     if (res.status !== 200 && ok === false) {
@@ -184,7 +194,10 @@ export function createAiCacheClient({ env = process.env, authorization, userId, 
     const controller = new AbortController();
     let timer;
     const expired = new Promise((_, reject) => {
-      timer = setTimeout(() => { controller.abort(); reject(cacheError()); }, timeoutMs);
+      // Publication is optional after verified inference. Leave time for a
+      // same-attempt retry and a metadata-only finish inside the game deadline.
+      const budget = action === "publish" ? 4000 : action === "finish" ? 2500 : timeoutMs;
+      timer = setTimeout(() => { controller.abort(); reject(cacheError()); }, Math.min(timeoutMs, budget));
     });
     let data;
     try { data = await Promise.race([send(action, input, controller.signal), expired]); }

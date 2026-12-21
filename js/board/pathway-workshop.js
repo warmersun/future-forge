@@ -3754,7 +3754,9 @@ export function createPathwayWorkshop(api) {
             selection: { focusTechId: activeTech, techIds: [activeTech] },
             more: isRefresh || Boolean(previous?.receipt && previous.ideas.length), signal });
           if (!active()) return;
-          if (data !== null) {
+          if (data?.privateDelivery) {
+            ideas = ideasOrFallback(data.ideas, tech, ctx);
+          } else if (data !== null) {
             ideas = sharedIdeaCards(data);
             const { family, page, setRef } = data.content;
             receipt = { family, page, setRef };
@@ -3764,7 +3766,7 @@ export function createPathwayWorkshop(api) {
           return;
         }
       }
-      if (!receipt && api.coInvent) {
+      if (!ideas.length && api.coInvent) {
         try {
           const data = await api.coInvent(
             "idea-sparks",
@@ -3778,7 +3780,7 @@ export function createPathwayWorkshop(api) {
               ? rotateLocalIdeaSparks(tech, ctx, prevTitles)
               : localIdeaSparks(tech, ctx);
         }
-      } else if (!receipt) {
+      } else if (!ideas.length) {
         ideas =
           isRefresh || prevTitles.length
             ? rotateLocalIdeaSparks(tech, ctx, prevTitles)
@@ -6274,6 +6276,7 @@ export function createPathwayWorkshop(api) {
       try {
         const data = await api.sharedDeal({ operation: `workbench-lens/${ctx.method}`, selection, more: true, signal });
         if (!currentDelivery(signal) || api.canEditBoard?.() === false) return [];
+        if (data?.privateDelivery) return sanitizeWorkbenchDrafts(data.ideas, ctx);
         if (data !== null) {
           const count = ["sit", "scamper"].includes(ctx.method) ? ctx.lenses.length : 3;
           return sharedIdeaCards(data, rows => sanitizeWorkbenchDrafts(rows, ctx), count);

@@ -67,7 +67,8 @@ const reconcile = `WITH slots AS (
         (a.status <> 'published' OR a.dispatched_at IS NULL OR a.settled_at IS NULL OR
          a.settled_points IS DISTINCT FROM v.original_charge_points)) AS wrong_settlement,
       count(*) FILTER (WHERE a.status = 'published' AND v.version_id IS NULL) AS missing_version,
-      count(*) FILTER (WHERE a.settled_at IS NOT NULL AND v.version_id IS NULL AND a.status <> 'expired') AS unpublished_settlements,
+      count(*) FILTER (WHERE a.settled_at IS NOT NULL AND v.version_id IS NULL AND a.status NOT IN ('expired','private')) AS unpublished_settlements,
+      count(*) FILTER (WHERE a.status = 'private') AS private_generations,
       count(*) FILTER (WHERE a.settled_at IS NOT NULL AND v.version_id IS NULL AND a.status = 'expired') AS restored_generations,
       count(*) FILTER (WHERE v.version_id IS NOT NULL AND o.attempt_id IS NULL) AS without_owner,
       count(*) FILTER (WHERE v.version_id IS NOT NULL AND o.attempt_id IS NOT NULL AND r.attempt_id IS NULL) AS missing_generation,

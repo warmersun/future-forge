@@ -843,11 +843,13 @@ export async function usageForAccount(query, userId, sub, env = process.env) {
     topUpUrl: topUpUrlFromEnv(env, uid),
   });
   if (row && ["read", "fill"].includes(env.FF_AI_CACHE_MODE)) {
-    // Receipts outlive top-ups. Show lifetime totals separately from current
-    // spend; never infer ordinary AI charges by subtracting across periods.
+    // A private completion keeps the original charge but has no shared receipt.
+    // Include it exactly once, never count an expired/refunded attempt.
     try {
       const totals = (await query(`SELECT
-        COALESCE(SUM(charged_half_points) FILTER (WHERE charge_type = 'generation'), 0) AS generated_half,
+        COALESCE(SUM(charged_half_points) FILTER (WHERE charge_type = 'generation'), 0) +
+          (SELECT COALESCE(SUM(a.settled_points), 0) * 2 FROM ai_cache_attempt_owners o
+           JOIN ai_cache_attempts a USING (attempt_id) WHERE o.clerk_user_id = $1 AND a.status = 'private') AS generated_half,
         COALESCE(SUM(charged_half_points) FILTER (WHERE charge_type = 'reuse'), 0) AS reused_half
         FROM ai_cache_receipts WHERE clerk_user_id = $1`, [uid])).rows[0];
       view.cache = { generated: ledgerInt(totals.generated_half) / 2, reused: ledgerInt(totals.reused_half) / 2 };

@@ -189,7 +189,7 @@ import {
   rotateLocalIdeaSparks,
 } from "./idea-cards.js?v=deals-1";
 import { localPose } from "./challenge-pose.js";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=deals-5";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=deals-6";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -403,7 +403,7 @@ import {
   renderSuperheroComicPng,
 } from "./superhero-comic.js";
 import { createWishFirstUi } from "./wish-first-ui.js?v=deals-1";
-import { createDealClient, dealActor } from "./ai-deal-client.js?v=deals-4";
+import { createDealClient, dealActor } from "./ai-deal-client.js?v=deals-6";
 import {
   BRIEF_MD_RECIPE,
   resolveBriefBeats,
@@ -1321,6 +1321,7 @@ const wishFirstUi = createWishFirstUi({
   fetchMatches: async (mission, wish, { signal, wishItemRef } = {}) => {
     if (wishItemRef) {
       const shared = await aiDeals.send({ operation: "wish-match", selection: { wishItemRef }, signal });
+      if (shared?.privateDelivery) return { cards: shared.cards, privateMatch: true };
       if (shared) return shared;
     }
     const data = await apiCoInvent("wish-match", wish, {
@@ -12067,7 +12068,7 @@ async function fetchIdeaSparks(techId, opts = {}) {
       const shared = await aiDeals.send({ operation: "idea-sparks", more: force,
         selection: { focusTechId: techId, techIds: [techId] } });
       if (shared) {
-        const ideas = sharedIdeaCards(shared);
+        const ideas = shared.privateDelivery ? ideasOrFallback(shared.ideas, tech, ctx) : sharedIdeaCards(shared);
         writeIfCurrent(ideas);
         return ideas;
       }

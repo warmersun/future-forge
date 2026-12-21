@@ -185,13 +185,17 @@ Lessons are quest tiles with a tutor (`isLearningModule`, `module`, `lesson`, `t
 
 #### Shared AI content pricing (hosted, off by default)
 
+See the [shared AI cache maintainer’s guide](shared-ai-cache.md) for eligible operations, purchase and replay rules, and how to reconcile a charge.
+
 Only approved, reproducible game content qualifies. The player who generates a set pays the normal **settled** charge once. Each new purchase of that version costs **half its original price**, never half the previous sale or a new tariff. A 7-point set costs 3.5 points on every reuse. Each illustration and eligible initial feasibility check is priced separately.
 
 Only the first check of an untouched shared Workbench or Superhero idea in the starting world qualifies. The server reconstructs the idea from its purchase receipt. With live search enabled, reuse requires the same UTC purchase date for the idea in each run. A retry keeps that date even after midnight. Edits, later assessments, player-specific evidence, Jev and gameplay actions keep their existing rules.
 
 The portal records a private receipt per payer, run, actor and slot. Polls cost nothing; an authorized retry or Continue replays the same purchase without another debit, even at zero remaining balance. A new run is a new use. Receipts count integer half-points; balances include `.5`. Top-ups add to the balance without cancelling holds or rounding away half a point.
 
-Recheck access before delivery. A new reuse needs only its discounted available balance. Missing eligibility or insufficient credit denies delivery and offers the normal sign-in or top-up path. A blocked result, uncertain settlement or failed lookup is not permission to try a more expensive generation. If a shared generation was charged but never published, Cloud restores the verified charge once on failure or when the next fill request discovers the expired attempt. The player can retry after 15 seconds. A lost response after publication instead replays the original purchase. For rollback, [disable affected operations](deployment-and-environments.md#shared-ai-cache) and retain receipts, fractional balances and saved progress.
+On a miss the game generates once. It normalizes the initial feasibility verdict just like an ordinary assessment, including capitalization, long reasons and numeric comparisons. A valid answer that cannot be shared or stored goes directly to its buyer, with no second inference. A confirmed private delivery counts as one full-price generation, not a reusable purchase. It creates no shared references or saved page and has no Cloud replay. Follow-up work on private cards uses the ordinary private path. Competitive idea sets still require a successful check against other seats.
+
+Recheck access before delivery. A new reuse needs only its discounted available balance. Missing eligibility or insufficient credit denies delivery and offers the normal sign-in or top-up path. A blocked result, uncertain settlement or failed lookup is not permission to try a more expensive generation. For failed, unresolved work Cloud restores the verified charge once on failure or when the next fill request discovers the expired attempt. The player can retry after 15 seconds. A lost response after publication instead replays the original purchase. For rollback, [disable affected operations](deployment-and-environments.md#shared-ai-cache) and retain receipts, fractional balances and saved progress.
 
 <a id="B3"></a>
 ### B3. Sponsored lessons stay free (with a name) — **done**

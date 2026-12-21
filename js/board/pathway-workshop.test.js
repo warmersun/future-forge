@@ -118,6 +118,18 @@ describe("shared Workshop deliveries", () => {
     return { ...h, h, deals, art, raw };
   }
 
+  it("uses an already generated private answer once for both Sparks and Quick Invent", async () => {
+    const { ws, calls, art } = shared({ sharedDeal: async () => ({ source: "ai", privateDelivery: true,
+      ideas: delivery("unused").ideas.slice(0, 2) }) });
+    await ws.askForIdeas();
+    assert.ok(ws.placeSpark("card-0"));
+    const rows = await ws.dealWorkbenchAiIdeas();
+    assert.equal(rows.length, 2);
+    assert.ok(rows.every(row => !row.itemRef));
+    assert.deepEqual(art, []);
+    assert.equal(calls.some(mode => mode === "idea-sparks" || mode === "workbench-lens"), false);
+  });
+
   it("checks shared drafts one at a time before art and never sends private drafts for reuse", async () => {
     const order = [];
     const pending = Promise.withResolvers();

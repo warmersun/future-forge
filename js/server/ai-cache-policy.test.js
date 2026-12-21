@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { prepareCacheRequest, validateCacheResult } from "./ai-cache-policy.mjs";
+import { prepareCacheRequest, validateCacheResult, privateCacheResult } from "./ai-cache-policy.mjs";
 import { createQuestRequestAuthority, createPortalQuestRequestAuthority } from "./quest-request-authority.mjs";
 import { buildFastPayload, sanitizeFast } from "./fast-eval.mjs";
 import { buildWishMatchPrompt, sanitizeWishMatch, sanitizeWishSparks } from "./wish-first.mjs";
@@ -169,10 +169,38 @@ test("initial feasibility is derived only from the purchased draft, starting wor
   const timing = { level: "green", reason: "Ready." };
   const check = (value, source = "ai") => validateCacheResult(mode, sanitizeFast(mode, { timing: value }, source, spec.context), spec.context);
   assert.equal(check(timing).result.timing.level, "green");
+  for (const raw of [{ timing: { level: "Green", reason: "Ready." } }, { ...timing },
+    { timing: { ...timing, reason: "Losses are <50% and yield is > 20%." } },
+    { timing: { ...timing, reason: "Ready for field trials. ".repeat(30) } }]) {
+    const answer = sanitizeFast(mode, raw, "ai", spec.context);
+    assert.deepEqual(validateCacheResult(mode, answer, spec.context).result, answer);
+  }
   assert.equal(check(timing, "local"), null);
   assert.equal(validateCacheResult(mode, { source: "ai", timing }, spec.context), null);
   for (const bad of [null, {}, { level: "green" }, { ...timing, level: "maybe" }, { ...timing, reason: "<b>Ready</b>" }]) {
     assert.equal(check(bad), null);
+    assert.equal(privateCacheResult(mode, sanitizeFast(mode, { timing: bad }, "ai", spec.context), spec.context), null);
+  }
+});
+
+test("private delivery requires real provider rows, not trace data, local fallbacks or forged references", () => {
+  const raw = { wishes: [wishes[0]] };
+  const answer = sanitizeWishSparks(raw);
+  answer._quotaTokens = { input: 10 };
+  answer.content = { setRef: randomUUID() };
+  assert.deepEqual(privateCacheResult("wish-sparks", answer, {}).result, { source: "ai", wishes: raw.wishes });
+  assert.equal(privateCacheResult("wish-sparks", { ...answer }, {}), null);
+  for (const method of ["discover", "define", "seed", "sit", "scamper"]) {
+    const context = wb(method);
+    const operation = `workbench-lens/${method}`;
+    const check = ideas => privateCacheResult(operation, sanitizeFast("workbench-lens", { ideas }, "ai", context), context);
+    assert.equal(check([]), null);
+    const first = drafts(method)[0];
+    assert.equal(check([{ ...first, title: "<script>" }]), null);
+    const delivered = check([{ ...first, itemRef: { setRef: randomUUID() } }]);
+    assert.equal(delivered.result.ideas.length, 1);
+    assert.equal(delivered.result.ideas[0].itemRef, undefined);
+    assert.equal(delivered.fingerprints.length, 1);
   }
 });
 

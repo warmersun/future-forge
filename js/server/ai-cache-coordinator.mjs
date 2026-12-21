@@ -31,7 +31,7 @@ function reject(code, status = 503) {
 
 // Never share a delivery promise: even simultaneous waiters have independent
 // access checks, cancellations and receipts. Only the producing lease is shared.
-export async function coordinateDeal({ spec, request, identity, cloud, generate, validate,
+export async function coordinateDeal({ spec, request, identity, cloud, generate, validate, privateResult,
   active = () => true, wait = sleep, deadline = Date.now() + 45_000, observe = () => {}, readOnly = false }) {
   const { scope, family, operation, positionless, imageBody } = spec;
   const { actor, runKey } = identity;
@@ -51,6 +51,10 @@ export async function coordinateDeal({ spec, request, identity, cloud, generate,
     await wait(Math.min(delay + Math.floor(Math.random() * 100), deadline - Date.now()));
     check();
     state = await cloud("status", { ...base, slot: state.slot });
+    if (!lookupOnly && state?.state === "vacant") {
+      check();
+      state = await cloud("claim", base);
+    }
   }
   const { slot, attemptId } = state || {};
   const delivery = (deal, generated) => {
@@ -90,8 +94,9 @@ export async function coordinateDeal({ spec, request, identity, cloud, generate,
     finally { renewing = false; }
   }, 15_000);
   timer.unref();
-  let published = false;
+  let finalized = false;
   let publishing = false;
+  let finishing = false;
   try {
     check();
     const context = structuredClone(spec.context || {});
@@ -114,22 +119,61 @@ export async function coordinateDeal({ spec, request, identity, cloud, generate,
         out.settlement.actualMicro < 0) reject("cache_unconfirmed_settlement");
     const clean = imageBody ? (out.result?.ok && out.result.imageUrl ? { result: { imageUrl: out.result.imageUrl } } : null)
       : validate(operation, out.result, context);
-    if (!clean?.result) reject("cache_invalid_output", 502);
-    const payload = { ...attempt, reservationId: out.reservationId, result: clean.result,
-      titles: clean.titles || [], fingerprints: positionless ? [] : clean.fingerprints || [], parents: spec.parents || [] };
-    let deal;
-    publishing = true;
-    try { deal = await cloud("publish", payload); }
-    catch (error) {
-      if (error.status && error.status < 500) throw error;
-      deal = await cloud("publish", payload); // same immutable attempt; never re-dispatch
+    const paid = { ...attempt, reservationId: reservation, parents: spec.parents || [] };
+    if (clean?.result) {
+      const payload = { ...paid, result: clean.result, titles: clean.titles || [],
+        fingerprints: positionless ? [] : clean.fingerprints || [] };
+      publishing = true;
+      for (let n = 0; n < 2; n++) {
+        let deal;
+        try { deal = await cloud("publish", payload); }
+        catch (error) {
+          if (["cache_asset_missing", "cache_asset_corrupt", "cache_invalid_output", "payload_too_large"].includes(error.code)) break;
+          if (error.status && error.status < 500) throw error;
+          continue; // retry the same immutable publication, never inference
+        }
+        finalized = true;
+        return delivery(deal, true);
+      }
     }
-    published = true;
-    return delivery(deal, true);
+
+    // This is the producer's own answer, not permission to make another call.
+    // Do not invent a setRef, send the private answer to Cloud, or use fail()
+    // to close a successful generation: fail() restores unpublished charges.
+    const direct = clean || privateResult?.(operation, out.result, context);
+    if (!direct?.result) reject("cache_invalid_output", 502);
+    if (imageBody) {
+      const { decodeCacheImage } = await import("./ai-cache-image.mjs");
+      await decodeCacheImage(direct.result.imageUrl);
+    }
+    if (!active()) reject("cancelled", 409);
+    const competitive = identity.competitive && !positionless;
+    const fingerprints = competitive ? direct.fingerprints : [];
+    if (competitive && !fingerprints?.length) reject("cache_invalid_output", 502);
+    finishing = true;
+    let closed;
+    try { closed = await cloud("finish", { ...paid, fingerprints }); }
+    catch (error) {
+      // A total write outage must not discard a verified solo answer. Leave
+      // reconciliation to Cloud. Never bypass a denial or a seat exclusion.
+      if (competitive || (error.status && error.status < 500)) throw error;
+    }
+    if (closed && closed.state !== "private" && !(closed.state === "ready" && clean)) reject("invalid_cache_delivery");
+    if (!closed && competitive) reject("cache_unavailable");
+    finalized = true;
+    if (closed?.state === "ready" && clean) {
+      // Both publish responses were lost but the same attempt committed.
+      return delivery({ ...closed, result: clean.result, chargedHalfPoints: closed.originalChargePoints * 2 }, true);
+    }
+    if (!active()) reject("cancelled", 409);
+    observe("direct", closed ? out.settlement.actualMicro * 2 : undefined,
+      !closed ? "cache_finish_unconfirmed" : clean ? "cache_write_failed" : "not_shareable");
+    return imageBody ? { ok: true, cached: false, imageUrl: direct.result.imageUrl, privateDelivery: true }
+      : { ...direct.result, privateDelivery: true };
   } catch (error) {
     // Only the store can verify an unpublished debit. Never retry inference.
-    // A collision has already been handled in the publication transaction.
-    if (!published && error.code !== "cache_collision") {
+    // A publication collision was already recovered; a finish collision rolled back.
+    if (!finalized && (finishing || error.code !== "cache_collision")) {
       const uncertain = publishing || (dispatched && error.code !== "cache_invalid_output" &&
         error.quotaOutcome !== "settle" && error.quotaOutcome !== "release");
       try { await cloud("fail", { ...attempt, uncertain }); }

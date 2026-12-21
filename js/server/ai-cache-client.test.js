@@ -45,6 +45,17 @@ test("reject malformed, wrong-slot, unpriced or oversized success and sanitize u
     { status: 429 }))("claim", input), { code: "quota_spent", status: 429, message: "quota_spent" });
 });
 
+test("private completion is metadata only and proxy denials are not write outages", async () => {
+  const client = build(() => new Response("Forbidden", { status: 403 }));
+  for (const action of ["publish", "finish"]) await assert.rejects(client(action, input), { status: 403 });
+  const answer = state => build(() => Response.json({ ok: true, ...state }));
+  assert.deepEqual(await answer({ state: "private" })("finish", input), { state: "private" });
+  await assert.rejects(answer({ state: "private", result: {} })("finish", input));
+  const vacant = { ...pending, state: "vacant" };
+  assert.deepEqual(await answer(vacant)("status", { ...input, slot }), vacant);
+  await assert.rejects(answer(vacant)("claim", input));
+});
+
 test("one deadline includes a stalled response body; lost publish can be retried explicitly with the same attempt", async () => {
   const stalled = new ReadableStream({ start(controller) { controller.enqueue(Buffer.from("{")); } });
   await assert.rejects(build(async () => new Response(stalled, { headers: { "content-type": "application/json" } }),

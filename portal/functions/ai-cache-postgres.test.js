@@ -46,7 +46,7 @@ async function fixture(t) {
   });
   await admin.query(`CREATE SCHEMA ${schema}`);
   const directory = new URL("../../js/server/db/", import.meta.url);
-  for (const name of (await readdir(directory)).filter(n => /^(001|015|016_quota_settle|022|024|025).*\.sql$/.test(n)).sort()) {
+  for (const name of (await readdir(directory)).filter(n => /^(001|015|016_quota_settle|022|024|025|026).*\.sql$/.test(n)).sort()) {
     await pool.query(await readFile(new URL(name, directory), "utf8"));
   }
   await pool.query(`INSERT INTO users (clerk_user_id) VALUES ('user_alice'), ('user_bob'), ('user_carol');
@@ -224,6 +224,45 @@ test("Postgres: image metadata, private dependencies, and ancestor blocks invali
   assert.equal(await spent(bob), 27);
 });
 
+test("Postgres: private completion keeps one verified charge, no content, no cooldown and no late refund", options, async t => {
+  const { store, pool, prepared, spent } = await fixture(t);
+  const paid = await prepared(input);
+  const finish = { ...paid, fingerprints: [] };
+  await assert.rejects(store.finish({ ...finish, userId: bob.userId }), { status: 409 });
+  await assert.rejects(store.finish({ ...finish, reservationId: randomUUID() }), { status: 409 });
+  assert.deepEqual(await store.finish(finish), { state: "private" });
+  assert.equal((await pool.query("SELECT status FROM ai_cache_attempts")).rows[0].status, "private");
+  const usage = await usageForAccount((...args) => pool.query(...args), input.userId, null, { ...env, FF_AI_CACHE_MODE: "fill" });
+  assert.deepEqual(usage.cache, { generated: 7, reused: 0 });
+  assert.equal((await store.status({ ...input, slot: paid.slot })).state, "unavailable");
+  assert.equal((await store.status({ ...bob, slot: paid.slot })).state, "vacant");
+  for (const table of ["ai_cache_versions", "ai_cache_receipts", "ai_cache_exclusions"]) {
+    assert.equal((await pool.query(`SELECT * FROM ${table}`)).rowCount, 0);
+  }
+  const replacement = await prepared(bob);
+  assert.deepEqual(await store.finish(finish), { state: "private" });
+  await assert.rejects(store.fail(paid), { status: 409 });
+  await assert.rejects(store.publish(paid), { status: 409 });
+  assert.equal((await store.publish(replacement)).state, "ready");
+  assert.equal(await spent(input), 14);
+  assert.equal(await spent(bob), 14);
+});
+
+test("Postgres: private competitive ideas exclude duplicates without exposing a version", options, async t => {
+  const { store, pool, prepared, spent } = await fixture(t);
+  const paid = await prepared(input);
+  await store.finish(paid);
+  const other = await prepared({ ...bob, position: 2 }, ["four", "two", "five"]);
+  await assert.rejects(store.finish(other), { code: "cache_collision" });
+  await store.fail(other);
+  assert.equal(await spent(bob), 0);
+  const third = await prepared({ ...carol, position: 3 });
+  await assert.rejects(store.publish(third), { code: "cache_collision" });
+  assert.equal(await spent(carol), 0);
+  assert.equal((await pool.query("SELECT * FROM ai_cache_exclusions WHERE private_attempt_id=$1", [paid.attemptId])).rowCount, 3);
+  assert.equal((await pool.query("SELECT * FROM ai_cache_versions")).rowCount, 0);
+});
+
 test("Postgres: a paid publication outage restores the debit once before another explicit attempt", options, async t => {
   const { pool, store, prepared, spent } = await fixture(t);
   const image = { ...input, family: hex("still"), operation: "briefing-still", kind: "image", position: 0 };
@@ -345,17 +384,18 @@ test("Postgres: Cloud Function fill and legacy Node replay share one debit even 
     });
   };
   let lostReplies = 0;
-  await assert.rejects(run(input, async (url, opts) => {
+  const recovered = await run(input, async (url, opts) => {
     const response = await fetchImpl(url, opts);
     if (url.endsWith("/publish") && response.status === 200) {
       lostReplies++;
       throw new Error("lost after publication committed");
     }
     return response;
-  }), { status: 503 });
+  });
   assert.equal(lostReplies, 2);
   assert.equal(await spent(input), 14, "a committed publication must not be refunded");
   const produced = await run(input);
+  assert.deepEqual(recovered, produced, "finish recovers the exact receipt, not a private substitute");
   assert.deepEqual(produced.wishes, wishes);
   assert.equal(await spent(input), 14);
   config.FF_QUOTA_TEXT_OUT_PER_KTOK = "12";

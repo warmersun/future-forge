@@ -15,6 +15,7 @@ import { CACHE_PATH, CACHE_ACTIONS, CONTROL_BYTES, TEXT_BYTES, IMAGE_BYTES, cach
 const fields = {
   claim: [], status: ["slot"], renew: ["slot", "attemptId"], dispatch: ["slot", "attemptId", "reservationId"],
   fail: ["slot", "attemptId", "uncertain"], acquire: ["slot", "setRef"], resolve: ["setRef"],
+  finish: ["slot", "attemptId", "reservationId", "fingerprints", "parents"],
   publish: ["slot", "attemptId", "reservationId", "result", "titles", "fingerprints", "parents"],
 };
 const read = action => ["status", "acquire", "resolve"].includes(action);
@@ -43,6 +44,12 @@ function validInput(action, input) {
   if (action !== "claim" && (action !== "status" || input.slot !== undefined) && !cacheHash(input.slot)) return false;
   for (const key of ["setRef", "attemptId", "reservationId"]) if (extra.includes(key) && !cacheRef(input[key])) return false;
   if (action === "fail" && typeof input.uncertain !== "boolean") return false;
+  if (action === "finish") {
+    const { fingerprints, parents } = input;
+    return intent !== "resume" && Array.isArray(parents) && parents.length <= 12 && parents.every(cacheRef) &&
+      new Set(parents).size === parents.length && Array.isArray(fingerprints) && fingerprints.length <= (positionless ? 0 : 4) &&
+      fingerprints.every(cacheHash) && new Set(fingerprints).size === fingerprints.length;
+  }
   if (action !== "publish") return true;
   const { result, titles, fingerprints, parents } = input;
   if (!validCacheResult(operation, result) || ![titles, fingerprints, parents].every(Array.isArray) ||

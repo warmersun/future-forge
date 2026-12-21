@@ -32,9 +32,10 @@ const cacheOperations = new Set(["wish-sparks", "wish-match", "idea-sparks", "fi
   "workbench-lens/seed", "workbench-lens/discover", "workbench-lens/define", "workbench-lens/sit", "workbench-lens/scamper",
   "assess-feasibility", "assess-plain", "assess-pathway-feasibility"]);
 const cacheVerdicts = new Map(Object.entries({ eligible: "cacheEligible", private: "cachePrivate", joined: "cacheJoined",
-  generated: "cacheGenerated", reused: "cacheReused", replay: "cacheReplayed", denied: "cacheDenied",
+  generated: "cacheGenerated", direct: "cacheDeliveredPrivately", reused: "cacheReused", replay: "cacheReplayed", denied: "cacheDenied",
   collision: "cacheCollisions", provider: "cacheProviderAttempts", potential: "cachePotentialHits" }));
 const cacheReasons = new Set(["quota_spent", "subscription_required", "cache_unavailable", "cache_wait_expired",
+  "not_shareable", "cache_write_failed", "cache_finish_unconfirmed",
   "cache_invalid_output", "cache_unconfirmed_settlement", "cache_collision", "cancelled", "cache_stale", "cache_blocked",
   "invalid_cache_actor", "invalid_cache_request", "invalid_cache_parent", "still_finishing", "malformed_output"]);
 
@@ -45,7 +46,7 @@ export function cacheEvent({ operation, verdict, reason, elapsedMs, chargedHalfP
   const event = { type: "ai_cache", operation, verdict };
   if (cacheReasons.has(reason)) event.reason = reason;
   if (Number.isSafeInteger(elapsedMs) && elapsedMs >= 0) event.elapsedMs = elapsedMs;
-  if ((verdict === "generated" || verdict === "reused") && Number.isSafeInteger(chargedHalfPoints) && chargedHalfPoints >= 0) {
+  if (["generated", "direct", "reused"].includes(verdict) && Number.isSafeInteger(chargedHalfPoints) && chargedHalfPoints >= 0) {
     event.chargedHalfPoints = chargedHalfPoints;
   }
   return event;
@@ -253,7 +254,7 @@ export function createUsageTracker(opts = {}) {
           else if (["card-art", "briefing-still"].includes(event.operation)) counters.cacheImageAttempts++;
           else counters.cacheTextAttempts++;
         }
-        if (event.verdict === "generated") counters.cacheGeneratedHalfPoints += event.chargedHalfPoints ?? 0;
+        if (event.verdict === "generated" || event.verdict === "direct") counters.cacheGeneratedHalfPoints += event.chargedHalfPoints ?? 0;
         if (event.verdict === "reused") {
           counters.cacheReuseHalfPoints += event.chargedHalfPoints ?? 0;
           counters.cacheSavedHalfPoints += event.chargedHalfPoints ?? 0;

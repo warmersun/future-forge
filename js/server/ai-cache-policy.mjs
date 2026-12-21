@@ -12,7 +12,8 @@ import { curatedSeedById, localScenariosForGlobal, TECHS } from "../data.js";
 import { normalizeMission } from "../mission-normalize.js";
 import { resolveBriefBeats, briefBeatWantsImagine, briefBeatImagePrompt } from "../brief-beats.js";
 import { buildHeroInventionSceneDescription, buildSuperpowerSceneDescription, superheroDomainsForTechIds, SUPERPOWERS } from "../superpowers.js";
-import { extractDiscoveryClues, synthesizeHmwCandidates, SIT_LENSES, SCAMPER_LENSES } from "../board/workbench-methods.js";
+import { extractDiscoveryClues, synthesizeHmwCandidates, SIT_LENSES, SCAMPER_LENSES, sanitizeWorkbenchDrafts } from "../board/workbench-methods.js";
+import { normalizeIdeas } from "../idea-cards.js";
 import { resolveTechTrack, scenarioMilestones } from "../ontology/index.js";
 import { layerCapabilityTrends } from "../capability-trend.js";
 import { SUMMARY_CAP } from "../quest-summary.js";
@@ -324,10 +325,42 @@ export async function prepareCacheRequest({ body, request, authority, resolve, i
 const safe = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max &&
   !/[<>\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]|(?:https?|data|javascript):/i.test(value);
 const sparkId = (techId, index) => `spark-${techId}-${index}`;
+// Numeric comparisons are text, not markup. Keep the original text for display.
+const displayable = value => typeof value === "string" && safe(value.replace(/[<>](?==?\s*\d)/g, "#"), 4096);
 const fingerprint = text => digest(text.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase());
 function checkedSet(result, titles, mechanisms) {
   const fingerprints = mechanisms.map(fingerprint);
   return distinct(fingerprints) ? { result, titles, fingerprints } : null;
+}
+
+// A private answer is never a parent or a cache entry. Reconstruct it from the
+// same provider evidence, not the outward object with Inspect/quota metadata.
+export function privateCacheResult(operation, output, context) {
+  const [mode, method] = operation.split("/");
+  const evidence = wishCandidate(output) || fastCandidate(output);
+  if (!OPERATIONS.has(operation) || evidence?.mode !== mode || !record(evidence.parsed)) return null;
+  const raw = evidence.parsed;
+  let result, mechanisms;
+  if (mode === "wish-sparks") {
+    result = sanitizeWishSparks(raw);
+    mechanisms = result.wishes;
+  } else if (mode === "wish-match") {
+    result = sanitizeWishMatch(raw, context);
+    mechanisms = result.cards.map(card => card.draftHow);
+  } else if (mode === "idea-sparks") {
+    // Don't bill for a fully local fallback or assign it shared provenance.
+    const ideas = normalizeIdeas(raw.ideas);
+    result = { source: "ai", ideas };
+    mechanisms = ideas.map(row => row.insertText);
+  } else if (method && context.method === method) {
+    const ideas = sanitizeWorkbenchDrafts(raw.ideas, context);
+    result = { source: "ai", ideas };
+    mechanisms = ideas.map(row => row.howText);
+  } else return null;
+  const rows = result.cards || result.ideas || result.wishes;
+  if (!rows.length || !rows.every(row => typeof row === "string" ? displayable(row) :
+    Object.values(row).flat().every(value => value == null || value === "" || displayable(value)))) return null;
+  return { result, fingerprints: [...new Set(mechanisms.map(fingerprint))] };
 }
 
 // Require evidence from the actual sanitizer. Rebuild from checked raw rows, not
@@ -338,14 +371,14 @@ export function validateCacheResult(operation, output, context) {
   if (!OPERATIONS.has(operation) || evidence?.mode !== mode || !record(evidence.parsed)) return null;
   const raw = evidence.parsed;
   if (mode === "assess-feasibility") {
-    if (!record(raw.timing) || !["green", "yellow", "red"].includes(raw.timing.level) ||
-        !safe(raw.timing.reason, 400) || context.backcastCandidates) return null;
+    if (context.backcastCandidates || typeof (raw.timing || raw).level !== "string") return null;
     const result = sanitizeFast(mode, raw, "ai", context);
-    return result.timing ? checkedSet(result, [], []) : null;
+    return displayable(result.timing?.reason) && result.timing.reason.length <= 400 ? checkedSet(result, [], []) : null;
   }
   if (mode === "fill-quest-summary") {
-    if (!safe(raw.summary, SUMMARY_CAP)) return null;
-    return checkedSet(sanitizeFast(mode, raw, "ai", context), [], []);
+    if (typeof raw.summary !== "string") return null;
+    const result = sanitizeFast(mode, raw, "ai", context);
+    return displayable(result.summary) && result.summary.length <= SUMMARY_CAP ? checkedSet(result, [], []) : null;
   }
   if (mode === "wish-sparks") {
     if (!Array.isArray(raw.wishes) || raw.wishes.length !== 3 || !raw.wishes.every(w => safe(w, 120))) return null;

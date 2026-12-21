@@ -43,6 +43,18 @@ export function createDealState(saved) {
       const result = await request({ v: 1, operation, selection, intent,
         ...(previous ? { previousSetRef: previous.setRef } : {}) });
       if (!active()) throw new Error("Stale game");
+      // Already generated and charged. Never request again, synthesize a
+      // receipt, or advance/erase the last successfully purchased page.
+      if (result?.privateDelivery === true) {
+        const image = operation === "card-art" || operation === "briefing-still";
+        const rows = operation === "wish-sparks" ? result.wishes : operation === "wish-match" ? result.cards : result.ideas;
+        const usable = image ? result.ok && /^data:image\/(jpeg|png|webp);base64,/.test(result.imageUrl) :
+          result.source === "ai" && (operation === "assess-feasibility" ? ["green", "yellow", "red"].includes(result.timing?.level) :
+            operation === "fill-quest-summary" ? result.summary?.trim() :
+              Array.isArray(rows) && rows.length && rows.every(row => row && !row.itemRef));
+        if (!usable || result.content || result.privateRequired || intent === "resume") throw new Error("Invalid private AI delivery");
+        return result;
+      }
       if (result?.privateRequired === true) return null;
       if (!result) throw new Error("Missing AI suggestion delivery");
       const c = result.content;

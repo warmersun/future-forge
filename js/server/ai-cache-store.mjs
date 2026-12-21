@@ -192,6 +192,14 @@ async function lookup(cx, i, canFill) {
     }
   }
   if (s.state === "generating" && s.live) return { state: "pending", slot, page };
+  // A different player waiting on a now-private fill gets a genuine miss.
+  // Do not turn a concurrent request from the same buyer into a second debit.
+  if (!canFill && i.slot && s.state === "empty") {
+    const own = await cx.query(`SELECT 1 FROM ai_cache_attempts a JOIN ai_cache_attempt_owners o USING (attempt_id)
+      WHERE a.slot_key=$1 AND a.status='private' AND o.clerk_user_id=$2 AND o.run_key=$3 AND o.actor=$4 LIMIT 1`,
+    [slot, i.userId, i.runKey, i.actor]);
+    if (!own.rowCount) return { state: "vacant", slot, page };
+  }
   if (!canFill || s.cooling) return unavailable();
   if (s.state === "generating" || s.state === "uncertain") {
     // Recovery ends this request. Only a later claim can start a new fill.
@@ -239,7 +247,7 @@ async function lookup(cx, i, canFill) {
 
 // Clock checks use database time *after* taking the slot lock. No model or
 // object storage work happens on this connection.
-async function lockAttempt(cx, i, { replay = false, failure = false } = {}) {
+async function lockAttempt(cx, i, { replay = false, failure = false, finish = false } = {}) {
   const { rows: [s] } = await cx.query(`SELECT * FROM ai_cache_slots WHERE slot_key=$1 FOR UPDATE`, [i.slot]);
   match(s, i);
   const { rows: [a] } = await cx.query(`SELECT a.*, a.deadline > clock_timestamp() AND s.lease_until > clock_timestamp() AS live
@@ -250,7 +258,7 @@ async function lockAttempt(cx, i, { replay = false, failure = false } = {}) {
   // A late failure may close its own dispatched attempt, never extend it or
   // touch a replacement. Publication and renewal still require a live lease.
   current(a && ((s.state === "generating" && s.attempt_id === i.attemptId && (a.live || (failure && a.dispatched_at))) ||
-    (replay && s.state === "ready" && a.status === "published")));
+    (finish && a.status === "private") || (replay && s.state === "ready" && a.status === "published")));
   return { s, a };
 }
 
@@ -456,6 +464,38 @@ export function createAiCacheStore(pool) {
         if (a.dispatched_at && await recoverUnpublished(cx, i)) return {};
         await release(cx, i, i.uncertain || a.dispatched_at ? "uncertain" : "failed");
         return {};
+      });
+    },
+    // Finish the original verified charge without storing or selling the answer.
+    // The slot lock arbitrates against late publication and credit recovery.
+    async finish(input) {
+      const i = attempt(input);
+      valid(isId(i.reservationId) && Array.isArray(i.parents) && i.parents.length <= 12 &&
+        i.parents.every(isId) && isDistinct(i.parents) && Array.isArray(i.fingerprints) &&
+        i.fingerprints.length <= (i.position ? 4 : 0) && i.fingerprints.every(isHash) && isDistinct(i.fingerprints));
+      return transaction(pool, async cx => {
+        await lockPayer(cx, i);
+        const { s, a } = await lockAttempt(cx, i, { replay: true, finish: true });
+        current(a.reservation_id === i.reservationId && a.settled_at && a.settled_points != null);
+        await target(cx, i);
+        await verifyParents(cx, i);
+        if (a.status === "published") {
+          const [row] = await lineage(cx, i, [s.current_version_id]);
+          current(row.producer === i.attemptId);
+          return ready(row);
+        }
+        if (a.status === "private") return { state: "private" };
+        current(a.status === "dispatched");
+        if (i.fingerprints.length) {
+          const inserted = await cx.query(`INSERT INTO ai_cache_exclusions (family_key, normalized_item_digest, private_attempt_id)
+            SELECT $1, fingerprint, $2 FROM unnest($3::text[]) AS fingerprint ORDER BY fingerprint
+            ON CONFLICT DO NOTHING`, [i.family, i.attemptId, i.fingerprints]);
+          if (inserted.rowCount !== i.fingerprints.length) throw new CacheError(409, "cache_collision");
+        }
+        await cx.query("UPDATE ai_cache_attempts SET status='private' WHERE attempt_id=$1", [i.attemptId]);
+        await cx.query(`UPDATE ai_cache_slots SET state='empty', lease_until=NULL, attempt_id=NULL,
+          updated_at=clock_timestamp() WHERE slot_key=$1`, [i.slot]);
+        return { state: "private" };
       });
     },
     async publish(input) {

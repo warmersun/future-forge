@@ -4,11 +4,9 @@
 // Portal only. Neither storage credentials nor object names cross the game API.
 import { createHash } from "node:crypto";
 import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import sharp from "sharp";
+import { decodeCacheImage, MAX_BYTES } from "./ai-cache-image.mjs";
 
 const BUCKET = "ai-cache";
-const MAX_BYTES = 5 * 1024 * 1024;
-const SIDE = 4096;
 const ext = new Map([["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"]]);
 const digestOf = bytes => createHash("sha256").update(bytes).digest("hex");
 const hash = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
@@ -30,29 +28,6 @@ function branchClient(env) {
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) throw unavailable();
   return new S3Client({ endpoint, region, credentials: { accessKeyId, secretAccessKey },
     forcePathStyle: true, maxAttempts: 1, followRegionRedirects: false });
-}
-
-async function decode(imageUrl) {
-  try {
-    if (typeof imageUrl !== "string" || imageUrl.length > 32 + 4 * Math.ceil(MAX_BYTES / 3)) throw corrupt();
-    const header = /^data:(image\/(?:png|jpeg|webp));base64,/.exec(imageUrl);
-    if (!header) throw corrupt();
-    const mime = header[1];
-    const payload = imageUrl.slice(header[0].length);
-    const data = Buffer.from(payload, "base64");
-    if (!data.length || data.length > MAX_BYTES || data.toString("base64") !== payload) throw corrupt();
-    // Don't pass e.g. an SVG masquerading as a PNG to a multi-format decoder.
-    const magic = mime === "image/png" ? data.subarray(0, 8).toString("hex") === "89504e470d0a1a0a"
-      : mime === "image/jpeg" ? data[0] === 255 && data[1] === 216 && data[2] === 255
-        : data.toString("latin1", 0, 4) === "RIFF" && data.toString("latin1", 8, 12) === "WEBP";
-    if (!magic) throw corrupt();
-    const image = sharp(data, { limitInputPixels: SIDE * SIDE, failOn: "warning" });
-    const { width, height, format, pages } = await image.metadata();
-    if (`image/${format}` !== mime || pages > 1 || width > SIDE || height > SIDE) throw corrupt();
-    // Metadata alone succeeds for some truncated files. Force full pixel decode.
-    await image.timeout({ seconds: 5 }).resize(1, 1).raw().toBuffer();
-    return { data, mime };
-  } catch { throw error("cache_invalid_image", 400); }
 }
 
 export function createAiCacheAssets({ env = process.env, s3, timeoutMs = 10000 } = {}) {
@@ -97,7 +72,7 @@ export function createAiCacheAssets({ env = process.env, s3, timeoutMs = 10000 }
   }
 
   async function write({ slot, attemptId, imageUrl }) {
-    const { data, mime } = await decode(imageUrl);
+    const { data, mime } = await decodeCacheImage(imageUrl);
     const digest = digestOf(data);
     const objectKey = objectName({ slot, attemptId, digest, mime });
     const signal = AbortSignal.timeout(timeoutMs);

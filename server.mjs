@@ -65,7 +65,7 @@ import { bindActor, hotseatPermit } from "./js/server/ai-cache-actor.mjs";
 import { coordinateDeal, cacheOperations } from "./js/server/ai-cache-coordinator.mjs";
 import { createAiCacheClient, readCacheJson, IMAGE_BYTES } from "./js/server/ai-cache-client.mjs";
 import { parseModelJson } from "./js/server/coinvent-output.mjs";
-import { prepareCacheRequest, validateCacheResult } from "./js/server/ai-cache-policy.mjs";
+import { prepareCacheRequest, validateCacheResult, privateCacheResult } from "./js/server/ai-cache-policy.mjs";
 import {
   usageTrackerFromEnv,
   cacheEvent,
@@ -553,6 +553,7 @@ function logAiCache(event) {
   const label = {
     // Successful reuse and replay are usage metrics only, not console diagnostics.
     generated: "MISS - generated",
+    direct: "MISS - delivered privately",
     joined: "WAIT - generation in progress", denied: "ERROR", collision: "ERROR - collision",
     private: searchToolsForMode(operation, AI_SEARCH_ENABLED) ? "BYPASS - live search" : "BYPASS - private request",
     eligible: CACHE_MODE === "observe" ? "BYPASS - observe only" : null,
@@ -656,7 +657,7 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
       });
     };
     const result = await coordinateDeal({ spec, request, identity, cloud, generate, validate: validateCacheResult,
-      active, observe, deadline: saved.started + 45_000, readOnly: CACHE_MODE === "read" });
+      privateResult: privateCacheResult, active, observe, deadline: saved.started + 45_000, readOnly: CACHE_MODE === "read" });
     return { ok: true, result, cacheLog };
   } catch (error) {
     const code = ["invalid_cache_request", "invalid_cache_actor", "invalid_cache_parent", "cache_authority_required",

@@ -70,6 +70,20 @@ test("pending uses status, not another claim or hold; denial never falls through
   await assert.rejects(coordinateDeal(f), /quota_spent/);
   assert.deepEqual(f.calls, ["claim", "status", "acquire"]);
 });
+test("only an explicit vacancy after another buyer's private result permits a waiting fill", async () => {
+  for (const state of ["vacant", "unavailable"]) {
+    let claims = 0;
+    const f = fixture({ claim: () => ++claims === 1 ? { state: "pending", slot: ready.slot } : owner,
+      status: { state, slot: ready.slot, page: 1 }, publish: { ...ready, result, chargedHalfPoints: 14 } });
+    if (state === "vacant") {
+      assert.deepEqual((await coordinateDeal(f)).wishes, result.wishes);
+      assert.deepEqual(f.calls, ["claim", "status", "claim", "reserve", "dispatch", "generate", "publish"]);
+    } else {
+      await assert.rejects(coordinateDeal(f), { code: "cache_unavailable" });
+      assert.deepEqual(f.calls, ["claim", "status"]);
+    }
+  }
+});
 test("a cancelled waiter is never charged", async () => {
   const f = fixture({ claim: { state: "pending" }, status: ready });
   f.wait = () => { f.cancelled = true; };
@@ -103,16 +117,43 @@ test("a lost renewal response after dispatch leaves the live lease decision to p
   assert.deepEqual(f.calls, ["claim", "reserve", "dispatch", "generate", "renew", "publish"]);
 });
 
-test("a paid image that cannot be published reports uncertainty and never retries inference", async () => {
+test("a malformed image is never delivered even during a storage outage", async () => {
   let failure;
   const f = fixture({ claim: owner, publish: Object.assign(new Error("storage"), { status: 503 }),
     fail: payload => { failure = payload; } });
   f.spec = { ...spec, operation: "briefing-still", imageBody: {} };
   const generate = f.generate;
   f.generate = async (...args) => ({ ...await generate(...args), result: { ok: true, imageUrl: "image" } });
-  await assert.rejects(coordinateDeal(f), /storage/);
+  await assert.rejects(coordinateDeal(f), { code: "cache_invalid_image" });
   assert.equal(failure.uncertain, true);
   assert.deepEqual(f.calls, ["claim", "reserve", "dispatch", "generate", "publish", "publish", "fail"]);
+});
+
+test("post-settlement write outage delivers the same answer; denial and collisions never do", async () => {
+  const unavailable = Object.assign(new Error(), { status: 503 });
+  for (const [status, code] of [[403, "cache_forbidden"], [409, "cache_stale"], [409, "cache_collision"], [503, "cache_unavailable"]]) {
+    const f = fixture({ claim: owner, publish: Object.assign(new Error(), { status, code }), finish: unavailable });
+    if (status === 503) {
+      assert.deepEqual(await coordinateDeal(f), { ...result, privateDelivery: true });
+      assert.deepEqual(f.calls.slice(-3), ["publish", "publish", "finish"]);
+    } else {
+      await assert.rejects(coordinateDeal(f), { code });
+      assert.ok(!f.calls.includes("finish"));
+    }
+    assert.equal(f.calls.filter(call => call === "generate").length, 1);
+  }
+});
+
+test("private completion cannot bypass competitive exclusions or an explicit refusal", async () => {
+  for (const competitive of [true, false]) {
+    const status = competitive ? 503 : 403;
+    const f = fixture({ claim: owner, finish: Object.assign(new Error(), { status }) });
+    f.identity.competitive = competitive;
+    f.validate = () => null;
+    f.privateResult = () => ({ result, fingerprints: ["f".repeat(64)] });
+    await assert.rejects(coordinateDeal(f), { status });
+    assert.deepEqual(f.calls.slice(-3), ["generate", "finish", "fail"]);
+  }
 });
 
 test("solo receipt identity follows the authorized run, never the mutable client cursor", () => {
