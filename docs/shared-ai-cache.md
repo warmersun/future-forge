@@ -100,7 +100,12 @@ For unusable output or interrupted work, `fail` or a later fill claim after expi
 | `ai_cache_receipts`, `ai_quota_reservations`, `ai_usage_period` | Purchases, verified provider settlements and balance including half-points. See [quota](../js/server/ai-quota.mjs) and [billing](../portal/functions/billing-routes.mjs). |
 | Private `ai-cache` bucket | `v1/<slot>/<attemptId>/<digest>.<ext>`. [Image validation](../js/server/ai-cache-image.mjs) decodes PNG, JPEG or WebP up to 5 MiB and 4096 pixels per side. [Asset storage](../js/server/ai-cache-assets.mjs) verifies read-back before publication. |
 
-**Slow second run:** Check `/api/health` → `aiCacheOperations` and both service allowlists. With `FF_USAGE_ENABLED=1`, inspect [usage events](../js/usage-metrics.mjs) named `ai_cache` by operation, verdict, reason, `elapsedMs` and `chargedHalfPoints`. Quiet consoles are normal for `reused` and `replay`. `joined` means waiting. Compare version IDs and receipt charges across fresh runs, not just matching pictures. A provider HTTP 200 does not establish delivery.
+**Slow second run:** Check `/api/health` → `aiCacheOperations` and both service allowlists. With `FF_USAGE_ENABLED=1`, inspect [usage events](../js/usage-metrics.mjs) named `ai_cache` by operation, verdict, reason, `elapsedMs` and `chargedHalfPoints`. Routine outcomes appear only in usage data, not in the browser or server console.
+
+- **Hit:** `reused` is a new purchase and `replay` is a repeat delivery of a purchase.
+- **Miss:** The lookup found no reusable answer. A successful generation ends in `generated` or `direct`.
+- **Skipped lookup (formerly BYPASS):** The request took the private path, for example a typed wish or a request requiring live search (`live_search`). In `observe_only` mode even eligible requests skip purchases. Neither case is a miss. Browser-only eligibility checks send no telemetry request.
+- `joined` means waiting. Count final outcomes, not intermediate events. Compare version IDs and receipt charges across fresh runs, not just matching pictures. A provider HTTP 200 does not establish delivery.
 
 **Missing receipt:** Check `direct` reasons `not_shareable`, `cache_write_failed` and `cache_finish_unconfirmed` before assuming a refund is due. On the verified branch, use the [read-only reports](../scripts/ai-cache-maintenance.mjs) with `SCOPE` set to the 64-character lowercase hex `quest_scope`:
 

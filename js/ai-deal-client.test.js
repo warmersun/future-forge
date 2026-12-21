@@ -25,8 +25,10 @@ function fixture(reply, binding = { type: "solo" }) {
   return { client, state, calls, quota };
 }
 
-test("disabled, private or changed worlds stay on the original path; send no prompts or billing instructions", async () => {
-  const { client, state, calls } = fixture(() => Response.json({ privateRequired: true }));
+test("disabled, private or changed worlds stay quiet; send no prompts or billing instructions", async t => {
+  const info = t.mock.method(console, "info", () => {});
+  const { client, state, calls } = fixture(() => Response.json({ privateRequired: true },
+    { headers: { "X-FF-AI-Cache": "legacy server diagnostics" } }));
   assert.equal(await client.send(focus), null);
   client.configure([focus.operation, "card-art"]);
   state.initial = false;
@@ -41,6 +43,7 @@ test("disabled, private or changed worlds stay on the original path; send no pro
   assert.equal(calls[0].body.contentRequest.intent, "open");
   assert.deepEqual(calls[0].body.messages, []);
   assert.doesNotMatch(JSON.stringify(calls), /never send|price|cached/);
+  assert.equal(info.mock.callCount(), 0);
 });
 
 test("transport loss or quota denial never authorizes another provider call; Continue reuses the exact run", async () => {

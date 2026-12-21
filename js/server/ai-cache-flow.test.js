@@ -65,6 +65,22 @@ async function boot() {
   await import("./server.mjs");
 }
 
+async function usageDirectory(t) {
+  const dir = await mkdtemp(join(tmpdir(), "ff-cache-usage-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+async function cacheEvents(dir) {
+  const events = [];
+  for (const file of await readdir(dir)) {
+    if (!file.endsWith(".jsonl")) continue;
+    const rows = (await readFile(join(dir, file), "utf8")).trim().split("\n").map(JSON.parse);
+    events.push(...rows.filter(e => e.type === "ai_cache"));
+  }
+  return events;
+}
+
 async function game(t, service, mode = "fill", search = false, usageDir) {
   const child = spawn(process.execPath, ["--input-type=module", "-e", `await (${boot})()`], {
     cwd: new URL("../../", import.meta.url), env: { ...env, FF_AI_CACHE_MODE: mode, FF_AI_SEARCH: search ? "1" : "0",
@@ -91,7 +107,11 @@ async function game(t, service, mode = "fill", search = false, usageDir) {
   function browser(userId, saved, binding = { type: "solo" }, runId = randomUUID()) {
     const authorization = `Bearer ${mintGameSessionToken({ userId }, portalEnv)}`;
     service.users.set(authorization, userId);
-    const apiFetch = (path, init) => fetch(`http://127.0.0.1:${port}${path}`, { ...init, headers: { ...init.headers, authorization } });
+    const apiFetch = async (path, init) => {
+      const res = await fetch(`http://127.0.0.1:${port}${path}`, { ...init, headers: { ...init.headers, authorization } });
+      assert.equal(res.headers.has("X-FF-AI-Cache"), false);
+      return res;
+    };
     const client = createDealClient({ apiFetch, onChange() {}, onQuota() {}, current: () =>
       ({ mission, owner: userId, context: binding.type === "solo" ? { ...context, runId } : context, initial: true, binding, canAct: true }) });
     client.configure(env.FF_AI_CACHE_OPERATIONS.split(","));
@@ -101,7 +121,7 @@ async function game(t, service, mode = "fill", search = false, usageDir) {
       return { status: res.status, data: await res.json() };
     } };
   }
-  return { stop, browser, cacheLogs: () => stdout.split("\n").filter(line => line.startsWith("[ai-cache]")) };
+  return { stop, browser, cacheLogs: () => `${stdout}\n${log}`.split("\n").filter(line => line.startsWith("[ai-cache]")) };
 }
 
 // Only the databases, bucket and providers are test doubles. Use the real
@@ -283,8 +303,7 @@ test("wish matching finishes with its verified grant even when the browser sessi
 
 test("search-enabled Quick Invent reuses all three assessments across games and replays without another charge", { timeout: 15000 }, async t => {
   const f = fixture();
-  const usageDir = await mkdtemp(join(tmpdir(), "ff-cache-usage-"));
-  t.after(() => rm(usageDir, { recursive: true, force: true }));
+  const usageDir = await usageDirectory(t);
   const browserLog = [];
   t.mock.method(console, "info", line => browserLog.push(line));
   const server = await game(t, f, "fill", true, usageDir);
@@ -313,24 +332,21 @@ test("search-enabled Quick Invent reuses all three assessments across games and 
   assert.deepEqual(f.charges.map(([, half]) => half), [14, 14, 14, 14, 7, 7, 7, 7]);
   assert.equal(bob.snapshot().series.length, 1);
   await server.stop();
-  const assessments = [];
-  for (const file of await readdir(usageDir)) {
-    if (!file.endsWith(".jsonl")) continue;
-    const events = (await readFile(join(usageDir, file), "utf8")).trim().split("\n").map(JSON.parse);
-    assessments.push(...events.filter(e => e.type === "ai_cache" && e.operation === "assess-feasibility"));
-  }
+  const assessments = (await cacheEvents(usageDir)).filter(e => e.operation === "assess-feasibility");
   for (const verdict of ["generated", "reused", "replay"]) {
     assert.equal(assessments.filter(e => e.verdict === verdict).length, 3);
   }
   assert.deepEqual(assessments.filter(e => e.verdict === "reused").map(e => e.chargedHalfPoints), [7, 7, 7]);
-  assert.doesNotMatch([...browserLog, ...server.cacheLogs()].join("\n"), /: (HIT|REPLAY)/);
+  assert.deepEqual(browserLog, []);
+  assert.ok(server.cacheLogs().slice(1).every(line => line.includes(": ERROR")));
 });
 
 test("real game restart: Quick Invent, every illustration and independent live assessments", { timeout: 15000 }, async t => {
   const browserLog = [];
   t.mock.method(console, "info", line => browserLog.push(line));
   const f = fixture();
-  const cold = await game(t, f);
+  const usageDir = await usageDirectory(t);
+  const cold = await game(t, f, "fill", false, usageDir);
   const alice = cold.browser("user_alice");
   const first = await alice.send(seed);
   const images = await art(alice, first);
@@ -349,7 +365,7 @@ test("real game restart: Quick Invent, every illustration and independent live a
   assert.equal(first._quotaTokens, undefined);
   const saved = alice.snapshot();
   await cold.stop();
-  const warm = await game(t, f);
+  const warm = await game(t, f, "fill", false, usageDir);
   const continued = warm.browser("user_alice", saved, undefined, alice.runId);
   const bob = warm.browser("user_bob");
   for (const client of [continued, bob, bob]) {
@@ -369,29 +385,36 @@ test("real game restart: Quick Invent, every illustration and independent live a
   assert.match(f.text[1].input[1].content, /Dock 1-0/);
   assert.deepEqual(counts(f), [2, 3, 6]);
   await warm.stop();
-  const lines = [...cold.cacheLogs(), ...warm.cacheLogs()];
-  assert.match(lines[0], /^\[ai-cache\] fill \| /);
-  assert.equal(lines.filter(s => s.includes("assess-feasibility: BYPASS")).length, 6);
-  assert.equal(browserLog.filter(s => s.includes("workbench-lens/seed: MISS - generated | 7 credits")).length, 2);
-  assert.equal(browserLog.filter(s => s.includes("card-art: MISS - generated | 20 credits")).length, 3);
-  assert.doesNotMatch([...browserLog, ...lines].join("\n"), /: (HIT|REPLAY)/);
-  assert.deepEqual(browserLog.sort(), lines.filter(s => s.includes(": MISS")).sort());
-  assert.doesNotMatch(lines.join("\n"), /user_alice|user_bob|Dock 1|fixture|island|Bearer/);
+  assert.deepEqual(browserLog, []);
+  for (const server of [cold, warm]) {
+    assert.equal(server.cacheLogs().length, 1);
+    assert.match(server.cacheLogs()[0], /^\[ai-cache\] fill \| /);
+  }
+  const events = await cacheEvents(usageDir);
+  const generated = op => events.filter(e => e.operation === op && e.verdict === "generated").map(e => e.chargedHalfPoints);
+  assert.deepEqual(generated("workbench-lens/seed"), [14, 14]);
+  assert.deepEqual(generated("card-art"), [40, 40, 40]);
+  assert.equal(events.filter(e => e.operation === "assess-feasibility" && e.verdict === "private").length, 6);
+  assert.doesNotMatch(JSON.stringify(events), /user_alice|user_bob|Dock 1|fixture|island|Bearer/);
 });
 
-test("live search and observe-only requests report bypass, not a miss or hit", { timeout: 15000 }, async t => {
+test("live search and observe-only skips appear in usage only, not as hits or misses", { timeout: 15000 }, async t => {
   const f = fixture();
   const browserLog = [];
   t.mock.method(console, "info", line => browserLog.push(line));
-  const server = await game(t, f, "observe", true);
+  const usageDir = await usageDirectory(t);
+  const server = await game(t, f, "observe", true, usageDir);
   const client = server.browser("user_alice");
   assert.equal(await client.send({ operation: "idea-sparks", selection: { techIds: ["drones"] } }), null);
   assert.equal(await client.send(seed), null);
   assert.equal(await client.send(seed), null);
   await server.stop();
-  assert.match(browserLog[0], /idea-sparks: BYPASS - live search/);
-  assert.equal(browserLog.filter(s => s.includes("BYPASS - observe only")).length, 2);
-  assert.deepEqual(server.cacheLogs().slice(1), browserLog);
+  assert.deepEqual(browserLog, []);
+  assert.deepEqual(server.cacheLogs().slice(1), []);
+  const events = await cacheEvents(usageDir);
+  assert.deepEqual(events.map(e => [e.verdict, e.reason]), [
+    ["private", "live_search"], ["eligible", "observe_only"], ["eligible", "observe_only"], ["potential", undefined],
+  ]);
   assert.deepEqual(f.cache, []);
   assert.deepEqual(counts(f), [0, 0, 0]);
 });
@@ -503,7 +526,8 @@ test("same hotseat positions reuse across games; competing identical mechanisms 
 
 test("private wishes and raw art bypass lookups and joins even for identical browser ids", { timeout: 15000 }, async t => {
   const f = fixture();
-  const { browser, stop, cacheLogs } = await game(t, f);
+  const usageDir = await usageDirectory(t);
+  const { browser, stop, cacheLogs } = await game(t, f, "fill", false, usageDir);
   f.match = true;
   for (const user of ["user_alice", "user_bob"]) {
     const client = browser(user);
@@ -521,9 +545,12 @@ test("private wishes and raw art bypass lookups and joins even for identical bro
   assert.deepEqual(f.cache, []);
   assert.equal(f.objects.size, 0);
   await stop();
-  assert.equal(cacheLogs().filter(s => s.includes("wish-match: BYPASS")).length, 2);
-  assert.equal(cacheLogs().filter(s => s.includes("card-art: BYPASS")).length, 2);
-  assert.doesNotMatch(cacheLogs().join("\n"), /canary|user_alice|user_bob|same-id/);
+  assert.deepEqual(cacheLogs().slice(1), []);
+  const events = await cacheEvents(usageDir);
+  for (const operation of ["wish-match", "card-art"]) {
+    assert.equal(events.filter(e => e.operation === operation && e.verdict === "private").length, 2);
+  }
+  assert.doesNotMatch(JSON.stringify(events), /canary|user_alice|user_bob|same-id/);
 });
 
 test("denied cold, warm, revoked and mixed requests never trigger private generation", { timeout: 15000 }, async t => {

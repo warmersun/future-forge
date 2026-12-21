@@ -68,7 +68,6 @@ import { parseModelJson } from "./js/server/coinvent-output.mjs";
 import { prepareCacheRequest, validateCacheResult, privateCacheResult } from "./js/server/ai-cache-policy.mjs";
 import {
   usageTrackerFromEnv,
-  cacheEvent,
   extractTokenUsage,
   normalizeSessionId,
 } from "./js/usage-metrics.mjs";
@@ -543,29 +542,6 @@ function sharedProviderFailure(status) {
   return error;
 }
 
-// Use the metrics allowlist even when metrics are off. Never log a raw mode,
-// selection, account, cache key or error message. Only return the final line
-// to the browser, outside the purchased content and saved game.
-function logAiCache(event) {
-  const safe = cacheEvent(event);
-  if (!safe) return;
-  const { operation, verdict, chargedHalfPoints, reason, elapsedMs } = safe;
-  const label = {
-    // Successful reuse and replay are usage metrics only, not console diagnostics.
-    generated: "MISS - generated",
-    direct: "MISS - delivered privately",
-    joined: "WAIT - generation in progress", denied: "ERROR", collision: "ERROR - collision",
-    private: searchToolsForMode(operation, AI_SEARCH_ENABLED) ? "BYPASS - live search" : "BYPASS - private request",
-    eligible: CACHE_MODE === "observe" ? "BYPASS - observe only" : null,
-  }[verdict];
-  if (!label) return;
-  const line = [`${operation}: ${label}`, reason,
-    chargedHalfPoints !== undefined && `${chargedHalfPoints / 2} credits`,
-    elapsedMs !== undefined && `${elapsedMs}ms`].filter(Boolean).join(" | ");
-  try { console.log(`[ai-cache] ${line}`); } catch { /* Diagnostics must not interrupt paid delivery. */ }
-  return line;
-}
-
 // Only an explicit refusal BEFORE lookup permits the browser to make its
 // original, private request. A denial or ambiguous delivery never does.
 async function sharedContent(body, { req, room, player, cancelled, turnLatency, route }) {
@@ -580,11 +556,8 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
   if (!CACHE_OPERATIONS.includes(operation) || expectedMode !== body.mode || requestUsesJev(body) || !authority?.ok) {
     return { ok: false, status: 403, error: "cache_disabled" };
   }
-  let cacheLog;
   const observe = (verdict, chargedHalfPoints, reason) => {
-    const event = { type: "ai_cache", operation, verdict, chargedHalfPoints, reason, elapsedMs: Date.now() - saved.started };
-    usage.record(event);
-    cacheLog = logAiCache(event);
+    usage.record({ type: "ai_cache", operation, verdict, chargedHalfPoints, reason, elapsedMs: Date.now() - saved.started });
   };
   try {
     const account = req ? await roomPortalUser(req) : player;
@@ -609,9 +582,13 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
     const cloud = createAiCacheClient({ userId, quotaGrant });
     const spec = await prepareCacheRequest({ body, request, authority, imageRecipe: ideaImageRecipe,
       resolve: (scope, setRef) => cloud("resolve", { scope, setRef, operation, runKey: identity.runKey, actor: identity.actor }) });
-    observe(spec ? "eligible" : "private");
-    const privateOnly = { ok: true, result: { privateRequired: true }, cacheLog };
-    if (!spec) return privateOnly;
+    const privateOnly = { ok: true, result: { privateRequired: true } };
+    if (!spec) {
+      const liveSearch = operation !== "assess-feasibility" && searchToolsForMode(operation, AI_SEARCH_ENABLED);
+      observe("private", undefined, liveSearch ? "live_search" : undefined);
+      return privateOnly;
+    }
+    observe("eligible", undefined, CACHE_MODE === "observe" ? "observe_only" : undefined);
     if (CACHE_MODE === "observe") {
       // Count potential initial hits only. No Cloud claim or receipt, and no
       // account/run history. More and resume are not page-one opportunities.
@@ -658,7 +635,7 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
     };
     const result = await coordinateDeal({ spec, request, identity, cloud, generate, validate: validateCacheResult,
       privateResult: privateCacheResult, active, observe, deadline: saved.started + 45_000, readOnly: CACHE_MODE === "read" });
-    return { ok: true, result, cacheLog };
+    return { ok: true, result };
   } catch (error) {
     const code = ["invalid_cache_request", "invalid_cache_actor", "invalid_cache_parent", "cache_authority_required",
       "cache_unavailable", "cache_stale", "cache_collision", "cache_conflict", "cache_blocked", "cache_asset_missing",
@@ -666,7 +643,9 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
       "sign_in_required", "subscription_required", "quota_spent", "quota_unavailable", "quota_forbidden", "rate_limited",
       "still_finishing", "cancelled", "malformed_output"].includes(error.code) ? error.code : "cache_unavailable";
     observe(code === "cache_collision" ? "collision" : "denied", undefined, code);
-    return { ok: false, status: error.status || 503, error: code, cacheLog, subscribeUrl: error.subscribeUrl, topUpUrl: error.topUpUrl,
+    // Server diagnostics are limited to the allowlisted operation and error code.
+    console.error(`[ai-cache] ${operation}: ERROR | ${code}`);
+    return { ok: false, status: error.status || 503, error: code, subscribeUrl: error.subscribeUrl, topUpUrl: error.topUpUrl,
       message: code === "quota_spent" ? "You have used your AI credits." : "Could not load this suggestion. Please try again." };
   }
 }
@@ -1879,7 +1858,6 @@ async function aiCoInvent(body, client, meta = {}) {
   try {
     if (CACHE_OPERATIONS.length) {
       const operation = mode === "workbench-lens" ? `${mode}/${context.method}` : mode;
-      if (!meta.shared) logAiCache({ operation, verdict: "private" });
       if (!meta.shared && CACHE_OPERATIONS.includes(operation)) usage.record({ type: "ai_cache", operation, verdict: "private" });
       usage.record({ type: "ai_cache", operation, verdict: "provider" });
     }
@@ -2749,7 +2727,6 @@ async function handleIdeaImage(body, recipe = ideaImageRecipe(body)) {
   try {
     if (CACHE_OPERATIONS.length && ["brief", "idea", "plain", "superpower"].includes(body.kind || "idea")) {
       const operation = logKind === "brief" ? "briefing-still" : "card-art";
-      if (!shared) logAiCache({ operation, verdict: "private" });
       if (!shared) usage.record({ type: "ai_cache", operation, verdict: "private" });
       usage.record({ type: "ai_cache", operation, verdict: "provider" });
     }
@@ -3406,7 +3383,6 @@ const server = http.createServer(async (req, res) => {
         () => handleIdeaImage(body),
         (result) => (result?.cached || result?.ok === false ? { release: true } : { bill: true })
       );
-      if (outcome.cacheLog) res.setHeader("X-FF-AI-Cache", outcome.cacheLog);
       if (!outcome.ok) {
         const gate = outcome.gate || outcome;
         return sendJson(res, gate.status || 429, {
@@ -3739,7 +3715,6 @@ const server = http.createServer(async (req, res) => {
         recordTurnLatency(turnLatency, "ok");
         return;
       }
-      if (outcome.cacheLog) res.setHeader("X-FF-AI-Cache", outcome.cacheLog);
       if (!outcome.ok) {
         recordTurnLatency(turnLatency, "denied");
         const gate = outcome.gate || outcome;

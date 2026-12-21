@@ -35,7 +35,7 @@ const cacheVerdicts = new Map(Object.entries({ eligible: "cacheEligible", privat
   generated: "cacheGenerated", direct: "cacheDeliveredPrivately", reused: "cacheReused", replay: "cacheReplayed", denied: "cacheDenied",
   collision: "cacheCollisions", provider: "cacheProviderAttempts", potential: "cachePotentialHits" }));
 const cacheReasons = new Set(["quota_spent", "subscription_required", "cache_unavailable", "cache_wait_expired",
-  "not_shareable", "cache_write_failed", "cache_finish_unconfirmed",
+  "live_search", "observe_only", "not_shareable", "cache_write_failed", "cache_finish_unconfirmed",
   "cache_invalid_output", "cache_unconfirmed_settlement", "cache_collision", "cancelled", "cache_stale", "cache_blocked",
   "invalid_cache_actor", "invalid_cache_request", "invalid_cache_parent", "still_finishing", "malformed_output"]);
 

@@ -403,7 +403,7 @@ import {
   renderSuperheroComicPng,
 } from "./superhero-comic.js";
 import { createWishFirstUi } from "./wish-first-ui.js?v=deals-1";
-import { createDealClient, dealActor } from "./ai-deal-client.js?v=deals-6";
+import { createDealClient, dealActor } from "./ai-deal-client.js?v=deals-7";
 import {
   BRIEF_MD_RECIPE,
   resolveBriefBeats,
