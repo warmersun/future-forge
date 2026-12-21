@@ -1,7 +1,85 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { TypeSafeClient } from "@typesafe-ai/sdk";
+import { buildFastPayload } from "./fast-eval.mjs";
 import { evaluateWithJev } from "./jev-evaluator.mjs";
+import { authoritativeQuestContext } from "./quest-world-context.mjs";
 import { TIMING_OPTIONS, PATHWAY_TIMING_OPTIONS, FACT_CHECK_OPTIONS } from "../sim/jev-decisions.js";
+
+describe("Jev Considerations at the TypeSafe request boundary", () => {
+  const bank = {
+    schema: "future-forge.predictions/v2", id: "ferry-bank", title: "Ferry forecasts",
+    predictions: [
+      { id: "shifts", year: 2027, headline: "Later shifts", detail: "Crews start later." },
+      { id: "crossings", year: 2029, headline: "More ferries", detail: "Evening service expands." },
+    ],
+  };
+  const card = {
+    id: "commute", revealFrom: 2027, revealUntil: 2028, sourceIds: ["shifts", "crossings"],
+    headline: "Later trips home", shift: "Workers might commute later.",
+    connection: "The last ferry may matter more than the first.",
+  };
+  const howText = "Schedule ferry trips from shift rosters.";
+  const part = { techId: "ai", howText };
+  const input = {
+    year: 2027, inventionHow: howText, pathway: { howText, inventions: [part], ingredients: [part] },
+    considerationIds: [card.id, "early", "unknown"], activeConsiderations: [{ headline: "FORGED" }],
+  };
+
+  async function sentRequest(mode, context) {
+    let sent;
+    const client = new TypeSafeClient({
+      apiKey: "test-only", compression: false,
+      fetch: async (_url, init) => {
+        sent = JSON.parse(init.body);
+        return Response.json({ answers: {} });
+      },
+    });
+    const result = await evaluateWithJev({ mode, context }, { client, includeInspect: true });
+    assert.deepEqual(sent.state.activeConsiderations, result.llm.state.activeConsiderations);
+    return sent;
+  }
+
+  for (const focus of ["world", "personal"]) {
+    it(`sends the same revealed cards as Grok for ${focus} timing and impact`, async () => {
+      const role = focus === "personal" ? "livelihood" : "local";
+      const mission = {
+        id: "ferry", focus, startYear: 2026, collapseYear: 2032, crisisRoles: [role],
+        considerationDeck: { considerations: [card, { ...card, id: "early", revealFrom: 2028 }] },
+      };
+      for (const [mode, question] of [
+        ["assess-feasibility", "supported_by_available_or_commodity"],
+        ["assess-pathway-feasibility", "combined_supported_by_parts_or_available"],
+        ["score-pathway", `role_${role}_effect`],
+      ]) {
+        const { context } = authoritativeQuestContext({ ...input, mode }, { ok: true, bank, record: { mission } });
+        const expected = buildFastPayload(mode, context).activeConsiderations;
+        assert.deepEqual(expected.map(row => row.cardId), [card.id]);
+        const { state, questions } = await sentRequest(mode, context);
+        assert.deepEqual(state.activeConsiderations, expected, mode);
+        const [row] = state.activeConsiderations;
+        assert.equal(row.status, "due");
+        assert.equal(row.hypothesis.connection, card.connection);
+        assert.equal(row.hypothesis.notBefore, 2029);
+        assert.equal(row.hypothesis.supportingRows[0].status, "not_yet");
+        assert.match(state.considerationScope, /not_yet.*conditional/);
+        assert.match(questions[question].instructions, /activeConsiderations/);
+      }
+    });
+  }
+
+  it("omits unresolved or client-injected rows and leaves unrelated judgments alone", async () => {
+    const context = { ...input, predictionsBank: bank, considerationIds: ["shifts"] };
+    for (const [mode, extra] of [
+      ["assess-feasibility", { predictionsBankId: "wrong-bank" }],
+      ["score-pathway", { considerationIds: [], crisisRoles: [{ role: "local" }] }],
+      ["assess-plain", {}],
+    ]) {
+      const sent = await sentRequest(mode, { ...context, ...extra });
+      assert.doesNotMatch(JSON.stringify(sent), /activeConsiderations|considerationScope|FORGED/);
+    }
+  });
+});
 
 describe("jev-evaluator (fail-closed)", () => {
   it("rejects disallowed modes with 403", async () => {

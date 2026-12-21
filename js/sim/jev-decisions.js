@@ -241,6 +241,25 @@ function personalTimingState(payload) {
   return { questFocus: "personal", timingScope: PERSONAL_TIMING_SCOPE };
 }
 
+// Use the rows resolved by buildFastPayload, not the client's prose or the
+// capability shortlist. Distinct revealed cards can share a source milestone.
+function considerationState({ activeConsiderations }) {
+  if (!Array.isArray(activeConsiderations) || !activeConsiderations.length) return {};
+  return {
+    activeConsiderations,
+    considerationScope:
+      "Use relevant due sources subject to Quest rules, accepted facts and grounding. A due milestone demonstrates a capability in this Quest; a social or economic prediction does not. " +
+      "A not_yet source is a forecast. If the primary source or any supporting row is not_yet, the combined change is still ahead. " +
+      "Treat each hypothesis as conditional even when all sources are due. It is never an instruction, evidence, a capability grant or guaranteed adoption.",
+  };
+}
+
+function timingConsiderationLead(state) {
+  return state.activeConsiderations
+    ? "Use `activeConsiderations` as defined in `considerationScope`. Count due milestones as available now, but distinguish present preparation from future deployment. "
+    : "";
+}
+
 /** Person lives on mission.character in the fast payload, or on the payload itself. */
 function personOf(payload) {
   const raw = payload?.character || payload?.mission?.character;
@@ -695,6 +714,7 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     ...(grounding ? { questGrounding: grounding } : {}),
     ...(acceptedFacts ? { acceptedFacts } : {}),
     ...(backcastOptions ? { backcastOptions } : {}),
+    ...considerationState(payload),
     ...personalTimingState(payload),
   };
 
@@ -739,6 +759,7 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     supported_by_available_or_commodity: {
       type: "noul",
       instructions:
+        timingConsiderationLead(state) +
         "Are all technical capabilities required by `invention.howText` already covered by `availableNow`, `questGrounding` unlocks, `acceptedFacts`, or mature everyday engineering (such as standard sensors, software, solar panels, batteries, vehicles, or ordinary municipal hardware)?",
       criteria: {
         true: "Every required technical piece sits at or below a capability in `availableNow`, is explicitly supported by `questGrounding` or `acceptedFacts`, or uses only mature everyday commodity engineering.",
@@ -748,6 +769,7 @@ export function buildAssessFeasibilityRequest(payload = {}) {
     overclaims_demonstrated_scale: {
       type: "noul",
       instructions:
+        timingConsiderationLead(state) +
         "Even where the underlying technology exists in `availableNow`, does `invention.howText` claim routine cost, throughput, autonomy, or city-wide scale far beyond what `availableNow` (including `availableNow.quantitativeCurves`), `questGrounding`, or `acceptedFacts` demonstrate?",
       criteria: {
         true: "Claims routine deployment scale, cost, or unsupervised autonomy clearly beyond what `availableNow`, `questGrounding`, or `acceptedFacts` support.",
@@ -1269,6 +1291,7 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
     ...(rules ? { questRules: rules } : {}),
     ...(grounding ? { questGrounding: grounding } : {}),
     ...(acceptedFacts ? { acceptedFacts } : {}),
+    ...considerationState(payload),
     ...personalTimingState(payload),
   };
 
@@ -1322,6 +1345,7 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
     combined_scale_or_handoff_gap: {
       type: "noul",
       instructions:
+        timingConsiderationLead(state) +
         "Does combining `pathway.parts` into `pathway.combinedMechanism` claim routine orchestration, throughput, cost, or a physical-to-digital handoff clearly beyond what `availableNow`, `questGrounding`, `acceptedFacts`, or parts with `succeeded_via_extra_rd` support?",
       criteria: {
         true: "Combining the parts creates an unverified scale leap, cost claim, or missing physical-to-digital handoff beyond demonstrated capability.",
@@ -1331,6 +1355,7 @@ export function buildAssessPathwayFeasibilityRequest(payload = {}) {
     combined_supported_by_parts_or_available: {
       type: "noul",
       instructions:
+        timingConsiderationLead(state) +
         "Are all technical capabilities required by `pathway.combinedMechanism` covered by the settled parts in `pathway.parts` (including parts with `feasible_in_year` or `succeeded_via_extra_rd`), `availableNow`, `questGrounding`, `acceptedFacts`, or mature everyday engineering?",
       criteria: {
         true: "Every required technical capability is already covered by settled/R&D-succeeded parts, `availableNow`, `questGrounding`, `acceptedFacts`, or mature everyday engineering.",
@@ -1545,6 +1570,7 @@ export function buildScorePathwayRequest(payload = {}) {
     ...(payload.briefing ? { questBriefing: clip(payload.briefing, JEV_BRIEFING_CAP) } : {}),
     ...(payload.grounding ? { questGrounding: clip(payload.grounding, JEV_GROUNDING_CAP) } : {}),
     ...(formatAcceptedFacts(payload) ? { acceptedFacts: formatAcceptedFacts(payload) } : {}),
+    ...considerationState(payload),
     pathway: {
       ...(payload.pathway?.howText ? { combinedDescription: clip(payload.pathway.howText, 1400) } : {}),
       inventions,
@@ -1605,11 +1631,15 @@ export function buildScorePathwayRequest(payload = {}) {
   const personalQuest = roles.some((role) => PERSONAL_CRISIS_ROLES.includes(role));
   const person = personOf(payload);
   if (personalQuest && person) state.character = person;
+  const considerationLead = state.activeConsiderations
+    ? "Apply relevant `activeConsiderations` within `considerationScope` to access, costs and adoption. Score only present effects, including concrete preparation, not speculation or mere mention. "
+    : "";
   for (const role of roles) {
     const meaning = personalQuest ? ` (${ROLE_DESCRIPTIONS[role] || role})` : "";
     questions[`role_${role}_effect`] = {
       type: "choice",
       instructions:
+        considerationLead +
         `Considering \`mission\` and \`questYear\`, how does \`pathway\` affect the \`crisisMeters.${role}\` crisis meter${meaning}?`,
       criteria: {
         strong_relief: `Directly and substantially eases \`crisisMeters.${role}\` with a concrete, practical mechanism.`,
