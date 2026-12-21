@@ -191,7 +191,7 @@ Only the first check of an untouched shared Workbench or Superhero idea in the s
 
 The portal records a private receipt per payer, run, actor and slot. Polls cost nothing; an authorized retry or Continue replays the same purchase without another debit, even at zero remaining balance. A new run is a new use. Receipts count integer half-points; balances include `.5`. Top-ups add to the balance without cancelling holds or rounding away half a point.
 
-Recheck access before delivery. A new reuse needs only its discounted available balance. Missing eligibility or insufficient credit denies delivery and offers the normal sign-in or top-up path. A blocked result, uncertain settlement or failed lookup is not permission to try a more expensive generation. For rollback, [disable affected operations](deployment-and-environments.md#shared-ai-cache) and retain receipts, fractional balances and saved progress.
+Recheck access before delivery. A new reuse needs only its discounted available balance. Missing eligibility or insufficient credit denies delivery and offers the normal sign-in or top-up path. A blocked result, uncertain settlement or failed lookup is not permission to try a more expensive generation. If a shared generation was charged but never published, Cloud restores the verified charge once on failure or when the next fill request discovers the expired attempt. The player can retry after 15 seconds. A lost response after publication instead replays the original purchase. For rollback, [disable affected operations](deployment-and-environments.md#shared-ai-cache) and retain receipts, fractional balances and saved progress.
 
 <a id="B3"></a>
 ### B3. Sponsored lessons stay free (with a name) — **done**

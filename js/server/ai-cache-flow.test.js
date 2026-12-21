@@ -16,6 +16,7 @@ import { digest } from "./ai-cache-actor.mjs";
 import { createAiCacheAssets } from "./ai-cache-assets.mjs";
 import { createAiCacheRoutes } from "../../portal/functions/ai-cache-routes.mjs";
 import { mintGameSessionToken } from "./game-session.mjs";
+import { signQuotaGrant, verifyQuotaGrant } from "./ai-quota.mjs";
 
 const env = { FF_SKIP_GAME_ENV_FILE: "1", HOME: "/nonexistent", FF_GROK_HOME: "/nonexistent",
   FF_HOST: "127.0.0.1", FF_PORTAL_URL: "https://portal.invalid", FF_CLOUD_AI: "1", FF_XAI_API_KEY: "fixture",
@@ -174,15 +175,22 @@ function fixture() {
     const saved = objects.get(input.Key);
     return { ContentType: saved.ContentType, Body: Readable.from([saved.Body]) };
   } } });
-  const api = createAiCacheRoutes({ env: portalEnv, store, assets, db: { query: async () => ({ rows: [{}] }) } });
+  const grantKey = randomUUID();
+  const api = createAiCacheRoutes({ env: portalEnv, store, assets, db: {
+    query: async sql => ({ rows: [sql.includes("quota_grant_key") ? { secret: grantKey } : {}] }),
+  } });
   svc.request = async req => {
     const path = new URL(req.url).pathname;
-    const userId = svc.users.get(req.headers.get("authorization"));
+    let userId = svc.users.get(req.headers.get("authorization"));
     if (path.startsWith("/api/internal/ai-cache/")) {
       svc.cache.push([path.split("/").pop(), await req.clone().json()]);
+      if (svc.sessionExpired && req.headers.has("authorization")) {
+        return Response.json({ ok: false, error: "sign_in_required" }, { status: 401 });
+      }
       return api.fetch(req);
     }
-    if (path === "/api/me") return Response.json({ signedIn: !!userId, userId });
+    if (path === "/api/me") return Response.json({ signedIn: !!userId, userId,
+      quotaGrant: svc.noGrant ? null : signQuotaGrant(userId, grantKey) });
     const input = await req.json();
     if (path === "/api/quests/resolve-context") {
       assert.ok(!("cacheBinding" in input) && !("contentRequest" in input));
@@ -190,13 +198,20 @@ function fixture() {
       const guarded = await authorize(input, { identity: { signedIn: !!userId, userId } });
       return Response.json({ ok: guarded.ok, context: guarded.body?.context });
     }
-    if (path === "/api/me/ai/reserve") {
+    if (path === "/api/internal/ai/reserve" || path === "/api/me/ai/reserve") {
+      if (path === "/api/internal/ai/reserve") {
+        assert.equal(req.headers.has("authorization"), false);
+        userId = verifyQuotaGrant(input.quotaGrant, grantKey);
+        assert.ok(userId && userId === input.userId);
+        svc.grantReservations = (svc.grantReservations || 0) + 1;
+      }
       if (svc.deny) return Response.json({ ok: false, error: "quota_spent" }, { status: 429 });
       const reservationId = randomUUID();
       holds.set(reservationId, { userId, ...input });
       return Response.json({ ok: true, reservationId, userId, settleToken: "fixture", holdMicro: 42, maxOutputTokens: 500 });
     }
     if (path === "/api/me/ai/settle") {
+      if (svc.expireOnSettle) svc.sessionExpired = true;
       const hold = holds.get(input.reservationId);
       assert.equal(hold.userId, input.userId);
       assert.equal(hold.settled, undefined);
@@ -236,6 +251,26 @@ function fixture() {
 const art = async (client, deal) => Promise.all(deal.content.items.map(({ itemRef }) =>
   client.send({ operation: "card-art", selection: { itemRef, superheroMode: false } }).then(row => row.imageUrl)));
 const counts = f => [f.text.length, f.images.length, f.assessments.length];
+
+test("wish matching finishes with its verified grant even when the browser session expires during generation", { timeout: 15000 }, async t => {
+  const f = fixture();
+  const { browser } = await game(t, f);
+  const client = browser("user_alice");
+  f.noGrant = true;
+  await assert.rejects(client.send({ operation: "wish-sparks" }), { code: "quota_unavailable" });
+  assert.equal(f.cache.length, 0);
+  assert.equal(f.holds.size, 0);
+  f.noGrant = false;
+  const offered = await client.send({ operation: "wish-sparks" });
+  f.match = f.expireOnSettle = true;
+  const request = { operation: "wish-match", selection: { wishItemRef: offered.content.items[0].itemRef } };
+  const powers = await client.send(request);
+  assert.equal(powers.cards.length, 4);
+  assert.equal(f.sessionExpired, true);
+  assert.equal(f.grantReservations, 2);
+  assert.equal(f.charges.length, 2);
+  assert.doesNotMatch(JSON.stringify([powers, f.cache, f.text, client.snapshot()]), /quotaGrant|x-ff-quota-grant/);
+});
 
 test("search-enabled Quick Invent reuses all three assessments across games and replays without another charge", { timeout: 15000 }, async t => {
   const f = fixture();

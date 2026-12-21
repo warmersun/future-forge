@@ -15,7 +15,7 @@ import { createAiCacheClient } from "../../js/server/ai-cache-client.mjs";
 import { coordinateDeal } from "../../js/server/ai-cache-coordinator.mjs";
 import { mintGameSessionToken } from "../../js/server/game-session.mjs";
 import { usageForAccount } from "../../js/server/ai-quota.mjs";
-import { reserveCloudQuota, settleCloudQuotaReliable, withCloudQuota } from "../../js/server/cloud-quota-client.mjs";
+import { reserveCloudQuotaForUser, settleCloudQuotaReliable, verifyPortalUser, withCloudQuota } from "../../js/server/cloud-quota-client.mjs";
 import { createAiCacheStore } from "../../js/server/ai-cache-store.mjs";
 import { createBillingRoutes } from "./billing-routes.mjs";
 
@@ -152,12 +152,13 @@ test("Postgres: receipt rollback and competing runs cannot spend the same half-c
 });
 
 test("Postgres: More is derived from this actor's receipt; concurrent fingerprint conflict rolls back the whole set", options, async t => {
-  const { pool, store, prepared } = await fixture(t);
+  const { pool, store, prepared, spent } = await fixture(t);
   const candidates = await Promise.all([prepared(input), prepared({ ...input, position: 3 }, ["other", "two", "last"])]);
   const fills = await Promise.allSettled(candidates.map(c => store.publish(c)));
   const index = fills.findIndex(x => x.status === "fulfilled");
   assert.equal(fills.filter(x => x.status === "fulfilled").length, 1);
   assert.equal(fills[1 - index].reason.status, 409);
+  assert.equal(await spent(input), 14, "only the published candidate is charged");
   for (const [table, count] of [["versions", 1], ["receipts", 1], ["exclusions", 3], ["items", 3]]) {
     assert.equal((await pool.query(`SELECT * FROM ai_cache_${table}`)).rowCount, count);
   }
@@ -223,7 +224,7 @@ test("Postgres: image metadata, private dependencies, and ancestor blocks invali
   assert.equal(await spent(bob), 27);
 });
 
-test("Postgres: only a confirmed release can retry after denial; a paid publication outage cannot charge again", options, async t => {
+test("Postgres: a paid publication outage restores the debit once before another explicit attempt", options, async t => {
   const { pool, store, prepared, spent } = await fixture(t);
   const image = { ...input, family: hex("still"), operation: "briefing-still", kind: "image", position: 0 };
   const denied = await prepared(image, [], [], { release: true });
@@ -232,10 +233,72 @@ test("Postgres: only a confirmed release can retry after denial; a paid publicat
   const advance = () => pool.query("UPDATE ai_cache_slots SET retry_after=now()-interval '1 day' WHERE retry_after IS NOT NULL");
   await advance();
   const paid = await prepared(image, [], [], { bill: true });
-  await store.fail({ ...paid, uncertain: true });
-  await advance();
-  assert.equal((await store.claim(image)).state, "unavailable");
   assert.equal(await spent(image), 40);
+  await store.fail({ ...paid, uncertain: true });
+  await assert.rejects(store.fail({ ...paid, uncertain: true }), { status: 409 });
+  assert.equal((await store.claim(image)).state, "unavailable");
+  assert.equal(await spent(image), 0);
+  await advance();
+  assert.equal((await store.claim(image)).state, "owner");
+});
+
+test("Postgres: recovery credits only the expired producer, never the caller or a published attempt", options, async t => {
+  const { pool, store, prepared, spent } = await fixture(t);
+  const paid = await prepared(input);
+  await pool.query("UPDATE ai_usage_period SET spent_half=1, held_points=5 WHERE clerk_user_id=$1", [input.userId]);
+  await pool.query("UPDATE ai_cache_slots SET lease_until=now()-interval '1 second'");
+  assert.equal((await store.status(input)).state, "unavailable");
+  assert.equal(await spent(input), 15);
+  await Promise.all([bob, carol, input].map(async who => assert.equal((await store.claim(who)).state, "unavailable")));
+  assert.equal(await spent(input), 1);
+  assert.equal(await spent(bob), 0);
+  assert.equal(await spent(carol), 0);
+  assert.equal(Number((await pool.query("SELECT held_points FROM ai_usage_period WHERE clerk_user_id=$1", [input.userId])).rows[0].held_points), 5);
+  await assert.rejects(store.publish(paid), { status: 409 });
+  await pool.query("UPDATE ai_cache_slots SET retry_after=now()-interval '1 second'");
+  const retry = await prepared(input);
+  const delivered = await store.publish(retry);
+  await assert.rejects(store.fail({ ...retry, uncertain: true }), { status: 409 });
+  assert.equal((await store.claim(input)).setRef, delivered.setRef);
+  assert.equal(await spent(input), 15);
+});
+
+test("Postgres: payer contention leaves recovery intact for a late failure from the original producer", options, async t => {
+  const { pool, store, prepared, spent } = await fixture(t);
+  const paid = await prepared(input);
+  await pool.query("UPDATE ai_cache_slots SET lease_until=now()-interval '1 second'");
+  const busy = await pool.connect();
+  try {
+    await busy.query("BEGIN");
+    await busy.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [input.userId]);
+    await assert.rejects(store.claim(bob), { code: "cache_unavailable" });
+    assert.equal(await spent(input), 14);
+  } finally {
+    await busy.query("ROLLBACK");
+    busy.release();
+  }
+  await assert.rejects(store.fail({ ...paid, userId: bob.userId }), { status: 409 });
+  await assert.rejects(store.publish(paid), { status: 409 });
+  await store.fail(paid);
+  assert.equal(await spent(input), 0);
+  assert.equal((await store.claim(input)).state, "unavailable");
+});
+
+test("Postgres: late verified settlement unblocks quarantine without undoing a top-up", options, async t => {
+  const { pool, store, reserve, settle } = await fixture(t);
+  const work = { ...input, ...await store.claim(input) };
+  const hold = await reserve(input);
+  await store.dispatch({ ...work, reservationId: hold.reservationId });
+  await store.fail({ ...work, uncertain: true });
+  assert.equal((await store.claim(input)).state, "unavailable");
+  await settle(input, hold);
+  await pool.query("UPDATE ai_usage_period SET spent_points=0, budget_points=1993, updated_at=clock_timestamp() WHERE clerk_user_id=$1", [input.userId]);
+  assert.equal((await store.claim(input)).state, "unavailable");
+  const { rows: [row] } = await pool.query("SELECT budget_points, spent_points FROM ai_usage_period WHERE clerk_user_id=$1", [input.userId]);
+  assert.equal(Number(row.budget_points), 2000);
+  assert.equal(Number(row.spent_points), 0);
+  await pool.query("UPDATE ai_cache_slots SET retry_after=now()-interval '1 second'");
+  assert.equal((await store.claim(input)).state, "owner");
 });
 
 test("Postgres: releases and unverified settlements are not measured zero-price generations", options, async t => {
@@ -256,29 +319,44 @@ test("Postgres: releases and unverified settlements are not measured zero-price 
 
 test("Postgres: Cloud Function fill and legacy Node replay share one debit even after a lost delivery", options, async t => {
   const { pool, spent } = await fixture(t);
-  const config = { ...env, FF_CLOUD_AI: "1", FF_PORTAL_URL: "https://portal.test", FF_PORTAL_UI_URL: "https://ui.test",
+  const config = { ...env, CLERK_PUBLISHABLE_KEY: "fixture", FF_CLOUD_AI: "1",
+    FF_PORTAL_URL: "https://portal.test", FF_PORTAL_UI_URL: "https://ui.test",
     FF_AI_CACHE_MODE: "fill", FF_AI_CACHE_OPERATIONS: "wish-sparks", FF_AI_CACHE_SECRET: "fixture-only-cache",
     FF_PORTAL_SESSION_SECRET: "fixture-only-session" };
-  const api = createCloudApi({ db: pool, env: config });
+  const api = createCloudApi({ db: pool, env: config, getUserBillingSubscription: async () => null });
   const legacy = createAiCacheRoutes({ db: pool, env: config });
   const fetchImpl = (url, opts) => api.fetch(new Request(url, opts));
   const auth = ({ userId }) => `Bearer ${mintGameSessionToken({ userId }, config)}`;
   const spec = { operation: "wish-sparks", family: input.family, scope: input.scope };
   const wishes = ["Clean water", "Green gardens", "Warm homes"];
   let generations = 0;
-  const run = (identity, send = fetchImpl) => {
-    const authorization = auth(identity);
-    const cloud = createAiCacheClient({ env: config, userId: identity.userId, authorization, fetchImpl: send });
+  const run = async (identity, send = fetchImpl) => {
+    const account = await verifyPortalUser({ env: config, authorization: auth(identity), fetchImpl });
+    assert.equal(account?.userId, identity.userId);
+    assert.ok(account.quotaGrant);
+    const cloud = createAiCacheClient({ env: config, ...account, fetchImpl: send });
     return coordinateDeal({ identity, spec, request: { intent: "open" }, cloud,
       generate: (_, dispatch) => withCloudQuota({
-        reserve: () => reserveCloudQuota({ env: config, authorization, fetchImpl, kind: "text", inputTokens: 100 }),
+        reserve: () => reserveCloudQuotaForUser({ env: config, ...account, fetchImpl, kind: "text", inputTokens: 100 }),
         call: async hold => { await dispatch(hold.reservationId); generations++; return { wishes }; },
         measure: () => ({ inputTokens: 100, outputTokens: 200 }),
         settle: (reservationId, measure) => settleCloudQuotaReliable({ env: config, fetchImpl, reservationId, ...measure }),
       }), validate: (_, result) => ({ result, titles: wishes, fingerprints: wishes.map(hex) }),
     });
   };
+  let lostReplies = 0;
+  await assert.rejects(run(input, async (url, opts) => {
+    const response = await fetchImpl(url, opts);
+    if (url.endsWith("/publish") && response.status === 200) {
+      lostReplies++;
+      throw new Error("lost after publication committed");
+    }
+    return response;
+  }), { status: 503 });
+  assert.equal(lostReplies, 2);
+  assert.equal(await spent(input), 14, "a committed publication must not be refunded");
   const produced = await run(input);
+  assert.deepEqual(produced.wishes, wishes);
   assert.equal(await spent(input), 14);
   config.FF_QUOTA_TEXT_OUT_PER_KTOK = "12";
   await pool.query(`UPDATE ai_usage_period SET budget_points=4, spent_half=1 WHERE clerk_user_id='user_bob'`);

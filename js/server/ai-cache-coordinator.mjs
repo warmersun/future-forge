@@ -81,7 +81,12 @@ export async function coordinateDeal({ spec, request, identity, cloud, generate,
   const timer = setInterval(async () => {
     if (lost || renewing) return;
     renewing = true;
-    try { await cloud("renew", attempt); } catch { lost = true; }
+    try { await cloud("renew", attempt); }
+    catch (error) {
+      // Never dispatch on a doubtful lease. Once dispatched, a transient
+      // outage is not proof of expiry: publication checks the live lease again.
+      if (!dispatched || (error?.status && error.status < 500)) lost = true;
+    }
     finally { renewing = false; }
   }, 15_000);
   timer.unref();
@@ -122,9 +127,8 @@ export async function coordinateDeal({ spec, request, identity, cloud, generate,
     published = true;
     return delivery(deal, true);
   } catch (error) {
-    // Retrying an unpublished paid artifact must not reserve a second hold.
-    // A collision was already rolled back by the store; a confirmed release
-    // may cool down normally. The store checks the reservation independently.
+    // Only the store can verify an unpublished debit. Never retry inference.
+    // A collision has already been handled in the publication transaction.
     if (!published && error.code !== "cache_collision") {
       const uncertain = publishing || (dispatched && error.code !== "cache_invalid_output" &&
         error.quotaOutcome !== "settle" && error.quotaOutcome !== "release");

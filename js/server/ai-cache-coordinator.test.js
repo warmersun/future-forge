@@ -88,7 +88,22 @@ test("unknown settlement and invalid output never publish", async () => {
     assert.deepEqual(f.calls.slice(-2), ["generate", "fail"]);
   }
 });
-test("a paid image that cannot be published stays quarantined, not eligible for another provider call", async () => {
+test("a lost renewal response after dispatch leaves the live lease decision to publication, not another generation", async t => {
+  let heartbeat;
+  t.mock.method(globalThis, "setInterval", fn => { heartbeat = fn; return { unref() {} }; });
+  const f = fixture({ claim: owner, renew: Object.assign(new Error("timeout"), { status: 503 }),
+    publish: { ...ready, result, chargedHalfPoints: 14 } });
+  const generate = f.generate;
+  f.generate = async (...args) => {
+    const out = await generate(...args);
+    await heartbeat();
+    return out;
+  };
+  assert.deepEqual((await coordinateDeal(f)).wishes, result.wishes);
+  assert.deepEqual(f.calls, ["claim", "reserve", "dispatch", "generate", "renew", "publish"]);
+});
+
+test("a paid image that cannot be published reports uncertainty and never retries inference", async () => {
   let failure;
   const f = fixture({ claim: owner, publish: Object.assign(new Error("storage"), { status: 503 }),
     fail: payload => { failure = payload; } });

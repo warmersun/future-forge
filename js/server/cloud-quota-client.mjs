@@ -208,7 +208,7 @@ export async function reserveCloudQuota(opts) {
 }
 
 /**
- * Friends room seat, already verified.
+ * Portal-verified payer for a shared cache operation or a Friends room seat.
  * @param {object} opts
  */
 export async function reserveCloudQuotaForUser(opts) {

@@ -131,7 +131,7 @@ test("reconcile uses durable settlement, owner and exact receipt units, not tran
   assert.match(sql, /settled_points IS DISTINCT FROM v\.original_charge_points/);
   assert.match(sql, /charged_half_points <> v\.original_charge_points::numeric \* 2/);
   assert.match(sql, /charged_half_points <> v\.original_charge_points\b.*wrong_reuse/);
-  for (const token of ["ai_cache_attempt_owners", "clerk_user_id", "actor", "run_key", "attempt_id", "missing_generation", "unpublished_settlements"]) assert.ok(sql.includes(token));
+  for (const token of ["ai_cache_attempt_owners", "clerk_user_id", "actor", "run_key", "attempt_id", "missing_generation", "unpublished_settlements", "restored_generations"]) assert.ok(sql.includes(token));
   assert.doesNotMatch(sql, /\b(UPDATE|INSERT|DELETE|ai_usage_period|ai_quota_reservations|result_json|object_key)\b/i);
 });
 

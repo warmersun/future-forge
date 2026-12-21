@@ -599,7 +599,13 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
       secret: process.env.FF_AI_CACHE_SECRET, common: ["briefing-still", "fill-quest-summary"].includes(operation) });
     if (operation.startsWith("wish-") && binding.type !== "solo") return { ok: false, status: 403, error: "cache_forbidden" };
     const active = () => identity.active() && !req?.aborted && !req?.socket?.destroyed && !cancelled?.();
-    const cloud = createAiCacheClient(req ? { authorization: req.headers.authorization } : { userId, quotaGrant: player.quotaGrant });
+    // The browser token can expire while the provider is working. Use the
+    // grant from this verified account for the whole operation, including renewals.
+    const quotaGrant = account?.quotaGrant;
+    if (!quotaGrant && CACHE_MODE !== "observe") {
+      throw Object.assign(new Error("quota_unavailable"), { code: "quota_unavailable", status: 503 });
+    }
+    const cloud = createAiCacheClient({ userId, quotaGrant });
     const spec = await prepareCacheRequest({ body, request, authority, imageRecipe: ideaImageRecipe,
       resolve: (scope, setRef) => cloud("resolve", { scope, setRef, operation, runKey: identity.runKey, actor: identity.actor }) });
     observe(spec ? "eligible" : "private");
@@ -623,8 +629,7 @@ async function sharedContent(body, { req, room, player, cancelled, turnLatency, 
       const kind = image ? "image" : "text";
       const inputTokens = image ? 0 : estimateInputTokens(canonical);
       return withCloudQuota({
-        reserve: () => req ? reserveCloudQuota({ kind, inputTokens, authorization: req.headers.authorization })
-          : reserveCloudQuotaForUser({ kind, inputTokens, userId, quotaGrant: player.quotaGrant }),
+        reserve: () => reserveCloudQuotaForUser({ kind, inputTokens, userId, quotaGrant }),
         call: async (hold) => {
           if (hold.userId !== userId || !hold.reservationId || !hold.settleToken ||
               (!image && (!Number.isSafeInteger(hold.maxOutputTokens) || hold.maxOutputTokens <= 0))) {

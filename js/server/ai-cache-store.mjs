@@ -192,8 +192,11 @@ async function lookup(cx, i, canFill) {
     }
   }
   if (s.state === "generating" && s.live) return { state: "pending", slot, page };
-  if (!canFill || s.cooling || s.state === "uncertain") return unavailable();
-  if (s.state === "generating") {
+  if (!canFill || s.cooling) return unavailable();
+  if (s.state === "generating" || s.state === "uncertain") {
+    // Recovery ends this request. Only a later claim can start a new fill.
+    if (await recoverUnpublished(cx, { slot, attemptId: s.attempt_id, kind: i.kind })) return unavailable();
+    if (s.state === "uncertain") return unavailable();
     // Read the attempt in a fresh statement after locking the slot: dispatch
     // may have committed while this claim waited for that same row lock.
     const expired = await cx.query(`UPDATE ai_cache_attempts SET status = CASE WHEN dispatched_at IS NULL
@@ -236,7 +239,7 @@ async function lookup(cx, i, canFill) {
 
 // Clock checks use database time *after* taking the slot lock. No model or
 // object storage work happens on this connection.
-async function lockAttempt(cx, i, replay = false) {
+async function lockAttempt(cx, i, { replay = false, failure = false } = {}) {
   const { rows: [s] } = await cx.query(`SELECT * FROM ai_cache_slots WHERE slot_key=$1 FOR UPDATE`, [i.slot]);
   match(s, i);
   const { rows: [a] } = await cx.query(`SELECT a.*, a.deadline > clock_timestamp() AND s.lease_until > clock_timestamp() AS live
@@ -244,7 +247,9 @@ async function lockAttempt(cx, i, replay = false) {
     JOIN ai_cache_slots s ON s.slot_key=a.slot_key
     WHERE a.attempt_id=$1 AND a.slot_key=$2 AND o.clerk_user_id=$3 AND o.run_key=$4 AND o.actor=$5
     FOR UPDATE OF a`, [i.attemptId, i.slot, i.userId, i.runKey, i.actor]);
-  current(a && ((s.state === "generating" && s.attempt_id === i.attemptId && a.live) ||
+  // A late failure may close its own dispatched attempt, never extend it or
+  // touch a replacement. Publication and renewal still require a live lease.
+  current(a && ((s.state === "generating" && s.attempt_id === i.attemptId && (a.live || (failure && a.dispatched_at))) ||
     (replay && s.state === "ready" && a.status === "published")));
   return { s, a };
 }
@@ -255,9 +260,42 @@ async function release(cx, i, status) {
   const changed = await cx.query(`UPDATE ai_cache_slots SET state=CASE WHEN $3 THEN 'uncertain' ELSE 'cooldown' END,
     attempt_id=CASE WHEN $3 THEN attempt_id END, lease_until=NULL,
     retry_after=CASE WHEN NOT $3 THEN clock_timestamp() + interval '15 seconds' END, updated_at=clock_timestamp()
-    WHERE slot_key=$1 AND attempt_id=$2 AND state='generating' AND lease_until>clock_timestamp()`,
+    WHERE slot_key=$1 AND attempt_id=$2 AND state IN ('generating','uncertain') AND current_version_id IS NULL`,
   [i.slot, i.attemptId, uncertain]);
   current(changed.rowCount === 1);
+}
+
+// Caller holds the slot lock, serializing recovery with publication and other
+// claims. The claim may be from a different player: only credit the producer.
+async function recoverUnpublished(cx, i) {
+  const { rows: [a] } = await cx.query(`SELECT a.settled_at, a.settled_points, o.clerk_user_id,
+      EXISTS (SELECT 1 FROM ai_quota_reservations q WHERE q.id=a.reservation_id
+        AND q.clerk_user_id=o.clerk_user_id AND q.kind=$3 AND q.period_start=$4
+        AND q.settled AND NOT q.settlement_verified AND q.settled_points=0) AS released
+    FROM ai_cache_attempts a JOIN ai_cache_attempt_owners o USING (attempt_id)
+    WHERE a.slot_key=$1 AND a.attempt_id=$2 AND a.status IN ('dispatched','uncertain')
+      AND a.dispatched_at IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM ai_cache_versions v WHERE v.attempt_id=a.attempt_id)
+      AND NOT EXISTS (SELECT 1 FROM ai_cache_receipts r WHERE r.attempt_id=a.attempt_id)`,
+  [i.slot, i.attemptId, i.kind, TOPUP_PERIOD_START]);
+  if (!a || (!a.settled_at && !a.released)) return false;
+  if (a.settled_at) {
+    // Dispatch locks payer before slot. Never wait in reverse order on a
+    // recovering claim; contention leaves the attempt intact for a later try.
+    const lock = await cx.query("SELECT pg_try_advisory_xact_lock(hashtextextended($1, 0)) AS locked", [a.clerk_user_id]);
+    if (!lock.rows[0].locked) throw new CacheError(503, "cache_unavailable");
+    // Top-ups fold previous spend into the new budget. Return any remainder
+    // there, preserving holds, fractional charges and the last top-up date.
+    const refund = await cx.query(`UPDATE ai_usage_period SET spent_points=GREATEST(0,spent_points-$3),
+        budget_points=budget_points+GREATEST(0,$3-spent_points)
+      WHERE clerk_user_id=$1 AND period_start=$2 RETURNING budget_points`,
+    [a.clerk_user_id, TOPUP_PERIOD_START, points(a.settled_points)]);
+    current(refund.rowCount === 1);
+    points(points(refund.rows[0].budget_points) * 2);
+  }
+  // Retain the verified price as evidence. Expired + settled means restored.
+  await release(cx, i, a.settled_at ? "expired" : "failed");
+  return true;
 }
 
 async function receipt(cx, i, setRef, half, producer = null) {
@@ -314,7 +352,8 @@ async function verifyParents(cx, i) {
 }
 
 async function publish(cx, i) {
-  const { s, a } = await lockAttempt(cx, i, true);
+  await lockPayer(cx, i);
+  const { s, a } = await lockAttempt(cx, i, { replay: true });
   current(a.reservation_id === i.reservationId && a.settled_at && a.settled_points != null);
   const price = points(a.settled_points);
   const half = points(price * 2);
@@ -345,7 +384,7 @@ async function publish(cx, i) {
       ON CONFLICT DO NOTHING`, [i.family, version, i.fingerprints]);
     if (inserted.rowCount !== i.items.length) {
       await cx.query("ROLLBACK TO SAVEPOINT candidate");
-      await release(cx, i, "collision");
+      current(await recoverUnpublished(cx, i));
       return null;
     }
     await cx.query(`INSERT INTO ai_cache_items (version_id, ordinal, item_digest, title)
@@ -412,17 +451,10 @@ export function createAiCacheStore(pool) {
       const i = attempt(input);
       valid(i.uncertain === undefined || typeof i.uncertain === "boolean");
       return transaction(pool, async cx => {
-        const { a } = await lockAttempt(cx, i);
-        let unknown = i.uncertain;
-        if (!unknown && a.dispatched_at && !a.settled_at) {
-          // A release has no measured price and cannot activate the pricing
-          // trigger. Only the bound, settled zero-debit hold proves release.
-          const released = await cx.query(`SELECT 1 FROM ai_quota_reservations
-            WHERE id=$1 AND clerk_user_id=$2 AND kind=$3 AND settled AND NOT settlement_verified
-              AND settled_points=0`, [a.reservation_id, i.userId, i.kind]);
-          unknown = released.rowCount !== 1;
-        }
-        await release(cx, i, unknown ? "uncertain" : "failed");
+        await lockPayer(cx, i);
+        const { a } = await lockAttempt(cx, i, { failure: true });
+        if (a.dispatched_at && await recoverUnpublished(cx, i)) return {};
+        await release(cx, i, i.uncertain || a.dispatched_at ? "uncertain" : "failed");
         return {};
       });
     },
