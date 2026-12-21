@@ -24,7 +24,8 @@ import { clearCaptainLog, listCaptainLog } from "../captain-log.js?v=crisis-role
 import { resolveWorkshopTool } from "../workshop-tools.js";
 import { voiceWireContext } from "../voice-context.js";
 import { createPathwayWorkshop } from "./pathway-workshop.js";
-import { findUnusedItems, pathwayContentFingerprint, boardHolds } from "./pathway-model.js";
+import { findUnusedItems, pathwayContentFingerprint, boardHolds, setIngredientHow, setPathwayHow } from "./pathway-model.js";
+import { boardForWire } from "./board-state.js";
 import { resolveTechTrack } from "../ontology/index.js";
 import { localCoInvent } from "../server/co-invent-local.mjs";
 import { milestonesForCapability, renderOntologyBoard, resolveChainHighlight, formatChainSentence, worldBadge } from "./board-render.js";
@@ -88,6 +89,338 @@ function harness(opts = {}) {
 }
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+describe("shared Workshop deliveries", () => {
+  const mission = { spotlight: { techId: "drones" }, pressure: { "Clean Water": 3 } };
+  function delivery(setRef, lenses = ["seed", "seed", "seed"]) {
+    const ideas = lenses.map((lens, i) => ({
+      id: `card-${i}`, title: `Canal ${i}`, lens, techId: "drones",
+      howText: `How might we locate the leak near sluice ${i}?`,
+      insertText: `Report drone sightings of leaks near sluice ${i}.`,
+    }));
+    return { ideas, content: { v: 1, family: "family", page: 1, setRef,
+      items: ideas.map((_, index) => ({ slot: index, itemRef: { setRef, index } })) } };
+  }
+  function shared(api = {}) {
+    const deals = [], art = [], raw = [];
+    const h = harness({ api: {
+      getCacheScope: () => "run/seat",
+      sharedDeal: async (request) => {
+        deals.push(request);
+        const { method, lenses } = request.selection;
+        return delivery(request.operation, ["sit", "scamper"].includes(method) ? lenses : undefined);
+      },
+      sharedArt: async (ref) => { art.push(ref); return `data:image/png;base64,${ref.index}`; },
+      fetchIdeaImage: async (request) => { raw.push(request); return null; },
+      ...api,
+    } });
+    h.ws.seedFromMission(mission);
+    return { ...h, h, deals, art, raw };
+  }
+
+  it("uses references for all Quick Invent images, not assessments, and preserves them until an edit", async () => {
+    const { h, ws, deals, art, raw } = shared();
+    const rows = await ws.dealWorkbenchAiIdeas();
+    await flush();
+    assert.equal(deals[0]?.operation, "workbench-lens/seed");
+    assert.deepEqual(deals[0].selection.techIds, ["drones"]);
+    assert.equal(deals[0].selection.flow, "tech-first");
+    assert.deepEqual(h.calls, Array(3).fill("assess-feasibility"));
+    const refs = delivery(deals[0].operation).content.items.map(i => i.itemRef);
+    assert.deepEqual(rows.map(i => i.itemRef), refs);
+    assert.deepEqual(art, refs);
+    assert.deepEqual(raw, []);
+    assert.ok(ws.startPathwayFromIdea(rows[1].id));
+    const [pw] = Object.values(h.board.pathways);
+    const [ing] = pw.ingredients;
+    assert.deepEqual(ing.itemRef, refs[1]);
+    assert.deepEqual(h.board.tiles[ing.id].itemRef, refs[1]);
+    const snapshot = structuredClone(h.board);
+    snapshot.pathways[pw.id].ingredients[0].artUrl = "https://private.invalid/temporary";
+    const wire = boardForWire(snapshot);
+    assert.equal(wire.pathways[pw.id].ingredients[0].artUrl, null);
+    assert.ok(!JSON.stringify(wire).includes("itemRef"));
+    assert.ok(!JSON.stringify(wire).includes("private.invalid"));
+    const save = boardForWire(snapshot, { privateSave: true });
+    assert.equal(save.pathways[pw.id].ingredients[0].artUrl, null);
+    assert.deepEqual(save.pathways[pw.id].ingredients[0].itemRef, refs[1]);
+    assert.deepEqual(save.tiles[ing.id].itemRef, refs[1]);
+    const edited = setIngredientHow(h.board, pw.id, ing.id, "Some personal solution.");
+    const reverted = setPathwayHow(edited, pw.id, ing.howText);
+    assert.equal(reverted.pathways[pw.id].ingredients[0].itemRef, undefined);
+    assert.equal(setPathwayHow(h.board, pw.id, "Another mechanism.").pathways[pw.id].ingredients[0].itemRef, undefined);
+    assert.ok(ws.returnIngredientToIdeas(pw.id, ing.id));
+    assert.deepEqual(ws.getWorkbenchState().ideas[0].itemRef, refs[1]);
+  });
+
+  it("uses ordered shared clues, chosen brief and remix seed; typing identical text stays private", async () => {
+    const { ws, deals, listeners, calls } = shared();
+    ws.chooseWorkbenchFlow("double-diamond");
+    const clues = await ws.dealDiscoveryInsightsAi();
+    for (const id of ws.exportWorkbenchState().selectedClueIds) if (id !== clues[0].id) ws.toggleDiscoveryClue(id);
+    const options = await ws.dealHmwOptionsAi();
+    assert.deepEqual(deals[1]?.selection.clueRefs, [{ setRef: "workbench-lens/discover", index: 0 }]);
+    assert.ok(ws.pickHmwCandidate(options[1].howText, options[1].id));
+    ws.lockHmwAndIdeate();
+    const seeds = await ws.dealWorkbenchAiIdeas();
+    assert.deepEqual(deals[2]?.selection.briefRef, { setRef: "workbench-lens/define", index: 1 });
+    ws.remixInWorkbench("draft", seeds[2].id, "sit");
+    await ws.dealWorkbenchAiIdeas("all");
+    assert.deepEqual(deals[3]?.selection.seedRef, seeds[2].itemRef);
+    assert.deepEqual(deals[3].selection.lenses, ["subtraction", "division", "multiplication", "addition"]);
+    for (const value of ["Private brief", options[1].howText]) {
+      listeners.input({ target: { getAttribute: () => "wb-hmw-input", value } });
+    }
+    await ws.dealWorkbenchAiIdeas();
+    assert.equal(deals.length, 4);
+    assert.ok(calls.includes("workbench-lens"));
+    assert.equal(ws.exportWorkbenchState().hmwBriefRef, undefined);
+  });
+
+  it("bypasses sharing for personal exclusions, typed notes, unverified remix sources and custom guidance", async () => {
+    const { ws, deals } = shared();
+    ws.addPlayerDiscoveryInsight("Personal field notes about farm gates");
+    await ws.dealDiscoveryInsightsAi();
+    await ws.dealHmwOptionsAi();
+    const draft = ws.addPlayerWorkbenchIdea({ techId: "drones", howText: "My own leak detector for the canal." });
+    ws.remixInWorkbench("draft", draft.id, "scamper");
+    await ws.dealWorkbenchAiIdeas();
+    assert.deepEqual(deals, []);
+  });
+
+  it("never falls through on a shared failure or malformed delivery, and ignores a stale completion", async () => {
+    let resolve;
+    const { ws, calls, raw, art } = shared({ sharedDeal: () => new Promise(r => { resolve = r; }) });
+    const pending = ws.dealWorkbenchAiIdeas();
+    const stale = resolve;
+    assert.deepEqual(await ws.dealWorkbenchAiIdeas(), []);
+    ws.seedFromMission(mission);
+    const current = ws.dealWorkbenchAiIdeas();
+    // A subsequent request is the sole owner of busy state.
+    stale(delivery("retired"));
+    assert.deepEqual(await pending, []);
+    assert.equal(ws.getWorkbenchState().busy, true);
+    resolve({ ...delivery("bad"), ideas: [] });
+    assert.deepEqual(await current, []);
+    assert.deepEqual([calls, raw, art], [[], [], []]);
+  });
+
+  it("uses deliberate deals for unbound seeds and keeps SCAMPER order; shared errors never spawn a fallback", async () => {
+    const attempts = [];
+    const { ws, calls, art, raw } = shared({ sharedDeal: async request => {
+      attempts.push(request);
+      if (attempts.length === 3) throw new Error("purchase denied");
+      const rows = delivery(request.operation, request.selection.method === "scamper" ? request.selection.lenses : undefined);
+      rows.ideas.forEach(row => { row.techId = null; row.world = "split"; });
+      return rows;
+    } });
+    ws.setBoardFlow("problem-first");
+    const ideas = await ws.dealWorkbenchAiIdeas();
+    assert.equal(attempts[0]?.selection.flow, "problem-first");
+    assert.deepEqual(attempts[0].selection.techIds, []);
+    assert.equal(ideas[0].techStatus, "unbound");
+    ws.remixInWorkbench("draft", ideas[1].id, "scamper");
+    const lenses = ws.getWorkbenchState().scamperLetters;
+    const result = await ws.dealWorkbenchAiIdeas();
+    await flush();
+    assert.deepEqual(attempts[1].selection.seedRef, ideas[1].itemRef);
+    assert.deepEqual(attempts[1].selection.lenses, lenses);
+    assert.deepEqual(result.map(row => row.lens), lenses);
+    const before = ws.getWorkbenchState().ideas;
+    assert.deepEqual(await ws.dealWorkbenchAiIdeas(), []);
+    assert.equal(attempts[2].more, true);
+    assert.deepEqual(ws.getWorkbenchState().ideas, before);
+    assert.equal(art.length, ideas.length + lenses.length);
+    assert.deepEqual(raw, []);
+    assert.ok(!calls.includes("workbench-lens"));
+  });
+
+  it("uses authored clue IDs and frames, not typed text or a player-edited scarcity", async () => {
+    const { ws, deals, listeners, root } = shared();
+    ws.chooseWorkbenchFlow("double-diamond");
+    ws.setWorkbenchStep("define");
+    const id = root.innerHTML.match(/data-hmw-id="(hmw-[^"]+)"/)[1];
+    const text = root.innerHTML.match(/data-hmw="([^"]+)"/)[1];
+    assert.ok(ws.pickHmwCandidate(text, id));
+    ws.lockHmwAndIdeate();
+    await ws.dealWorkbenchAiIdeas();
+    assert.equal(deals[0]?.selection.briefRef, id);
+    assert.ok(deals[0].selection.clueRefs.every(id => id.startsWith("clue:")));
+    listeners.input({ target: { getAttribute: () => "wb-scarcity-input", value: "Clean Water" } });
+    await ws.dealWorkbenchAiIdeas();
+    assert.equal(deals.length, 1);
+  });
+
+  it("only explicit null permits private dispatch; a replaced owner cannot dispatch or finish queued work", async () => {
+    let scope = "a", resolve;
+    const { ws, calls, art, raw } = shared({ getCacheScope: () => scope,
+      sharedDeal: () => new Promise(r => { resolve = r; }) });
+    const first = ws.askForIdeas();
+    scope = "b";
+    ws.paint();
+    resolve(null);
+    await first;
+    assert.deepEqual(calls, []);
+    const second = ws.dealWorkbenchAiIdeas();
+    resolve(undefined);
+    assert.deepEqual(await second, []);
+    assert.deepEqual([calls, art, raw], [[], [], []]);
+    const third = ws.dealWorkbenchAiIdeas();
+    resolve(null);
+    await third;
+    assert.equal(calls[0], "workbench-lens");
+  });
+
+  it("shares only catalog use-case selectors and keeps Sparks guidance private", async () => {
+    const { h, ws, deals, calls } = shared();
+    const ms = resolveTechTrack("drones").milestones.find(m => m.useCases?.length && m.status === "reached");
+    ws.dealMilestone("drones", ms.id);
+    const uc = ms.useCases[0];
+    h.click("toggle-use", { "data-id": uc.id });
+    await ws.askForIdeas();
+    assert.deepEqual(calls, ["idea-sparks"]);
+    await ws.dealWorkbenchAiIdeas();
+    assert.deepEqual(deals[0]?.selection.useCases, [{ id: uc.id, techId: "drones", milestoneId: ms.id }]);
+    h.board.useCases[uc.id].title = "Private modification";
+    await ws.dealWorkbenchAiIdeas();
+    assert.equal(deals.length, 1);
+    assert.ok(calls.includes("workbench-lens"));
+  });
+
+  it("keeps artwork and seed identity through Continue and lifting, but not edited remix text", async () => {
+    const { h, ws, deals, listeners, art, raw, calls } = shared();
+    const rows = await ws.dealWorkbenchAiIdeas();
+    await flush();
+    assert.ok(ws.startPathwayFromIdea(rows[0].id));
+    const [pw] = Object.values(h.board.pathways);
+    ws.returnIngredientToIdeas(pw.id, pw.ingredients[0].id);
+    const workbench = ws.exportWorkbenchState();
+    assert.ok(workbench.ideas.every(row => !row.artUrl));
+    art.length = 0;
+    ws.restoreFromBoard(h.board, { workbench });
+    await flush();
+    assert.deepEqual(art, workbench.ideas.map(row => row.itemRef));
+    assert.deepEqual(raw, []);
+    ws.remixInWorkbench("draft", workbench.ideas[0].id, "sit");
+    await ws.dealWorkbenchAiIdeas();
+    assert.deepEqual(deals[1]?.selection.seedRef, rows[0].itemRef);
+    for (const value of ["My revision", rows[0].howText]) {
+      listeners.input({ target: { getAttribute: () => "wb-draft-text", value } });
+    }
+    await ws.dealWorkbenchAiIdeas();
+    assert.equal(deals.length, 2);
+    assert.ok(calls.includes("workbench-lens"));
+  });
+
+  it("isolates private hotseat drafts even without shared AI", async () => {
+    let seat = "a";
+    let session = 1;
+    const { ws, listeners } = shared({ getCacheScope: () => "", isMultiplayer: () => true,
+      getDraftScope: () => `memory:${seat}`, getDraftSession: () => session });
+    ws.chooseWorkbenchFlow("quick");
+    ws.addPlayerDiscoveryInsight("A's private observation about sluices");
+    listeners.input({ target: { getAttribute: () => "wb-draft-text", value: "My private draft" } });
+    listeners.input({ target: { getAttribute: () => "wb-hmw-input", value: "A's private brief" } });
+    assert.equal(ws.getWorkbenchState().draftText, "My private draft");
+    seat = "b";
+    ws.paint();
+    assert.equal(ws.getWorkbenchState().draftText, "");
+    assert.equal(ws.getWorkbenchState().hmwBrief, "");
+    assert.deepEqual(ws.exportWorkbenchState().customClues, []);
+    listeners.input({ target: { getAttribute: () => "wb-draft-text", value: "B's work" } });
+    seat = "a";
+    ws.paint();
+    assert.equal(ws.getWorkbenchState().draftText, "My private draft");
+    assert.equal(ws.getWorkbenchState().hmwBrief, "A's private brief");
+    assert.equal(ws.exportWorkbenchState().customClues.length, 1);
+    assert.doesNotMatch(JSON.stringify(ws.exportWorkbenchState()), /My private draft/);
+    seat = "b";
+    ws.paint();
+    assert.equal(ws.getWorkbenchState().draftText, "B's work");
+    session++;
+    seat = "a";
+    ws.paint();
+    assert.equal(ws.getWorkbenchState().draftText, "");
+    assert.equal(ws.getWorkbenchState().hmwBrief, "");
+  });
+
+  it("moving an ingredient between Pathways keeps its paid art reference", async () => {
+    const { h, ws, raw } = shared({ sharedArt: async () => null });
+    const rows = await ws.dealWorkbenchAiIdeas();
+    await flush();
+    assert.ok(ws.startPathwayFromIdea(rows[0].id));
+    assert.ok(ws.startPathwayFromIdea(rows[1].id));
+    const [a, b] = Object.values(h.board.pathways);
+    const ingredient = a.ingredients[0];
+    assert.ok(ingredient.itemRef);
+    assert.ok(ws.moveIngredientBetweenPathways(a.id, ingredient.id, b.id));
+    await flush();
+    const moved = h.board.pathways[b.id].ingredients.find(row => row.id === ingredient.id);
+    assert.deepEqual(moved.itemRef, ingredient.itemRef);
+    assert.deepEqual(raw, []);
+  });
+
+  it("repairs only a missing illustration, not its set or assessments", async () => {
+    const requested = [];
+    const { ws, h, calls, deals, raw } = shared({ sharedArt: async ref => {
+      requested.push(ref.index);
+      return requested.length === 2 ? null : "data:image/png;base64,AA==";
+    } });
+    ws.chooseWorkbenchFlow("quick");
+    const rows = await ws.dealWorkbenchAiIdeas();
+    await flush();
+    assert.match(h.root.innerHTML, /data-action="wb-retry-art"/);
+    h.click("wb-retry-art", { "data-idea-id": rows[1].id });
+    await flush();
+    assert.deepEqual(requested, [0, 1, 2, 1]);
+    assert.equal(deals.length, 1);
+    assert.equal(calls.length, 3);
+    assert.deepEqual(raw, []);
+    assert.ok(ws.getWorkbenchState().ideas.every(row => row.artUrl));
+  });
+
+  it("stops queued assessment and illustration work on a seat switch", async () => {
+    let scope = "a", release;
+    const started = [];
+    const { ws, art } = shared({ getCacheScope: () => scope, coInvent: async mode => {
+      started.push(mode);
+      return new Promise(r => { release = r; });
+    } });
+    const pending = ws.dealWorkbenchAiIdeas();
+    await flush();
+    scope = "b";
+    ws.paint();
+    release({});
+    assert.deepEqual(await pending, []);
+    assert.deepEqual(started, ["assess-feasibility"]);
+    assert.deepEqual(art, []);
+    assert.deepEqual(ws.getWorkbenchState().ideas, []);
+  });
+
+  it("keeps previous Sparks on failed refresh and retries art by source when placing a card", async () => {
+    const attempts = [];
+    const art = [];
+    const { h, ws, calls, raw } = shared({ sharedDeal: async req => {
+      attempts.push(req);
+      if (req.more) throw new Error("temporarily unavailable");
+      return delivery("sparks");
+    }, sharedArt: async ref => {
+      art.push(ref);
+      if (ref.index === 2 && art.length === 3) throw new Error("image failed");
+      return "data:image/png;base64,AA==";
+    } });
+    await ws.askForIdeas();
+    await ws.askForIdeas({ refresh: true });
+    assert.deepEqual(attempts.map(a => a.more), [false, true]);
+    assert.deepEqual(attempts[0].selection, { focusTechId: "drones", techIds: ["drones"] });
+    assert.deepEqual(calls, []);
+    assert.equal(art.length, 3);
+    assert.ok(ws.placeSpark("card-2"));
+    assert.deepEqual(art[3], art[2]);
+    assert.deepEqual(Object.values(h.board.pathways)[0].ingredients[0].itemRef, { setRef: "sparks", index: 2 });
+    assert.deepEqual(raw, []);
+  });
+});
 
 describe("pathway workshop", () => {
   it("writes placed ideas, connections, and settled scores into the captain's log", async () => {

@@ -28,6 +28,29 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
+const cacheOperations = new Set(["wish-sparks", "wish-match", "idea-sparks", "fill-quest-summary", "briefing-still", "card-art",
+  "workbench-lens/seed", "workbench-lens/discover", "workbench-lens/define", "workbench-lens/sit", "workbench-lens/scamper",
+  "assess-feasibility", "assess-plain", "assess-pathway-feasibility"]);
+const cacheVerdicts = new Map(Object.entries({ eligible: "cacheEligible", private: "cachePrivate", joined: "cacheJoined",
+  generated: "cacheGenerated", reused: "cacheReused", replay: "cacheReplayed", denied: "cacheDenied",
+  collision: "cacheCollisions", provider: "cacheProviderAttempts", potential: "cachePotentialHits" }));
+const cacheReasons = new Set(["quota_spent", "subscription_required", "cache_unavailable", "cache_wait_expired",
+  "cache_invalid_output", "cache_unconfirmed_settlement", "cache_collision", "cancelled", "cache_stale", "cache_blocked",
+  "invalid_cache_actor", "invalid_cache_request", "invalid_cache_parent", "still_finishing", "malformed_output"]);
+
+// Apply at the persistence boundary, including callers of the generic record()
+// method. No player, room, request, family or asset identifiers in these events.
+function cacheEvent({ operation, verdict, reason, elapsedMs, chargedHalfPoints }) {
+  if (!cacheOperations.has(operation) || !cacheVerdicts.has(verdict)) return null;
+  const event = { type: "ai_cache", operation, verdict };
+  if (cacheReasons.has(reason)) event.reason = reason;
+  if (Number.isSafeInteger(elapsedMs) && elapsedMs >= 0) event.elapsedMs = elapsedMs;
+  if ((verdict === "generated" || verdict === "reused") && Number.isSafeInteger(chargedHalfPoints) && chargedHalfPoints >= 0) {
+    event.chargedHalfPoints = chargedHalfPoints;
+  }
+  return event;
+}
+
 /** @typedef {{
  *   aiTextCalls: number,
  *   aiTextLocalCalls: number,
@@ -180,6 +203,10 @@ export function createUsageTracker(opts = {}) {
     if (!enabled || closed) return;
     try {
       ensureToday();
+      if (partial.type === "ai_cache") {
+        partial = cacheEvent(partial);
+        if (!partial) return;
+      }
       const { sessionId: rawSid, roomCode: rawRoom, clerkUserId: rawClerk, ...rest } =
         partial;
       for (const key of [
@@ -218,6 +245,22 @@ export function createUsageTracker(opts = {}) {
 
   function applyEventToAggregates(event) {
     const type = event.type;
+    if (type === "ai_cache") {
+      for (const counters of [lifetime, today]) {
+        counters[cacheVerdicts.get(event.verdict)]++;
+        if (event.verdict === "provider") {
+          if (event.operation.startsWith("assess-")) counters.cacheAssessments++;
+          else if (["card-art", "briefing-still"].includes(event.operation)) counters.cacheImageAttempts++;
+          else counters.cacheTextAttempts++;
+        }
+        if (event.verdict === "generated") counters.cacheGeneratedHalfPoints += event.chargedHalfPoints ?? 0;
+        if (event.verdict === "reused") {
+          counters.cacheReuseHalfPoints += event.chargedHalfPoints ?? 0;
+          counters.cacheSavedHalfPoints += event.chargedHalfPoints ?? 0;
+        }
+      }
+      return;
+    }
     if (type === "ai_text") {
       const src = event.source || "ai";
       const inT = n(event.inputTokens);
@@ -742,6 +785,13 @@ export function normalizeSessionId(sessionId) {
 
 function emptyCounters() {
   return {
+    ...Object.fromEntries([...cacheVerdicts.values()].map(key => [key, 0])),
+    cacheGeneratedHalfPoints: 0,
+    cacheReuseHalfPoints: 0,
+    cacheSavedHalfPoints: 0,
+    cacheAssessments: 0,
+    cacheTextAttempts: 0,
+    cacheImageAttempts: 0,
     aiTextCalls: 0,
     aiTextLocalCalls: 0,
     aiTextErrorCalls: 0,

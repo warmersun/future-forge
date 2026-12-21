@@ -66,12 +66,16 @@ export function easesLabel(raw, context = {}) {
  * @param {{ missionId?: string, techId?: string, year?: number|string, place?: string }} parts
  */
 export function ideaCacheKey(parts = {}) {
-  return [
+  const base = [
     String(parts.missionId || "none"),
     String(parts.techId || ""),
     String(parts.year ?? ""),
     String(parts.place || ""),
-  ].join("|");
+  ];
+  if (parts.scope || parts.family || parts.page || parts.setRef) {
+    return JSON.stringify([...base, parts.scope, parts.family, parts.page, parts.setRef]);
+  }
+  return base.join("|");
 }
 
 /**
@@ -124,6 +128,32 @@ export function normalizeIdeas(raw) {
     if (out.length >= 3) break;
   }
   return out;
+}
+
+// Keep provenance out of the model/private sanitizers. Only a complete delivery
+// may bind item ordinals, and only if normalization kept every row in order.
+export function sharedIdeaCards(data, normalize = normalizeIdeas, count = 3) {
+  const { content, ideas } = data || {};
+  const invalid = () => { throw new Error("Could not verify the suggestions. Please try again."); };
+  if ((data?.source !== undefined && data.source !== "ai") || content?.v !== 1 ||
+      !Number.isSafeInteger(content.page) || content.page < 1 ||
+      typeof content.family !== "string" || !content.family ||
+      !Array.isArray(content.items) || content.items.length !== count ||
+      !Array.isArray(ideas) || ideas.length !== count) invalid();
+  const cards = normalize(ideas);
+  if (cards.length !== count) invalid();
+  return cards.map((card, index) => {
+    const item = content.items[index];
+    const itemRef = ideaItemRef(item?.itemRef);
+    if (!itemRef || item.slot !== index || itemRef.index !== index || itemRef.setRef !== content.setRef) invalid();
+    return { ...card, itemRef };
+  });
+}
+
+export function ideaItemRef(ref) {
+  if (typeof ref?.setRef !== "string" || !ref.setRef || ref.setRef.length > 128 ||
+      !Number.isInteger(ref.index) || ref.index < 0 || ref.index > 3) return null;
+  return Object.freeze({ setRef: ref.setRef, index: ref.index });
 }
 
 /**
@@ -311,9 +341,11 @@ export class IdeaDeck {
     try {
       ideas = await this.fetchSparks(tech.id);
     } catch {
-      ideas = localIdeaSparks(tech, {});
+      // The host owns private fallback. A denied shared request must not
+      // manufacture local cards and start three unrelated image requests.
+      ideas = [];
     } finally {
-      this._opening = false;
+      if (gen === this.gen) this._opening = false;
     }
     if (gen !== this.gen) return;
     this.ideas = Array.isArray(ideas) ? ideas.slice(0, 3) : [];
@@ -334,6 +366,7 @@ export class IdeaDeck {
     this._refreshing = false;
     this._opening = false;
     this.host.hidden = true;
+    this.host.removeAttribute("aria-busy");
     this.host.removeAttribute("data-tech");
     this.host.innerHTML = "";
     if (wasOpen) this.onClose?.();
@@ -391,31 +424,28 @@ export class IdeaDeck {
    * Ask the host for a new trio. `onRefresh` returns ideas, or false to keep the current set.
    */
   async refresh() {
-    if (!this.tech || !this.onRefresh || this._refreshing) return;
+    if (!this.tech || !this.onRefresh || this.isBusy()) return;
     this._refreshing = true;
-    const gen = ++this.gen;
+    const gen = this.gen;
     const previous = this.ideas.slice();
-    this._paintLoading(this.tech);
+    this.host.setAttribute("aria-busy", "true");
     let next = false;
     try {
       next = await this.onRefresh(this.tech.id, previous);
     } catch {
       next = false;
     } finally {
-      this._refreshing = false;
+      if (gen === this.gen) {
+        this._refreshing = false;
+        this.host.removeAttribute("aria-busy");
+      }
     }
     if (gen !== this.gen) return;
-    if (next === false || !Array.isArray(next) || !next.length) {
-      this.ideas = previous;
-      this._paint(this.tech, this.ideas);
-      this._restoreMarks();
-      this._loadImages(this.ideas, gen);
-      return;
-    }
+    if (!Array.isArray(next) || !next.length) return;
     this.selectedIds = new Set();
     this.ideas = next.slice(0, 3);
     this._paint(this.tech, this.ideas);
-    this._loadImages(this.ideas, gen);
+    this._loadImages(this.ideas, ++this.gen);
   }
 
   _restoreMarks() {

@@ -439,12 +439,14 @@ describe("pathway-workshop applyWishFirstChoice & superpower continuity", () => 
     const res = await harness.ws.applyWishFirstChoice({
       ...harness.choice,
       artUrl: cardArt,
+      itemRef: { setRef: "power-match", index: 2 },
     });
 
     assert.equal(res.ok, true);
     const pathways = harness.pathways();
     assert.equal(pathways.length, 1);
     assert.equal(pathways[0].ingredients[0].artUrl, cardArt);
+    assert.deepEqual(pathways[0].ingredients[0].itemRef, { setRef: "power-match", index: 2 });
     assert.equal(fetchArtCalls, 0);
   });
 });

@@ -27,6 +27,7 @@ export default defineConfig({
     assets: { access: "private" },
     // Official quest catalog. The portal is the only reader.
     quests: { access: "private" },
+    "ai-cache": { access: "private" },
   },
   functions: {
     portalgate: {
@@ -39,7 +40,7 @@ export default defineConfig({
       source: "portal/functions/cloud-api-entry.mjs",
       // Collector-card share images use sharp's native linux-arm64 runtime binary.
       externalPackages: ["sharp"],
-      env: { FF_QUESTS_BUCKET: "quests", FF_PORTAL_UI_URL: "https://warmersun.com/portal/" },
+      env: { FF_QUESTS_BUCKET: "quests", FF_PORTAL_UI_URL: "https://warmersun.com/portal/", FF_AI_CACHE_MODE: "off" },
       // Clerk/session secrets are not deployed to this dev branch. Add explicit
       // env keys before testing sign-in against a dedicated staging Clerk app.
     },

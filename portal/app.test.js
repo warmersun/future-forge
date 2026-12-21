@@ -461,7 +461,8 @@ test("an existing session on a plain visit shows the account instead of signing 
     calls.push(url);
     return { ok: true, json: async () => url === "/api/health"
       ? { apiOrigin: "https://function.example", clerk: { enabled: true, publishableKey: key("abc.clerk.accounts.dev") } }
-      : { ok: true, signedIn: true, subscription: { entitled: true, planSlug: "cloud", status: "active" } } };
+      : { ok: true, signedIn: true, subscription: { entitled: true, planSlug: "cloud", status: "active" },
+          usage: { spent: 10.5, held: 1, remaining: 88.5, cache: { generated: 7, reused: 3.5 } } } };
   };
   t.after(() => { globalThis.fetch = previous; globalThis.sessionStorage = storage; });
   let signedOut = 0;
@@ -477,6 +478,8 @@ test("an existing session on a plain visit shows the account instead of signing 
   assert.equal(ui.signInMount.hidden, true);
   assert.match(ui.account.textContent, /Ada Inventor/);
   assert.match(ui.account.textContent, /cloud/);
+  assert.match(ui.account.textContent, /10\.5 spent · 1 held · 88\.5 left/);
+  assert.match(ui.account.textContent, /Generated: 7 · Reused · 50% off: 3\.5/);
   assert.equal(ui.nav[1].textContent, "Account");
   assert.ok(calls.some((u) => u === "https://function.example/api/me"));
   await ui.signOut.onclick();
@@ -631,9 +634,9 @@ test("live portal serves only exact SPA routes/assets; API stays JSON", { timeou
     const res = await fetch(base + route);
     assert.equal(res.status, 200, route);
     assert.match(res.headers.get("content-type"), /text\/html/);
-    assert.match(await res.text(), /src="\.\/app\.js\?v=20261215-content-price"/);
+    assert.match(await res.text(), /src="\.\/app\.js\?v=deals-2"/);
   }
-  for (const [asset, mime] of [["/app.js", "text/javascript"], ["/app.css", "text/css"]]) {
+  for (const [asset, mime] of [["/app.js", "text/javascript"], ["/app.js?v=deals-2", "text/javascript"], ["/app.css", "text/css"]]) {
     const res = await fetch(base + asset);
     assert.equal(res.status, 200);
     assert.match(res.headers.get("content-type"), new RegExp(mime));

@@ -471,8 +471,8 @@ function summarizePlace(context) {
     title: clip(m.title || context?.missionTitle || "", 120),
     place: clip(m.place || context?.place || "", 100),
     stakeholder: clip(m.stakeholder || "", 120),
-    job: clip(m.job || m.summary || m.goal || "", 260),
-    theme: clip(context?.global?.name || context?.themeName || "", 80),
+    job: clip(m.job || m.summary || m.goal || m.scene || context?.missionScene || "", 260),
+    theme: clip(context?.global?.name || context?.global?.title || context?.themeName || "", 80),
     crises: summarizeCrises(context),
   };
 }
@@ -503,7 +503,10 @@ export function buildWishSparksPrompt(context = {}) {
  */
 export function buildWishMatchPrompt(context = {}) {
   const place = summarizePlace(context);
-  const wish = clip(context?.wish || "", 400);
+  if (typeof context?.wish !== "string" || !context.wish.trim()) {
+    throw Object.assign(new Error("missing_wish"), { status: 400, code: "missing_wish" });
+  }
+  const wish = clip(context.wish, 400);
   const catalog = formatSuperpowerCatalogForPrompt(context?.availableTechs);
 
   const system = [
@@ -518,7 +521,7 @@ export function buildWishMatchPrompt(context = {}) {
     "- `wishBridge`: 1 warm sentence explaining how this superpower brings their exact wish to life in this place.",
     "- `draftTitle`: crisp 3–7 word title for their local plan (for Quick Invent).",
     "- `draftHow`: concrete 1–2 sentence local plan combining their wish + this technology in this specific place (clear mechanism, who uses it, no buzzword salad).",
-    "- `targetCrisisIds`: array of 1–2 matching IDs chosen ONLY from `place.crises[].id`.",
+    "- `targetCrisisIds`: array of 1–2 matching IDs chosen ONLY from `place.crises[].id`; use [] if there are no crises.",
     "- Respond with ONLY valid JSON: {\"cards\": [{ \"techId\", \"superpowerTitle\", \"superpowerPitch\", \"wishBridge\", \"draftTitle\", \"draftHow\", \"targetCrisisIds\" }] }.",
   ].join("\n");
 
@@ -549,8 +552,14 @@ export function sanitizeWishSparks(parsed) {
     wishes.push(text);
     if (wishes.length >= 3) break;
   }
-  return { source: "ai", wishes };
+  const result = { source: "ai", wishes };
+  wishCandidates.set(result, { mode: "wish-sparks", parsed });
+  return result;
 }
+
+// Never serialize raw provider data or infer provenance from `source: ai`.
+const wishCandidates = new WeakMap();
+export const wishCandidate = result => wishCandidates.get(result);
 
 /**
  * Sanitize `wish-match` Grok output against the real catalog and Quest crises.
@@ -619,5 +628,7 @@ export function sanitizeWishMatch(parsed, context = {}) {
     if (cards.length >= 4) break;
   }
 
-  return { source: "ai", cards };
+  const result = { source: "ai", cards };
+  wishCandidates.set(result, { mode: "wish-match", parsed });
+  return result;
 }

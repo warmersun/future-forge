@@ -21,7 +21,7 @@ import { GAME, clampChallengerCount } from "../data.js";
 
 import { crisisRoleKeys, crisisDeltaValues, crisisDeltaReasons } from "./crisis-delta.js?v=crisis-role-3";
 
-import { createPathwayBoard, isPathwayBoard, projectToTiles, boardHolds as pathwayBoardHolds, CONVERGENCE_FACTOR } from "./pathway-model.js?v=futurist-2";
+import { createPathwayBoard, isPathwayBoard, ideaProvenance, projectToTiles, boardHolds as pathwayBoardHolds, CONVERGENCE_FACTOR } from "./pathway-model.js?v=deals-1";
 
 export function isBoardEntryPlaced(entry) {
   return entry?.onBoard ?? (entry?.q != null && entry?.r != null);
@@ -608,23 +608,39 @@ function isInlineArtUrl(url) {
 }
 
 /**
- * Clone a board for room sync — drop inline image payloads, keep artId.
- * Asset paths and http(s) URLs stay (they are small).
+ * Room/public projections never carry private item references. Continue
+ * explicitly retains the reference, but never a temporary URL or image bytes.
  * @param {object|null|undefined} board
+ * @param {{privateSave?: boolean}} [opts]
  */
-export function boardForWire(board) {
+export function boardForWire(board, { privateSave = false } = {}) {
   const next = cloneBoard(board);
+  function projectArt(row) {
+    if (!row || typeof row !== "object") return;
+    if (row.itemRef || row.sharedArt) {
+      row.artUrl = null;
+      row.artPending = false;
+      const ref = privateSave === true && ideaProvenance(row).itemRef;
+      if (ref) row.itemRef = ref;
+      else {
+        delete row.itemRef;
+        delete row.workbenchItem;
+        // A public card has no receipt. Never repair it with a raw prompt.
+        row.sharedArt = true;
+      }
+    } else if (isInlineArtUrl(row.artUrl)) row.artUrl = null;
+  }
   // Lane 3 Innovation Workbench drafts and lens states are strictly solo/private;
   // only committed pathways and wires sync across seats.
   if ("workbench" in next) delete next.workbench;
   if ("workbenchDrafts" in next) delete next.workbenchDrafts;
   for (const t of Object.values(next.tiles || {})) {
-    if (t && isInlineArtUrl(t.artUrl)) t.artUrl = null;
+    projectArt(t);
   }
   if (next.pathways && typeof next.pathways === "object") {
     for (const pw of Object.values(next.pathways)) {
       for (const ing of pw?.ingredients || []) {
-        if (ing && isInlineArtUrl(ing.artUrl)) ing.artUrl = null;
+        projectArt(ing);
       }
     }
   }

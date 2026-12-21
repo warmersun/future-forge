@@ -26,6 +26,8 @@ import { readFile } from "node:fs/promises";
 import pg from "pg";
 import { createBillingRoutes } from "./billing-routes.mjs";
 import { createAccountRoutes } from "./account-routes.mjs";
+import { applyStripeUsageReset, TOPUP_PERIOD_START, usageForAccount } from "../../js/server/ai-quota.mjs";
+import { reserveAiBudget, settleAiReservation } from "../../js/server/db.mjs";
 
 const connectionString = process.env.FF_TEST_POSTGRES_URL;
 const options = { skip: !connectionString, timeout: 15000 };
@@ -64,11 +66,13 @@ function localDatabaseConfig(value) {
   assert.equal(url.search, "", "test URL must not override connection settings");
   assert.equal(url.hash, "", "test URL must not contain fragments");
   assert.ok(["127.0.0.1", "localhost"].includes(url.hostname), "test database must be local");
-  assert.equal(url.pathname, "/portal_review_test", "test database must be disposable portal_review_test");
+  // A separate scratch cluster may use its bootstrap DB with the dedicated test role.
+  const scratch = url.hostname === "127.0.0.1" && url.port && url.username === "ff_test" && url.pathname === "/postgres";
+  if (!scratch) assert.equal(url.pathname, "/portal_review_test", "test database must be disposable portal_review_test");
   // Never pass the URL on to pg: its query parser can override host/options.
   return { host: "127.0.0.1", port: Number(url.port || 5432),
     user: decodeURIComponent(url.username || "postgres"), password: decodeURIComponent(url.password),
-    database: "portal_review_test", ssl: false };
+    database: scratch ? "postgres" : "portal_review_test", ssl: false };
 }
 async function fixture(t) {
   const config = localDatabaseConfig(connectionString);
@@ -80,7 +84,8 @@ async function fixture(t) {
     await pool.end();
     try { await admin.query(`DROP SCHEMA ${schema} CASCADE`); } finally { await admin.end(); }
   });
-  for (const name of ["001_users_solved_runs.sql", "015_cloud_subscription.sql", "016_quota_settle_guard.sql", "staging/020_clerk_webhook_events.sql"]) {
+  for (const name of ["001_users_solved_runs.sql", "015_cloud_subscription.sql", "016_quota_settle_guard.sql", "staging/020_clerk_webhook_events.sql",
+    "022_ai_usage_budget_points.sql", "024_ai_cache_pricing.sql"]) {
     await pool.query(await readFile(new URL(`../../js/server/db/${name}`, import.meta.url), "utf8"));
   }
   await pool.query("INSERT INTO users (clerk_user_id) VALUES ($1)", [uid]);
@@ -108,6 +113,53 @@ function webhookRequest() {
   return new Request("https://api.example/api/webhooks/clerk", { method: "POST",
     headers: { "Content-Type": "application/json", "svix-id": `msg_${randomUUID()}` }, body: "{}" });
 }
+
+test("Postgres: legacy and Function holds share one fractional balance across top-up, settlement and stale cleanup", options, async (t) => {
+  const pool = await fixture(t);
+  const query = (sql, args) => pool.query(sql, args);
+  const ledger = () => usageForAccount(query, uid, null, env);
+  await query(`INSERT INTO ai_usage_period (clerk_user_id,period_start,budget_points,spent_points,spent_half)
+    VALUES ($1,$2,10,2,1)`, [uid, TOPUP_PERIOD_START]);
+  await assert.rejects(query("UPDATE ai_usage_period SET spent_half=2"), { code: "23514" });
+  const legacy = (hold) => reserveAiBudget({ userId: uid, periodStart: TOPUP_PERIOD_START, requireExistingPeriod: true,
+    budgetMicro: 100, kind: "image", quoteHold: (available) => { assert(Number.isInteger(available)); return hold; } }, pool);
+  const rates = { ...env, FF_QUOTA_IMAGE: "7" };
+  const billing = createBillingRoutes({ env: rates, db: pool, verifyClerk: async () => ({ sub: uid }) });
+  const post = async (action, body) => (await billing.fetch(new Request(`https://api.example/api/me/ai/${action}`, {
+    method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer eyJfixture.payload.signature",
+      "X-FF-Secret": env.FF_API_SECRET }, body: JSON.stringify(body),
+  }))).json();
+  const reserve = () => post("reserve", { kind: "image" });
+  const race = await Promise.all([legacy(7), reserve()]);
+  assert.equal(race.filter((r) => r.ok).length, 1);
+  assert.equal(race.find((r) => !r.ok).error, "quota_spent");
+  assert.equal((await ledger()).remaining, 0.5);
+  const cx = await pool.connect();
+  try {
+    await cx.query("BEGIN");
+    await applyStripeUsageReset((sql, args) => cx.query(sql, args), { eventId: "evt_topup", userId: uid, topUpPoints: 10 });
+    await cx.query("COMMIT");
+  } finally { cx.release(); }
+  const topped = await ledger();
+  assert.equal(topped.spent, 0.5);
+  assert.equal(topped.held, 7);
+  assert.equal(topped.remaining, 10.5);
+  const ticket = race.find((r) => r.ok);
+  const paid = await post("settle", { ...ticket, bill: true });
+  assert.deepEqual(paid, { ok: true, actualMicro: 7, verified: true });
+  rates.FF_QUOTA_IMAGE = "1";
+  assert.deepEqual(await post("settle", { ...ticket, bill: true }), { ...paid, idempotent: true });
+  const second = await legacy(7);
+  const charge = { reservationId: second.reservationId, actualMicro: 7, verified: true };
+  assert.deepEqual(await settleAiReservation(charge, pool), paid);
+  assert.deepEqual(await settleAiReservation(charge, pool), { ...paid, idempotent: true });
+  assert.equal((await ledger()).remaining, 3.5);
+  const stale = await reserve();
+  await query("UPDATE ai_quota_reservations SET created_at=now()-interval '3 hours' WHERE id=$1", [stale.reservationId]);
+  assert.equal((await legacy(3)).error, "quota_spent");
+  assert.equal((await ledger()).remaining, 2.5);
+  assert.deepEqual(await post("settle", { ...stale, bill: true }), { ok: true, actualMicro: 1, idempotent: true, verified: false });
+});
 
 test("Postgres: concurrent webhook and reserve do not invert row/advisory locks", options, async (t) => {
   const pool = await fixture(t);

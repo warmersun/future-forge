@@ -25,7 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  * when skipNewRun is true, then paint the pathway workshop from live.pathwayBoard and overlay play/chats.
  */
 
-import { boardForWire } from "../board/board-state.js?v=plain-1";
+import { boardForWire } from "../board/board-state.js?v=deals-1";
 import { normalizeMission } from "../mission-normalize.js?v=authored-1";
 import { prepareRunWorld } from "../sim/run-world.js";
 import { parseCompanion } from "../companion.js";
@@ -163,7 +163,7 @@ export function snapshotForWire(raw) {
   let board = src.board && typeof src.board === "object" ? src.board : null;
   if (board) {
     try {
-      board = boardForWire(board);
+      board = boardForWire(board, { privateSave: true });
     } catch {
       board = null;
     }

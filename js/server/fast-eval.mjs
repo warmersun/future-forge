@@ -395,6 +395,7 @@ Sparks are capability applications, not bills, bans, or UBI as the idea.
 title is a plain noun phrase a learner can say aloud — what the idea is, not a slogan. No coined slang or riddles.
 howText/insertText is one clear mechanism sentence in everyday words (named person/place when known).
 If refresh is true, do not repeat avoidTitles.
+Use guidance about selected applications when present. Set eases to an exact crisisMeters label, or omit it when there are no meters.
 ${WORLD_CLOCK_CONTEXT_LINE}
 ${CONSIDERATIONS_CONTEXT_LINE}
 ${GROUNDING_LINE}
@@ -801,6 +802,9 @@ function buildIdeaSparksPayload(context) {
     mode: "idea-sparks",
     focusTechId: focusId,
     focusTech: focus,
+    stakeholder: clip(context?.stakeholder, 140) || null,
+    crisisMeters: Array.isArray(context?.crisisMeters) ? context.crisisMeters.slice(0, 3) : [],
+    guidance: clip(context?.guidance, 2000) || null,
     place: context?.place || null,
     year: context?.year || null,
     mission,
@@ -818,7 +822,10 @@ function buildIdeaSparksPayload(context) {
 
 function buildWorkbenchLensPayload(context) {
   const mission = missionSlice(context);
-  const method = String(context?.method || "seed").slice(0, 24);
+  const method = context?.method;
+  if (!["discover", "define", "seed", "sit", "scamper"].includes(method)) {
+    throw Object.assign(new Error("invalid_workbench_method"), { status: 400, code: "invalid_workbench_method" });
+  }
   const lenses = Array.isArray(context?.lenses)
     ? context.lenses.map(String).slice(0, 4)
     : [];
@@ -841,6 +848,10 @@ function buildWorkbenchLensPayload(context) {
     method,
     lenses,
     techIds,
+    problemFirst: context?.problemFirst === true,
+    unboundRemix: context?.unboundRemix === true,
+    useCaseHint: clip(context?.useCaseHint, 2000) || null,
+    useCaseIds: Array.isArray(context?.useCaseIds) ? context.useCaseIds.slice(0, 12).map(id => clip(id, 120)) : [],
     ...(Array.isArray(context?.convergenceTechIds) && context.convergenceTechIds.length === 2
       ? { convergenceTechIds: context.convergenceTechIds.map(String) }
       : {}),
@@ -848,7 +859,7 @@ function buildWorkbenchLensPayload(context) {
     scarcity: clip(context?.scarcity, 140) || null,
     hmwBrief: clip(context?.hmwBrief, 280) || null,
     discoveryNotes: Array.isArray(context?.discoveryNotes)
-      ? context.discoveryNotes.map((s) => clip(s, 200)).filter(Boolean).slice(0, 6)
+      ? context.discoveryNotes.map((s) => clip(s, 500)).filter(Boolean).slice(0, 6)
       : [],
     seedTitle: clip(context?.seedTitle, 80) || null,
     seedText: clip(context?.seedText, 1200) || null,
@@ -1246,6 +1257,11 @@ function sanitizeFillQuestSummary(parsed, source) {
   };
 }
 
+// Private, non-serializable evidence for publication. Legacy consumers keep
+// their normal padded/local result even when a set isn't safe to publish.
+const fastCandidates = new WeakMap();
+export const fastCandidate = result => fastCandidates.get(result);
+
 export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "score-pathway") return sanitizeScorePathway(parsed, source, context);
   if (mode === "assess-feasibility") return sanitizeTiming(parsed, source, context);
@@ -1255,8 +1271,13 @@ export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "evaluate-convergence") {
     return sanitizeEvaluateConvergence(parsed, source, context);
   }
-  if (mode === "idea-sparks") return sanitizeIdeas(parsed, source, context);
-  if (mode === "workbench-lens") return sanitizeWorkbenchLens(parsed, source, context);
+  if (["idea-sparks", "workbench-lens", "fill-quest-summary"].includes(mode)) {
+    const sanitize = mode === "idea-sparks" ? sanitizeIdeas :
+      mode === "workbench-lens" ? sanitizeWorkbenchLens : sanitizeFillQuestSummary;
+    const result = sanitize(parsed, source, context);
+    if (source === "ai") fastCandidates.set(result, { mode, parsed });
+    return result;
+  }
   if (mode === "assess-plain") return sanitizePlainTiming(parsed, source);
   if (mode === "pose-challenge") return sanitizePose(parsed, source);
   if (mode === "judge-scrutiny-move") return sanitizeJudgeScrutiny(parsed, source);
@@ -1264,7 +1285,6 @@ export function sanitizeFast(mode, parsed, source = "ai", context = {}) {
   if (mode === "judge-contribution") return sanitizeJudgeContribution(parsed, source);
   if (mode === "coach-challenge") return sanitizeCoach(parsed, source);
   if (mode === "draft-challenge") return sanitizeDraft(parsed, source);
-  if (mode === "fill-quest-summary") return sanitizeFillQuestSummary(parsed, source);
   if (mode === "fact-check-argument") return sanitizeFactCheck(parsed, source);
   return { source };
 }

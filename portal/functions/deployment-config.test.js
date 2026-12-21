@@ -40,15 +40,37 @@ const fixtureEnv = {
   FF_QUOTA_VOICE_PER_MIN: "1",
   FF_GAME_DEVICE_ORIGINS: "http://localhost:8765",
 };
-function deployedEnv(extra = {}) {
+function deployedConfig(extra = {}, path = "neon.portal.ts") {
   // Load the actual policy with fixture-only env, never the caller's credentials.
   const script = `import { loadConfigFromFile } from "@neon/config/v1";
-    const { config } = await loadConfigFromFile({ path: "neon.portal.ts" });
-    console.log(JSON.stringify(config.functions.cloudapi.env));`;
+    const { config } = await loadConfigFromFile({ path: ${JSON.stringify(path)} });
+    console.log(JSON.stringify({ buckets: config.buckets, env: config.functions.cloudapi.env }));`;
   return JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", script], {
-    cwd: root, encoding: "utf8", env: { ...fixtureEnv, ...extra },
+    cwd: root, encoding: "utf8", stdio: "pipe", env: { ...fixtureEnv, PORTAL_SMOKE_API_KEY: "fixture-smoke", ...extra },
   }));
 }
+const deployedEnv = (extra) => deployedConfig(extra).env;
+
+test("all declarations isolate private AI storage and keep cache access off by default", () => {
+  for (const path of ["neon.ts", "neon.staging.ts", "neon.portal.ts"]) {
+    const { buckets, env } = deployedConfig({}, path);
+    assert.equal(buckets["ai-cache"].access, "private");
+    assert.equal(buckets.quests.access, "private");
+    assert.equal(env.FF_AI_CACHE_MODE, "off");
+    assert.equal(env.FF_AI_CACHE_SECRET, undefined);
+  }
+});
+
+test("hosted read and fill require dedicated cache credentials and an explicit allowlist", () => {
+  for (const path of ["neon.staging.ts", "neon.portal.ts"]) {
+    const config = { FF_AI_CACHE_MODE: "fill", FF_AI_CACHE_OPERATIONS: "wish-sparks", FF_AI_CACHE_SECRET: "fixture-cache" };
+    const { env } = deployedConfig(config, path);
+    for (const [key, value] of Object.entries(config)) assert.equal(env[key], value);
+    assert.throws(() => deployedConfig({ FF_AI_CACHE_MODE: "read" }, path), /FF_AI_CACHE/);
+    assert.throws(() => deployedConfig({ ...config, FF_AI_CACHE_SECRET: fixtureEnv.FF_API_SECRET }, path), /FF_AI_CACHE/);
+    assert.throws(() => deployedConfig({ ...config, FF_AI_CACHE_OPERATIONS: "chat" }, path), /FF_AI_CACHE/);
+  }
+});
 
 test("production policy preserves an explicitly configured device-session key", () => {
   const legacyEnv = { ...fixtureEnv, FF_PORTAL_SESSION_SECRET: "fixture-dedicated-session-secret" };

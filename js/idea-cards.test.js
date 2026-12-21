@@ -21,6 +21,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   HOW_APPEND_MAX,
+  IdeaDeck,
+  sharedIdeaCards,
   ideaCacheKey,
   ideaImageId,
   appendHowText,
@@ -29,6 +31,51 @@ import {
   localIdeaSparks,
   rotateLocalIdeaSparks,
 } from "./idea-cards.js";
+
+describe("shared suggestion receipts", () => {
+  it("requires a complete ordered delivery, never a self-attested private row", () => {
+    const setRef = "session-suggestions";
+    const ideas = [0, 1, 2].map(index => ({ id: `idea-${index}`, title: `Card ${index}`,
+      insertText: `Place the marker on gate ${index}`, itemRef: { setRef: "forged", index } }));
+    const items = ideas.map((_, index) => ({ slot: index, itemRef: { setRef, index } }));
+    const content = { v: 1, family: "test", page: 1, setRef, items };
+    assert.deepEqual(sharedIdeaCards({ ideas, content }).map(card => card.itemRef), items.map(i => i.itemRef));
+    assert.ok(normalizeIdeas(ideas).every(card => !card.itemRef));
+    assert.throws(() => sharedIdeaCards({ ideas, content, source: "local" }));
+    assert.throws(() => sharedIdeaCards({ ideas, content: { ...content, items: [...items].reverse() } }));
+    assert.throws(() => sharedIdeaCards({ ideas: [{}, ...ideas.slice(1)], content }));
+    assert.throws(() => sharedIdeaCards({ ideas, content: { ...content, setRef: "other" } }));
+  });
+
+  it("partitions deck entries by owner and purchase, including reused display IDs", () => {
+    const base = { missionId: "water", techId: "drones", scope: "run1", family: "drone", page: 1, setRef: "first" };
+    for (const delta of [{ scope: "run2" }, { family: "battery" }, { page: 2 }, { setRef: "next" }]) {
+      assert.notEqual(ideaCacheKey(base), ideaCacheKey({ ...base, ...delta }));
+    }
+  });
+});
+
+describe("IdeaDeck refresh", () => {
+  it("keeps the old cards on a pending or rejected refresh without re-requesting their art", async () => {
+    const host = { addEventListener() {}, setAttribute() {}, removeAttribute() {}, querySelector() { return null; } };
+    const cards = [0, 1, 2].map(index => ({ id: `${index}`, title: `Card ${index}`, itemRef: { setRef: "a", index } }));
+    const art = [];
+    let reject;
+    const deck = new IdeaDeck(host, {
+      fetchSparks: async () => cards,
+      fetchImage: async idea => { art.push(idea.itemRef); },
+      onRefresh: () => new Promise((_, fail) => { reject = fail; }),
+    });
+    await deck.open({ id: "drones" });
+    const before = host.innerHTML;
+    const pending = deck.refresh();
+    assert.equal(host.innerHTML, before);
+    reject(new Error("not available"));
+    await pending;
+    assert.equal(host.innerHTML, before);
+    assert.deepEqual(art, cards.map(i => i.itemRef));
+  });
+});
 
 describe("ideaCacheKey / ideaImageId", () => {
   it("is stable for the same mission + tech + year + place", () => {

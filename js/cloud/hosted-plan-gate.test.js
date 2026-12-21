@@ -73,6 +73,8 @@ function browser(options = {}) {
   const buttons = Object.fromEntries(ids.map((id) => [id, new Button(id)]));
   const dependencies = {
     state,
+    aiDeals: { configure() {}, reset() {} },
+    dealOwner: "",
     document: { addEventListener(type, fn, capture) { assert.equal(capture, true); listener = fn; }, getElementById: (id) => buttons[id] },
     Element: Button,
     location: { href: options.href || "https://ff.warmersun.com/", assign: (url) => calls.redirects.push(url) },

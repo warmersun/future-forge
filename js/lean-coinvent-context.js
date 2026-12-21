@@ -238,7 +238,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
     const rawIds = Array.isArray(rest.techIds)
       ? rest.techIds.map(String).filter(Boolean).slice(0, 4)
       : [];
-    const techUnbound = Boolean(rest.problemFirst || rest.unboundRemix) &&
+    const techUnbound = Boolean(rest.problemFirst || rest.unboundRemix || rest.method === "discover" || rest.method === "define") &&
       rawIds.length === 0 && !rest.focusTechId;
     const fallbackIds =
       rawIds.length > 0
@@ -264,7 +264,7 @@ export function leanCoInventContext(mode, extra = {}, snap = {}) {
       : [];
     return {
       ...base,
-      method: String(rest.method || "seed").slice(0, 24),
+      method: rest.method,
       lenses: Array.isArray(rest.lenses)
         ? rest.lenses.map(String).slice(0, 4)
         : [],

@@ -19,7 +19,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * First-Time Experience overlay (Premium · Grok):
- *   Step 1: "What do you wish existed?" (plain human wish + 3 prefetched chips, zero tech jargon)
+ *   Step 1: "What do you wish existed?" (plain human wish + 3 starter chips, zero tech jargon)
  *   Loading ("thinking" & generating): displays `assets/superheroes/atoms-and-bits-alliance.png`
  *   Step 2: "Technology gives us superpowers" (3–4 Grok Imagine illustrated Superpower Cards)
  *   Step 3: Instant click -> auto-draft, link to emTech & crises, evaluate -> 1-click "Torch Passed" handover -> Big Boy Tempo 4-lane board
@@ -52,13 +52,29 @@ function summarizeDilemma(mission) {
   return firstTwo.slice(0, 260);
 }
 
+// Only the delivery envelope can identify a shared item. Never recover a
+// reference by comparing text or trusting a property on a private card.
+function orderedRefs(content, count) {
+  if (content?.v !== 1 || content.page !== 1 || typeof content.family !== "string" || !content.family.trim() ||
+      typeof content.setRef !== "string" || !content.setRef.trim() || !Array.isArray(content.items) ||
+      content.items.length !== count || !Array.from(content.items).every((item, index) =>
+        item?.slot === index && item.itemRef?.index === index && item.itemRef.setRef === content.setRef)) {
+    throw new Error("Could not verify the suggestions. Please try again.");
+  }
+  return content.items.map(({ itemRef: { setRef, index } }) => Object.freeze({ setRef, index }));
+}
+
 /**
  * Create the Wish-First experience controller.
+ * Return an empty scope for private/off play. A nonempty run/actor/context
+ * scope defers acquisition until open. On a shared match, send only the
+ * wishItemRef, never the local text; use card.itemRef for shared art.
  *
  * @param {{
  *   getRoot: () => HTMLElement | null,
- *   fetchSparks: (mission: object, opts?: { signal?: AbortSignal }) => Promise<{ wishes?: string[] }>,
- *   fetchMatches: (mission: object, wish: string, opts?: { signal?: AbortSignal }) => Promise<{ cards?: object[] }>,
+ *   getCacheScope?: (mission: object) => string,
+ *   fetchSparks: (mission: object, opts?: { signal?: AbortSignal, prefetch: boolean }) => Promise<{ wishes?: string[], content?: object }>,
+ *   fetchMatches: (mission: object, wish: string, opts?: { signal?: AbortSignal, wishItemRef?: object }) => Promise<{ cards?: object[], content?: object }>,
  *   fetchCardImage?: (card: object, mission: object, opts?: { signal?: AbortSignal }) => Promise<string | null>,
  *   onChooseSuperpower: (card: object, wish: string) => Promise<{ ok: boolean, error?: string, draftTitle?: string, outcome?: object }>,
  *   onCompleteHandover?: (card: object | null, wish: string, result: object | null) => void,
@@ -87,9 +103,11 @@ export function createWishFirstUi(opts) {
     errorAction: "match", // match | apply
   };
 
-  /** @type {Map<string, { wishes: string[], status: "loading"|"ready"|"failed" }>} */
+  /** @type {Map<string, { wishes: string[], refs: object[], loading: boolean }>} */
   const sparksCache = new Map();
-  let sparksAbort = null;
+  let openKey = "";
+  let wishItemRef;
+  let pendingSparks = null;
   let activeAbort = null;
   let imageAbort = null;
   let activeGenRunId = 0;
@@ -120,69 +138,90 @@ export function createWishFirstUi(opts) {
     imageAbort = null;
   }
 
-  function syncSparksFromCache(missionId) {
-    const entry = sparksCache.get(missionId);
-    if (!entry) {
-      state.sparks = [];
-      state.sparksLoading = false;
-      return;
-    }
-    state.sparks = Array.isArray(entry.wishes) ? [...entry.wishes] : [];
-    state.sparksLoading = entry.status === "loading";
+  function cacheKey(mission, scope = opts.getCacheScope?.(mission) || "") {
+    const ref = mission?.packageRef || mission?.runWorld?.packageRef;
+    return JSON.stringify([scope, mission?.id, ref?.packageId, ref?.questId, ref?.revision, mission?.seedId]);
+  }
+
+  function current(runId = activeGenRunId) {
+    return state.open && runId === activeGenRunId && openKey === cacheKey(state.mission);
+  }
+
+  function syncSparksFromCache() {
+    const entry = sparksCache.get(openKey);
+    state.sparks = entry?.wishes || [];
+    state.sparksLoading = Boolean(entry?.loading);
+  }
+
+  function cancelSparks() {
+    if (!pendingSparks) return;
+    const { key, controller } = pendingSparks;
+    pendingSparks = null;
+    sparksCache.delete(key);
+    controller?.abort();
   }
 
   /**
-   * Prefetch 3 plain-English starter wish chips while the player reads the briefing.
-   * Safe to call multiple times for the same mission.
+   * A shared lookup can buy a set. Only open() may start that request.
+   * Keep the legacy briefing prefetch for non-shared play.
    */
-  async function prefetchSparks(mission) {
+  async function loadSparks(mission, prefetch) {
     const missionId = String(mission?.id || "").trim();
     if (!missionId || typeof opts?.fetchSparks !== "function") return [];
-    const existing = sparksCache.get(missionId);
-    if (existing && (existing.status === "ready" || existing.status === "loading")) {
-      if (state.open && state.missionId === missionId) {
-        syncSparksFromCache(missionId);
-        render();
-      }
-      return existing.wishes || [];
-    }
+    const scope = opts.getCacheScope?.(mission) || "";
+    const key = cacheKey(mission, scope);
+    if (prefetch && scope) return [];
+    if (pendingSparks && pendingSparks.key !== key) cancelSparks();
+    const existing = sparksCache.get(key);
+    if (existing) return [...existing.wishes];
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    pendingSparks = { key, scope, controller };
+    const signal = controller?.signal;
+    const entry = { wishes: [], refs: [], loading: true };
+    sparksCache.set(key, entry);
+    while (sparksCache.size > 24) sparksCache.delete(sparksCache.keys().next().value);
 
     try {
-      sparksAbort?.abort?.();
-    } catch {
-      /* ignore */
-    }
-    sparksAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
-    sparksCache.set(missionId, { wishes: [], status: "loading" });
-    if (state.open && state.missionId === missionId) {
-      syncSparksFromCache(missionId);
-      render();
-    }
-
-    try {
-      const res = await opts.fetchSparks(mission, { signal: sparksAbort?.signal });
+      const res = await opts.fetchSparks(mission, { signal, prefetch });
+      if (signal?.aborted || cacheKey(mission) !== key || sparksCache.get(key) !== entry) return [];
       const wishes = Array.isArray(res?.wishes)
         ? res.wishes.map((w) => String(w || "").trim()).filter(Boolean).slice(0, 3)
         : [];
-      sparksCache.set(missionId, { wishes, status: wishes.length ? "ready" : "failed" });
-      if (state.open && state.missionId === missionId) {
-        syncSparksFromCache(missionId);
-        render();
+      if (scope && res?.content != null) {
+        if (wishes.length !== 3 || wishes.length !== res.wishes?.length || wishes.some((w, i) => res.wishes[i] !== w)) return [];
+        entry.refs = orderedRefs(res.content, wishes.length);
       }
-      return wishes;
+      entry.wishes = wishes;
+      return [...wishes];
     } catch {
-      sparksCache.set(missionId, { wishes: [], status: "failed" });
-      if (state.open && state.missionId === missionId) {
-        syncSparksFromCache(missionId);
-        render();
-      }
       return [];
+    } finally {
+      entry.loading = false;
+      if (sparksCache.get(key) === entry) {
+        pendingSparks = null;
+        if (!entry.wishes.length) sparksCache.delete(key);
+        if (openKey === key && current()) {
+          syncSparksFromCache();
+          if (state.phase === "wish") render();
+        }
+      }
     }
   }
 
   function open(mission) {
     const missionId = String(mission?.id || "").trim() || "quest";
+    const key = cacheKey(mission);
+    if (state.open && key === openKey) {
+      if (rootEl() !== wiredRoot) {
+        wireRoot();
+        render();
+      }
+      return;
+    }
     abortActiveRequests();
+    openKey = key;
+    wishItemRef = undefined;
 
     state = {
       open: true,
@@ -201,10 +240,8 @@ export function createWishFirstUi(opts) {
       errorAction: "match",
     };
 
-    syncSparksFromCache(missionId);
-    if (!sparksCache.has(missionId)) {
-      void prefetchSparks(mission);
-    }
+    void loadSparks(mission, false);
+    syncSparksFromCache();
 
     setBodyActive(true);
     wireRoot();
@@ -222,9 +259,10 @@ export function createWishFirstUi(opts) {
   }
 
   function close() {
-    abortActiveRequests();
     state.open = false;
     state.phase = "idle";
+    if (pendingSparks?.scope && pendingSparks.key === openKey) cancelSparks();
+    abortActiveRequests();
     setBodyActive(false);
     const root = rootEl();
     if (root) {
@@ -234,7 +272,8 @@ export function createWishFirstUi(opts) {
   }
 
   function skip() {
-    if (state.open && state.phase === "handover") {
+    if (!current()) return;
+    if (state.phase === "handover") {
       completeHandover();
       return;
     }
@@ -243,7 +282,7 @@ export function createWishFirstUi(opts) {
   }
 
   function completeHandover() {
-    if (!state.open) return;
+    if (!current() || state.phase !== "handover") return;
     const card = state.selectedCard;
     const wish = state.wish;
     const result = state.handoverResult;
@@ -252,20 +291,22 @@ export function createWishFirstUi(opts) {
   }
 
   function revealCardsNow() {
-    if (!state.open || state.phase !== "generating" || !state.cards.length) return;
+    if (!current() || state.phase !== "generating" || !state.cards.length) return;
     state.phase = "superpowers";
     render();
   }
 
-  async function submitWish(rawWish) {
+  async function submitWish(rawWish, selectedRef) {
     const wish = String(rawWish ?? state.wish ?? "").trim();
-    if (wish.length < 4 || !state.mission) return false;
+    if (wish.length < 4 || !state.mission || !current() ||
+        !(state.phase === "wish" || (state.phase === "error" && state.errorAction === "match"))) return false;
 
     abortActiveRequests();
     const runId = activeGenRunId;
     activeAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
 
     state.wish = wish;
+    wishItemRef = selectedRef;
     state.phase = "matching";
     state.error = "";
     state.errorAction = "match";
@@ -275,18 +316,23 @@ export function createWishFirstUi(opts) {
     render();
 
     try {
-      const res = await opts.fetchMatches(state.mission, wish, { signal: activeAbort?.signal });
-      if (!state.open || runId !== activeGenRunId) return false;
-      const cards = Array.isArray(res?.cards)
-        ? res.cards
-            .filter(Boolean)
-            .slice(0, 4)
-            .map((c) => ({
-              ...c,
-              imageUrl: c.imageUrl || null,
-              imagePending: typeof opts?.fetchCardImage === "function" && !c.imageUrl,
-            }))
-        : [];
+      const res = await opts.fetchMatches(state.mission, wish, {
+        signal: activeAbort?.signal, ...(wishItemRef ? { wishItemRef } : {}),
+      });
+      if (!current(runId)) return false;
+      const rows = Array.isArray(res?.cards) ? res.cards.filter(Boolean).slice(0, 4) : [];
+      const shared = selectedRef && !res?.privateMatch;
+      const refs = shared ? orderedRefs(res?.content, rows.length) : [];
+      if (shared && (rows.length < 3 || rows.length !== res?.cards?.length ||
+          rows.some((c) => typeof c.techId !== "string" || !c.techId.trim()))) {
+        throw new Error("Incomplete set of superpowers.");
+      }
+      const cards = rows.map(({ itemRef: _ignored, ...c }, i) => ({
+        ...c,
+        ...(refs[i] ? { itemRef: refs[i] } : {}),
+        imageUrl: c.imageUrl || null,
+        imagePending: typeof opts?.fetchCardImage === "function" && !c.imageUrl,
+      }));
       if (!cards.length) {
         throw new Error("Could not find matching superpowers for that wish. Try rephrasing.");
       }
@@ -302,29 +348,8 @@ export function createWishFirstUi(opts) {
         render();
 
         if (needCount > 0) {
-          const missionSnap = state.mission;
-          await Promise.allSettled(
-            cards.map(async (card) => {
-              if (!card.imagePending) return;
-              try {
-                const url = await opts.fetchCardImage(card, missionSnap, {
-                  signal: imageAbort?.signal,
-                });
-                if (!state.open || runId !== activeGenRunId) return;
-                card.imageUrl = url || null;
-              } catch {
-                /* keep graceful hero portrait fallback on individual card */
-              } finally {
-                if (!state.open || runId !== activeGenRunId) return;
-                card.imagePending = false;
-                state.imagesReady = state.cards.filter((c) => !c.imagePending).length;
-                if (state.phase === "generating" || state.phase === "superpowers") {
-                  render();
-                }
-              }
-            })
-          );
-          if (!state.open || runId !== activeGenRunId) return false;
+          await Promise.allSettled(cards.filter((c) => c.imagePending).map((c) => loadCardImage(c, runId)));
+          if (!current(runId)) return false;
           if (state.phase === "generating") {
             state.phase = "superpowers";
             render();
@@ -336,7 +361,7 @@ export function createWishFirstUi(opts) {
       }
       return true;
     } catch (e) {
-      if (e?.name === "AbortError" || !state.open || runId !== activeGenRunId) return false;
+      if (e?.name === "AbortError" || !current(runId)) return false;
       state.phase = "error";
       state.errorAction = "match";
       state.error = String(e?.message || "Could not reach Premium (Grok) AI right now.");
@@ -345,9 +370,27 @@ export function createWishFirstUi(opts) {
     }
   }
 
+  async function loadCardImage(card, runId) {
+    const signal = imageAbort?.signal;
+    if (!current(runId) || signal?.aborted) return;
+    let url;
+    try {
+      url = await opts.fetchCardImage(card, state.mission, { signal });
+    } catch {
+      /* Keep the portrait fallback. An explicit retry requests only this image. */
+    }
+    if (!current(runId) || signal?.aborted) return;
+    card.imageUrl = url || null;
+    card.imagePending = false;
+    state.imagesReady = state.cards.filter((c) => !c.imagePending).length;
+    if (state.phase === "generating" || state.phase === "superpowers") render();
+  }
+
   async function chooseSuperpower(index) {
     const card = state.cards[index];
-    if (!card || state.phase === "applying") return false;
+    const runId = activeGenRunId;
+    if (!current(runId) || !card || !(state.phase === "superpowers" ||
+        (state.phase === "error" && state.errorAction === "apply" && card === state.selectedCard))) return false;
     try {
       imageAbort?.abort?.();
     } catch {
@@ -362,7 +405,7 @@ export function createWishFirstUi(opts) {
 
     try {
       const result = await opts.onChooseSuperpower(card, state.wish);
-      if (!state.open) return false;
+      if (!current(runId)) return false;
       if (result && result.ok === false) {
         throw new Error(result.error || "Could not evaluate that plan right now.");
       }
@@ -381,7 +424,7 @@ export function createWishFirstUi(opts) {
       }
       return true;
     } catch (e) {
-      if (!state.open) return false;
+      if (!current(runId)) return false;
       state.phase = "error";
       state.errorAction = "apply";
       state.error = String(e?.message || "Something went wrong while testing your plan.");
@@ -391,8 +434,11 @@ export function createWishFirstUi(opts) {
   }
 
   function backToWish() {
-    if (!state.open) return;
+    if (!current()) return;
     abortActiveRequests();
+    wishItemRef = undefined;
+    state.selectedCard = null;
+    state.cards = [];
     state.phase = "wish";
     state.handoverResult = null;
     state.error = "";
@@ -407,6 +453,7 @@ export function createWishFirstUi(opts) {
     wiredRoot = root;
 
     root.addEventListener("click", (ev) => {
+      if (root !== rootEl() || !current()) return;
       const btn = ev.target?.closest?.("[data-wf-action]");
       if (!btn) return;
       const action = btn.getAttribute("data-wf-action");
@@ -419,39 +466,45 @@ export function createWishFirstUi(opts) {
       } else if (action === "pick-spark") {
         const idx = Number(btn.getAttribute("data-spark-index"));
         const text = state.sparks[idx];
-        if (text) {
-          state.wish = text;
-          void submitWish(text);
-        }
+        if (text) void submitWish(text, sparksCache.get(openKey)?.refs[idx]);
       } else if (action === "back-wish") {
         backToWish();
       } else if (action === "reveal-cards-now") {
         revealCardsNow();
+      } else if (action === "retry-image") {
+        const card = state.cards[Number(btn.getAttribute("data-card-index"))];
+        if (!current() || state.phase !== "superpowers" || !card?.itemRef || card.imagePending || card.imageUrl) return;
+        card.imagePending = true;
+        render();
+        void loadCardImage(card, activeGenRunId);
       } else if (action === "choose-card") {
         const idx = Number(btn.getAttribute("data-card-index"));
         void chooseSuperpower(idx);
       } else if (action === "complete-handover") {
         completeHandover();
-      } else if (action === "retry") {
+      } else if (action === "retry" && state.phase === "error") {
         if (state.errorAction === "apply" && state.selectedCard) {
           const idx = state.cards.indexOf(state.selectedCard);
           if (idx >= 0) void chooseSuperpower(idx);
           else backToWish();
         } else {
-          void submitWish(state.wish);
+          void submitWish(state.wish, wishItemRef);
         }
       }
     });
 
     root.addEventListener("input", (ev) => {
+      if (root !== rootEl() || !current() || state.phase !== "wish") return;
       const input = ev.target?.closest?.("[data-wish-input]");
       if (!input) return;
+      wishItemRef = undefined;
       state.wish = input.value || "";
       const submitBtn = root.querySelector("[data-wf-action='submit-wish']");
       if (submitBtn) submitBtn.disabled = state.wish.trim().length < 4;
     });
 
     root.addEventListener("keydown", (ev) => {
+      if (root !== rootEl() || !current() || state.phase !== "wish") return;
       const input = ev.target?.closest?.("[data-wish-input]");
       if (!input) return;
       if (ev.key === "Enter" && !ev.shiftKey) {
@@ -640,6 +693,8 @@ export function createWishFirstUi(opts) {
               </div>
               ${pitch ? `<p class="wf-power-pitch">${escapeHtml(pitch)}</p>` : ""}
               ${bridge ? `<p class="wf-power-bridge">${escapeHtml(bridge)}</p>` : ""}
+              ${card.itemRef && !card.imageUrl && !card.imagePending && typeof opts.fetchCardImage === "function"
+                ? `<button type="button" class="wf-back-btn" data-wf-action="retry-image" data-card-index="${idx}">Retry illustration</button>` : ""}
               <button
                 type="button"
                 class="btn btn-primary wf-power-cta"
@@ -801,8 +856,8 @@ export function createWishFirstUi(opts) {
       });
     } else if (state.phase === "generating") {
       root.innerHTML = renderAllianceLoadingStep({
-        title: "Illustrating your superpowers with the Alliance…",
-        subtitle: "Painting each hero bringing your wish to life in this place.",
+        title: "Loading your illustrated superpowers…",
+        subtitle: "See each hero bring your wish to life in this place.",
         showProgress: true,
       });
     } else if (state.phase === "superpowers") root.innerHTML = renderSuperpowersStep();
@@ -812,12 +867,12 @@ export function createWishFirstUi(opts) {
   }
 
   return {
-    prefetchSparks,
+    prefetchSparks: (mission) => loadSparks(mission, true),
     open,
     close,
     skip,
     completeHandover,
-    submitWish,
+    submitWish: (text) => submitWish(text),
     revealCardsNow,
     chooseSuperpower,
     backToWish,

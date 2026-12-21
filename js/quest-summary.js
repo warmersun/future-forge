@@ -99,15 +99,19 @@ export function paintMissionSummary(el, opts = {}) {
 
 /** @type {Map<string, Promise<string>>} */
 const summaryInflight = new Map();
+const currentSummary = new WeakMap();
 
 /**
  * Paint an authored summary, or request one when missing.
  * @param {object|null|undefined} mission
  * @param {HTMLElement|null|undefined} el
  * @param {() => Promise<{ summary?: string }>} request
+ * @param {string} [scope] private owner and run partition, never sent to the model
  * @returns {Promise<string>}
  */
-export async function ensureQuestSummary(mission, el, request) {
+export async function ensureQuestSummary(mission, el, request, scope = "") {
+  const key = JSON.stringify([scope, mission?.id, mission?.packageRef?.packageId, mission?.packageRef?.revision]);
+  if (el) currentSummary.set(el, key);
   const existing = clipSummary(mission?.summary);
   if (existing) {
     paintMissionSummary(el, { summary: existing });
@@ -119,16 +123,17 @@ export async function ensureQuestSummary(mission, el, request) {
     return "";
   }
   paintMissionSummary(el, { loading: true });
-  let p = summaryInflight.get(id);
+  let p = summaryInflight.get(key);
   if (!p) {
     p = Promise.resolve()
       .then(() => request())
       .then((data) => clipSummary(data?.summary))
       .catch(() => "")
-      .finally(() => summaryInflight.delete(id));
-    summaryInflight.set(id, p);
+      .finally(() => summaryInflight.delete(key));
+    summaryInflight.set(key, p);
   }
   const text = await p;
+  if (currentSummary.get(el) !== key) return "";
   if (text && mission) mission.summary = text;
   paintMissionSummary(el, { summary: text });
   return text;

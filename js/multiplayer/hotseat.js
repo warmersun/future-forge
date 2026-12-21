@@ -34,7 +34,7 @@ import {
   getOpenTable,
   MIN_PLAYERS,
   MAX_PLAYERS,
-} from "../sim/mp-session.js?v=crisis-role-3";
+} from "../sim/mp-session.js?v=deals-2";
 
 /**
  * @param {string[]} names

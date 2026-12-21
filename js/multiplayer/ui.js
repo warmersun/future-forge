@@ -23,7 +23,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { GAME, techById, GLOBALS } from "../data.js";
 import { briefForGlobal } from "../problem-briefs.js";
-import { ensureQuestSummary } from "../quest-summary.js";
+import { ensureQuestSummary } from "../quest-summary.js?v=deals-1";
 import { apiFetch } from "../auth.js";
 import { getClientSessionId } from "../client-session.js";
 import { techCost } from "../sim/economy.js";
@@ -37,9 +37,9 @@ import {
   setHotseatQuest,
   startHotseatQuest,
   hotseatApplyAction,
-} from "./hotseat.js?v=crisis-role-3";
+} from "./hotseat.js?v=deals-2";
 import { paintFieldLockElements } from "./locks-ui.js";
-import { MpSidePanel } from "./mp-side.js?v=authored-1";
+import { MpSidePanel } from "./mp-side.js?v=deals-2";
 import { paintScenarioBrief } from "./mission-picker.js";
 import {
   paintTechFilters,
@@ -48,7 +48,7 @@ import {
 } from "./tech-library.js";
 import { crisisMeterLevel } from "../sim/collapse.js";
 import { attachReadAloud, formatHeadingForSpeech } from "../read-aloud.js";
-import { paintQuestBriefing, paintQuestJob } from "../briefing-ui.js?v=calm-stage-2";
+import { paintQuestBriefing, paintQuestJob } from "../briefing-ui.js?v=deals-2";
 import {
   initTechDrawers,
   updateTechDrawerCount,
@@ -85,7 +85,7 @@ export function initFriendsUi(api) {
   } = api;
   const client = new RoomClient();
   let bufferTimers = {};
-  /** @type {import('./hotseat.js?v=crisis-role-3').HotseatSession|null} */
+  /** @type {import('./hotseat.js?v=deals-2').HotseatSession|null} */
   let hotseat = null;
   let hsWired = false;
   /** @type {MpSidePanel|null} */
@@ -135,7 +135,9 @@ export function initFriendsUi(api) {
   }
 
   function paintPlaySummary(el, mission, globalTitle) {
-    ensureQuestSummary(mission, el, () => requestQuestSummary(mission, globalTitle));
+    ensureQuestSummary(mission, el, async () =>
+      (await api.sharedSummary?.(mission)) ?? requestQuestSummary(mission, globalTitle),
+      api.summaryScope?.(mission));
   }
 
   /**
@@ -151,6 +153,7 @@ export function initFriendsUi(api) {
     const visionRoot = layout?.querySelector(".vision-canvas-wrap");
     if (visionRoot) {
       paintQuestBriefing(visionRoot, mission, {
+        ...api.sharedBriefing,
         sceneEl,
         summary: mission?.summary,
         globalId: mission?.globalId,

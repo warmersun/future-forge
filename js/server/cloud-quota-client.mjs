@@ -22,6 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
+  parseQuotaJson,
   QUOTA_SPENT_MESSAGE,
   QUOTA_UNAVAILABLE_MESSAGE,
   SUBSCRIPTION_REQUIRED_MESSAGE,
@@ -59,7 +60,7 @@ function portalOrigin(env) {
 }
 
 /** Browser destination is configured separately from the API origin. */
-function subscribeUrl(env) {
+export function subscribeUrl(env) {
   const ui = String(env.FF_PORTAL_UI_URL || "").trim().replace(/\/+$/, "");
   const base = ui || portalOrigin(env);
   return base ? `${base}/subscribe` : null;
@@ -94,6 +95,15 @@ function bearer(header) {
   return /^bearer\s+/i.test(raw) ? raw : `Bearer ${raw}`;
 }
 
+// Keep billing evidence server-side and separate from the provider result.
+// A successful release, retained hold or legacy reply is not a zero price.
+function settlementEvidence(data) {
+  const ok = data?.ok === true;
+  const verified = ok && data.verified === true && Number.isSafeInteger(data.actualMicro) && data.actualMicro >= 0;
+  return { ok, verified, actualMicro: verified ? data.actualMicro : null,
+    ...(data?.idempotent === true ? { idempotent: true } : {}) };
+}
+
 /**
  * @param {object} opts
  * @param {string} opts.path
@@ -122,13 +132,20 @@ async function postPortal(opts) {
     if (auth) headers.Authorization = auth;
     res = await fetchImpl(`${origin}${opts.path}`, {
       method: "POST",
+      redirect: "error",
       headers,
       body: JSON.stringify(opts.body || {}),
     });
   } catch {
     return denied(env, 503, "quota_unavailable", QUOTA_UNAVAILABLE_MESSAGE);
   }
-  const data = await res.json().catch(() => ({}));
+  let data;
+  try {
+    data = res.arrayBuffer ? parseQuotaJson(await res.arrayBuffer()) : await res.json();
+  } catch { /* no evidence from malformed replies */ }
+  if (!data || typeof data !== "object" || Array.isArray(data) || (res.ok && res.status !== 200)) {
+    return denied(env, 503, "quota_unavailable", QUOTA_UNAVAILABLE_MESSAGE);
+  }
   if (!res.ok || data.ok === false) {
     return denied(
       env,
@@ -138,6 +155,7 @@ async function postPortal(opts) {
       { subscribeUrl: data.subscribeUrl, topUpUrl: data.topUpUrl }
     );
   }
+  if (opts.path === "/api/me/ai/settle") return settlementEvidence(data);
   return {
     ok: true,
     skipped: false,
@@ -145,6 +163,7 @@ async function postPortal(opts) {
     settleToken: data.settleToken || null,
     userId: data.userId || null,
     holdMicro: Number(data.holdMicro) || 0,
+    remainingMicro: data.remainingMicro,
     maxOutputTokens: Number(data.maxOutputTokens) || 0,
     minuteMicro: Number(data.minuteMicro) || 0,
     subscribeUrl: data.subscribeUrl || subscribeUrl(env),
@@ -234,7 +253,8 @@ export async function settleCloudQuota(opts) {
       outputTokens: opts.outputTokens,
       chars: opts.chars,
       durationMs: opts.durationMs,
-      bill: Boolean(opts.bill),
+      bill: opts.bill === true,
+      ...(opts.retain ? { retain: true } : {}),
     },
     env,
     fetchImpl: opts.fetchImpl,
@@ -300,26 +320,16 @@ export async function verifyPortalUser(opts) {
 export async function withCloudQuota(opts) {
   const reserved = await opts.reserve();
   if (!reserved.ok) return reserved;
+  const { reservationId, userId, settleToken, maxOutputTokens } = reserved;
   const settleMeasure = (measure) => {
-    if (!reserved.reservationId) return Promise.resolve({ ok: true, skipped: true });
-    return opts.settle(reserved.reservationId, {
-      ...measure,
-      userId: reserved.userId,
-      settleToken: reserved.settleToken,
-    });
+    if (!reservationId) return Promise.resolve({ ok: true, skipped: true });
+    return opts.settle(reservationId, { ...measure, userId, settleToken });
   };
+  let result;
   try {
-    const result = await opts.call(reserved);
-    const measure = opts.measure ? opts.measure(result) : { release: true };
-    if (reserved.reservationId && !measure?.retain) {
-      const settled = await settleMeasure(measure);
-      if (!settled?.ok) {
-        console.error("[quota] settle failed after call", reserved.reservationId);
-      }
-    }
-    return { ok: true, result, reservationId: reserved.reservationId, maxOutputTokens: reserved.maxOutputTokens || 0 };
+    result = await opts.call(reserved);
   } catch (e) {
-    if (reserved.reservationId) {
+    if (reservationId) {
       try {
         await applyQuotaFailure(settleMeasure, e);
       } catch {
@@ -328,6 +338,17 @@ export async function withCloudQuota(opts) {
     }
     throw e;
   }
+  // After provider success a failed measurement or ambiguous settlement must
+  // never enter the pre-dispatch release path. Retain the hold on uncertainty.
+  const measure = opts.measure ? opts.measure(result) : { release: true };
+  let settlement = settlementEvidence(null);
+  if (reservationId && !measure?.retain) {
+    try {
+      settlement = settlementEvidence(await settleMeasure(measure));
+    } catch { /* no second decision after a possibly committed charge */ }
+    if (!settlement.ok) console.error("[quota] settle failed after call");
+  }
+  return { ok: true, result, reservationId, settlement, maxOutputTokens: maxOutputTokens || 0 };
 }
 
 /**
@@ -341,7 +362,7 @@ export async function applyQuotaFailure(settleMeasure, err) {
   const outcome = err?.quotaOutcome;
   if (outcome === "retain") return;
   if (outcome === "settle") {
-    await settleMeasure(err.quotaMeasure || { inputTokens: 0, outputTokens: 0 });
+    if (err.quotaMeasure) await settleMeasure(err.quotaMeasure);
     return;
   }
   await settleMeasure({ release: true });

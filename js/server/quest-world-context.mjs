@@ -30,6 +30,37 @@ import { parsePackageRef } from "./package-paths.mjs";
 import { sourceConstraintText } from "../companion.js";
 import { authoredRecord } from "../authored-considerations.js";
 import { considerationScenarios, resolveActiveConsiderations } from "../sim/considerations.js";
+import { globalById, techById } from "../data.js";
+import { seedCrisisBoard } from "../board/board-state.js";
+
+// Only private inputs. Never merge arbitrary fields over an authored world, even
+// when restoring player choices omitted by an older portal.
+export function privateIdeationInputs(mode, client) {
+  const fields = {};
+  const text = (key, max) => {
+    if (typeof client[key] === "string") fields[key] = client[key].slice(0, max);
+  };
+  const list = (key, count, max) => {
+    if (Array.isArray(client[key])) fields[key] = client[key].slice(0, count)
+      .filter(v => typeof v === "string").map(v => v.slice(0, max));
+  };
+  if (mode === "wish-match") text("wish", 400);
+  if (mode === "idea-sparks") text("guidance", 2000);
+  if (mode === "workbench-lens") {
+    if (["discover", "define", "seed", "sit", "scamper"].includes(client.method)) fields.method = client.method;
+    list("lenses", 4, 32);
+    list("techIds", 4, 80);
+    list("convergenceTechIds", 2, 80);
+    list("useCaseIds", 12, 120);
+    list("discoveryNotes", 6, 500);
+    for (const key of ["problemFirst", "unboundRemix"]) {
+      if (typeof client[key] === "boolean") fields[key] = client[key];
+    }
+    for (const [key, limit] of Object.entries({ scarcity: 140, eases: 60, hmwBrief: 280,
+      seedTitle: 80, seedText: 1200, useCaseHint: 2000, challengerAngle: 32, challengerQuestion: 400 })) text(key, limit);
+  }
+  return fields;
+}
 
 const PLAYER_KEYS = [
   "invention", "inventionText", "inventionName", "inventionHow", "inventionImpact",
@@ -141,6 +172,30 @@ export function authoritativeQuestContext(clientContext, resolved) {
     focus: context.focus,
     ...(context.character ? { character: context.character } : {}),
   };
+  if (["wish-sparks", "wish-match", "workbench-lens", "idea-sparks", "fill-quest-summary", "idea-image"].includes(context.mode)) {
+    Object.assign(context, privateIdeationInputs(context.mode, client));
+    context.globalTitle = globalById(context.globalId)?.title || tile.globalTitle || "";
+    context.themeName = context.globalTitle;
+    context.stakeholder = mission.stakeholder || "";
+    context.spotlightTechId = mission.spotlight?.techId || tile.spotlight?.techId || "";
+    context.spotlightTechName = techById(context.spotlightTechId)?.name || "";
+    Object.assign(context.mission, {
+      startYear: start, collapseYear: collapse, place: context.place, scene: context.missionScene,
+      stakeholder: context.stakeholder, job: mission.job || "", summary: mission.summary || tile.summary || "", goal: mission.goal || "",
+      briefMd: context.briefMd, crisisRoles: [...roles], winMax: context.winMax,
+      ...(context.mode === "workbench-lens" && mission.ontology ? { ontology: structuredClone(mission.ontology) } : {}),
+      ...(context.mode === "idea-image" && mission.spotlight ? { spotlight: structuredClone(mission.spotlight) } : {}),
+      ...(context.mode === "idea-image" && mission.briefBeats ? { briefBeats: structuredClone(mission.briefBeats) } : {}),
+    });
+    context.crises = Object.values(seedCrisisBoard(mission).crises).map(({ id, name, role, description }) =>
+      ({ id, name, role, description }));
+    context.crisisMeters = context.crises.map(({ name, role, description }) => {
+      const live = client.pressure?.[name] ?? (Array.isArray(client.crisisMeters)
+        ? client.crisisMeters.find(m => m?.label === name)?.level : undefined);
+      return { label: name, role, description: description.slice(0, 240), goal: mission.winMax?.[name] ?? 1,
+        level: Number.isFinite(live) && live >= 0 && live <= 5 ? live : mission.pressure?.[name] ?? 0 };
+    });
+  }
   context.sourceInquiry = buildSourceInquiry(companion, {
     bank: context.predictionsBank,
     year: context.year,

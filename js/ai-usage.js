@@ -52,6 +52,12 @@ export function usageMeterState(raw) {
   const tone = remaining <= 0 || ratio > 0.95 ? "empty" : ratio > 0.75 ? "low" : "ok";
   const topUpUrl = safeTopUpUrl(raw.topUpUrl);
   const resetAt = validIso(raw.resetAt);
+  // Receipts survive top-ups, so these totals are not a breakdown of `used`.
+  const generated = nonNeg(raw.cache?.generated);
+  const reused = nonNeg(raw.cache?.reused);
+  const shared = generated !== null && reused !== null && (generated || reused)
+    ? `All time · Shared AI points charged · Generated: ${groupPoints(generated)} · Reused: ${groupPoints(reused)} (50% off)`
+    : "";
   return {
     budget,
     spent,
@@ -61,6 +67,7 @@ export function usageMeterState(raw) {
     pct,
     tone,
     figures: `${groupPoints(used)} used · ${groupPoints(remaining)} left`,
+    shared,
     reset: usageResetLabel(raw.periodEnd),
     resetAt,
     topUpUrl,
@@ -181,8 +188,8 @@ function paintOne(el, state) {
   }
   if (fill?.style) fill.style.width = `${state.pct}%`;
   if (reset) {
-    setHidden(reset, !state.reset);
-    reset.textContent = state.reset;
+    reset.textContent = [state.reset, state.shared].filter(Boolean).join(" · ");
+    setHidden(reset, !reset.textContent);
   }
   if (topup) {
     setHidden(topup, !state.topUpUrl);
@@ -431,9 +438,9 @@ function nonNeg(value) {
   if (value === undefined || value === null || value === "") return null;
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0) return null;
-  return Math.floor(n);
+  return Number.isSafeInteger(n * 2) ? n : null;
 }
 
 function groupPoints(n) {
-  return Math.floor(n).toLocaleString("en-US");
+  return n.toLocaleString("en-US");
 }

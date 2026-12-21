@@ -21,7 +21,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { createBillingRoutes } from "./billing-routes.mjs";
-import { signQuotaGrant, TOPUP_PERIOD_START } from "../../js/server/ai-quota.mjs";
+import { settleQuotaMeasurement, signQuotaGrant, TOPUP_PERIOD_START } from "../../js/server/ai-quota.mjs";
+import { reserveAiBudget, settleAiReservation } from "../../js/server/db.mjs";
+import { reserveCloudQuota, settleCloudQuotaReliable, withCloudQuota } from "../../js/server/cloud-quota-client.mjs";
 import { mintGameSessionToken } from "../../js/server/game-session.mjs";
 
 const env = {
@@ -125,14 +127,14 @@ function fakeDb() {
       return { rows: [] };
     }
     if (sql.includes("INSERT INTO ai_quota_reservations")) {
-      s.reservations.set(a[0], { clerk_user_id: a[1], period_start: a[2], kind: a[3], held_points: a[4], settle_token: a[5], settled: false, settled_points: null });
+      s.reservations.set(a[0], { clerk_user_id: a[1], period_start: a[2], kind: a[3], held_points: a[4], settle_token: a[5], settled: false, settled_points: null, settlement_verified: false });
       return { rows: [] };
     }
     if (sql.includes("FROM ai_quota_reservations WHERE id")) {
       const row = s.reservations.get(a[0]); return { rows: row ? [{ ...row }] : [] };
     }
     if (sql.includes("UPDATE ai_quota_reservations SET settled = true, settled_points = $2")) {
-      const row = s.reservations.get(a[0]); row.settled = true; row.settled_points = a[1]; return { rows: [] };
+      const row = s.reservations.get(a[0]); row.settled = true; row.settled_points = a[1]; row.settlement_verified = a[2]; return { rows: [] };
     }
     if (sql.includes("INSERT INTO clerk_webhook_events")) {
       if (s.events.has(a[0])) return { rows: [] };
@@ -196,6 +198,104 @@ function signed(evt) {
 }
 
 describe("staged quota routes", () => {
+  it("rejects duplicate reservation and measurement keys before a ledger mutation", async () => {
+    const api = app(fakeDb());
+    const reserve = await call(api, "/api/me/ai/reserve", '{"kind":"image","k\\u0069nd":"text"}', auth);
+    assert.equal(reserve.status, 400);
+    const settle = await call(api, "/api/me/ai/settle", '{"inputTokens":7,"inputTokens":0}', internal);
+    assert.equal(settle.status, 400);
+    assert.equal(settle.body.error, "bad_body");
+  });
+
+  it("passes the same ticket through dispatch and preserves a single measured debit after a lost response", async () => {
+    const db = fakeDb();
+    const rates = { ...env, FF_CLOUD_AI: "1", FF_PORTAL_URL: "https://function.example", FF_QUOTA_IMAGE: "7" };
+    const api = app(db, { env: rates });
+    let attempts = 0, dispatchId;
+    const fetchImpl = async (url, init) => {
+      const result = await api.fetch(new Request(url, init));
+      if (url.endsWith("/settle") && ++attempts === 1) {
+        rates.FF_QUOTA_IMAGE = "1";
+        throw new Error("lost committed reply");
+      }
+      return result;
+    };
+    const out = await withCloudQuota({
+      reserve: () => reserveCloudQuota({ env: rates, fetchImpl, authorization: jwt, kind: "image" }),
+      call: async (reservation) => {
+        dispatchId = reservation.reservationId;
+        assert.equal(reservation.userId, "user_1");
+        assert.equal(reservation.holdMicro, 7);
+        return { image: "fixture" };
+      },
+      measure: () => ({ bill: true }),
+      settle: (reservationId, measure) => settleCloudQuotaReliable({ env: rates, fetchImpl, reservationId, ...measure }),
+    });
+    assert.equal(attempts, 2);
+    assert.ok(dispatchId);
+    assert.equal(out.reservationId, dispatchId);
+    assert.deepEqual(out.settlement, { ok: true, verified: true, actualMicro: 7, idempotent: true });
+    assert.deepEqual(out.result, { image: "fixture" });
+    assert.deepEqual(db.data.ledger.get(`user_1|${period}`), { spent_points: 7, held_points: 0 });
+  });
+
+  it("legacy and Function settlement verify the same locked ticket, never an asserted price", async () => {
+    const db = fakeDb();
+    Object.assign(db.data.ledger.get(`user_1|${period}`), { budget_points: 61, spent_half: 1 });
+    const ticket = await reserveAiBudget({ userId: "user_1", periodStart: period, requireExistingPeriod: true,
+      kind: "image", quoteHold: (available) => { assert.equal(available, 60); return 60; } }, db);
+    assert.equal(ticket.remainingMicro, 0.5);
+    const result = await settleQuotaMeasurement(db, { ...ticket, bill: true, actualMicro: 0, verified: false }, env);
+    assert.deepEqual(result, { ok: true, verified: true, actualMicro: 60 });
+    const replay = await call(app(db), "/api/me/ai/settle", { ...ticket, release: true }, internal);
+    assert.deepEqual(replay.body, { ...result, idempotent: true });
+    assert.deepEqual(await settleAiReservation({ reservationId: ticket.reservationId, actualMicro: 0 }, db), replay.body);
+    assert.deepEqual(db.data.ledger.get(`user_1|${period}`), { budget_points: 61, spent_points: 60, spent_half: 1, held_points: 0 });
+  });
+
+  it("pre-migration and unmeasured settlements cannot become verified prices", async () => {
+    for (const migrated of [true, false]) {
+      const db = fakeDb(), api = app(db);
+      const { body: ticket } = await call(api, "/api/me/ai/reserve", { kind: "image" }, auth);
+      if (!migrated) delete db.data.reservations.get(ticket.reservationId).settlement_verified;
+      const charge = await call(api, "/api/me/ai/settle", {
+        ...ticket, bill: !migrated, actualMicro: 10, verified: true, settlement_verified: true,
+      }, internal);
+      assert.deepEqual(charge.body, { ok: true, actualMicro: migrated ? 0 : 60, verified: false });
+      const again = await settleQuotaMeasurement(db, { ...ticket, bill: true }, env);
+      assert.deepEqual(again, { ...charge.body, idempotent: true });
+    }
+  });
+
+  it("will not reserve the last half point, but reports it after a smaller hold", async () => {
+    const db = fakeDb(), api = app(db);
+    const ledger = db.data.ledger.get(`user_1|${period}`);
+    Object.assign(ledger, { spent_points: 40, spent_half: 1 });
+    const denied = await call(api, "/api/me/ai/reserve", { kind: "image" }, auth);
+    assert.equal(denied.status, 429);
+    assert.equal(denied.body.remainingMicro, 59.5);
+    db.data.ledger.get(`user_1|${period}`).spent_points = 39;
+    const held = await call(api, "/api/me/ai/reserve", { kind: "image" }, auth);
+    assert.equal(held.body.remainingMicro, 0.5);
+    const settled = await call(api, "/api/me/ai/settle", { ...held.body, bill: true }, internal);
+    assert.equal(settled.body.actualMicro, 60);
+    assert.equal(settled.body.verified, true);
+    assert.equal(db.data.ledger.get(`user_1|${period}`).spent_half, 1);
+  });
+
+  it("distinguishes verified zero usage from missing usage or release on retries", async () => {
+    for (const [measure, verified] of [[{}, false], [{ release: true }, false],
+      [{ inputTokens: 0, outputTokens: null }, false], [{ inputTokens: 0, outputTokens: 0 }, true]]) {
+      const db = fakeDb(), api = app(db);
+      const { body: ticket } = await call(api, "/api/me/ai/reserve", { kind: "text" }, auth);
+      const debit = await call(api, "/api/me/ai/settle", { ...ticket, ...measure }, internal);
+      assert.equal(debit.body.actualMicro, 0);
+      assert.equal(debit.body.verified, verified);
+      const again = await call(api, "/api/me/ai/settle", { ...ticket, inputTokens: 1, outputTokens: 1 }, internal);
+      assert.deepEqual(again.body, { ok: true, idempotent: true, actualMicro: 0, verified });
+    }
+  });
+
   it("locks the payer before the ledger row, in the same order as webhooks", async () => {
     const db = fakeDb(), api = app(db);
     assert.equal((await call(api, "/api/me/ai/reserve", { kind: "image" }, auth)).status, 200);

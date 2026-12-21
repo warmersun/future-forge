@@ -20,12 +20,25 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 /**
  * Hosted Cloud AI quota. Self-host (cloudAi off) is not metered.
  * Rates are FF_QUOTA_*; the monthly allowance is FF_CLOUD_AI_BUDGET.
- * Ledger amounts are integer points. One point is one quota unit.
- * In-process fields named *Micro are that integer, not dollars.
+ * Rates, holds and settlements are integer points, not dollars. A separate
+ * spent_half debit permits half-point balances without changing those units.
  */
 
 import { createHmac } from "node:crypto";
 import { timingSafeEqualStr } from "./admin-gate.mjs";
+import { normalizeClerkUserId } from "./clerk-id.mjs";
+import { jsonHasDuplicateKeys } from "./coinvent-output.mjs";
+
+// JSON.parse alone silently accepts contradictory prices or measurements.
+// Validate the raw document on both sides of the billing boundary.
+export function parseQuotaJson(raw) {
+  try {
+    const text = typeof raw === "string" ? raw : new TextDecoder("utf-8", { fatal: true }).decode(raw);
+    const data = JSON.parse(text);
+    if (data && typeof data === "object" && !Array.isArray(data) && !jsonHasDuplicateKeys(text)) return data;
+  } catch { /* do not return parser errors or input */ }
+  throw Object.assign(new Error("bad_body"), { status: 400 });
+}
 
 export const SUBSCRIPTION_REQUIRED_MESSAGE =
   "Hosted AI requires a Warmer Sun Cloud AI top-up ($20 for 15,000 points).";
@@ -226,7 +239,7 @@ export function isQuotaKind(kind) {
  */
 export function holdMicroFor(kind, opts) {
   const rates = opts.rates || {};
-  const remaining = Math.max(0, Number(opts.remainingMicro) || 0);
+  const remaining = Math.max(0, Math.floor(Number(opts.remainingMicro) || 0));
   if (kind === "text") {
     const input = Math.max(0, Math.floor(Number(opts.inputTokens) || 0));
     return quoteTextMicro(input, textMaxOutFromEnv(opts.env), rates) + textHoldMicroFromEnv(opts.env);
@@ -243,10 +256,31 @@ export function holdMicroFor(kind, opts) {
   return 0;
 }
 
+// pg returns BIGINT as strings. Reject values that would lose precision, rather
+// than e.g. turning unknown usage into a verified zero-credit settlement.
+function ledgerInt(value) {
+  if (typeof value === "string" && /^\d+$/.test(value)) value = Number(value);
+  if (!Number.isSafeInteger(value) || value < 0) throw new RangeError("invalid_quota_amount");
+  return value;
+}
+
+/** All balance arithmetic uses checked integer half-points. Missing spent_half
+ * means a pre-migration ledger, never a reason to ignore an existing debit. */
+export function quotaBalance(row, defaultBudget = 0) {
+  const budget = ledgerInt(row.budget_points ?? defaultBudget);
+  const spent = ledgerInt(row.spent_points ?? 0);
+  const held = ledgerInt(row.held_points ?? 0);
+  const fraction = ledgerInt(row.spent_half ?? 0);
+  if (fraction > 1) throw new RangeError("invalid_quota_fraction");
+  const spentHalf = ledgerInt(spent * 2 + fraction);
+  const availableHalf = Math.max(0, ledgerInt(budget * 2) - ledgerInt(spentHalf + held * 2));
+  return { budget, spent: spentHalf / 2, held, remaining: availableHalf / 2, whole: Math.floor(availableHalf / 2) };
+}
+
 /**
  * What a settle may add to spent. Never more than this hold, and never past the budget
  * once other holds are kept. A missing budget clamps to the hold only.
- * @param {{ actualMicro?: number, heldMicro?: number, budgetMicro?: number|null, spentMicro?: number, heldTotalMicro?: number }} input
+ * @param {{ actualMicro?: number, heldMicro?: number, budgetMicro?: number|null, spentMicro?: number, spentHalf?: number, heldTotalMicro?: number }} input
  */
 export function chargeMicro(input = {}) {
   const actual = Math.max(0, Math.floor(Number(input.actualMicro) || 0));
@@ -258,7 +292,7 @@ export function chargeMicro(input = {}) {
     const spent = Math.max(0, Math.floor(Number(input.spentMicro) || 0));
     const heldTotal = Math.max(0, Math.floor(Number(input.heldTotalMicro) || 0));
     const other = Math.max(0, heldTotal - held);
-    room = Math.max(0, budget - spent - other);
+    room = quotaBalance({ budget_points: budget, spent_points: spent, spent_half: input.spentHalf, held_points: other }).whole;
   }
   return Math.min(actual, held, room);
 }
@@ -319,6 +353,107 @@ export function settleMicroFor(kind, measure = {}, rates = {}) {
   if (kind === "tts") return quoteTtsMicro(measure.chars, rates);
   if (kind === "voice") return quoteVoiceMicro(measure.durationMs, rates);
   return 0;
+}
+
+/** Only actual, reported work can establish a price. Releases, expired holds
+ * and omitted token counts are different from an explicitly measured zero. */
+export function verifiedQuotaMeasure(kind, measure) {
+  if (!measure || measure.release || measure.retain) return false;
+  const known = (value) => Number.isSafeInteger(value) && value >= 0;
+  if (kind === "text") return known(measure.inputTokens) && known(measure.outputTokens);
+  if (kind === "image") return measure.bill === true;
+  if (kind === "tts") return known(measure.chars);
+  return kind === "voice" && known(measure.durationMs);
+}
+
+export function settlementForReservation(row) {
+  if (!row?.settled) throw new Error("unsettled_reservation");
+  return { ok: true, idempotent: true, actualMicro: ledgerInt(row.settled_points), verified: row.settlement_verified === true };
+}
+
+/** Called under the payer advisory lock. Expiry consumes the hold under the
+ * existing policy, but never verifies a price or touches the half-point bit. */
+export async function expireQuotaHolds(cx, userId) {
+  const stale = await cx.query(
+    `UPDATE ai_quota_reservations SET settled = true, settled_points = held_points
+     WHERE clerk_user_id = $1 AND settled = false AND created_at < now() - interval '2 hours'
+     RETURNING period_start, held_points`, [userId]
+  );
+  for (const row of stale.rows) await cx.query(
+    `UPDATE ai_usage_period SET spent_points = spent_points + $3,
+      held_points = GREATEST(0, held_points - $3)
+     WHERE clerk_user_id = $1 AND period_start = $2`, [userId, row.period_start, ledgerInt(row.held_points)]
+  );
+  await cx.query(
+    `DELETE FROM ai_quota_reservations WHERE clerk_user_id = $1 AND settled = true
+     AND created_at < now() - interval '1 day'`, [userId]
+  );
+}
+
+/** Serialize with reservations, top-ups and discounted purchases. Do not
+ * return the evidence until the debit and its trigger have committed. */
+export async function withLockedReservation(pool, id, userId, work) {
+  const cx = await pool.connect();
+  try {
+    await cx.query("BEGIN");
+    await cx.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
+    const row = (await cx.query("SELECT * FROM ai_quota_reservations WHERE id = $1 FOR UPDATE", [id])).rows[0];
+    let result;
+    if (!row) result = { ok: false, status: 404, error: "not_found" };
+    else if (row.clerk_user_id !== userId) result = { ok: false, status: 403, error: "quota_forbidden" };
+    else result = await work(cx, { ...row, id });
+    await cx.query("COMMIT");
+    return result;
+  } catch (error) {
+    try { await cx.query("ROLLBACK"); } catch { /* preserve original error */ }
+    throw error;
+  } finally { cx.release(); }
+}
+
+/** Both portal endpoints authenticate the service before calling this.
+ * The wire body supplies measurements, never the price or verification flag. */
+export async function settleQuotaMeasurement(pool, body, env = process.env) {
+  const id = body?.reservationId;
+  if (typeof id !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) return { ok: false, status: 400, error: "bad_settle" };
+  const userId = normalizeClerkUserId(body.userId);
+  const forbidden = { ok: false, status: 403, error: "quota_forbidden" };
+  if (!userId || typeof body.settleToken !== "string" || !body.settleToken) return forbidden;
+  if (!pool) return { ok: false, status: 503, error: "quota_unavailable" };
+  return withLockedReservation(pool, id, userId, (cx, row) => {
+    if (!row.settle_token || !timingSafeEqualStr(row.settle_token, body.settleToken)) return forbidden;
+    if (row.settled) return settlementForReservation(row);
+    return settleLockedReservation(cx, row, {
+      actualMicro: settleMicroFor(row.kind, body, quotaRatesFromEnv(env)),
+      budgetMicro: budgetMicroFromEnv(env), verified: verifiedQuotaMeasure(row.kind, body),
+    });
+  });
+}
+
+/** Both portals call this inside the payer transaction with the ticket locked.
+ * Use the persisted verdict on retry, never the retried payload or new rates. */
+export async function settleLockedReservation(cx, row, { actualMicro, budgetMicro, verified }) {
+  if (row.settled) return settlementForReservation(row);
+  const { clerk_user_id: uid, period_start: start } = row;
+  const ledger = (await cx.query(
+    `SELECT * FROM ai_usage_period WHERE clerk_user_id = $1 AND period_start = $2 FOR UPDATE`, [uid, start]
+  )).rows[0];
+  if (!ledger) throw new Error("ledger_missing");
+  const hold = ledgerInt(row.held_points);
+  const charged = chargeMicro({ actualMicro: ledgerInt(actualMicro), heldMicro: hold,
+    budgetMicro: ledgerInt(ledger.budget_points ?? budgetMicro), spentMicro: ledgerInt(ledger.spent_points),
+    spentHalf: ledger.spent_half, heldTotalMicro: ledgerInt(ledger.held_points) });
+  await cx.query(
+    `UPDATE ai_usage_period SET spent_points = spent_points + $3,
+     held_points = GREATEST(0, held_points - $4)
+     WHERE clerk_user_id = $1 AND period_start = $2`, [uid, start, charged, hold]
+  );
+  // During rollout an old schema can still settle ordinary calls but cannot
+  // issue trusted prices. The additive column is required before enabling fills.
+  const migrated = Object.hasOwn(row, "settlement_verified");
+  const confirmed = migrated && verified === true;
+  await cx.query(`UPDATE ai_quota_reservations SET settled = true, settled_points = $2${migrated ? ", settlement_verified = $3" : ""}
+    WHERE id = $1`, migrated ? [row.id, charged, confirmed] : [row.id, charged]);
+  return { ok: true, actualMicro: charged, verified: confirmed };
 }
 
 /**
@@ -473,7 +608,8 @@ export async function applyStripeUsageReset(query, input = {}) {
   if (!STRIPE_ID_RE.test(eventId)) return { ok: false, status: 400, error: "invalid_event" };
   const userId = String(input.userId || "").trim();
   if (!STRIPE_ID_RE.test(userId)) return { ok: true, action: "ignore", reason: "user" };
-  const added = Math.max(0, Math.floor(Number(input.topUpPoints) || 0));
+  const added = ledgerInt(input.topUpPoints ?? 0);
+  ledgerInt(added * 2);
   const periodStart = input.periodStart || TOPUP_PERIOD_START;
   const inserted = await query(
     `INSERT INTO clerk_webhook_events (event_id) VALUES ($1)
@@ -486,15 +622,18 @@ export async function applyStripeUsageReset(query, input = {}) {
     "INSERT INTO users (clerk_user_id) VALUES ($1) ON CONFLICT (clerk_user_id) DO NOTHING",
     [userId]
   );
-  await query(
+  // Reset whole spend only. Do not overwrite held_points or spent_half on
+  // conflict: both must still reduce the balance after the new top-up.
+  const updated = await query(
     `INSERT INTO ai_usage_period (clerk_user_id, period_start, budget_points, spent_points, held_points, updated_at)
      VALUES ($1, $2, $3, 0, 0, now())
      ON CONFLICT (clerk_user_id, period_start) DO UPDATE SET
      budget_points = GREATEST(0, ai_usage_period.budget_points - ai_usage_period.spent_points) + EXCLUDED.budget_points,
      spent_points = 0,
-     updated_at = now()`,
+     updated_at = now() RETURNING budget_points`,
     [userId, periodStart, added]
   );
+  if (updated.rows?.length) ledgerInt(ledgerInt(updated.rows[0].budget_points) * 2);
   return { ok: true, action: "reset_ai_usage" };
 }
 
@@ -526,12 +665,15 @@ export function contentEntitled(input = {}) {
  * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} [env]
  */
 export function topUpEntitled(usageRow, env = process.env) {
-  if (!usageRow || typeof usageRow !== "object") return false;
-  const rowBudget = usagePoints(usageRow.budget_points ?? usageRow.budget);
-  const budget = rowBudget > 0 ? rowBudget : budgetMicroFromEnv(env);
-  const spent = usagePoints(usageRow.spent_points ?? usageRow.spent);
-  const held = usagePoints(usageRow.held_points ?? usageRow.held);
-  return budget - spent - held > 0;
+  // A public usage view may advertise the top-up size before the first
+  // purchase. Its remaining balance, not that advertised budget, is binding.
+  if (!usageRow || typeof usageRow !== "object" || usageRow.remaining === 0) return false;
+  return quotaBalance({
+    budget_points: usageRow.budget_points ?? usageRow.budget,
+    spent_points: usageRow.spent_points ?? Math.floor(usageRow.spent ?? 0),
+    spent_half: usageRow.spent_half ?? ((usageRow.spent ?? 0) % 1) * 2,
+    held_points: usageRow.held_points ?? usageRow.held,
+  }, budgetMicroFromEnv(env)).remaining > 0;
 }
 
 /**
@@ -641,13 +783,6 @@ export function usagePeriodStart(sub, now = Date.now()) {
   return monthPeriodStart(now);
 }
 
-function usagePoints(value) {
-  if (value === undefined || value === null || value === "") return 0;
-  const n = Number(value);
-  if (!Number.isFinite(n) || n < 0) return 0;
-  return Math.floor(n);
-}
-
 function usagePeriodEnd(value) {
   if (!value) return null;
   const d = value instanceof Date ? value : new Date(value);
@@ -658,21 +793,21 @@ function usagePeriodEnd(value) {
  * Player-facing allowance. Held points are already unavailable.
  * Remaining is clamped at zero. Before the first top-up (`hasTopUp: false`),
  * `remaining` is 0 (`0 used · 0 left`).
- * @param {{ entitled?: boolean, hasTopUp?: boolean, budget?: unknown, spent?: unknown, held?: unknown, periodEnd?: unknown, resetAt?: unknown, topUpUrl?: string }} [input]
+ * @param {{ entitled?: boolean, hasTopUp?: boolean, budget?: unknown, spent?: unknown, spentHalf?: unknown, held?: unknown, periodEnd?: unknown, resetAt?: unknown, topUpUrl?: string }} [input]
  */
 export function usageView(input = {}) {
   if (!input?.entitled) return null;
-  const budget = usagePoints(input.budget);
   const hasTopUp = input.hasTopUp !== false;
-  const spent = hasTopUp ? usagePoints(input.spent) : 0;
-  const held = hasTopUp ? usagePoints(input.held) : 0;
-  const remaining = hasTopUp ? Math.max(0, budget - spent - held) : 0;
+  const { budget, spent, held, remaining } = quotaBalance({
+    budget_points: input.budget, spent_points: hasTopUp ? input.spent : 0,
+    spent_half: hasTopUp ? input.spentHalf : 0, held_points: hasTopUp ? input.held : 0,
+  });
   const resetAt = hasTopUp ? usagePeriodEnd(input.resetAt) : null;
   const view = {
     budget,
     spent,
     held,
-    remaining,
+    remaining: hasTopUp ? remaining : 0,
     periodEnd: usagePeriodEnd(input.periodEnd),
   };
   if (resetAt) view.resetAt = resetAt;
@@ -692,20 +827,31 @@ export async function usageForAccount(query, userId, sub, env = process.env) {
   const uid = String(userId || "").trim();
   if (!uid || typeof query !== "function") return null;
   const row = (await query(
-    `SELECT budget_points, spent_points, held_points, updated_at FROM ai_usage_period
+    `SELECT * FROM ai_usage_period
      WHERE clerk_user_id = $1 AND period_start = $2`,
     [uid, TOPUP_PERIOD_START]
   ))?.rows?.[0] || null;
-  const defaultBudget = budgetMicroFromEnv(env);
-  const rowBudget = row?.budget_points != null ? usagePoints(row.budget_points) : 0;
-  return usageView({
+  const view = usageView({
     entitled: true,
     hasTopUp: Boolean(row),
-    budget: row && rowBudget > 0 ? rowBudget : defaultBudget,
+    budget: row?.budget_points ?? budgetMicroFromEnv(env),
     spent: row?.spent_points,
+    spentHalf: row?.spent_half,
     held: row?.held_points,
     periodEnd: null,
     resetAt: row?.updated_at,
     topUpUrl: topUpUrlFromEnv(env, uid),
   });
+  if (row && ["read", "fill"].includes(env.FF_AI_CACHE_MODE)) {
+    // Receipts outlive top-ups. Show lifetime totals separately from current
+    // spend; never infer ordinary AI charges by subtracting across periods.
+    try {
+      const totals = (await query(`SELECT
+        COALESCE(SUM(charged_half_points) FILTER (WHERE charge_type = 'generation'), 0) AS generated_half,
+        COALESCE(SUM(charged_half_points) FILTER (WHERE charge_type = 'reuse'), 0) AS reused_half
+        FROM ai_cache_receipts WHERE clerk_user_id = $1`, [uid])).rows[0];
+      view.cache = { generated: ledgerInt(totals.generated_half) / 2, reused: ledgerInt(totals.reused_half) / 2 };
+    } catch { /* optional receipt history must never hide a valid balance */ }
+  }
+  return view;
 }

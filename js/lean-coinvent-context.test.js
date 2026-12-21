@@ -39,6 +39,15 @@ const leftoverSnap = {
   challenge: { title: "Payout", problem: "Mira dumps meltwater." },
 };
 
+it("does not import a stale selection into Discover or Define, or invent an absent method", () => {
+  for (const method of ["discover", "define"]) {
+    const ctx = leanCoInventContext("workbench-lens", { method, techIds: [] }, leftoverSnap);
+    assert.deepEqual(ctx.techIds, []);
+    assert.deepEqual(ctx.availableTechs, []);
+  }
+  assert.equal(leanCoInventContext("workbench-lens", {}, leftoverSnap).method, undefined);
+});
+
 describe("leanCoInventContext personal quests", () => {
   const character = {
     name: "Mara",

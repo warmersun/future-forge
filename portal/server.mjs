@@ -106,6 +106,7 @@ import {
 import { deviceAuth } from "../js/server/device-auth.mjs";
 import { mintGameSessionToken, isGameSessionToken } from "../js/server/game-session.mjs";
 import { createMcpRoutes } from "./functions/mcp-routes.mjs";
+import { createAiCacheRoutes } from "./functions/ai-cache-routes.mjs";
 import {
   allowGameDeviceOrigin,
   gameDeviceOriginsFromEnv,
@@ -180,8 +181,8 @@ import {
 import { renderCollectorCardShare, SHARE_RENDER_VERSION } from "../js/server/collector-card-share.mjs";
 import { RUN_STATE_MAX_BYTES } from "../js/server/run-state.mjs";
 import { clerkPaidSubscriptionRow, planClerkBillingEvent, planClerkUserEvent } from "../js/server/clerk-webhooks.mjs";
-import { quotaGrantForUser, quotaGrantUserId, reserveQuota, settleQuota, subscribeUrlFromEnv } from "../js/server/cloud-quota.mjs";
-import { budgetMicroFromEnv, contentEntitled, planStripeWebhookEvent, subscriptionView, TOPUP_PERIOD_START, topUpUrlFromEnv, usageForAccount, verifyStripeWebhook } from "../js/server/ai-quota.mjs";
+import { quotaGrantForUser, quotaGrantUserId, reserveQuota, subscribeUrlFromEnv } from "../js/server/cloud-quota.mjs";
+import { budgetMicroFromEnv, contentEntitled, parseQuotaJson, planStripeWebhookEvent, settleQuotaMeasurement, subscriptionView, TOPUP_PERIOD_START, topUpUrlFromEnv, usageForAccount, verifyStripeWebhook } from "../js/server/ai-quota.mjs";
 import { sanitizePinList } from "../js/server/pins.mjs";
 import {
   parseProfilePatch,
@@ -2621,8 +2622,15 @@ async function writeWebResponse(res, webRes) {
   res.end(buf);
 }
 
+let localCacheRoutes;
 const server = http.createServer(async (req, res) => {
   const pathOnly = String(req.url || "/").split("?")[0];
+  // Internal actions, including malformed paths and preflights, must never
+  // inherit the browser API's permissive CORS headers or generic body reader.
+  if (pathOnly === "/api/internal/ai-cache" || pathOnly.startsWith("/api/internal/ai-cache/")) {
+    localCacheRoutes ??= createAiCacheRoutes({ db: getPool() });
+    return writeWebResponse(res, await localCacheRoutes.fetchNode(req));
+  }
   if (
     pathOnly === "/mcp" ||
     pathOnly === "/.well-known/oauth-protected-resource" ||
@@ -3224,7 +3232,7 @@ const server = http.createServer(async (req, res) => {
     }
     const internal = pathOnly === "/api/internal/ai/reserve";
     try {
-      const body = await readBody(req, { maxBytes: 8_000 });
+      const body = parseQuotaJson(await readRawBody(req, { maxBytes: 8_000 }));
       let userId = "";
       if (internal) {
         userId = String(body?.userId || "").trim();
@@ -3264,18 +3272,8 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 503, { ok: false, error: "quota_unavailable" });
     }
     try {
-      const body = await readBody(req, { maxBytes: 8_000 });
-      const result = await settleQuota({
-        reservationId: body?.reservationId,
-        userId: body?.userId,
-        settleToken: body?.settleToken,
-        release: body?.release,
-        inputTokens: body?.inputTokens,
-        outputTokens: body?.outputTokens,
-        chars: body?.chars,
-        durationMs: body?.durationMs,
-        bill: body?.bill,
-      });
+      const body = parseQuotaJson(await readRawBody(req, { maxBytes: 8_000 }));
+      const result = await settleQuotaMeasurement(getPool(), body);
       return sendJson(res, result.ok ? 200 : result.status || 400, result);
     } catch (e) {
       return sendJson(res, errorStatus(e), { ok: false, error: "quota_failed" });

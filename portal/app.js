@@ -414,6 +414,15 @@ export function startPortal({ doc = document, win = window, base = portalBaseFro
         plan = activePlan
           ? `Plan: ${sub.planSlug || "active"} · ${sub.status || "active"}`
           : "no active subscription";
+        const usage = me.usage;
+        const points = (value) => typeof value === "number" && value >= 0 && Number.isSafeInteger(value * 2);
+        if (usage && [usage.spent, usage.held, usage.remaining].every(points)) {
+          plan += ` — AI points: ${usage.spent} spent · ${usage.held} held · ${usage.remaining} left`;
+          const cache = usage.cache;
+          if (cache && [cache.generated, cache.reused].every(points)) {
+            plan += ` — Shared content (all time, points charged): Generated: ${cache.generated} · Reused · 50% off: ${cache.reused}`;
+          }
+        }
       }
     } catch { /* account state is best-effort; never block the portal */ }
     if (!active(id)) return;

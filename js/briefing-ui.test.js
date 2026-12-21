@@ -218,6 +218,176 @@ describe("briefing-ui paint", () => {
     return created;
   }
 
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+  function artWalk(id) {
+    installDom();
+    const root = fakeEl("vision-canvas-wrap");
+    const img = root.appendChild(fakeEl("vision-image"));
+    let click;
+    root.contains = () => true;
+    root.addEventListener = (event, fn) => { if (event === "click") click = fn; };
+    const next = () => {
+      const button = fakeEl();
+      button.setAttribute("data-brief", "next");
+      button.closest = () => button;
+      click({ target: button, preventDefault() {} });
+    };
+    const mission = {
+      id, scene: "The clinic", place: "Crossing Clinic 7", packageRef: { packageId: "p", revision: 1 },
+      briefBeats: beats.map((beat, i) => ({
+        ...beat, imageUrl: i === 0 ? beat.imageUrl : "", imagePrompt: `Draw beat ${i}`,
+      })),
+    };
+    return { root, img, next, mission };
+  }
+
+  it("uses authored art first and requests a shared still only on navigation; repaint joins and replay keeps the raw frame", async (t) => {
+    const { root, img, next, mission } = artWalk("scoped-art");
+    const legacy = t.mock.method(globalThis, "fetch", async () => ({ json: async () => ({}) }));
+    const calls = [], frames = [];
+    const opts = {
+      getCacheScope: () => "private-run-seat", superheroMode: true,
+      fetchSharedBeat: (args) => new Promise((resolve) => calls.push({ ...args, resolve })),
+      onFrameReady: (frame) => frames.push(frame),
+    };
+    paintQuestBriefing(root, mission, opts);
+    await settle();
+    assert.equal(img.src, beats[0].imageUrl);
+    assert.equal(calls.length, 0);
+    assert.equal(legacy.mock.callCount(), 0);
+    next();
+    paintQuestBriefing(root, { ...mission }, opts);
+    await settle();
+    assert.equal(calls.length, 1);
+    const { mission: sent, beat, beatIndex, body, resolve } = calls[0];
+    assert.deepEqual(sent, mission);
+    assert.equal(beat.id, beats[1].id);
+    assert.equal(beatIndex, 1);
+    assert.equal(body.kind, "brief");
+    assert.equal(body.prompt, "Draw beat 1");
+    assert.equal(body.superheroMode, true);
+    assert.match(body.id, /^brief-.*-sh$/);
+    assert.ok(body.clientSessionId);
+    assert.doesNotMatch(JSON.stringify([body, root.dataset]), /private-run-seat/);
+    const raw = "data:image/png;base64,YWJj";
+    resolve({ ok: true, imageUrl: raw });
+    await settle();
+    assert.match(img.src, /^blob:/);
+    assert.deepEqual(frames.map((frame) => frame.url), [beats[0].imageUrl, raw]);
+    replayQuestBriefing(root);
+    next();
+    assert.deepEqual(frames.map((frame) => frame.url), [beats[0].imageUrl, raw, beats[0].imageUrl, raw]);
+    assert.equal(calls.length, 1);
+    assert.equal(legacy.mock.callCount(), 0);
+  });
+
+  it("isolates generated frames by run, seat, revision and style; stale frames and denied requests never reach legacy generation", async (t) => {
+    const { root, img, mission } = artWalk("replacement-art");
+    mission.briefBeats[0].imageUrl = "";
+    let scope = "run-a/1";
+    const legacy = t.mock.method(globalThis, "fetch", async () => ({ json: async () => ({}) }));
+    const calls = [], frames = [];
+    const opts = {
+      getCacheScope: () => scope,
+      fetchSharedBeat: ({ body }) => new Promise((resolve, reject) => calls.push({ body, resolve, reject })),
+      onFrameReady: ({ url }) => frames.push(url),
+    };
+    paintQuestBriefing(root, mission, opts);
+    scope = "run-b/1";
+    paintQuestBriefing(root, mission, opts);
+    await settle();
+    assert.equal(calls.length, 2);
+    calls[1].resolve({ ok: true, imageUrl: "current" });
+    calls[0].resolve({ ok: true, imageUrl: "old" });
+    await settle();
+    assert.deepEqual(frames, ["current"]);
+    assert.equal(img.src, "current");
+    scope = "run-b/2";
+    paintQuestBriefing(root, mission, opts);
+    await settle();
+    assert.equal(calls.length, 3);
+    calls[2].resolve({ ok: true, imageUrl: "seat2" });
+    await settle();
+    opts.superheroMode = true;
+    paintQuestBriefing(root, mission, opts);
+    await settle();
+    assert.equal(calls.length, 4);
+    calls[3].resolve({ ok: true, imageUrl: "hero" });
+    await settle();
+    const revised = { ...mission, packageRef: { packageId: "p", revision: 2 } };
+    paintQuestBriefing(root, revised, opts);
+    await settle();
+    assert.equal(calls.length, 5);
+    calls[4].reject(new Error("denied"));
+    await settle();
+    paintQuestBriefing(root, revised, opts);
+    await settle();
+    assert.equal(calls.length, 5, "repainting a denied frame must not silently buy a retry");
+    assert.deepEqual(frames, ["current", "seat2", "hero"]);
+    assert.equal(legacy.mock.callCount(), 0);
+  });
+
+  it("checks ownership at delivery and before navigation even without a host repaint", async (t) => {
+    const { root, img, mission, next } = artWalk("changed-owner");
+    mission.briefBeats[0].imageUrl = "";
+    const legacy = t.mock.method(globalThis, "fetch", async () => ({ json: async () => ({}) }));
+    let scope = "owner";
+    const calls = [], frames = [];
+    paintQuestBriefing(root, mission, {
+      getCacheScope: () => scope,
+      fetchSharedBeat: () => new Promise((resolve) => calls.push(resolve)),
+      onFrameReady: (frame) => frames.push(frame),
+    });
+    await settle();
+    scope = "replacement";
+    calls[0]({ ok: true, imageUrl: "old" });
+    await settle();
+    next();
+    await settle();
+    assert.deepEqual(frames, []);
+    assert.notEqual(img.src, "old");
+    assert.equal(calls.length, 1);
+    assert.equal(legacy.mock.callCount(), 0);
+  });
+
+  it("never dispatches legacy art when the scoped adapter is missing, or shared art without a prompt", async (t) => {
+    const { root, mission, next } = artWalk("no-adapter");
+    mission.briefBeats[0].imageUrl = "";
+    mission.briefBeats[1].imagePrompt = "";
+    const legacy = t.mock.method(globalThis, "fetch", async () => ({ json: async () => ({}) }));
+    const shared = t.mock.fn(async () => ({ ok: true, imageUrl: "unexpected" }));
+    const opts = { getCacheScope: () => "run" };
+    paintQuestBriefing(root, mission, opts);
+    await settle();
+    next();
+    paintQuestBriefing(root, mission, { ...opts, fetchSharedBeat: shared });
+    await settle();
+    assert.equal(shared.mock.callCount(), 0);
+    assert.equal(legacy.mock.callCount(), 0);
+  });
+
+  it("legacy next-beat prefetch joins navigation rather than dispatching again", async (t) => {
+    const { root, img, next, mission } = artWalk("legacy-art");
+    mission.briefBeats[2].imagePrompt = "";
+    const requests = [];
+    t.mock.method(globalThis, "fetch", async (url, init) => ({
+      json: () => new Promise((resolve) => requests.push({ url, body: JSON.parse(init.body), resolve })),
+    }));
+    const shared = t.mock.fn(async () => ({ ok: true, imageUrl: "unexpected" }));
+    paintQuestBriefing(root, mission, { getCacheScope: () => "", fetchSharedBeat: shared });
+    await settle();
+    assert.equal(requests.length, 1);
+    next();
+    await settle();
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].url, "/api/idea-image");
+    assert.equal(requests[0].body.prompt, "Draw beat 1");
+    requests[0].resolve({ ok: true, imageUrl: "legacy" });
+    await settle();
+    assert.equal(img.src, "legacy");
+    assert.equal(shared.mock.callCount(), 0);
+  });
+
   it("briefingOwnsRoot is per canvas", () => {
     const a = fakeEl("vision-canvas-wrap is-briefing");
     const b = fakeEl("vision-canvas-wrap");

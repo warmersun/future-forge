@@ -46,8 +46,8 @@ import {
   techForAi,
 } from "./data.js";
 import { briefForGlobal } from "./problem-briefs.js";
-import { VisionRenderer } from "./vision.js?v=calm-stage-1";
-import { puzzleSnapshot, openPuzzleShare, puzzleHasPendingEvaluation } from "./puzzle-share.js";
+import { VisionRenderer } from "./vision.js?v=deals-2";
+import { puzzleSnapshot, openPuzzleShare, puzzleHasPendingEvaluation } from "./puzzle-share.js?v=deals-2";
 import { applySplitRatio, bindAllVisionSplits } from "./side-split.js";
 import { initWorkshopDocks, resetWorkshopDocks } from "./dock-layout.js";
 import {
@@ -56,13 +56,13 @@ import {
   initSecondScreen,
 } from "./second-screen.js?v=hud-voice-2";
 import { claimOverlay } from "./overlay-queue.js";
-import { CoInventor, hangupVoice } from "./coinventor.js?v=authored-1";
+import { CoInventor, hangupVoice } from "./coinventor.js?v=deals-2";
 import { voiceHangsUpOnScreenChange } from "./voice-context.js?v=authored-1";
 import { pathwayTilesForHow } from "./coinventor-how-apply.js?v=stream-1";
 import {
   leanCoInventContext as buildLeanCoInventContext,
   inventDraftFieldsForContext,
-} from "./lean-coinvent-context.js?v=authored-1";
+} from "./lean-coinvent-context.js?v=deals-1";
 import { bindPackageMediaUrls, mediaRootsFromRemoteUrl } from "./lesson-media.js?v=voice-18";
 import {
   pushAiTrace,
@@ -91,7 +91,7 @@ import {
   formatScrutinyLog,
 } from "./captain-log.js?v=crisis-role-3";
 import { getClientSessionId } from "./client-session.js";
-import { applyContinueSnapshot, snapshotForWire, slimMissionForContinue, resolvePackageContinueMission, validateContinueWorld } from "./cloud/continue.js?v=authored-1";
+import { applyContinueSnapshot, snapshotForWire, slimMissionForContinue, resolvePackageContinueMission, validateContinueWorld } from "./cloud/continue.js?v=deals-1";
 import { questHasLeaderboard } from "./cloud/quest-board.js?v=portal-20";
 import {
   publicPortfolio,
@@ -133,7 +133,7 @@ import {
   paintAiUsageMeters,
   refreshAiUsage,
   usageMeterState,
-} from "./ai-usage.js";
+} from "./ai-usage.js?v=deals-2";
 import {
   parseDeepLink,
   hrefWithoutDeepLink,
@@ -184,11 +184,12 @@ import {
   ideaImageId,
   appendHowText,
   ideasOrFallback,
+  sharedIdeaCards,
   localIdeaSparks,
   rotateLocalIdeaSparks,
-} from "./idea-cards.js";
+} from "./idea-cards.js?v=deals-1";
 import { localPose } from "./challenge-pose.js";
-import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=authored-1";
+import { createPathwayWorkshop } from "./board/pathway-workshop.js?v=deals-3";
 import {
   isPathwayBoard,
   migrateToPathwayBoard,
@@ -197,7 +198,7 @@ import {
   boardHolds as pathwayBoardHolds,
   isImpactRolePending,
   pathwayContentFingerprint,
-} from "./board/pathway-model.js?v=futurist-2";
+} from "./board/pathway-model.js?v=deals-1";
 import {
   boardHolds,
   isBoardEntryPlaced,
@@ -213,7 +214,7 @@ import {
   concernAnglesOnBoard,
   formatFactor,
   convergencesForAi,
-} from "./board/board-state.js?v=plain-1";
+} from "./board/board-state.js?v=deals-1";
 import {
   boardWorstPathwayTiming,
   boardPathwayReevaluating,
@@ -225,7 +226,7 @@ import {
   visionGivensFromBoard,
   visionPeopleMood,
   crisisMeterTooltipBits,
-} from "./board/evaluate.js?v=calm-stage-1";
+} from "./board/evaluate.js?v=deals-1";
 import {
   clonePressure as simClonePressure,
   previewPressureAfterWait,
@@ -271,7 +272,7 @@ import {
   crisisMeterLevel,
   crisisHoldNeedLabel,
 } from "./sim/collapse.js";
-import { inventYear } from "./sim/mp-session.js?v=crisis-role-3";
+import { inventYear } from "./sim/mp-session.js?v=deals-2";
 import { cloudRunKind, missionForFriendsPlay } from "./sim/state.js?v=authored-1";
 import { bankForRun, emptyRunWorld, prepareRunWorld } from "./sim/run-world.js";
 import { normalizeMission } from "./mission-normalize.js?v=authored-1";
@@ -361,7 +362,7 @@ import {
   formatTrendValue,
 } from "./trend-chart.js?v=explorer-1";
 import { SCENE_PROSE } from "./scene-prose.js";
-import { clipSummary, ensureQuestSummary } from "./quest-summary.js";
+import { clipSummary, ensureQuestSummary } from "./quest-summary.js?v=deals-1";
 import { renderMarkdownSafe, excerptFromBrief, plainTextFromMarkdown } from "./md-lite.js";
 import {
   briefingOwnsRoot,
@@ -373,7 +374,7 @@ import {
   setBriefingDismissed,
   hasQuestBriefing,
   replayQuestBriefing,
-} from "./briefing-ui.js?v=brief-meters-1";
+} from "./briefing-ui.js?v=deals-2";
 import {
   assessmentTabBadgeLevel,
   resolveWorkshopStage,
@@ -401,7 +402,8 @@ import {
   renderOutcomeComicHtml,
   renderSuperheroComicPng,
 } from "./superhero-comic.js";
-import { createWishFirstUi } from "./wish-first-ui.js";
+import { createWishFirstUi } from "./wish-first-ui.js?v=deals-1";
+import { createDealClient, dealActor } from "./ai-deal-client.js?v=deals-3";
 import {
   BRIEF_MD_RECIPE,
   resolveBriefBeats,
@@ -417,9 +419,9 @@ import {
   stopReadAloud,
   setReadAloudToast,
 } from "./read-aloud.js";
-import { initFriendsUi } from "./multiplayer/ui.js?v=authored-1";
-import { createHotseatBridge } from "./multiplayer/hotseat-bridge.js?v=hotseat-summon-2";
-import { createRoomBridge } from "./multiplayer/room-bridge.js?v=crisis-role-3";
+import { initFriendsUi } from "./multiplayer/ui.js?v=deals-2";
+import { createHotseatBridge } from "./multiplayer/hotseat-bridge.js?v=deals-2";
+import { createRoomBridge } from "./multiplayer/room-bridge.js?v=deals-2";
 import {
   initTechDrawers,
   updateTechDrawerCount,
@@ -1240,9 +1242,73 @@ function wishFirstCrisesPayload(mission) {
     : [];
 }
 
+let dealOwner = "";
+let cloudRunStart;
+let usageRefresh;
+const aiDeals = createDealClient({
+  apiFetch,
+  onQuota: notifyQuotaDepleted,
+  onChange: scheduleCloudRunState,
+  onDelivery() {
+    clearTimeout(usageRefresh);
+    usageRefresh = setTimeout(() => void refreshAiUsage(apiFetch), 400);
+  },
+  current() {
+    const mission = state.mission;
+    const actor = dealActor(roomBridge, hotseatBridge, state.mp);
+    const solo = actor.binding?.type === "solo";
+    const considerationIds = solo ? activeConsiderationIds() : [];
+    const initial = mission && state.year === mission.startYear && !state.waits && !considerationIds.length &&
+      JSON.stringify(liveRules()) === JSON.stringify(seedLiveRules(mission.rules, mission.startYear));
+    return {
+      ...actor, mission, owner: dealOwner,
+      disabled: GAME.decisionsApiOnly || state.tutorialRun || !isClerkSignedIn() ||
+        mission?.runWorld?.trust === "local-import" || (solo && state.runWorld?.trust === "local-import"),
+      initial, pendingRun: solo && !state.cloudRunId ? cloudRunStart : null,
+      // Keep invention text, free-form rules, chat and custom banks out of this protocol.
+      context: { year: state.year, pressure: state.pressure, considerationIds,
+        ...(solo && state.cloudRunId ? { runId: state.cloudRunId } : {}) },
+    };
+  },
+});
+
+async function sharedArt(itemRef, signal) {
+  const data = await aiDeals.send({ operation: "card-art", signal,
+    selection: { itemRef, superheroMode: isSuperheroVisualsActive() } });
+  return data?.imageUrl || null;
+}
+
+function missionScope(mission, operation) {
+  if (!mission?.id || mission.id !== state.mission?.id ||
+      mission.packageRef?.revision !== state.mission.packageRef?.revision) return "";
+  return aiDeals.scope(operation);
+}
+
+const sharedBriefing = {
+  getCacheScope: mission => missionScope(mission, "briefing-still"),
+  async fetchSharedBeat({ mission, beatIndex, body }) {
+    if (!missionScope(mission, "briefing-still")) return null;
+    const data = await aiDeals.send({ operation: "briefing-still",
+      selection: { beatIndex, superheroMode: Boolean(body.superheroMode) } });
+    if (data) return data;
+    // The server explicitly declined this request before any acquisition.
+    const res = await apiFetch("/api/idea-image", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return res.ok ? res.json() : null;
+  },
+};
+
+async function sharedSummary(mission) {
+  if (!missionScope(mission, "fill-quest-summary")) return null;
+  return aiDeals.send({ operation: "fill-quest-summary", selection: {} });
+}
+
 const wishFirstUi = createWishFirstUi({
+  getCacheScope: mission => missionScope(mission, "wish-sparks"),
   getRoot: () => $("#wish-first-stage"),
   fetchSparks: async (mission, { signal } = {}) => {
+    const shared = await aiDeals.send({ operation: "wish-sparks", selection: {}, signal });
+    if (shared) return shared;
     const data = await apiCoInvent("wish-sparks", "[Wish sparks]", {
       mission,
       crises: wishFirstCrisesPayload(mission),
@@ -1252,7 +1318,11 @@ const wishFirstUi = createWishFirstUi({
     if (data?.error) throw new Error(data.message || data.error);
     return data;
   },
-  fetchMatches: async (mission, wish, { signal } = {}) => {
+  fetchMatches: async (mission, wish, { signal, wishItemRef } = {}) => {
+    if (wishItemRef) {
+      const shared = await aiDeals.send({ operation: "wish-match", selection: { wishItemRef }, signal });
+      if (shared) return shared;
+    }
     const data = await apiCoInvent("wish-match", wish, {
       mission,
       wish,
@@ -1262,10 +1332,12 @@ const wishFirstUi = createWishFirstUi({
       signal,
     });
     if (data?.error) throw new Error(data.message || data.error);
-    return data;
+    // A wish-only canary can produce a chip while matches still run privately.
+    return { cards: data?.cards, privateMatch: true };
   },
   fetchCardImage: async (card, mission, { signal } = {}) => {
     if (GAME.decisionsApiOnly) return null;
+    if (card.itemRef) return sharedArt(card.itemRef, signal);
     const hero = superheroForTech(card?.techId);
     if (!hero) return null;
     const prompt = buildSuperpowerSceneDescription({ card, mission });
@@ -1300,6 +1372,7 @@ const wishFirstUi = createWishFirstUi({
       draftHow: card.draftHow,
       targetCrisisIds: card.targetCrisisIds,
       artUrl: card.imageUrl || null,
+      itemRef: card.itemRef,
     });
     if (!res?.ok) return res || { ok: false, error: "Could not apply your superpower." };
     state.superheroStory.wish = String(wish || "").trim();
@@ -2638,6 +2711,11 @@ function ensurePathwayWorkshop() {
     enforceWorlds: () => GAME.enforceWorldDocking !== false,
     getRunWorld: () => state.runWorld,
     getRunId: () => state.cloudRunId || state.runWorld,
+    getCacheScope: () => aiDeals.scope(),
+    getDraftScope: aiDeals.draftScope,
+    getDraftSession: aiDeals.draftSession,
+    sharedDeal: aiDeals.send,
+    sharedArt,
     getRequestIdentity: () => !roomBridge.isRoom() && hotseatBridge.isHotseat()
       ? hotseatBridge.getRequestIdentity() : null,
     /** "What could help here?" — suggested emTechs with plain reasons for a crisis */
@@ -3826,6 +3904,8 @@ function enterHotseatPlay(names, mission, global) {
   }
   state.global = global || globalById(mission.globalId) || state.global;
   // Reset solo-ish fields then hydrate from bridge
+  aiDeals.reset();
+  state.considerations = [];
   state.domainFilter = "all";
   state.sideTab = "vision";
   state.outcome = null;
@@ -4256,7 +4336,7 @@ function roomPlaySessionKey(client) {
   const code = s?.code || client?.session?.code || "";
   const ver = s?.simVersion || s?.mp?.version || 0;
   const placeId = s?.place?.mission?.id || s?.mp?.place?.mission?.id || "";
-  return `${code}|${ver}|${placeId}`;
+  return `${code}|${s?.runGeneration || ver}|${placeId}`;
 }
 
 /**
@@ -4301,6 +4381,8 @@ function enterRoomPlay(client, opts = {}) {
   try {
     leaveHotseat();
     roomBridge.attach(client);
+    state.considerations = [];
+    aiDeals.reset(null, JSON.stringify([dealOwner, client.snapshot.code, client.snapshot.runGeneration, roomBridge.myId()]));
     roomPlayEnterKey = key;
 
     // Drop any prior Imagine payload — multi‑MB data: URLs freeze tabs
@@ -5018,7 +5100,7 @@ function postCloudRunStart(mission) {
       flashToast("Could not start the Cloud run; Continue is not being saved.");
     }
   };
-  void apiFetch("/api/me/runs/start", {
+  return apiFetch("/api/me/runs/start", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -5148,6 +5230,7 @@ function cloudRunStatePayload() {
         ? Object.fromEntries(ideaSparkCache.entries())
         : null,
       sparkBatches: pathwayWorkshop?.exportSparkBatches?.() || null,
+      aiDeals: aiDeals.snapshot(),
       workbench: pathwayWorkshop?.exportWorkbenchState?.() || null,
     },
     chats: state.coInventor?.exportHistories?.() || null,
@@ -5167,7 +5250,7 @@ function saveLocalPathwayBoardMirror(questId, runId, board, considerations = nul
       runId: runId ? String(runId) : null,
       rev: Number(board.rev) || 0,
       savedAt: Date.now(),
-      board: boardForWire(board),
+      board: boardForWire(board, { privateSave: true }),
       considerations: cloneConsiderations(considerations),
     };
     localStorage.setItem(`${PATHWAY_MIRROR_PREFIX}${questId}`, JSON.stringify(payload));
@@ -9529,6 +9612,7 @@ async function enforceHostedPlan({ mission, boot } = {}) {
       if (!res.ok) return hostedPlanUnavailable();
       const data = await res.json();
       if (typeof data?.cloudAi !== "boolean") return hostedPlanUnavailable();
+      aiDeals.configure(data.cloudAi ? data.aiCacheOperations : []);
       const serverLocked = Boolean(
         data?.config?.FF_DECISIONS_API_ONLY ?? data?.features?.decisionsApiOnly ?? false
       );
@@ -9587,6 +9671,8 @@ async function enforceHostedPlan({ mission, boot } = {}) {
       }
       // The session may have disappeared while the account request was pending.
       if (!isClerkSignedIn()) return true;
+      if (dealOwner && dealOwner !== account.userId) aiDeals.reset();
+      dealOwner = account.userId || "";
       const sub = account.subscription;
       const contentEntitled =
         typeof sub.content === "boolean"
@@ -9836,7 +9922,8 @@ function startMission(mission, opts = {}) {
     opts.restore || null
   );
   state.cloudRunId = restored.cloudRunId;
-  if (!restored.skipNewRun) postCloudRunStart(merged);
+  aiDeals.reset(restored.play?.aiDeals);
+  cloudRunStart = restored.skipNewRun ? null : postCloudRunStart(merged);
   // Clear invent progress immediately (before first paint) for non-learning quests
   if (!shouldShowInventLessonProgress(merged)) {
     hideInventLessonProgress();
@@ -10075,14 +10162,14 @@ async function ensureMissionSummary(el) {
   const spot = m.spotlight?.techId ? techById(m.spotlight.techId) : null;
   const text = GAME.decisionsApiOnly
     ? await ensureQuestSummary(m, el, null)
-    : await ensureQuestSummary(m, el, () =>
-        apiCoInvent("fill-quest-summary", "[Fill quest summary]", {
+    : await ensureQuestSummary(m, el, async () =>
+        (await sharedSummary(m)) ?? apiCoInvent("fill-quest-summary", "[Fill quest summary]", {
           globalTitle: g?.title || "",
           spotlightTechName: spot?.name || "",
           spotlightTechId: m.spotlight?.techId || "",
-        })
+        }), missionScope(m, "fill-quest-summary")
       );
-  if (text && state.mission?.id === m.id) cacheMissionSummary(state.mission, text);
+  if (text && state.mission === m && !missionScope(m, "fill-quest-summary")) cacheMissionSummary(m, text);
 }
 
 function paintWorkshopCompanion(m) {
@@ -10272,6 +10359,7 @@ function renderWorkshop() {
   }
   if (visionRoot) {
     const briefing = paintQuestBriefing(visionRoot, m, {
+      ...sharedBriefing,
       sceneEl,
       summary: m.summary,
       globalId: m.globalId || g?.id,
@@ -11700,6 +11788,8 @@ function onTechClick(id) {
 }
 
 function ideaSparksKey(techId) {
+  const scope = aiDeals.scope("idea-sparks");
+  if (scope) return `${scope}:${techId}:${state.year}`;
   return ideaCacheKey({
     missionId: state.mission?.id,
     techId,
@@ -11816,7 +11906,7 @@ async function openIdeaDeck(techId) {
   try {
     await deck.open(tech, {
       hint: onStack
-        ? "Pick a spark to add to How it works, or close. Brainstorming is always free."
+        ? "Pick a spark to add to How it works, or close."
         : "Close if none fit — nothing is added. Picking a spark adds this tech and a starter to How it works.",
       pickLabel: onStack ? "Add to how it works" : "Add tech + how it works",
       refreshLabel: "Refresh",
@@ -11954,8 +12044,10 @@ async function fetchIdeaSparks(techId, opts = {}) {
     avoidTitles: Array.isArray(opts.avoidTitles) ? opts.avoidTitles : [],
   };
   const key = ideaSparksKey(techId);
-  if (!force && ideaSparkCache.has(key)) return ideaSparkCache.get(key);
-  if (!force && ideaSparkInflight.has(key)) return ideaSparkInflight.get(key);
+  // The Workbench can advance the same series. Reopen a shared deck by
+  // receipt, not by a stale local copy from a previous page.
+  if (!force && ideaSparkCache.has(key) && !ideaSparkCache.get(key)?.some(i => i.itemRef)) return ideaSparkCache.get(key);
+  if (ideaSparkInflight.has(key)) return ideaSparkInflight.get(key);
 
   const jobId = ++ideaSparkJobSeq;
   ideaSparkJobCurrent.set(key, jobId);
@@ -11965,6 +12057,16 @@ async function fetchIdeaSparks(techId, opts = {}) {
   };
 
   const pending = (async () => {
+    if (!ctx.inventionName && !ctx.inventionHow && !ctx.inventionImpact &&
+        ctx.selectedTechIds.every(id => id === techId)) {
+      const shared = await aiDeals.send({ operation: "idea-sparks", more: force,
+        selection: { focusTechId: techId, techIds: [techId] } });
+      if (shared) {
+        const ideas = sharedIdeaCards(shared);
+        writeIfCurrent(ideas);
+        return ideas;
+      }
+    }
     try {
       const res = await apiFetch("/api/co-invent", {
         method: "POST",
@@ -12016,6 +12118,7 @@ function fetchIdeaImage(idea) {
 
 async function fetchIdeaImageRequest(idea) {
   if (GAME.decisionsApiOnly) return null;
+  if (idea.itemRef) return sharedArt(idea.itemRef);
   const superheroMode = isSuperheroVisualsActive();
   const heroDomains = superheroMode
     ? superheroDomainsForTechIds([idea.techId, idea.secondaryTechId])
@@ -24819,6 +24922,9 @@ function bind() {
   });
   try {
     initFriendsUi({
+      sharedBriefing,
+      sharedSummary,
+      summaryScope: mission => missionScope(mission, "fill-quest-summary"),
       showScreen,
       flashToast,
       $,

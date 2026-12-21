@@ -32,6 +32,7 @@ import { createPlayerRoutes } from "./player-routes.mjs";
 import { createQuestWriteRoutes } from "./quest-write-routes.mjs";
 import { createPublicRoutes } from "./public-routes.mjs";
 import { createBillingRoutes } from "./billing-routes.mjs";
+import { createAiCacheRoutes } from "./ai-cache-routes.mjs";
 import { createMcpRoutes } from "./mcp-routes.mjs";
 import { cloudCorsOriginsFromEnv, cloudOriginAllowed, gameDeviceOriginsFromEnv, validPortalCorsOrigin } from "../../js/cloud/portal-origin.js";
 
@@ -142,6 +143,7 @@ export function createCloudApi({ env = process.env, db, verifyClerk, verifyOAuth
         player: createPlayerRoutes({ db: cx, env, loadCatalog, getUser, resolvePackage, enforcePackageCatalog: true }),
         quest: createQuestWriteRoutes({ db: cx, env, loadCatalog }),
         public: createPublicRoutes({ db: cx, env, verifyClerk: verify, loadCatalog }),
+        cache: createAiCacheRoutes({ db: cx, env, verifyClerk: verify }),
         billing: createBillingRoutes({ db: cx, env, verifyClerk: verify,
           verifySignedWebhook, getUserBillingSubscription }),
         mcp: createMcpRoutes({ db: cx, env, loadCatalog, resolvePackage, verifyOAuthToken,
@@ -161,6 +163,10 @@ export function createCloudApi({ env = process.env, db, verifyClerk, verifyOAuth
   async function fetch(request) {
     const url = new URL(request.url);
     const path = url.pathname;
+    // Never pass internal cache paths (including malformed paths or preflights)
+    // through browser CORS. The handler checks exact action names and service auth.
+    if (path === "/api/internal/ai-cache" || path.startsWith("/api/internal/ai-cache/"))
+      return handlers().cache.fetch(request);
     if (path === "/mcp" || path === "/.well-known/oauth-protected-resource" ||
       path === "/.well-known/oauth-protected-resource/mcp") {
       return handlers().mcp.fetchMcp(request);

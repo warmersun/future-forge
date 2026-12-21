@@ -63,6 +63,7 @@ function mockDb({ subscription = null, cards = [], collected = [], published = n
       if (sql.startsWith("INSERT INTO quota_grant_key")) { key = params[0]; return { rows: [], rowCount: 1 }; }
       if (sql.includes("FROM subscriptions")) return { rows: sub ? [sub] : [] };
       if (sql.includes("FROM ai_usage_period")) return { rows: usage ? [usage] : [] };
+      if (sql.includes("FROM ai_cache_receipts")) return { rows: [{ generated_half: "14", reused_half: "7" }] };
       if (sql.startsWith("INSERT INTO subscriptions")) {
         sub = { plan_slug: params[1], status: params[2], period_start: params[3], period_end: params[4] };
         return { rows: [], rowCount: 1 };
@@ -351,6 +352,25 @@ test("cloud /api/me reports spent, held, and remaining points for the top-up led
     [uid, "1970-01-01T00:00:00.000Z"]
   );
   assert.doesNotMatch(JSON.stringify(body), /private-key|FF_CLOUD_AI_BUDGET/);
+});
+
+test("account preserves fractional debits in every mode and reads only the payer's enabled receipts", async () => {
+  for (const mode of [undefined, "off", "observe", "unknown", "read", "fill"]) {
+    const db = mockDb({ subscription: { plan_slug: "content", status: "active" },
+      usage: { budget_points: 12, spent_points: 10, held_points: 1, spent_half: 1 } });
+    const { body } = await result(createAccountRoutes({ env: { ...env, FF_AI_CACHE_MODE: mode }, db }), req("/api/me"), signed);
+    assert.equal(body.usage.remaining, 0.5);
+    assert.equal(body.usage.spent, 10.5);
+    assert.equal(body.subscription.entitled, true);
+    const receipts = db.queries.filter(({ sql }) => sql.includes("FROM ai_cache_receipts"));
+    if (["read", "fill"].includes(mode)) {
+      assert.deepEqual(receipts.map(({ params }) => params), [[uid]]);
+      assert.deepEqual(body.usage.cache, { generated: 7, reused: 3.5 });
+    } else {
+      assert.equal(receipts.length, 0);
+      assert.equal(body.usage.cache, undefined);
+    }
+  }
 });
 
 test("usage ledger failure leaves usage null and keeps the subscription", async () => {

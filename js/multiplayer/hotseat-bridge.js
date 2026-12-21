@@ -29,13 +29,13 @@ import {
   hotseatApplyAction,
   activeSeatId,
   activeSeat,
-} from "./hotseat.js?v=crisis-role-3";
+} from "./hotseat.js?v=deals-2";
 import { cloneMission } from "../sim/state.js";
 import { emptyRunWorld } from "../sim/run-world.js";
 import { clonePressure } from "../sim/pressure.js";
 import { cloneRules } from "../sim/policy-rules.js";
-import { inventYear, inventWaits } from "../sim/mp-session.js?v=crisis-role-3";
-import { preferIncomingPathwayBoard } from "../board/board-state.js?v=plain-1";
+import { inventYear, inventWaits } from "../sim/mp-session.js?v=deals-2";
+import { preferIncomingPathwayBoard } from "../board/board-state.js?v=deals-1";
 import {
   deriveInventPhase,
   inventPhaseToUiPhase,

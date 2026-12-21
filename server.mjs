@@ -61,6 +61,11 @@ import {
   visionPathwaysOf,
 } from "./js/vision-prompt.mjs";
 import { RoomManager } from "./js/rooms/room-manager.mjs";
+import { bindActor, hotseatPermit } from "./js/server/ai-cache-actor.mjs";
+import { coordinateDeal, cacheOperations } from "./js/server/ai-cache-coordinator.mjs";
+import { createAiCacheClient, readCacheJson, IMAGE_BYTES } from "./js/server/ai-cache-client.mjs";
+import { parseModelJson } from "./js/server/coinvent-output.mjs";
+import { prepareCacheRequest, validateCacheResult } from "./js/server/ai-cache-policy.mjs";
 import {
   usageTrackerFromEnv,
   extractTokenUsage,
@@ -158,7 +163,7 @@ import {
   isConversationalStreamMode,
   CO_INVENT_TURN_MS,
 } from "./js/server/coinvent-stream.mjs";
-import { admissionKey, gameAdmission } from "./js/server/coinvent-admission.mjs";
+import { admissionKey, createAdmission, gameAdmission } from "./js/server/coinvent-admission.mjs";
 import {
   executeStreamedCoInvent,
   quotaMeasureFromResult,
@@ -391,6 +396,15 @@ const voiceSessions = createVoiceSessionStore({
   },
 });
 const CLOUD_AI = cloudAiEnabled();
+const CACHE_MODE = process.env.FF_AI_CACHE_MODE;
+const CACHE_OPERATIONS = CLOUD_AI && !DECISIONS_API_ONLY && process.env.FF_AI_CACHE_SECRET?.trim() &&
+  process.env.FF_AI_CACHE_SECRET !== API_SECRET ? cacheOperations() : [];
+const observedDeals = new Set();
+const cacheRequests = new WeakMap();
+const sharedProviderBodies = new WeakSet();
+// A match can request four images at once. Keep them independent of the
+// two conversational slots and of each other, but bound work per payer.
+const sharedImageAdmission = createAdmission({ limit: 4 });
 const hostedAccountCache = createHostedAccountCache();
 
 function requestUsesJev(body) {
@@ -505,10 +519,131 @@ if (roomManager) {
     },
   });
 }
+// Transport-only fields must not enter the authority request, token estimate,
+// provider trace, or room wire. Keep them on the server for this request only.
+function takeCacheRequest(body, binding = body?.cacheBinding) {
+  if (!body || typeof body !== "object") return;
+  if (Object.hasOwn(body, "contentRequest") || Object.hasOwn(body, "cacheBinding")) {
+    cacheRequests.set(body, { request: body.contentRequest, binding, started: Date.now() });
+  }
+  delete body.cacheBinding;
+  delete body.contentRequest;
+}
+
+function cacheMission(context) {
+  return { id: context?.questId || context?.challenge?.id, packageRef: context?.packageRef };
+}
+
+function sharedProviderFailure(status) {
+  // A rejected credential is not a completed inference. Network errors and
+  // ambiguous responses still retain their hold for reconciliation.
+  const error = quotaError("cache_unavailable", null);
+  if (status === 401 || status === 403) error.quotaOutcome = "release";
+  return error;
+}
+
+// Only an explicit refusal BEFORE lookup permits the browser to make its
+// original, private request. A denial or ambiguous delivery never does.
+async function sharedContent(body, { req, room, player, cancelled, turnLatency, route }) {
+  const saved = cacheRequests.get(body);
+  if (!saved) return null;
+  const { authority, request, binding } = saved;
+  const operation = request?.operation;
+  if (typeof operation !== "string") return { ok: false, status: 400, error: "invalid_cache_request" };
+  const image = operation === "card-art" || operation === "briefing-still";
+  if (req && image !== (route === "idea-image")) return { ok: false, status: 400, error: "invalid_cache_request" };
+  const expectedMode = image ? "idea-image" : operation.split("/")[0];
+  if (!CACHE_OPERATIONS.includes(operation) || expectedMode !== body.mode || requestUsesJev(body) || !authority?.ok) {
+    return { ok: false, status: 403, error: "cache_disabled" };
+  }
+  const privateOnly = { ok: true, result: { privateRequired: true } };
+  const observe = (verdict, chargedHalfPoints, reason) => usage.record({ type: "ai_cache", operation, verdict,
+    chargedHalfPoints, reason, elapsedMs: Date.now() - saved.started });
+  try {
+    const account = req ? await roomPortalUser(req) : player;
+    const userId = req ? account?.userId : player?.clerkUserId;
+    if (!userId) return { ok: false, status: 401, error: "sign_in_required" };
+    if (req && binding?.type === "room") {
+      const found = roomManager?.findByPlayerToken(binding.playerToken);
+      room = found?.room;
+      player = found?.player;
+    }
+    const identity = bindActor({ binding, userId, room, player, mission: cacheMission(body.context),
+      runId: authority.body?.context?.runId,
+      secret: process.env.FF_AI_CACHE_SECRET, common: ["briefing-still", "fill-quest-summary"].includes(operation) });
+    if (operation.startsWith("wish-") && binding.type !== "solo") return { ok: false, status: 403, error: "cache_forbidden" };
+    const active = () => identity.active() && !req?.aborted && !req?.socket?.destroyed && !cancelled?.();
+    const cloud = createAiCacheClient(req ? { authorization: req.headers.authorization } : { userId, quotaGrant: player.quotaGrant });
+    const spec = await prepareCacheRequest({ body, request, authority, imageRecipe: ideaImageRecipe,
+      resolve: (scope, setRef) => cloud("resolve", { scope, setRef, operation, runKey: identity.runKey, actor: identity.actor }) });
+    observe(spec ? "eligible" : "private");
+    if (!spec) return privateOnly;
+    if (CACHE_MODE === "observe") {
+      // Count potential initial hits only. No Cloud claim or receipt, and no
+      // account/run history. More and resume are not page-one opportunities.
+      if (request.intent === "open") {
+        const key = `${spec.family}:${spec.positionless ? 0 : identity.position}`;
+        if (observedDeals.has(key)) observe("potential");
+        else {
+          if (observedDeals.size >= 2048) observedDeals.delete(observedDeals.values().next().value);
+          observedDeals.add(key);
+        }
+      }
+      return privateOnly;
+    }
+    if (spec.operation !== operation || Boolean(spec.imageBody) !== image) throw new Error("cache_policy_mismatch");
+    const generate = async (canonical, dispatch) => {
+      const kind = image ? "image" : "text";
+      const inputTokens = image ? 0 : estimateInputTokens(canonical);
+      return withCloudQuota({
+        reserve: () => req ? reserveCloudQuota({ kind, inputTokens, authorization: req.headers.authorization })
+          : reserveCloudQuotaForUser({ kind, inputTokens, userId, quotaGrant: player.quotaGrant }),
+        call: async (hold) => {
+          if (hold.userId !== userId || !hold.reservationId || !hold.settleToken ||
+              (!image && (!Number.isSafeInteger(hold.maxOutputTokens) || hold.maxOutputTokens <= 0))) {
+            throw Object.assign(new Error("invalid_cache_hold"), { quotaOutcome: "release" });
+          }
+          const admission = (image ? sharedImageAdmission : gameAdmission).tryAcquire(admissionKey({ userId }));
+          if (!admission.ok) throw Object.assign(new Error("still_finishing"), { quotaOutcome: "release", status: 429, code: "still_finishing" });
+          try {
+            try { await dispatch(hold.reservationId); }
+            catch (error) { error.quotaOutcome = "release"; throw error; }
+            authorizedQuestBodies.add(canonical);
+            sharedProviderBodies.add(canonical);
+            turnLatency?.noteOutputCap(hold.maxOutputTokens);
+            turnLatency?.startProvider();
+            const result = image ? await handleIdeaImage(canonical, spec.imageRecipe) : await handleCoInvent(canonical, {
+              allowLocal: false, engine: "grok", maxOutputTokens: hold.maxOutputTokens,
+            });
+            turnLatency?.completeProvider(result?._quotaTokens);
+            return result;
+          } finally { admission.release(); }
+        },
+        measure: image ? result => result?.ok ? { bill: true } : { release: true } : quotaMeasureFromResult,
+        settle: (reservationId, measure) => settleCloudQuotaReliable({ reservationId, ...measure }),
+      });
+    };
+    const result = await coordinateDeal({ spec, request, identity, cloud, generate, validate: validateCacheResult,
+      active, observe, deadline: saved.started + 45_000, readOnly: CACHE_MODE === "read" });
+    return { ok: true, result };
+  } catch (error) {
+    const code = ["invalid_cache_request", "invalid_cache_actor", "invalid_cache_parent", "cache_authority_required",
+      "cache_unavailable", "cache_stale", "cache_collision", "cache_conflict", "cache_blocked", "cache_asset_missing",
+      "cache_asset_corrupt", "cache_forbidden", "cache_wait_expired", "cache_invalid_output", "cache_unconfirmed_settlement",
+      "sign_in_required", "subscription_required", "quota_spent", "quota_unavailable", "quota_forbidden", "rate_limited",
+      "still_finishing", "cancelled", "malformed_output"].includes(error.code) ? error.code : "cache_unavailable";
+    observe(code === "cache_collision" ? "collision" : "denied", undefined, code);
+    return { ok: false, status: error.status || 503, error: code, subscribeUrl: error.subscribeUrl, topUpUrl: error.topUpUrl,
+      message: code === "quota_spent" ? "You have used your AI credits." : "Could not load this suggestion. Please try again." };
+  }
+}
+
 async function applyOfficialTutor(req, body) {
   if (!body || typeof body !== "object") return null;
+  takeCacheRequest(body);
   const guarded = await questAuthorityForRequest(req)(body);
   if (!guarded.ok) return guarded;
+  if (cacheRequests.has(body)) cacheRequests.get(body).authority = guarded;
   body.context = guarded.body.context;
   authorizedQuestBodies.add(body);
   // A resolved package already contains the exact revision's tutor notes.
@@ -533,6 +668,10 @@ async function applyOfficialTutor(req, body) {
 async function hostedAi(req, route, body, call, measure, turnLatency = null) {
   const gate = gateExpensive(req, route, body);
   if (!gate.ok) return { ok: false, gate };
+  if (route === "co-invent" || route === "idea-image") {
+    const served = await sharedContent(body, { req, turnLatency, route });
+    if (served) return served;
+  }
   const useJev = route === "co-invent" && requestUsesJev(body);
   if (decisionsModeSkipsCloudQuota(useJev, body?.mode)) {
     turnLatency?.mark("quota_reserve_start");
@@ -1705,7 +1844,12 @@ async function aiCoInvent(body, client, meta = {}) {
     return stampQuota(out, read.usage);
   }
   try {
-    response = await client.responses.create(createOpts);
+    if (CACHE_OPERATIONS.length) {
+      const operation = mode === "workbench-lens" ? `${mode}/${context.method}` : mode;
+      if (!meta.shared && CACHE_OPERATIONS.includes(operation)) usage.record({ type: "ai_cache", operation, verdict: "private" });
+      usage.record({ type: "ai_cache", operation, verdict: "provider" });
+    }
+    response = await client.responses.create(createOpts, meta.shared ? { maxRetries: 0, timeout: 60_000 } : undefined);
   } catch (e) {
     recordAiText({
       mode,
@@ -1716,6 +1860,7 @@ async function aiCoInvent(body, client, meta = {}) {
       ok: false,
       sessionId,
     });
+    if (meta.shared) throw sharedProviderFailure(e?.status);
     try {
       e.llm = coInventLlm(call, {
         sent: false,
@@ -1738,15 +1883,27 @@ async function aiCoInvent(body, client, meta = {}) {
     sessionId,
   });
 
+  if (meta.shared) {
+    // The legacy measure accepts partial counts. Shared price evidence needs
+    // both fields, including explicit zero, never a defaulted missing value.
+    const { input_tokens: input, output_tokens: output, total_tokens: total } = response.usage || {};
+    if (![input, output, input + output].every(n => Number.isSafeInteger(n) && n >= 0) ||
+        (total !== undefined && total !== input + output)) throw quotaError("cache_unconfirmed_settlement", null);
+    if (response.status !== "completed" || response.error || response.incomplete_details) {
+      throw quotaError("malformed_output", response.usage);
+    }
+  }
   const text = response.output_text || "";
   const echoed = (out) => {
     const stamped = stampDeveloperLlm(out, coInventLlm(call, { sent: true, rawOutput: text }));
     if (stamped && typeof stamped === "object") {
-      stamped._quotaTokens = extractTokenUsage(response.usage);
+      if (meta.shared) stampQuota(stamped, response.usage);
+      else stamped._quotaTokens = extractTokenUsage(response.usage);
     }
     return stamped;
   };
-  const parsed = extractJson(text);
+  const parsed = meta.shared ? parseModelJson(text).value : extractJson(text);
+  if (meta.shared && !parsed) throw quotaError("malformed_output", response.usage);
   if (!parsed) {
     if (isWishFirstMode(mode)) {
       throw Object.assign(
@@ -1781,7 +1938,11 @@ async function aiCoInvent(body, client, meta = {}) {
     });
   }
   if (isWishFirstMode(mode)) {
-    return echoed(sanitizeWishFirstOrThrow(mode, parsed, context));
+    try { return echoed(sanitizeWishFirstOrThrow(mode, parsed, context)); }
+    catch (error) {
+      if (meta.shared) throw quotaError("malformed_output", response.usage);
+      throw error;
+    }
   }
   if (isFastEvalMode(mode)) {
     return echoed(sanitizeFast(mode, parsed, "ai", context));
@@ -1874,6 +2035,7 @@ async function handleCoInvent(body, opts = {}) {
 
   const callMeta = {
     sessionId,
+    shared: sharedProviderBodies.has(body),
     maxOutputTokens: opts.maxOutputTokens,
     delivery: opts.delivery || null,
     signal: opts.signal,
@@ -1884,13 +2046,13 @@ async function handleCoInvent(body, opts = {}) {
     return out;
   } catch (e) {
     const msg = String(e?.message || e);
-    console.error("[co-invent ai]", msg.slice(0, 200));
+    if (!callMeta.shared) console.error("[co-invent ai]", msg.slice(0, 200));
 
     // One retry with forced SuperGrok token refresh. A known quota outcome
     // means the provider was already dispatched, so do not mask it with a
     // local answer that would settle as unused.
     if (
-      e?.quotaOutcome !== "retain" &&
+      !callMeta.shared && e?.quotaOutcome !== "retain" &&
       e?.quotaOutcome !== "settle" &&
       /incorrect api key|invalid.*key|401|unauthorized|expired/i.test(msg)
     ) {
@@ -1939,9 +2101,6 @@ async function handleCoInvent(body, opts = {}) {
 const IMAGE_MODEL = process.env.FF_XAI_IMAGE_MODEL || "grok-imagine-image";
 /** @type {Map<string, object>} */
 const visionSessions = new Map();
-/** Cache market news illustrations by event id (no invent context). */
-/** Cache idea-card thumbnails by client-provided id. */
-const ideaImageCache = new Map();
 /** Cache base64 character reference PNGs from assets/superheroes/<domain>.png. */
 const superheroRefCache = new Map();
 
@@ -1992,12 +2151,13 @@ function loadSuperheroTeamRefDataUrl(heroDomains) {
   return dataUrl;
 }
 
-async function xaiImageRequest(path, payload, { forceRefresh = false } = {}) {
+async function xaiImageRequest(path, payload, { forceRefresh = false, shared = false } = {}) {
   let token = await resolveAccessToken({ forceRefresh });
   if (!token) throw Object.assign(new Error("Not signed in to SuperGrok"), { status: 503 });
 
   const doFetch = async (tok) =>
     fetch(`${XAI_BASE}${path}`, {
+      ...(shared ? { redirect: "error", signal: AbortSignal.timeout(60_000) } : {}),
       method: "POST",
       headers: {
         Authorization: `Bearer ${tok}`,
@@ -2007,6 +2167,13 @@ async function xaiImageRequest(path, payload, { forceRefresh = false } = {}) {
     });
 
   let res = await doFetch(token);
+  if (shared) {
+    if (!res.ok) {
+      await res.body?.cancel().catch(() => {});
+      throw sharedProviderFailure(res.status);
+    }
+    return readCacheJson(res, IMAGE_BYTES + 32768, AbortSignal.timeout(60_000));
+  }
   if (res.status === 401 || res.status === 403) {
     token = await resolveAccessToken({ forceRefresh: true });
     if (!token) throw Object.assign(new Error("SuperGrok session expired"), { status: 503 });
@@ -2037,7 +2204,7 @@ function extractImageDataUrl(data) {
   return null;
 }
 
-async function runVisionImage(mode, prompt, prevDataUrl) {
+async function runVisionImage(mode, prompt, prevDataUrl, options) {
   const t0 = Date.now();
   let data;
   if (mode === "edit") {
@@ -2050,7 +2217,7 @@ async function runVisionImage(mode, prompt, prevDataUrl) {
       },
       response_format: "b64_json",
       aspect_ratio: "16:9",
-    });
+    }, options);
   } else {
     data = await xaiImageRequest("/images/generations", {
       model: IMAGE_MODEL,
@@ -2058,7 +2225,7 @@ async function runVisionImage(mode, prompt, prevDataUrl) {
       n: 1,
       response_format: "b64_json",
       aspect_ratio: "16:9",
-    });
+    }, options);
   }
   // Attach latency for callers that want to log without a second timer
   if (data && typeof data === "object") {
@@ -2482,9 +2649,9 @@ async function handleVision(body) {
 
 /**
  * Lightweight Imagine generate for idea-card thumbnails.
- * Cached by client id (tech + idea + place + year hash).
+ * A browser-supplied ID is never authority to read another player's art.
  */
-async function handleIdeaImage(body) {
+function ideaImageRecipe(body) {
   const id = String(body?.id || "").slice(0, 80);
   const clientSessionId = clientSessionFromBody(body);
   if (clientSessionId) usage.touchSession(clientSessionId);
@@ -2505,33 +2672,6 @@ async function handleIdeaImage(body) {
     heroDomains.length > 0 && (kind === "superpower" || superheroMode);
   const logKind =
     kind === "brief" || kind === "challenger" || kind === "superpower" ? kind : "idea";
-  const cacheKey = superheroMode ? `${id}::sh:${heroDomains.join(",") || "none"}` : id;
-  const cached = ideaImageCache.get(cacheKey);
-  if (cached?.imageUrl) {
-    recordAiImage({
-      kind: logKind,
-      mode: cached.imageMode || "generate",
-      source: "cache",
-      imageCount: 0,
-      ok: true,
-      sessionId: clientSessionId,
-    });
-    return stampDeveloperLlm(
-      {
-        ok: true,
-        cached: true,
-        imageUrl: cached.imageUrl,
-        model: IMAGE_MODEL,
-        id,
-      },
-      developerImageLlm(cached.prompt, {
-        sent: false,
-        note: "cache",
-        imageMode: cached.imageMode || "generate",
-      })
-    );
-  }
-
   const heroRefDataUrl = useHeroRef ? loadSuperheroTeamRefDataUrl(heroDomains) : null;
   const imageMode = heroRefDataUrl ? "edit" : "generate";
   const prompt = useHeroRef
@@ -2565,16 +2705,26 @@ async function handleIdeaImage(body) {
                 rawPrompt || "People using a practical tool in a specific neighborhood.",
               ].join(" ");
 
+  return { id, clientSessionId, logKind, imageMode, prompt, heroRefDataUrl };
+}
+
+async function handleIdeaImage(body, recipe = ideaImageRecipe(body)) {
+  if (recipe.error) return recipe;
+  const { id, clientSessionId, logKind, imageMode, prompt, heroRefDataUrl } = recipe;
+  const shared = sharedProviderBodies.has(body);
   try {
-    const data = await runVisionImage(imageMode, prompt, heroRefDataUrl);
-    const imageUrl = await normalizeVisionDataUrl(data);
-    ideaImageCache.set(cacheKey, { imageUrl, prompt, imageMode, updatedAt: Date.now() });
-    if (ideaImageCache.size > 80) {
-      const oldest = [...ideaImageCache.entries()].sort(
-        (a, b) => (a[1].updatedAt || 0) - (b[1].updatedAt || 0)
-      )[0];
-      if (oldest) ideaImageCache.delete(oldest[0]);
+    if (CACHE_OPERATIONS.length && ["brief", "idea", "plain", "superpower"].includes(body.kind || "idea")) {
+      const operation = logKind === "brief" ? "briefing-still" : "card-art";
+      if (!shared) usage.record({ type: "ai_cache", operation, verdict: "private" });
+      usage.record({ type: "ai_cache", operation, verdict: "provider" });
     }
+    const data = await runVisionImage(imageMode, prompt, heroRefDataUrl, { shared });
+    // Never follow a provider URL on the shared path. Portal verifies bytes,
+    // dimensions and content type independently before publication.
+    if (shared && (data.data?.length !== 1 || typeof data.data[0]?.b64_json !== "string" || !data.data[0].b64_json)) {
+      throw quotaError("cache_invalid_output", null);
+    }
+    const imageUrl = await normalizeVisionDataUrl(data);
     recordAiImage({
       kind: logKind,
       mode: imageMode,
@@ -2596,6 +2746,7 @@ async function handleIdeaImage(body) {
       developerImageLlm(prompt, { sent: true, imageMode })
     );
   } catch (e) {
+    if (shared) throw e?.quotaOutcome ? e : sharedProviderFailure();
     console.warn("[idea-image]", e.message || e);
     recordAiImage({
       kind: logKind,
@@ -2853,6 +3004,7 @@ const server = http.createServer(async (req, res) => {
       aiSearch: DECISIONS_API_ONLY ? false : AI_SEARCH_ENABLED,
       portal: { origin: portalOrigin || null, quests: portalQuestsEnabled() },
       cloudAi: CLOUD_AI,
+      aiCacheOperations: CACHE_OPERATIONS,
       shareOrigin,
       joinUrls,
     };
@@ -3182,6 +3334,20 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (req.method === "POST" && req.url === "/api/ai-cache-seat" && CACHE_OPERATIONS.length) {
+    const gate = gateExpensive(req, "co-invent");
+    if (!gate.ok) return sendJson(res, gate.status || 429, { ok: false });
+    try {
+      const { context, binding } = await readBody(req);
+      const account = await roomPortalUser(req);
+      if (!account?.userId) return sendJson(res, 401, { ok: false });
+      const checked = await questAuthorityForRequest(req)({ mode: "idea-sparks", context });
+      if (!checked.ok) return sendJson(res, checked.status || 403, { ok: false });
+      const permit = hotseatPermit({ userId: account.userId, binding, mission: cacheMission(checked.body.context), secret: process.env.FF_AI_CACHE_SECRET });
+      return sendJson(res, 200, { ok: true, permit });
+    } catch { return sendJson(res, 403, { ok: false, error: "invalid_cache_actor" }); }
+  }
+
   if (req.method === "POST" && req.url?.startsWith("/api/idea-image")) {
     if (DECISIONS_API_ONLY) {
       return sendJson(res, 403, {
@@ -3192,6 +3358,12 @@ const server = http.createServer(async (req, res) => {
     }
     try {
       const body = await readBody(req);
+      if (body && (Object.hasOwn(body, "contentRequest") || Object.hasOwn(body, "cacheBinding"))) {
+        if (body.mode !== undefined && body.mode !== "idea-image") return sendJson(res, 400, { ok: false, error: "invalid_cache_request" });
+        body.mode = "idea-image";
+        const denied = await applyOfficialTutor(req, body);
+        if (denied) return sendJson(res, denied.status || 403, { ok: false, error: denied.code || "access_denied" });
+      }
       const outcome = await hostedAi(
         req,
         "idea-image",
@@ -3624,6 +3796,7 @@ const server = http.createServer(async (req, res) => {
 if (roomManager) {
   roomManager.coInventHandler = async (body, ctx = {}) => {
     const { room, player } = ctx;
+    takeCacheRequest(body, { type: "room", generation: ctx.runGeneration });
     const userId = body?.clerkUserId || null;
     const quotaGrant = body?.quotaGrant || null;
     if (body && typeof body === "object") {
@@ -3672,6 +3845,15 @@ if (roomManager) {
     }
     body.context = guarded.body.context;
     authorizedQuestBodies.add(body);
+    if (cacheRequests.has(body)) {
+      cacheRequests.get(body).authority = guarded;
+      const served = await sharedContent(body, { ...ctx, turnLatency });
+      if (served) {
+        finishLatency(served.ok ? "ok" : "denied");
+        if (!served.ok) throw Object.assign(new Error(served.error), { status: served.status });
+        return served.result;
+      }
+    }
     const kind = body?.mode === "vision" ? "image" : "text";
     const inputTokens = kind === "text" ? estimateInputTokens(body) : 0;
     const skipQuota = decisionsModeSkipsCloudQuota(useJev, mode);

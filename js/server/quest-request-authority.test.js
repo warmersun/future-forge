@@ -33,6 +33,9 @@ import { packageRevision } from "../package-identity.js";
 import { packageObjectKey } from "./package-paths.mjs";
 import { mintGameSessionToken } from "./game-session.mjs";
 import { createQuestRequestAuthority, createPortalQuestRequestAuthority, createRoomQuestRequestAuthority } from "./quest-request-authority.mjs";
+import { buildWishMatchPrompt } from "./wish-first.mjs";
+import { buildFastPayload } from "./fast-eval.mjs";
+import { leanCoInventContext } from "../lean-coinvent-context.js";
 const ref = { packageId: "dock", questId: "dock", revision: `sha256:${"ab".repeat(32)}` };
 const newer = { ...ref, revision: `sha256:${"cd".repeat(32)}` };
 const runId = "11111111-1111-4111-8111-111111111111";
@@ -169,6 +172,7 @@ it("real legacy portal delivers immutable hosted worlds and game model routes en
     }
     const noYear = await post(portal.origin, "/api/quests/resolve-context", { questId: "dock" });
     assert.equal((await noYear.json()).context.year, 2026);
+    await verifyIdeation(createPortalQuestRequestAuthority({ origin: portal.origin }));
     const voice = await post(game.origin, "/api/co-invent-voice/session", { questId: "dock", year: "2026" });
     assert.equal(voice.status, 409, await voice.clone().text());
     const run = await post(game.origin, "/api/co-invent", { questId: "dock", runId });
@@ -339,6 +343,38 @@ it("production remote rooms infer package refs, clone hosted worlds and recheck 
     assert.equal(JSON.stringify(snapshot).includes("Synthetic calendar remote room"), true);
     assert.equal(JSON.stringify(snapshot).includes("FORGED"), false);
   } finally { await game?.close(); fs.rmSync(work, { recursive: true, force: true }); }
+});
+
+async function verifyIdeation(authorize) {
+  const call = async (mode, inputs) => {
+    const result = await authorize({ mode, context: { questId: "dock", grounding: "FORGED", ...inputs } });
+    assert.equal(result.ok, true, result.code);
+    return result.body.context;
+  };
+  for (const wish of ["Clean water for every child", "Help nurses visit the island"]) {
+    const ctx = await call("wish-match", { wish, crises: [{ id: "FORGED" }] });
+    const prompt = buildWishMatchPrompt(ctx).user;
+    assert.ok(prompt.includes(wish));
+    assert.ok(!prompt.includes("FORGED"));
+    assert.ok(ctx.crises.every(c => c.id === `crisis-${c.role}`));
+  }
+  for (const [method, lenses, techIds] of [["discover", ["discover"], []], ["define", ["define"], []], ["scamper", ["C", "R"], ["drones"]]]) {
+    const input = { method, lenses, techIds, discoveryNotes: ["Watch the tide"], hmwBrief: "How might we cross?",
+      seedText: "Repurpose the ferry", useCaseHint: "Medicine runs", challengerQuestion: "Who pays?" };
+    const mode = "workbench-lens";
+    const lean = leanCoInventContext(mode, input, { selectedTechIds: ["ai"] });
+    const ctx = await call(mode, lean);
+    const payload = buildFastPayload(mode, ctx);
+    for (const [key, value] of Object.entries(input)) assert.deepEqual(payload[key], value, `${method}: ${key}`);
+    assert.notEqual(payload.grounding, "FORGED");
+  }
+}
+
+it("keeps bounded private ideation intent through package projection and prompt assembly", async () => {
+  await verifyIdeation(harness().authorize);
+  const chat = await harness().authorize({ mode: "chat", context: { questId: "dock", wish: "extra", seedText: "extra" } });
+  assert.equal(chat.body.context.wish, undefined);
+  assert.equal(chat.body.context.seedText, undefined);
 });
 
 function harness() {

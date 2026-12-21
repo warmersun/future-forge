@@ -54,7 +54,7 @@ import {
   freezeStagedDropPool,
 } from "./deploy.js";
 import { rankSurvivors } from "./mp-rank.js";
-import { seedScenarioMilestones } from "../board/pathway-model.js?v=futurist-2";
+import { seedScenarioMilestones } from "../board/pathway-model.js?v=deals-1";
 import { foresightBankForRun } from "./run-world.js";
 import { bulletinHighlight, foresightForYear } from "./world-foresight.js";
 import {
@@ -78,9 +78,9 @@ import {
   createEmptyBoard,
   cloneBoard,
   boardForWire,
-} from "../board/board-state.js?v=plain-1";
+} from "../board/board-state.js?v=deals-1";
 
-import { convergenceRows, isPathwayBoard, projectToTiles } from "../board/pathway-model.js?v=futurist-2";
+import { convergenceRows, isPathwayBoard, projectToTiles } from "../board/pathway-model.js?v=deals-1";
 
 const MAX_PLAYERS = 6;
 const MIN_PLAYERS = 2;

@@ -156,6 +156,35 @@ describe("createUsageTracker", () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   });
 
+  it("persists only allowlisted cache counters and never counts polling or replay as a saving", () => {
+    const unsafe = { type: "ai_cache", operation: "workbench-lens/seed", sessionId: "canary", roomCode: "canary",
+      clerkUserId: "canary", selection: { notes: "canary" }, setRef: "canary", reason: "canary", elapsedMs: 40 };
+    for (const verdict of ["eligible", "joined", "generated", "reused", "replay", "private", "canary"]) {
+      tracker.record({ ...unsafe, verdict, chargedHalfPoints: verdict === "generated" ? 14 : 7 });
+    }
+    tracker.record({ ...unsafe, operation: "canary", verdict: "reused", chargedHalfPoints: 9 });
+    tracker.record({ type: "ai_cache", operation: "card-art", verdict: "reused", chargedHalfPoints: 20 });
+    tracker.record({ type: "ai_cache", operation: "assess-feasibility", verdict: "provider" });
+    tracker.flush();
+    const raw = fs.readFileSync(path.join(tmp, `events-${utcDay(clock)}.jsonl`), "utf8");
+    assert.doesNotMatch(raw, /canary/i);
+    const rows = raw.trim().split("\n").map(JSON.parse).filter(e => e.type === "ai_cache");
+    assert.equal(rows.length, 8);
+    assert.equal(rows[0].elapsedMs, 40);
+    assert.equal(rows[0].chargedHalfPoints, undefined);
+    for (const c of [tracker.getSummary().lifetime, tracker.getSummary().today]) {
+      assert.equal(c.cacheReused, 2);
+      assert.equal(c.cacheReplayed, 1);
+      assert.equal(c.cacheJoined, 1);
+      assert.equal(c.cacheGenerated, 1);
+      assert.equal(c.cacheGeneratedHalfPoints, 14);
+      assert.equal(c.cacheReuseHalfPoints, 27);
+      assert.equal(c.cacheSavedHalfPoints, 27);
+      assert.equal(c.cacheAssessments, 1);
+      assert.equal(c.aiTextCalls, 0);
+    }
+  });
+
   it("records ai_text tokens in summary and jsonl", () => {
     tracker.record({
       type: "ai_text",

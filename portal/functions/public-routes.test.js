@@ -50,6 +50,26 @@ function fixture({ rows = () => [], catalog = { ok: true, url: "neon://private/c
 
 const body = async (response) => [response.status, await response.json()];
 
+test("resolve-context keeps private brainstorm intent without accepting client-authored package fields", async () => {
+  const packageRef = { packageId: "dock", questId: "dock", revision: `sha256:${"ab".repeat(32)}` };
+  const mission = { id: "dock", startYear: 2026, collapseYear: 2030, pressure: { Delay: 2 }, stakeholder: "Crew" };
+  const handler = createPublicRoutes({ env: {}, loadCatalog: async () => ({ ok: true, quests: [] }),
+    packageResolver: { resolve: async () => ({ ok: true, packageRef, record: { id: "dock", mission } }) } });
+  for (const bound of [true, false]) {
+    for (const [mode, fields] of [["wish-match", { wish: "Warn us about the tide" }],
+      ["workbench-lens", { method: "define", discoveryNotes: ["Tides shift"], lenses: ["define"] }]]) {
+      const res = await handler.fetch(new Request("https://cloud.warmersun.com/api/quests/resolve-context", {
+        method: "POST", body: JSON.stringify({ mode, context: { ...fields, ...(bound ? { packageRef } : {}), stakeholder: "Custom" } }),
+      }));
+      assert.equal(res.status, 200);
+      const { context } = await res.json();
+      for (const [key, value] of Object.entries(fields)) assert.deepEqual(context[key], value);
+      assert.equal(context.stakeholder, bound ? "Crew" : "Custom");
+      if (bound) assert.equal(context.crises[0].id, "crisis-local");
+    }
+  }
+});
+
 test("standalone public slice accepts private-LAN origins by default, never public HTTP", async () => {
   const lan = "http://192.168.1.140:8765";
   for (const name of ["FF_GAME_DEVICE_ORIGINS", "FF_CLOUD_CORS_ORIGINS"]) {

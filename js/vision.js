@@ -25,7 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { getClientSessionId } from "./client-session.js";
 import { apiFetch } from "./auth.js";
-import { notifyQuotaDepleted, refreshAiUsage } from "./ai-usage.js";
+import { notifyQuotaDepleted, refreshAiUsage } from "./ai-usage.js?v=deals-2";
 
 const VISION_QUOTA_TEXT = {
   quota_spent: "Your AI credit budget is spent. Top up ($20 for 15,000 points) for Grok images, or continue free with Jev.",

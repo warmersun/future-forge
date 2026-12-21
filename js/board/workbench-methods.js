@@ -33,7 +33,7 @@ import { TECHS, DOMAINS } from "../data.js";
 import { techCost } from "../sim/economy.js";
 import { collectorInventionIsFree } from "../ontology/collector-ontology.js";
 import { EMTECH_FAMILIES } from "../ontology/tech-families.js";
-import { convergenceRows, isUseCaseEarly, needsBridgeWarning } from "./pathway-model.js?v=futurist-2";
+import { convergenceRows, ideaProvenance, isUseCaseEarly, needsBridgeWarning } from "./pathway-model.js?v=deals-1";
 
 export const WORKBENCH_FLOWS = Object.freeze([
   {
@@ -1070,7 +1070,7 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
       : isUnbound
         ? "🧭 Problem Idea · Tech TBD"
         : "🛠️ Non-emTech",
-    author: "player",
+    author: ing.itemRef && ing.workbenchItem ? "ai" : "player",
     title,
     howText,
     techId: tech ? tech.id : null,
@@ -1084,6 +1084,7 @@ export function ingredientToWorkbenchIdea(ing, opts = {}) {
     eases: String(opts.eases || "").slice(0, 60),
     imagePrompt: String(ing.imagePrompt || howText || title).slice(0, 400),
     artUrl: ing.artUrl || null,
+    ...ideaProvenance(ing),
     artId: ing.artId || null,
     artPending: false,
     timingLevel: settledTiming ? ing.timingLevel : null,
@@ -1139,6 +1140,7 @@ export function draftToIngredientPartials(draft) {
         howText,
         world: normalizeWorkbenchWorld(techA.polarity, techA.id),
         artUrl: draft.artUrl || null,
+        ...ideaProvenance(draft),
         artId: draft.artId || null,
         imagePrompt: String(draft.imagePrompt || howText || title).slice(0, 400),
         timingLevel: settledTiming ? draft.timingLevel : null,
@@ -1190,6 +1192,7 @@ export function draftToIngredientPartials(draft) {
         ? normalizeWorkbenchWorld(draft.world === "plain" ? "split" : draft.world, null)
         : normalizeWorkbenchWorld(draft.world, techA?.id || null),
       artUrl: draft.artUrl || null,
+      ...ideaProvenance(draft),
       artId: draft.artId || null,
       imagePrompt: String(draft.imagePrompt || howText || title).slice(0, 400),
       timingLevel: settledTiming ? draft.timingLevel : null,

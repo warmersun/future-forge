@@ -25,6 +25,18 @@ import {
 } from "./wish-first.mjs";
 import { assertCleanImagePrompt } from "../vision-prompt.mjs";
 import { reasoningEffortForCoInvent } from "./fast-eval.mjs";
+import { authoritativeQuestContext } from "./quest-world-context.mjs";
+
+it("uses the resolved job, stakeholder, theme and actual crisis IDs; an empty board stays empty", () => {
+  const mission = { id: "dock", startYear: 2026, collapseYear: 2030, globalId: "automation", place: "Dock",
+    stakeholder: "Night crew", summary: "Unload the last boat", pressure: { Delay: 2 }, pressureDesc: { Delay: "Lost freight" } };
+  const prompt = () => buildWishMatchPrompt(authoritativeQuestContext({ mode: "wish-match", wish: "Help the night crew",
+    mission: { job: "FAKE" }, crises: [{ id: "FAKE" }] }, { ok: true, record: { mission } }).context).user;
+  for (const value of [mission.summary, mission.stakeholder, "crisis-local", "Lost freight"]) assert.ok(prompt().includes(value));
+  assert.doesNotMatch(prompt(), /FAKE|"theme":""/);
+  mission.crisisRoles = [];
+  assert.match(prompt(), /"crises":\[\]/);
+});
 
 describe("server wish-first prompts and sanitizers", () => {
   it("recognizes wish-sparks and wish-match modes with low reasoning effort", () => {

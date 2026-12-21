@@ -134,6 +134,7 @@ it("two local packages with identical bank ids keep separate worlds through the 
         body: JSON.stringify({ mode, context: {
           // Omitting the reference must not bypass server-owned world inference.
           ...(mode === "chat" ? {} : { packageRef: mission.packageRef }),
+          ...(mode === "workbench-lens" ? { method: "seed", techIds: ["ai"] } : {}),
           questId: id,
           year: 2026,
           inventionHow: "Keep the parcels moving with a human check at dawn.",

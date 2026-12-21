@@ -1,0 +1,187 @@
+// Copyright © 2026 Warmer Sun Education, a sole proprietorship by Tamas Simon
+// SPDX-License-Identifier: GPL-3.0-or-later
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { prepareCacheRequest, validateCacheResult } from "./ai-cache-policy.mjs";
+import { createQuestRequestAuthority, createPortalQuestRequestAuthority } from "./quest-request-authority.mjs";
+import { buildFastPayload, sanitizeFast } from "./fast-eval.mjs";
+import { buildWishMatchPrompt, sanitizeWishMatch, sanitizeWishSparks } from "./wish-first.mjs";
+import { localScenariosForGlobal } from "../data.js";
+import { normalizeMission } from "../mission-normalize.js";
+import { resolveTechTrack } from "../ontology/index.js";
+
+const ref = { packageId: "island", questId: "island", revision: `sha256:${"ab".repeat(32)}` };
+const mission = { id: "island", title: "The crossing", globalId: "water", startYear: 2026, collapseYear: 2032,
+  place: "Bay", stakeholder: "Jay", scene: "The ferry broke.", grounding: "No bridge", pressure: { Hunger: 3 },
+  briefBeats: [{ id: "day", role: "place", title: "Bay", bodyMd: "High tide.", imagePrompt: "A broken ferry" },
+    { id: "storm", role: "obstacle", title: "Storm", bodyMd: "Waves rise." },
+    { id: "job", role: "job", title: "Job", bodyMd: "Keep the ferry running." }] };
+const initial = { packageRef: ref, questId: mission.id, year: 2026, pressure: mission.pressure };
+const imageRecipe = ({ prompt, kind }) => ({ prompt: `${kind}: ${prompt}`, imageMode: "generate", heroRefDataUrl: null });
+const sets = new Map();
+function save(operation, result, index = 0) {
+  const setRef = randomUUID();
+  sets.set(setRef, { operation, result, setRef });
+  return { setRef, index };
+}
+async function prepare(operation, selection = {}, options = {}) {
+  const mode = ["card-art", "briefing-still"].includes(operation) ? "idea-image" : operation.split("/")[0];
+  const body = { mode, messages: [], context: { ...initial, ...options.context }, ...options.body };
+  const authorize = createQuestRequestAuthority({ loadCatalog: async () => ({ ok: true, quests: [] }),
+    resolvePackage: async packageRef => ({ ok: true, packageRef, trust: "official", record: { id: "island",
+      mission: { ...mission, ...options.mission } } }) });
+  const portal = createPortalQuestRequestAuthority({ origin: "https://fixture.invalid", fetchImpl: async (_, init) => {
+    const guarded = await authorize(JSON.parse(init.body));
+    return Response.json({ ok: guarded.ok, context: guarded.body?.context });
+  } });
+  const authority = await (options.portal ? portal : authorize)(body);
+  body.context = authority.body?.context;
+  return prepareCacheRequest({ body, authority, imageRecipe, resolve: async (_, id) => sets.get(id),
+    request: { v: 1, operation, selection, intent: "open", ...options.request }, ...options.deps });
+}
+const wishes = ["Help the island cross safely", "Keep the medicine cold", "Grow food through winter"];
+const spark = { focusTechId: "drones", techIds: ["drones"] };
+const drafts = (method, lenses = [method, method, method]) => lenses.map((lens, i) => ({
+  title: `Dock ${i}`, lens, howText: method === "define" ? `How might we cross channel ${i}?` : `Carry supplies on route ${i}.`,
+  techId: ["discover", "define"].includes(method) ? null : "drones", secondaryTechId: null,
+  world: ["discover", "define"].includes(method) ? "plain" : "atoms", eases: "Hunger", imagePrompt: `A ferry ${i}`,
+}));
+const wb = (method, fields = {}) => ({ method, lenses: [method], flow: "tech-first",
+  techIds: ["discover", "define"].includes(method) ? [] : ["drones"], ...fields });
+const publish = (spec, ideas) => validateCacheResult(spec.operation,
+  sanitizeFast("workbench-lens", { ideas }, "ai", spec.context), spec.context);
+
+test("uses only official revisions or the exact installed curated variant; no session or page identity", async () => {
+  const one = await prepare("idea-sparks", spark);
+  assert.match(one.scope, /^[0-9a-f]{64}$/);
+  assert.match(one.family, /^[0-9a-f]{64}$/);
+  const two = await prepare("idea-sparks", { techIds: ["drones"], focusTechId: "drones" }, { portal: true,
+    body: { clientSessionId: "private" }, request: { intent: "more", previousSetRef: randomUUID() } });
+  assert.equal(one.family, two.family);
+  assert.ok(!JSON.stringify(two).includes("private"));
+  assert.notEqual(one.scope, (await prepare("idea-sparks", spark, { context: {
+    packageRef: { ...ref, revision: `sha256:${"cd".repeat(32)}` } } })).scope);
+  assert.notEqual(one.family, (await prepare("idea-sparks", { focusTechId: "ai", techIds: ["ai"] })).family);
+  const m = normalizeMission(localScenariosForGlobal("water")[0], "water");
+  const context = { packageRef: null, questId: m.id, year: m.startYear, pressure: m.pressure, seedId: m.seedId };
+  const builtIn = await prepare("wish-sparks", {}, { context });
+  assert.equal(builtIn.context.mission.title, m.title);
+  assert.equal(await prepare("wish-sparks", {}, { context: { ...context, questId: "another" } }), null);
+  assert.equal(await prepare("wish-sparks", {}, { context: { ...context, seedId: undefined } }), null);
+  await assert.rejects(prepare("wish-sparks", {}, { deps: { authority: { ok: false } } }), { status: 403 });
+});
+
+test("checks original inputs before portal filtering, blocks mixed requests before lookup", async () => {
+  let calls = 0;
+  const opts = { portal: true, deps: { resolve() { calls++; } } };
+  const selection = { wishItemRef: { setRef: randomUUID(), index: 0 } };
+  for (const context of [{ year: 2027 }, { pressure: {} }, { considerationIds: ["a"] }, { rules: [{ id: "extra" }] }]) {
+    assert.equal(await prepare("wish-match", selection, { ...opts, context }), null);
+  }
+  for (const extra of [{ context: { wish: wishes[0] } }, { body: { messages: [{ content: "secret" }] } },
+    { body: { prompt: "secret" } }, { context: { avoidTitles: [] } }, { context: { guidance: "mine" } },
+    { request: { v: 2 } }, { request: { intent: "more", previousSetRef: randomUUID() } },
+    { request: { intent: "resume" } }, { request: { page: 5 } }, { request: { selection: { ...selection, title: "x" } } }]) {
+    await assert.rejects(prepare("wish-match", selection, { ...opts, ...extra }), { status: 400 });
+  }
+  assert.equal(calls, 0);
+  assert.equal(await prepare("idea-sparks", spark, { deps: { searchEnabled: true } }), null);
+  await assert.rejects(prepare("chat"), { status: 400 });
+});
+
+test("wish chip → matched powers → art, styles and reference bytes change art only", async () => {
+  const clean = validateCacheResult("wish-sparks", sanitizeWishSparks({ wishes }), {});
+  const wishItemRef = save("wish-sparks", clean.result, 1);
+  const spec = await prepare("wish-match", { wishItemRef });
+  assert.ok(buildWishMatchPrompt(spec.context).user.includes(wishes[1]));
+  assert.deepEqual(spec.parents, [wishItemRef.setRef]);
+  const other = await prepare("wish-match", { wishItemRef: { ...wishItemRef, index: 2 } });
+  assert.notEqual(spec.family, other.family);
+  const cards = ["ai", "drones", "iot", "solar"].map(techId => ({ techId, superpowerTitle: "Water",
+    superpowerPitch: "Clean water", wishBridge: "Help Jay", draftTitle: "Tide watch",
+    draftHow: `Use ${techId} to guide the ferry.`, targetCrisisIds: ["crisis-local"] }));
+  const check = rows => validateCacheResult("wish-match", sanitizeWishMatch({ cards: rows }, spec.context), spec.context);
+  assert.equal(check([{ ...cards[0], targetCrisisIds: ["bad"] }, ...cards.slice(1)]), null);
+  assert.equal(check([{ ...cards[0], draftHow: undefined }, ...cards.slice(1)]), null);
+  const itemRef = save("wish-match", check(cards).result, 1);
+  const art = await prepare("card-art", { itemRef, superheroMode: true }, { context: { year: 2028 } });
+  assert.ok(art.imageBody.prompt.includes(cards[1].draftHow));
+  assert.equal(art.positionless, true);
+  assert.notEqual(art.family, (await prepare("card-art", { itemRef, superheroMode: false })).family);
+  const edited = await prepare("card-art", { itemRef, superheroMode: true }, { deps: {
+    imageRecipe: body => ({ ...imageRecipe(body), imageMode: "edit", heroRefDataUrl: "data:fixture" }) } });
+  assert.notEqual(art.family, edited.family);
+  await assert.rejects(prepare("wish-match", { wishItemRef: itemRef }), { status: 409 });
+  await assert.rejects(prepare("wish-match", { wishItemRef: { ...wishItemRef, index: 3 } }), { status: 409 });
+});
+
+test("only missing summary and authored Imagine beats qualify", async () => {
+  const missing = await prepare("fill-quest-summary");
+  assert.equal(missing.positionless, true);
+  assert.equal(await prepare("fill-quest-summary", {}, { mission: { summary: "Already done" } }), null);
+  const selection = { beatIndex: 0, superheroMode: false };
+  const still = await prepare("briefing-still", selection);
+  assert.equal(still.imageBody.prompt, "A broken ferry");
+  for (const changes of [{ imageUrl: "https://example.org/day.jpg" }, { imagePrompt: "" }]) {
+    assert.equal(await prepare("briefing-still", selection, { mission: { briefBeats: [{ ...mission.briefBeats[0], ...changes }, ...mission.briefBeats.slice(1)] } }), null);
+  }
+  assert.equal(validateCacheResult("fill-quest-summary", sanitizeFast("fill-quest-summary", { summary: {} }), {}), null);
+  const ok = sanitizeFast("fill-quest-summary", { summary: "Jay missed the ferry." });
+  assert.equal(validateCacheResult("fill-quest-summary", ok, {}).result.summary, ok.summary);
+});
+
+test("Discover → Define → Quick Invent → ordered SIT and SCAMPER remixes, authored inputs and unbound flow", async () => {
+  const discover = await prepare("workbench-lens/discover", wb("discover"));
+  const clue = save(discover.operation, publish(discover, drafts("discover")).result);
+  const clueRefs = [clue, "clue:stakeholder"];
+  const define = await prepare("workbench-lens/define", wb("define", { clueRefs }));
+  assert.deepEqual(buildFastPayload("workbench-lens", define.context).discoveryNotes,
+    ["Dock 0: Carry supplies on route 0.", "Jay: The ferry broke."]);
+  const briefRef = save(define.operation, publish(define, drafts("define")).result);
+  const uc = resolveTechTrack("drones").milestones[0].useCases[0];
+  const seed = await prepare("workbench-lens/seed", wb("seed", { briefRef, useCases: [uc.id] }));
+  const payload = buildFastPayload("workbench-lens", seed.context);
+  assert.equal(payload.hmwBrief, "How might we cross channel 0?");
+  assert.equal(payload.useCaseHint, uc.title);
+  const seedRef = save(seed.operation, publish(seed, drafts("seed")).result);
+  for (const [method, lenses] of [["sit", ["subtraction", "division"]], ["scamper", ["R", "S"]]]) {
+    const remix = chosen => prepare(`workbench-lens/${method}`, wb(method, { lenses: chosen, seedRef, briefRef }));
+    const spec = await remix(lenses);
+    assert.equal(spec.context.seedText, "Carry supplies on route 0.");
+    const reversed = [...lenses].reverse();
+    assert.notEqual(spec.family, (await remix(reversed)).family);
+    assert.equal(publish(spec, drafts(method, reversed)), null);
+    assert.equal(publish(spec, drafts(method, lenses)).result.ideas.length, 2);
+    await assert.rejects(remix([lenses[0], lenses[0]]), { status: 400 });
+  }
+  const unbound = await prepare(seed.operation, wb("seed", { techIds: [], flow: "problem-first", briefRef: "hmw-insight", clueRefs }));
+  assert.ok(unbound.context.hmwBrief.includes("Dock 0"));
+  assert.equal(unbound.context.problemFirst, true);
+  assert.deepEqual(unbound.context.availableTechs, []);
+  assert.equal(await prepare("workbench-lens/scamper", wb("scamper", { seedRef, lenses: [..."SCAMP"] })), null);
+  await assert.rejects(prepare(seed.operation, wb("seed", { useCases: ["manual"] })), { status: 400 });
+  await assert.rejects(prepare(seed.operation, wb("seed", { techIds: ["fake"] })), { status: 400 });
+});
+
+test("rejects fallback padding, forged provenance, bad lenses/tech/meters and normalized repeats", async () => {
+  const spec = await prepare("idea-sparks", spark);
+  const ideas = drafts("seed").map(({ title, imagePrompt, howText, eases }) =>
+    ({ title, imagePrompt, insertText: howText, blurb: title, eases }));
+  const check = rows => validateCacheResult(spec.operation, sanitizeFast(spec.operation, { ideas: rows }, "ai", spec.context), spec.context);
+  assert.equal(check(ideas.slice(1)), null);
+  assert.equal(check([{ ...ideas[0], insertText: "  CARRY  supplies on route １. " }, ...ideas.slice(1)]), null);
+  assert.equal(validateCacheResult(spec.operation, { ideas, source: "ai" }, spec.context), null);
+  const good = check(ideas);
+  assert.equal(new Set(good.fingerprints).size, 3);
+  const itemRef = save(spec.operation, good.result);
+  const art = await prepare("card-art", { itemRef, superheroMode: true });
+  assert.ok(art.imageBody.heroDomains.length);
+  const seed = await prepare("workbench-lens/seed", wb("seed"));
+  assert.equal(publish(seed, []), null);
+  for (const bad of [{ howText: {} }, { techId: "ai" }, { eases: "Unknown" }, { lens: "C" }, { imagePrompt: "<script>" }]) {
+    const rows = drafts("seed");
+    Object.assign(rows[0], bad);
+    assert.equal(publish(seed, rows), null);
+  }
+});

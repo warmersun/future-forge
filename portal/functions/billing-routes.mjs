@@ -28,8 +28,8 @@ import { authorizedPartiesFromEnv, clerkWebhookSecretFromEnv, isJwtShaped } from
 import { normalizeClerkUserId } from "../../js/server/clerk-id.mjs";
 import { isGameSessionToken, verifyGameSessionToken } from "../../js/server/game-session.mjs";
 import {
-  applyStripeUsageReset, budgetMicroFromEnv, chargeMicro, holdMicroFor, isQuotaKind,
-  planStripeWebhookEvent, quotaRatesFromEnv, settleMicroFor, signQuotaGrant,
+  applyStripeUsageReset, budgetMicroFromEnv, expireQuotaHolds, quotaBalance, holdMicroFor, isQuotaKind,
+  parseQuotaJson, planStripeWebhookEvent, quotaRatesFromEnv, settleQuotaMeasurement,
   textMaxOutFromEnv, topUpUrlFromEnv, verifyQuotaGrant, verifyStripeWebhook,
   voiceConnectedMinuteMicro, voiceMaxMsFromEnv,
   TOPUP_PERIOD_START, SUBSCRIPTION_REQUIRED_MESSAGE, QUOTA_SPENT_MESSAGE, QUOTA_UNAVAILABLE_MESSAGE,
@@ -73,9 +73,7 @@ async function boundedBody(req, max) {
 }
 async function jsonBody(req) {
   if (!/^application\/json(?:\s*;|\s*$)/i.test(req.headers.get("content-type") || "")) throw new Error("bad_body");
-  const parsed = JSON.parse(await boundedBody(req, BODY_LIMIT));
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad_body");
-  return parsed;
+  return parseQuotaJson(await boundedBody(req, BODY_LIMIT));
 }
 function subscribeUrl(env) {
   const origin = String(env.FF_PORTAL_UI_URL || env.FF_PUBLIC_ORIGIN || "https://cloud.warmersun.com").trim().replace(/\/$/, "");
@@ -136,36 +134,21 @@ export function createBillingRoutes({ env = process.env, db, verifyClerk, verify
     // Match webhook reconciliation: payer advisory lock before reading/updating the usage ledger.
     await cx.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
     const start = TOPUP_PERIOD_START;
-    // The payer lock also serializes stale cleanup and settlement across periods.
-    const stale = await cx.query(
-      `UPDATE ai_quota_reservations SET settled = true, settled_points = held_points
-       WHERE clerk_user_id = $1 AND settled = false AND created_at < now() - interval '2 hours'
-       RETURNING period_start, held_points`, [userId]
-    );
-    for (const row of stale.rows) await cx.query(
-      `UPDATE ai_usage_period SET spent_points = spent_points + $3,
-        held_points = GREATEST(0, held_points - $3)
-       WHERE clerk_user_id = $1 AND period_start = $2`, [userId, row.period_start, points(row.held_points)]
-    );
-    await cx.query(
-      `DELETE FROM ai_quota_reservations WHERE clerk_user_id = $1 AND settled = true
-       AND created_at < now() - interval '1 day'`, [userId]
-    );
+    await expireQuotaHolds(cx, userId);
     const ledger = (await cx.query(
-      `SELECT budget_points, spent_points, held_points FROM ai_usage_period
+      `SELECT * FROM ai_usage_period
        WHERE clerk_user_id = $1 AND period_start = $2 FOR UPDATE`, [userId, start]
     )).rows[0];
     if (!ledger) {
       return { ok: false, status: 402, error: "subscription_required", message: SUBSCRIPTION_REQUIRED_MESSAGE };
     }
-    const ledgerBudget = points(ledger.budget_points) || budgetMicroFromEnv(env);
-    const remaining = Math.max(0, ledgerBudget - points(ledger.spent_points) - points(ledger.held_points));
+    const { remaining, whole } = quotaBalance(ledger, budgetMicroFromEnv(env));
     const rates = quotaRatesFromEnv(env);
     const hold = points(holdMicroFor(body.kind, {
-      remainingMicro: remaining, chars: body.chars, inputTokens: body.inputTokens,
+      remainingMicro: whole, chars: body.chars, inputTokens: body.inputTokens,
       rates, env, maxVoiceMs: voiceMaxMsFromEnv(env),
     }));
-    if (!Number.isSafeInteger(hold) || hold > remaining) return {
+    if (!Number.isSafeInteger(hold) || hold > whole) return {
       ok: false, status: 429, error: "quota_spent", message: QUOTA_SPENT_MESSAGE, remainingMicro: remaining,
     };
     const reservationId = randomUUID();
@@ -178,35 +161,6 @@ export function createBillingRoutes({ env = process.env, db, verifyClerk, verify
     return { ok: true, reservationId, settleToken, userId, holdMicro: hold,
       remainingMicro: remaining - hold, maxOutputTokens: body.kind === "text" ? textMaxOutFromEnv(env) : 0,
       minuteMicro: body.kind === "voice" ? voiceConnectedMinuteMicro(rates) : 0 };
-  }
-  async function settle(cx, body) {
-    if (typeof body.reservationId !== "string" || !ID_RE.test(body.reservationId)) return { ok: false, status: 400, error: "bad_settle" };
-    const userId = normalizeClerkUserId(body.userId);
-    if (!userId || typeof body.settleToken !== "string") return { ok: false, status: 403, error: "quota_forbidden" };
-    await cx.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
-    const row = (await cx.query(
-      `SELECT clerk_user_id, period_start, kind, held_points, settled, settled_points, settle_token
-       FROM ai_quota_reservations WHERE id = $1 FOR UPDATE`, [body.reservationId]
-    )).rows[0];
-    if (!row) return { ok: false, status: 404, error: "not_found" };
-    if (row.clerk_user_id !== userId || !equal(row.settle_token, body.settleToken)) return { ok: false, status: 403, error: "quota_forbidden" };
-    if (row.settled) return { ok: true, idempotent: true, actualMicro: points(row.settled_points) };
-    const ledger = (await cx.query(
-      `SELECT budget_points, spent_points, held_points FROM ai_usage_period
-       WHERE clerk_user_id = $1 AND period_start = $2 FOR UPDATE`, [userId, row.period_start]
-    )).rows[0];
-    if (!ledger) throw new Error("ledger_missing");
-    const ledgerBudget = points(ledger.budget_points) || budgetMicroFromEnv(env);
-    const actual = settleMicroFor(row.kind, body, quotaRatesFromEnv(env));
-    const charged = chargeMicro({ actualMicro: actual, heldMicro: points(row.held_points),
-      budgetMicro: ledgerBudget, spentMicro: points(ledger.spent_points), heldTotalMicro: points(ledger.held_points) });
-    await cx.query(
-      `UPDATE ai_usage_period SET spent_points = spent_points + $3,
-       held_points = GREATEST(0, held_points - $4)
-       WHERE clerk_user_id = $1 AND period_start = $2`, [userId, row.period_start, charged, points(row.held_points)]
-    );
-    await cx.query("UPDATE ai_quota_reservations SET settled = true, settled_points = $2 WHERE id = $1", [body.reservationId, charged]);
-    return { ok: true, actualMicro: charged };
   }
   async function applyWebhook(cx, evt, eventId) {
     // The unique insert and mutation commit together. A retry after rollback can apply.
@@ -350,7 +304,7 @@ export function createBillingRoutes({ env = process.env, db, verifyClerk, verify
         const key = await grantKey(cx);
         if (!key || verifyQuotaGrant(body.quotaGrant, key) !== userId) return failure("quota_forbidden", 403);
       }
-      const data = settling ? await transaction(cx, (client) => settle(client, body))
+      const data = settling ? await settleQuotaMeasurement(cx, body, env)
         : await transaction(cx, (client) => reserve(client, userId, body));
       const topUpUrl = userId ? topUpUrlFromEnv(env, userId) : topUpUrlFromEnv(env);
       if (!settling && (data.ok || data.error === "subscription_required" || data.error === "quota_spent")) {

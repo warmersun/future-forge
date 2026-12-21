@@ -31,7 +31,7 @@ import { escapeHtml, renderMarkdownSafe } from "./md-lite.js";
 import { apiFetch } from "./auth.js";
 import { GAME } from "./data.js";
 import { getClientSessionId } from "./client-session.js";
-import { dataUrlToBlobUrl } from "./vision.js?v=calm-stage-1";
+import { dataUrlToBlobUrl } from "./vision.js?v=deals-2";
 import {
   briefBeatArtId,
   briefBeatAuthoredUrl,
@@ -58,15 +58,21 @@ let lastPaint = null;
 let keysBound = false;
 let artGen = 0;
 
-/** @type {Map<string, string>} */
+/** @typedef {{raw: string, display: string}} BriefFrame */
+/** @type {Map<string, BriefFrame>} */
 const artCache = new Map();
-/** @type {Map<string, Promise<string>>} */
+/** @type {Map<string, Promise<BriefFrame|null>>} */
 const artInflight = new Map();
 
 /**
  * @typedef {{
  *   visionRoot: HTMLElement,
  *   sceneEl: HTMLElement|null,
+ *   mission: object,
+ *   cacheScope: string,
+ *   ownerKey: string,
+ *   getCacheScope?: (mission: object) => string,
+ *   fetchSharedBeat?: (args: object) => Promise<object>,
  *   missionId: string,
  *   fingerprint: string,
  *   beats: object[],
@@ -166,6 +172,7 @@ export function paintQuestJob(el, mission, opts = {}) {
  */
 export function resetQuestBriefing(opts = {}) {
   artGen += 1;
+  artInflight.clear();
   lastPaint = emptySnap();
   if (typeof document !== "undefined") {
     // Off-mode records drop the is-briefing class, so a query for that class
@@ -231,8 +238,21 @@ function clearAllBriefingDismissed(storage) {
   }
 }
 
+// Keep the owner private: it never goes into the DOM fingerprint or image request.
+function briefingOwnerKey(mission, scope) {
+  const ref = mission?.packageRef || mission?.runWorld?.packageRef;
+  return JSON.stringify([scope, mission?.id, ref?.packageId, ref?.questId, ref?.revision, mission?.seedId]);
+}
+
+function ownsBriefing(rec) {
+  return records.get(rec.visionRoot) === rec && rec.generation === artGen &&
+    rec.ownerKey === briefingOwnerKey(rec.mission, rec.getCacheScope?.(rec.mission) || "");
+}
+
 /**
  * Overlay captions on Future Vision. Left `sceneEl` is cleared (board stays).
+ * Nonempty scope opts into foreground-only shared art. The adapter receives
+ * the local body for context, not permission to send a raw shared prompt.
  *
  * @param {HTMLElement|null|undefined} visionRoot — `.vision-canvas-wrap`
  * @param {object|null|undefined} mission
@@ -240,6 +260,10 @@ function clearAllBriefingDismissed(storage) {
  *   sceneEl?: HTMLElement|null,
  *   summary?: string,
  *   globalId?: string,
+ *   superheroMode?: boolean,
+ *   getCacheScope?: (mission: object) => string,
+ *   fetchSharedBeat?: (args: { mission: object, beat: object, beatIndex: number, body: object }) => Promise<{ok: boolean, imageUrl?: string}>,
+ *   onFrameReady?: (frame: { index: number, url: string, caption: string }) => void,
  *   onChange?: (snap: BriefingSnapshot) => void,
  *   storage?: Storage,
  * }} [opts]
@@ -304,10 +328,20 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
   const inventLabel = String(opts.inventLabel || "").trim() || "Start inventing";
   const superheroMode = Boolean(opts.superheroMode);
   const onFrameReady = typeof opts.onFrameReady === "function" ? opts.onFrameReady : null;
+  const cacheScope = opts.getCacheScope?.(mission) || "";
+  const ownerKey = briefingOwnerKey(mission, cacheScope);
   let rec = records.get(visionRoot);
-  if (!rec || rec.fingerprint !== fingerprint) {
+  if (!rec || rec.fingerprint !== fingerprint || rec.ownerKey !== ownerKey || rec.generation !== artGen) {
+    delete visionRoot.dataset.briefingKey;
+    if (rec?.mode === "walk") {
+      const img = visionRoot.querySelector(".vision-image");
+      if (img) img.hidden = true;
+    }
     rec = {
       visionRoot,
+      generation: artGen,
+      ownerKey,
+      cacheScope,
       sceneEl,
       missionId,
       fingerprint,
@@ -341,6 +375,9 @@ export function paintQuestBriefing(visionRoot, mission, opts = {}) {
     if (typeof opts.onChange === "function") rec.onChange = opts.onChange;
   }
 
+  rec.mission = mission;
+  rec.getCacheScope = opts.getCacheScope;
+  rec.fetchSharedBeat = opts.fetchSharedBeat;
   if (rec.index >= rec.beats.length) rec.index = Math.max(0, rec.beats.length - 1);
   if (rec.index < 0) rec.index = 0;
 
@@ -463,6 +500,7 @@ function activeWalkRecord() {
 }
 
 function onBriefAction(rec, action, indexRaw) {
+  if (!ownsBriefing(rec)) return;
   switch (action) {
     case "back":
       step(rec, -1);
@@ -495,7 +533,7 @@ function onBriefAction(rec, action, indexRaw) {
 }
 
 function step(rec, delta) {
-  if (rec.mode !== "walk") return;
+  if (rec.mode !== "walk" || !ownsBriefing(rec)) return;
   const next = rec.index + delta;
   if (next < 0) return;
   if (next >= rec.beats.length) {
@@ -514,6 +552,7 @@ function finishBriefingWalk(rec) {
 }
 
 function commit(rec) {
+  rec.failedArtKey = null; // Explicit navigation or replay may retry a failed frame.
   paintDom(rec);
   if (rec.mode === "walk") requestBeatArt(rec, rec.index, true);
   const snap = snapshot(rec);
@@ -937,7 +976,10 @@ function artIdFor(rec, beat) {
   return rec.superheroMode ? `${base.slice(0, 77)}-sh` : base;
 }
 
-const rawArtCache = new Map();
+function artKeyFor(rec, index) {
+  const beat = rec.beats[index];
+  return JSON.stringify([rec.ownerKey, rec.superheroMode, rec.place, index, beat.id, beat.imagePrompt]);
+}
 
 function notifyBriefFrameReady(rec, index, beat, rawUrl) {
   if (!rec?.onFrameReady || !rawUrl) return;
@@ -952,31 +994,31 @@ function notifyBriefFrameReady(rec, index, beat, rawUrl) {
 function requestBeatArt(rec, index, prefetchNext = false) {
   if (typeof document === "undefined") return;
   const beat = rec.beats[index];
-  if (!beat || rec.mode !== "walk") return;
+  if (!beat || rec.mode !== "walk" || !ownsBriefing(rec)) return;
+  // Only the latest paint may present a joined request, including its comic frame.
+  const paint = rec.artPaint = {};
   const authored = briefBeatAuthoredUrl(beat);
   if (authored) {
     applyCartoonFrame(rec, index, authored);
     notifyBriefFrameReady(rec, index, beat, authored);
   } else {
-    const id = artIdFor(rec, beat);
-    const cached = artCache.get(id);
+    const key = artKeyFor(rec, index);
+    const cached = artCache.get(key);
     if (cached) {
-      applyCartoonFrame(rec, index, cached);
-      notifyBriefFrameReady(rec, index, beat, rawArtCache.get(id) || cached);
+      applyCartoonFrame(rec, index, cached.display);
+      notifyBriefFrameReady(rec, index, beat, cached.raw);
     } else {
       const fallback = briefBeatStillUrl(beat, { globalId: rec.globalId });
       if (fallback) applyCartoonFrame(rec, index, fallback);
-      if (briefBeatWantsImagine(beat)) {
-        fetchBeatArt(
-          id,
-          briefBeatImagePrompt(beat, { place: rec.place }),
-          { superheroMode: rec.superheroMode }
-        ).then((url) => {
-          if (url) {
-            applyCartoonFrame(rec, index, url);
-            notifyBriefFrameReady(rec, index, beat, rawArtCache.get(id) || url);
-          } else if (fallback) {
-            notifyBriefFrameReady(rec, index, beat, fallback);
+      if (briefBeatWantsImagine(beat) && rec.failedArtKey !== key) {
+        fetchBeatArt(rec, index, key).then((frame) => {
+          if (paint !== rec.artPaint || rec.mode !== "walk" || rec.index !== index || !ownsBriefing(rec)) return;
+          if (frame) {
+            applyCartoonFrame(rec, index, frame.display);
+            notifyBriefFrameReady(rec, index, beat, frame.raw);
+          } else {
+            if (rec.cacheScope) rec.failedArtKey = key;
+            if (fallback) notifyBriefFrameReady(rec, index, beat, fallback);
           }
         });
       } else if (fallback) {
@@ -984,17 +1026,15 @@ function requestBeatArt(rec, index, prefetchNext = false) {
       }
     }
   }
-  if (prefetchNext && index + 1 < rec.beats.length) {
+  if (prefetchNext && index + 1 < rec.beats.length && paint === rec.artPaint && ownsBriefing(rec)) {
     const next = rec.beats[index + 1];
     const nextAuthored = briefBeatAuthoredUrl(next);
     if (nextAuthored) {
       prefetchStillUrl(nextAuthored);
-    } else if (next && briefBeatWantsImagine(next) && !artCache.has(artIdFor(rec, next))) {
-      fetchBeatArt(
-        artIdFor(rec, next),
-        briefBeatImagePrompt(next, { place: rec.place }),
-        { superheroMode: rec.superheroMode }
-      );
+    } else if (!rec.cacheScope && briefBeatWantsImagine(next)) {
+      // Legacy prefetch joins navigation. A shared acquisition could charge
+      // for an unseen beat, so only request that on actual navigation.
+      void fetchBeatArt(rec, index + 1, artKeyFor(rec, index + 1));
     } else if (next) {
       const nextStill = briefBeatAuthoredUrl(next) || briefBeatStillUrl(next, { globalId: rec.globalId });
       if (nextStill) prefetchStillUrl(nextStill);
@@ -1016,20 +1056,11 @@ function stillSrcForDisplay(url) {
   return dataUrlToBlobUrl(src) || "";
 }
 
-function rememberArt(id, url) {
-  if (!id || !url) return;
-  const prev = artCache.get(id);
-  if (prev && prev.startsWith("blob:") && prev !== url) {
-    try {
-      URL.revokeObjectURL(prev);
-    } catch {
-      /* ignore */
-    }
-  }
-  artCache.set(id, url);
+function rememberArt(key, frame) {
+  artCache.set(key, frame);
   while (artCache.size > ART_CACHE_CAP) {
     const oldest = artCache.keys().next().value;
-    const oldUrl = artCache.get(oldest);
+    const oldUrl = artCache.get(oldest).display;
     artCache.delete(oldest);
     if (oldUrl && String(oldUrl).startsWith("blob:")) {
       try {
@@ -1041,39 +1072,53 @@ function rememberArt(id, url) {
   }
 }
 
-function fetchBeatArt(id, prompt, { superheroMode = false } = {}) {
-  if (!id || GAME.decisionsApiOnly) return Promise.resolve("");
-  if (artCache.has(id)) return Promise.resolve(artCache.get(id) || "");
-  const hit = artInflight.get(id);
+function fetchBeatArt(rec, beatIndex, key) {
+  if (GAME.decisionsApiOnly || !ownsBriefing(rec)) return Promise.resolve(null);
+  if (artCache.has(key)) return Promise.resolve(artCache.get(key));
+  const hit = artInflight.get(key);
   if (hit) return hit;
-  const gen = artGen;
-  const pending = (async () => {
+  const { mission, cacheScope, fetchSharedBeat, superheroMode } = rec;
+  const beat = rec.beats[beatIndex];
+  async function load() {
     try {
-      const res = await apiFetch("/api/idea-image", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id,
-          prompt,
-          kind: "brief",
-          superheroMode: Boolean(superheroMode),
-          clientSessionId: getClientSessionId(),
-        }),
-      });
-      const data = await res.json();
-      const url = data?.ok && data.imageUrl ? String(data.imageUrl) : "";
-      const display = stillSrcForDisplay(url);
-      if (gen !== artGen) return "";
-      if (url) rawArtCache.set(id, url);
-      if (display) rememberArt(id, display);
-      return display;
+      const body = {
+        id: artIdFor(rec, beat),
+        prompt: briefBeatImagePrompt(beat, { place: rec.place }),
+        kind: "brief",
+        superheroMode,
+        clientSessionId: getClientSessionId(),
+      };
+      let data;
+      if (cacheScope) {
+        if (typeof fetchSharedBeat !== "function") return null;
+        data = await fetchSharedBeat({ mission, beat, beatIndex, body });
+      } else {
+        const res = await apiFetch("/api/idea-image", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        data = await res.json();
+      }
+      if (rec.generation !== artGen || data?.ok !== true || typeof data.imageUrl !== "string") return null;
+      const raw = data.imageUrl;
+      const display = stillSrcForDisplay(raw);
+      if (!display) return null;
+      const frame = { raw, display };
+      rememberArt(key, frame);
+      return frame;
     } catch {
-      return "";
-    } finally {
-      artInflight.delete(id);
+      return null;
     }
-  })();
-  artInflight.set(id, pending);
+  }
+  // Reserve before the adapter runs, even if it synchronously repaints.
+  let resolve;
+  const pending = new Promise((done) => { resolve = done; });
+  artInflight.set(key, pending);
+  load().then((frame) => {
+    if (artInflight.get(key) === pending) artInflight.delete(key);
+    resolve(frame);
+  });
   return pending;
 }
 
@@ -1086,7 +1131,7 @@ function fetchBeatArt(id, prompt, { superheroMode = false } = {}) {
 function applyCartoonFrame(rec, index, url) {
   const src = stillSrcForDisplay(url);
   if (!src) return;
-  if (records.get(rec.visionRoot) !== rec) return;
+  if (!ownsBriefing(rec)) return;
   if (rec.mode !== "walk" || rec.index !== index) return;
   const img = rec.visionRoot.querySelector(".vision-image");
   if (!img) return;
@@ -1095,10 +1140,11 @@ function applyCartoonFrame(rec, index, url) {
   const loading = rec.visionRoot.querySelector(".vision-loading");
   if (loading) loading.hidden = true;
   img.hidden = false;
+  const swapId = rec.artSwap = {};
   if (img.getAttribute("src") === src) return;
 
   const swap = () => {
-    if (records.get(rec.visionRoot) !== rec) return;
+    if (rec.artSwap !== swapId || !ownsBriefing(rec)) return;
     if (rec.mode !== "walk" || rec.index !== index) return;
     if (img.getAttribute("src") === src) {
       img.classList.remove("is-briefing-fade");

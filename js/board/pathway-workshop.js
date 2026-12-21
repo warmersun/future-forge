@@ -42,11 +42,13 @@ import {
 import { collectorMilestonesForTech } from "../ontology/collector-ontology.js";
 import {
   ideaImageId,
+  ideaItemRef,
+  sharedIdeaCards,
   ideasOrFallback,
   localIdeaSparks,
   rotateLocalIdeaSparks,
   localPlainTiming,
-} from "../idea-cards.js";
+} from "../idea-cards.js?v=deals-1";
 import { localPose } from "../challenge-pose.js";
 import { paintCollectorPicker } from "../collector-cards.js";
 import {
@@ -64,14 +66,14 @@ import {
   remainingConcernAngles,
   ensureConcernRoster,
   boardHolds as boardHoldsNow,
-} from "../board/board-state.js?v=plain-1";
+} from "../board/board-state.js?v=deals-1";
 import {
   heuristicPathwayScore,
   normalizePathwayScore,
   blendPathwayScore,
   clampPathwayScore,
   timingLevelToPct,
-} from "../board/evaluate.js?v=calm-stage-1";
+} from "../board/evaluate.js?v=deals-1";
 import { scopeCrisisScore } from "./crisis-delta.js?v=crisis-role-3";
 import { mountTrendChart, destroyTrendChart } from "../trend-chart.js?v=explorer-1";
 import {
@@ -79,9 +81,11 @@ import {
   renderOntologyBoard,
   resolveChainHighlight,
   syncOntologyWireGeometry,
-} from "./board-render.js?v=authored-1";
+} from "./board-render.js?v=deals-1";
 import {
   isPathwayBoard,
+  ideaProvenance,
+  detachIdeaSource,
   addTechTrack,
   removeTechTrack,
   setChartOpen,
@@ -143,7 +147,7 @@ import {
   refreshCrisisLamps,
   isUseCaseEarly,
   isImpactRolePending,
-} from "./pathway-model.js?v=futurist-2";
+} from "./pathway-model.js?v=deals-1";
 import {
   DOUBLE_DIAMOND_STAGES,
   WORKBENCH_METHODS,
@@ -166,7 +170,7 @@ import {
   localWorkbenchLensDrafts,
   formatLensBadge,
   normalizeWorkbenchWorld,
-} from "./workbench-methods.js";
+} from "./workbench-methods.js?v=deals-1";
 
 const TUTORIAL_SUGGESTED_REPLY =
   "The growers' committee signs the flight calendar and the co-op pays for the packs. Nobody pays to drink.";
@@ -448,9 +452,11 @@ export function createPathwayWorkshop(api) {
   let wbAiHmwOptions = [];
   let wbDismissedHmwKeys = [];
   let wbHmwBrief = "";
+  let wbHmwBriefRef = null;
   let wbHmwLocked = false;
   let wbMethod = "seed";
   let wbScarcityFocus = "";
+  let wbScarcityTyped = false;
   let wbSitLens = "subtraction";
   let wbScamperLetters = ["S", "C", "R"];
   let wbRemixSeed = null;
@@ -469,6 +475,36 @@ export function createPathwayWorkshop(api) {
   let wbBusyKind = null;
   let wbRailExpandedTechId = null;
 
+  // A handset may change seats without remounting the Workshop. Invalidate
+  // in-flight deliveries even when the incoming board reuses local card IDs.
+  const cacheScope = () => api.getDraftScope?.() ?? api.getCacheScope?.() ?? "";
+  const seatEditors = new Map();
+  let draftSession = api.getDraftSession?.();
+  let wbScope = cacheScope();
+  let deliveryController = new AbortController();
+  const ownsEditor = () => draftSession === api.getDraftSession?.() && wbScope === cacheScope();
+  const currentDelivery = (signal) => !signal.aborted && ownsEditor();
+
+  function syncWorkbenchScope() {
+    const session = api.getDraftSession?.();
+    if (wbScope === cacheScope() && session === draftSession) return;
+    // Keep unsent text off the wire and out of localStorage. Hotseat must
+    // support a full round trip even when browser storage is unavailable.
+    if (session !== draftSession || !api.isMultiplayer?.()) {
+      seatEditors.clear();
+    } else if (wbScope) {
+      seatEditors.set(wbScope, {
+        snapshot: { ...buildCompactWorkbenchState(), selectedUseCaseIds: [...selectedUseCaseIds],
+          ideas: wbDrafts.map(d => ({ ...d, artPending: false })) },
+        title: wbDraftTitle, text: wbDraftText, edited: wbDraftUserEdited, tech: wbDraftTechId,
+        discovery: wbDiscoveryInput, scarcityTyped: wbScarcityTyped,
+      });
+    }
+    sparkBatches.clear();
+    selectedUseCaseIds = [];
+    restoreLocalWorkbench(board());
+  }
+
   function browserStorage() {
     if (typeof window === "undefined") return null;
     try {
@@ -481,6 +517,9 @@ export function createPathwayWorkshop(api) {
   function wbStorageKey() {
     const m = api.getMission?.();
     const id = String(m?.id || m?.title || "").trim();
+    if (wbScope.startsWith("memory:")) return "";
+    if (wbScope) return `ff.workbench.v2:${JSON.stringify([wbScope, id])}`;
+    if (api.getCacheScope && api.isMultiplayer?.()) return "";
     return id ? `ff.workbench.v1:${id}` : "";
   }
 
@@ -489,7 +528,7 @@ export function createPathwayWorkshop(api) {
       ...d,
       artPending: false,
       artUrl:
-        typeof d.artUrl === "string" && d.artUrl.startsWith("data:")
+        d.itemRef || (typeof d.artUrl === "string" && d.artUrl.startsWith("data:"))
           ? null
           : d.artUrl || null,
       ...(Array.isArray(d.arguments)
@@ -515,6 +554,7 @@ export function createPathwayWorkshop(api) {
       aiHmwOptions: wbAiHmwOptions.slice(0, 6),
       dismissedHmwKeys: wbDismissedHmwKeys.slice(0, 24),
       hmwBrief: wbHmwBrief,
+      ...(wbHmwBriefRef ? { hmwBriefRef: wbHmwBriefRef } : {}),
       hmwLocked: wbHmwLocked,
       scarcityFocus: wbScarcityFocus,
       activeMethod: wbMethod,
@@ -528,10 +568,12 @@ export function createPathwayWorkshop(api) {
   }
 
   function exportWorkbenchState() {
+    syncWorkbenchScope();
     return buildCompactWorkbenchState();
   }
 
   function persistLocalWorkbench(opts = {}) {
+    if (!ownsEditor()) return;
     wbLastSavedAt = Date.now();
     const storage = browserStorage();
     const key = wbStorageKey();
@@ -560,6 +602,16 @@ export function createPathwayWorkshop(api) {
   }
 
   function resetWorkbenchMemory(clearStorage = false) {
+    const outgoing = deliveryController;
+    pendingArt.clear();
+    applyingWishFirst = false;
+    wbScarcityTyped = false;
+    deliveryController = new AbortController();
+    if (clearStorage || draftSession !== api.getDraftSession?.()) seatEditors.clear();
+    draftSession = api.getDraftSession?.();
+    wbScope = cacheScope();
+    const wasBusy = wbLensBusy || createBusy;
+    createBusy = false;
     boardFlow = "tech-first";
     showTechHints = false;
     workbenchOpen = false;
@@ -580,6 +632,7 @@ export function createPathwayWorkshop(api) {
     wbAiHmwOptions = [];
     wbDismissedHmwKeys = [];
     wbHmwBrief = "";
+    wbHmwBriefRef = null;
     wbHmwLocked = false;
     wbMethod = "seed";
     wbScarcityFocus = "";
@@ -600,6 +653,8 @@ export function createPathwayWorkshop(api) {
     wbBusyKind = null;
     wbRailExpandedTechId = null;
     if (clearStorage) clearLocalWorkbenchStorage();
+    outgoing.abort();
+    if (wasBusy) api.setAiBusy?.(false);
   }
 
   function readLocalWorkbenchSnapshot() {
@@ -611,6 +666,8 @@ export function createPathwayWorkshop(api) {
       const raw = storage.getItem(key);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
+      const runId = api.getRunId?.();
+      if (typeof runId === "string" && runId && parsed?.runId && parsed.runId !== runId) return null;
       return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
     } catch {
       return null;
@@ -659,7 +716,7 @@ export function createPathwayWorkshop(api) {
     if (Array.isArray(parsed.customClues)) {
       wbCustomClues = parsed.customClues
         .filter((c) => c && typeof c === "object" && c.id && c.title)
-        .slice(0, 12);
+        .slice(0, 12).map(c => ({ ...c, kind: "insight" }));
     }
     if (Array.isArray(parsed.aiHmwOptions)) {
       wbAiHmwOptions = parsed.aiHmwOptions
@@ -671,10 +728,14 @@ export function createPathwayWorkshop(api) {
     }
     if (typeof parsed.hmwBrief === "string") {
       wbHmwBrief = parsed.hmwBrief.slice(0, 280);
+      const ref = parsed.hmwBriefRef;
+      wbHmwBriefRef = wbHmwBrief && parsed.hmwBrief === wbHmwBrief
+        ? (typeof ref === "string" ? ref : ideaItemRef(ref)) : null;
     }
     wbHmwLocked = Boolean(parsed.hmwLocked);
     if (typeof parsed.scarcityFocus === "string") {
       wbScarcityFocus = parsed.scarcityFocus.slice(0, 140);
+      wbScarcityTyped = Boolean(wbScarcityFocus); // legacy free text has no proof of selection
     }
     if (["seed", "sit", "scamper"].includes(parsed.activeMethod)) {
       wbMethod = parsed.activeMethod;
@@ -713,8 +774,18 @@ export function createPathwayWorkshop(api) {
 
   function restoreLocalWorkbench(currentBoard = null) {
     resetWorkbenchMemory(false);
-    const parsed = readLocalWorkbenchSnapshot();
+    const editor = seatEditors.get(wbScope);
+    const parsed = editor?.snapshot || readLocalWorkbenchSnapshot();
     if (parsed) applyWorkbenchSnapshot(parsed, currentBoard);
+    if (editor) {
+      seatEditors.delete(wbScope);
+      wbDraftTitle = editor.title;
+      wbDraftText = editor.text;
+      wbDraftUserEdited = editor.edited;
+      wbDraftTechId = editor.tech;
+      wbDiscoveryInput = editor.discovery;
+      wbScarcityTyped = editor.scarcityTyped;
+    }
   }
 
   function countUnusedSparks() {
@@ -1941,6 +2012,7 @@ export function createPathwayWorkshop(api) {
   let workshopToolHighlight = null;
 
   function paint() {
+    syncWorkbenchScope();
     const root = rootEl();
     if (!root) return;
     wireDom();
@@ -2459,15 +2531,9 @@ export function createPathwayWorkshop(api) {
     resetWorkbenchMemory(false);
     const localSnap = readLocalWorkbenchSnapshot();
     const cloudWb = opts.workbench && typeof opts.workbench === "object" ? opts.workbench : null;
-    const rawRunId = api.getRunId?.();
-    const activeRunId = typeof rawRunId === "string" && rawRunId ? rawRunId : null;
     if (cloudWb) {
-      const localSameRun = Boolean(
-        localSnap &&
-          (!activeRunId || !localSnap.runId || String(localSnap.runId) === String(activeRunId))
-      );
       const localNewer =
-        localSameRun &&
+        localSnap &&
         Number(localSnap?.savedAt || 0) > Number(cloudWb.savedAt || 0) &&
         ((localSnap.ideas?.length || 0) > 0 || (cloudWb.ideas?.length || 0) === 0);
       applyWorkbenchSnapshot(localNewer ? localSnap : cloudWb, current);
@@ -2508,12 +2574,12 @@ export function createPathwayWorkshop(api) {
     }
     paint();
 
-    if (api.fetchIdeaImage && isPathwayBoard(current)) {
+    if ((api.fetchIdeaImage || api.sharedArt) && isPathwayBoard(current)) {
       const y = year();
       const place = api.getPlace?.() || "";
       for (const pw of Object.values(current.pathways || {})) {
         for (const ing of pw.ingredients || []) {
-          if (!ing || ing.artUrl) continue;
+          if (!ing || ing.artUrl || !canPaintCard(ing)) continue;
           if (!ing.artId && !ing.imagePrompt && !ing.howText && !ing.title) continue;
           const artId =
             ing.artId ||
@@ -2852,28 +2918,44 @@ export function createPathwayWorkshop(api) {
     return selectedUseCaseIds.filter((id) => board()?.useCases?.[id]);
   }
 
-  async function fetchArtForIngredient(pathwayId, ingredientId, opts) {
-    if (!api.fetchIdeaImage) return;
+  function canPaintCard(card) {
+    if (card?.sharedArt && !card.itemRef) return false;
+    return Boolean(card?.itemRef
+      ? api.sharedArt && !GAME.decisionsApiOnly && api.canEditBoard?.() !== false
+      : api.fetchIdeaImage);
+  }
+
+  // A card can be placed while its picture is still loading. Join that one
+  // image, never a different seat's request or a raw prompt on lookup failure.
+  const pendingArt = new Map();
+  function cardArt(card, opts, signal) {
+    if (!currentDelivery(signal) || !canPaintCard(card)) return null;
+    if (!card.itemRef) return api.fetchIdeaImage(opts);
+    const ref = ideaItemRef(card.itemRef);
+    if (!ref) return null;
+    const key = JSON.stringify(ref);
+    if (pendingArt.has(key)) return pendingArt.get(key);
+    const task = Promise.resolve(api.sharedArt(ref, signal)).finally(() => {
+      if (pendingArt.get(key) === task) pendingArt.delete(key);
+    });
+    pendingArt.set(key, task);
+    return task;
+  }
+
+  async function fetchArtForIngredient(pathwayId, ingredientId, opts, signal = deliveryController.signal) {
+    const find = () => board()?.pathways?.[pathwayId]?.ingredients?.find(i => i.id === ingredientId);
+    const original = find();
+    if (!original || !canPaintCard(original) || !currentDelivery(signal)) return;
+    let url = null;
     try {
-      const url = await api.fetchIdeaImage(opts);
-      const live = board();
-      if (!isPathwayBoard(live) || !live.pathways?.[pathwayId]) return;
-      commit(
-        setIngredientArt(live, pathwayId, ingredientId, url || null, false, opts?.artId),
-        {
-          bill: false,
-          silent: true,
-        }
-      );
-    } catch {
-      const live = board();
-      if (isPathwayBoard(live) && live.pathways?.[pathwayId]) {
-        commit(setIngredientArt(live, pathwayId, ingredientId, null, false, opts?.artId), {
-          bill: false,
-          silent: true,
-        });
-      }
-    }
+      url = await cardArt(original, opts, signal);
+    } catch { /* leave this picture available for retry */ }
+    const live = find();
+    if (!currentDelivery(signal) || !live || original.howText !== live.howText ||
+        original.itemRef?.setRef !== live.itemRef?.setRef || original.itemRef?.index !== live.itemRef?.index) return;
+    commit(setIngredientArt(board(), pathwayId, ingredientId, url || null, false, opts?.artId), {
+      bill: false, silent: true,
+    });
   }
 
   async function assessIngredientFeasibility(pathwayId, ingredientId, opts = {}) {
@@ -3094,6 +3176,7 @@ export function createPathwayWorkshop(api) {
   }
 
   async function assessWorkbenchDraft(draftId, opts = {}) {
+    const signal = deliveryController.signal;
     const current = board();
     const draft = wbDrafts.find((d) => d.id === draftId);
     if (!draft) return null;
@@ -3261,7 +3344,7 @@ export function createPathwayWorkshop(api) {
     }
     if (opts.annual && result?.failed) timingError = "Assessment unavailable — retry";
 
-    if (run !== workshopToolRun || year() !== y) return null;
+    if (!currentDelivery(signal) || run !== workshopToolRun || year() !== y) return null;
     const liveDraft = wbDrafts.find((d) => d.id === draftId);
     if (!liveDraft || String(liveDraft.howText || "") !== assessedHow) return null;
     if (timingError) {
@@ -3606,7 +3689,9 @@ export function createPathwayWorkshop(api) {
   }
 
   async function askForIdeas(opts = {}) {
-    if (GAME.decisionsApiOnly) return;
+    syncWorkbenchScope();
+    if (GAME.decisionsApiOnly || wbLensBusy || api.canEditBoard?.() === false) return;
+    const signal = deliveryController.signal;
     const activeTech =
       focusedTechId || Object.keys(board()?.techTracks || {})[0] || null;
     if (!activeTech || createBusy) return;
@@ -3614,7 +3699,8 @@ export function createPathwayWorkshop(api) {
     const tech = techById(activeTech);
     if (!tech) return;
     const isRefresh = Boolean(opts.refresh);
-    const prevTitles = sparkBatches.get(activeTech)?.titles || [];
+    const previous = sparkBatches.get(activeTech);
+    const prevTitles = previous?.titles || [];
     createBusy = true;
     api.setAiBusy?.(true);
     paint();
@@ -3637,8 +3723,29 @@ export function createPathwayWorkshop(api) {
         stakeholder: mission?.stakeholder || "",
         ...(useCaseHint ? { guidance: `Build on these unlocked use cases: ${useCaseHint}` } : {}),
       };
+      const active = () => currentDelivery(signal) && year() === y && api.canEditBoard?.() !== false;
+      if (!active()) return;
       let ideas = [];
-      if (api.coInvent) {
+      let receipt = null;
+      if (mayShareSuggestions() && !useCaseHint && !opts.guidance && !opts.search) {
+        try {
+          // Keep selector ordering identical to the separate IdeaDeck caller:
+          // both use one run/seat cursor, not competing local page counters.
+          const data = await api.sharedDeal({ operation: "idea-sparks",
+            selection: { focusTechId: activeTech, techIds: [activeTech] },
+            more: isRefresh || Boolean(previous?.receipt && previous.ideas.length), signal });
+          if (!active()) return;
+          if (data !== null) {
+            ideas = sharedIdeaCards(data);
+            const { family, page, setRef } = data.content;
+            receipt = { family, page, setRef };
+          }
+        } catch {
+          if (active()) api.flashToast?.("Could not load ideas. Please try again.");
+          return;
+        }
+      }
+      if (!receipt && api.coInvent) {
         try {
           const data = await api.coInvent(
             "idea-sparks",
@@ -3652,28 +3759,29 @@ export function createPathwayWorkshop(api) {
               ? rotateLocalIdeaSparks(tech, ctx, prevTitles)
               : localIdeaSparks(tech, ctx);
         }
-      } else {
+      } else if (!receipt) {
         ideas =
           isRefresh || prevTitles.length
             ? rotateLocalIdeaSparks(tech, ctx, prevTitles)
             : localIdeaSparks(tech, ctx);
       }
 
-      if (api.fetchIdeaImage && ideas.length) {
+      if (!active()) return;
+      if (ideas.some(canPaintCard)) {
         await Promise.all(
           ideas.map(async (idea) => {
             try {
               const artId = ideaImageId({ techId: activeTech, ideaId: idea.id, place, year: y });
               idea.artId = artId;
-              const artUrl = await api.fetchIdeaImage({
+              const artUrl = await cardArt(idea, {
                 techId: activeTech,
                 ideaId: idea.id,
                 artId,
                 place,
                 year: y,
                 imagePrompt: idea.imagePrompt || idea.title,
-              });
-              if (artUrl) idea.artUrl = artUrl;
+              }, signal);
+              if (active() && artUrl) idea.artUrl = artUrl;
             } catch {
               /* art optional */
             }
@@ -3681,10 +3789,12 @@ export function createPathwayWorkshop(api) {
         );
       }
 
+      if (!active()) return;
       const seenTitles = Array.from(
         new Set([...prevTitles, ...ideas.map((idea) => idea.title)])
       ).slice(-18);
       sparkBatches.set(activeTech, {
+        receipt,
         ids: ideas.map((idea) => idea.id),
         titles: seenTitles,
         ideas,
@@ -3692,10 +3802,12 @@ export function createPathwayWorkshop(api) {
       });
       api.onHowInput?.();
     } finally {
-      createBusy = false;
-      api.setAiBusy?.(false);
-      api.onCreateIdle?.();
-      paint();
+      if (currentDelivery(signal)) {
+        createBusy = false;
+        api.setAiBusy?.(false);
+        api.onCreateIdle?.();
+        paint();
+      }
     }
   }
 
@@ -3711,6 +3823,7 @@ export function createPathwayWorkshop(api) {
       (s) => !(s.kind === "spark" && s.ideaId === ideaId)
     );
     sparkBatches.set(activeTech, {
+      receipt: batch.receipt,
       ids: nextIdeas.map((row) => row.id),
       titles: batch.titles || [],
       ideas: nextIdeas,
@@ -3737,6 +3850,8 @@ export function createPathwayWorkshop(api) {
   }
 
   function placeSpark(ideaId) {
+    syncWorkbenchScope();
+    if (api.canEditBoard?.() === false) return false;
     const activeTech =
       focusedTechId || Object.keys(board()?.techTracks || {})[0] || null;
     const batch = sparkBatches.get(activeTech);
@@ -3762,8 +3877,9 @@ export function createPathwayWorkshop(api) {
     const early = useCaseIds.some((id) => isUseCaseEarly(current.useCases?.[id], y));
     const artId = idea.artId || ideaImageId({ techId: activeTech, ideaId: idea.id, place, year: y });
     const imagePrompt = idea.imagePrompt || idea.title;
-    const needArt = Boolean(api.fetchIdeaImage && !idea.artUrl);
+    const needArt = canPaintCard(idea) && !idea.artUrl;
     const created = createPathway(current, {
+      ...ideaProvenance(idea),
       techId: activeTech,
       title: idea.title,
       howText,
@@ -3787,6 +3903,7 @@ export function createPathwayWorkshop(api) {
     }
     const prevBatch = batch
       ? {
+          receipt: batch.receipt,
           ids: [...(batch.ids || [])],
           titles: [...(batch.titles || [])],
           ideas: [...(batch.ideas || [])],
@@ -3807,6 +3924,7 @@ export function createPathwayWorkshop(api) {
           )
         : [];
       sparkBatches.set(activeTech, {
+        receipt: batch.receipt,
         ids: remaining.map((row) => row.id),
         titles: batch.titles || [],
         ideas: remaining,
@@ -5706,6 +5824,7 @@ export function createPathwayWorkshop(api) {
       if (!wbSelectedClueIds.includes(clueId)) {
         wbSelectedClueIds = [clueId, ...wbSelectedClueIds].slice(0, 12);
       }
+      if (crisis.name) wbScarcityTyped = false;
       wbScarcityFocus = crisis.name || wbScarcityFocus;
     }
     persistLocalWorkbench();
@@ -5987,6 +6106,7 @@ export function createPathwayWorkshop(api) {
 
   function pickWorkbenchScarcity(label) {
     const clean = String(label || "").trim().slice(0, 140);
+    wbScarcityTyped = false;
     wbScarcityFocus = wbScarcityFocus === clean ? "" : clean;
     persistLocalWorkbench();
     paint();
@@ -6062,8 +6182,111 @@ export function createPathwayWorkshop(api) {
     return true;
   }
 
+  function mayShareSuggestions() {
+    return api.sharedDeal && !GAME.decisionsApiOnly && !api.isTutorial?.();
+  }
+
+  // An authored clue ID is meaningful only for the actual authored row.
+  // Never turn a custom note (including a local fallback) into an ID selector.
+  function clueSelectors(discovery) {
+    const refs = discovery.selectedClues.map(c => c.removable ? ideaItemRef(c.itemRef) : c.id);
+    return refs.length <= 6 && refs.every(Boolean) && new Set(refs.map(r => JSON.stringify(r))).size === refs.length
+      ? refs : null;
+  }
+
+  function lensSelection(ctx, { discovery, seed, selectedUcs = [] }) {
+    const { method, lenses, techIds } = ctx;
+    const selection = { method, flow: boardFlow, techIds, lenses };
+    const crises = Object.values(board().crises || {});
+    if (lenses.length > 4 || ctx.scarcity !== (crises[0]?.name || "") ||
+        (method !== "discover" && wbScarcityTyped && wbScarcityFocus)) return null;
+    // The server builds its own exclusions for More. Never pass personal
+    // titles, private generations, or an unverified predecessor as exclusions.
+    if (method === "discover") {
+      return wbCustomClues.slice(0, 10).every(c => ideaItemRef(c.itemRef)) ? selection : null;
+    }
+    if (method === "define") {
+      if (!wbAiHmwOptions.every(o => ideaItemRef(o.itemRef))) return null;
+      const clueRefs = clueSelectors(discovery);
+      return clueRefs ? { ...selection, clueRefs } : null;
+    }
+    if (wbDraftUserEdited || wbDrafts.slice(0, 12).some(d => !ideaItemRef(d.itemRef))) return null;
+    if (ctx.hmwBrief) {
+      if (!wbHmwBriefRef) return null;
+      selection.briefRef = wbHmwBriefRef;
+      if (typeof wbHmwBriefRef === "string") {
+        const frame = resolveDiscoveryContext(board(), api.getMission?.() || {}, crises);
+        const clueRefs = clueSelectors(frame);
+        if (!clueRefs || !frame.hmwCandidates.some(row => row.id === wbHmwBriefRef && row.howText === ctx.hmwBrief)) return null;
+        selection.clueRefs = clueRefs;
+      }
+    }
+    if (method === "seed") {
+      if (!techIds.length && !ctx.problemFirst) return null;
+    } else {
+      if (seed?.kind !== "draft" || ctx.challengerAngle || ctx.challengerQuestion) return null;
+      const draft = wbDrafts.find(d => d.id === seed.id);
+      const seedRef = ideaItemRef(draft?.itemRef);
+      if (!seedRef || draft.author !== "ai" || draft.title !== seed.title || draft.howText !== seed.howText ||
+          (draft.techId && draft.techId !== techIds[0])) return null;
+      selection.seedRef = seedRef;
+    }
+    if (selectedUcs.length) {
+      if (!techIds.length || selectedUcs.length > 12) return null;
+      const track = trackFor(techIds[0]);
+      selection.useCases = [];
+      for (const uc of selectedUcs) {
+        if (uc.techId !== techIds[0] || uc.collectorCardId || !uc.milestoneId || uc.id.length > 120) return null;
+        const ms = track.milestones.find(row => row.id === uc.milestoneId);
+        const original = ms?.useCases?.find(row => row.id === uc.id);
+        if (!original || original.title.slice(0, 80) !== uc.title) return null;
+        selection.useCases.push({ id: uc.id, techId: uc.techId, milestoneId: uc.milestoneId });
+      }
+    }
+    return selection;
+  }
+
+  async function requestLens(ctx, prompt, signal, inputs = {}) {
+    if (!currentDelivery(signal) || api.canEditBoard?.() === false) return [];
+    const selection = mayShareSuggestions() && lensSelection(ctx, inputs);
+    if (selection) {
+      // Each button is a deliberate deal. With no accepted predecessor the
+      // private cursor opens page one; failed attempts don't advance it.
+      try {
+        const data = await api.sharedDeal({ operation: `workbench-lens/${ctx.method}`, selection, more: true, signal });
+        if (!currentDelivery(signal) || api.canEditBoard?.() === false) return [];
+        if (data !== null) {
+          const count = ["sit", "scamper"].includes(ctx.method) ? ctx.lenses.length : 3;
+          return sharedIdeaCards(data, rows => sanitizeWorkbenchDrafts(rows, ctx), count);
+        }
+      } catch {
+        if (currentDelivery(signal)) api.flashToast?.("Could not load suggestions. Please try again.");
+        return [];
+      }
+    }
+    let cards = [];
+    if (api.coInvent) {
+      try {
+        const data = await api.coInvent("workbench-lens", prompt, ctx);
+        cards = sanitizeWorkbenchDrafts(data?.ideas, ctx);
+      } catch { /* private/local play retains its existing fallback */ }
+    }
+    return cards.length ? cards : localWorkbenchLensDrafts(ctx);
+  }
+
+  function finishLens(signal) {
+    if (!currentDelivery(signal)) return;
+    wbLensBusy = false;
+    wbBusyKind = null;
+    api.setAiBusy?.(false);
+    api.onCreateIdle?.();
+    paint();
+  }
+
   async function dealDiscoveryInsightsAi() {
-    if (wbLensBusy) return [];
+    syncWorkbenchScope();
+    if (wbLensBusy || createBusy || api.canEditBoard?.() === false) return [];
+    const signal = deliveryController.signal;
     const current = board();
     if (!isPathwayBoard(current)) return [];
     const mission = api.getMission?.() || {};
@@ -6085,18 +6308,8 @@ export function createPathwayWorkshop(api) {
     api.setAiBusy?.(true);
     paint();
     try {
-      let cards = [];
-      if (api.coInvent) {
-        try {
-          const data = await api.coInvent("workbench-lens", "[Workbench discover]", ctx);
-          cards = sanitizeWorkbenchDrafts(data?.ideas, ctx);
-        } catch {
-          cards = [];
-        }
-      }
-      if (!cards.length) {
-        cards = localWorkbenchLensDrafts(ctx);
-      }
+      const cards = await requestLens(ctx, "[Workbench discover]", signal);
+      if (!cards.length || !currentDelivery(signal) || year() !== y) return [];
       const stamp = Date.now().toString(36);
       const created = cards.map((c, idx) => ({
         id: `clue:ai-${stamp}-${idx}`,
@@ -6106,6 +6319,7 @@ export function createPathwayWorkshop(api) {
         title: c.title,
         cleanTitle: c.title,
         detail: c.howText,
+        ...ideaProvenance(c),
       }));
       if (!wbCluesTouched) {
         wbSelectedClueIds = [...resolveDiscoveryContext(current, mission, crises).selectedIds];
@@ -6118,18 +6332,28 @@ export function createPathwayWorkshop(api) {
       persistLocalWorkbench();
       return created;
     } finally {
-      wbLensBusy = false;
-      wbBusyKind = null;
-      api.setAiBusy?.(false);
-      api.onCreateIdle?.();
-      paint();
+      finishLens(signal);
     }
   }
 
-  function pickHmwCandidate(text) {
+  // Only the selected button supplies provenance. Typing the same words, or
+  // selecting a local suggestion derived from personal notes, remains private.
+  function frameRef(id, text) {
+    if (!id) return null;
+    const current = board();
+    const discovery = resolveDiscoveryContext(current, api.getMission?.() || {}, Object.values(current.crises || {}));
+    const chosen = discovery.hmwCandidates.find(row => row.id === id && row.howText === text);
+    if (!chosen) return null;
+    return id.startsWith("hmw-ai-") ? ideaItemRef(chosen.itemRef) : id;
+  }
+
+  function pickHmwCandidate(text, id) {
     const clean = String(text || "").trim().slice(0, 280);
     if (!clean) return false;
-    const alreadyChosen = wbHmwBrief.trim().toLowerCase() === clean.toLowerCase();
+    const ref = frameRef(id, clean);
+    const alreadyChosen = wbHmwBrief.trim().toLowerCase() === clean.toLowerCase() &&
+      (!ref || JSON.stringify(ref) === JSON.stringify(wbHmwBriefRef));
+    wbHmwBriefRef = alreadyChosen ? null : ref;
     if (alreadyChosen) {
       wbHmwBrief = "";
       wbHmwLocked = false;
@@ -6161,6 +6385,7 @@ export function createPathwayWorkshop(api) {
       }
     }
     if (normText && wbHmwBrief.trim().toLowerCase() === normText) {
+      wbHmwBriefRef = null;
       wbHmwBrief = "";
       wbHmwLocked = false;
     }
@@ -6178,7 +6403,9 @@ export function createPathwayWorkshop(api) {
   }
 
   async function dealHmwOptionsAi() {
-    if (wbLensBusy) return [];
+    syncWorkbenchScope();
+    if (wbLensBusy || createBusy || api.canEditBoard?.() === false) return [];
+    const signal = deliveryController.signal;
     const current = board();
     if (!isPathwayBoard(current)) return [];
     const mission = api.getMission?.() || {};
@@ -6202,45 +6429,35 @@ export function createPathwayWorkshop(api) {
     api.setAiBusy?.(true);
     paint();
     try {
-      let cards = [];
-      if (api.coInvent) {
-        try {
-          const data = await api.coInvent("workbench-lens", "[Workbench define]", ctx);
-          cards = sanitizeWorkbenchDrafts(data?.ideas, ctx);
-        } catch {
-          cards = [];
-        }
-      }
-      if (!cards.length) {
-        cards = localWorkbenchLensDrafts(ctx);
-      }
+      const cards = await requestLens(ctx, "[Workbench define]", signal, { discovery });
+      if (!cards.length || !currentDelivery(signal) || year() !== y) return [];
       const stamp = Date.now().toString(36);
       const added = cards.map((c, idx) => ({
         id: `hmw-ai-${stamp}-${idx}`,
         tag: c.title || "AI Framed Brief",
-        howText: c.howText.slice(0, 240),
+        howText: c.howText.slice(0, c.itemRef ? 280 : 240),
+        ...ideaProvenance(c),
       }));
       const addedKeys = new Set(added.map((a) => a.howText.trim().toLowerCase()));
       wbDismissedHmwKeys = wbDismissedHmwKeys.filter((k) => !addedKeys.has(k));
       wbAiHmwOptions = [...added, ...wbAiHmwOptions].slice(0, 6);
       if (!wbHmwBrief.trim() && added[0]?.howText) {
         wbHmwBrief = added[0].howText;
+        wbHmwBriefRef = ideaItemRef(added[0].itemRef);
       }
       persistLocalWorkbench();
       return added;
     } finally {
-      wbLensBusy = false;
-      wbBusyKind = null;
-      api.setAiBusy?.(false);
-      api.onCreateIdle?.();
-      paint();
+      finishLens(signal);
     }
   }
 
   function lockHmwAndIdeate(rawText) {
     const root = rootEl();
     const liveEl = root?.querySelector?.("[data-role='wb-hmw-input']");
+    if (rawText != null) wbHmwBriefRef = null;
     if (liveEl && typeof liveEl.value === "string") {
+      if (liveEl.value !== wbHmwBrief) wbHmwBriefRef = null;
       wbHmwBrief = liveEl.value.slice(0, 280);
     }
     let brief = String(rawText ?? wbHmwBrief ?? "").trim();
@@ -6248,8 +6465,9 @@ export function createPathwayWorkshop(api) {
       const current = board();
       const mission = api.getMission?.() || {};
       const crises = Object.values(current?.crises || {});
-      const top = resolveDiscoveryContext(current, mission, crises).hmwCandidates[0]?.howText || "";
-      brief = top.trim();
+      const top = resolveDiscoveryContext(current, mission, crises).hmwCandidates[0];
+      brief = top?.howText.trim() || "";
+      wbHmwBriefRef = frameRef(top?.id, brief);
     }
     if (!brief) return false;
     wbHmwBrief = brief.slice(0, 280);
@@ -6263,6 +6481,7 @@ export function createPathwayWorkshop(api) {
   }
 
   function clearHmwBrief() {
+    wbHmwBriefRef = null;
     wbHmwBrief = "";
     wbHmwLocked = false;
     persistLocalWorkbench();
@@ -6501,7 +6720,8 @@ export function createPathwayWorkshop(api) {
 
     const ideaId = `idea-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
     const initialArtUrl = opts.artUrl || null;
-    const needArt = Boolean(api.fetchIdeaImage && !GAME.decisionsApiOnly && !initialArtUrl);
+    const source = applyingWishFirst && opts.skipAutoAssess ? ideaProvenance(opts) : {};
+    const needArt = Boolean(canPaintCard(source) && !GAME.decisionsApiOnly && !initialArtUrl);
     const author = opts.author === "ai" ? "ai" : "player";
     const y = year();
     const localTiming =
@@ -6536,6 +6756,7 @@ export function createPathwayWorkshop(api) {
       eases: String(opts.eases ?? wbScarcityFocus ?? "").slice(0, 60),
       imagePrompt: text.slice(0, 400),
       artUrl: initialArtUrl,
+      ...source,
       artId: null,
       artPending: needArt,
       ...initialTiming,
@@ -6573,13 +6794,16 @@ export function createPathwayWorkshop(api) {
   }
 
   async function fetchArtForWorkbenchIdeas(ideas) {
-    if (!api.fetchIdeaImage || !Array.isArray(ideas) || !ideas.length) return;
+    if (!Array.isArray(ideas) || !ideas.length) return;
+    const signal = deliveryController.signal;
     const place = api.getPlace?.() || "";
     const y = year();
     for (const row of ideas) {
-      if (!row || row.artUrl) continue;
+      if (!currentDelivery(signal)) return;
+      if (!row || row.artUrl || !canPaintCard(row)) continue;
       const target = wbDrafts.find((d) => d.id === row.id);
-      if (!target) continue;
+      if (!target || target !== row || !canPaintCard(target)) continue;
+      const source = target.itemRef;
       const artId =
         target.artId ||
         ideaImageId({
@@ -6591,7 +6815,7 @@ export function createPathwayWorkshop(api) {
       target.artId = artId;
       target.artPending = true;
       try {
-        const url = await api.fetchIdeaImage({
+        const url = await cardArt(target, {
           techId: target.techId || "plain",
           secondaryTechId: target.secondaryTechId || null,
           ideaId: target.id,
@@ -6600,9 +6824,9 @@ export function createPathwayWorkshop(api) {
           year: y,
           imagePrompt: target.imagePrompt || target.howText?.slice(0, 400) || target.title,
           kind: target.techId ? undefined : "plain",
-        });
+        }, signal);
         const live = wbDrafts.find((d) => d.id === row.id);
-        if (live) {
+        if (currentDelivery(signal) && live === target && live.itemRef === source) {
           live.artUrl = url || null;
           live.artId = artId;
           live.artPending = false;
@@ -6611,7 +6835,7 @@ export function createPathwayWorkshop(api) {
         }
       } catch {
         const live = wbDrafts.find((d) => d.id === row.id);
-        if (live) {
+        if (currentDelivery(signal) && live === target && live.itemRef === source) {
           live.artPending = false;
           paint();
         }
@@ -6672,7 +6896,9 @@ export function createPathwayWorkshop(api) {
   }
 
   async function dealWorkbenchAiDrafts(scope = "focused") {
-    if (wbLensBusy) return [];
+    syncWorkbenchScope();
+    if (wbLensBusy || createBusy || api.canEditBoard?.() === false) return [];
+    const signal = deliveryController.signal;
     const current = board();
     if (!isPathwayBoard(current)) return [];
     const mission = api.getMission?.() || {};
@@ -6743,24 +6969,11 @@ export function createPathwayWorkshop(api) {
     api.setAiBusy?.(true);
     paint();
     try {
-      let drafts = [];
-      if (api.coInvent) {
-        try {
-          const data = await api.coInvent(
-            "workbench-lens",
-            `[Workbench ${wbMethod}: ${lenses.join(", ")}]`,
-            ctx
-          );
-          drafts = sanitizeWorkbenchDrafts(data?.ideas, ctx);
-        } catch {
-          drafts = [];
-        }
-      }
-      if (!drafts.length) {
-        drafts = localWorkbenchLensDrafts(ctx);
-      }
+      const drafts = await requestLens(ctx, `[Workbench ${ctx.method}: ${lenses.join(", ")}]`, signal,
+        { seed: effectiveSeed, selectedUcs });
+      if (!drafts.length || !currentDelivery(signal) || year() !== y) return [];
       const stamp = Date.now().toString(36);
-      const needArt = Boolean(api.fetchIdeaImage && !GAME.decisionsApiOnly);
+      const needArt = !GAME.decisionsApiOnly && drafts.some(canPaintCard);
       const stamped = drafts.map((d, idx) => ({
         ...d,
         id: `${d.id}-${stamp}-${idx}`,
@@ -6778,19 +6991,17 @@ export function createPathwayWorkshop(api) {
       wbDiamond = "solution";
       persistLocalWorkbench();
       for (const row of stamped) {
+        if (!currentDelivery(signal) || year() !== y || api.canEditBoard?.() === false) return [];
         const keepUnbound = row.techStatus === "unbound" && !row.techId;
         await assessWorkbenchDraft(row.id, keepUnbound ? { skipBackcast: true } : {});
       }
+      if (!currentDelivery(signal)) return [];
       if (needArt) {
         void fetchArtForWorkbenchIdeas(stamped);
       }
       return stamped;
     } finally {
-      wbLensBusy = false;
-      wbBusyKind = null;
-      api.setAiBusy?.(false);
-      api.onCreateIdle?.();
-      paint();
+      finishLens(signal);
     }
   }
 
@@ -6928,7 +7139,7 @@ export function createPathwayWorkshop(api) {
         (p.timingLevel === "green" || p.timingLevel === "yellow" || p.timingLevel === "red");
       return {
         ...p,
-        artPending: Boolean(api.fetchIdeaImage && !GAME.decisionsApiOnly && !p.artUrl),
+        artPending: Boolean(canPaintCard(p) && !GAME.decisionsApiOnly && !p.artUrl),
         timingLevel: early ? "red" : alreadySettled ? p.timingLevel : "yellow",
         timingPct: early ? 20 : alreadySettled && p.timingPct != null ? p.timingPct : 76,
         timingReason: early ? "" : alreadySettled ? p.timingReason || "" : "",
@@ -6980,7 +7191,7 @@ export function createPathwayWorkshop(api) {
       if (!early && !opts.skipFeasibility && (ing.timingPending !== false || ing.needsTimingAssess)) {
         toAssess.push(ing.id);
       }
-      if (api.fetchIdeaImage && !GAME.decisionsApiOnly && !ing.artUrl) {
+      if (canPaintCard(ing) && !GAME.decisionsApiOnly && !ing.artUrl) {
         const ideaId = `mint-${ing.id}`;
         const artId =
           ing.artId ||
@@ -7005,9 +7216,10 @@ export function createPathwayWorkshop(api) {
       }
     }
     if (toPaint.length) {
+      const signal = deliveryController.signal;
       void (async () => {
         for (const item of toPaint) {
-          await fetchArtForIngredient(pathwayId, item.ingId, item.opts);
+          await fetchArtForIngredient(pathwayId, item.ingId, item.opts, signal);
         }
       })();
     }
@@ -7202,7 +7414,7 @@ export function createPathwayWorkshop(api) {
       detail: "Back in the ideas tray.",
     });
 
-    const needArt = Boolean(api.fetchIdeaImage && !restored.artUrl);
+    const needArt = canPaintCard(restored) && !restored.artUrl;
     if (needArt) restored.artPending = true;
     wbDrafts = [restored, ...wbDrafts];
     if (
@@ -7278,10 +7490,9 @@ export function createPathwayWorkshop(api) {
       description: pathwayLogText(pw),
     });
 
-    const needArt = Boolean(api.fetchIdeaImage);
     const toPaint = [];
     for (const card of restoredList) {
-      if (needArt && !card.artUrl) {
+      if (canPaintCard(card) && !card.artUrl) {
         card.artPending = true;
         toPaint.push(card);
       }
@@ -7320,6 +7531,7 @@ export function createPathwayWorkshop(api) {
 
     const ing = det.ingredient;
     const partial = {
+      ...ideaProvenance(ing),
       id: ing.id,
       techId: ing.techId,
       useCaseIds: [...(ing.useCaseIds || [])],
@@ -8141,7 +8353,7 @@ export function createPathwayWorkshop(api) {
       dealDiscoveryInsightsAi().catch((e) => console.warn(e));
       return;
     } else if (action === "wb-pick-hmw") {
-      pickHmwCandidate(btn.getAttribute("data-hmw"));
+      pickHmwCandidate(btn.getAttribute("data-hmw"), btn.getAttribute("data-hmw-id"));
       return;
     } else if (action === "wb-remove-hmw") {
       removeHmwOption(btn.getAttribute("data-hmw-id"), btn.getAttribute("data-hmw"));
@@ -8185,6 +8397,13 @@ export function createPathwayWorkshop(api) {
       return;
     } else if (action === "wb-add-human-bridge") {
       addHumanBridgeToPathway(btn.getAttribute("data-pathway-id"));
+      return;
+    } else if (action === "wb-retry-art") {
+      const row = wbDrafts.find(d => d.id === btn.getAttribute("data-idea-id"));
+      if (row?.itemRef && !row.artUrl && !row.artPending) {
+        void fetchArtForWorkbenchIdeas([row]);
+        paint();
+      }
       return;
     } else if (action === "wb-start-pathway" || action === "wb-mint-idea") {
       startPathwayFromIdea(btn.getAttribute("data-idea-id") || btn.getAttribute("data-draft-id"));
@@ -8288,9 +8507,11 @@ export function createPathwayWorkshop(api) {
     } else if (role === "wb-discovery-input") {
       wbDiscoveryInput = el.value.slice(0, 240);
     } else if (role === "wb-hmw-input") {
+      wbHmwBriefRef = null;
       wbHmwBrief = el.value.slice(0, 280);
       persistLocalWorkbench();
     } else if (role === "wb-scarcity-input") {
+      wbScarcityTyped = true;
       wbScarcityFocus = el.value.slice(0, 140);
       persistLocalWorkbench();
     } else if (role === "wb-draft-title") {
@@ -8897,6 +9118,7 @@ export function createPathwayWorkshop(api) {
     ensureWorkbenchStepForTool(config.step);
     if (field === "discovery") wbDiscoveryInput = value;
     else if (field === "hmw") {
+      wbHmwBriefRef = null;
       wbHmwBrief = value;
       persistLocalWorkbench();
     } else if (field === "idea_title") {
@@ -9024,6 +9246,7 @@ export function createPathwayWorkshop(api) {
       const target = wbDrafts.find((d) => d.id === ideaId);
       if (!target) return false;
       const nextIds = [...new Set([...(target.useCaseIds || []), useCaseId])];
+      if (nextIds.length !== (target.useCaseIds || []).length) detachIdeaSource(target);
       target.useCaseIds = nextIds;
       const uc = board()?.useCases?.[useCaseId];
       if (!target.techId && uc?.techId && target.techStatus !== "plain") {
@@ -9045,6 +9268,7 @@ export function createPathwayWorkshop(api) {
         (ingredientId && nextPw.ingredients.find((r) => r.id === ingredientId)) ||
         nextPw.ingredients[0];
       if (!ing) return false;
+      if (!ing.useCaseIds?.includes(useCaseId)) detachIdeaSource(ing);
       ing.useCaseIds = [...new Set([...(ing.useCaseIds || []), useCaseId])];
       next.rev = (Number(next.rev) || 0) + 1;
       commit(next, { bill: false });
@@ -9307,6 +9531,7 @@ export function createPathwayWorkshop(api) {
           const next = addTechTrack(current, techId);
           const nextIng = next.pathways?.[pathwayId]?.ingredients?.find((r) => r.id === ing.id);
           if (nextIng) {
+            detachIdeaSource(nextIng);
             nextIng.techId = techId;
             nextIng.techStatus = "committed";
             nextIng.world = tech.polarity || nextIng.world;
@@ -9329,6 +9554,7 @@ export function createPathwayWorkshop(api) {
         if (!current.techTracks?.[techId]) {
           commit(addTechTrack(current, techId), { bill: false });
         }
+        detachIdeaSource(idea);
         idea.techId = techId;
         idea.techStatus = "committed";
         idea.world = tech.polarity || idea.world;
@@ -9690,6 +9916,7 @@ export function createPathwayWorkshop(api) {
     draftHow = "",
     targetCrisisIds = [],
     artUrl = null,
+    itemRef = null,
   } = {}) {
     const current = board();
     if (!isPathwayBoard(current)) return { ok: false, error: "Board is not ready." };
@@ -9748,6 +9975,7 @@ export function createPathwayWorkshop(api) {
       title: String(draftTitle || "").trim(),
       howText,
       artUrl: artUrl || null,
+      itemRef,
       skipAutoAssess: true,
     });
     if (!draft) {

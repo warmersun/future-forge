@@ -37,6 +37,9 @@ test("usage meter states show used versus left and hide a bad payload", () => {
   const low = usageMeterState({ budget: 15000, spent: 12000, held: 400, remaining: 2600 });
   assert.equal(low.used, 12400);
   assert.equal(low.figures, "12,400 used · 2,600 left");
+  const half = usageMeterState({ budget: 10000, spent: 3.5, held: 100 });
+  assert.equal(half.figures, "103.5 used · 9,896.5 left");
+  assert.equal(half.remaining, 9896.5);
   assert.equal(low.tone, "low");
   assert.equal(low.pct, 83);
   const empty = usageMeterState({
@@ -83,6 +86,22 @@ test("usage meter states show used versus left and hide a bad payload", () => {
   assert.equal(Number.isFinite(zero.pct), true);
   assert.equal(usageResetLabel("not-a-date"), "");
   assert.equal(usageResetLabel(""), "");
+});
+
+test("shared content totals stay separate from the current top-up and clear on account change", () => {
+  const meter = fakeMeter();
+  const root = { querySelectorAll: () => [meter], matches: () => false };
+  const usage = { budget: 15000, spent: 3.5, held: 0 };
+  const detail = meter.querySelector("[data-ai-usage-reset]");
+  paintAiUsageMeters({ ...usage, cache: { generated: 67, reused: 33.5 } }, root);
+  assert.equal(detail.hidden, false);
+  assert.match(detail.textContent, /All time.*Generated: 67.*Reused: 33\.5.*50% off/);
+  assert.equal(meter.querySelector("[data-ai-usage-figures]").textContent, "3.5 used · 14,996.5 left");
+  for (const cache of [null, { generated: 0, reused: 0 }, { generated: 4, reused: -1 }]) {
+    paintAiUsageMeters({ ...usage, cache }, root);
+    assert.equal(detail.textContent, "");
+    assert.equal(detail.hidden, true);
+  }
 });
 
 test("paint writes the figures and hides when usage is null", () => {

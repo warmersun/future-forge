@@ -18,6 +18,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 */
 
 import { defineConfig } from "@neon/config/v1";
+import { cacheDeploymentEnv } from "./portal/functions/ai-cache-env.ts";
 
 // Production portal Function on proud-hill-53375382/main only. Deploy with
 // --config neon.portal.ts; the default neon.ts also declares a dev smoke Function.
@@ -26,6 +27,7 @@ export default defineConfig({
   buckets: {
     assets: { access: "private" },
     quests: { access: "private" },
+    "ai-cache": { access: "private" },
   },
   functions: {
     cloudapi: {
@@ -33,6 +35,7 @@ export default defineConfig({
       source: "portal/functions/cloud-api-entry.mjs",
       externalPackages: ["sharp"],
       env: {
+        ...cacheDeploymentEnv(process.env),
         FF_QUESTS_BUCKET: "quests",
         FF_PREDICTION_BANK_ROOT: "https://warmersun.com/predictions/",
         FF_PORTAL_UI_URL: "https://warmersun.com/portal/",

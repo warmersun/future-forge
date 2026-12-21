@@ -565,6 +565,7 @@ export class RoomManager {
       (room.mp ? activeSeatId(room.mp) : null) || mp?.activeSeatId || null;
     return {
       simVersion: room.simVersion,
+      runGeneration: room.runGeneration || 0,
       code: room.code,
       settings: { ...room.settings },
       players: publicPlayers(room),
@@ -836,6 +837,7 @@ export class RoomManager {
       if (!started.ok) return { ok: false, error: started.error || "start_failed" };
 
       room.mp = started.session;
+      room.cacheSeats = Object.freeze([...room.mp.seatOrder]);
       room.runGeneration = (room.runGeneration || 0) + 1;
       room.simVersion = room.mp.version || 1;
       room.nextQuestChooserId = null;
@@ -1171,6 +1173,7 @@ export class RoomManager {
         messages,
         clientSessionId: payload.clientSessionId || null,
         context: buildRoomAiContext(room, player, payload),
+        ...(payload.contentRequest ? { contentRequest: payload.contentRequest } : {}),
         clerkUserId: player.clerkUserId || null,
         quotaGrant: player.quotaGrant || null,
         requestId: clientActionId,

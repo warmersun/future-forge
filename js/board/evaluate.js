@@ -25,9 +25,9 @@ export { clampPathwayScore };
 
 import { worseLevel } from "../sim/deploy.js";
 
-import { ingredientGroups, isImpactRolePending, pathwayContentFingerprint as modelFingerprint, pathwayForIngredientIds, composePathwayHow, effectiveTiming } from "../board/pathway-model.js?v=futurist-2";
+import { ingredientGroups, isImpactRolePending, pathwayContentFingerprint as modelFingerprint, pathwayForIngredientIds, composePathwayHow, effectiveTiming } from "../board/pathway-model.js?v=deals-1";
 
-import { TILE_KIND, isBoardEntryPlaced, PATHWAY_TEXT_MAX } from "./board-state.js?v=plain-1";
+import { TILE_KIND, isBoardEntryPlaced, PATHWAY_TEXT_MAX } from "./board-state.js?v=deals-1";
 
 import { crisisRoleKeys, emptyCrisisDelta, emptyCrisisReasons, clipCrisisReason, crisisDeltaValues, crisisDeltaReasons, parseStance, applyIndependentBuyInClamp, PERSONAL_CRISIS_ROLES } from "./crisis-delta.js?v=crisis-role-3";
 

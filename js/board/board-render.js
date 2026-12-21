@@ -28,7 +28,7 @@ import { GENERAL_CAPABILITY_ID, buildModalUseCases } from "../ontology/index.js"
 import { buildFamilyCatalog, familyForTechId } from "../ontology/tech-families.js";
 import { SUPERHERO_DOMAINS, superpowerForTech, superheroForTech } from "../superpowers.js";
 import { RULE_KIND_LABELS } from "../sim/policy-rules.js";
-import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js";
+import { WORKBENCH_FLOWS, stepsForWorkbenchFlow } from "./workbench-methods.js?v=deals-1";
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -2756,7 +2756,9 @@ function renderWorkbenchIdeaCard(idea, wb, pathways = [], decisionsApiOnly = fal
     ? `<img class="wb-idea-art" src="${escapeHtml(idea.artUrl)}" alt="" loading="lazy" draggable="false" />`
     : idea.artPending
       ? `<div class="wb-idea-thumb-shimmer" title="Visualizing idea…"><span>🎨</span></div>`
-      : `<div class="wb-idea-thumb-fallback is-${escapeHtml(normalizeWorld(idea.world))}" aria-hidden="true">${worldIconSvg(idea.world)}</div>`;
+      : idea.itemRef
+        ? `<button type="button" class="ontology-link-btn" data-action="wb-retry-art" data-idea-id="${escapeHtml(idea.id)}">Retry picture</button>`
+        : `<div class="wb-idea-thumb-fallback is-${escapeHtml(normalizeWorld(idea.world))}" aria-hidden="true">${worldIconSvg(idea.world)}</div>`;
 
   const metaBadges = [
     idea.hasSynergy ? `<span class="ontology-badge is-conv">⚡ ×1.25</span>` : "",
@@ -2966,7 +2968,7 @@ function renderWorkbenchDefineStep(wb, decisionsApiOnly = false) {
             Boolean(activeBrief) &&
             activeBrief.toLowerCase() === String(item.howText || "").trim().toLowerCase();
           return `<div class="wb-hmw-card${isChosen ? " is-on" : ""}">
-            <button type="button" class="wb-hmw-option${isChosen ? " is-on" : ""}" data-action="wb-pick-hmw" data-hmw="${escapeHtml(item.howText)}" aria-pressed="${isChosen ? "true" : "false"}">
+            <button type="button" class="wb-hmw-option${isChosen ? " is-on" : ""}" data-action="wb-pick-hmw" data-hmw="${escapeHtml(item.howText)}" data-hmw-id="${escapeHtml(item.id || "")}" aria-pressed="${isChosen ? "true" : "false"}">
               <div class="wb-hmw-head">
                 <span class="wb-hmw-tag">${escapeHtml(item.tag || "How Might We")}</span>
                 <span class="wb-hmw-check" aria-hidden="true">${isChosen ? "✓ Selected" : "+ Select"}</span>

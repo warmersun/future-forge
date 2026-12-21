@@ -1151,6 +1151,15 @@ describe("fact-check-argument", () => {
 });
 
 describe("workbench-lens fast-eval", () => {
+  it("passes private use cases, guidance and unbound intent into both brainstorm prompts", () => {
+    const inputs = { useCaseHint: "Tide measurements", useCaseIds: ["tide"], problemFirst: true, unboundRemix: true };
+    const payload = buildFastPayload("workbench-lens", { method: "sit", ...inputs });
+    for (const [key, value] of Object.entries(inputs)) assert.deepEqual(payload[key], value);
+    const sparks = buildFastPayload("idea-sparks", { guidance: "Help the pier crew", stakeholder: "Crew", crisisMeters: [{ label: "Delay" }] });
+    assert.equal(sparks.guidance, "Help the pier crew");
+    assert.equal(sparks.stakeholder, "Crew");
+    assert.equal(sparks.crisisMeters[0].label, "Delay");
+  });
   it("builds lean structured payloads and sanitizes or falls back cleanly", () => {
     assert.equal(isFastEvalMode("workbench-lens"), true);
     const payload = buildFastPayload("workbench-lens", {
@@ -1534,6 +1543,8 @@ describe("Considerations grounding parity", () => {
 
   it("passes activeConsiderations to Challenger, Workbench, and Spark modes while keeping judge-contribution/assess-plain clean", () => {
     const ctx = {
+      method: "seed",
+      techIds: ["ai"],
       year: 2027,
       place: "Harbor Town",
       focusTechId: "ai",

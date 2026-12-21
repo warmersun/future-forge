@@ -24,6 +24,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { TECHS } from "../data.js";
+import { ideaItemRef } from "../idea-cards.js?v=deals-1";
 import { semanticDigest } from "../semantic-digest.js";
 import { scenarioMilestones } from "../ontology/index.js";
 import { collectorInventionIsFree } from "../ontology/collector-ontology.js";
@@ -75,6 +76,27 @@ export function createPathwayBoard(opts = {}) {
 
 function clone(board) {
   return structuredClone(board);
+}
+
+// Projection never copies an envelope or authorization data onto the board.
+export function ideaProvenance(row) {
+  const itemRef = ideaItemRef(row?.itemRef);
+  if (!itemRef) return row?.sharedArt ? { sharedArt: true } : {};
+  // Only Workbench solutions may become a shared SIT/SCAMPER seed. Sparks
+  // and Wish First also have receipt art, but are not remix parents.
+  const workbenchItem = row.workbenchItem === true ||
+    (row.author === "ai" && ["seed", "sit", "scamper"].includes(row.method));
+  return workbenchItem ? { itemRef, workbenchItem: true } : { itemRef };
+}
+
+export function detachIdeaSource(row) {
+  if (!row.itemRef && !row.sharedArt) return;
+  delete row.itemRef;
+  delete row.sharedArt;
+  delete row.workbenchItem;
+  row.artUrl = null;
+  row.artPending = false;
+  row.artId = null;
 }
 
 function bump(board) {
@@ -1025,6 +1047,7 @@ function ingredientFrom(next, partial, useCases, pathwayId = null) {
     howText: String(partial.howText || first?.blurb || "").slice(0, 4000),
     world: worldOf(partial.world || first?.world, defaultWorld),
     artUrl: partial.artUrl || null,
+    ...ideaProvenance(partial),
     artId: partial.artId ? String(partial.artId).slice(0, 140) : null,
     imagePrompt: partial.imagePrompt ? String(partial.imagePrompt).slice(0, 400) : "",
     artPending: Boolean(partial.artPending),
@@ -1511,6 +1534,7 @@ export function setPathwayHow(board, pathwayId, text, { preserveIngredients = fa
   if (!pathway) return next;
   const trimmed = String(text || "").slice(0, 4000);
   if (!preserveIngredients && pathway.ingredients.length === 1 && !pathway.customHow) {
+    detachIdeaSource(pathway.ingredients[0]);
     pathway.ingredients[0].howText = trimmed;
   } else {
     pathway.customHow = trimmed;
@@ -1562,6 +1586,7 @@ export function setIngredientHow(board, pathwayId, ingredientId, text) {
   const next = clone(board);
   const ing = next.pathways[pathwayId]?.ingredients?.find((row) => row.id === ingredientId);
   if (!ing) return next;
+  detachIdeaSource(ing);
   ing.howText = String(text || "").slice(0, 4000);
   return bump(next);
 }
@@ -1690,6 +1715,7 @@ export function commitProposedIngredientTech(board, pathwayId, ingredientId, ove
   if (!targetTechId) return { board: next, ok: false, techId: null };
 
   ensureTrackInPlace(next, targetTechId);
+  detachIdeaSource(ing);
   ing.techId = targetTechId;
   ing.proposedTechId = null;
   ing.techStatus = "committed";
@@ -2279,6 +2305,7 @@ export function migrateToPathwayBoard(legacy) {
         howText: String(tile.howText || "").slice(0, 4000),
         world: worldOf(tile.polarity === "curve" ? "plain" : tile.polarity, tile.techId ? "bits" : "plain"),
         artUrl: tile.artUrl || null,
+        ...ideaProvenance(tile),
         artId: tile.artId || null,
         imagePrompt: String(tile.imagePrompt || "").slice(0, 400),
         artPending: false,
@@ -2392,6 +2419,7 @@ export function projectToTiles(board) {
         name: ing.title,
         howText: ing.howText,
         artUrl: ing.artUrl || null,
+        ...ideaProvenance(ing),
         artId: ing.artId || null,
         timingLevel: ingEarly ? "red" : ing.timingLevel,
         timingReason: ingEarly ? pwTiming.timingReason : ing.timingReason,

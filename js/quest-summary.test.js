@@ -24,10 +24,22 @@ import {
   SUMMARY_LOADING_COPY,
   clipSummary,
   paintMissionSummary,
+  ensureQuestSummary,
   isThemeWordLede,
 } from "./quest-summary.js";
 
 describe("quest-summary", () => {
+  it("keeps in-flight summaries scoped to one purchase and rejects stale paints", async () => {
+    const el = { classList: { add() {}, remove() {} }, setAttribute() {}, removeAttribute() {} };
+    let calls = 0;
+    const read = async () => ({ summary: `Job ${++calls}` });
+    const a = ensureQuestSummary({ id: "q" }, el, read, "seat-a");
+    const b = ensureQuestSummary({ id: "q" }, el, read, "seat-b");
+    const c = ensureQuestSummary({ id: "q" }, el, read, "seat-b");
+    assert.deepEqual(await Promise.all([a, b, c]), ["", "Job 2", "Job 2"]);
+    assert.equal(el.textContent, "Job 2");
+    assert.equal(calls, 2);
+  });
   it("clips to SUMMARY_CAP", () => {
     assert.equal(clipSummary("  hi  "), "hi");
     assert.equal(clipSummary("x".repeat(SUMMARY_CAP + 10)).length, SUMMARY_CAP);

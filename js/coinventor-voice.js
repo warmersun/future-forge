@@ -25,7 +25,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 import { getClientSessionId } from "./client-session.js";
 import { apiFetch, isClerkReady, isClerkSignedIn, openCloudSignIn, shouldPromptCloudSignIn } from "./auth.js";
-import { notifyQuotaDepleted } from "./ai-usage.js";
+import { notifyQuotaDepleted } from "./ai-usage.js?v=deals-2";
 import { stopReadAloud } from "./read-aloud.js";
 import {
   resampleFloat32,

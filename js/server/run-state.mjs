@@ -22,6 +22,7 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import { sanitizeQuestId } from "./cloud-save.mjs";
+import { MAX_SAVED_SERIES, sanitizeDealState, itemFields } from "../ai-deal-state.js";
 import { boardForWire } from "../board/board-state.js";
 import { parseCompanion } from "../companion.js";
 import { BANK_PIN_MAX_BYTES, isRefId } from "../companion-context.js";
@@ -188,7 +189,9 @@ function sanitizePinnedBank(raw) {
 export function sanitizePlay(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const sideTab = raw.sideTab === "coinventor" ? "coinventor" : "vision";
+  const aiDeals = sanitizeDealState(raw.aiDeals);
   const play = {
+    ...(aiDeals ? { aiDeals } : {}),
     inventionName: clipStr(raw.inventionName, 200),
     inventionHow: clipStr(raw.inventionHow, PLAY_STRING_MAX),
     inventionImpact: clipStr(raw.inventionImpact, PLAY_STRING_MAX),
@@ -390,6 +393,7 @@ function sanitizeWorkbenchIdea(raw, idx) {
   const args = sanitizeWorkbenchArguments(raw.arguments);
   return {
     id,
+    ...itemFields(raw.itemRef),
     method: ["seed", "sit", "scamper"].includes(raw.method) ? raw.method : "seed",
     lens: clipStr(raw.lens || "seed", 40),
     lensLabel: clipStr(raw.lensLabel || "Idea", 64),
@@ -454,6 +458,7 @@ function sanitizeWorkbench(raw) {
         .filter((c) => c && typeof c === "object" && c.id && c.title)
         .map((c) => ({
           id: clipStr(c.id, 80),
+          ...itemFields(c.itemRef),
           badge: clipStr(c.badge || "Field note", 40),
           title: clipStr(c.title, 140),
           detail: clipStr(c.detail || "", 260),
@@ -465,6 +470,7 @@ function sanitizeWorkbench(raw) {
         .filter((o) => o && typeof o === "object" && o.howText)
         .map((o) => ({
           id: clipStr(o.id || "", 80),
+          ...itemFields(o.itemRef),
           tag: clipStr(o.tag || "How Might We", 40),
           howText: clipStr(o.howText, 280),
         }))
@@ -495,6 +501,7 @@ function sanitizeWorkbench(raw) {
       ? raw.dismissedHmwKeys.map((x) => clipStr(x, 280)).filter(Boolean).slice(0, 24)
       : [],
     hmwBrief: clipStr(raw.hmwBrief, 280),
+    ...itemFields(raw.hmwBriefRef, "hmwBriefRef"),
     hmwLocked: Boolean(raw.hmwLocked),
     scarcityFocus: clipStr(raw.scarcityFocus, 140),
     activeMethod: ["seed", "sit", "scamper"].includes(raw.activeMethod) ? raw.activeMethod : "seed",
@@ -530,6 +537,7 @@ function sanitizeIdeaCache(raw) {
       if (looksInline(imagePrompt) || imagePrompt.includes("data:image")) imagePrompt = "";
       ideas.push({
         id: clipStr(item.id, 80) || `idea-${ideas.length}`,
+        ...itemFields(item.itemRef),
         title,
         blurb: clipStr(item.blurb || insert, 160),
         insertText: insert,
@@ -603,6 +611,7 @@ export function sanitizeChats(raw) {
  */
 export function parseRunStateBody(body) {
   const src = body && typeof body === "object" ? body : {};
+  if (src.play?.aiDeals?.series?.length > MAX_SAVED_SERIES) return { ok: false, error: "too_large" };
   // A previously failed snapshot is not a fresh legacy game. Keep its failure
   // explicit rather than dropping the marker and allowing a default calendar.
   const savedWorld = validateContinueWorld(src);
@@ -612,7 +621,7 @@ export function parseRunStateBody(body) {
   let board = src.board && typeof src.board === "object" ? src.board : null;
   if (board) {
     try {
-      board = boardForWire(board);
+      board = boardForWire(board, { privateSave: true });
     } catch {
       board = null;
     }

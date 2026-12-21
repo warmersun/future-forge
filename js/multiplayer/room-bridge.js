@@ -26,15 +26,15 @@ import { cloneMission } from "../sim/state.js";
 import { emptyRunWorld } from "../sim/run-world.js";
 import { clonePressure } from "../sim/pressure.js";
 import { cloneRules } from "../sim/policy-rules.js";
-import { inventYear, inventWaits } from "../sim/mp-session.js?v=crisis-role-3";
-import { preferIncomingPathwayBoard, mergeBoardArt } from "../board/board-state.js?v=plain-1";
+import { inventYear, inventWaits } from "../sim/mp-session.js?v=deals-2";
+import { preferIncomingPathwayBoard, mergeBoardArt } from "../board/board-state.js?v=deals-1";
 import {
   deriveInventPhase,
   inventPhaseToUiPhase,
   isInventContentFrozen,
   allowedActions,
 } from "../sim/invent-phase.js";
-import { inventToSoloDeployStage, soloToInventDeployStage } from "./hotseat-bridge.js?v=crisis-role-3";
+import { inventToSoloDeployStage, soloToInventDeployStage } from "./hotseat-bridge.js?v=deals-2";
 
 /**
  * @returns {object} bridge API

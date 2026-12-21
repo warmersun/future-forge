@@ -24,6 +24,7 @@ import {
   quotaKindForRoute,
   reserveCloudQuota,
   reserveCloudQuotaForUser,
+  settleCloudQuota,
   settleCloudQuotaReliable,
   withCloudQuota,
   applyQuotaFailure,
@@ -286,6 +287,51 @@ describe("cloud quota client", () => {
     await applyQuotaFailure(async () => {
       throw new Error("should not settle");
     }, { quotaOutcome: "retain" });
+  });
+
+  it("preserves only confirmed settlement evidence on retry, not in the result", async () => {
+    let attempts = 0;
+    const env = { FF_CLOUD_AI: "1", FF_PORTAL_URL: "https://portal.example", FF_API_SECRET: "s" };
+    const out = await withCloudQuota({
+      reserve: async () => ({ ok: true, reservationId: "r", userId: "user_1", settleToken: "tok" }),
+      call: async () => ({ cards: [] }), measure: () => ({ inputTokens: 10, outputTokens: 11 }),
+      settle: (reservationId, measure) => settleCloudQuotaReliable({ reservationId, ...measure, env,
+        fetchImpl: async () => {
+          if (++attempts === 1) throw new Error("reply lost");
+          return Response.json({ ok: true, actualMicro: 7, verified: true, idempotent: true, settleToken: "private" });
+        } }),
+    });
+    assert.equal(attempts, 2);
+    assert.deepEqual(out.result, { cards: [] });
+    assert.deepEqual(out.settlement, { ok: true, actualMicro: 7, verified: true, idempotent: true });
+    for (const actualMicro of [null, undefined, -1, 0.5, "0", Number.MAX_SAFE_INTEGER + 1, 0]) {
+      const result = await settleCloudQuotaReliable({ env, reservationId: "r", userId: "user_1", settleToken: "tok",
+        fetchImpl: async () => Response.json({ ok: true, actualMicro, verified: true }) });
+      assert.equal(result.verified, actualMicro === 0);
+      assert.equal(result.actualMicro, actualMicro === 0 ? 0 : null);
+    }
+  });
+
+  it("does not trust a partial or duplicate-key settlement as verified pricing evidence", async () => {
+    const env = { FF_CLOUD_AI: "1", FF_PORTAL_URL: "https://portal.example", FF_API_SECRET: "fixture" };
+    for (const reply of [new Response('{"ok":true,"verified":false,"veri\\u0066ied":true,"actualMicro":7}'),
+      Response.json({ ok: true, verified: true, actualMicro: 7 }, { status: 206 })]) {
+      const settlement = await settleCloudQuota({ env, reservationId: "r", userId: "user_1", settleToken: "tok",
+        fetchImpl: async () => reply });
+      assert.equal(settlement.ok, false);
+    }
+  });
+
+  it("does not release an ambiguous charge on a thrown settlement", async () => {
+    const requests = [];
+    const out = await withCloudQuota({
+      reserve: async () => ({ ok: true, reservationId: "r", userId: "user_1", settleToken: "tok" }),
+      call: async () => ({}), measure: () => ({ bill: true }),
+      settle: async (_, measure) => { requests.push(measure); throw new Error("lost reply"); },
+    });
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].bill, true);
+    assert.equal(out.settlement.verified, false);
   });
 
   it("retries a failed settle and then succeeds", async () => {

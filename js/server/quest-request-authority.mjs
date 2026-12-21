@@ -19,12 +19,21 @@ along with Future Forge. If not, see <https://www.gnu.org/licenses/>.
 
 /** Async request authority. Identity/entitlement are server inputs, never body fields. */
 import { parsePackageRef } from "./package-paths.mjs";
-import { applyAuthoritativeContext } from "./quest-world-context.mjs";
+import { applyAuthoritativeContext, privateIdeationInputs } from "./quest-world-context.mjs";
 import { questIdFromContext, questReadDecision } from "./cloud-gate.mjs";
 import { createRunWorld } from "../sim/run-world.js";
 
 const deny = (code, status = 403) => ({ ok: false, code, error: code, status });
 const same = (a, b) => a && b && a.packageId === b.packageId && a.revision === b.revision && a.questId === b.questId;
+
+// The game replaces body.context after authorization. Preserve the original
+// selectors separately: absence after projection is not evidence of no edits.
+const requestedContexts = new WeakMap();
+function rememberContext(guarded, original) {
+  if (guarded.ok) requestedContexts.set(guarded, original);
+  return guarded;
+}
+export const originalQuestContext = guarded => requestedContexts.get(guarded);
 export function packageRefFromRun(row) {
   return parsePackageRef(row?.packageRef || (row?.package_id ? {
     packageId: row.package_id, revision: row.package_revision, questId: row.package_quest_id,
@@ -156,13 +165,13 @@ export function createQuestRequestAuthority({ loadCatalog, resolvePackage, loadR
           if (!ref) return deny("package_integrity_failed", 409);
         }
       }
-      if (!ref) return { ok: true, body };
+      if (!ref) return rememberContext({ ok: true, body }, context);
       if (typeof resolvePackage !== "function") return deny("package_revision_unavailable", 409);
       const resolved = await resolvePackage(ref, { identity, entitled });
       if (!resolved?.ok) return deny(resolved?.code || "package_revision_unavailable", resolved?.status || 409);
       const guarded = applyAuthoritativeContext({ ...body, context: { ...context, packageRef: ref } }, () => resolved);
       if (guarded.ok && runId) guarded.body.context.runId = runId;
-      return guarded;
+      return rememberContext(guarded, context);
     } catch { return deny("package_authority_unavailable", 503); }
   };
 }
@@ -173,11 +182,14 @@ export function createQuestRequestAuthority({ loadCatalog, resolvePackage, loadR
  */
 const FORWARDED_PLAYER_KEYS = ["claim", "assessments", "acceptedArguments", "workshop"];
 
-function restoreForwardedPlayerFields(context, client) {
+function restoreForwardedPlayerFields(context, client, mode) {
   if (!context || typeof context !== "object") return context;
   const src = client && typeof client === "object" ? client : {};
   for (const key of FORWARDED_PLAYER_KEYS) {
     if (context[key] === undefined && src[key] !== undefined) context[key] = src[key];
+  }
+  for (const [key, value] of Object.entries(privateIdeationInputs(mode, src))) {
+    if (context[key] === undefined) context[key] = value;
   }
   return context;
 }
@@ -210,10 +222,10 @@ export function createPortalQuestRequestAuthority({ origin, fetchImpl = fetch } 
       if (!response.ok || !result?.ok) return deny(result?.error || "package_authority_unavailable", response.status || 503);
       if (!result.context || typeof result.context !== "object") return deny("package_authority_unavailable", 503);
       const client = body?.context && typeof body.context === "object" ? body.context : {};
-      return {
+      return rememberContext({
         ok: true,
-        body: { ...body, context: restoreForwardedPlayerFields(result.context, client) },
-      };
+        body: { ...body, context: restoreForwardedPlayerFields(result.context, client, body.mode) },
+      }, client);
     } catch { return deny("package_authority_unavailable", 503); }
   };
 }

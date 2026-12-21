@@ -119,7 +119,7 @@ The `cloudapi` function acts as the unified API gateway for Warmer Sun Cloud. It
 
 ##### 2. Account & Collector Cards (`portal/functions/account-routes.mjs`)
 - `GET /api/me`  
-  Returns learner identity, account standing, active Content subscription status, and hosted AI `usage` (`budget`, `spent`, `held`, `remaining`, `periodEnd`, `topUpUrl`). Signed-in accounts start with `remaining: 0` until a $20 Stripe top-up resets usage to 15,000 points.
+  Returns learner identity, account standing, active Content subscription status, and hosted AI `usage` (`budget`, `spent`, `held`, `remaining`, `periodEnd`, `topUpUrl`). Signed-in accounts start with `remaining: 0` until a $20 Stripe top-up adds 15,000 points.
 - `GET /api/me/cards`  
   Returns the list of collector cards unlocked and claimed by the learner.
 - `POST /api/me/cards/:id/collect`  
@@ -179,7 +179,7 @@ The `cloudapi` function acts as the unified API gateway for Warmer Sun Cloud. It
 - `POST /api/webhooks/clerk`  
   Svix-verified webhook endpoint listening for Clerk user and billing events (`subscription.created`, `subscription.updated`, `subscription.deleted`, `user.deleted`).
 - `POST /api/webhooks/stripe`  
-  Stripe-verified webhook endpoint listening for Stripe Payment Link events (`checkout.session.completed`, `checkout.session.async_payment_succeeded`) to reset the user's hosted AI usage to 15,000 points.
+  Stripe-verified webhook endpoint listening for Stripe Payment Link events (`checkout.session.completed`, `checkout.session.async_payment_succeeded`) to add 15,000 points to the user's hosted AI balance.
 
 ---
 
@@ -271,11 +271,11 @@ This section details all environment variables required for each running applica
 | `FF_GAME_DEVICE_ORIGINS` | Optional | `https://ff.warmersun.com` | Comma-separated list of additional game origins allowed for device handshake CORS (loopbacks and LAN IPs are allowed automatically). | Add `https://ff.warmersun.com` and any custom Tailscale Funnel origins. |
 | `FF_ALLOW_LAN_ORIGINS` | Optional | `1` | Controls whether private LAN origins (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x`) are allowed for device handshake CORS. Default `1` (allowed); set to `0` to forbid. | Operator preference. Default is `1`. |
 | `FF_CONTENT_PLAN_SLUGS` | **Required** | `content` | Comma-separated list of Clerk subscription plan slugs eligible to unlock paid catalog quests (`access: "paid"`). | Matches the Content plan slug in **Clerk Dashboard** &rarr; **Billing** &rarr; **Plans** (`content`, $48 USD/month or $480 USD/year). The public site marks this subscription coming later. |
-| `FF_STRIPE_TOPUP_URL` | **Required** for Top-Ups | `https://buy.stripe.com/...` | Stripe Payment Link URL for purchasing a $20 hosted AI usage reset (15,000 points). The backend appends `?client_reference_id=<clerk_user_id>`. | **Stripe Dashboard** &rarr; **Payment Links** &rarr; Copy Link URL. |
+| `FF_STRIPE_TOPUP_URL` | **Required** for Top-Ups | `https://buy.stripe.com/...` | Stripe Payment Link URL for purchasing a $20 hosted AI top-up (15,000 points). The backend appends `?client_reference_id=<clerk_user_id>`. | **Stripe Dashboard** &rarr; **Payment Links** &rarr; Copy Link URL. |
 | `FF_STRIPE_TOPUP_LINK_ID` | **Required** for Top-Ups | `plink_...` | Payment Link id the webhook must see on `checkout.session.payment_link` before it grants points. A Checkout that is not this link is ignored. | **Stripe Dashboard** &rarr; **Payment Links** &rarr; open the link &rarr; the id in the dashboard URL (`plink_...`). |
 | `FF_STRIPE_PRICE_ID` | Optional | `price_...` | When set, the session must also list this price. Use it with the link id. A price id alone works only when the webhook payload includes line items. | **Stripe Dashboard** &rarr; **Product catalog** &rarr; the $20 price id. |
 | `STRIPE_WEBHOOK_SECRET` | **Required** for Top-Ups | `whsec_...` | Stripe webhook signing secret for verifying inbound payment events at `/api/webhooks/stripe`. | **Stripe Dashboard** &rarr; **Developers** &rarr; **Webhooks** &rarr; Select Endpoint (`https://cloud.warmersun.com/api/webhooks/stripe`) &rarr; **Signing secret**. |
-| `FF_CLOUD_AI_BUDGET` | **Required** | `15000` | Points granted per $20 top-up (usage reset). | Defined by operator pricing model (default `15000` points). |
+| `FF_CLOUD_AI_BUDGET` | **Required** | `15000` | Points granted per $20 top-up (additive). | Defined by operator pricing model (default `15000` points). |
 | `FF_QUOTA_TEXT_IN_PER_KTOK` | **Required** | `2` | Quota points charged per 1,000 prompt input tokens. | Operator policy (see `.env.portal.example`). Default `2`. |
 | `FF_QUOTA_TEXT_OUT_PER_KTOK` | **Required** | `6` | Quota points charged per 1,000 generated output tokens. | Operator policy (see `.env.portal.example`). Default `6`. |
 | `FF_QUOTA_TEXT_HOLD` | **Required** | `20` | Headroom hold points temporarily reserved while awaiting text generation stream. | Operator policy. Default `20`. |
@@ -324,6 +324,39 @@ Production is not a home laptop behind a Cloudflare Tunnel, and it is not a Rend
 
 ---
 
+<a id="shared-ai-cache"></a>
+### 3.6. Shared AI cache (hosted only, default off)
+
+On an approved isolated branch, apply `js/server/db/024_ai_cache_pricing.sql` then `025_shared_ai_cache.sql` and provision the private `ai-cache` bucket separately from `quests` and `assets`. Verify both portal implementations, game and account displays understand half-points before enabling purchases. Test concurrent fills, object read-back, denied access, receipt replay, top-ups and Continue before enabling each operation. [Pricing](warmer-sun-cloud.md#B2): generation pays the normal settled amount; a new reuse pays exactly half per result. Top-ups preserve half-point balances and holds. Never retry a denied purchase as a paid fill.
+
+Set `FF_AI_CACHE_MODE` on the hosted game and portal: `off` disables sharing, `observe` measures eligibility without selling results, `read` permits **new discounted purchases** and replays but no fills, and `fill` also permits generation. Use a comma-separated `FF_AI_CACHE_OPERATIONS` allowlist and a dedicated server-only `FF_AI_CACHE_SECRET` on the game and on the portal for `read`/`fill`. Keep database and storage access on the portal side. Never put credentials or signed URLs in client configuration, command arguments or logs.
+
+**Billing safeguards.** Solo purchases wait for a Cloud run verified against the signed-in account and Quest. A restored browser cursor cannot move a receipt between runs. An explicit provider authentication denial releases the hold. If publishing a paid result fails twice, the slot stays unavailable for reconciliation rather than triggering another paid generation. Check `stuck` and `reconcile` before intervening; a missing publication is different from a missing object on an existing version.
+
+**Operator checks.** Verify the branch first. Inject `DATABASE_URL` into a trusted operator environment; `orphans` and `repair` also need the matching branch's S3 settings above. Use a read-only role for reports. `SCOPE` below is the exact `ai_cache_slots.quest_scope` digest (64 lowercase hex characters), not a Quest name or slot key. Omit `--scope` to report on all scopes in this branch.
+
+```sh
+node scripts/ai-cache-maintenance.mjs counts --scope "$SCOPE"
+node scripts/ai-cache-maintenance.mjs stuck --scope "$SCOPE"
+node scripts/ai-cache-maintenance.mjs reconcile --scope "$SCOPE"
+node scripts/ai-cache-maintenance.mjs orphans
+```
+
+`counts` includes blocked versions; a ready pointer alone does not mean deliverable. `stuck` shows the oldest 100 expired or uncertain attempts and the total. `reconcile` compares settlements, versions and receipts, not lifetime charges against the current balance. Investigate discrepancies before retrying: unpublished settlements can include paid collisions or work in flight; account deletion can remove private owners and receipts. `orphans` counts unreferenced `v1/` uploads across the bucket, excluding pending and uncertain work. These reports never release attempts, adjust credits or delete data.
+
+**Missing illustration.** Drain the affected scope. If you have an exact backup, use `node scripts/ai-cache-maintenance.mjs repair --version "$VERSION_ID" --confirm < "$BACKUP_FILE"` with the affected `ai_cache_versions.version_id`. This checks for a missing key, verifies the bytes against the stored digest, conditionally creates that one object and reads it back. It never calls a model, overwrites an existing object or changes a receipt. If storage is unavailable, the object is corrupt, or no matching backup exists, keep the image unavailable and investigate rather than billing again.
+
+**Rollback.** Remove the affected operations on both services or set both to `off` if authorization is suspect. Restart/redeploy with the changed configuration. Drain outstanding fills; reconcile ambiguous charges. To block **all existing versions** in one compromised scope, review scoped counts first, then use an authorized write role:
+
+```sh
+node scripts/ai-cache-maintenance.mjs block --scope "$SCOPE" --confirm
+node scripts/ai-cache-maintenance.mjs counts --scope "$SCOPE"
+```
+
+The block also prevents delivery through dependent versions, including on resume. It is not a ban on future fills: keep the operation disabled until corrected. Preserve tables, bucket, receipts, holds and saves. Never roll back to a ledger that ignores `spent_half`.
+
+---
+
 ## 4. Clerk Dashboard Configuration Checklist
 
 To allow players to sign in, purchase subscriptions, and sync accounts across both the hosted app (`ff.warmersun.com`) and portal (`warmersun.com/portal/`), configure the following in the **[Clerk Dashboard](https://dashboard.clerk.com/)**:
@@ -356,7 +389,7 @@ In **Clerk Dashboard** &rarr; **Configure** &rarr; **Billing**:
   *(The Hosted4U / `cloud` subscription plan has been retired in favor of Stripe top-ups. The backend ignores Clerk's built-in `free_user` plan and normalizes paid Clerk subscriptions to `content`.)*
 
 In **Stripe Dashboard**:
-- **Payment Link**: Create a one-time payment product for **$20 USD** (15,000 points usage reset) and create a Payment Link. Set its URL as `FF_STRIPE_TOPUP_URL` and its id (`plink_...`) as `FF_STRIPE_TOPUP_LINK_ID` on `cloudapi`. The webhook grants points only when the session is paid, `amount_total` is 2000 USD cents, and `payment_link` is that id.
+- **Payment Link**: Create a one-time payment product for **$20 USD** (15,000 additional points) and create a Payment Link. Set its URL as `FF_STRIPE_TOPUP_URL` and its id (`plink_...`) as `FF_STRIPE_TOPUP_LINK_ID` on `cloudapi`. The webhook grants points only when the session is paid, `amount_total` is 2000 USD cents, and `payment_link` is that id.
 - **Webhook**: Add an endpoint at `https://cloud.warmersun.com/api/webhooks/stripe` subscribed to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Set its signing secret as `STRIPE_WEBHOOK_SECRET` on `cloudapi`.
 
 ### 4.4. Read-Only Remote MCP Server (`https://cloud.warmersun.com/mcp`)

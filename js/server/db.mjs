@@ -27,7 +27,7 @@ import path from "node:path";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
-import { applyStripeUsageReset, chargeMicro } from "./ai-quota.mjs";
+import { applyStripeUsageReset, expireQuotaHolds, quotaBalance, settleLockedReservation, withLockedReservation } from "./ai-quota.mjs";
 import { normalizeClerkUserId } from "./clerk-auth.mjs";
 import {
   sanitizeSolvedIds,
@@ -1201,16 +1201,6 @@ export async function putRunState(clerkUserId, state, authority = {}) {
   return { skipped: false, stored: true };
 }
 
-const QUOTA_HOLD_STALE = "2 hours";
-/** Settled tickets stay this long so a lost settle response can still retry. */
-const QUOTA_SETTLED_KEEP = "1 day";
-
-function microInt(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n) || n <= 0) return 0;
-  return Math.floor(n);
-}
-
 /**
  * @param {{ userId: string, planSlug?: string|null, status?: string, periodStart?: string|Date|null, periodEnd?: string|Date|null }} row
  */
@@ -1252,11 +1242,10 @@ export async function getSubscription(clerkUserId) {
  * Lock a period row and take a hold. quoteHold(remainingMicro) => hold micro.
  * @param {object} input
  */
-export async function reserveAiBudget(input) {
-  const db = getPool();
+export async function reserveAiBudget(input, db = getPool()) {
   const uid = normalizeClerkUserId(input?.userId);
   if (!db || !uid) return { ok: false, status: 503, error: "quota_unavailable" };
-  const budget = microInt(input.budgetMicro);
+  const budget = input.budgetMicro ?? 0;
   const periodStart = input.periodStart;
   const kind = String(input.kind || "");
   if (!periodStart || typeof input.quoteHold !== "function") {
@@ -1265,44 +1254,9 @@ export async function reserveAiBudget(input) {
   const client = await db.connect();
   try {
     await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [uid]);
     await ensureUser(uid, client);
-    const stale = await client.query(
-      `UPDATE ai_quota_reservations
-       SET settled = true, settled_points = held_points
-       WHERE clerk_user_id = $1 AND settled = false
-         AND created_at < now() - interval '${QUOTA_HOLD_STALE}'
-       RETURNING held_points, period_start`,
-      [uid]
-    );
-    for (const row of stale.rows) {
-      const heldAmt = microInt(row.held_points);
-      await client.query(
-        `UPDATE ai_usage_period
-         SET spent_points = spent_points + $3,
-             held_points = GREATEST(0, held_points - $3)
-         WHERE clerk_user_id = $1 AND period_start = $2`,
-        [uid, row.period_start, heldAmt]
-      );
-    }
-    await client.query(
-      `DELETE FROM ai_quota_reservations
-       WHERE clerk_user_id = $1 AND settled = true
-         AND created_at < now() - interval '${QUOTA_SETTLED_KEEP}'`,
-      [uid]
-    );
-    await client.query("COMMIT");
-  } catch (e) {
-    try {
-      await client.query("ROLLBACK");
-    } catch {
-      /* ignore */
-    }
-    client.release();
-    throw e;
-  }
-
-  try {
-    await client.query("BEGIN");
+    await expireQuotaHolds(client, uid);
     if (!input.requireExistingPeriod) {
       await client.query(
         `INSERT INTO ai_usage_period (clerk_user_id, period_start, budget_points, spent_points, held_points, updated_at)
@@ -1312,26 +1266,23 @@ export async function reserveAiBudget(input) {
       );
     }
     const locked = await client.query(
-      `SELECT budget_points, spent_points, held_points FROM ai_usage_period
+      `SELECT * FROM ai_usage_period
        WHERE clerk_user_id = $1 AND period_start = $2
        FOR UPDATE`,
       [uid, periodStart]
     );
     if (!locked.rows.length) {
-      await client.query("ROLLBACK");
+      await client.query("COMMIT"); // Retain stale-ticket cleanup even on denial.
       return {
         ok: false,
         status: 402,
         error: "subscription_required",
       };
     }
-    const rowBudget = microInt(locked.rows[0]?.budget_points) || budget;
-    const spent = microInt(locked.rows[0]?.spent_points);
-    const held = microInt(locked.rows[0]?.held_points);
-    const remaining = Math.max(0, rowBudget - spent - held);
-    const hold = microInt(input.quoteHold(remaining));
-    if (hold > remaining) {
-      await client.query("ROLLBACK");
+    const { remaining, whole } = quotaBalance(locked.rows[0], budget);
+    const hold = input.quoteHold(whole);
+    if (!Number.isSafeInteger(hold) || hold < 0 || hold > whole) {
+      await client.query("COMMIT");
       return {
         ok: false,
         status: 429,
@@ -1385,14 +1336,13 @@ export async function resetAiUsageTopUp(userId, periodStart = "1970-01-01T00:00:
   const db = getPool();
   const uid = normalizeClerkUserId(userId);
   if (!db || !uid) return { ok: false, status: 503, error: "db_unavailable" };
-  const added = Math.max(0, Math.floor(Number(topUpPoints) || 15000));
   const client = await db.connect();
   try {
     await client.query("BEGIN");
     const applied = await applyStripeUsageReset((sql, params) => client.query(sql, params), {
       eventId,
       userId: uid,
-      topUpPoints: added,
+      topUpPoints,
       periodStart,
     });
     if (!applied.ok) {
@@ -1431,74 +1381,16 @@ export async function getAiReservation(reservationId) {
 /**
  * Replace a hold with the actual charge, clamped to the hold and the budget.
  * actualMicro 0 releases the hold. Idempotent once settled.
- * @param {{ reservationId: string, actualMicro?: number, budgetMicro?: number|null }} input
+ * Internal trusted debit only; HTTP callers use settleQuotaMeasurement.
+ * @param {{ reservationId: string, actualMicro: number, budgetMicro?: number|null, verified?: boolean }} input
  */
-export async function settleAiReservation(input) {
-  const db = getPool();
+export async function settleAiReservation(input, db = getPool()) {
   const id = String(input?.reservationId || "").trim();
   if (!db || !id) return { ok: false, status: 400, error: "bad_settle" };
-  const actual = microInt(input.actualMicro);
-  const client = await db.connect();
-  try {
-    await client.query("BEGIN");
-    const resv = await client.query(
-      `SELECT id, clerk_user_id, period_start, held_points, settled, settled_points
-       FROM ai_quota_reservations WHERE id = $1 FOR UPDATE`,
-      [id]
-    );
-    const row = resv.rows[0];
-    if (!row) {
-      await client.query("ROLLBACK");
-      return { ok: false, status: 404, error: "not_found" };
-    }
-    if (row.settled) {
-      await client.query("COMMIT");
-      return { ok: true, idempotent: true, actualMicro: microInt(row.settled_points) };
-    }
-    const heldAmt = microInt(row.held_points);
-    const period = await client.query(
-      `SELECT budget_points, spent_points, held_points FROM ai_usage_period
-       WHERE clerk_user_id = $1 AND period_start = $2
-       FOR UPDATE`,
-      [row.clerk_user_id, row.period_start]
-    );
-    const rowBudget = microInt(period.rows[0]?.budget_points) || input.budgetMicro;
-    const spent = microInt(period.rows[0]?.spent_points);
-    const heldTotal = microInt(period.rows[0]?.held_points);
-    const charged = chargeMicro({
-      actualMicro: actual,
-      heldMicro: heldAmt,
-      budgetMicro: rowBudget,
-      spentMicro: spent,
-      heldTotalMicro: heldTotal,
-    });
-    if (period.rows[0]) {
-      await client.query(
-        `UPDATE ai_usage_period
-         SET spent_points = spent_points + $3,
-             held_points = GREATEST(0, held_points - $4)
-         WHERE clerk_user_id = $1 AND period_start = $2`,
-        [row.clerk_user_id, row.period_start, charged, heldAmt]
-      );
-    }
-    await client.query(
-      `UPDATE ai_quota_reservations
-       SET settled = true, settled_points = $2
-       WHERE id = $1`,
-      [id, charged]
-    );
-    await client.query("COMMIT");
-    return { ok: true, actualMicro: charged };
-  } catch (e) {
-    try {
-      await client.query("ROLLBACK");
-    } catch {
-      /* ignore */
-    }
-    throw e;
-  } finally {
-    client.release();
-  }
+  // Discover the payer without a row lock, then recheck under the payer lock.
+  const owner = (await db.query("SELECT clerk_user_id FROM ai_quota_reservations WHERE id = $1", [id])).rows[0];
+  if (!owner) return { ok: false, status: 404, error: "not_found" };
+  return withLockedReservation(db, id, owner.clerk_user_id, (cx, row) => settleLockedReservation(cx, row, input));
 }
 
 /**

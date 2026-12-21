@@ -46,6 +46,7 @@ import {
   subscriptionView,
   TOPUP_PERIOD_START,
   TOPUP_PRICE_USD,
+  topUpEntitled,
   topUpUrlFromEnv,
   usageForAccount,
   usagePeriodStart,
@@ -308,6 +309,23 @@ describe("cloudAiDecision", () => {
 });
 
 describe("usageView", () => {
+  it("does not mistake an unpaid account's advertised allowance for a positive balance", () => {
+    assert.equal(topUpEntitled(usageView({ entitled: true, budget: 15000, hasTopUp: false })), false);
+    assert.equal(topUpEntitled(usageView({ entitled: true, budget: 1, spentHalf: 1 })), true);
+    assert.equal(topUpEntitled({ budget_points: "1", spent_half: 1, held_points: "1" }), false);
+    assert.equal(topUpEntitled({ budget_points: "1", spent_half: 1 }), true);
+  });
+
+  it("keeps half points unavailable to whole-point holds and settlement", () => {
+    assert.deepEqual(usageView({ entitled: true, budget: 10, spent: 6, spentHalf: 1, held: 3 }),
+      { budget: 10, spent: 6.5, held: 3, remaining: 0.5, periodEnd: null });
+    assert.equal(chargeMicro({ actualMicro: 8, heldMicro: 8, heldTotalMicro: 11,
+      budgetMicro: 10, spentMicro: 2, spentHalf: 1 }), 4);
+    assert.equal(holdMicroFor("voice", { remainingMicro: 80.5, rates: { voicePerMin: 80 } }), 80);
+    assert.throws(() => usageView({ entitled: true, budget: 10, spentHalf: 2 }));
+    assert.throws(() => usageView({ entitled: true, budget: Number.MAX_SAFE_INTEGER }));
+  });
+
   it("hides a non-cloud account and clamps the last points", () => {
     assert.equal(usageView({ entitled: false, budget: 15000, spent: 0, held: 0 }), null);
     assert.deepEqual(
