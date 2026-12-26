@@ -1,13 +1,7 @@
 ---
 name: future-forge-to-oom-essay
 license: MIT
-description: >
-  Bridge a Future Forge Consideration deck (either bound to a playable Quest OR a
-  standalone Quest-free Scenario / Interest deck) into a plain-English interactive
-  layered non-fiction essay using oom-considerations-essay (or prose-only oom-non-fiction).
-  Resolves Quest or Scenario inputs read-only, maps 100% of Consideration cards across
-  5 escalating beats and an N-option Live Option Field, strips all internal metadata,
-  and delegates visual design, hygiene, and browser QA to oom-considerations-essay.
+description: Use when turning a Future Forge deck into an interactive Considerations essay or revising its content without redesigning the reader.
 ---
 
 # Future Forge to OOM Considerations Essay Bridge
@@ -16,15 +10,17 @@ Use this skill when turning **Future Forge Considerations** — whether attached
 
 - **Future Forge owns:** Quests (when present: `js/scenario-seeds.js` or tile JSON), prediction banks (`predictions/default.json` and siblings), and authored Consideration decks (`future-forge-considerations` → Quest decks OR Quest-free `future-forge.scenario-considerations/v1` decks).
 - **OOM owns:** Essay craft (`oom-non-fiction`), the locked-in **Live Option Field** interactive format, 1-meaning-per-color grammar, documentary photos, and desktop/mobile QA (`oom-considerations-essay`).
-- **This skill owns:** The clean translation between the two — zero edits to Future Forge source data, 100% Consideration coverage, and zero leaked Quest/schema vocabulary.
+- **This skill owns:** Reasoning across the cards, a private accounting of every card and a clean handoff without source edits or leaked Quest/schema vocabulary.
 
-**Reference (read before translating):** `references/mapping-and-audit-guide.md` — 5-beat clustering rubric, N-option extraction guide, 100% coverage audit table template, zero-leakage ban list, and the Quest-free `future-forge.scenario-considerations/v1` schema reference.
+**Reference (read before translating):** `references/mapping-and-audit-guide.md` — 5-beat clustering rubric, N-option extraction guide, card accounting and edition coverage template, zero-leakage ban list, and the Quest-free `future-forge.scenario-considerations/v1` schema reference.
 
 ---
 
 ## 1. Resolve Inputs (Strictly Read-Only on Source Data)
 
-Run from a Future Forge checkout. Choose **Path A** or **Path B**:
+Resolve whether this is a new essay or a content revision first. For a revision, use the original edition the user wants to keep, even if a newer prototype exists. Save a separate version and verify the original is intact. Follow any working-folder audit to the actual reader, deck and evidence, not just the staging files. Keep the same decision, actor, time horizon, alternatives and interactive structure. Improve the reasoning inside that structure; changing the subject to a supporting example or replacing the reader is a redesign. A revised interactive essay requires a working web edition, not a PDF. Treat manuscript review as internal unless the user explicitly requests a prose checkpoint. Approval for publication or later skill changes is a separate decision.
+
+Resolve the absolute input and output paths before changing directories. Run validators from a Future Forge checkout. Choose **Path A** or **Path B**:
 
 ### Path A — Playable Quest + Consideration Deck
 1. **Locate the Quest** (read-only; never edit `js/scenario-seeds.js`, `js/data.js`, `predictions/`, or `assets/considerations/`):
@@ -55,29 +51,37 @@ Run from a Future Forge checkout. Choose **Path A** or **Path B**:
 
 ---
 
-## 2. Translation Contract (Future Forge → OOM)
+## 2. Develop the decision before mapping the interface
+
+1. State what a competent practitioner would do today, why that is reasonable and what is scarce. Challenge a weak scenario premise rather than caricaturing the profession to make the conclusion easy.
+2. Pair independently plausible developments. Ask what happens under each alone, what changes when both hold, who bears the consequence and which earlier choice now looks different. Remove one development: if the conclusion is identical, the pair has not yet explained an interaction. Seek the strongest objection and the condition that would reverse the conclusion.
+3. For a new essay, order the questions by what the reader discovers. For a revision, map each development to the existing scene and the option it changes. Trace distant forecasts through the intervening decisions to a consequence the actor would actually face. If the link is speculative, state the condition; if it makes no difference, leave the detail out of the main narrative.
+4. Keep a single decision running through the essay. Write the opening choice, then each scene’s new fact, its effect on an earlier option and the actor’s provisional response. Test the response against the next fact. A new subject area belongs only if the reader can follow how it changes the same decision. For an example that needs its own rules, actors or calculations, retain only the detail that changes the original choice.
+5. Read the draft without the interface. Can a practitioner retell the consequence, explain why it follows and name a choice they would reconsider? If they mainly remember the illustrative incident, shorten it and restore the original decision. Use `oom-non-fiction` for this pass.
+
+### Adapt the manuscript for the web
 
 | Future Forge input | Essay output |
 |---|---|
-| Quest flavor title or scenario `title` | **Use a plain-English, zero-mystery decision title** (`<= 30` chars; e.g., `Take the AI Buyout or Stay?`, `Fixing Mixed-Plastic Sorting`). Match `<title>`, `.brand-wordmark`, `<h1>`, and `.md` `# H1`. |
-| Quest place/actor **or** `scenario.{actor,setting,stakes}` | Ground the opening sentence, Beats 1–5, and 5 documentary photo briefs in that specific place and person. Add a concise fictional-composite note at the top of `References` when characters are composite. |
-| All cards in Consideration deck (typically 8–12) | Group into **5 escalating beats** (never drop a card):<br>1. Immediate operational pull & buyer/user reality<br>2. Floor upkeep, local repairs, & human/safety cost<br>3. Upstream market, packaging, or policy shift<br>4. Visibility, monitoring, privacy, & blame dynamics<br>5. Structural budget, equity, & future-hype trap |
+| Quest flavor title or scenario `title` | **Use a plain-English, zero-mystery decision title** (`<= 30` chars; e.g., `Take the AI Buyout or Stay?`, `Fixing Mixed-Plastic Sorting`). Keep the accepted title on revisions. Match `<title>`, `.brand-wordmark`, `<h1>` and the manuscript title when present. |
+| Quest place/actor **or** `scenario.{actor,setting,stakes}` | Follow the actor’s choices and consequences through the scenes. Distinguish documented events from fictional illustrations at the transition. |
+| Considerations and their interactions | Fit the manuscript’s questions to five web scenes. Each new constraint should change the reader’s assessment of a plausible option. Derive the sequence from this decision, not another essay’s subject matter. |
 | Conditional forecast `shift` + `connection` | Keep claims honest and conditional where uncertainty is real; never convert a forecast window into a guaranteed date or put your inference in a cited source's mouth. |
-| `scenario.initialOptions` + levers & tensions across all cards | Extract **6–7 concrete candidate options** (never binary A vs. B) that enter progressively across Beats 1–5, plus **4 coherent mixes** for Beat 6. |
+| `scenario.initialOptions` + levers & tensions across all cards | Show why an initial option looks sensible. Hand off the new information, how it changes the case for that option, and what each final combination gives up. The comparison itself lets the reader reconsider the choice; no poll or invented budget is needed. |
 
 ### Zero-Leakage Rule (Mandatory)
 Reader-facing prose, UI labels, tooltips, captions, references, and comments must contain **zero** internal Future Forge or pipeline terms:
 
 - Ban: `Future Forge`, `quest`, `seedId`, `scenarioSlug`, `future-forge.scenario-considerations`, `predictionBankId`, `revealFrom`, `revealUntil`, `sourceIds`, `trend:`, `Co-Inventor`, `collapseYear`, `pressure meter`, `oom-research`.
 
-### 100% Coverage Audit (Mandatory Before Visual QA)
-Before finalizing, build a private audit table mapping **every** Consideration `id` in the source JSON to its exact beat and line/section in **both** the Markdown essay and `site/index.html`. Every card must be represented cleanly (12/12 on standard curated Quest decks; N/N on Scenario decks).
+### Account for every card privately
+Use the mapping guide to record each source ID, what it contributes and where it appears or why it was set aside. Distinguish cards accounted for from cards actually represented in each edition. If the user requires complete inclusion, preserve secondary implications in linked notes, optional expansions or an appendix and verify each requested edition. Never count a private audit row as published coverage.
 
 ---
 
 ## 3. Output Path & Handoff to `oom-considerations-essay`
 
-Write deliverables under:
+For a new essay, use the tree below. For a comparison, use a separate revision directory beside the original:
 
 ```text
 ./output/considerations/<topic-slug>/
@@ -97,7 +101,7 @@ Write deliverables under:
 *(Never overwrite source decks or unrelated `output/considerations/` folders.)*
 
 ### Load `oom-considerations-essay` to Build & Verify
-When `oom-skills` is mounted, load `oom-considerations-essay` (or `oom-non-fiction` if the user explicitly requested prose only) and follow its full layout, Live Option Field, 1-meaning-per-color grammar, monochrome Tufte micro-bars, 5-photo generation, and desktop/mobile QA gate.
+For an explicit prose-only request, use `oom-non-fiction` and stop at the requested manuscript. Otherwise load `oom-considerations-essay` to build, test and open the interactive edition. It owns the Live Option Field, portable HTML and desktop/mobile QA. For a revision, hand it the accepted reader and the copy changes keyed to existing scenes, options and final combinations. Preserve all seven options and four combinations when that is the approved design. Pass the source or calculation for each figure, and distinguish fixed observations from conditional examples. Treat the split file tree above as working sources, not the final reader handoff.
 
 Run its hygiene checker with Future Forge leakage bans enabled:
 
@@ -107,7 +111,6 @@ python3 /home/sic/dev/oom-skills/skills/oom-considerations-essay/scripts/check_h
   --extra-forbidden "Future Forge|\bquest\b|Co-Inventor|pressure meter|scenarioSlug|future-forge\.scenario-considerations"
 ```
 
-### Minimal Fallback (if `oom-skills` is not mounted)
-If a harness does not have `oom-skills` available:
-- Copy the locked-in pattern from an existing sibling under `output/considerations/` (matching `mixed-plastic-sorting-lines/site/styles.css`).
-- Preserve: single-column N-option bounded card tray, 1-line live legend (`Helps / Hits a catch / Background` ↔ `In plan / Ruled out / Partial or paused`), green = positive, burnt umber = catch/ruled out, charcoal/slate = chrome & all micro-bars, cobalt = interactive actions/hover only, `Viewing` (`disabled`) vs. `Scene N ↗` + 1-click return, 5 zero-text 16:9 photos + Beat 6 filmstrip, `2×2` 4-mix grid, and `1440×900` (`bottom <= 880px`, no internal scrollbar) + `390×844` QA.
+### Using a prior essay as a template for a different subject
+Reuse the interaction pattern, not the other subject’s choices, figures or conclusions. Derive those from the new decision. Do not apply this fresh-start rule to a rewrite of the same essay.
+If the web skill is unavailable, use the accepted reader as the template, or a verified classic sibling for a new essay. Preserve the expanding option cards, live legend, photo sequence, jump and return, filmstrip, four comparisons and mobile drawer. Test the actual local edition on desktop and mobile. Report a missing dependency rather than silently switching formats.

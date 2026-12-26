@@ -1,7 +1,7 @@
 ---
 name: future-forge-considerations
 license: MIT
-description: Use when authoring Future Forge Consideration decks, either for a playable Quest or standalone from a real-world scenario or area of interest (no Quest required).
+description: Use when authoring or reviewing Future Forge Consideration decks for playable Quests or standalone scenarios.
 ---
 
 # Future Forge Considerations author
@@ -134,12 +134,16 @@ Use this mode when the user gives a real-world scenario, role, decision, or area
 Before reading forecasts, state:
 1. **Actor & setting** — who faces this choice and where.
 2. **Horizon & stakes** — planning window (default `2026–2035`) and what breaks if they get it wrong.
-3. **Today's hidden assumptions** — at least 2 concrete assumptions about who has time, who pays first, who is trusted, or what is scarce.
+3. **Today's hidden assumptions** — state at least two dependencies a capable actor could reasonably rely on. For a professional role, separate the visible task from the outcome the person is trusted to deliver, and name how they find out when they are wrong. Reject premises that equate observable output with professional value without evidence.
 4. **Initial options on the table** — 2 or more realistic paths (never force a binary A vs. B).
 5. **Prediction bank** — pick an existing `future-forge.predictions/v2` bank (`predictions/default.json` by default, or `predictions/situational-awareness-q3-2026.json`, `predictions/mostaque-beyond-tomorrow-2026.json`, `predictions/examples/musk-abundance.json`, or a user-supplied file).
 
 ### Step 2 — Sweep the full prediction bank
 Read both `predictions[]` and `trends[].milestones[]` with `status: "predicted"` across the chosen bank, looking at **direct and cross-domain** entries. Trace the exact causal chain: **dated forecast → what gets easier, cheaper, or scarcer → whose routine or bargaining power changes → which assumption in this scenario shifts**.
+
+Before selecting cards, test whether the same capability also reaches customers, suppliers, colleagues or competitors. Trace what they could now do without the actor, which information or practice the actor might lose, and which new opportunities become viable. Keep only implications with a credible local mechanism: a forecast about one industry does not by itself establish adoption, prices or employment elsewhere. Keep each card intelligible in isolation.
+
+**Test the set before writing.** Pick a choice that looks sensible under one forecast. Which other change would make that same choice more costly, less useful or newly attractive? Follow the work beyond its first visible result: who handles exceptions, pays for upkeep or learns to do the work next time? If every card supports the same answer, look for a credible counterexample in the bank. Don’t invent one to balance the deck.
 
 ### Step 3 — Author 8–12 Scenario Considerations
 Apply the exact Section 3 learner-facing craft and counterfactual check to every card:
@@ -195,4 +199,4 @@ node skills/future-forge-considerations/scripts/validate-scenario-considerations
   ./output/considerations/<scenario-slug>/considerations.json
 ```
 
-When turning the validated Scenario Considerations deck into an interactive layered non-fiction essay, hand off directly to [future-forge-to-oom-essay](../future-forge-to-oom-essay/SKILL.md) (Path B).
+When turning the validated Scenario Considerations deck into an interactive layered non-fiction essay, hand off directly to [future-forge-to-oom-essay](../future-forge-to-oom-essay/SKILL.md) (Path B). Pass the original decision and horizon, plus the card IDs behind the strongest interaction and the condition that could reverse it. Keep these notes outside the JSON. When only essay copy is being revised, leave the deck, source bank and validator unchanged.
