@@ -1,18 +1,23 @@
 ---
 name: future-forge-considerations
 license: MIT
-description: Use when authoring Future Forge Quest Consideration decks.
+description: Use when authoring Future Forge Consideration decks, either for a playable Quest or standalone from a real-world scenario or area of interest (no Quest required).
 ---
 
 # Future Forge Considerations author
 
 ## Overview
 
-Write a deck for one playable Quest, or one deck per playable Quest in a batch. A Consideration is **a possible change in how people live, work, pay or decide** that puts a Quest assumption in a new light. The forecast is the evidence; the implication is yours. Do the reasoning once at authoring time. Play retrieves unseen cards, never generates them live. No deck means no feature.
+A Consideration is **a possible change in how people live, work, pay or decide** that puts an assumption in a new light. The forecast is the evidence; the implication is yours. Do the reasoning once at authoring time.
+
+This skill supports **two modes**:
+
+1. **Playable Quest Mode (Sections 1–5):** write a validated `future-forge.considerations/v1` deck bound to one playable Quest. Play retrieves unseen cards, never generates them live.
+2. **Scenario or Interest Mode (Section 6, no Quest required):** write a standalone `future-forge.scenario-considerations/v1` deck grounded in any Future Forge prediction bank for a real-world scenario, role, decision, or topic of interest.
 
 ## When to use
 
-Use this for new decks, filling gaps, reviewing a collection or rebinding it after a calendar or Quest changes. For a new scenario use the [Quest skill](../future-forge-quest/SKILL.md); for new evidence use the [predictions skill](../future-forge-predictions/SKILL.md). Do not rewrite either input to make a card pass.
+Use this for new Quest decks, filling Quest gaps, reviewing a collection, rebinding after a calendar or Quest change, **or** exploring what dated forecasts could shift around a standalone scenario or area of interest without building a Quest. For a new playable scenario use the [Quest skill](../future-forge-quest/SKILL.md); for new evidence use the [predictions skill](../future-forge-predictions/SKILL.md). To turn a completed Consideration deck (Quest **or** Scenario) into a standalone interactive layered non-fiction essay, use [future-forge-to-oom-essay](../future-forge-to-oom-essay/SKILL.md). Do not rewrite either input to make a card pass.
 
 ## 1. Inventory the requested scope
 
@@ -118,3 +123,76 @@ python3 scripts/quest-package.py verify "$OUT"
 ```
 
 Report the Quest IDs, files, bank IDs, card counts, manual and annual coverage, outstanding gaps and actual validation results. A successful source check is not package verification or a playtest. Do not publish or deploy without authorization.
+
+---
+
+## 6. Scenario or Interest Mode (No Quest Required)
+
+Use this mode when the user gives a real-world scenario, role, decision, or area of interest (for example *"Canadian credit unions adopting local AI"* or *"leaving a senior engineering job for field robotics"*) without a playable Quest tile.
+
+### Step 1 — Draft a 5-line Scenario Brief
+Before reading forecasts, state:
+1. **Actor & setting** — who faces this choice and where.
+2. **Horizon & stakes** — planning window (default `2026–2035`) and what breaks if they get it wrong.
+3. **Today's hidden assumptions** — at least 2 concrete assumptions about who has time, who pays first, who is trusted, or what is scarce.
+4. **Initial options on the table** — 2 or more realistic paths (never force a binary A vs. B).
+5. **Prediction bank** — pick an existing `future-forge.predictions/v2` bank (`predictions/default.json` by default, or `predictions/situational-awareness-q3-2026.json`, `predictions/mostaque-beyond-tomorrow-2026.json`, `predictions/examples/musk-abundance.json`, or a user-supplied file).
+
+### Step 2 — Sweep the full prediction bank
+Read both `predictions[]` and `trends[].milestones[]` with `status: "predicted"` across the chosen bank, looking at **direct and cross-domain** entries. Trace the exact causal chain: **dated forecast → what gets easier, cheaper, or scarcer → whose routine or bargaining power changes → which assumption in this scenario shifts**.
+
+### Step 3 — Author 8–12 Scenario Considerations
+Apply the exact Section 3 learner-facing craft and counterfactual check to every card:
+- Start with the observable human/social change, not a tech recap.
+- Use plain, conditional language; include opportunities as well as disruptions.
+- Keep `headline <= 120`, `shift <= 360`, `connection <= 600`, `question <= 360`, and `sourceIds` `1..3` exact bank IDs with `sourceYear <= revealFrom + 3`.
+- Reject disguised advice (*"What if you built..."*) and paste-anywhere takes that ignore the scenario's specific actor, setting, and assumptions.
+
+### Step 4 — Encode & store safely (outside Quest directories)
+Write the deck to **`./output/considerations/<scenario-slug>/considerations.json`** using `schema: "future-forge.scenario-considerations/v1"`. **Never** write Quest-free files into `assets/considerations/` or `considerations/`, which `scripts/validate-considerations.mjs` binds to playable Quests.
+
+```json
+{
+  "schema": "future-forge.scenario-considerations/v1",
+  "scenarioSlug": "regional-credit-union-ai-runtime",
+  "title": "Rent Cloud AI or Run Local?",
+  "horizon": [2026, 2035],
+  "predictionBankId": "future-forge-default",
+  "scenario": {
+    "actor": "Risk and architecture leads at a Canadian federal credit union",
+    "setting": "Board approval for member-facing and internal AI workflows",
+    "stakes": "Data custody, regulatory compliance, uptime, and operating cost",
+    "assumptions": [
+      "A Canada region billing label keeps inference processing inside Canada.",
+      "Moving model weights on-premise eliminates vendor and leak risk."
+    ],
+    "initialOptions": [
+      "Rent global cloud AI APIs",
+      "Verified Canadian in-region or vault rental",
+      "Run open-weight AI in-house"
+    ]
+  },
+  "considerations": [
+    {
+      "id": "example-card",
+      "revealFrom": 2027,
+      "revealUntil": 2030,
+      "headline": "Plain observable change around the scenario.",
+      "shift": "What changes outside the actor's control and why.",
+      "connection": "Which specific assumption above is put in a new light.",
+      "question": "One open question about the shifted assumption.",
+      "sourceIds": ["trend:applied-ai-agents:supervised-autonomy-default-2027"]
+    }
+  ]
+}
+```
+
+### Step 5 — Validate & optional essay handoff
+Run the standalone validator (pass an explicit bank path as the 2nd argument if using a custom bank outside `predictions/`):
+
+```sh
+node skills/future-forge-considerations/scripts/validate-scenario-considerations.mjs \
+  ./output/considerations/<scenario-slug>/considerations.json
+```
+
+When turning the validated Scenario Considerations deck into an interactive layered non-fiction essay, hand off directly to [future-forge-to-oom-essay](../future-forge-to-oom-essay/SKILL.md) (Path B).

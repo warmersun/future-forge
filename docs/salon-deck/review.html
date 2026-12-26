@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What would you do? · Future Salon</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153c36;--muted:#526961;--line:#ccd4ca;--paper:#fffdf6;--soft:#e5ede7;--rust:#974024}
+body{margin:0;background:#f3f3ec;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{width:min(100% - 40px,960px);margin:24px auto 44px}
+header,.controls,.rail,.head,.actions,.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.controls,.head,.rail{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.eyebrow,.head,.credit b{font:bold 11px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+h1{font:normal clamp(31px,5vw,44px)/1.15 Georgia,serif;margin:5px 0;letter-spacing:-.035em}
+p{margin:0}header p,#counts,summary,.hint,.rail{color:var(--muted);font-size:14px}
+button,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}
+button,select{background:transparent;border:1px solid #b7c6bc;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:550}
+button:disabled{cursor:default;opacity:.4}button:hover:not(:disabled),select:hover{background:#e1e8df}
+:focus-visible{outline:3px solid #be6817;outline-offset:3px}
+.controls{margin:16px 0}select{max-width:100%}
+.columns{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:clamp(20px,4vw,42px)}
+section,aside{min-width:0}
+#flip{--tone:var(--ink);color:var(--tone);position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;width:100%;background:var(--paper);border:1px solid #c9caba;border-radius:17px;box-shadow:0 4px 0 -1px #e1dfd1,0 5px 0 -1px #c9caba,0 12px 26px #19271e0c;overflow:hidden}
+#flip.reverse{--tone:var(--rust);background:#fff7ed}
+.head{color:white;background:var(--tone);padding:13px 6%}
+.words{display:grid;flex:1;padding:6%;font:normal clamp(20px,2.4vw,24px)/1.36 Georgia,serif;color:#172e29;min-height:260px}
+.words>span{grid-area:1/1;align-self:center}
+.words strong{display:block;font-size:1.15em;line-height:1.2;letter-spacing:-.02em;color:var(--tone);margin-top:18px}
+[aria-hidden=true].copy{visibility:hidden}
+.credit{display:block;color:#425850;border-top:1px solid #dadccf;padding:16px 0 19px;margin:0 6%;font:normal 14px/1.4 system-ui,sans-serif}
+.credit b{display:block;color:var(--tone);margin-bottom:5px;letter-spacing:.07em}.credit span{display:block;margin-top:3px}
+.actions{margin:17px 0 12px}#turn{margin-right:auto;background:var(--ink);border-color:var(--ink);color:white}#turn:hover{background:#26584e}
+#keep[aria-pressed=true]{background:var(--ink);color:#fff}#cut[aria-pressed=true]{background:var(--rust);color:#fff}
+.rail{margin-bottom:10px}.rail button{font-size:18px;line-height:1;padding:8px 14px}
+#list{max-height:515px;overflow:auto;scrollbar-width:thin;padding:1px 6px 2px 1px}
+.row{display:grid;grid-template-columns:24px 1fr auto;gap:7px;text-align:left;padding:11px 9px;width:100%;align-items:baseline;border:1px solid transparent;font-weight:450;line-height:1.35}
+.row+.row{margin-top:3px}.row span:first-child{color:var(--muted);font:12px monospace}.row small{font-weight:600;color:var(--rust)}.row small.keep{color:#175947}
+.row[aria-current=true]{background:#dce7dc;border-color:#b6c9bb;font-weight:650}.row:focus-visible{outline-offset:-3px}
+details{border-top:1px solid var(--line);padding:11px 0}summary{font-weight:550}#source{font-size:14px;overflow-wrap:anywhere}#source p{margin:10px 0}#source code{font-size:12px}
+#empty{padding:24px;background:var(--paper);border-radius:12px}.hint{font-size:12px}
+[hidden]{display:none!important}textarea{width:100%;height:140px}.status{font-size:13px}
+@media(max-width:760px){main{width:min(100% - 24px,535px);margin:14px auto 32px}.columns{grid-template-columns:1fr;gap:6px}.controls{margin:10px 0}button,select{padding:8px 10px;font-size:13px}.words{min-height:215px;font-size:20px;padding:5.5%}.credit{font-size:13px}.head{padding:10px 5.5%}.actions{gap:5px}#list{max-height:285px}.filter{gap:4px}.hint{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">Future Forge &nbsp; / &nbsp; Future Salon</div>
+<h1>What would you do?</h1>
+<p>Read the card aloud. Let people answer, then turn it over.</p></div>
+<button id="send">Copy my picks</button></header>
+<div role="status" id="notice" class="status"></div><textarea id="manual" hidden readonly aria-label="Copy these picks"></textarea>
+<div class="controls"><div class="filter">
+<select id="group" aria-label="Card collection"><option value="starter">Start with 8</option><option value="all">All 36 cards</option><option value="cars">Cars and transport</option><option value="dresses">Clothes and shopping</option><option value="job">Work and careers</option></select>
+<select id="pile" aria-label="Review status"><option value="all">All decisions</option><option value="open">Not reviewed</option><option value="keep">Kept</option><option value="cut">Cut</option></select>
+</div><div id="counts" aria-live="polite"></div></div>
+<div class="columns">
+<section aria-label="Card review">
+<div class="rail"><button id="prev" aria-label="Previous card">←</button><span id="position" aria-live="polite"></span><button id="next" aria-label="Next card">→</button></div>
+<div id="empty" hidden>No cards match these filters. <button id="reset">Show all cards</button></div>
+<div id="review">
+<button id="flip" aria-describedby="turn">
+<span class="head"><span id="number"></span><span id="side"></span></span>
+<span class="words" aria-live="polite"><span id="front" class="copy"></span><span id="back" class="copy"></span></span>
+<span class="credit" id="basis"></span>
+</button>
+<div class="actions"><button id="turn">Turn over</button><button id="keep">Keep</button><button id="cut">Cut</button><button id="clear">Clear</button></div>
+<details id="original"><summary>Original Consideration and forecast sources</summary><div id="source"></div></details>
+<p class="hint">Use ← and → to browse, F to flip, K to keep and X to cut.</p>
+</div>
+</section>
+<aside><div class="rail"><strong id="heading"></strong><span id="saveState">Picks stay in this browser.</span></div><div id="list"></div></aside>
+</div>
+</main>
+<script id="data" type="application/json">
+[
+  {
+    "n": 1,
+    "id": "one-less-car-in-the-driveway",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Repairing a second car",
+    "front": "A driverless shuttle takes you to work. Your partner drives. Your second car mostly sits in the driveway, and now it needs $1,800 in repairs.",
+    "question": "Would you fix it or get by with one car? Why?",
+    "back": "You’re offered a better-paying shift. You’d finish an hour after the last shuttle leaves, while your partner is still at work.",
+    "followUp": "How would you get home? Would that change what you do with the car?",
+    "starterOrder": 1,
+    "sourceIds": [
+      "trend:mapped-autonomy:geofenced-shuttles-2028"
+    ],
+    "basedOn": [
+      "2028: Driverless shuttles could become common on fixed routes in some cities."
+    ],
+    "sourceHeadline": "Some families might give up the second car.",
+    "sourceShift": "If a reliable shuttle covers the trip to work, a couple might decide that keeping a car just for the days they go separate ways costs too much. A big repair bill could be the day they decide.",
+    "sourceConnection": "The driver who has trusted Luis for twelve years might still want his opinion on a worn suspension. An honest estimate could be the last conversation they have about that car.",
+    "sourceQuestion": "Which trips would still make a second car worth repairing for families near West Alder?"
+  },
+  {
+    "n": 2,
+    "id": "one-signature-for-a-fleet",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Choosing a garage for delivery vans",
+    "front": "You’re buying electric delivery vans that drive themselves on fixed routes. The dealer offers a discount if you use its garage for every repair. Your local mechanic has looked after your vans for years.",
+    "question": "Would you take the discount? What would you want to know first?",
+    "back": "The dealer’s garage is across town. Your local mechanic will come to the depot before the drivers arrive, but can’t repair the self-driving equipment.",
+    "followUp": "What would you ask the dealer to agree to before you sign?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:storage-deployment:battery-cost-slide-2028",
+      "trend:mapped-autonomy:autonomy-fixed-routes-2027"
+    ],
+    "basedOn": [
+      "2028: Cheaper batteries could make electric vans affordable for more companies.",
+      "2027: Self-driving vehicles may work best on familiar, mapped routes first."
+    ],
+    "sourceHeadline": "One person could choose the mechanic for a whole fleet.",
+    "sourceShift": "Cheaper batteries could put electric vans within reach of more delivery companies. A company that buys all its vans together might negotiate the repair contract at the same time.",
+    "sourceConnection": "Luis might know every driver on a delivery route by name. If the company signs a service contract, even the tire work that falls outside the warranty could go to a shop the drivers have never visited.",
+    "sourceQuestion": "Whose trust would count when a van needs work and the person holding the keys cannot approve the bill?"
+  },
+  {
+    "n": 3,
+    "id": "the-first-open-appointment",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Booking a car repair",
+    "front": "Your car makes a knocking sound every time you turn left. Your AI assistant finds a garage that can see you this morning. Your usual mechanic is booked until Friday.",
+    "question": "Where would you take the car, and what would you do in the meantime?",
+    "back": "Your usual mechanic calls back. “I fixed that same knock last month. If it’s the same part, I’ll do it for free.” The other garage charges just to look.",
+    "followUp": "What would you want to know before you give up this morning’s appointment?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:applied-ai-agents:agentic-workflows-2028"
+    ],
+    "basedOn": [
+      "2028: AI assistants could handle routine bookings and ask people about exceptions."
+    ],
+    "sourceHeadline": "The first open slot might win the booking.",
+    "sourceShift": "If an assistant can check several garages and book a visit in one step, a driver in a hurry might accept the first opening before calling a familiar mechanic.",
+    "sourceConnection": "West Alder has the service records and Luis knows which noises worry his regulars. Neither advantage necessarily follows him to a different garage when someone else books the appointment.",
+    "sourceQuestion": "When might a driver wait for Luis even with an earlier appointment across town?"
+  },
+  {
+    "n": 4,
+    "id": "a-line-for-the-practical-exam",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Training to work on electric cars",
+    "front": "You’re a mechanic between jobs. An AI tutor can help you study for free to work on electric cars. A paid course teaches the same material and includes time in a garage.",
+    "question": "How would you spend your savings while you train?",
+    "back": "The next practical exam is months away unless you have a place through the course. Until you pass, garages can hire you for other repairs but not for the electrical work.",
+    "followUp": "How would you get through those months and still qualify?",
+    "starterOrder": null,
+    "sourceIds": [
+      "education-ai-tutor-2027"
+    ],
+    "basedOn": [
+      "2027: AI could help people practise on their own, while instructors still oversee qualifying exams."
+    ],
+    "sourceHeadline": "The wait for a practical exam could outlast the class.",
+    "sourceShift": "If more mechanics can study electrical theory on their own, more of them may reach the practical test together. A training center still needs qualified people to watch each candidate work safely.",
+    "sourceConnection": "Luis knows his way around a gas engine. Until he qualifies for high-voltage work, even a good result on a practice test leaves some paid jobs out of reach. Time waiting for a test counts against his savings if he is between jobs.",
+    "sourceQuestion": "Who could afford a long wait for a place at the workbench?"
+  },
+  {
+    "n": 5,
+    "id": "one-more-week-without-the-car",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Getting by without a car",
+    "front": "Your car needs a part that won’t arrive until next week. You were going to rent a car to get to your checkup, but the clinic says you can do it by video from home.",
+    "question": "How would you get by without your car for the week?",
+    "back": "Your car is in pieces on the garage’s only lift. To free up the lift, the mechanic would have to put the car back together and charge you twice for labour. A pricier part is available nearby.",
+    "followUp": "What would you ask the mechanic to do now?",
+    "starterOrder": null,
+    "sourceIds": [
+      "telemedicine-default-2028"
+    ],
+    "basedOn": [
+      "2028: More checkups could happen at home where patients have reliable connections and equipment."
+    ],
+    "sourceHeadline": "A doctor’s visit from home could buy a driver time.",
+    "sourceShift": "For someone who needs regular checkups, the next clinic visit can set a hard deadline for getting the car back. If some visits move home, a driver might have time to wait for the right part rather than replace the car.",
+    "sourceConnection": "A little more time could keep an older car worth fixing after the brand leaves. Luis gets paid by the job, though, and a car waiting for parts can occupy the only lift in the garage near his house.",
+    "sourceQuestion": "What would a week of waiting mean to the owner and to the mechanic?"
+  },
+  {
+    "n": 6,
+    "id": "less-lifting-in-the-bay",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Making heavy work easier",
+    "front": "You own a garage. Your best mechanic is thinking of quitting because lifting heavy wheels hurts her shoulder. You can afford either a robot that lifts the wheels or a part-time helper.",
+    "question": "How would you spend the money, and why?",
+    "back": "She’d love to teach someone the trade. But the heaviest jobs come in just before closing, when the only applicant has to be home with his kids.",
+    "followUp": "How would you arrange the work if you wanted her to stay?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:supervised-service-robotics:open-source-robotics-2028",
+      "trend:applied-ai-agents:supervised-autonomy-default-2027"
+    ],
+    "basedOn": [
+      "2028: Shared robot designs could lower costs, though safety checks would still apply.",
+      "2027: Automation may work better when a person remains responsible for the results."
+    ],
+    "sourceHeadline": "A sore shoulder need not end a mechanic’s career.",
+    "sourceShift": "If shops can afford approved machines to lift and position heavy wheels, a mechanic with a sore shoulder might keep working full shifts instead of leaving the shop floor.",
+    "sourceConnection": "Luis takes pride in hands-on repairs. Having help with the heaviest part could give him more years at the bench, even if his boss still needs only two mechanics at West Alder.",
+    "sourceQuestion": "Which parts of a long day in the bay would Luis be glad to hand over?"
+  },
+  {
+    "n": 7,
+    "id": "the-cost-of-keeping-a-gas-car",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Charging an electric car at work",
+    "front": "Your car needs an expensive engine repair. You could trade it in for an electric car instead. You can’t charge at home, but your employer lets you charge for free while the sun is out.",
+    "question": "Which car would you want to be driving next year, and why?",
+    "back": "Your employer is moving you to the night shift. The chargers will still work, but you’ll pay the full price for electricity after dark.",
+    "followUp": "What would you check before spending the money?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:solar-grid-scale:solar-meets-current-demand-2030",
+      "trend:storage-deployment:battery-cost-slide-2028"
+    ],
+    "basedOn": [
+      "2030: Some regions could get far more solar power if storage and power lines keep up.",
+      "2028: Cheaper batteries could make electric vans affordable for more companies."
+    ],
+    "sourceHeadline": "A driver’s parking spot could decide when a gas car gets replaced.",
+    "sourceShift": "If cheap daytime solar power reaches workplace chargers, commuters who can plug in on shift may save enough on fuel to switch cars sooner. A neighbor who parks on the street might keep the old engine running for years.",
+    "sourceConnection": "Two customers with the same aging sedan could make opposite decisions about a costly engine repair. Luis earns a living from the jobs people approve, not from the average age of cars on the road.",
+    "sourceQuestion": "Where might an engine repair still make more financial sense than a trade-in?"
+  },
+  {
+    "n": 8,
+    "id": "the-price-of-a-missing-part",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Replacing a broken window clip",
+    "front": "The little clip that holds up your car window broke. The carmaker stopped selling it. A workshop nearby can copy the clip, or a garage can replace the whole window mechanism for much more.",
+    "question": "What would you do to get the window working again?",
+    "back": "The workshop needs an intact clip to copy. The only one you can find is inside your other door, and the mechanic says it might break coming out.",
+    "followUp": "Would you risk the second clip? What else could you try?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:distributed-spare-parts:agile-microfactories-2031"
+    ],
+    "basedOn": [
+      "2031: Local workshops could make some hard-to-find spare parts when supplies run short."
+    ],
+    "sourceHeadline": "A car could stay on the road for the price of a clip.",
+    "sourceShift": "If local workshops keep making scarce parts after a supply disruption, an owner might find a replacement for a discontinued clip that holds a side window up. A car that lets in the rain could be worth keeping again.",
+    "sourceConnection": "For Luis, the difference between a finished job and a car sitting in pieces can be a part worth a few dollars. A nearby workshop would still need the right specifications and permission to make it.",
+    "sourceQuestion": "Which repairs on the departing brand depend more on finding a part than on finding a skilled mechanic?"
+  },
+  {
+    "n": 9,
+    "id": "a-shorter-parts-counter-line",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Promising a repair by school pickup",
+    "front": "You run a garage near a school. A nearby warehouse now uses robots to pack and send parts several times a day. Parents want to drop off their cars after school starts and pick them up before the bell.",
+    "question": "What repairs would you promise to finish by school pickup?",
+    "back": "The warehouse can tell you exactly when a part will arrive, but only after you’ve taken the car apart and worked out what you need. Some parents have no other way to get their kids home.",
+    "followUp": "What could you offer parents if you can’t promise a time?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:applied-ai-agents:multimodal-agents-2030"
+    ],
+    "basedOn": [
+      "2030: Under supervision, AI could use images and instructions to operate tools in labs and warehouses."
+    ],
+    "sourceHeadline": "More repairs could fit between school drop-off and pickup.",
+    "sourceShift": "If parts warehouses can check and dispatch small orders throughout the day instead of waiting for a full batch, parents might get their cars back in time to pick up the kids.",
+    "sourceConnection": "A strut that arrives at noon instead of tomorrow could let Luis finish a suspension job and get paid that day. The difference matters most in a household with no spare car.",
+    "sourceQuestion": "Who gains the most from knowing exactly when the car will be ready?"
+  },
+  {
+    "n": 10,
+    "id": "where-the-miles-pile-up",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Rerouting vans near a school",
+    "front": "You’re helping decide where delivery vans should go. A computer model shows that sending them down a side street would keep them away from a busy school entrance. The side street is full of potholes.",
+    "question": "Which route would you choose for the vans, and when?",
+    "back": "During a trial, several drivers report the same damage to their vans. A mechanic points out that the school entrance is crowded for only a small part of the day.",
+    "followUp": "What route would you ask drivers to take tomorrow?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:district-operational-twins:digital-twin-city-2031"
+    ],
+    "basedOn": [
+      "2031: Cities could use computer models to test traffic changes in individual neighbourhoods."
+    ],
+    "sourceHeadline": "A quieter street could mean more wear on vans one block over.",
+    "sourceShift": "If a city uses traffic models to divert vans away from crowded streets, more drivers could spend their days crossing the same rough stretch of road. Repeated jolts may wear out suspension parts sooner.",
+    "sourceConnection": "A driver might blame the last repair when a familiar knock returns. Luis knows what he replaced, but the driver knows what changed on the route.",
+    "sourceQuestion": "What could the two of them learn from finding the same wear on several vans?"
+  },
+  {
+    "n": 11,
+    "id": "the-edge-of-the-ride-zone",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Getting to the night shift",
+    "front": "You work nights at a factory. Your car needs to stay in the garage overnight. A driverless taxi can take you most of the way, but its service area ends a long walk from the factory.",
+    "question": "How would you get to work and back that night?",
+    "back": "Three coworkers make the same trip. Between you, there’s usually a spare seat in someone’s car, but the supervisor changes everyone’s shifts each week.",
+    "followUp": "How would you make sure nobody gets stranded when the schedule changes?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:mapped-autonomy:open-road-robotaxi-2033"
+    ],
+    "basedOn": [
+      "2033: Driverless taxis could cover more areas, though bad weather and route limits may still restrict service."
+    ],
+    "sourceHeadline": "A late shift might keep a car in the family.",
+    "sourceShift": "Even where driverless rides spread, operators might stop at a city boundary or suspend trips in bad weather. A worker who cannot miss a shift outside that boundary may still need a car every night.",
+    "sourceConnection": "Giving Luis the keys for an overnight repair could cost that worker a shift’s pay on top of the bill. A busy taxi service downtown might make little difference at the factory gate.",
+    "sourceQuestion": "How much of the real cost of a repair would show up on Luis’s invoice?"
+  },
+  {
+    "n": 12,
+    "id": "a-driverless-car-with-no-witness",
+    "quest": "cars",
+    "questId": "personal-last-bay-2026",
+    "questTitle": "The cars are still here",
+    "title": "Finding a rattle in a driverless taxi",
+    "front": "You look after a fleet of driverless taxis. Passengers keep reporting a rattle in one car, but the mechanic can’t hear it. To protect riders’ privacy, the cars don’t save recordings of their trips.",
+    "question": "How would you help the mechanic find the rattle?",
+    "back": "The last passenger says it happened only on a tight turn with a full car. The fleet records the route, but not how many people rode together.",
+    "followUp": "What would you try on the next test drive, and what would you record?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:distributed-sensing:privacy-preserving-sensing-2030",
+      "trend:mapped-autonomy:open-road-robotaxi-2033"
+    ],
+    "basedOn": [
+      "2030: Cameras could share counts instead of footage. Communities would still need a say in their use.",
+      "2033: Driverless taxis could cover more areas, though bad weather and route limits may still restrict service."
+    ],
+    "sourceHeadline": "A mechanic might lose the best witness to a fault.",
+    "sourceShift": "If a driverless car carries different riders all day, nobody may notice a faint rattle getting louder. Fleets that keep only summaries to protect passenger privacy might have little to play back when someone finally reports it.",
+    "sourceConnection": "Luis can usually ask a regular whether the noise starts on a cold morning or only in a turn. Finding an intermittent fault without that history could take longer than the repair itself.",
+    "sourceQuestion": "Who bears the cost of tracking down a noise that disappears at the garage?"
+  },
+  {
+    "n": 13,
+    "id": "the-dress-already-in-the-wardrobe",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Altering a dress for a wedding",
+    "front": "You’re going to a wedding. You’ve found a dress you love, but there’s a similar one in your closet that no longer fits. An AI sewing tutor shows you how to alter it yourself.",
+    "question": "Would you try it yourself, pay someone or buy the new dress? Why?",
+    "back": "Your sister calls. She’d love to wear that same dress to graduation, and it fits her perfectly. The tutor’s instructions start with cutting off the extra fabric.",
+    "followUp": "How would you get the fit you want without doing something you might regret?",
+    "starterOrder": 5,
+    "sourceIds": [
+      "education-ai-tutor-2027"
+    ],
+    "basedOn": [
+      "2027: AI could help people practise on their own, while instructors still oversee qualifying exams."
+    ],
+    "sourceHeadline": "A wedding guest might wear the same dress twice.",
+    "sourceShift": "If a tutor can walk beginners through a stitch at home as many times as they like, some might finally tackle a hem that has kept a favourite dress in the wardrobe.",
+    "sourceConnection": "A regular can love the shape of Camille’s new skirt and go home with a fresh idea for an old one. Camille enjoys seeing what people do with her designs, but that kind of enthusiasm leaves the till empty.",
+    "sourceQuestion": "What might still make a new dress worth the expense for someone who can alter her own?"
+  },
+  {
+    "n": 14,
+    "id": "a-shopping-trip-by-shuttle",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Designing for new customers",
+    "front": "You design clothes. A new driverless shuttle stops outside your shop, and office workers now come in on their lunch break. They want clothes for work. Your regulars come for party dresses.",
+    "question": "You can afford to make one new sample. What would you make?",
+    "back": "The office workers keep asking whether they can wear the same outfit to a wedding after work. Your regulars have started asking how often they’d really wear another party dress.",
+    "followUp": "What would you design for both groups?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:mapped-autonomy:geofenced-shuttles-2028"
+    ],
+    "basedOn": [
+      "2028: Driverless shuttles could become common on fixed routes in some cities."
+    ],
+    "sourceHeadline": "A small shop could become a regular stop for people across town.",
+    "sourceShift": "If a frequent shuttle links two neighbourhoods that used to take several changes to reach, a shopper might come back for a second fitting on a lunch break instead of ruling out the trip.",
+    "sourceConnection": "Camille knows how her regulars like a waist to sit. A visitor who discovers the boutique on her way to work might have quite different tastes from the people Camille had in mind last season.",
+    "sourceQuestion": "Whose tastes might be missing when Camille’s regulars pick a favourite?"
+  },
+  {
+    "n": 15,
+    "id": "the-second-owner-looks-at-the-label",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Buying a second-hand jacket",
+    "front": "You’re buying a second-hand jacket online. One seller has a digital record tracing the wool back to the mill. Another seller offers the same jacket for less but has no record.",
+    "question": "What would make you pay more for the first jacket?",
+    "back": "The first seller won’t accept returns. The second lives nearby and invites you to try it on and check the lining and elbows for wear.",
+    "followUp": "Which seller would you contact first, and what would you ask?",
+    "starterOrder": null,
+    "sourceIds": [
+      "crypto-civic-rails-2028"
+    ],
+    "basedOn": [
+      "2028: Public buyers could use shared digital records to trace where goods came from."
+    ],
+    "sourceHeadline": "A second owner might pay more for a dress with a history.",
+    "sourceShift": "If the records used to trace goods for public buyers spread to clothing suppliers, a resale buyer might be able to check where a fabric came from. That could make a costly fabric less of a gamble for the first owner too.",
+    "sourceConnection": "Camille likes unusual cloth. A record tied to the actual dress could settle a question about its origin, though the buyer still has to see whether the elbows have gone shiny.",
+    "sourceQuestion": "Which parts of a dress’s value could survive the trip from Camille’s boutique to a stranger’s wardrobe?"
+  },
+  {
+    "n": 16,
+    "id": "a-sleeve-over-a-sensor",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Ordering a shirt that fits over a monitor",
+    "front": "You wear a small health monitor on your upper arm. You’re ordering a shirt online. The shop can show you a picture of yourself wearing it, but you can’t tell if the sleeve will rub against the monitor.",
+    "question": "How would you decide which size to order?",
+    "back": "The shop offers to tailor the sleeve for free if you send a close-up photo of your arm. You’d rather keep your medical information private.",
+    "followUp": "What could you give the tailor instead of a photo?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:clinical-remote-monitoring:wearable-continuous-care-2029"
+    ],
+    "basedOn": [
+      "2029: Wearable monitors could alert more clinics when patients need a checkup."
+    ],
+    "sourceHeadline": "A sleeve could decide which dress gets worn.",
+    "sourceShift": "If more people wear a health monitor every day, a close sleeve that catches on an arm sensor could rule out an otherwise favourite dress. Some shoppers may prefer to find out without discussing their health in a shop.",
+    "sourceConnection": "The virtual model can raise an arm without feeling a seam press into a sensor. Camille might hear a regular say she prefers the looser sketch and never learn why.",
+    "sourceQuestion": "What private reasons might sit behind an apparently simple choice of cut?"
+  },
+  {
+    "n": 17,
+    "id": "a-swatch-before-a-roll",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Taking orders for a new fabric",
+    "front": "You design dresses. A mill sends you fabric woven from a new thread. The mill uses fermentation to make the protein in the thread. You love how the fabric moves, but there’s only enough for one dress.",
+    "question": "How would you use that first dress to attract customers?",
+    "back": "A shop wants a dozen. The mill can make more fabric, but each batch hangs a little differently. The buyer expects every dress to look like the sample.",
+    "followUp": "What would you offer the buyer before taking the order?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:fermentation-ingredients:precision-fermentation-2028"
+    ],
+    "basedOn": [
+      "2028: Manufacturers could use fermentation to make more proteins and other ingredients."
+    ],
+    "sourceHeadline": "The same fabric might be hard to buy twice.",
+    "sourceShift": "If more mills experiment with fibres made by fermentation, early batches may go to several designers as swatches before a mill knows which blends it can afford to keep making.",
+    "sourceConnection": "Camille loves trying unfamiliar materials. With money for one sample, she could end up with a dress everyone wants in a cloth she can no longer order. A substitute might hang quite differently from the shoulders.",
+    "sourceQuestion": "What would a customer think she had fallen in love with if the pattern stayed the same and the cloth changed?"
+  },
+  {
+    "n": 18,
+    "id": "the-fitting-room-photo",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Keeping photos after a fitting",
+    "front": "A shop can use a fitting-room camera to measure you and then delete the picture. If you let the shop save the picture instead, you can see how new clothes might look on you from home.",
+    "question": "What, if anything, would you let the shop keep?",
+    "back": "You’re buying a suit. The tailor says a photo of how the jacket sits across your shoulders would save you a second trip. The shop uses an outside company to store photos.",
+    "followUp": "How would you handle the fitting now?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:distributed-sensing:privacy-preserving-sensing-2030"
+    ],
+    "basedOn": [
+      "2030: Cameras could share counts instead of footage. Communities would still need a say in their use."
+    ],
+    "sourceHeadline": "Shoppers might draw a sharper line around fitting-room photos.",
+    "sourceShift": "If shops can learn which garments people try on without keeping their pictures, customers may come to expect that privacy everywhere. A request to save a photo might then feel more personal than a request to note a sleeve length.",
+    "sourceConnection": "A regular who trusts Camille to pin a neckline might still hesitate to leave a picture of herself behind. Her willingness to look at a virtual model says little about being the model herself.",
+    "sourceQuestion": "Where might a customer draw the line between being remembered and being recorded?"
+  },
+  {
+    "n": 19,
+    "id": "a-parcel-instead-of-an-afternoon",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Trying on dresses at home",
+    "front": "You own a small dress shop. Customers can ask an AI assistant to have several dresses delivered cheaply in an electric van, try them on with friends and send back what they don’t want.",
+    "question": "What would you charge for an evening of trying on dresses at home?",
+    "back": "A group returns every dress. The next morning, three of their friends come in with photos from the party and ask to buy the dresses in different sizes.",
+    "followUp": "How would you decide whether these evenings are worth offering?",
+    "starterOrder": 3,
+    "sourceIds": [
+      "trend:applied-ai-agents:agentic-workflows-2028",
+      "trend:storage-deployment:battery-cost-slide-2028"
+    ],
+    "basedOn": [
+      "2028: AI assistants could handle routine bookings and ask people about exceptions.",
+      "2028: Cheaper batteries could make electric vans affordable for more companies."
+    ],
+    "sourceHeadline": "Friends might compare dresses at home instead of in a fitting room.",
+    "sourceShift": "If booking a collection takes little effort and electric delivery rounds keep fares low, shoppers might gather several dresses at one address for an evening and send most of them back.",
+    "sourceConnection": "A dress out for the evening is missing from Camille’s rack even if it comes back spotless. She might never hear the friend who spotted a pulling seam or the one who loved the back.",
+    "sourceQuestion": "What might Camille misread about her customers if she saw only what came back?"
+  },
+  {
+    "n": 20,
+    "id": "the-colour-that-waits-for-sun",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Ordering fabric for a wedding",
+    "front": "You’re making dresses for a wedding. The mill dyes fabric when solar power is cheapest. You can get navy right away. The mill won’t make the plum the couple picked until it has a bigger order.",
+    "question": "What would you tell the couple before they pay a deposit?",
+    "back": "Another designer wants enough plum fabric to fill the order with you. If either of you backs out, the other has to pay for the entire batch.",
+    "followUp": "What deal would you make with the other designer, if any?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:solar-grid-scale:solar-meets-current-demand-2030"
+    ],
+    "basedOn": [
+      "2030: Some regions could get far more solar power if storage and power lines keep up."
+    ],
+    "sourceHeadline": "A customer might wait longer for plum than for black.",
+    "sourceShift": "If mills shift electric dyeing to hours when solar power is cheap, they may fill those hours with large orders first. A small order for an unusual shade might have to wait until another buyer wants it too.",
+    "sourceConnection": "Camille may have a date in mind for a collection, but a customer dressing for a wedding has a date she cannot move. A delay at the mill could put the decision in the hands of whoever has the right colour on the rack.",
+    "sourceQuestion": "How might a fixed occasion change what a customer is willing to compromise on?"
+  },
+  {
+    "n": 21,
+    "id": "an-ordinary-tuesday-on-the-rack",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Closing a shopping street to cars",
+    "front": "The city is considering closing your shopping street to cars. A traffic model suggests more people would walk past your clothing shop, but customers who drive would have to park farther away.",
+    "question": "What would you ask the city to try before making the change permanent?",
+    "back": "During a trial, twice as many people visit your shop. You sell fewer clothes. Several regulars say they couldn’t get close enough to drop off garments for alterations.",
+    "followUp": "What would you ask the city to change for the next trial?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:district-operational-twins:digital-twin-city-2031"
+    ],
+    "basedOn": [
+      "2031: Cities could use computer models to test traffic changes in individual neighbourhoods."
+    ],
+    "sourceHeadline": "A calmer street might draw a different sort of shopper.",
+    "sourceShift": "If Paris planners can try out traffic changes on a model before moving vehicles off a shopping street, they may make more room for people to linger. Friends on foot might stop to look even when neither came to buy clothes.",
+    "sourceConnection": "Camille could spend a busy afternoon talking about all three designs without earning enough to pay herself. A quiet hour with someone who came for a fitting could have a very different result.",
+    "sourceQuestion": "What could a full boutique tell Camille about the street rather than the dresses?"
+  },
+  {
+    "n": 22,
+    "id": "the-price-of-being-seen",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Choosing a dress by popular vote",
+    "front": "You can afford to make just one of three dresses you’ve designed. You use AI to show all three on a virtual model and ask shoppers to vote. The first dress wins by a mile.",
+    "question": "What would you want to know before you start sewing?",
+    "back": "You try the vote on a slow phone connection. The first picture appears right away. The other two are still loading when the voting buttons come up.",
+    "followUp": "How would you find out which dress people actually want to buy?",
+    "starterOrder": null,
+    "sourceIds": [
+      "universal-basic-compute-2031"
+    ],
+    "basedOn": [
+      "2031: Running AI could cost less, but electricity and internet access would still limit who can use it."
+    ],
+    "sourceHeadline": "A slow connection could leave some shoppers out of the vote.",
+    "sourceShift": "Even if the pictures cost less to make, a shopper with a slow connection may see one look and give up before the rest load. People who can browse all three may have more influence over which styles get made.",
+    "sourceConnection": "Camille can afford to cut just one sample. A design that comes last online might be the one her regulars love most when they see the three pictures side by side.",
+    "sourceQuestion": "Whose silence might look like a vote against a design?"
+  },
+  {
+    "n": 23,
+    "id": "the-last-matching-button",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Replacing a missing button",
+    "front": "You’ve inherited a coat you love. It’s missing one of its unusual buttons. A local workshop can make a copy for about what you’d pay to replace the whole set with ordinary buttons.",
+    "question": "How would you fix the coat?",
+    "back": "Your grandmother made the buttons by hand. The workshop offers to copy the missing one for free if it can sell the design to anyone.",
+    "followUp": "What would you tell the workshop, and why?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:distributed-spare-parts:agile-microfactories-2031"
+    ],
+    "basedOn": [
+      "2031: Local workshops could make some hard-to-find spare parts when supplies run short."
+    ],
+    "sourceHeadline": "An old dress might outlive its last matching button.",
+    "sourceShift": "If local workshops that make scarce parts also take small orders from tailors, a missing button might be easy to match again. A customer who would have replaced a whole row to hide the gap could keep the detail that drew her to the dress.",
+    "sourceConnection": "Camille enjoys giving a dress a detail people remember. A customer might be more willing to wear it every day if losing one button no longer meant spoiling the whole effect.",
+    "sourceQuestion": "How might the ability to repair a distinctive detail change what a shopper dares to buy?"
+  },
+  {
+    "n": 24,
+    "id": "the-room-where-the-dress-is-made",
+    "quest": "dresses",
+    "questId": "personal-paris-boutique-2026",
+    "questTitle": "Three Designs, One Sample",
+    "title": "Ordering a jacket for a wedding",
+    "front": "You’re ordering a jacket for a wedding. A tailor checks your measurements before a machine cuts the cloth. If you need changes after that, the jacket won’t be ready in time.",
+    "question": "How would you check the fit before you commit?",
+    "back": "You’re playing violin at the wedding. When you lift your arms to play in a sample jacket, the sleeves pull halfway up your forearms. They look perfect when you stand still.",
+    "followUp": "What would you ask the tailor to change or test?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:applied-ai-agents:multimodal-agents-2030",
+      "trend:applied-ai-agents:supervised-autonomy-default-2027"
+    ],
+    "basedOn": [
+      "2030: Under supervision, AI could use images and instructions to operate tools in labs and warehouses.",
+      "2027: Automation may work better when a person remains responsible for the results."
+    ],
+    "sourceHeadline": "A designer might have less say over the last few centimetres.",
+    "sourceShift": "If workshops can check routine details against a digital pattern as they work, they might ask designers to approve every measurement before cutting starts. Changing a cuff halfway through could mean losing a place in the production queue.",
+    "sourceConnection": "Camille sometimes learns what she wants from the way a customer moves in a dress. Being able to decide late where a cuff should end might matter to her as much as choosing the silhouette in the first place.",
+    "sourceQuestion": "Which decisions would Camille miss most if they all had to be made on paper?"
+  },
+  {
+    "n": 25,
+    "id": "the-person-who-can-say-stop",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Switching teams at work",
+    "front": "You used to build software. Now AI does most of the work and you check its fixes. You miss making things. Another team wants you, but your boss says you’re the only person she trusts to catch mistakes.",
+    "question": "How would you persuade her to let you switch teams?",
+    "back": "She offers you the transfer if you’ll keep approving the old team’s work. You’d still be responsible for mistakes, even when you haven’t seen how the team made the changes.",
+    "followUp": "What terms would you accept before moving?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:applied-ai-agents:supervised-autonomy-default-2027"
+    ],
+    "basedOn": [
+      "2027: Automation may work better when a person remains responsible for the results."
+    ],
+    "sourceHeadline": "A trusted reviewer might find it harder to move.",
+    "sourceShift": "If a company expects a named person to stand behind every automated fix, managers may hang on to the few people they trust to stop a bad release. A strong record could make a transfer harder to approve.",
+    "sourceConnection": "Jonah’s manager needs someone who can tell whether a duplicate meeting is really gone or just hidden from view. The better Jonah knows the calendar, the more disruptive his absence might feel to the team.",
+    "sourceQuestion": "How might Jonah and his manager put different values on the same hour of his time?"
+  },
+  {
+    "n": 26,
+    "id": "interviews-without-homework",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Choosing a new colleague",
+    "front": "You’re hiring someone to work alongside you. Every applicant aced the standard test after practising with an AI tutor. You have an hour with each person to find out how they handle something new.",
+    "question": "How would you spend that hour together?",
+    "back": "The quietest applicant barely spoke while you worked together. Afterwards, they send you a note explaining a mistake that you and every other applicant missed.",
+    "followUp": "How much would that change your choice? What would you ask them next?",
+    "starterOrder": 2,
+    "sourceIds": [
+      "education-ai-tutor-2027"
+    ],
+    "basedOn": [
+      "2027: AI could help people practise on their own, while instructors still oversee qualifying exams."
+    ],
+    "sourceHeadline": "A job interview might start with an unsolved problem.",
+    "sourceShift": "When applicants can rehearse standard exercises with a tutor as often as they like, identical high scores tell employers less. Some teams might prefer to watch two people work through a problem neither has seen.",
+    "sourceConnection": "At the meetup Jonah went from watching to helping because he wanted to know how something worked. In a field where he is new, a future colleague might learn more from the questions he asks than from his years on the calendar team.",
+    "sourceQuestion": "What could a colleague discover about Jonah in an hour together that a list of finished projects would miss?"
+  },
+  {
+    "n": 27,
+    "id": "the-calendar-fills-itself",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Helping your dad book appointments",
+    "front": "You help your dad manage his appointments. His AI assistant and yours have both booked a visit at the same clinic for Tuesday morning, ten minutes apart. Someone else is waiting for an opening.",
+    "question": "How would you decide whether to give up one of the appointments?",
+    "back": "Your dad remembers the doctor mentioning two different tests. Both reminders just say “clinic visit.” He wants you to help with bookings without reading his medical notes.",
+    "followUp": "What would you ask the clinic to put in future reminders?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:applied-ai-agents:agentic-workflows-2028"
+    ],
+    "basedOn": [
+      "2028: AI assistants could handle routine bookings and ask people about exceptions."
+    ],
+    "sourceHeadline": "More meetings might land on calendars without anyone comparing notes.",
+    "sourceShift": "If assistants can handle bookings for both sides of an appointment, each may send a perfectly valid invitation for the same visit. The people involved might first notice the overlap when they get two reminders.",
+    "sourceConnection": "Jonah used to chase duplicate meetings through one app. A pair of invitations could now mean a software error, two people acting for one patient, or two visits that really do belong on the same day.",
+    "sourceQuestion": "Who would know enough to say which entry, if either, was a mistake?"
+  },
+  {
+    "n": 28,
+    "id": "a-turn-at-the-controls",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Turning a hobby into a job",
+    "front": "You work from home. At a robotics club, you and a mechanic fix a little robot that keeps getting stuck in a doorway. It’s the most fun you’ve had working in years.",
+    "question": "How would you find out whether you’d enjoy doing this for a living?",
+    "back": "A robotics company offers you a job. You’d spend most days at home watching videos of stuck robots and sending instructions to mechanics you’d rarely meet.",
+    "followUp": "What would you want to try before leaving your current job?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:supervised-service-robotics:open-source-robotics-2028"
+    ],
+    "basedOn": [
+      "2028: Shared robot designs could lower costs, though safety checks would still apply."
+    ],
+    "sourceHeadline": "A newcomer might get a turn at the controls sooner.",
+    "sourceShift": "If groups can share robot designs and repair equipment locally, more meetups might be able to afford a working machine. An evening that used to be a lecture could become a chance to work alongside a mechanic.",
+    "sourceConnection": "Jonah knows how to trace what software did. Someone beside him might notice a wheel catching on a sill. That exchange is part of what he misses at work, even if nobody in the room is hiring.",
+    "sourceQuestion": "How much of the pleasure of building something comes from the company Jonah keeps while he does it?"
+  },
+  {
+    "n": 29,
+    "id": "the-night-shift-joins-the-team",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Delivering hospital supplies at night",
+    "front": "You’re in charge of a hospital trial. Robots deliver supplies to the wards. The delivery records show that the carts arrive on time, but the night nurses want the old service back.",
+    "question": "How would you decide whether to keep using the carts at night?",
+    "back": "A nurse shows you what happens. A cart waits outside a locked door until she leaves a patient to let it in. The clock stops when the cart reaches the door.",
+    "followUp": "What would you change about the delivery, and how would you tell if it helped?",
+    "starterOrder": 6,
+    "sourceIds": [
+      "trend:supervised-service-robotics:robot-care-assist-2029"
+    ],
+    "basedOn": [
+      "2029: More hospitals could use robots to move supplies under staff supervision."
+    ],
+    "sourceHeadline": "A hospital night shift might have a say in software releases.",
+    "sourceShift": "If hospitals rely on robots to bring supplies to the wards, a delayed delivery may matter most when the night staff are stretched thin. Nurses could gain a stronger voice in deciding when a change is ready.",
+    "sourceConnection": "A record might show a cart reaching the ward on time without showing that someone had to leave a patient to open a door. Jonah enjoys solving puzzles with other people, and the person with the missing piece might be at work while he sleeps.",
+    "sourceQuestion": "How would the hours of the people who understand the problem shape the working life Jonah wants?"
+  },
+  {
+    "n": 30,
+    "id": "a-field-season-is-not-a-payday",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Leaving a steady job for seasonal work",
+    "front": "You’re offered six months’ pay to leave your job. A survey crew wants to hire you at twice your usual daily pay. They go wherever satellite photos show storm damage.",
+    "question": "What would you need to know before you take the offer to leave?",
+    "back": "Last year the town ordered plenty of surveys, but nearly all of them came in the same month. The crew can’t promise when you’ll get your first paid day.",
+    "followUp": "How would you cover your bills between storms? Would you still leave?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:earth-observation-and-uplinks:space-eo-towns-2029"
+    ],
+    "basedOn": [
+      "2029: Towns that can afford it could use frequent satellite images to spot local changes."
+    ],
+    "sourceHeadline": "A town might pay for a closer look only after a storm.",
+    "sourceShift": "If a town can watch a broad area from space, it may order detailed aerial surveys only where it sees a worrying change. A local survey crew could face weeks of urgent work followed by long gaps.",
+    "sourceConnection": "A survey crew puzzled by a missing strip on a map might value Jonah’s debugging skills for a few days. If he takes the offer to leave, his severance covers his bills through June. A gap between surveys in July would come out of his own pocket.",
+    "sourceQuestion": "What difference would the timing of the first and second paychecks make to Jonah?"
+  },
+  {
+    "n": 31,
+    "id": "the-passengers-account",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Privacy on a driverless shuttle",
+    "front": "You’re helping set the privacy rules for a driverless shuttle. Its cameras can count riders without saving video. Keeping video could help settle complaints, but it would also show who rode with whom.",
+    "question": "What should the shuttle record, and who should be able to see it?",
+    "back": "A passenger says the doors closed on her bag. The shuttle’s records say the doors worked normally. She wants to prove what happened without identifying anyone else on board.",
+    "followUp": "How would you investigate her complaint under your rules?",
+    "starterOrder": 4,
+    "sourceIds": [
+      "trend:distributed-sensing:privacy-preserving-sensing-2030",
+      "trend:mapped-autonomy:geofenced-shuttles-2028"
+    ],
+    "basedOn": [
+      "2030: Cameras could share counts instead of footage. Communities would still need a say in their use.",
+      "2028: Driverless shuttles could become common on fixed routes in some cities."
+    ],
+    "sourceHeadline": "A passenger’s word might be the only evidence.",
+    "sourceShift": "If a shuttle keeps counts instead of video, riders can travel without leaving a film of every trip. A passenger who says the doors closed too soon might then have the only account of what happened on the platform.",
+    "sourceConnection": "Jonah is used to replaying a sequence of events until the failure makes sense. A record that says the doors closed normally could leave him choosing how much weight to give an account he cannot reproduce.",
+    "sourceQuestion": "What would a fair hearing look like when the passenger and the records disagree?"
+  },
+  {
+    "n": 32,
+    "id": "bench-time-becomes-a-bargaining-chip",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Sharing lab equipment",
+    "front": "AI suggests more experiments than your lab can run. A student wants the last free afternoon this month to repeat a surprising result. A colleague wants to try a new idea.",
+    "question": "Who gets the afternoon, and why?",
+    "back": "The student noticed that every surprising result came from the same machine. Your colleague plans to use that machine too. The next opening on another one is weeks away.",
+    "followUp": "How would you use the afternoon now?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:ai-evidence-workflows:ai-scientific-discovery-2030"
+    ],
+    "basedOn": [
+      "2030: AI could suggest experiments faster than people can test them."
+    ],
+    "sourceHeadline": "A place on a lab’s test schedule could be worth more than another proposal.",
+    "sourceShift": "If research teams can suggest experiments faster than staff can run them, a failed trial could cost weeks in the queue. Teams might give more say to the people who can tell a surprising result from a faulty test.",
+    "sourceConnection": "Jonah knows the frustration of a test that passes for the wrong reason. In a lab, finding that out might mean working closely with someone who understands the instrument before he gets another chance to run it.",
+    "sourceQuestion": "How would waiting weeks for an answer change the pleasure Jonah gets from chasing a bug?"
+  },
+  {
+    "n": 33,
+    "id": "the-small-team-with-a-large-client",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Working for a computing company",
+    "front": "You’re good at sorting out conflicting schedules. Several labs have trouble booking time on a quantum computer they all rent from one company. You’re thinking of leaving your job to help them.",
+    "question": "How would you find out whether you could earn a living doing that?",
+    "back": "The labs can’t hire you. Only the company that runs the computer can change the schedule. It’s hiring, but the job includes overnight calls from labs around the world.",
+    "followUp": "What would make that job worth taking for you?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:specialist-quantum:quantum-niche-2032"
+    ],
+    "basedOn": [
+      "2032: Labs may rent time on quantum computers for specialised tasks rather than own one."
+    ],
+    "sourceHeadline": "A handful of employers might set the terms for entering a new field.",
+    "sourceShift": "If specialist computing stays concentrated in a few cloud partnerships, many research groups may use the same small team to schedule their experiments. More users need not mean more places to apply for work.",
+    "sourceConnection": "Jonah knows how to keep scheduled events from colliding. He might recognize a familiar problem in a lab’s crowded calendar even if a distant provider employs the people who get to solve it.",
+    "sourceQuestion": "How much choice would Jonah have over his working week if most of the work sat with one provider?"
+  },
+  {
+    "n": 34,
+    "id": "the-cost-of-a-second-try",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Building your own AI tool",
+    "front": "You’re offered six months’ pay to leave your job. You’d love to build your own AI tool. If you stay, you can use the company’s computers, but your manager picks the projects.",
+    "question": "How would you decide whether to stay or take the money?",
+    "back": "You get a price for running your own tests. You can afford one attempt a week. At work you could try several ideas a day, but the company would own what you build.",
+    "followUp": "What would you try to learn before giving up either option?",
+    "starterOrder": 8,
+    "sourceIds": [
+      "universal-basic-compute-2031"
+    ],
+    "basedOn": [
+      "2031: Running AI could cost less, but electricity and internet access would still limit who can use it."
+    ],
+    "sourceHeadline": "Two equally curious beginners might get very different amounts of practice.",
+    "sourceShift": "If repeated computer runs still cost money, an employee with access to a company account might try dozens of variations while someone paying at home has to choose which mistake to investigate.",
+    "sourceConnection": "Staying protects Jonah’s salary, but his manager decides what work gets company time. Leaving would give him control of his day, with each paid experiment drawing on the money he needs for living expenses.",
+    "sourceQuestion": "When would the freedom to spend a whole day on one puzzle be worth more than the means to run it again?"
+  },
+  {
+    "n": 35,
+    "id": "the-street-that-lost-its-stop",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Choosing a new stop in town",
+    "front": "Your town can add one stop to a shared driverless taxi route. A computer model predicts plenty of riders at the mall and hardly any at the factory.",
+    "question": "Where would you put it, and what matters most to you?",
+    "back": "The model used daytime trips. The factory’s biggest shift ends at midnight, after the last bus. The mall has bus service all day.",
+    "followUp": "How would you find out who needs the stop most before the town spends the money?",
+    "starterOrder": 7,
+    "sourceIds": [
+      "trend:district-operational-twins:digital-twin-city-2031",
+      "trend:mapped-autonomy:open-road-robotaxi-2033"
+    ],
+    "basedOn": [
+      "2031: Cities could use computer models to test traffic changes in individual neighbourhoods.",
+      "2033: Driverless taxis could cover more areas, though bad weather and route limits may still restrict service."
+    ],
+    "sourceHeadline": "Residents could challenge a transport decision before a route changes.",
+    "sourceShift": "If a city previews a new ride service in a traffic model, people living just outside its boundary might spot journeys the planners missed. A public meeting could turn on whose trips the model counted.",
+    "sourceConnection": "Jonah might recognize a familiar puzzle in a commuter counted twice. Even after that error is fixed, a night worker whose trip never appeared at all could have a stronger objection to the results.",
+    "sourceQuestion": "Which part of that disagreement would give Jonah the satisfaction he used to get from solving a software problem?"
+  },
+  {
+    "n": 36,
+    "id": "after-the-rebuilding-crew-leaves",
+    "quest": "job",
+    "questId": "personal-severance-harbor-desk-2026",
+    "questTitle": "Six months on the table",
+    "title": "Working away from home",
+    "front": "You’re offered a job helping crews use robots to clear streets after a flood. You’d work alongside the operators, figuring out what to do when the machines get stuck. You’d be away from home for months.",
+    "question": "What would make you say yes to the job?",
+    "back": "The crew leader says you can come home once the streets are clear. For the rest of the year you’d work alone, checking reports from several towns. You could also join the next crew on the road.",
+    "followUp": "What kind of working year would you ask for?",
+    "starterOrder": null,
+    "sourceIds": [
+      "trend:supervised-service-robotics:autonomous-rebuild-swarm-2034"
+    ],
+    "basedOn": [
+      "2034: Crews rebuilding after disasters could use more machines that work partly on their own under human direction."
+    ],
+    "sourceHeadline": "A burst of paid work could end when the rebuilding crew leaves.",
+    "sourceShift": "Where crews bring semi-autonomous equipment into a disaster zone, experienced operators may need software specialists beside them while roads and buildings change daily. Once the site settles, a smaller crew might cover several places from afar.",
+    "sourceConnection": "Jonah likes building things with people who see problems he would miss. An intense few months on site could offer that experience, while the lasting job back at a desk might consist mostly of checking reports.",
+    "sourceQuestion": "Which week of a project would tell Jonah the most about the life that comes with the job?"
+  }
+]
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const cards = JSON.parse($('data').textContent);
+const key = 'ff-salon-would-you-rather-v1';
+let picks = {}, current = cards[0], reverse = false, rows = [];
+const memoryOnly = () => $('saveState').textContent = 'Picks last until you close this page.';
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '{}');
+  for (const {id} of cards) if (['keep','cut'].includes(saved?.[id])) picks[id] = saved[id];
+  localStorage.setItem(key, JSON.stringify(picks));
+} catch { memoryOnly(); }
+function el(type, text, css='') {
+  const node = document.createElement(type);
+  node.textContent = text;
+  node.className = css;
+  return node;
+}
+const num = card => String(card.n).padStart(2,'0');
+const decision = card => picks[card.id] || 'open';
+function showSide() {
+  $('flip').classList.toggle('reverse',reverse);
+  $('front').setAttribute('aria-hidden',reverse);
+  $('back').setAttribute('aria-hidden',!reverse);
+  $('side').textContent = reverse ? 'Back' : 'Front';
+  $('turn').textContent = reverse ? 'Show front' : 'Turn over';
+}
+function render(index=0) {
+  const group = $('group').value, pile = $('pile').value;
+  rows = cards.filter(c => (group==='all' || (group==='starter' ? c.starterOrder : group===c.quest)) && (pile==='all'||decision(c)===pile));
+  if(group==='starter') rows.sort((a,b)=>a.starterOrder-b.starterOrder);
+  current = rows.includes(current) ? current : rows[Math.min(index, rows.length-1)];
+  const i = rows.indexOf(current);
+  $('position').textContent = current ? `Card ${i+1} of ${rows.length}` : 'No cards';
+  $('heading').textContent = group==='starter' ? 'Suggested first round' : $('group').selectedOptions[0].textContent;
+  $('prev').disabled = i<=0;
+  $('next').disabled = i>=rows.length-1;
+  $('counts').textContent = ['keep','cut','open'].map((v,i)=>`${cards.filter(c=>decision(c)===v).length} ${['kept','cut','unreviewed'][i]}`).join(' · ');
+  $('review').hidden = !current;
+  $('empty').hidden = !!current;
+  const list = $('list');
+  list.replaceChildren(...rows.map(c => {
+    const row=el('button','','row');
+    row.append(el('span',num(c)),el('span',c.title),el('small',({keep:'Kept',cut:'Cut'})[decision(c)] || '',decision(c)));
+    row.setAttribute('aria-current',c===current);
+    row.onclick = () => selectCard(c,true);
+    return row;
+  }));
+  if(!current) return;
+  const active = list.children[i];
+  const top = active.getBoundingClientRect().top-list.getBoundingClientRect().top;
+  if(top<0 || top+active.offsetHeight>list.clientHeight) list.scrollTop+=top-10;
+  const c=current;
+  $('number').textContent=`Future Salon · ${num(c)}`;
+  $('front').replaceChildren(el('span',c.front),el('strong',c.question));
+  $('back').replaceChildren(el('span',c.back),el('strong',c.followUp));
+  $('basis').replaceChildren(el('b','Based on '+(c.basedOn.length===1?'a Future Forge forecast':'Future Forge forecasts')),...c.basedOn.map(line=>el('span',line)));
+  $('source').replaceChildren(el('p',`This story is fictional. The years refer to the forecasts, not to the events in the story.`),el('b',c.questTitle),el('p',c.sourceHeadline),el('p',c.sourceShift),el('p',c.sourceConnection),el('p',c.sourceQuestion),el('code',`considerations/${c.questId}.json · ${c.id}`),el('p','Future Forge forecasts (2026 edition) · predictions/default.json'),...c.sourceIds.map((id,j)=>{const p=el('p',c.basedOn[j]);p.append(el('br',''),el('code',id));return p;}));
+  for(const v of ['keep','cut']) $(v).setAttribute('aria-pressed',decision(c)===v);
+  $('clear').disabled = !picks[c.id];
+  showSide();
+}
+function selectCard(card, fromList=false) {
+  current=card;
+  reverse=false;
+  $('original').open=false;
+  render();
+  if(fromList){$('flip').focus({preventScroll:true});$('flip').scrollIntoView({block:'nearest'});}
+}
+function pick(value) {
+  if(!current) return;
+  const i=rows.indexOf(current);
+  if(value) picks[current.id]=value; else delete picks[current.id];
+  try {localStorage.setItem(key,JSON.stringify(picks));} catch { memoryOnly(); }
+  $('notice').textContent=''; $('manual').hidden=true;
+  if($('pile').value!=='all' && decision(current)!==$('pile').value){reverse=false;$('original').open=false;}
+  render(i);
+}
+$('group').onchange=$('pile').onchange=()=>selectCard(null);
+$('reset').onclick=()=>{$('group').value=$('pile').value='all';selectCard(null);};
+$('prev').onclick=()=>selectCard(rows[rows.indexOf(current)-1]);
+$('next').onclick=()=>selectCard(rows[rows.indexOf(current)+1]);
+$('flip').onclick=$('turn').onclick=()=>{reverse=!reverse;showSide();};
+$('keep').onclick=()=>pick('keep'); $('cut').onclick=()=>pick('cut'); $('clear').onclick=()=>pick(null);
+$('send').onclick=async()=>{
+  const text=['keep','cut'].map(v=>`${v==='keep'?'Keep':'Cut'}: ${cards.filter(c=>decision(c)===v).map(c=>num(c)+' '+c.title).join('; ')||'none'}`).join('\n');
+  try {await navigator.clipboard.writeText(text);$('notice').textContent='Picks copied. Paste them into the chat when you’re ready.';}
+  catch {$('notice').textContent='Select and copy your picks below.';$('manual').hidden=false;$('manual').value=text;$('manual').select();}
+};
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,textarea,input')||!current) return;
+  const action={arrowright:'next',arrowleft:'prev',f:'turn',k:'keep',x:'cut'}[e.key.toLowerCase()];
+  if(action){e.preventDefault();$(action).click();}
+});
+render();
+</script>
+</body>
+</html>
