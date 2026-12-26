@@ -4,18 +4,18 @@ license: MIT
 description: >
   Bridge a Future Forge Consideration deck (either bound to a playable Quest OR a
   standalone Quest-free Scenario / Interest deck) into a plain-English interactive
-  layered non-fiction essay using oom-decision-essay (or prose-only oom-non-fiction).
+  layered non-fiction essay using oom-considerations-essay (or prose-only oom-non-fiction).
   Resolves Quest or Scenario inputs read-only, maps 100% of Consideration cards across
   5 escalating beats and an N-option Live Option Field, strips all internal metadata,
-  and delegates visual design, hygiene, and browser QA to oom-decision-essay.
+  and delegates visual design, hygiene, and browser QA to oom-considerations-essay.
 ---
 
-# Future Forge to OOM Decision Essay Bridge
+# Future Forge to OOM Considerations Essay Bridge
 
 Use this skill when turning **Future Forge Considerations** — whether attached to a playable Quest **or** written standalone from a scenario or area of interest — into a standalone, reader-facing **interactive layered non-fiction essay**.
 
 - **Future Forge owns:** Quests (when present: `js/scenario-seeds.js` or tile JSON), prediction banks (`predictions/default.json` and siblings), and authored Consideration decks (`future-forge-considerations` → Quest decks OR Quest-free `future-forge.scenario-considerations/v1` decks).
-- **OOM owns:** Essay craft (`oom-non-fiction`), the locked-in **Live Option Field** interactive format, 1-meaning-per-color grammar, documentary photos, and desktop/mobile QA (`oom-decision-essay`).
+- **OOM owns:** Essay craft (`oom-non-fiction`), the locked-in **Live Option Field** interactive format, 1-meaning-per-color grammar, documentary photos, and desktop/mobile QA (`oom-considerations-essay`).
 - **This skill owns:** The clean translation between the two — zero edits to Future Forge source data, 100% Consideration coverage, and zero leaked Quest/schema vocabulary.
 
 **Reference (read before translating):** `references/mapping-and-audit-guide.md` — 5-beat clustering rubric, N-option extraction guide, 100% coverage audit table template, zero-leakage ban list, and the Quest-free `future-forge.scenario-considerations/v1` schema reference.
@@ -75,7 +75,7 @@ Before finalizing, build a private audit table mapping **every** Consideration `
 
 ---
 
-## 3. Output Path & Handoff to `oom-decision-essay`
+## 3. Output Path & Handoff to `oom-considerations-essay`
 
 Write deliverables under:
 
@@ -96,13 +96,13 @@ Write deliverables under:
 
 *(Never overwrite source decks or unrelated `output/considerations/` folders.)*
 
-### Load `oom-decision-essay` to Build & Verify
-When `oom-skills` is mounted, load `oom-decision-essay` (or `oom-non-fiction` if the user explicitly requested prose only) and follow its full layout, Live Option Field, 1-meaning-per-color grammar, monochrome Tufte micro-bars, 5-photo generation, and desktop/mobile QA gate.
+### Load `oom-considerations-essay` to Build & Verify
+When `oom-skills` is mounted, load `oom-considerations-essay` (or `oom-non-fiction` if the user explicitly requested prose only) and follow its full layout, Live Option Field, 1-meaning-per-color grammar, monochrome Tufte micro-bars, 5-photo generation, and desktop/mobile QA gate.
 
 Run its hygiene checker with Future Forge leakage bans enabled:
 
 ```bash
-python3 /home/sic/dev/oom-skills/skills/oom-decision-essay/scripts/check_hygiene.py \
+python3 /home/sic/dev/oom-skills/skills/oom-considerations-essay/scripts/check_hygiene.py \
   ./output/considerations/<topic-slug> \
   --extra-forbidden "Future Forge|\bquest\b|Co-Inventor|pressure meter|scenarioSlug|future-forge\.scenario-considerations"
 ```
